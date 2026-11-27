@@ -224,7 +224,6 @@ $overridePassages = @(
     '_Setup_05_PlayerNameC.mws.yaml',
     '_Setup_06_PlayerNameD.mws.yaml',
     '_Setup_07_TownNameEntry.mws.yaml',
-    '_Setup_08_NarrationVoiceSelect.mws.yaml',
     '_Scoring_01_ScoreEntry.mws.yaml',
     '_Scoring_02_TieBreaker1.mws.yaml',
     '_Scoring_03_TieBreaker2.mws.yaml',

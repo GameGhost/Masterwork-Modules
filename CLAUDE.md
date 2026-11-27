@@ -32,11 +32,15 @@ Masterwork-Modules/
 ├── fear-of-the-unknown/            │
 ├── my-fathers-work-template/      ─┘ (hand-authored, no extraction step)
 ├── mwf-common-assets/             — shared asset pack (.mwassets), depended on by all four modules above
+├── a-time-of-war-voices-en-US/    ─┐ one English voice pack (.mwvoices) per official scenario: its
+├── cost-of-disease-voices-en-US/   │ narration, tracks `male`/`female`; the scenario ships none itself
+├── fear-of-the-unknown-voices-en-US/ ─┘
 ├── a-time-of-war.mwm              ─┐
 ├── cost-of-disease.mwm             │ packaged bundles (build artifacts, gitignored — built from
-├── fear-of-the-unknown.mwm         │ each module/ or asset-pack dir, see Bundling below)
-├── my-fathers-work-template.mwm   ─┘
-└── mwf-common-assets.mwassets
+├── fear-of-the-unknown.mwm         │ each module, asset-pack or voice-pack dir, see Bundling below)
+├── my-fathers-work-template.mwm    │
+├── mwf-common-assets.mwassets      │
+└── *-voices-en-US.mwvoices        ─┘
 ```
 
 ---
@@ -67,7 +71,7 @@ Each module directory (e.g. `cost-of-disease/`) follows the same shape:
 | `passages-override/` | hand-maintained | `.mws.yaml` files applied after `passages/` at module load time (`ModuleLoader.LoadFromDirectory`) — a matching `passage_id` replaces the extracted version, a new one is simply added. Holds the hand-authored passages with no extracted equivalent (the `_Setup_*`/`_Scoring_*` flows, endings) and the replacements made before extraction was frozen. Nothing re-checks these against the current MWS format version, so they can drift stale |
 | `layouts/` | hand-authored | Layout-chrome files (`layouts/{layout_id}.mws.yaml`) rendered around passages/popups sharing that `layout` value — see `docs/mws-format-latest.md` §8 in the code repo. Normally **absent entirely** — every shared layout (`choice`, `note`, `prompt`, `ranking`, the score/setup popups, `narration`/`introduction`/`hub_early`/`hub_middle`/`hub_late` with roundNum already derived from `_ProgressRound`, ...) lives in `mwf-common-assets/layouts/` instead, reached via this module's own `dependencies:` entry. A file only appears here if this module's own `--progress-map` extraction assigns a *different* progress variable name than the shared default (see `scripts/apply-template.ps1 -ProgressVariable`) — none of the three official scenarios currently need this |
 | `variables/` | hand-authored | Zero or more `.yaml` files declaring session variables the module needs that aren't discovered by extraction (e.g. bookkeeping variables for hand-authored passages) — same `variables:` schema as `_variables.yaml`, loaded after it with the same add/override-by-key semantics as `passages-override/`. See `docs/mws-format-latest.md` §9 in the code repo |
-| `assets/` | hand-authored | This module's own scenario-specific content only — VO audio (`audio/vo/`), module-specific icons/images, `images/setup/`. `style.css`, `fonts/`, shared icons/images, and `audio/sfx`/`audio/bgm` all moved to `mwf-common-assets/assets/` — the app only emits structural `layout-{value}`/`style-{value}` CSS class hooks, everything they actually look like lives in whichever of these two places actually has the file |
+| `assets/` | hand-authored | This module's own scenario-specific content only — module-specific icons/images, `images/setup/`. No narration: an official scenario's VO is in its voice pack (see Bundling), and a file directly under `assets/audio/vo/` is never played. `style.css`, `fonts/`, shared icons/images, and `audio/sfx`/`audio/bgm` all moved to `mwf-common-assets/assets/` — the app only emits structural `layout-{value}`/`style-{value}` CSS class hooks, everything they actually look like lives in whichever of these two places actually has the file |
 | `_variables.yaml` | extracted, then hand-maintained | All session variables discovered during extraction, with inferred types/defaults |
 | `en-US.restext` | extracted — leave as is | Extracted English strings (`Key=Value`). Keep it exactly as extracted until the official French has been reconciled (Masterwork-Modules#13): `reconcile` relies on a fresh English extraction reproducing this file |
 | `en-US.overrides.restext` | hand-maintained | English strings added or replaced by hand, on top of `en-US.restext` |
@@ -106,7 +110,7 @@ $modules     = "<Masterwork-Modules>"
 # --common-restext gives stable IDs to Common strings (cost-of-disease/.source/en-US.common.restext);
 # --progress-map gives hub_early/hub_middle/hub_late layout overrides + end_of_round popups at the
 # reference app's real progress-bar checkpoints (progress-map.json, see below); --audio-map
-# synthesizes gendered audio_track VO narration nodes at this scenario's own intro passages
+# synthesizes audio_track narration nodes (a plain audio://vo/<slug>) at this scenario's own intro passages
 # (audio-map.json, shared by all three official scenarios — see its own header comment).
 dotnet run --project src/Masterwork.Extractor -- `
   "$base\TheCostofDisease_Eng_v10.cs" `
@@ -168,10 +172,10 @@ the full mechanism.
 
 ---
 
-## Bundling (`.mwm`/`.mwassets` packages)
+## Bundling (`.mwm`/`.mwassets`/`.mwvoices` packages)
 
-`Masterwork.ModulePacker` (code repo) is the CLI that does the actual zipping, in three modes —
-`scripts/repack.ps1` (`-Mode module|asset|standalone`, see its own `Get-Help` for the full
+`Masterwork.ModulePacker` (code repo) is the CLI that does the actual zipping, in four modes —
+`scripts/repack.ps1` (`-Mode module|asset|standalone|voices`, see its own `Get-Help` for the full
 parameter/example reference) is the normal way to invoke it from this repo:
 
 - **module** (default) — `ModulePackage.WriteToBytes(moduleDir)` bundles a module folder's
@@ -193,6 +197,14 @@ parameter/example reference) is the normal way to invoke it from this repo:
   with nothing else installed — use it for manual-install testing, not for a real release artifact.
   `repack.ps1` resolves each module's declared dependency ids against this repo's own asset-pack
   directories automatically; it errors if a dependency's source isn't here to merge in.
+- **voices** — bundles a voice-pack directory (`type: 'voices'`: `manifest.yaml`, `NOTICE.md` and
+  `assets/audio/vo/<language>/<track>/<slug>.ogg`) into a `.mwvoices`, the same way as an asset pack.
+  `repack.ps1` finds the module named by the pack's `for: id:` among this repo's module directories
+  and passes it as `--module`, so the packer warns about files nothing plays and prints each track's
+  coverage ("9 of 9 narrated passages"). The module never lists its voice pack in `dependencies:`;
+  the pack's `for: min_version:` is the oldest module version whose slugs it matches, so raise it
+  whenever a module release renames or adds narration the pack now relies on. Every scenario's
+  narration is the `audio://vo/<slug>` named in `audio-map.json`.
 
 ### Signing
 
@@ -203,10 +215,10 @@ shows a one-time "unsigned content" prompt — so ordinary dev repacks need no k
 sign anything actually being distributed. `ModulePacker verify <package-file>` reports a bundle's
 signature state (`Unsigned`/`Valid`/`Invalid`) and, when signed, the signer and thumbprint.
 
-Every `.mwm`/`.mwassets` at the repo root — including any `{name}.standalone.mwm` — is a build
+Every `.mwm`/`.mwassets`/`.mwvoices` at the repo root — including any `{name}.standalone.mwm` — is a build
 artifact (gitignored, safe to regenerate any time from its source directory), not a hand-maintained
-file. All four modules (three official scenarios plus `my-fathers-work-template`) plus
-`mwf-common-assets` ship this way; bundling never re-runs extraction or validates content, so
+file. All four modules (three official scenarios plus `my-fathers-work-template`),
+`mwf-common-assets` and the three voice packs ship this way; bundling never re-runs extraction or validates content, so
 re-bundle after every content change you want reflected in the packaged file.
 
 Each of the four modules declares `mwf-common-assets` as a `dependencies:` entry in its own

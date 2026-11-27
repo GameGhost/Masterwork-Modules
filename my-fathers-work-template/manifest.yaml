@@ -1,7 +1,7 @@
 type: 'module'
-format: 'mws/0.5'
+format: 'mws/0.6'
 id: 'masterwork.template'
-version: '0.6.0'
+version: '0.7.0'
 languages:
   - 'en-US'
 title:
@@ -33,4 +33,18 @@ style: 'assets/style.css'
 # it in directly instead. See CLAUDE.md's Bundling section.
 dependencies:
 - id: 'renegade.mwf_common_assets'
-  version: '0.1.0'
+  version: '0.1.1'
+
+# Built-in narration: the voice tracks this module ships itself, keyed by voice language, first track
+# the default. A track's files go in assets/audio/vo/<language>/<track id>/<slug>.<ext> and play from
+# an audio_track naming audio://vo/<slug>. The template ships no narration files, so these tracks
+# are only an example of the block. The official scenarios declare none: their narration comes from
+# a voice pack (<scenario>-voices-en-US/) instead.
+voices:
+  en-US:
+  - id: 'male'
+    name:
+    - en-US: 'A Gentleman''s Voice'
+    - fr-CA: 'La voix d''un gentilhomme'
+  - id: 'female'
+    name: 'A Lady''s Voice'

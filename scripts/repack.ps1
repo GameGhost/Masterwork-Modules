@@ -1,7 +1,7 @@
 <#
 .SYNOPSIS
-    Repacks Masterwork content modules and asset packs into .mwm/.mwassets bundles, with optional
-    semver version bumping.
+    Repacks Masterwork content modules, asset packs and voice packs into .mwm/.mwassets/.mwvoices
+    bundles, with optional semver version bumping.
 
 .DESCRIPTION
     Wraps Masterwork.ModulePacker (in the Masterwork code repo) to rebuild bundles at this repo's
@@ -9,7 +9,7 @@
     want the packaged bundle to reflect it — packaging is a pure repackaging step, it never
     re-runs extraction or validates content (see this repo's own CLAUDE.md "Bundling" section).
 
-    Three modes, matching Masterwork.ModulePacker's own three packing modes:
+    Four modes, matching Masterwork.ModulePacker's own packing modes:
     - 'module' (default): standard .mwm — a module's own content only, `dependencies:` left as
       declared in its manifest.yaml. This is what a real release ships.
     - 'asset': .mwassets — packs a directory whose manifest.yaml declares `type: 'assets'` (e.g.
@@ -19,14 +19,19 @@
       nothing else installed. Used for manual-install testing, not a real release artifact; each
       dependency is resolved against this repo's own asset-pack directories by matching id, so it
       only works for a dependency this repo actually has the source for.
+    - 'voices': .mwvoices — packs a directory whose manifest.yaml declares `type: 'voices'` (e.g.
+      cost-of-disease-voices-en-US). The module it names in `for: id:` is found among this repo's
+      module directories, so the packer checks the pack's files against that module and reports
+      each track's coverage ("9 of 9 narrated passages").
 
 .PARAMETER Mode
-    'module' (default), 'asset', or 'standalone' — see DESCRIPTION.
+    'module' (default), 'asset', 'standalone' or 'voices' — see DESCRIPTION.
 
 .PARAMETER Module
     Repack only this directory (a name at the repo root, e.g. 'cost-of-disease' or
     'mwf-common-assets'). If omitted, every matching directory for the current -Mode is repacked
-    ('module'/'standalone': every module directory; 'asset': every asset-pack directory).
+    ('module'/'standalone': every module directory; 'asset': every asset-pack directory; 'voices':
+    every voice-pack directory).
 
 .PARAMETER IncrementVersion
     Bump the target's manifest.yaml 'version' field before repacking, using semver rules: 'patch'
@@ -63,6 +68,10 @@
     install testing without installing the asset pack separately.
 
 .EXAMPLE
+    .\scripts\repack.ps1 -Mode voices
+    Repacks every voice pack to .mwvoices, reporting each track's coverage of its module.
+
+.EXAMPLE
     .\scripts\repack.ps1 -Module cost-of-disease -IncrementVersion patch
     Bumps cost-of-disease's version (e.g. 0.1.0 -> 0.1.1) and repacks it (module mode).
 
@@ -81,7 +90,7 @@
 # line.
 [Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSAvoidUsingPlainTextForPassword', 'SignPassword')]
 param(
-    [ValidateSet('module', 'asset', 'standalone')]
+    [ValidateSet('module', 'asset', 'standalone', 'voices')]
     [string]$Mode = 'module',
 
     [string]$Module,
@@ -141,8 +150,8 @@ function Add-PackageSignature {
     }
 }
 
-# Absence of `type:` means a module (ManifestParser.ModuleType's own default, 'module') -- only an
-# asset pack declares `type: 'assets'` explicitly. Reads the manifest directly rather than inferring
+# Absence of `type:` means a module (ManifestParser.ModuleType's own default, 'module') -- asset and
+# voice packs declare `type: 'assets'`/`'voices'` explicitly. Reads the manifest directly rather than inferring
 # from directory shape (e.g. a passages/ folder), so a directory's own layout can't misclassify it.
 function Get-ManifestType {
     param([string]$ManifestPath)
@@ -159,23 +168,27 @@ function Test-IsModuleDirectory {
     if (-not (Test-Path $manifestPath)) {
         return $false
     }
-    return (Get-ManifestType $manifestPath) -ne 'assets'
+    return (Get-ManifestType $manifestPath) -notin 'assets', 'voices'
 }
 
-function Test-IsAssetPackDirectory {
-    param([string]$Dir)
+function Test-IsPackDirectory {
+    param([string]$Dir, [string]$Type)
     $manifestPath = Join-Path $Dir 'manifest.yaml'
     if (-not (Test-Path $manifestPath)) {
         return $false
     }
-    return (Get-ManifestType $manifestPath) -eq 'assets'
+    return (Get-ManifestType $manifestPath) -eq $Type
 }
 
 function Get-ModuleDirectories {
-    if ($Module) {
+    # -All ignores -Module — used in 'voices' mode to find each pack's module regardless of which
+    # single voice pack -Module is scoping that run to.
+    param([switch]$All)
+
+    if ($Module -and -not $All) {
         $dir = Join-Path $repoRoot $Module
         if (-not (Test-IsModuleDirectory $dir)) {
-            throw "No module directory (manifest.yaml without type: 'assets') found at '$dir'."
+            throw "No module directory (manifest.yaml without type: 'assets' or 'voices') found at '$dir'."
         }
         return , (Get-Item -LiteralPath $dir)
     }
@@ -190,13 +203,35 @@ function Get-AssetPackDirectories {
 
     if ($Module -and -not $All) {
         $dir = Join-Path $repoRoot $Module
-        if (-not (Test-IsAssetPackDirectory $dir)) {
+        if (-not (Test-IsPackDirectory $dir -Type assets)) {
             throw "No asset-pack directory (manifest.yaml with type: 'assets') found at '$dir'."
         }
         return , (Get-Item -LiteralPath $dir)
     }
 
-    return Get-ChildItem -Path $repoRoot -Directory | Where-Object { Test-IsAssetPackDirectory $_.FullName }
+    return Get-ChildItem -Path $repoRoot -Directory | Where-Object { Test-IsPackDirectory $_.FullName -Type assets }
+}
+
+function Get-VoicePackDirectories {
+    if ($Module) {
+        $dir = Join-Path $repoRoot $Module
+        if (-not (Test-IsPackDirectory $dir -Type voices)) {
+            throw "No voice-pack directory (manifest.yaml with type: 'voices') found at '$dir'."
+        }
+        return , (Get-Item -LiteralPath $dir)
+    }
+
+    return Get-ChildItem -Path $repoRoot -Directory | Where-Object { Test-IsPackDirectory $_.FullName -Type voices }
+}
+
+# The `id:` nested under a voice pack's `for:` block: the module it voices.
+function Get-VoicePackModuleId {
+    param([string]$ManifestPath)
+    $text = Get-Content -Raw -LiteralPath $ManifestPath
+    if ($text -match "(?m)^for:[ \t]*\r?\n(?:^[ \t]+.*\r?\n)*?^[ \t]+id:\s*['`"](?<id>[^'`"]+)['`"]") {
+        return $Matches['id']
+    }
+    throw "Could not find a quoted 'id:' under 'for:' in $ManifestPath."
 }
 
 function Get-ManifestId {
@@ -272,6 +307,36 @@ switch ($Mode) {
             $outputPath = Join-Path $repoRoot "$($dir.Name).mwassets"
             if ($PSCmdlet.ShouldProcess($outputPath, "Repack (asset) from $($dir.FullName)")) {
                 & dotnet run --project $packerProject -- asset $dir.FullName $outputPath
+                if ($LASTEXITCODE -ne 0) {
+                    throw "Packing failed for $($dir.Name)."
+                }
+                Add-PackageSignature -PackagePath $outputPath
+            }
+        }
+    }
+
+    'voices' {
+        $moduleDirById = @{}
+        foreach ($dir in Get-ModuleDirectories -All) {
+            $moduleDirById[(Get-ManifestId (Join-Path $dir.FullName 'manifest.yaml'))] = $dir.FullName
+        }
+
+        foreach ($dir in Get-VoicePackDirectories) {
+            Write-Host "$($dir.Name):"
+
+            $manifestPath = Join-Path $dir.FullName 'manifest.yaml'
+            if ($IncrementVersion) {
+                Update-ManifestVersion -ManifestPath $manifestPath -Part $IncrementVersion
+            }
+
+            $moduleId = Get-VoicePackModuleId $manifestPath
+            if (-not $moduleDirById.ContainsKey($moduleId)) {
+                throw "$($dir.Name) is for '$moduleId', but no local module directory declares that id. Coverage needs the module's source here."
+            }
+
+            $outputPath = Join-Path $repoRoot "$($dir.Name).mwvoices"
+            if ($PSCmdlet.ShouldProcess($outputPath, "Repack (voices) from $($dir.FullName)")) {
+                & dotnet run --project $packerProject -- voices $dir.FullName $outputPath --module $moduleDirById[$moduleId]
                 if ($LASTEXITCODE -ne 0) {
                     throw "Packing failed for $($dir.Name)."
                 }
