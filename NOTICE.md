@@ -36,10 +36,11 @@ the same Renegade Game Studios community-resources release:
 The strings were imported once with `Masterwork.Extractor reconcile` (see `docs/extractor.md` in the
 code repo), which pairs each French script's strings with the module's English restext keys. The
 French scripts themselves aren't kept in this repo. Only their extracted strings are, under this
-project's keys. A string's `# origin:` comment says where it came from: `official` and `draft` strings
-are the release's French (a `draft` still awaits the agent pass), and `official, revised`, `unity,
-revised` and `agent` strings have been revised or written by this project's translate-verify pass.
-Each scenario's `.source/_reconcile-report.fr-CA.md` lists the keys the import left without French.
+project's keys. Each string's `# origin:` comment says where it came from (the vocabulary is in
+`docs/mws-format-latest.md` §3 in the code repo): `official` and `draft` strings are the release's
+French as imported, and any other origin marks a string this project's translate-verify pass revised
+or wrote. Each scenario's `.source/_reconcile-report.fr-CA.md` lists the keys the import left without
+French.
 
 ## Audio assets
 
