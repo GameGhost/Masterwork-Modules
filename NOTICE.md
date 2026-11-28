@@ -16,22 +16,22 @@ module's own copy of just the script(s) it's extracted from, not the full archiv
 Everything else in a module directory — extracted/hand-authored passages, layout chrome,
 overrides, module-specific assets, manifests, and the packaged `.mwm` bundles — is this project's
 own original content, not derived from the RGS release above, apart from the official French in
-`fr-CA.restext` (see French text below). `.mwm` bundles never include
+`fr.restext` (see French text below). `.mwm` bundles never include
 `.source/` (see `ModulePackage.WriteToBytes` in the code repo), so a packaged module never
 redistributes the Cradle script itself, only Masterwork's own MWS conversion of it.
 
-## French text (`fr-CA.restext`)
+## French text (`fr.restext`)
 
-Each official scenario's starting `fr-CA.restext` is the official French of its Cradle script, from
+Each official scenario's starting `fr.restext` is the official French of its Cradle script, from
 the same Renegade Game Studios community-resources release:
 
 <https://renegadegamestudios.com/blog/my-fathers-work-app-update-community-resources/>
 
 | Module | Original release file |
 |---|---|
-| `a-time-of-war/fr-CA.restext` | `Assets/Scripts/StoryScript/French/ATimeofWarFrench.cs` |
-| `cost-of-disease/fr-CA.restext` | `Assets/Scripts/StoryScript/French/TheCostofDiseaseFrench.cs` |
-| `fear-of-the-unknown/fr-CA.restext` | `Assets/Scripts/StoryScript/French/FearoftheUnknownFrench.cs` |
+| `a-time-of-war/fr.restext` | `Assets/Scripts/StoryScript/French/ATimeofWarFrench.cs` |
+| `cost-of-disease/fr.restext` | `Assets/Scripts/StoryScript/French/TheCostofDiseaseFrench.cs` |
+| `fear-of-the-unknown/fr.restext` | `Assets/Scripts/StoryScript/French/FearoftheUnknownFrench.cs` |
 
 The strings were imported once with `Masterwork.Extractor reconcile` (see `docs/extractor.md` in the
 code repo), which pairs each French script's strings with the module's English restext keys. The
@@ -39,8 +39,12 @@ French scripts themselves aren't kept in this repo. Only their extracted strings
 project's keys. Each string's `# origin:` comment says where it came from (the vocabulary is in
 `docs/mws-format-latest.md` §3 in the code repo): `official` and `draft` strings are the release's
 French as imported, and any other origin marks a string this project's translate-verify pass revised
-or wrote. Each scenario's `.source/_reconcile-report.fr-CA.md` lists the keys the import left without
+or wrote. Each scenario's `.source/_reconcile-report.fr.md` lists the keys the import left without
 French.
+
+The release's French is European French (the French edition is Origames' *Le Secret de mon père*)
+with no regional vocabulary, so it is served as the generic `fr` culture for every French reader,
+not a regional variant.
 
 ## Audio assets
 
