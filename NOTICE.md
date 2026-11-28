@@ -15,9 +15,31 @@ module's own copy of just the script(s) it's extracted from, not the full archiv
 
 Everything else in a module directory — extracted/hand-authored passages, layout chrome,
 overrides, module-specific assets, manifests, and the packaged `.mwm` bundles — is this project's
-own original content, not derived from the RGS release above. `.mwm` bundles never include
+own original content, not derived from the RGS release above, apart from the official French in
+`fr-CA.restext` (see French text below). `.mwm` bundles never include
 `.source/` (see `ModulePackage.WriteToBytes` in the code repo), so a packaged module never
 redistributes the Cradle script itself, only Masterwork's own MWS conversion of it.
+
+## French text (`fr-CA.restext`)
+
+Each official scenario's starting `fr-CA.restext` is the official French of its Cradle script, from
+the same Renegade Game Studios community-resources release:
+
+<https://renegadegamestudios.com/blog/my-fathers-work-app-update-community-resources/>
+
+| Module | Original release file |
+|---|---|
+| `a-time-of-war/fr-CA.restext` | `Assets/Scripts/StoryScript/French/ATimeofWarFrench.cs` |
+| `cost-of-disease/fr-CA.restext` | `Assets/Scripts/StoryScript/French/TheCostofDiseaseFrench.cs` |
+| `fear-of-the-unknown/fr-CA.restext` | `Assets/Scripts/StoryScript/French/FearoftheUnknownFrench.cs` |
+
+The strings were imported once with `Masterwork.Extractor reconcile` (see `docs/extractor.md` in the
+code repo), which pairs each French script's strings with the module's English restext keys. The
+French scripts themselves aren't kept in this repo. Only their extracted strings are, under this
+project's keys. A string's `# origin:` comment says where it came from: `official` and `draft` strings
+are the release's French (a `draft` still awaits the agent pass), and `official, revised`, `unity,
+revised` and `agent` strings have been revised or written by this project's translate-verify pass.
+Each scenario's `.source/_reconcile-report.fr-CA.md` lists the keys the import left without French.
 
 ## Audio assets
 
