@@ -66,7 +66,7 @@ Hall_002=Gagnez **3 PV** et un {icon:creepy_icon}. Continuer
 Shared_Close=Fermer
 '@
     Set-Content "$mod/passages/00001-Hall.mws.yaml" -Encoding utf8 -Value @'
-format: 'mws/0.4'
+format: 'mws/0.6'
 passage_id: 'Hall'
 nodes:
 - type: 'text'
@@ -80,7 +80,7 @@ nodes:
   label: 'restext://Shared_Close'
 '@
     Set-Content "$mod/passages/00002-9Note.mws.yaml" -Encoding utf8 -Value @'
-format: 'mws/0.4'
+format: 'mws/0.6'
 passage_id: '9Note'
 nodes:
 - type: 'text'
@@ -89,7 +89,7 @@ nodes:
   label: 'restext://Shared_Close'
 '@
     Set-Content "$mod/passages-override/_Setup.mws.yaml" -Encoding utf8 -Value @'
-format: 'mws/0.4'
+format: 'mws/0.6'
 passage_id: 'Setup'
 title: 'restext://Setup_Title'
 nodes:

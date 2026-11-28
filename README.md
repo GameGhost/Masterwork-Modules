@@ -11,6 +11,7 @@ Extracted and hand-authored MWS (Masterwork Script) modules for
 | `cost-of-disease/`, `fear-of-the-unknown/`, `a-time-of-war/` | The three official scenarios — converted from Renegade's own Cradle scripts into the MWS format. |
 | `my-fathers-work-template/` | A design workbench, not a playable scenario — exercises every layout/popup shape the app supports, so new visual treatment can be built and screenshotted here before being copied into a real module. |
 | `mwf-common-assets/` | A shared asset pack (`.mwassets`, id `renegade.mwf_common_assets`) — the style/fonts/icons/images/audio and layout chrome all four modules above have in common, split out of `my-fathers-work-template`. Each module declares it as a `dependencies:` entry in its own `manifest.yaml`. |
+| `cost-of-disease-voices-en-US/`, `fear-of-the-unknown-voices-en-US/`, `a-time-of-war-voices-en-US/` | Each scenario's original English narration as a voice pack (`.mwvoices`), with a male and a female narrator. A player installs it alongside its scenario; the scenario itself ships no narration. |
 | `progress-map.json` | Shared hub-progress data (from the reference app's own `PassageTracker`) used by extraction — see `CLAUDE.md`. |
 | `scripts/` | PowerShell helpers, e.g. `apply-template.ps1` for pulling the template's shared styling/chrome into a real module. |
 
@@ -32,9 +33,13 @@ this one (i.e. as a sibling directory, `../Masterwork`).
    ```powershell
    .\scripts\repack.ps1 -Module cost-of-disease
    .\scripts\repack.ps1 -Mode asset -Module mwf-common-assets
+   .\scripts\repack.ps1 -Mode voices -Module cost-of-disease-voices-en-US
    ```
 
-3. Load both `.mwm`/`.mwassets` files into the app — via its own module-upload flow (Start New
+   The last line packs the scenario's narration into a `.mwvoices` and reports each narrator's
+   coverage of the scenario.
+
+3. Load the `.mwm`/`.mwassets` files, and the `.mwvoices` for narration, into the app — via its own module-upload flow (Start New
    Game), or by dropping them into the app's module folder directly.
 
 ## Module format

@@ -27,12 +27,12 @@ source above, not a separate source:
 <https://renegadegamestudios.com/blog/my-fathers-work-app-update-community-resources/>
 
 Split the same way the "split ownership" convention already documented in each module's own
-`README.md` splits every other asset type: `assets/audio/sfx/` and, as of Phase 5 Milestone 6.2,
+`README.md` splits every other asset type: `assets/audio/sfx/` and
 `assets/audio/bgm/` are template-canonical (present identically in
 `my-fathers-work-template/assets/audio/` and copied verbatim into all three official modules — a
 module can still carry its own additional bgm files alongside these, they're just never deleted or
-overwritten unless the filename collides); `assets/audio/vo/` stays module-own — narration is
-inherently scenario-specific.
+overwritten unless the filename collides). Narration isn't in any module: each scenario's ships in its
+own voice pack (see Voiceover below).
 
 | File | Original release file |
 |---|---|
@@ -53,30 +53,20 @@ per-scenario theme of their own in the reference project's static `Main.unity` c
 original app these same four files played together as `ViewGenerationEnding`'s own end-of-generation
 playlist; used here as each module's general default instead, not scoped to any one popup type.
 
-**Voiceover (`assets/audio/vo/`), all three modules — Phase 5 Milestones 6/6.1.** Every module's VO
-files are named `<slug>_m.ogg`/`<slug>_f.ogg` per `audio-map.json` (repo root) — that file is the
-authoritative source→slug mapping (28 of `audio-inventory.md` §5's 28 real VO-covered passages are
-mapped: 11 in *A Time of War*, 9 in *The Cost of Disease*, 8 in *Fear of the Unknown*), each male
-file sourced from `Assets/SFX/Male VO oggs/<clip>.ogg` and each female file from
+**Voiceover: the three `<scenario>-voices-en-US/` voice packs.** Each scenario's English narration
+is one voice pack with a `male` and a `female` track, at `assets/audio/vo/en-US/<track>/<slug>.ogg`.
+Each pack's own `NOTICE.md` gives its provenance. `audio-map.json` (repo root) maps each narrated
+passage to its slug: 28 passages, 11 in *A Time of War*, 9 in *The Cost of Disease* and 8 in *Fear of
+the Unknown*. Each male file comes from `Assets/SFX/Male VO oggs/<clip>.ogg` and each female file from
 `Assets/SFX/female Takes VO oggs/<clip>.ogg` in the community-resources release.
 
-*The Cost of Disease*'s `GloomyWolvesIntro` is a deliberate exception to the "both genders present"
-rule: only `gloomywolvesintro_m.ogg` (the real male take) exists — `gloomywolvesintro_f` has **no**
-backing file at all, on purpose. The original inventory's female-take mapping for this passage
-resolved to a misnamed/mismatched file sitting in the *male*-take folder, not a genuine distinct
-recording; rather than carrying that anomaly forward or guessing at a substitute, the map still
-references the (non-existent) female slug so the gap is real and diagnosable — `AssetResolver` logs
-a warning and resolves `null`, and `RenderedAudioTrackView` degrades to disabled controls with a
-0:00/0:00 readout (`docs/mws-format-latest.md` §6 in the code repo) rather than a missing/broken
-element. A genuine female take, if the community ever sources one, just needs to be dropped in at
-that same filename — no other change required.
+*The Cost of Disease*'s female track has no `gloomywolvesintro`. The release's female take for
+`GloomyWolvesIntro` is a mismatched file in the male-take folder, not a distinct recording, so it was
+left out rather than guessed at. On the female track that passage plays no narration (the app hides
+its player). A genuine female take, if one is ever sourced, only needs adding at
+`cost-of-disease-voices-en-US/assets/audio/vo/en-US/female/gloomywolvesintro.ogg`.
 
-`cost-of-disease/assets/audio/vo/hospitalintro_m.fr-CA.ogg` is **not** a real French recording —
-it's a byte-identical copy of `hospitalintro_m.ogg`, added solely to exercise the format's
-`<slug>[.<culture>].<ext>` culture-suffix probe mechanism (docs/mws-format-latest.md §6.1 in the
-code repo) against a real file pair, since no non-English voiceover exists anywhere in the source
-material (confirmed against the full 99-file inventory — see `audio-inventory.md` §6). Treat it as
-a placeholder for a genuine future localization, not a real one.
+No non-English voiceover exists anywhere in the source material.
 
 **No confirmed per-scenario theme music for *A Time of War* or *Fear of the Unknown*** — unlike
 *The Cost of Disease*'s own `cost_of_disease_theme.ogg`, the reference project's static
