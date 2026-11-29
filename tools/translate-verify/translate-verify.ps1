@@ -99,8 +99,9 @@ if ($PSCmdlet.ParameterSetName -eq 'Module') {
     $scope = Get-ModuleScope $Module $Locale $draftSet.Strings
     $title = $name
     $manifest = Join-Path $Module 'manifest.yaml'
-    if ((Test-Path $manifest) -and (Get-Content $manifest -Raw) -match "(?m)^title:\s*['`"]?(.*?)['`"]?\s*$") {
-        $title = $Matches[1]
+    $manifestTitle = if (Test-Path $manifest) { Get-ManifestTitle ([IO.File]::ReadAllText($manifest)) }
+    if ($manifestTitle) {
+        $title = $manifestTitle
         if ($title -match '^restext://(.+)$') { $title = (Read-Restext (Join-Path $Module 'en-US.restext')).Values[$Matches[1]] ?? $name }
     }
     if (-not $Report) { $Report = Join-Path $Module ".source/_translate-report.$Locale.md" }
@@ -167,6 +168,7 @@ if ($scenarioTerms -and -not (Test-Path $scenarioTerms)) {
     }
     $mined = Invoke-Stage 'terms' $jobs
     $terms = @(Merge-MinedTerms @($mined.Values | ForEach-Object { $_.items }) $layers[0].Base)
+    New-Item -ItemType Directory -Force (Split-Path $scenarioTerms) | Out-Null
     [IO.File]::WriteAllText($scenarioTerms, (Format-MinedTermBase $terms $title $Locale), $Utf8)
     Write-Host "Wrote $($terms.Count) scenario terms to $scenarioTerms. Review them before the forward stage."
 }
