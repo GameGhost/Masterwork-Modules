@@ -236,7 +236,7 @@ forward drafts per passage, blind back-translation and a judge, with `checktrans
 between stages. It rewrites a scenario's `{locale}.restext`/`{locale}.overrides.restext` with
 `# origin:` comments and writes `.source/_translate-report.{locale}.md`. Its prompts and code are
 language-neutral: everything specific to one language is in the shared term base and style guide
-beside it (`terms.{locale}.yaml`, `style.{locale}.md`; fr-CA exists today), and each scenario's
+beside it (`terms.{locale}.yaml`, `style.{locale}.md`; French (`fr`) exists today), and each scenario's
 mined term list is `.source/terms.{locale}.yaml`. The input can be the reconciled official French, a
 community translation or nothing at all. Stage outputs go to the gitignored `.translate-verify/` and
 make runs resumable. See its `README.md`; its tests are `tools/translate-verify/tests/run-tests.ps1`.

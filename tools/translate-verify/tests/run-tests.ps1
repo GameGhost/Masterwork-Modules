@@ -15,7 +15,7 @@ $ErrorActionPreference = 'Stop'
 $runner = Join-Path $PSScriptRoot '../translate-verify.ps1'
 $fake = Join-Path $PSScriptRoot 'fake-agent.ps1'
 $CodeRepoPath = (Resolve-Path $CodeRepoPath).Path
-$NB = [char]0x00A0
+$NarrowNbsp = [char]0x202F
 
 dotnet build (Join-Path $CodeRepoPath 'src/Masterwork.ModulePacker') -nologo -v q | Out-Null
 if ($LASTEXITCODE) { throw 'Building Masterwork.ModulePacker failed.' }
@@ -54,8 +54,8 @@ NoteOnly_001=A note for authors.
 
 Setup_Title=The Village
 '@
-    Set-Content "$mod/fr-CA.restext" -Encoding utf8 -Value @'
-# Masterwork locale file — fr-CA
+    Set-Content "$mod/fr.restext" -Encoding utf8 -Value @'
+# Masterwork locale file — fr
 
 # Hall strings
 # origin: official
@@ -96,7 +96,7 @@ nodes:
 - type: 'link'
   label: 'restext://Shared_Close'
 '@
-    Set-Content "$mod/.source/terms.fr-CA.yaml" -Encoding utf8 -Value @'
+    Set-Content "$mod/.source/terms.fr.yaml" -Encoding utf8 -Value @'
 terms:
   - en: 'Hall'
     translation: 'salle'
@@ -110,7 +110,7 @@ function Invoke-Runner($Fixture, [hashtable]$Script = @{}, [hashtable]$Extra = @
     $Script | ConvertTo-Json -Depth 6 | Set-Content $Fixture.Script -Encoding utf8
     $env:TV_FAKE_SCRIPT = $Fixture.Script
     $env:TV_FAKE_LOG = $Fixture.Log
-    $params = @{ Module = $Fixture.Module; Locale = 'fr-CA'; WorkDir = $Fixture.Work; CodeRepoPath = $CodeRepoPath; NoBuild = $true; Parallel = 2
+    $params = @{ Module = $Fixture.Module; Locale = 'fr'; WorkDir = $Fixture.Work; CodeRepoPath = $CodeRepoPath; NoBuild = $true; Parallel = 2
         Agent = @('pwsh', '-NoProfile', '-File', $fake) }
     foreach ($k in $Extra.Keys) { $params[$k] = $Extra[$k] }
     & $runner @params | Out-Null
@@ -140,8 +140,8 @@ $goodForward = @{ forward = @{
 Test 'a clean run writes every string with its origin' {
     $f = New-Fixture
     Invoke-Runner $f $goodForward
-    $fr = Read-Written "$($f.Module)/fr-CA.restext"
-    AssertEqual "Bienvenue dans la salle!" $fr.Hall_001.Value 'official string, typography normalized'
+    $fr = Read-Written "$($f.Module)/fr.restext"
+    AssertEqual "Bienvenue dans la salle$NarrowNbsp!" $fr.Hall_001.Value 'official string, typography normalized'
     AssertEqual 'official' $fr.Hall_001.Origin 'normalizing typography keeps the origin'
     AssertEqual 'Gagnez **3 PV** et un {icon:creepy_icon}.' $fr.Hall_002.Value 'draft'
     AssertEqual 'official, revised' $fr.Hall_002.Origin 'a draft becomes official, revised'
@@ -149,10 +149,10 @@ Test 'a clean run writes every string with its origin' {
     AssertEqual 'official' $fr.Shared_Close.Origin 'shared official key'
     Assert (-not $fr.ContainsKey('NoteOnly_001')) 'a dev-note-only key is left out'
     Assert (-not $fr.ContainsKey('Setup_Title')) 'an override key goes to the overrides file'
-    $ov = Read-Written "$($f.Module)/fr-CA.overrides.restext"
+    $ov = Read-Written "$($f.Module)/fr.overrides.restext"
     AssertEqual 'Le Village' $ov.Setup_Title.Value 'override key'
     AssertEqual 'agent' $ov.Setup_Title.Origin 'override gap origin'
-    Assert (Test-Path "$($f.Module)/.source/_translate-report.fr-CA.md") 'the report sits beside the reconciliation report'
+    Assert (Test-Path "$($f.Module)/.source/_translate-report.fr.md") 'the report sits beside the reconciliation report'
 }
 
 Test 'a rerun resumes without repeating finished agent calls' {
@@ -161,20 +161,20 @@ Test 'a rerun resumes without repeating finished agent calls' {
     $first = (Get-Calls $f).Count
     Assert ($first -gt 0) 'the first run calls the agent'
     # Restore the input, as if the first run had stopped before writing.
-    Copy-Item "$($f.Module)/fr-CA.restext" "$($f.Root)/written.restext"
-    Remove-Item "$($f.Module)/fr-CA.overrides.restext"
-    $fx = New-Fixture; Copy-Item "$($fx.Module)/fr-CA.restext" "$($f.Module)/fr-CA.restext" -Force
+    Copy-Item "$($f.Module)/fr.restext" "$($f.Root)/written.restext"
+    Remove-Item "$($f.Module)/fr.overrides.restext"
+    $fx = New-Fixture; Copy-Item "$($fx.Module)/fr.restext" "$($f.Module)/fr.restext" -Force
     Invoke-Runner $f $goodForward
     AssertEqual $first (Get-Calls $f).Count 'agent calls after the rerun'
-    AssertEqual (Get-Content "$($f.Root)/written.restext" -Raw) (Get-Content "$($f.Module)/fr-CA.restext" -Raw) 'same output'
+    AssertEqual (Get-Content "$($f.Root)/written.restext" -Raw) (Get-Content "$($f.Module)/fr.restext" -Raw) 'same output'
 }
 
 Test 'an edited string reruns only the passage it belongs to' {
     $f = New-Fixture
     Invoke-Runner $f $goodForward
     $before = (Get-Calls $f).Count
-    $fx = New-Fixture; Copy-Item "$($fx.Module)/fr-CA.restext" "$($f.Module)/fr-CA.restext" -Force
-    Remove-Item "$($f.Module)/fr-CA.overrides.restext"
+    $fx = New-Fixture; Copy-Item "$($fx.Module)/fr.restext" "$($f.Module)/fr.restext" -Force
+    Remove-Item "$($f.Module)/fr.overrides.restext"
     (Get-Content "$($f.Module)/en-US.overrides.restext" -Raw) -replace 'The Village', 'The Hamlet' | Set-Content "$($f.Module)/en-US.overrides.restext" -Encoding utf8
     Invoke-Runner $f $goodForward
     $new = @(Get-Calls $f | Select-Object -Skip $before)
@@ -196,7 +196,7 @@ Test 'the back-translator sees only the translation and the reversed term base' 
     $hall = @($back | Where-Object { $_.keys -contains 'Hall_001' })[0]
     Assert ($hall.prompt -match '\| salle \| Hall \|') 'scenario terms are reversed (translation | English)'
     Assert ($hall.prompt -match '\| Le Secret de mon père \|') 'shared terms are reversed'
-    Assert ($hall.prompt.Contains('Bienvenue dans la salle!')) 'the passage translation is there'
+    Assert ($hall.prompt.Contains("Bienvenue dans la salle$NarrowNbsp!")) 'the passage translation is there'
 }
 
 Test 'a typo fix is re-checked deterministically only' {
@@ -205,8 +205,8 @@ Test 'a typo fix is re-checked deterministically only' {
     $s.judge = @{ Hall_001 = @{ verdict = 'fail: typo'; reason = 'salle is fine; test fix'; fix = 'Bienvenue dans la grande salle !' } }
     Invoke-Runner $f $s
     Assert (-not (Get-Calls $f | Where-Object round -eq 2)) 'no second back-translation or judge'
-    $fr = Read-Written "$($f.Module)/fr-CA.restext"
-    AssertEqual 'Bienvenue dans la grande salle!' $fr.Hall_001.Value 'the fix ships, typography normalized'
+    $fr = Read-Written "$($f.Module)/fr.restext"
+    AssertEqual "Bienvenue dans la grande salle$NarrowNbsp!" $fr.Hall_001.Value 'the fix ships, typography normalized'
     AssertEqual 'official, revised' $fr.Hall_001.Origin 'a fixed official string'
 }
 
@@ -219,11 +219,11 @@ Test 'a meaning fix is back-translated and judged again, and a second fail ships
     $round2 = @(Get-Calls $f | Where-Object round -eq 2)
     AssertEqual 'back,judge' (($round2 | ForEach-Object stage | Select-Object -Unique) -join ',') 'second round stages'
     AssertEqual 'Hall_003,Shared_Close' ((@($round2 | Where-Object stage -eq 'judge')[0].keys | Sort-Object) -join ',') 'only the failed strings are judged again'
-    $fr = Read-Written "$($f.Module)/fr-CA.restext"
+    $fr = Read-Written "$($f.Module)/fr.restext"
     AssertEqual 'Poursuivre' $fr.Hall_003.Value 'the latest attempt ships'
     AssertEqual 'Quitter' $fr.Shared_Close.Value 'a revision that passes ships'
     AssertEqual 'official, revised' $fr.Shared_Close.Origin 'revised official'
-    $report = Get-Content "$($f.Module)/.source/_translate-report.fr-CA.md" -Raw
+    $report = Get-Content "$($f.Module)/.source/_translate-report.fr.md" -Raw
     Assert ($report.IndexOf('### `Hall_003`: No translation, unresolved') -lt $report.IndexOf('### `Shared_Close`: Official, revised')) 'unresolved strings come first'
     Assert ($report.IndexOf('### `Shared_Close`') -lt $report.IndexOf('## Passed with wording unchanged')) 'changed strings come before passed ones'
     Assert ($report -match '\| No translation \| 2 \| 1 \| 0 \| 1 \| 0 \| 0 \|') 'bucket counts'
@@ -237,43 +237,43 @@ Test 'a fix that breaks a placeholder falls back to the last clean attempt or th
             Hall_001 = @{ verdict = 'fail: integrity'; reason = 'test'; fix = 'Bienvenue {x}!' }
         } }
     Invoke-Runner $f $s
-    $fr = Read-Written "$($f.Module)/fr-CA.restext"
+    $fr = Read-Written "$($f.Module)/fr.restext"
     AssertEqual 'Gagnez **3 PV** et un {icon:creepy_icon}. Continuer' $fr.Hall_002.Value 'no clean attempt: the draft input is kept'
     AssertEqual 'draft' $fr.Hall_002.Origin 'and stays a draft'
-    AssertEqual 'Bienvenue dans la salle!' $fr.Hall_001.Value 'the clean first attempt ships'
+    AssertEqual "Bienvenue dans la salle$NarrowNbsp!" $fr.Hall_001.Value 'the clean first attempt ships'
     AssertEqual 'official' $fr.Hall_001.Origin 'unchanged official'
 }
 
 Test 'a prior draft makes a missing string <origin>, revised' {
     $f = New-Fixture
-    '{ "origin": "unity", "description": "the Unity app''s French", "strings": { "Setup_Title": "Le village" } }' | Set-Content "$($f.Module)/.source/drafts.fr-CA.json" -Encoding utf8
+    '{ "origin": "unity", "description": "the Unity app''s French", "strings": { "Setup_Title": "Le village" } }' | Set-Content "$($f.Module)/.source/drafts.fr.json" -Encoding utf8
     Invoke-Runner $f $goodForward
     $forward = @(Get-Calls $f | Where-Object { $_.stage -eq 'forward' -and $_.keys -contains 'Setup_Title' })[0]
     Assert ($forward.prompt.Contains('"priorDraft": "Le village"')) 'the forward agent gets the prior draft'
     Assert ($forward.prompt.Contains("source (the Unity app's French)")) 'and where it comes from'
-    AssertEqual 'unity, revised' (Read-Written "$($f.Module)/fr-CA.overrides.restext").Setup_Title.Origin 'origin'
+    AssertEqual 'unity, revised' (Read-Written "$($f.Module)/fr.overrides.restext").Setup_Title.Origin 'origin'
 }
 
 Test 'a translation without origin comments is verified as an existing one and mined for terms' {
     $f = New-Fixture
-    Set-Content "$($f.Module)/fr-CA.restext" -Encoding utf8 -Value "Hall_001=Bienvenue dans la salle !`nShared_Close=Fermer"
-    Remove-Item "$($f.Module)/.source/terms.fr-CA.yaml"
+    Set-Content "$($f.Module)/fr.restext" -Encoding utf8 -Value "Hall_001=Bienvenue dans la salle !`nShared_Close=Fermer"
+    Remove-Item "$($f.Module)/.source/terms.fr.yaml"
     Invoke-Runner $f ($goodForward + @{ 'mine-terms' = @{ '*' = @(@{ en = 'Hall'; translation = 'salle'; note = '' }) } })
     $mine = @(Get-Calls $f | Where-Object stage -eq 'mine-terms')
     AssertEqual 1 $mine.Count 'the existing pairs are mined'
     Assert ($mine[0].prompt.Contains('"translation": "Bienvenue dans la salle !"')) 'with their text'
     $judge = @(Get-Calls $f | Where-Object { $_.stage -eq 'judge' -and $_.keys -contains 'Hall_001' })[0]
     Assert ($judge.prompt -match '"status": "existing"') 'the judge treats it as an existing translation'
-    $tr = Read-Written "$($f.Module)/fr-CA.restext"
-    AssertEqual 'Bienvenue dans la salle!' $tr.Hall_001.Value 'verified string'
+    $tr = Read-Written "$($f.Module)/fr.restext"
+    AssertEqual "Bienvenue dans la salle$NarrowNbsp!" $tr.Hall_001.Value 'verified string'
     AssertEqual '' "$($tr.Hall_001.Origin)" 'no origin is invented'
     AssertEqual 'agent' $tr.Hall_003.Origin 'a new string is agent'
-    Assert ((Get-Content "$($f.Module)/.source/_translate-report.fr-CA.md" -Raw).Contains('### `Hall_001`: Existing, pass')) 'report label'
+    Assert ((Get-Content "$($f.Module)/.source/_translate-report.fr.md" -Raw).Contains('### `Hall_001`: Existing, pass')) 'report label'
 }
 
 Test 'the scenario term list is mined once and the run can stop to review it' {
     $f = New-Fixture
-    Remove-Item "$($f.Module)/.source/terms.fr-CA.yaml"
+    Remove-Item "$($f.Module)/.source/terms.fr.yaml"
     $s = @{ 'mine-terms' = @{ '*' = @(
                 @{ en = 'Great Hall'; translation = 'Grande salle'; note = '' },
                 @{ en = 'Great Hall'; translation = 'grand hall'; note = '' },
@@ -281,7 +281,7 @@ Test 'the scenario term list is mined once and the run can stop to review it' {
                 @{ en = 'Round'; translation = 'manche'; note = 'already shared' },
                 @{ en = 'Masterworks'; translation = "Chefs-d'œuvre"; note = 'a shared pattern covers it' }) } }
     Invoke-Runner $f $s @{ StopAfter = 'terms' }
-    $yaml = Get-Content "$($f.Module)/.source/terms.fr-CA.yaml" -Raw
+    $yaml = Get-Content "$($f.Module)/.source/terms.fr.yaml" -Raw
     Assert ($yaml.Contains("translation: 'Grande salle'")) 'the most frequent translation wins'
     Assert ($yaml.Contains('also seen: grand hall')) 'variants are noted'
     Assert (-not $yaml.Contains("'Round'")) 'shared terms are skipped'
@@ -305,7 +305,7 @@ Test 'the app resx is verified and missing keys are added' {
   <data name="Help_Title" xml:space="preserve"><value>How to play</value></data>
 </root>
 '@
-    Set-Content (Join-Path $root 'AppStrings.fr-CA.resx') -Encoding utf8 -Value @'
+    Set-Content (Join-Path $root 'AppStrings.fr.resx') -Encoding utf8 -Value @'
 <?xml version="1.0" encoding="utf-8"?>
 <root>
   <data name="MainMenu_Play" xml:space="preserve"><value>Jouer</value></data>
@@ -315,9 +315,9 @@ Test 'the app resx is verified and missing keys are added' {
     $f = [pscustomobject]@{ Root = $root; Work = "$root/work"; Log = "$root/agent-log"; Script = "$root/script.json" }
     @{ forward = @{ Help_Title = @{ translation = 'Comment jouer' } } } | ConvertTo-Json -Depth 5 | Set-Content $f.Script -Encoding utf8
     $env:TV_FAKE_SCRIPT = $f.Script; $env:TV_FAKE_LOG = $f.Log
-    & $runner -Resx $enResx -Locale fr-CA -WorkDir $f.Work -CodeRepoPath $CodeRepoPath -NoBuild -Agent pwsh, -NoProfile, -File, $fake | Out-Null
-    $text = Get-Content (Join-Path $root 'AppStrings.fr-CA.resx') -Raw
-    Assert ($text.Contains('<value>&lt;b&gt;Aide&lt;/b&gt; pour {0}?</value>')) "typography normalized and markup kept:`n$text"
+    & $runner -Resx $enResx -Locale fr -WorkDir $f.Work -CodeRepoPath $CodeRepoPath -NoBuild -Agent pwsh, -NoProfile, -File, $fake | Out-Null
+    $text = Get-Content (Join-Path $root 'AppStrings.fr.resx') -Raw
+    Assert ($text.Contains("<value>&lt;b&gt;Aide&lt;/b&gt; pour {0}${NarrowNbsp}?</value>")) "typography normalized and markup kept:`n$text"
     Assert ($text.Contains('<data name="Help_Title" xml:space="preserve"><value>Comment jouer</value></data>')) 'missing key added'
     Assert (-not $text.Contains('# origin')) 'no origin comments in resx'
     AssertEqual 'forward' (@(Get-Calls $f)[0].stage) 'forward runs for the missing key'

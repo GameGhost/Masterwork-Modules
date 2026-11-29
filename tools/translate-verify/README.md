@@ -57,9 +57,9 @@ missing, so the app falls back to English. Fix such strings by hand and run agai
 A scenario. Mine its term list first and review it, since every later stage uses it:
 
 ```powershell
-./tools/translate-verify/translate-verify.ps1 -Module a-time-of-war -Locale fr-CA -StopAfter terms
-# review and commit a-time-of-war/.source/terms.fr-CA.yaml, then:
-./tools/translate-verify/translate-verify.ps1 -Module a-time-of-war -Locale fr-CA
+./tools/translate-verify/translate-verify.ps1 -Module a-time-of-war -Locale fr -StopAfter terms
+# review and commit a-time-of-war/.source/terms.fr.yaml, then:
+./tools/translate-verify/translate-verify.ps1 -Module a-time-of-war -Locale fr
 ```
 
 The term list is mined from strings a person translated: `official`, or with no origin comment.
@@ -68,7 +68,7 @@ With no starting translation there is nothing to mine, and the file is written e
 The app's interface strings:
 
 ```powershell
-./tools/translate-verify/translate-verify.ps1 -Resx <Masterwork>/src/Masterwork.App.Shared/Resources/AppStrings.resx -Locale fr-CA
+./tools/translate-verify/translate-verify.ps1 -Resx <Masterwork>/src/Masterwork.App.Shared/Resources/AppStrings.resx -Locale fr
 ```
 
 | Option | Effect |
@@ -144,7 +144,7 @@ results, any revision and the translator's notes.
 Two layers, both used by the forward agent, the judge and the checks, and reversed for the
 back-translator:
 
-- `terms.<locale>.yaml` (here): the shared game terms for one language. For fr-CA the official
+- `terms.<locale>.yaml` (here): the shared game terms for one language. For French the official
   rulebook, *Le Secret de mon père* (Origames), comes first, then the Cradle French, then the
   Unity French.
 - `<module>/.source/terms.<locale>.yaml`: the scenario's own names, mined from its existing
@@ -161,13 +161,13 @@ agent fields itself.
 The prompts, the runner and the checks are language-neutral. A language needs two files here:
 
 - `terms.<locale>.yaml`: the game's terms, from the publisher's edition in that language if there
-  is one. Start from `terms.fr-CA.yaml`'s English column.
+  is one. Start from `terms.fr.yaml`'s English column.
 - `style.<locale>.md`: register (how narration, instructions to players and buttons are written)
-  and typography. It goes into the forward and judge prompts as is. `style.fr-CA.md` is the
+  and typography. It goes into the forward and judge prompts as is. `style.fr.md` is the
   example.
 
 `checktranslation` checks any locale with neutral defaults, but normalizes typography only for a
-locale with its own rules (fr-CA today; `TranslationLocale` in Masterwork, see
+locale with its own rules (fr today; `TranslationLocale` in Masterwork, see
 `docs/translation-checks.md` there). The language name in the prompts comes from the locale.
 
 ## Tests

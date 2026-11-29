@@ -19,7 +19,7 @@
 .PARAMETER Resx
     The app's English AppStrings.resx. The translation is AppStrings.<Locale>.resx beside it.
 .PARAMETER Locale
-    Target locale, such as fr-CA. Needs terms.<Locale>.yaml and style.<Locale>.md beside this script.
+    Target locale, such as fr. Needs terms.<Locale>.yaml and style.<Locale>.md beside this script.
 .PARAMETER WorkDir
     Stage outputs. Default: .translate-verify/<module or app>/<Locale> at the repo root (gitignored).
 .PARAMETER Report
@@ -44,16 +44,16 @@
     terms: stop once the scenario term list is written, to review it. forward: stop after the drafts.
 
 .EXAMPLE
-    ./tools/translate-verify/translate-verify.ps1 -Module a-time-of-war -Locale fr-CA -StopAfter terms
-    Mines A Time of War's term list into a-time-of-war/.source/terms.fr-CA.yaml for review.
+    ./tools/translate-verify/translate-verify.ps1 -Module a-time-of-war -Locale fr -StopAfter terms
+    Mines A Time of War's term list into a-time-of-war/.source/terms.fr.yaml for review.
 
 .EXAMPLE
-    ./tools/translate-verify/translate-verify.ps1 -Module a-time-of-war -Locale fr-CA
+    ./tools/translate-verify/translate-verify.ps1 -Module a-time-of-war -Locale fr
     The whole pass. Run it again after an interruption to resume.
 
 .EXAMPLE
-    ./tools/translate-verify/translate-verify.ps1 -Resx ../Masterwork/src/Masterwork.App.Shared/Resources/AppStrings.resx -Locale fr-CA
-    Verifies AppStrings.fr-CA.resx and adds its missing strings.
+    ./tools/translate-verify/translate-verify.ps1 -Resx ../Masterwork/src/Masterwork.App.Shared/Resources/AppStrings.resx -Locale fr
+    Verifies AppStrings.fr.resx and adds its missing strings.
 #>
 #Requires -Version 7.2
 [CmdletBinding(DefaultParameterSetName = 'Module')]
