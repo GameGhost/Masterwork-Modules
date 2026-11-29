@@ -293,6 +293,41 @@ Test 'the scenario term list is mined once and the run can stop to review it' {
     Assert (@(Get-Calls $f | Where-Object stage -eq 'judge')[0].prompt.Contains('| Great Hall | Grande salle |')) 'mined terms reach the judge'
 }
 
+Test 'a module with no .source folder gets one for its term list and report' {
+    $f = New-Fixture
+    Remove-Item "$($f.Module)/.source" -Recurse
+    Invoke-Runner $f $goodForward
+    Assert (Test-Path "$($f.Module)/.source/terms.fr.yaml") 'the term list is written'
+    Assert (Test-Path "$($f.Module)/.source/_translate-report.fr.md") 'the report is written'
+    AssertEqual 'agent' (Read-Written "$($f.Module)/fr.restext").Hall_003.Origin 'the run finishes'
+}
+
+Test 'an id that only starts with Example is a played passage, one ending in Example a dev note' {
+    $f = New-Fixture
+    Add-Content "$($f.Module)/en-US.restext" -Encoding utf8 -Value "Menu_Title=Showcase`nHubNote_Text=Draft hub."
+    Set-Content "$($f.Module)/passages/00003-Example_Entry.mws.yaml" -Encoding utf8 -Value "format: 'mws/0.6'`npassage_id: 'Example_Entry'`ntitle: 'restext://Menu_Title'`nnodes: []"
+    Set-Content "$($f.Module)/passages/00004-HUBExample.mws.yaml" -Encoding utf8 -Value "format: 'mws/0.6'`npassage_id: 'HUBExample'`ntitle: 'restext://HubNote_Text'`nnodes: []"
+    $s = $goodForward.Clone(); $s.forward = $goodForward.forward + @{ Menu_Title = @{ translation = 'Vitrine' } }
+    Invoke-Runner $f $s
+    $fr = Read-Written "$($f.Module)/fr.restext"
+    AssertEqual 'Vitrine' $fr.Menu_Title.Value 'Example_Entry is translated'
+    Assert (-not $fr.ContainsKey('HubNote_Text')) 'HUBExample stays a dev note'
+}
+
+Test 'a localized-list manifest title names the scenario by its English entry' {
+    $f = New-Fixture
+    Set-Content "$($f.Module)/manifest.yaml" -Encoding utf8 -Value @'
+type: 'module'
+title:
+  - fr: 'Le Petit Manoir'
+  - en-US: 'The Little Manor''s Hall'
+description: 'A test.'
+'@
+    Invoke-Runner $f $goodForward
+    $forward = @(Get-Calls $f | Where-Object stage -eq 'forward')[0]
+    Assert ($forward.prompt.Contains("of the scenario *The Little Manor's Hall*")) "the prompt names the scenario:`n$($forward.prompt.Substring(0, 300))"
+}
+
 Test 'the app resx is verified and missing keys are added' {
     $root = Join-Path ([IO.Path]::GetTempPath()) "tv-test-$([guid]::NewGuid().ToString('N').Substring(0, 8))"
     New-Item -ItemType Directory -Force $root | Out-Null

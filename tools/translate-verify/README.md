@@ -103,6 +103,23 @@ nothing.
 A revised draft gets the origin `<origin>, revised`. The format spec lists the origins the app
 knows (`docs/mws-format-latest.md` §3 in Masterwork); use one of those.
 
+### Strings outside restext
+
+A manifest's display metadata (`title`, `description`, `info.playtime`, voice track names) and a
+label a stylesheet draws with `content:` aren't restext, but they are verified the same way. Write
+them into an `en-US.restext` in a scratch folder under `.translate-verify/` (gitignored), with a
+`manifest.yaml` giving just the package's `title`, and run the runner on that folder with `-Report`
+pointing beside the package:
+
+```powershell
+./tools/translate-verify/translate-verify.ps1 -Module .translate-verify/_staging/mwf-common-assets -Locale fr -Report mwf-common-assets/.source/_translate-report.fr.md
+```
+
+Name each key for where the string appears (`Manifest_Title`, `SetupPopup_HeaderLabel`), since
+the agents see keys, not comments. Then copy each verified string into its manifest as a localized
+list entry with an `# origin:` YAML comment, or into the stylesheet as a `:lang(<locale>)`
+override. The report lists every string's English, so it is all a rerun needs.
+
 ### Stopping and resuming
 
 Each agent answer is saved under the work directory with a hash of its exact request. Run the same

@@ -118,8 +118,23 @@ function Format-ResxFile([Collections.IDictionary]$Values) {
 
 # Same rule as Masterwork.Extractor reconcile: authoring notes left in the Cradle scripts.
 function Test-DevNotePassage([string]$Id, [string[]]$Tags) {
-    $Id -match '(?i)note|example' -or ($Id -replace ' ', '') -match '(?i)^VariableList' -or
+    # "example" only at the end (HUBExample, FOTU-HUBexamples): the template's Example_Entry is played.
+    $Id -match '(?i)note|examples?$' -or ($Id -replace ' ', '') -match '(?i)^VariableList' -or
     $Id -cin 'Extra Code', 'DECREESLIST', 'OUTDATEDFirstPara', 'FixIt' -or ($Tags | Where-Object { $_ -ieq 'NOTE' })
+}
+
+# A manifest's title: a plain string, or a localized list's en-US entry (else its first). $null if absent.
+function Get-ManifestTitle([string]$ManifestText) {
+    $scalar = "(?:'(?<q>(?:[^']|'')*)'|`"(?<d>[^`"]*)`"|(?<p>\S.*?))[ \t]*\r?$"
+    $unquote = { param($m) if ($m.Groups['q'].Success) { $m.Groups['q'].Value -replace "''", "'" } elseif ($m.Groups['d'].Success) { $m.Groups['d'].Value } else { $m.Groups['p'].Value } }
+    $plain = [regex]::Match($ManifestText, "(?m)^title:[ \t]*$scalar")
+    if ($plain.Success) { return (& $unquote $plain) }
+    $block = [regex]::Match($ManifestText, "(?m)^title:[ \t]*\r?\n((?:[ \t]*-[^\r\n]*(?:\r?\n|$))+)")
+    if (-not $block.Success) { return $null }
+    $items = @([regex]::Matches($block.Groups[1].Value, "(?m)^[ \t]*-[ \t]*(?<locale>[A-Za-z0-9-]+):[ \t]*$scalar") |
+        ForEach-Object { @{ Locale = $_.Groups['locale'].Value; Text = (& $unquote $_) } })
+    if (-not $items) { return $null }
+    (@($items | Where-Object { $_.Locale -eq 'en-US' }) + $items)[0].Text
 }
 
 # Passages in load order: passages/ by file name, then passages-override/ (same id replaces in place).
