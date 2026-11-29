@@ -21,8 +21,8 @@ Canonical module building now happens entirely within this repo, including holdi
 own copy of the Cradle source it's extracted from (`.source/`, see Module Layout below).
 
 **All four modules are here and fully modularized** — the three official scenarios (each with its
-own `.source/` Cradle copy) plus `my-fathers-work-template` (fully hand-authored, no `.source/` at
-all). Layout at the repo root:
+own `.source/` Cradle copy) plus `my-fathers-work-template` (fully hand-authored, no Cradle
+source; its `.source/` holds only translation reports). Layout at the repo root:
 
 ```
 Masterwork-Modules/
