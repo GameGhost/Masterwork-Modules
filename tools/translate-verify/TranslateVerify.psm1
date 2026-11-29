@@ -116,9 +116,10 @@ function Format-ResxFile([Collections.IDictionary]$Values) {
 
 #region Scope: which strings a run covers
 
-# Same rule as Masterwork.Extractor reconcile: authoring notes left in the Cradle scripts.
+# Authoring notes left in the Cradle scripts. Masterwork.Extractor reconcile's rule, except that
+# "example" counts only at the end (HUBExample, FOTU-HUBexamples), so the template's played
+# Example_Entry is in scope; both rules pick the same scenario passages.
 function Test-DevNotePassage([string]$Id, [string[]]$Tags) {
-    # "example" only at the end (HUBExample, FOTU-HUBexamples): the template's Example_Entry is played.
     $Id -match '(?i)note|examples?$' -or ($Id -replace ' ', '') -match '(?i)^VariableList' -or
     $Id -cin 'Extra Code', 'DECREESLIST', 'OUTDATEDFirstPara', 'FixIt' -or ($Tags | Where-Object { $_ -ieq 'NOTE' })
 }

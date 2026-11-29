@@ -22,7 +22,7 @@ own copy of the Cradle source it's extracted from (`.source/`, see Module Layout
 
 **All four modules are here and fully modularized** — the three official scenarios (each with its
 own `.source/` Cradle copy) plus `my-fathers-work-template` (fully hand-authored, no Cradle
-source; its `.source/` holds only translation reports). Layout at the repo root:
+source; its `.source/` holds only translation output: term list and reports). Layout at the repo root:
 
 ```
 Masterwork-Modules/
@@ -78,7 +78,7 @@ Each module directory (e.g. `cost-of-disease/`) follows the same shape:
 | `{locale}.restext`, `{locale}.overrides.restext` | translate-verify-owned | Translated strings, each with a `# origin:` comment. Started by `Masterwork.Extractor reconcile` (official French) or by hand (a community translation), then rewritten wholesale by `tools/translate-verify` (see Translation below) |
 | `.source/terms.{locale}.yaml` | generated, then hand-reviewed | The scenario's own term list, mined once by `tools/translate-verify` from its existing translation |
 | `.source/drafts.{locale}.json` | hand-maintained (optional) | Earlier translations from another source (the Unity app's French, say), with their origin; revised for strings the locale file lacks |
-| `.source/_reconcile-report.{locale}.md`, `.source/_translate-report.{locale}.md` | generated | Reconciliation and translate-verify reports |
+| `.source/_reconcile-report.{locale}.md`, `.source/_translate-report.{locale}.md` | generated | Reconciliation and translate-verify reports. A package's strings outside restext (manifest metadata, stylesheet labels) have their own report: `_translate-report.{locale}.manifest.md` beside a restext report, else `_translate-report.{locale}.md`. An asset pack keeps its report in `.source/` too |
 | `logic-lint.allowlist.yaml` | hand-maintained (optional) | Exemptions for the packer's compare-by-key lint (`docs/mws-format-latest.md`, "Comparing by key", in the code repo): literals in logic that equal a restext value without comparing displayed text, such as passage ids. One trailing `#` comment per entry gives its reason. Never packaged |
 | `.source/*.cs` | extraction input | The canonical Cradle complete-class C# source this module is extracted from — from RGS's community-resources release, see Licensing above and `NOTICE.md` |
 | `.source/en-US.common.restext` | hand-maintained | Curated `Key=Value` file giving *stable* names to strings that would otherwise get an auto-renumbered `Common_NNN` id (fed to `--common-restext`). Any override passage referencing a Common string should use one of these curated names. Lives in `.source/` because, like the Cradle source itself, it's an extraction *input*, not output — but unlike the `.cs` file it's hand-maintained, original content |

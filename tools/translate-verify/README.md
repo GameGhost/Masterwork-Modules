@@ -115,6 +115,7 @@ pointing beside the package:
 ./tools/translate-verify/translate-verify.ps1 -Module .translate-verify/_staging/mwf-common-assets -Locale fr -Report mwf-common-assets/.source/_translate-report.fr.md
 ```
 
+For a module whose restext already has a report, name this one `_translate-report.<locale>.manifest.md`.
 Name each key for where the string appears (`Manifest_Title`, `SetupPopup_HeaderLabel`), since
 the agents see keys, not comments. Then copy each verified string into its manifest as a localized
 list entry with an `# origin:` YAML comment, or into the stylesheet as a `:lang(<locale>)`
