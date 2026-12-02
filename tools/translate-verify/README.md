@@ -83,6 +83,7 @@ The app's interface strings:
 | `-CodeRepoPath`, `-NoBuild` | The Masterwork checkout; skip rebuilding the packer. |
 | `-Agent` | The agent command and leading arguments, instead of `claude`. |
 | `-TimeoutMinutes` | How long one agent call may run before it's stopped and retried. Default 20. |
+| `-WaitForReset` | At a usage limit, wait for the reset and carry on instead of stopping (below). It can hold the shell for hours. |
 
 A full scenario is about three calls per passage, around a thousand for an official scenario.
 
@@ -127,6 +128,18 @@ Each agent answer is saved under the work directory with a hash of its exact req
 command again and finished calls are skipped, so an interrupted or failed run picks up where it
 stopped. A call whose input changed (an edited string or term, a new forward draft) runs again, and
 only that one: an unchanged translation keeps its back-translation.
+
+A failed call is retried once, then left with a `.err` file beside its answer's place. A usage
+limit is different: when a call hits one, no further call starts, each call that hit it gets one
+line in the output, and the run stops with the agent's message, which names the reset time. Calls
+that finished are kept, and a call that hit the limit doesn't count as a try. Run the same command
+again after the reset.
+
+With `-WaitForReset` the run waits instead. It sleeps until a minute after the reset the message
+gives (`resets 11:50pm (America/Edmonton)`, the next time that clock shows it), or 30 minutes when
+the message gives no time it can read, such as a date. Then it tries one call alone: if it hits the
+limit again it waits again, as often as it takes, and otherwise it carries on at full `-Parallel`. A
+probe that fails for another reason counts as that call's try, like any failure.
 
 The locale file and report are written only at the end. Running again after a finished run
 verifies the written file afresh: every string is then in the verify bucket.

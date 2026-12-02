@@ -371,12 +371,40 @@ function Get-TextHash([string]$Text) {
     [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($script:Utf8.GetBytes($Text))).Substring(0, 16)
 }
 
+# When a usage limit resets, from the agent's message ("… resets 11:50pm (America/Edmonton)"): the
+# next time after $Now that the clock in that zone shows that time. $null if the message has no
+# time of day in a known zone (a weekly limit may give a date).
+function Get-UsageLimitReset([string]$Message, [DateTimeOffset]$Now) {
+    $m = [regex]::Match($Message, '(?i)\bresets\s+(?<h>\d{1,2})(?::(?<min>\d{2}))?\s*(?<ampm>[ap]m)?\s*\((?<zone>[^()]+)\)')
+    if (-not $m.Success) { return $null }
+    try { $zone = [TimeZoneInfo]::FindSystemTimeZoneById($m.Groups['zone'].Value.Trim()) }
+    catch { return $null }
+    $hour = [int]$m.Groups['h'].Value
+    $minute = if ($m.Groups['min'].Success) { [int]$m.Groups['min'].Value } else { 0 }
+    if ($m.Groups['ampm'].Success) {
+        if ($hour -lt 1 -or $hour -gt 12) { return $null }
+        $hour = $hour % 12 + $(if ($m.Groups['ampm'].Value -ieq 'pm') { 12 } else { 0 })
+    }
+    if ($hour -gt 23 -or $minute -gt 59) { return $null }
+    $today = [TimeZoneInfo]::ConvertTime($Now, $zone).Date
+    foreach ($day in 0, 1) {
+        $wall = $today.AddDays($day).AddHours($hour).AddMinutes($minute)
+        $at = [DateTimeOffset]::new($wall, $zone.GetUtcOffset($wall))
+        if ($at -gt $Now) { return $at }
+    }
+}
+
 # Runs one headless agent call per job and stores each answer in its OutFile with a hash of the
 # exact request. A job whose stored hash matches is skipped, so an interrupted run resumes, and a
 # changed input (an edited string, a new term) reruns only what it affects.
+# At a usage limit no further call starts and the run stops, unless -WaitForReset: then it sleeps
+# until the reset, probes with one call, and resumes. A limited call doesn't use an attempt.
 # Job: @{ Stage; Name; Prompt; System; Schema; OutFile; ExpectedKeys (or $null) }
 function Invoke-AgentJobs {
-    param($Jobs, [string[]]$Agent, [string]$Model, [int]$Parallel, [int]$TimeoutMinutes, [string]$Cwd, [int]$Attempts = 2)
+    param($Jobs, [string[]]$Agent, [string]$Model, [int]$Parallel, [int]$TimeoutMinutes, [string]$Cwd, [int]$Attempts = 2,
+        [switch]$WaitForReset,
+        [scriptblock]$Sleep = { param([TimeSpan]$For) Start-Sleep -Milliseconds ([int][Math]::Ceiling($For.TotalMilliseconds)) },
+        [scriptblock]$Clock = { [DateTimeOffset]::Now })
     $results = @{}
     $pending = [Collections.Generic.List[hashtable]]::new()
     foreach ($job in $Jobs) {
@@ -385,14 +413,28 @@ function Invoke-AgentJobs {
             $stored = [IO.File]::ReadAllText($job.OutFile) | ConvertFrom-Json -AsHashtable
             if ($stored.hash -eq $job.Hash) { $results[$job.OutFile] = $stored; continue }
         }
+        $job.Tries = 0
         $pending.Add($job)
     }
     if ($pending.Count) { Write-Host "  $($pending.Count) agent call(s), $($Jobs.Count - $pending.Count) already done" }
 
-    for ($attempt = 1; $attempt -le $Attempts -and $pending.Count; $attempt++) {
-        New-Item -ItemType Directory -Force -Path ($pending | ForEach-Object { Split-Path $_.OutFile }) | Out-Null
-        $pending | ForEach-Object -ThrottleLimit ([Math]::Max(1, $Parallel)) -Parallel {
+    # Shared with the workers. limitMessages: OutFile -> the agent's message, for each call that hit a
+    # usage limit; once it has an entry no further call starts. started: the jobs a worker took up.
+    $limitMessages = [Collections.Concurrent.ConcurrentDictionary[string, string]]::new()
+    $started = [Collections.Concurrent.ConcurrentDictionary[string, bool]]::new()
+    $gaveUp = [Collections.Generic.List[hashtable]]::new()
+    $probing = $false
+    while ($pending.Count) {
+        $batch = @(if ($probing) { $pending[0] } else { $pending })
+        $started.Clear()
+        New-Item -ItemType Directory -Force -Path ($batch | ForEach-Object { Split-Path $_.OutFile }) | Out-Null
+        $batch | ForEach-Object -ThrottleLimit ([Math]::Max(1, $Parallel)) -Parallel {
             $job = $_
+            $limitMessages = $using:limitMessages; $started = $using:started
+            if ($limitMessages.Count) { return }
+            $started[$job.OutFile] = $true
+            $raw = "$($job.OutFile).raw"; $err = "$($job.OutFile).err"
+            Remove-Item -LiteralPath $raw, $err -ErrorAction SilentlyContinue
             $agent = $using:Agent
             $psi = [Diagnostics.ProcessStartInfo]::new($agent[0])
             foreach ($a in @($agent | Select-Object -Skip 1) + @('-p', '--output-format', 'json', '--tools', '', '--no-session-persistence',
@@ -403,25 +445,35 @@ function Invoke-AgentJobs {
             $utf8 = [Text.UTF8Encoding]::new($false)
             $psi.StandardInputEncoding = $utf8; $psi.StandardOutputEncoding = $utf8; $psi.StandardErrorEncoding = $utf8
             $psi.WorkingDirectory = $using:Cwd
-            $raw = "$($job.OutFile).raw"; $err = "$($job.OutFile).err"
-            Remove-Item -LiteralPath $raw, $err -ErrorAction SilentlyContinue
             try {
                 $p = [Diagnostics.Process]::Start($psi)
                 $out = $p.StandardOutput.ReadToEndAsync(); $se = $p.StandardError.ReadToEndAsync()
                 $p.StandardInput.Write($job.Prompt); $p.StandardInput.Close()
                 if (-not $p.WaitForExit([int]($using:TimeoutMinutes) * 60000)) { $p.Kill($true); throw "timed out after $($using:TimeoutMinutes) min" }
                 $p.WaitForExit()
+                $answer = try { $out.Result | ConvertFrom-Json -AsHashtable } catch { $null }
+                if ($answer -is [hashtable] -and $answer['api_error'] -eq 'usage_limit_reached') {
+                    $limitMessages[$job.OutFile] = "$($answer['result'])"
+                    return
+                }
                 if ($p.ExitCode -ne 0) { throw "exit code $($p.ExitCode): $($se.Result) $($out.Result)" }
                 [IO.File]::WriteAllText($raw, $out.Result, $utf8)
             }
             catch { [IO.File]::WriteAllText($err, "$_", $utf8) }
         }
 
-        $failed = [Collections.Generic.List[hashtable]]::new()
-        foreach ($job in $pending) {
-            $raw = "$($job.OutFile).raw"
+        $next = [Collections.Generic.List[hashtable]]::new()
+        foreach ($job in $batch) {
+            $raw = "$($job.OutFile).raw"; $err = "$($job.OutFile).err"
+            if ($limitMessages.ContainsKey($job.OutFile)) {
+                Write-Host "  $($job.Stage) $($job.Name): usage limit reached"
+                $next.Add($job); continue
+            }
+            # Not started, because a call had already hit a usage limit.
+            if (-not $started.ContainsKey($job.OutFile)) { $next.Add($job); continue }
+            $job.Tries++
             try {
-                if (-not (Test-Path -LiteralPath $raw)) { throw (Get-Content -LiteralPath "$($job.OutFile).err" -Raw -ErrorAction SilentlyContinue) }
+                if (-not (Test-Path -LiteralPath $raw)) { throw ((Get-Content -LiteralPath $err -Raw -ErrorAction SilentlyContinue) ?? 'the call ended without an answer') }
                 $r = [IO.File]::ReadAllText($raw) | ConvertFrom-Json -AsHashtable
                 if ($r['is_error']) { throw "agent error: $($r['result'])" }
                 if ($null -eq $r['structured_output'] -or $null -eq $r['structured_output']['items']) { throw 'no structured output in the answer' }
@@ -439,18 +491,45 @@ function Invoke-AgentJobs {
                 $results[$job.OutFile] = $stored | ConvertTo-Json -Depth 8 | ConvertFrom-Json -AsHashtable
             }
             catch {
-                [IO.File]::WriteAllText("$($job.OutFile).err", "$_", $script:Utf8)
+                [IO.File]::WriteAllText($err, "$_", $script:Utf8)
                 Remove-Item -LiteralPath $raw -ErrorAction SilentlyContinue
-                if ($attempt -eq $Attempts) { Write-Warning "$($job.Stage) $($job.Name): $_" }
-                $failed.Add($job)
+                if ($job.Tries -ge $Attempts) { Write-Warning "$($job.Stage) $($job.Name): $_"; $gaveUp.Add($job) }
+                else { $next.Add($job) }
             }
         }
-        $pending = $failed
+        foreach ($job in @($pending | Select-Object -Skip $batch.Count)) { $next.Add($job) }
+        $pending = $next
+        $probing = $false
+
+        if ($limitMessages.Count) {
+            $message = @($limitMessages.Values)[0]
+            $limitMessages.Clear()
+            if (-not $WaitForReset) {
+                throw "Stopped at the usage limit: $message. $($pending.Count) call(s) of this stage not done; finished calls are kept. Rerun after the reset, or pass -WaitForReset."
+            }
+            Wait-UsageLimitReset $message $Clock $Sleep
+            $probing = $true
+        }
     }
-    if ($pending.Count) {
-        throw "$($pending.Count) agent call(s) failed; see the .err files under the work directory. Rerun to retry; finished calls are kept."
+    if ($gaveUp.Count) {
+        throw "$($gaveUp.Count) agent call(s) failed; see the .err files under the work directory. Rerun to retry; finished calls are kept."
     }
     $results
+}
+
+# Sleeps until a minute after the reset the limit message gives, or 30 minutes when it gives none.
+function Wait-UsageLimitReset([string]$Message, [scriptblock]$Clock, [scriptblock]$Sleep) {
+    $now = & $Clock
+    $reset = Get-UsageLimitReset $Message $now
+    if ($reset) {
+        $wait = $reset - $now + [TimeSpan]::FromMinutes(1)
+        Write-Host ('  Waiting for the usage limit to reset at {0:yyyy-MM-dd HH:mm zzz} ({1}h {2:d2}m), then trying one call.' -f $reset, [Math]::Floor($wait.TotalHours), $wait.Minutes)
+    }
+    else {
+        $wait = [TimeSpan]::FromMinutes(30)
+        Write-Host "  Waiting 30 minutes, then trying one call: no reset time in `"$Message`"."
+    }
+    & $Sleep $wait
 }
 
 #endregion

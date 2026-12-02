@@ -42,6 +42,10 @@
     How long one agent call may run before it is stopped and retried.
 .PARAMETER StopAfter
     terms: stop once the scenario term list is written, to review it. forward: stop after the drafts.
+.PARAMETER WaitForReset
+    At a usage limit, wait for the reset instead of stopping: sleep until the time the limit message
+    gives (30 minutes when it gives none), try one call, and resume when it succeeds. This can hold the
+    shell for hours.
 
 .EXAMPLE
     ./tools/translate-verify/translate-verify.ps1 -Module a-time-of-war -Locale fr -StopAfter terms
@@ -70,7 +74,11 @@ param(
     [string]$Model,
     [int]$Parallel = 4,
     [int]$TimeoutMinutes = 20,
-    [ValidateSet('terms', 'forward', 'all')][string]$StopAfter = 'all'
+    [ValidateSet('terms', 'forward', 'all')][string]$StopAfter = 'all',
+    [switch]$WaitForReset,
+    # For the tests: how to wait, given a [TimeSpan], and the current [DateTimeOffset].
+    [Parameter(DontShow)][scriptblock]$Sleep,
+    [Parameter(DontShow)][scriptblock]$Clock
 )
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version 3.0
@@ -140,7 +148,9 @@ if (-not $NoBuild) {
 }
 $checker = @('dotnet', 'run', '--project', $packer, '--no-build', '--')
 
-$agentParams = @{ Agent = $agentCmd; Model = $Model; Parallel = $Parallel; TimeoutMinutes = $TimeoutMinutes; Cwd = $agentCwd }
+$agentParams = @{ Agent = $agentCmd; Model = $Model; Parallel = $Parallel; TimeoutMinutes = $TimeoutMinutes; Cwd = $agentCwd; WaitForReset = $WaitForReset }
+if ($Sleep) { $agentParams.Sleep = $Sleep }
+if ($Clock) { $agentParams.Clock = $Clock }
 $allAnswers = [Collections.Generic.List[object]]::new()
 function Invoke-Stage([string]$Label, $Jobs) {
     if (-not @($Jobs).Count) { return @{} }
