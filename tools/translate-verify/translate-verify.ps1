@@ -3,9 +3,9 @@
     Translates and round-trip-verifies a scenario's restext, or the app's resx, into another language.
 
 .DESCRIPTION
-    Stages, each agent stage one headless `claude -p` call per passage (or per group of app strings):
-        terms     (scenario only, once) mine the scenario's own term list from its existing translation
-        forward   translate drafts and missing strings, a whole passage at a time
+    Stages, each agent stage one headless `claude -p` call per group of passages (or of app strings):
+        terms     (scenario only, once) mine the scenario terms from its existing translation
+        forward   translate drafts and missing strings, whole passages at a time
         checks    `Masterwork.ModulePacker checktranslation --fix`: typography, integrity, terms
         back      blind back-translation: the translation, its passage and the reversed term base only
         judge     English vs back-translation vs translation: a verdict and a minimal fix for each string
@@ -35,13 +35,19 @@
 .PARAMETER Agent
     The agent command and any leading arguments. Default: claude.
 .PARAMETER Model
-    Passed to the agent as --model. Default: the agent's own default.
+    Passed to the agent as --model, for every stage -StageModel doesn't name. Default: the agent's own default.
+.PARAMETER StageModel
+    A model per stage, keyed terms, forward, back or judge: @{ back = 'sonnet' }. The revision round
+    uses its first round's model.
+.PARAMETER GroupSize
+    The most strings one call sends, context included. Passages are grouped in order up to it, and
+    never split: a bigger passage goes alone.
 .PARAMETER Parallel
     Agent calls run at once.
 .PARAMETER TimeoutMinutes
     How long one agent call may run before it is stopped and retried.
 .PARAMETER StopAfter
-    terms: stop once the scenario term list is written, to review it. forward: stop after the drafts.
+    terms: stop once the scenario terms are written, to review them. forward: stop after the drafts.
 .PARAMETER WaitForReset
     At a usage limit, wait for the reset instead of stopping: sleep until the time the limit message
     gives (30 minutes when it gives none), try one call, and resume when it succeeds. This can hold the
@@ -54,7 +60,7 @@
 
 .EXAMPLE
     ./tools/translate-verify/translate-verify.ps1 -Module a-time-of-war -Locale fr -StopAfter terms
-    Mines A Time of War's term list into a-time-of-war/.source/terms.fr.yaml for review.
+    Mines A Time of War's scenario terms into a-time-of-war/.source/terms.fr.yaml for review.
 
 .EXAMPLE
     ./tools/translate-verify/translate-verify.ps1 -Module a-time-of-war -Locale fr
@@ -82,6 +88,8 @@ param(
     [ValidateSet('terms', 'forward', 'all')][string]$StopAfter = 'all',
     [switch]$WaitForReset,
     [switch]$DryRun,
+    [hashtable]$StageModel = @{},
+    [ValidateRange(1, [int]::MaxValue)][int]$GroupSize = 40,
     # For the tests: how to wait, given a [TimeSpan], and the current [DateTimeOffset].
     [Parameter(DontShow)][scriptblock]$Sleep,
     [Parameter(DontShow)][scriptblock]$Clock
@@ -96,6 +104,9 @@ $sharedTerms = Join-Path $PSScriptRoot "terms.$Locale.yaml"
 $styleFile = Join-Path $PSScriptRoot "style.$Locale.md"
 foreach ($f in $sharedTerms, $styleFile) { if (-not (Test-Path $f)) { throw "No $(Split-Path -Leaf $f) for $Locale beside this script." } }
 $language = [Globalization.CultureInfo]::GetCultureInfo($Locale).EnglishName
+foreach ($k in $StageModel.Keys) {
+    if ($k -notin 'terms', 'forward', 'back', 'judge') { throw "-StageModel: no stage '$k'. The stages are terms, forward, back and judge." }
+}
 
 # --- Scope -------------------------------------------------------------------------------------
 $draftSet = @{ Origin = $null; Description = ''; Strings = @{} }
@@ -191,21 +202,45 @@ function Complete-DryRun {
     }
     Write-Host "Keys per stage: $path"
 }
-function New-AgentJob([string]$Stage, [string]$Template, $Unit, [hashtable]$Values, $Expected, [string]$Dir = $Stage) {
-    @{ Stage = $Stage; Name = $Unit.Id; Prompt = (Format-Prompt (Join-Path $prompts $Template) $Values)
+function New-AgentJob([string]$Stage, [string]$Template, [string]$Id, [string]$Name, [hashtable]$Values, $Expected, [string]$Dir = $Stage, [string]$Salt) {
+    $modelStage = if ($Stage -eq 'mine-terms') { 'terms' } else { $Stage }
+    @{ Stage = $Stage; Name = $Name; Prompt = (Format-Prompt (Join-Path $prompts $Template) $Values)
         System = "You are one stage of a translation pipeline for a board game companion app. Follow the instructions in the message and answer only through the structured output."
         Schema = (Get-Schema $(if ($Stage -eq 'mine-terms') { 'mine' } else { $Stage }))
-        OutFile = (Join-Path $WorkDir "$Dir/$($Unit.Id).json"); ExpectedKeys = $Expected }
+        OutFile = (Join-Path $WorkDir "$Dir/$Id.json"); ExpectedKeys = $Expected
+        Model = $(if ($StageModel[$modelStage]) { "$($StageModel[$modelStage])" } else { $Model }); Salt = $Salt }
+}
+
+# A unit's share of one stage's work: the heading, the items it sends and the keys it asks for.
+function New-UnitWork($Unit, $Items, [string[]]$Todo) { @{ Unit = $Unit; Subject = (Get-Subject $Unit); Items = @($Items); Todo = $Todo } }
+
+# One job per group of units, filled in passage order up to -GroupSize items. Each call gets the
+# terms its strings use: by their English (source) or, for the back-translator, their translation (target).
+function New-GroupJobs([string]$Stage, [string]$Template, $Works, [hashtable]$Values, [ValidateSet('source', 'target')][string]$TermField, [string]$Dir = $Stage) {
+    foreach ($group in (Group-UnitWork $Works $GroupSize)) {
+        $v = $Values.Clone()
+        $v.PASSAGES = Format-PromptPassages $group
+        if ($TermField -eq 'source') {
+            $v.TERMS = Format-TermTable @(Select-Terms $layers @($group | ForEach-Object { $_.Items } | ForEach-Object { $_.en }) 'source' $scope.Kind) $language
+        }
+        else {
+            $v.REVERSED_TERMS = Format-TermTable @(Select-Terms $layers @($group | ForEach-Object { $_.Items } | ForEach-Object { $_.translation }) 'target' $scope.Kind) $language -Reversed
+        }
+        $id = $group[0].Unit.Id
+        $name = if ($group.Count -gt 1) { "$id (+$($group.Count - 1))" } else { $id }
+        New-AgentJob $Stage $Template $id $name $v @($group | ForEach-Object { $_.Todo }) $Dir "group size: $GroupSize"
+    }
 }
 
 # --- Term base ---------------------------------------------------------------------------------
-$layers = @(@{ Title = 'Game terms (shared)'; Base = (Read-TermBase $sharedTerms); Path = (Resolve-Path $sharedTerms).Path })
+$layers = @(@{ Title = 'Shared terms'; Base = (Read-TermBase $sharedTerms); Path = (Resolve-Path $sharedTerms).Path })
 if ($scenarioTerms -and -not (Test-Path $scenarioTerms)) {
     # Pairs a person translated: official, or an existing translation with no origin comments.
     $pairs = @($strings.Values | Where-Object { $_.Bucket -eq 'verify' -and $_.Origin -in 'official', $null } | ForEach-Object { [ordered]@{ key = $_.Key; en = $_.En; translation = $_.Input } })
     $n = 0
     $jobs = foreach ($chunk in @(Split-Chunks $pairs 150)) {
-        New-AgentJob 'mine-terms' 'mine-terms.md' @{ Id = 'chunk-{0:d3}' -f (++$n) } @{
+        $id = 'chunk-{0:d3}' -f (++$n)
+        New-AgentJob 'mine-terms' 'mine-terms.md' $id $id @{
             TITLE = $title; LANGUAGE = $language; LOCALE = $Locale; TERMS = (Format-TermTable $layers $language); STRINGS = (ConvertTo-PromptJson $chunk) } $null 'terms'
     }
     $mined = Invoke-Stage 'terms' $jobs
@@ -222,8 +257,7 @@ if ($scenarioTerms -and (Test-Path $scenarioTerms)) {
     $layers += @{ Title = "Scenario terms ($title)"; Base = (Read-TermBase $scenarioTerms); Path = (Resolve-Path $scenarioTerms).Path }
 }
 $termPaths = @($layers | ForEach-Object Path)
-$common = @{ LANGUAGE = $language; LOCALE = $Locale; STYLE = [IO.File]::ReadAllText($styleFile); TERMS = (Format-TermTable $layers $language)
-    FORBIDDEN = (Format-Forbidden $layers); REVERSED_TERMS = (Format-TermTable $layers $language -Reversed)
+$common = @{ LANGUAGE = $language; LOCALE = $Locale; STYLE = [IO.File]::ReadAllText($styleFile); FORBIDDEN = (Format-Forbidden $layers)
     DRAFT_SOURCE = $(if ($draftSet.Description) { " ($($draftSet.Description))" } else { '' }) }
 function Get-Subject($Unit) {
     if ($scope.Kind -eq 'resx') { "the $($Unit.Name) of the app's own interface" } else { "the passage ``$($Unit.Name)`` of the scenario *$title*" }
@@ -239,7 +273,7 @@ foreach ($rec in $strings.Values) {
 }
 
 # --- Forward -----------------------------------------------------------------------------------
-$jobs = foreach ($unit in $units) {
+$works = foreach ($unit in $units) {
     $todo = @($unit.Keys | Where-Object { $strings[$_].Bucket -in 'draft', 'gap' })
     if (-not $todo) { continue }
     $items = foreach ($k in $unit.Context) {
@@ -249,9 +283,9 @@ $jobs = foreach ($unit in $units) {
         if ($i.translate -and $rec.Passages.Count -gt 1) { $i.alsoUsedIn = @($rec.Passages | Select-Object -Skip 1) }
         $i
     }
-    New-AgentJob 'forward' 'forward.md' $unit (Merge-Values @{ SUBJECT = (Get-Subject $unit); STRINGS = (ConvertTo-PromptJson $items) }) $todo
+    New-UnitWork $unit $items $todo
 }
-$answers = Invoke-Stage 'forward' @($jobs)
+$answers = Invoke-Stage 'forward' @(New-GroupJobs 'forward' 'forward.md' @($works) (Merge-Values @{}) 'source')
 foreach ($a in $answers.Values) { foreach ($i in $a.items) { $strings[$i.key].Forward = $i.translation; $strings[$i.key].ForwardNote = $i.note } }
 if ($StopAfter -eq 'forward') { if ($DryRun) { Complete-DryRun }; return }
 
@@ -262,7 +296,7 @@ function Invoke-CheckRound([string]$Name, $Recs, [string]$Field) {
     Write-Host "Stage: checks ($Name)"
     $checks = Invoke-Checks -Name $Name -Kind $scope.Kind -Locale $Locale -Pairs $pairs -TermBases $termPaths -WorkDir $WorkDir -Checker $checker
     foreach ($p in $pairs) {
-        if (-not $checks.ContainsKey($p.Key)) { $checks[$p.Key] = @{ Text = $p.Text; Fixed = $false; Failures = @('missing: no candidate'); Flags = @() } }
+        if (-not $checks.ContainsKey($p.Key)) { $checks[$p.Key] = @{ Text = $p.Text; Fixed = $false; Fixes = @(); Failures = @('missing: no candidate'); Flags = @() } }
     }
     $checks
 }
@@ -272,19 +306,21 @@ foreach ($rec in $strings.Values) { $rec.Checks1 = $checks[$rec.Key]; $rec.Cand1
 
 # --- Back-translation and judge ----------------------------------------------------------------
 function Get-BackJobs([int]$Round, [string[]]$Keys) {
-    foreach ($unit in $units) {
+    $works = foreach ($unit in $units) {
         $todo = @($unit.Keys | Where-Object { $_ -cin $Keys -and $null -ne ($strings[$_].Cand2 ?? $strings[$_].Cand1) })
         if (-not $todo) { continue }
         $items = foreach ($k in $unit.Context) {
             $text = $strings[$k].Cand2 ?? $strings[$k].Cand1
             if ($null -ne $text) { [ordered]@{ key = $k; translation = $text; translate = ($k -cin $todo) } }
         }
-        $values = @{ SUBJECT = (Get-Subject $unit); REVERSED_TERMS = $common.REVERSED_TERMS; LANGUAGE = $language; ROUND = "<!-- round: $Round -->"; STRINGS = (ConvertTo-PromptJson $items) }
-        New-AgentJob "back" 'backtranslate.md' $unit $values $todo $(if ($Round -eq 2) { 'back2' } else { 'back' })
+        New-UnitWork $unit $items $todo
     }
+    # Blind: only the language and the round, none of the English-side inputs.
+    $values = @{ LANGUAGE = $language; ROUND = "<!-- round: $Round -->" }
+    New-GroupJobs 'back' 'backtranslate.md' @($works) $values 'target' $(if ($Round -eq 2) { 'back2' } else { 'back' })
 }
 function Get-JudgeJobs([int]$Round, [string[]]$Keys) {
-    foreach ($unit in $units) {
+    $works = foreach ($unit in $units) {
         $todo = @($unit.Keys | Where-Object { $_ -cin $Keys })
         if (-not $todo) { continue }
         $items = foreach ($k in $unit.Context) {
@@ -300,9 +336,10 @@ function Get-JudgeJobs([int]$Round, [string[]]$Keys) {
             if ($Round -eq 2) { $i.previousAttempt = $rec.Cand1; $i.previousVerdict = "$($rec.Judge1.verdict): $($rec.Judge1.reason)" }
             $i
         }
-        $values = Merge-Values @{ SUBJECT = (Get-Subject $unit); ROUND = "<!-- round: $Round -->"; STRINGS = (ConvertTo-PromptJson $items) }
-        New-AgentJob "judge" 'judge.md' $unit $values $todo $(if ($Round -eq 2) { 'judge2' } else { 'judge' })
+        New-UnitWork $unit $items $todo
     }
+    $values = Merge-Values @{ ROUND = "<!-- round: $Round -->" }
+    New-GroupJobs 'judge' 'judge.md' @($works) $values 'source' $(if ($Round -eq 2) { 'judge2' } else { 'judge' })
 }
 
 $allKeys = @($strings.Keys)

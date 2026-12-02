@@ -166,6 +166,24 @@ function Split-Chunks($Items, [int]$Size) {
     for ($i = 0; $i -lt $Items.Count; $i += $Size) { , @($Items[$i..([Math]::Min($i + $Size, $Items.Count) - 1)]) }
 }
 
+# Units' work for one call each, filled greedily in order up to $Size items (context included).
+# A unit is never split: one over the budget goes alone. Works: @{ Unit; Items; ... }.
+# Returns a list of groups, each an array of works.
+function Group-UnitWork($Works, [int]$Size) {
+    $groups = [Collections.Generic.List[object]]::new()
+    $current = [Collections.Generic.List[object]]::new()
+    $count = 0
+    foreach ($w in @($Works)) {
+        $n = @($w.Items).Count
+        if ($current.Count -and $count + $n -gt $Size) {
+            $groups.Add($current.ToArray()); $current.Clear(); $count = 0
+        }
+        $current.Add($w); $count += $n
+    }
+    if ($current.Count) { $groups.Add($current.ToArray()) }
+    , $groups
+}
+
 function New-UnitId([int]$Index, [string]$Name) {
     '{0:d4}-{1}' -f $Index, ($Name -replace '[^A-Za-z0-9_\-]', '_')
 }
@@ -309,6 +327,31 @@ function Format-TermTable($Layers, [string]$Language, [switch]$Reversed) {
     $lines -join "`n"
 }
 
+$script:TermPatterns = [Collections.Generic.Dictionary[string, regex]]::new()
+
+# The terms whose `source` (or `target`) pattern matches any of the texts, as checktranslation
+# matches them: case-insensitively, against the text outside placeholders (and tags, in resx).
+# Each layer keeps its forbidden list whole.
+function Select-Terms($Layers, [string[]]$Texts, [ValidateSet('source', 'target')][string]$Field, [string]$Kind = 'restext') {
+    $strip = if ($Kind -eq 'resx') { '\{[^{}]*\}|</?[A-Za-z][^<>]*>' } else { '\{[^{}]*\}' }
+    # One line per string, so ^ and $ anchor to each string as they would on its own.
+    $prose = (@($Texts | Where-Object { $_ }) | ForEach-Object { ($_ -replace $strip, '') -replace '[\r\n]', ' ' }) -join "`n"
+    foreach ($layer in $Layers) {
+        $terms = [Collections.Generic.List[hashtable]]::new()
+        foreach ($t in $layer.Base.Terms) {
+            $pattern = $t[$Field]
+            if (-not $pattern) { $terms.Add($t); continue }
+            if (-not $script:TermPatterns.ContainsKey($pattern)) {
+                $script:TermPatterns[$pattern] = [regex]::new($pattern, 'IgnoreCase, CultureInvariant, Multiline')
+            }
+            if ($script:TermPatterns[$pattern].IsMatch($prose)) { $terms.Add($t) }
+        }
+        $selected = $layer.Clone()
+        $selected.Base = @{ Terms = $terms; Forbidden = $layer.Base.Forbidden }
+        $selected
+    }
+}
+
 function Format-Forbidden($Layers) {
     $all = @($Layers | ForEach-Object { $_.Base.Forbidden })
     if (-not $all) { return '(none)' }
@@ -399,7 +442,8 @@ function Get-UsageLimitReset([string]$Message, [DateTimeOffset]$Now) {
 # changed input (an edited string, a new term) reruns only what it affects.
 # At a usage limit no further call starts and the run stops, unless -WaitForReset: then it sleeps
 # until the reset, probes with one call, and resumes. A limited call doesn't use an attempt.
-# Job: @{ Stage; Name; Prompt; System; Schema; OutFile; ExpectedKeys (or $null) }
+# Job: @{ Stage; Name; Prompt; System; Schema; OutFile; ExpectedKeys (or $null); Model; Salt }. A
+# job's Model overrides -Model; its Salt is any other setting its answer depends on.
 function Invoke-AgentJobs {
     param($Jobs, [string[]]$Agent, [string]$Model, [int]$Parallel, [int]$TimeoutMinutes, [string]$Cwd, [int]$Attempts = 2,
         [switch]$WaitForReset,
@@ -408,7 +452,8 @@ function Invoke-AgentJobs {
     $results = @{}
     $pending = [Collections.Generic.List[hashtable]]::new()
     foreach ($job in $Jobs) {
-        $job.Hash = Get-TextHash ("$($job.Stage)`n$Model`n$($Agent -join ' ')`n$($job.System)`n$($job.Schema)`n$($job.Prompt)")
+        if (-not $job['Model']) { $job.Model = $Model }
+        $job.Hash = Get-TextHash ("$($job.Stage)`n$($job.Model)`n$($job['Salt'])`n$($Agent -join ' ')`n$($job.System)`n$($job.Schema)`n$($job.Prompt)")
         if (Test-Path -LiteralPath $job.OutFile) {
             $stored = [IO.File]::ReadAllText($job.OutFile) | ConvertFrom-Json -AsHashtable
             if ($stored.hash -eq $job.Hash) { $results[$job.OutFile] = $stored; continue }
@@ -416,7 +461,7 @@ function Invoke-AgentJobs {
         $job.Tries = 0
         $pending.Add($job)
     }
-    if ($pending.Count) { Write-Host "  $($pending.Count) agent call(s), $($Jobs.Count - $pending.Count) already done" }
+    if ($pending.Count) { Write-Host "  $($pending.Count) agent call(s), $(@($Jobs).Count - $pending.Count) already done" }
 
     # Shared with the workers. limitMessages: OutFile -> the agent's message, for each call that hit a
     # usage limit; once it has an entry no further call starts. started: the jobs a worker took up.
@@ -439,7 +484,7 @@ function Invoke-AgentJobs {
             $psi = [Diagnostics.ProcessStartInfo]::new($agent[0])
             foreach ($a in @($agent | Select-Object -Skip 1) + @('-p', '--output-format', 'json', '--tools', '', '--no-session-persistence',
                     '--strict-mcp-config', '--system-prompt', $job.System, '--json-schema', $job.Schema)) { $psi.ArgumentList.Add($a) }
-            if ($using:Model) { $psi.ArgumentList.Add('--model'); $psi.ArgumentList.Add($using:Model) }
+            if ($job.Model) { $psi.ArgumentList.Add('--model'); $psi.ArgumentList.Add($job.Model) }
             $psi.UseShellExecute = $false
             $psi.RedirectStandardInput = $true; $psi.RedirectStandardOutput = $true; $psi.RedirectStandardError = $true
             $utf8 = [Text.UTF8Encoding]::new($false)
@@ -587,7 +632,7 @@ function Get-DryRunAnswers($Jobs, [hashtable]$Cache) {
 #region Checks
 
 # Runs `checktranslation --fix` over candidate strings. Pairs: @{ Key; En; Text }.
-# Returns key -> @{ Text (fixed); Fixed; Failures; Flags }.
+# Returns key -> @{ Text (fixed); Fixed; Fixes (the checks whose failures were fixed); Failures; Flags }.
 function Invoke-Checks {
     param([string]$Name, [string]$Kind, [string]$Locale, $Pairs, [string[]]$TermBases, [string]$WorkDir, [string[]]$Checker)
     $dir = Join-Path $WorkDir "checks/$Name"
@@ -596,7 +641,7 @@ function Invoke-Checks {
     $en = [ordered]@{}; $tr = [ordered]@{}
     foreach ($p in $Pairs) {
         $en[$p.Key] = $p.En
-        if ($p.Text -match '[\r\n]') { $result[$p.Key] = @{ Text = $p.Text; Fixed = $false; Failures = @('multi-line: the translation has a line break'); Flags = @() } }
+        if ($p.Text -match '[\r\n]') { $result[$p.Key] = @{ Text = $p.Text; Fixed = $false; Fixes = @(); Failures = @('multi-line: the translation has a line break'); Flags = @() } }
         elseif ($null -ne $p.Text) { $tr[$p.Key] = $p.Text }
     }
     if ($Kind -eq 'resx') {
@@ -619,7 +664,7 @@ function Invoke-Checks {
     foreach ($s in $report.strings) {
         if ($result.ContainsKey($s.key) -or $null -eq $s.target) { continue }
         $result[$s.key] = @{
-            Text = $s.target; Fixed = [bool]$s.fixed
+            Text = $s.target; Fixed = [bool]$s.fixed; Fixes = @($s['fixes'] | Where-Object { $_ })
             Failures = @($s.failures | ForEach-Object { "$($_.check): $($_.detail)" })
             Flags = @($s.flags | ForEach-Object { "$($_.check): $($_.detail)" })
         }
@@ -638,6 +683,15 @@ function Format-Prompt([string]$Template, [hashtable]$Values) {
 }
 
 function ConvertTo-PromptJson($Items) { ConvertTo-Json -InputObject @($Items) -Depth 6 }
+
+# A call's passages, each under its own heading: works of @{ Subject; Items }.
+function Format-PromptPassages($Group) {
+    $parts = foreach ($w in @($Group)) {
+        $heading = $w.Subject.Substring(0, 1).ToUpperInvariant() + $w.Subject.Substring(1)
+        (@("### $heading", '', '<!-- strings -->', '```json', (ConvertTo-PromptJson $w.Items), '```') -join "`n")
+    }
+    @($parts) -join "`n`n"
+}
 
 $script:Schemas = @{
     forward = '{"type":"object","properties":{"items":{"type":"array","items":{"type":"object","properties":{"key":{"type":"string"},"translation":{"type":"string"},"note":{"type":"string"}},"required":["key","translation","note"]}}},"required":["items"]}'
@@ -669,7 +723,9 @@ function Format-Checks($Checks) {
     if (-not $Checks) { return '—' }
     $parts = @($Checks.Failures | ForEach-Object { "**$_**" }) + @($Checks.Flags)
     $text = if ($parts) { $parts -join '; ' } else { 'clean' }
-    if ($Checks.Fixed) { $text += ' (typography normalized)' }
+    $fixes = @($Checks['Fixes'] | Where-Object { $_ })
+    if ($fixes) { $text += " (mechanically fixed: $($fixes -join ', '))" }
+    elseif ($Checks.Fixed) { $text += ' (mechanically fixed)' }
     $text
 }
 
@@ -682,7 +738,7 @@ function Format-Report {
     $lines.Add('')
     $lines.Add(('Agent calls: {0}. Reported cost: ${1:N2}.' -f $Calls, $Cost)); $lines.Add('')
     $lines.Add('## Summary'); $lines.Add('')
-    $lines.Add('| Bucket | Strings | Passed first time | Revised | Unresolved | Input kept | Typography normalized |')
+    $lines.Add('| Bucket | Strings | Passed first time | Revised | Unresolved | Input kept | Mechanically fixed |')
     $lines.Add('|---|---:|---:|---:|---:|---:|---:|')
     $groups = @($Records | Group-Object { Get-BucketLabel $_ $Kind })
     foreach ($g in $groups + @([pscustomobject]@{ Name = '**Total**'; Group = $Records; Count = @($Records).Count })) {

@@ -76,7 +76,7 @@ Each module directory (e.g. `cost-of-disease/`) follows the same shape:
 | `en-US.restext` | extracted | Extracted English strings (`Key=Value`). The official French was reconciled against it exactly as extracted (Masterwork-Modules#13). If it is edited later, a fresh English extraction no longer reproduces it, and a `reconcile` re-run's output has to be reviewed by hand against `fr.restext` |
 | `en-US.overrides.restext` | hand-maintained | English strings added or replaced by hand, on top of `en-US.restext` |
 | `{locale}.restext`, `{locale}.overrides.restext` | translate-verify-owned | Translated strings, each with a `# origin:` comment. Started by `Masterwork.Extractor reconcile` (official French) or by hand (a community translation), then rewritten wholesale by `tools/translate-verify` (see Translation below) |
-| `.source/terms.{locale}.yaml` | generated, then hand-reviewed | The scenario's own term list, mined once by `tools/translate-verify` from its existing translation |
+| `.source/terms.{locale}.yaml` | generated, then hand-reviewed | The scenario terms, mined once by `tools/translate-verify` from its existing translation |
 | `.source/drafts.{locale}.json` | hand-maintained (optional) | Earlier translations from another source (the Unity app's French, say), with their origin; revised for strings the locale file lacks |
 | `.source/_reconcile-report.{locale}.md`, `.source/_translate-report.{locale}.md` | generated | Reconciliation and translate-verify reports. A package's strings outside restext (manifest metadata, stylesheet labels) have their own report: `_translate-report.{locale}.manifest.md` beside a restext report, else `_translate-report.{locale}.md`. An asset pack keeps its report in `.source/` too |
 | `logic-lint.allowlist.yaml` | hand-maintained (optional) | Exemptions for the packer's compare-by-key lint (`docs/mws-format-latest.md`, "Comparing by key", in the code repo): literals in logic that equal a restext value without comparing displayed text, such as passage ids. One trailing `#` comment per entry gives its reason. Never packaged |
@@ -232,12 +232,12 @@ asset pack is installed too (or use **standalone** mode instead); until then `Mo
 ## Translation (`tools/translate-verify/`)
 
 `tools/translate-verify/translate-verify.ps1` is the agent translate-and-verify pass for any locale:
-forward drafts per passage, blind back-translation and a judge, with `checktranslation` (code repo)
-between stages. It rewrites a scenario's `{locale}.restext`/`{locale}.overrides.restext` with
+forward drafts, blind back-translation and a judge, with `checktranslation` (code repo)
+between stages, each agent call covering a group of passages. It rewrites a scenario's `{locale}.restext`/`{locale}.overrides.restext` with
 `# origin:` comments and writes `.source/_translate-report.{locale}.md`. Its prompts and code are
-language-neutral: everything specific to one language is in the shared term base and style guide
+language-neutral: everything specific to one language is in the shared terms and style guide
 beside it (`terms.{locale}.yaml`, `style.{locale}.md`; French (`fr`) exists today), and each scenario's
-mined term list is `.source/terms.{locale}.yaml`. The input can be the reconciled official French, a
+scenario terms are mined into `.source/terms.{locale}.yaml`. The input can be the reconciled official French, a
 community translation or nothing at all. Stage outputs go to the gitignored `.translate-verify/` and
 make runs resumable. See its `README.md`; its tests are `tools/translate-verify/tests/run-tests.ps1`.
 

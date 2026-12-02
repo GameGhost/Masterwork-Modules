@@ -1,12 +1,14 @@
 <!-- stage: judge -->
-{{ROUND}}
 # Judge: {{LANGUAGE}} ({{LOCALE}})
 
-You are reviewing the {{LANGUAGE}} of {{SUBJECT}}, part of the companion app of the board game
-*My Father's Work*. For each string marked `"translate": true` you get the English (`en`), the
-{{LANGUAGE}} (`translation`), a back-translation of it made by a separate translator who never saw
-the English (`backTranslation`, with any `backTranslatorNote`), and the deterministic check results
-(`checks`). Strings marked `false` are context.
+You are reviewing the {{LANGUAGE}} of strings from the companion app of the board game
+*My Father's Work*. At the end of this message are one or more passages of a scenario, or groups of
+the app's own interface strings, each under its own heading. For each string marked
+`"translate": true` you get the English (`en`), the {{LANGUAGE}} (`translation`), a back-translation
+of it made by a separate translator who never saw the English (`backTranslation`, with any
+`backTranslatorNote`), and the deterministic check results (`checks`). Strings marked `false` are
+context. A key can appear in more than one passage, as context in one and to judge in another:
+answer for it once.
 
 Compare the English with the back-translation and the {{LANGUAGE}}, and give one verdict per string:
 
@@ -18,6 +20,10 @@ Compare the English with the back-translation and the {{LANGUAGE}}, and give one
 - `fail: term`: a game term doesn't follow the term base.
 - `fail: integrity`: a placeholder, markup marker, edge space or a space after a placeholder or
   closing marker is wrong. A string with any check `failures` can't pass: they are hard failures.
+
+The deterministic fixes (typography, edge spaces, the space after a placeholder or closing marker,
+and term casing) are already applied, and a term's capital at the start of a sentence follows the
+sentence, not the term base.
 
 How strict to be depends on the string's `status`:
 
@@ -47,17 +53,23 @@ and specific; leave it empty for a plain pass.
 
 ## Term base
 
-{{TERMS}}
+The term table at the end of this message lists the terms these strings use: the shared terms,
+then the scenario terms.
 
 Never allowed:
 
 {{FORBIDDEN}}
 
-## The strings
-
-<!-- strings -->
-```json
-{{STRINGS}}
-```
+## Answer
 
 Answer with one item per key marked `"translate": true`: `key`, `verdict`, `reason` and `fix`.
+
+<!-- per call -->
+{{ROUND}}
+## Terms these strings use
+
+{{TERMS}}
+
+## The strings
+
+{{PASSAGES}}

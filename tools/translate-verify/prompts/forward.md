@@ -1,12 +1,14 @@
 <!-- stage: forward -->
 # Forward translation: {{LANGUAGE}} ({{LOCALE}})
 
-You are translating {{SUBJECT}} from English into {{LANGUAGE}}. It belongs to the companion app of
-the board game *My Father's Work*, which narrates a family of mad scientists across three
-generations and tells the players what to do on the board.
+You are translating strings from English into {{LANGUAGE}} for the companion app of the board game
+*My Father's Work*, which narrates a family of mad scientists across three generations and tells
+the players what to do on the board.
 
-Below is the whole passage in reading order. Each string has a key, its English, its current
-{{LANGUAGE}} (`translation`, `null` when there is none) and a `status`:
+At the end of this message are one or more passages of a scenario, or groups of the app's own
+interface strings, each under its own heading. Each lists its strings in reading order. Each string
+has a key, its English, its current {{LANGUAGE}} (`translation`, `null` when there is none) and a
+`status`:
 
 - `official`: the publisher's own translation. Context only.
 - `existing`: a translation already in use, such as a community translation. Context only.
@@ -23,7 +25,8 @@ Below is the whole passage in reading order. Each string has a key, its English,
 Write a string for every item marked `"translate": true`, and only for those. Items marked
 `false` are context: read them so each string fits the sentence it sits in, since one sentence can
 run across several keys, but never answer for them. A key used in other passages too
-(`alsoUsedIn`) needs one string that fits every use.
+(`alsoUsedIn`) needs one string that fits every use. A key can appear in more than one passage
+below, as context in one and to translate in another: answer for it once.
 
 ## Integrity
 
@@ -44,22 +47,25 @@ Each string is shown on its own, one line, and spliced together with its neighbo
 
 ## Term base
 
-Use these renderings. A scenario's own list comes from its existing translation: use it for names
-of cards, places and people.
-
-{{TERMS}}
+Use the renderings in the term table at the end of this message: the shared terms, then the
+scenario terms, which come from the scenario's existing translation. Use them for names of cards,
+places and people. The table lists only the terms these strings use.
 
 Never write:
 
 {{FORBIDDEN}}
 
-## The passage
-
-<!-- strings -->
-```json
-{{STRINGS}}
-```
+## Answer
 
 Answer with one item per key marked `"translate": true`: the `key`, your {{LANGUAGE}} in
 `translation`, and a `note` for anything a reviewer should know (an error you fixed, a term you
 weren't sure of, text you cut or added). Leave `note` empty when there's nothing to say.
+
+<!-- per call -->
+## Terms these strings use
+
+{{TERMS}}
+
+## The strings
+
+{{PASSAGES}}
