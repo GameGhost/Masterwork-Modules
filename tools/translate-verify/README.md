@@ -75,9 +75,8 @@ stages keep the default model.
 
 **Settle the drafts file and the term base before the forward stage.** Every call's prompt carries
 the shared inputs (the style guide, the forbidden list, the drafts file's `description`), so
-changing one changes every call's hash and reruns the whole stage: editing the drafts
-`description` once cost a second full forward run. An edited term reruns only the calls whose
-strings use it.
+changing one changes every call's hash and reruns the whole stage: an edited drafts `description`
+reruns every forward call. An edited term reruns only the calls whose strings use it.
 
 The scenario terms are mined from strings a person translated: `official`, or with no origin comment.
 With no starting translation there is nothing to mine, and the file is written empty.
@@ -117,7 +116,7 @@ locale file, the scenario terms and the report are not written, and no agent nee
 
 An official scenario takes about 350 calls. A dry run of The Cost of Disease (1,978 strings) over
 its first run's answers came to 56 forward, 99 back-translation and 99 judge calls, and 50 of each
-in the revision round. Before grouping, the same run took 1,123 calls.
+in the revision round.
 
 ### Prior drafts
 

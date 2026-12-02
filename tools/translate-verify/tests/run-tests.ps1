@@ -370,6 +370,10 @@ Test 'the app resx is verified and missing keys are added' {
     Assert ($text.Contains('<data name="Help_Title" xml:space="preserve"><value>Comment jouer</value></data>')) 'missing key added'
     Assert (-not $text.Contains('# origin')) 'no origin comments in resx'
     AssertEqual 'forward' (@(Get-Calls $f)[0].stage) 'forward runs for the missing key'
+    $back = @(Get-Calls $f | Where-Object stage -eq 'back')
+    AssertEqual 1 $back.Count 'app string groups share a call'
+    Assert ($back[0].prompt.Contains('### The app strings MainMenu*') -and $back[0].prompt.Contains('### The app strings Help*')) "each under its own heading:`n$($back[0].prompt)"
+    AssertEqual 'Help_Title,MainMenu_Help,MainMenu_Play' (($back[0].keys | Sort-Object) -join ',') 'every app string is back-translated'
     Assert (Test-Path "$($f.Work)/report.md") 'the app report goes to the work directory'
 }
 

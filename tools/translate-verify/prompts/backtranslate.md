@@ -20,15 +20,15 @@ it once.
   or trailing spaces into your English as they are.
 - Typography (spacing around punctuation, quotation marks) has been normalized to {{LANGUAGE}}
   conventions on purpose. Don't report it.
-- For the game's {{LANGUAGE}} terms, use the English in the glossary at the end of this message. It
-  lists only the terms these strings use.
+- For the game's {{LANGUAGE}} terms, use the English in the term table at the end of this message.
+  It lists only the terms these strings use.
 
 Answer with one item per key marked `"translate": true`: the `key`, your English in `en`, and a
 `note` describing any error you noticed in the {{LANGUAGE}} (empty when there's none).
 
 <!-- per call -->
 {{ROUND}}
-## Glossary
+## Terms these strings use
 
 {{REVERSED_TERMS}}
 

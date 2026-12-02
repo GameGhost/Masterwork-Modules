@@ -208,7 +208,7 @@ function New-AgentJob([string]$Stage, [string]$Template, [string]$Id, [string]$N
         System = "You are one stage of a translation pipeline for a board game companion app. Follow the instructions in the message and answer only through the structured output."
         Schema = (Get-Schema $(if ($Stage -eq 'mine-terms') { 'mine' } else { $Stage }))
         OutFile = (Join-Path $WorkDir "$Dir/$Id.json"); ExpectedKeys = $Expected
-        Model = $(if ($StageModel[$modelStage]) { "$($StageModel[$modelStage])" } else { $Model }); Salt = $Salt }
+        Model = "$($StageModel[$modelStage])"; Salt = $Salt }
 }
 
 # A unit's share of one stage's work: the heading, the items it sends and the keys it asks for.
