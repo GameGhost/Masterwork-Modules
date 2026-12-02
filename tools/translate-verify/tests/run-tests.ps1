@@ -116,6 +116,17 @@ function Invoke-Runner($Fixture, [hashtable]$Script = @{}, [hashtable]$Extra = @
     & $runner @params | Out-Null
 }
 
+# Runs the runner and returns its host output lines and the error it stopped with, if any.
+function Invoke-RunnerOutput($Fixture, [hashtable]$Script = @{}, [hashtable]$Extra = @{}) {
+    $lines = [Collections.Generic.List[string]]::new()
+    $failure = $null
+    try { Invoke-Runner $Fixture $Script $Extra 6>&1 | ForEach-Object { $lines.Add("$_") } }
+    catch { $failure = $_.Exception.Message }
+    @{ Lines = $lines; Error = $failure }
+}
+
+$limitMessage = "You've hit your 5-hour limit · resets 3pm (America/Edmonton)"
+
 function Get-Calls($Fixture) {
     if (-not (Test-Path $Fixture.Log)) { return @() }
     @(Get-ChildItem $Fixture.Log -Filter *.json | Sort-Object Name | ForEach-Object { Get-Content $_.FullName -Raw -Encoding utf8 | ConvertFrom-Json })
@@ -357,6 +368,64 @@ Test 'the app resx is verified and missing keys are added' {
     Assert (-not $text.Contains('# origin')) 'no origin comments in resx'
     AssertEqual 'forward' (@(Get-Calls $f)[0].stage) 'forward runs for the missing key'
     Assert (Test-Path "$($f.Work)/report.md") 'the app report goes to the work directory'
+}
+
+Test 'a usage-limit reset time is read in its own time zone' {
+    Import-Module (Join-Path $PSScriptRoot '../TranslateVerify.psm1') -Force
+    # 18:00 UTC is 11:00 in Edmonton (UTC-7 in December) and 19:00 in Paris (UTC+1).
+    $now = [DateTimeOffset]::new(2026, 12, 1, 18, 0, 0, [TimeSpan]::Zero)
+    $at = Get-UsageLimitReset "You've hit your 5-hour limit · resets 11:50pm (America/Edmonton)" $now
+    AssertEqual '2026-12-01T23:50:00-07:00' $at.ToString('yyyy-MM-ddTHH:mm:sszzz') 'a time later today'
+    $at = Get-UsageLimitReset "You've hit your 5-hour limit · resets 9am (America/Edmonton)" $now
+    AssertEqual '2026-12-02T09:00:00-07:00' $at.ToString('yyyy-MM-ddTHH:mm:sszzz') 'a time that has passed is tomorrow'
+    $at = Get-UsageLimitReset "You've hit your 5-hour limit · resets 11:50pm (Europe/Paris)" $now
+    AssertEqual '2026-12-01T23:50:00+01:00' $at.ToString('yyyy-MM-ddTHH:mm:sszzz') 'the zone is honoured'
+    $at = Get-UsageLimitReset "You've hit your 5-hour limit · resets 12am (Europe/Paris)" $now
+    AssertEqual '2026-12-02T00:00:00+01:00' $at.ToString('yyyy-MM-ddTHH:mm:sszzz') '12am is midnight'
+    foreach ($m in "You've hit your weekly limit · resets Dec 5, 3pm (America/Edmonton)", 'resets 3pm (Mars/Olympus)', 'resets 13pm (Europe/Paris)', 'Rate limited.', '') {
+        Assert ($null -eq (Get-UsageLimitReset $m $now)) "unparseable: $m"
+    }
+}
+
+Test 'a usage limit stops the run without using up attempts' {
+    $f = New-Fixture
+    # Two forward calls (Hall and Setup), one at a time: the first hits the limit.
+    $s = $goodForward.Clone(); $s.limit = @{ calls = 99; message = $limitMessage }
+    $run = Invoke-RunnerOutput $f $s @{ Parallel = 1 }
+    Assert ($run.Error -and $run.Error.Contains('resets 3pm (America/Edmonton)')) "the run stops naming the reset: $($run.Error)"
+    Assert (-not $run.Error.Contains('{')) "the stop message has no JSON payload: $($run.Error)"
+    AssertEqual 1 @(Get-Calls $f).Count 'no call is launched after the limit'
+    $limitLines = @($run.Lines | Where-Object { $_ -match 'usage limit' -and $_ -match 'forward' })
+    AssertEqual 1 $limitLines.Count "one line per limited call:`n$($run.Lines -join "`n")"
+    Assert (-not ($run.Lines | Where-Object { $_.Contains('{') })) 'no JSON payload in the output'
+    Assert (-not (Get-ChildItem $f.Work -Recurse -Filter *.err)) 'no .err files'
+    Invoke-Runner $f $goodForward
+    AssertEqual 'agent' (Read-Written "$($f.Module)/fr.restext").Hall_003.Origin 'a rerun after the reset finishes'
+}
+
+Test 'with -WaitForReset the run waits, probes with one call, then resumes' {
+    $f = New-Fixture
+    # The first three calls hit the limit: both forward calls, then the first probe.
+    $s = $goodForward.Clone(); $s.limit = @{ calls = 3; message = $limitMessage; delayMs = 1500 }
+    $log = $f.Log
+    $sleep = {
+        param([TimeSpan]$For)
+        New-Item -ItemType Directory -Force $log | Out-Null
+        $entry = @{ stage = 'sleep'; minutes = $For.TotalMinutes } | ConvertTo-Json -Compress
+        [IO.File]::WriteAllText((Join-Path $log ('{0:d20}-sleep.json' -f [DateTime]::UtcNow.Ticks)), $entry)
+    }.GetNewClosure()
+    # 11:00 in Edmonton: the reset at 3pm is four hours away.
+    $clock = { [DateTimeOffset]::new(2026, 12, 1, 18, 0, 0, [TimeSpan]::Zero) }
+    $run = Invoke-RunnerOutput $f $s @{ WaitForReset = $true; Sleep = $sleep; Clock = $clock }
+    Assert (-not $run.Error) "the run finishes: $($run.Error)"
+    $events = @(Get-Calls $f)
+    AssertEqual 'forward,forward,sleep,forward,sleep,forward,forward' (($events | Select-Object -First 7 | ForEach-Object stage) -join ',') 'calls and waits'
+    AssertEqual 'True,True,True,False,False' (($events | Select-Object -First 7 | Where-Object stage -ne 'sleep' | ForEach-Object limited) -join ',') 'limited calls'
+    AssertEqual '241,241' ((@($events | Where-Object stage -eq 'sleep') | ForEach-Object minutes) -join ',') 'waits until a minute after the reset'
+    AssertEqual 2 @($run.Lines | Where-Object { $_ -match 'Waiting' -and $_ -match '15:00' }).Count "each wait names the reset:`n$($run.Lines -join "`n")"
+    $fr = Read-Written "$($f.Module)/fr.restext"
+    AssertEqual 'agent' $fr.Hall_003.Origin 'the run finishes after the reset'
+    AssertEqual 'Le Village' (Read-Written "$($f.Module)/fr.overrides.restext").Setup_Title.Value 'every unit is done'
 }
 
 Write-Host "`n$($script:ran - $script:failures)/$($script:ran) passed"
