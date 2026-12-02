@@ -19,15 +19,23 @@ For one scenario (or the app), in this order:
 
 | Stage | Who | What |
 |---|---|---|
-| terms | agent, once per scenario | Mines the scenario's own names (cards, places, characters) from its existing translation into `.source/terms.<locale>.yaml`. |
-| forward | agent, per passage | Translates every `draft` and missing string, a whole passage at a time, given the passage's aligned translation. |
-| checks | `checktranslation --fix` | Normalizes typography for the locale, then runs the integrity and term checks. |
-| back | agent, per passage | Translates the translation back into English, blind: it sees only the translation, its passage and the term base reversed. |
-| judge | agent, per passage | Compares English, back-translation and translation. Verdict per string, with a minimal fix for every fail. |
+| terms | agent, once per scenario | Mines the scenario terms (cards, places, characters) from its existing translation into `.source/terms.<locale>.yaml`. |
+| forward | agent, per group of passages | Translates every `draft` and missing string, whole passages at a time, given each passage's aligned translation. |
+| checks | `checktranslation --fix` | Makes the mechanical fixes (typography, edge spaces, the space after a placeholder or closing marker, term casing), then runs the integrity and term checks. |
+| back | agent, per group of passages | Translates the translation back into English, blind: it sees only the translation, its passages and the term base reversed. |
+| judge | agent, per group of passages | Compares English, back-translation and translation. Verdict per string, with a minimal fix for every fail. |
 | revision | checks, then agents | Typo and integrity fixes are re-checked deterministically only. Meaning and term fixes are back-translated and judged once more. |
 | write | — | The locale file with `# origin:` comments, and the report. |
 
-Every agent stage is a separate headless `claude -p` call, with no tools and no project context.
+Every agent call is a separate headless `claude -p` call, with no tools and no project context.
+A call sends a group of passages (or of app strings), filled in order up to `-GroupSize` strings,
+each under its own heading. A passage is never split. Each call gets only the terms its strings
+use: the forward agent and the judge get those whose `source` pattern matches the English of any
+string sent, context included, and the back-translator those whose `target` pattern matches the
+translation. The `forbidden` list is always sent whole. Every prompt starts with its fixed text
+(instructions, integrity rules, style, forbidden list) and ends with what changes per call (the
+round, the terms, the passages), so the fixed part is a prompt-cache read on every call after the
+first.
 
 Verdicts are `pass`, `fail: meaning`, `fail: typo`, `fail: term` and `fail: integrity`. Text a
 person translated (official or existing) keeps its wording unless it fails, and a change of mood in
@@ -54,15 +62,23 @@ missing, so the app falls back to English. Fix such strings by hand and run agai
 
 ## Running it
 
-A scenario. Mine its term list first and review it, since every later stage uses it:
+A scenario. Mine its scenario terms first and review them, since every later stage uses them:
 
 ```powershell
 ./tools/translate-verify/translate-verify.ps1 -Module a-time-of-war -Locale fr -StopAfter terms
 # review and commit a-time-of-war/.source/terms.fr.yaml, then:
-./tools/translate-verify/translate-verify.ps1 -Module a-time-of-war -Locale fr
+./tools/translate-verify/translate-verify.ps1 -Module a-time-of-war -Locale fr -StageModel @{ back = 'sonnet' }
 ```
 
-The term list is mined from strings a person translated: `official`, or with no origin comment.
+Back-translation is blind and mechanical, so the recommended command gives it Sonnet. The other
+stages keep the default model.
+
+**Settle the drafts file and the term base before the forward stage.** Every call's prompt carries
+the shared inputs (the style guide, the forbidden list, the drafts file's `description`), so
+changing one changes every call's hash and reruns the whole stage: an edited drafts `description`
+reruns every forward call. An edited term reruns only the calls whose strings use it.
+
+The scenario terms are mined from strings a person translated: `official`, or with no origin comment.
 With no starting translation there is nothing to mine, and the file is written empty.
 
 The app's interface strings:
@@ -74,9 +90,11 @@ The app's interface strings:
 | Option | Effect |
 |---|---|
 | `-Locale` | Required. Needs `terms.<locale>.yaml` and `style.<locale>.md` here. |
-| `-Model` | Passed to `claude` as `--model`. Default: Claude Code's own default. |
+| `-Model` | Passed to `claude` as `--model`, for every stage `-StageModel` doesn't name. Default: Claude Code's own default. |
+| `-StageModel` | A model per stage, keyed `terms`, `forward`, `back` or `judge`: `@{ back = 'sonnet' }`. The revision round uses its first round's model. |
+| `-GroupSize` | The most strings one call sends, context included. Default 40. A passage bigger than that goes alone. Changing it reruns every call. |
 | `-Parallel` | Agent calls at once. Default 4. |
-| `-StopAfter terms` / `forward` | Stop after mining the term list, or after the drafts. |
+| `-StopAfter terms` / `forward` | Stop after mining the scenario terms, or after the drafts. |
 | `-Drafts <json>` | Earlier translations from another source, revised for missing strings (below). Default: `.source/drafts.<locale>.json` if present. |
 | `-WorkDir` | Stage outputs. Default `.translate-verify/<module>/<locale>/` (gitignored). |
 | `-Report` | Default `<module>/.source/_translate-report.<locale>.md`, beside the reconciliation report. For the app, `report.md` in the work directory. |
@@ -84,8 +102,21 @@ The app's interface strings:
 | `-Agent` | The agent command and leading arguments, instead of `claude`. |
 | `-TimeoutMinutes` | How long one agent call may run before it's stopped and retried. Default 20. |
 | `-WaitForReset` | At a usage limit, wait for the reset and carry on instead of stopping (below). It can hold the shell for hours. |
+| `-DryRun` | Build every stage's calls but call no agent (below). |
 
-A full scenario is about three calls per passage, around a thousand for an official scenario.
+### Dry run
+
+`-DryRun` builds every stage's calls without calling an agent, and prints each stage's call count,
+total and median prompt bytes, and the keys it asks for (their count and a digest), writing the key
+lists to `dry-run.json` in the work directory. Each later stage is fed from the answers already in
+the work directory, matched by key with their hashes ignored, so a dry run over a finished run's work
+directory shows what a change to the prompts or the grouping would send, before paying for it. A key
+with no stored answer is counted, and its later stages go without it. The checks still run; the
+locale file, the scenario terms and the report are not written, and no agent needs to be installed.
+
+An official scenario takes about 350 calls. A dry run of The Cost of Disease (1,978 strings) over
+its first run's answers came to 56 forward, 99 back-translation and 99 judge calls, and 50 of each
+in the revision round.
 
 ### Prior drafts
 
@@ -127,7 +158,9 @@ override. The report lists every string's English, so it is all a rerun needs.
 Each agent answer is saved under the work directory with a hash of its exact request. Run the same
 command again and finished calls are skipped, so an interrupted or failed run picks up where it
 stopped. A call whose input changed (an edited string or term, a new forward draft) runs again, and
-only that one: an unchanged translation keeps its back-translation.
+only that one: an unchanged translation keeps its back-translation. A call is a group of about 40
+strings, so an edit reruns its whole group, not just its passage. A change to `-Model`,
+`-StageModel` or `-GroupSize` reruns every call it touches.
 
 A failed call is retried once, then left with a `.err` file beside its answer's place. A usage
 limit is different: when a call hits one, no further call starts, each call that hit it gets one
@@ -152,7 +185,7 @@ string keeps the origin its input had:
 
 | Input | Output origin |
 |---|---|
-| `official`, unchanged (typography normalization doesn't count) | `official` |
+| `official`, unchanged (a mechanical fix by the checks doesn't count) | `official` |
 | `official`, fixed by the judge | `official, revised` |
 | no origin comment (a community translation) | none, as before |
 | `draft` | `official, revised` |
@@ -165,20 +198,22 @@ against its English. Keys used only in dev-note passages are left alone.
 **App:** `AppStrings.<locale>.resx`, changed values rewritten in place and missing keys added. Resx
 has no origin comments.
 
-**Report:** bucket counts (passed first time, revised, unresolved, input kept, typography
-normalized), then every changed or failed string, unresolved first, then every string that passed
+**Report:** bucket counts (passed first time, revised, unresolved, input kept, mechanically
+fixed), then every changed or failed string, unresolved first, then every string that passed
 unchanged. Each shows its English, translation, back-translation, verdict and reason, check
-results, any revision and the translator's notes.
+results, any revision and the translator's notes. A string's check results name the mechanical
+fixes the checks made to it (`typography`, `edge-whitespace`, `space-after-closer`, `term-case`, …).
+That is the only trace of a fix to an official string, which keeps the origin `official`.
 
 ## Term base
 
 Two layers, both used by the forward agent, the judge and the checks, and reversed for the
-back-translator:
+back-translator. Each agent call gets only the entries its strings use (above):
 
-- `terms.<locale>.yaml` (here): the shared game terms for one language. For French the official
+- `terms.<locale>.yaml` (here): the shared terms for one language. For French the official
   rulebook, *Le Secret de mon père* (Origames), comes first, then the Cradle French, then the
   Unity French.
-- `<module>/.source/terms.<locale>.yaml`: the scenario's own names, mined from its existing
+- `<module>/.source/terms.<locale>.yaml`: the scenario terms, mined from the scenario's existing
   translation. It's written only when it doesn't exist; delete it to mine again. Review it like
   code.
 

@@ -5,17 +5,19 @@
 #   Stages: forward, back, judge, mine-terms (key "*"). A "2" suffix answers the revision round.
 #   "limit": { "calls": n, "message": "...", "delayMs": ms } answers the first n calls with a usage
 #   limit, as `claude -p` does (exit code 1), after waiting delayMs.
-# TV_FAKE_LOG:    optional directory; one JSON file per call: { stage, round, keys, prompt, limited }.
+# TV_FAKE_LOG:    optional directory; one JSON file per call: { stage, round, keys, model, prompt, limited }.
 [Console]::InputEncoding = [Text.UTF8Encoding]::new($false)
 [Console]::OutputEncoding = [Text.UTF8Encoding]::new($false)
 $prompt = [Console]::In.ReadToEnd()
 $stage = [regex]::Match($prompt, '<!-- stage: ([\w-]+) -->').Groups[1].Value
 $round = if ($prompt -match '<!-- round: 2 -->') { 2 } else { 1 }
 
-$items = @()
-$block = [regex]::Match($prompt, '(?s)<!-- strings -->\s*```json\s*(.*?)```')
-if ($block.Success) { $items = @($block.Groups[1].Value | ConvertFrom-Json) }
-$keys = @($items | Where-Object { $_.PSObject.Properties['translate'] -and $_.translate } | ForEach-Object key)
+# The strings to answer, from every passage block in the call; other blocks may repeat one as context.
+$items = @(foreach ($block in [regex]::Matches($prompt, '(?s)<!-- strings -->\s*```json\s*(.*?)```')) { $block.Groups[1].Value | ConvertFrom-Json })
+$items = @($items | Where-Object { $_.PSObject.Properties['translate'] -and $_.translate })
+$keys = @($items | ForEach-Object key)
+$model = $null
+for ($a = 0; $a -lt $args.Count - 1; $a++) { if ($args[$a] -eq '--model') { $model = $args[$a + 1] } }
 
 $script = @{}
 if ($env:TV_FAKE_SCRIPT -and (Test-Path $env:TV_FAKE_SCRIPT)) {
@@ -23,7 +25,7 @@ if ($env:TV_FAKE_SCRIPT -and (Test-Path $env:TV_FAKE_SCRIPT)) {
 }
 function Write-Log([bool]$Limited) {
     if (-not $env:TV_FAKE_LOG) { return }
-    $line = [ordered]@{ stage = $stage; round = $round; keys = $keys; prompt = $prompt; limited = $Limited } | ConvertTo-Json -Compress -Depth 4
+    $line = [ordered]@{ stage = $stage; round = $round; keys = $keys; model = $model; prompt = $prompt; limited = $Limited } | ConvertTo-Json -Compress -Depth 4
     New-Item -ItemType Directory -Force $env:TV_FAKE_LOG | Out-Null
     [IO.File]::WriteAllText((Join-Path $env:TV_FAKE_LOG ('{0:d20}-{1}.json' -f [DateTime]::UtcNow.Ticks, [guid]::NewGuid())), $line)
 }

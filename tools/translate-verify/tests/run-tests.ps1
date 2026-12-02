@@ -163,7 +163,9 @@ Test 'a clean run writes every string with its origin' {
     $ov = Read-Written "$($f.Module)/fr.overrides.restext"
     AssertEqual 'Le Village' $ov.Setup_Title.Value 'override key'
     AssertEqual 'agent' $ov.Setup_Title.Origin 'override gap origin'
-    Assert (Test-Path "$($f.Module)/.source/_translate-report.fr.md") 'the report sits beside the reconciliation report'
+    $report = Get-Content "$($f.Module)/.source/_translate-report.fr.md" -Raw
+    Assert ($report.Contains('| Input kept | Mechanically fixed |')) 'the summary counts mechanically fixed strings'
+    Assert ($report -match '(?s)### `Hall_001`.*?\*\*Checks:\*\* clean \(mechanically fixed: typography\)') "the Checks line names the fixes:`n$report"
 }
 
 Test 'a rerun resumes without repeating finished agent calls' {
@@ -180,14 +182,14 @@ Test 'a rerun resumes without repeating finished agent calls' {
     AssertEqual (Get-Content "$($f.Root)/written.restext" -Raw) (Get-Content "$($f.Module)/fr.restext" -Raw) 'same output'
 }
 
-Test 'an edited string reruns only the passage it belongs to' {
+Test 'an edited string reruns only the group it belongs to' {
     $f = New-Fixture
-    Invoke-Runner $f $goodForward
+    Invoke-Runner $f $goodForward @{ GroupSize = 1 }
     $before = (Get-Calls $f).Count
     $fx = New-Fixture; Copy-Item "$($fx.Module)/fr.restext" "$($f.Module)/fr.restext" -Force
     Remove-Item "$($f.Module)/fr.overrides.restext"
     (Get-Content "$($f.Module)/en-US.overrides.restext" -Raw) -replace 'The Village', 'The Hamlet' | Set-Content "$($f.Module)/en-US.overrides.restext" -Encoding utf8
-    Invoke-Runner $f $goodForward
+    Invoke-Runner $f $goodForward @{ GroupSize = 1 }
     $new = @(Get-Calls $f | Select-Object -Skip $before)
     # The translation didn't change, so its back-translation stands; the judge sees the new English.
     AssertEqual 'forward,judge' (($new | ForEach-Object stage) -join ',') 'stages rerun'
@@ -198,16 +200,14 @@ Test 'the back-translator sees only the translation and the reversed term base' 
     $f = New-Fixture
     Invoke-Runner $f $goodForward
     $back = @(Get-Calls $f | Where-Object stage -eq 'back')
-    AssertEqual 2 $back.Count 'one back-translation call per passage'
-    foreach ($c in $back) {
-        foreach ($english in 'Welcome to the hall', 'Gain **3 VP**', 'The Village') {
-            Assert (-not $c.prompt.Contains($english)) "the back-translation prompt contains English: $english"
-        }
+    AssertEqual 1 $back.Count 'both passages in one back-translation call'
+    foreach ($english in 'Welcome to the hall', 'Gain **3 VP**', 'The Village') {
+        Assert (-not $back[0].prompt.Contains($english)) "the back-translation prompt contains English: $english"
     }
-    $hall = @($back | Where-Object { $_.keys -contains 'Hall_001' })[0]
-    Assert ($hall.prompt -match '\| salle \| Hall \|') 'scenario terms are reversed (translation | English)'
-    Assert ($hall.prompt -match '\| Le Secret de mon père \|') 'shared terms are reversed'
-    Assert ($hall.prompt.Contains("Bienvenue dans la salle$NarrowNbsp!")) 'the passage translation is there'
+    Assert ($back[0].prompt -match '\| salle \| Hall \|') 'scenario terms are reversed (translation | English)'
+    Assert ($back[0].prompt.Contains('| PV / points de victoire | VP / Victory Points |')) 'shared terms the translation uses are reversed'
+    Assert (-not $back[0].prompt.Contains('Le Secret de mon père')) 'shared terms the translation doesn''t use are left out'
+    Assert ($back[0].prompt.Contains("Bienvenue dans la salle$NarrowNbsp!")) 'the passage translation is there'
 }
 
 Test 'a typo fix is re-checked deterministically only' {
@@ -289,6 +289,7 @@ Test 'the scenario term list is mined once and the run can stop to review it' {
                 @{ en = 'Great Hall'; translation = 'Grande salle'; note = '' },
                 @{ en = 'Great Hall'; translation = 'grand hall'; note = '' },
                 @{ en = 'Great Hall'; translation = 'Grande salle'; note = 'f.' },
+                @{ en = 'Hall'; translation = 'salle'; note = 'f.' },
                 @{ en = 'Round'; translation = 'manche'; note = 'already shared' },
                 @{ en = 'Masterworks'; translation = "Chefs-d'œuvre"; note = 'a shared pattern covers it' }) } }
     Invoke-Runner $f $s @{ StopAfter = 'terms' }
@@ -301,7 +302,9 @@ Test 'the scenario term list is mined once and the run can stop to review it' {
     # The written file is a valid term base for the checks too.
     Invoke-Runner $f $goodForward
     Assert ((Get-Calls $f | Where-Object stage -eq 'mine-terms').Count -eq 1) 'mined once'
-    Assert (@(Get-Calls $f | Where-Object stage -eq 'judge')[0].prompt.Contains('| Great Hall | Grande salle |')) 'mined terms reach the judge'
+    $judge = @(Get-Calls $f | Where-Object stage -eq 'judge')[0].prompt
+    Assert ($judge.Contains('| Hall | salle | f. |')) 'mined terms the strings use reach the judge'
+    Assert (-not $judge.Contains('Great Hall')) 'and only those'
 }
 
 Test 'a module with no .source folder gets one for its term list and report' {
@@ -367,7 +370,125 @@ Test 'the app resx is verified and missing keys are added' {
     Assert ($text.Contains('<data name="Help_Title" xml:space="preserve"><value>Comment jouer</value></data>')) 'missing key added'
     Assert (-not $text.Contains('# origin')) 'no origin comments in resx'
     AssertEqual 'forward' (@(Get-Calls $f)[0].stage) 'forward runs for the missing key'
+    $back = @(Get-Calls $f | Where-Object stage -eq 'back')
+    AssertEqual 1 $back.Count 'app string groups share a call'
+    Assert ($back[0].prompt.Contains('### The app strings MainMenu*') -and $back[0].prompt.Contains('### The app strings Help*')) "each under its own heading:`n$($back[0].prompt)"
+    AssertEqual 'Help_Title,MainMenu_Help,MainMenu_Play' (($back[0].keys | Sort-Object) -join ',') 'every app string is back-translated'
     Assert (Test-Path "$($f.Work)/report.md") 'the app report goes to the work directory'
+}
+
+Test 'passages share a call, each under its own heading, with unique keys' {
+    $f = New-Fixture
+    $s = $goodForward.Clone(); $s.judge = @{ Setup_Title = @{ verdict = 'fail: meaning'; reason = 'wrong'; fix = 'Le Hameau' } }
+    Invoke-Runner $f $s
+    $calls = @(Get-Calls $f)
+    AssertEqual 'forward,back,judge,back,judge' (($calls | ForEach-Object stage) -join ',') 'one call per stage: Hall and Setup fit one group'
+    $forward = $calls[0]
+    AssertEqual 'Hall_002,Hall_003,Setup_Title' (($forward.keys | Sort-Object) -join ',') 'both passages are asked for'
+    Assert ($forward.prompt -match '### The passage `Hall` of the scenario \*mini\*') "a heading per passage:`n$($forward.prompt)"
+    Assert ($forward.prompt -match '### The passage `Setup` of the scenario \*mini\*') 'the second passage keeps its heading'
+    foreach ($c in $calls) { AssertEqual @($c.keys).Count @($c.keys | Select-Object -Unique).Count "unique keys in a $($c.stage) call" }
+    # Only the units with work in a stage are grouped into it.
+    AssertEqual 'Setup_Title' ((@($calls | Where-Object { $_.stage -eq 'judge' -and $_.round -eq 2 })[0].keys) -join ',') 'the revision round asks for the failed key only'
+    Assert (-not (@($calls | Where-Object { $_.stage -eq 'judge' -and $_.round -eq 2 })[0].prompt -match 'passage `Hall`')) 'and leaves passages without work out'
+}
+
+Test 'every prompt puts its fixed text first and the per-call text last' {
+    $f = New-Fixture
+    Invoke-Runner $f $goodForward @{ GroupSize = 1 }
+    $calls = @(Get-Calls $f)
+    foreach ($stage in 'forward', 'back', 'judge') {
+        $two = @($calls | Where-Object stage -eq $stage)
+        AssertEqual 2 $two.Count "$stage calls with a group size of 1"
+        $a = $two[0].prompt; $b = $two[1].prompt
+        $common = 0
+        while ($common -lt [Math]::Min($a.Length, $b.Length) -and $a[$common] -ceq $b[$common]) { $common++ }
+        $tail = $a.IndexOf('<!-- per call -->')
+        Assert ($tail -gt 0) "$stage marks where its per-call text starts"
+        Assert ($common -ge $tail) "$stage prompts differ before their per-call text:`n$($a.Substring(0, [Math]::Min($a.Length, $common + 80)))"
+        Assert ($a.IndexOf('passage `') -gt $tail) "$stage names its passages only in the per-call text"
+    }
+    $judge = @($calls | Where-Object stage -eq 'judge')[0].prompt
+    Assert ($judge.Contains('term casing') -and $judge.Contains('already applied')) 'the judge is told the mechanical fixes are done'
+}
+
+Test 'each stage uses its own model, the revision stages their round-one stage''s' {
+    $f = New-Fixture
+    $s = $goodForward.Clone(); $s.judge = @{ Hall_003 = @{ verdict = 'fail: meaning'; reason = 'wrong'; fix = 'Poursuivre' } }
+    Invoke-Runner $f $s @{ Model = 'opus'; StageModel = @{ back = 'sonnet' } }
+    $models = @(Get-Calls $f | ForEach-Object { "$($_.stage)$($_.round):$($_.model)" } | Select-Object -Unique)
+    AssertEqual 'forward1:opus,back1:sonnet,judge1:opus,back2:sonnet,judge2:opus' ($models -join ',') 'models per stage'
+    $bad = Invoke-RunnerOutput (New-Fixture) $goodForward @{ StageModel = @{ backtranslation = 'sonnet' } }
+    Assert ($bad.Error -and $bad.Error.Contains('backtranslation')) "an unknown stage is refused: $($bad.Error)"
+}
+
+Test 'a changed group size reruns the agent calls' {
+    $f = New-Fixture
+    Invoke-Runner $f $goodForward
+    $before = @(Get-Calls $f).Count
+    $fx = New-Fixture; Copy-Item "$($fx.Module)/fr.restext" "$($f.Module)/fr.restext" -Force
+    Remove-Item "$($f.Module)/fr.overrides.restext"
+    Invoke-Runner $f $goodForward @{ GroupSize = 39 }
+    AssertEqual ($before * 2) @(Get-Calls $f).Count 'the same groups, rerun'
+}
+
+function New-TermLayers {
+    $dir = Join-Path ([IO.Path]::GetTempPath()) "tv-terms-$([guid]::NewGuid().ToString('N').Substring(0, 8))"
+    New-Item -ItemType Directory -Force $dir | Out-Null
+    Set-Content "$dir/shared.yaml" -Encoding utf8 -Value @'
+terms:
+  - en: 'Round'
+    translation: 'manche'
+    note: 'never tour'
+    source: '\bRounds?\b'
+    target: 'manche'
+  - en: 'Creepy'
+    translation: 'Effrayant'
+    source: '\bcreepy\b'
+    target: 'effrayant'
+  - en: 'Masterwork'
+    translation: 'Grand Œuvre'
+    source: '\bMasterworks?\b'
+    target: 'Grand Œuvre'
+forbidden:
+  - 'Chef-d.œuvre'
+'@
+    Set-Content "$dir/scenario.yaml" -Encoding utf8 -Value @'
+terms:
+  - en: 'Barracks'
+    translation: 'caserne'
+    source: '\bbarracks\b'
+    target: 'caserne'
+'@
+    Import-Module (Join-Path $PSScriptRoot '../TranslateVerify.psm1') -Force
+    @(@{ Title = 'Shared'; Base = (Read-TermBase "$dir/shared.yaml") }, @{ Title = 'Scenario'; Base = (Read-TermBase "$dir/scenario.yaml") })
+}
+
+Test 'a call gets only the terms its strings use' {
+    $layers = New-TermLayers
+    $table = Format-TermTable @(Select-Terms $layers @('At the end of the ROUND, gain one {icon:creepy_icon}.', 'Go to the barracks.') 'source') 'French'
+    Assert ($table.Contains('| Round | manche | never tour |')) "a term the English uses, with its note:`n$table"
+    Assert ($table.Contains('| Barracks | caserne |')) 'scenario terms are filtered too'
+    Assert (-not $table.Contains('Creepy')) 'a placeholder is not prose'
+    Assert (-not $table.Contains('Masterwork')) 'an unused term is left out'
+    AssertEqual '(none)' (Format-TermTable @(Select-Terms $layers @('Nothing here.') 'source') 'French') 'no matching term'
+    $reversed = Format-TermTable @(Select-Terms $layers @('Fin de la manche.', $null) 'target') 'French' -Reversed
+    Assert ($reversed.Contains('| manche | Round |')) "the back-translator's terms match the translation:`n$reversed"
+    Assert (-not $reversed.Contains('caserne')) 'and only it'
+    AssertEqual '- `Chef-d.œuvre`' (Format-Forbidden @(Select-Terms $layers @('Nothing here.') 'source')) 'the forbidden list stays whole'
+    $resx = Format-TermTable @(Select-Terms $layers @('<b class="round">Play</b>') 'source' -Kind resx) 'French'
+    AssertEqual '(none)' $resx 'an app string tag is not prose'
+}
+
+Test 'units are grouped in passage order up to the budget, and a passage is never split' {
+    Import-Module (Join-Path $PSScriptRoot '../TranslateVerify.psm1') -Force
+    $work = { param($Name, $Count) @{ Unit = @{ Id = $Name }; Items = @(1..$Count) } }
+    $describe = { param($Groups) (@($Groups) | ForEach-Object { (@($_) | ForEach-Object { "$($_.Unit.Id)$(@($_.Items).Count)" }) -join '+' }) -join ' | ' }
+    $works = @((& $work 'A' 3), (& $work 'B' 4), (& $work 'C' 2), (& $work 'D' 12), (& $work 'E' 1), (& $work 'F' 9), (& $work 'G' 1))
+    AssertEqual 'A3+B4+C2 | D12 | E1+F9 | G1' (& $describe (Group-UnitWork $works 10)) 'groups of at most 10 items; an oversized passage goes alone'
+    AssertEqual 'A3 | B4 | C2 | D12 | E1 | F9 | G1' (& $describe (Group-UnitWork $works 1)) 'a budget of 1 is one passage per call'
+    AssertEqual 'A3' (& $describe (Group-UnitWork @((& $work 'A' 3)) 40)) 'a single unit'
+    AssertEqual '' (& $describe (Group-UnitWork @() 40)) 'no work, no group'
 }
 
 Test 'a usage-limit reset time is read in its own time zone' {
@@ -391,7 +512,7 @@ Test 'a usage limit stops the run without using up attempts' {
     $f = New-Fixture
     # Two forward calls (Hall and Setup), one at a time: the first hits the limit.
     $s = $goodForward.Clone(); $s.limit = @{ calls = 99; message = $limitMessage }
-    $run = Invoke-RunnerOutput $f $s @{ Parallel = 1 }
+    $run = Invoke-RunnerOutput $f $s @{ Parallel = 1; GroupSize = 1 }
     Assert ($run.Error -and $run.Error.Contains('resets 3pm (America/Edmonton)')) "the run stops naming the reset: $($run.Error)"
     Assert (-not $run.Error.Contains('{')) "the stop message has no JSON payload: $($run.Error)"
     AssertEqual 1 @(Get-Calls $f).Count 'no call is launched after the limit'
@@ -416,7 +537,7 @@ Test 'with -WaitForReset the run waits, probes with one call, then resumes' {
     }.GetNewClosure()
     # 11:00 in Edmonton: the reset at 3pm is four hours away.
     $clock = { [DateTimeOffset]::new(2026, 12, 1, 18, 0, 0, [TimeSpan]::Zero) }
-    $run = Invoke-RunnerOutput $f $s @{ WaitForReset = $true; Sleep = $sleep; Clock = $clock }
+    $run = Invoke-RunnerOutput $f $s @{ WaitForReset = $true; Sleep = $sleep; Clock = $clock; GroupSize = 1 }
     Assert (-not $run.Error) "the run finishes: $($run.Error)"
     $events = @(Get-Calls $f)
     AssertEqual 'forward,forward,sleep,forward,sleep,forward,forward' (($events | Select-Object -First 7 | ForEach-Object stage) -join ',') 'calls and waits'
@@ -426,6 +547,35 @@ Test 'with -WaitForReset the run waits, probes with one call, then resumes' {
     $fr = Read-Written "$($f.Module)/fr.restext"
     AssertEqual 'agent' $fr.Hall_003.Origin 'the run finishes after the reset'
     AssertEqual 'Le Village' (Read-Written "$($f.Module)/fr.overrides.restext").Setup_Title.Value 'every unit is done'
+}
+
+Test 'a dry run calls no agent and feeds each stage from the stored answers by key' {
+    $f = New-Fixture
+    $s = $goodForward.Clone(); $s.judge = @{ Hall_003 = @{ verdict = 'fail: meaning'; reason = 'wrong'; fix = 'Poursuivre' } }
+    Invoke-Runner $f $s
+    $real = @(Get-Calls $f)
+    # Back to the input, with an English edit that changes every hash in its passage.
+    $fx = New-Fixture; Copy-Item "$($fx.Module)/fr.restext" "$($f.Module)/fr.restext" -Force
+    Remove-Item "$($f.Module)/fr.overrides.restext"
+    (Get-Content "$($f.Module)/en-US.restext" -Raw) -replace 'Welcome to the hall', 'Welcome to the great hall' | Set-Content "$($f.Module)/en-US.restext" -Encoding utf8
+    $inputText = Get-Content "$($f.Module)/fr.restext" -Raw
+    $reportTime = (Get-Item "$($f.Module)/.source/_translate-report.fr.md").LastWriteTimeUtc
+    $run = Invoke-RunnerOutput $f @{} @{ DryRun = $true; Agent = @('no-such-agent') }
+    Assert (-not $run.Error) "the dry run finishes: $($run.Error)"
+    AssertEqual $real.Count @(Get-Calls $f).Count 'no agent is called'
+    AssertEqual $inputText (Get-Content "$($f.Module)/fr.restext" -Raw) 'the locale file is not written'
+    Assert (-not (Test-Path "$($f.Module)/fr.overrides.restext")) 'nor the overrides file'
+    AssertEqual $reportTime (Get-Item "$($f.Module)/.source/_translate-report.fr.md").LastWriteTimeUtc 'nor the report'
+    $dry = Get-Content "$($f.Work)/dry-run.json" -Raw | ConvertFrom-Json
+    AssertEqual 'Hall_001,Hall_002,Hall_003,Setup_Title,Shared_Close' ($dry.stages.judge.keys -join ',') 'every key reaches the judge'
+    AssertEqual 0 $dry.stages.judge.uncached 'answers are matched by key, whatever their hash'
+    AssertEqual 'Hall_003' ($dry.stages.'judge (revision)'.keys -join ',') 'the stored verdicts decide the revision round'
+    foreach ($stage in 'forward', 'back', 'judge') {
+        $label = if ($stage -eq 'back') { 'back-translation' } else { $stage }
+        AssertEqual @($real | Where-Object { $_.stage -eq $stage -and $_.round -eq 1 }).Count $dry.stages.$label.calls "$label calls"
+    }
+    Assert ($dry.stages.judge.medianPromptBytes -gt 0 -and $dry.stages.judge.promptBytes -ge $dry.stages.judge.medianPromptBytes) 'prompt sizes'
+    Assert (@($run.Lines | Where-Object { $_ -match '^\| judge \(revision\) \| 1 \|' }).Count -eq 1) "a summary row per stage:`n$($run.Lines -join "`n")"
 }
 
 Write-Host "`n$($script:ran - $script:failures)/$($script:ran) passed"
