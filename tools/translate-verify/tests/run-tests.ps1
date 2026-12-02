@@ -428,5 +428,34 @@ Test 'with -WaitForReset the run waits, probes with one call, then resumes' {
     AssertEqual 'Le Village' (Read-Written "$($f.Module)/fr.overrides.restext").Setup_Title.Value 'every unit is done'
 }
 
+Test 'a dry run calls no agent and feeds each stage from the stored answers by key' {
+    $f = New-Fixture
+    $s = $goodForward.Clone(); $s.judge = @{ Hall_003 = @{ verdict = 'fail: meaning'; reason = 'wrong'; fix = 'Poursuivre' } }
+    Invoke-Runner $f $s
+    $real = @(Get-Calls $f)
+    # Back to the input, with an English edit that changes every hash in its passage.
+    $fx = New-Fixture; Copy-Item "$($fx.Module)/fr.restext" "$($f.Module)/fr.restext" -Force
+    Remove-Item "$($f.Module)/fr.overrides.restext"
+    (Get-Content "$($f.Module)/en-US.restext" -Raw) -replace 'Welcome to the hall', 'Welcome to the great hall' | Set-Content "$($f.Module)/en-US.restext" -Encoding utf8
+    $inputText = Get-Content "$($f.Module)/fr.restext" -Raw
+    $reportTime = (Get-Item "$($f.Module)/.source/_translate-report.fr.md").LastWriteTimeUtc
+    $run = Invoke-RunnerOutput $f @{} @{ DryRun = $true; Agent = @('no-such-agent') }
+    Assert (-not $run.Error) "the dry run finishes: $($run.Error)"
+    AssertEqual $real.Count @(Get-Calls $f).Count 'no agent is called'
+    AssertEqual $inputText (Get-Content "$($f.Module)/fr.restext" -Raw) 'the locale file is not written'
+    Assert (-not (Test-Path "$($f.Module)/fr.overrides.restext")) 'nor the overrides file'
+    AssertEqual $reportTime (Get-Item "$($f.Module)/.source/_translate-report.fr.md").LastWriteTimeUtc 'nor the report'
+    $dry = Get-Content "$($f.Work)/dry-run.json" -Raw | ConvertFrom-Json
+    AssertEqual 'Hall_001,Hall_002,Hall_003,Setup_Title,Shared_Close' ($dry.stages.judge.keys -join ',') 'every key reaches the judge'
+    AssertEqual 0 $dry.stages.judge.uncached 'answers are matched by key, whatever their hash'
+    AssertEqual 'Hall_003' ($dry.stages.'judge (revision)'.keys -join ',') 'the stored verdicts decide the revision round'
+    foreach ($stage in 'forward', 'back', 'judge') {
+        $label = if ($stage -eq 'back') { 'back-translation' } else { $stage }
+        AssertEqual @($real | Where-Object { $_.stage -eq $stage -and $_.round -eq 1 }).Count $dry.stages.$label.calls "$label calls"
+    }
+    Assert ($dry.stages.judge.promptBytes -gt $dry.stages.judge.medianPromptBytes) 'prompt sizes'
+    Assert (@($run.Lines | Where-Object { $_ -match '^\| judge \(revision\) \| 1 \|' }).Count -eq 1) "a summary row per stage:`n$($run.Lines -join "`n")"
+}
+
 Write-Host "`n$($script:ran - $script:failures)/$($script:ran) passed"
 if ($script:failures) { exit 1 }

@@ -84,6 +84,17 @@ The app's interface strings:
 | `-Agent` | The agent command and leading arguments, instead of `claude`. |
 | `-TimeoutMinutes` | How long one agent call may run before it's stopped and retried. Default 20. |
 | `-WaitForReset` | At a usage limit, wait for the reset and carry on instead of stopping (below). It can hold the shell for hours. |
+| `-DryRun` | Build every stage's calls but call no agent (below). |
+
+### Dry run
+
+`-DryRun` builds every stage's calls without calling an agent, and prints each stage's call count,
+total and median prompt bytes, and the keys it asks for (their count and a digest), writing the key
+lists to `dry-run.json` in the work directory. Each later stage is fed from the answers already in
+the work directory, matched by key with their hashes ignored, so a dry run over a finished run's work
+directory shows what a change to the prompts or the grouping would send, before paying for it. A key
+with no stored answer is counted, and its later stages go without it. The checks still run; the
+locale file, the scenario terms and the report are not written, and no agent needs to be installed.
 
 A full scenario is about three calls per passage, around a thousand for an official scenario.
 

@@ -46,6 +46,11 @@
     At a usage limit, wait for the reset instead of stopping: sleep until the time the limit message
     gives (30 minutes when it gives none), try one call, and resume when it succeeds. This can hold the
     shell for hours.
+.PARAMETER DryRun
+    Build every stage's calls without calling an agent, feeding each later stage from the answers
+    already in -WorkDir, matched by key whatever their hash. Prints each stage's call count, prompt
+    sizes and the keys it asks for, and writes them to dry-run.json in -WorkDir. The checks still
+    run; the locale file, the scenario terms and the report are not written.
 
 .EXAMPLE
     ./tools/translate-verify/translate-verify.ps1 -Module a-time-of-war -Locale fr -StopAfter terms
@@ -76,6 +81,7 @@ param(
     [int]$TimeoutMinutes = 20,
     [ValidateSet('terms', 'forward', 'all')][string]$StopAfter = 'all',
     [switch]$WaitForReset,
+    [switch]$DryRun,
     # For the tests: how to wait, given a [TimeSpan], and the current [DateTimeOffset].
     [Parameter(DontShow)][scriptblock]$Sleep,
     [Parameter(DontShow)][scriptblock]$Clock
@@ -132,10 +138,13 @@ $units = $scope.Units
 Write-Host "$title ($Locale): $($strings.Count) strings in $($units.Count) units; $(@($strings.Values | Where-Object Bucket -eq 'draft').Count) drafts, $(@($strings.Values | Where-Object Bucket -eq 'gap').Count) missing"
 
 # --- Tools -------------------------------------------------------------------------------------
-$cmd = Get-Command $Agent[0] -ErrorAction SilentlyContinue
-if (-not $cmd) { throw "Agent command '$($Agent[0])' not found. Install Claude Code, or pass -Agent." }
-$agentCmd = if ($cmd.Source -like '*.ps1') { @((Get-Process -Id $PID).Path, '-NoProfile', '-File', $cmd.Source) + @($Agent | Select-Object -Skip 1) }
-else { @($cmd.Source) + @($Agent | Select-Object -Skip 1) }
+$agentCmd = $Agent
+if (-not $DryRun) {
+    $cmd = Get-Command $Agent[0] -ErrorAction SilentlyContinue
+    if (-not $cmd) { throw "Agent command '$($Agent[0])' not found. Install Claude Code, or pass -Agent." }
+    $agentCmd = if ($cmd.Source -like '*.ps1') { @((Get-Process -Id $PID).Path, '-NoProfile', '-File', $cmd.Source) + @($Agent | Select-Object -Skip 1) }
+    else { @($cmd.Source) + @($Agent | Select-Object -Skip 1) }
+}
 # An empty directory, so the agent loads no project instructions.
 $agentCwd = Join-Path ([IO.Path]::GetTempPath()) 'translate-verify-agent'
 New-Item -ItemType Directory -Force $agentCwd | Out-Null
@@ -152,12 +161,35 @@ $agentParams = @{ Agent = $agentCmd; Model = $Model; Parallel = $Parallel; Timeo
 if ($Sleep) { $agentParams.Sleep = $Sleep }
 if ($Clock) { $agentParams.Clock = $Clock }
 $allAnswers = [Collections.Generic.List[object]]::new()
+$dryStages = [ordered]@{}
+$dryCache = @{}
 function Invoke-Stage([string]$Label, $Jobs) {
     if (-not @($Jobs).Count) { return @{} }
     Write-Host "Stage: $Label"
+    if ($DryRun) {
+        $m = Measure-AgentJobs $Jobs
+        $dry = Get-DryRunAnswers $Jobs $dryCache
+        $dryStages[$Label] = [ordered]@{ calls = $m.Calls; promptBytes = $m.PromptBytes; medianPromptBytes = $m.MedianBytes
+            keyCount = $m.Keys.Count; keyDigest = (Get-TextHash ($m.Keys -join "`n")); uncached = $dry.Uncached.Count; keys = $m.Keys }
+        Write-Host ('  {0:N0} call(s), {1:N0} prompt bytes, median {2:N0}; {3:N0} key(s), {4:N0} without a stored answer' -f $m.Calls, $m.PromptBytes, $m.MedianBytes, $m.Keys.Count, $dry.Uncached.Count)
+        return $dry.Answers
+    }
     $answers = Invoke-AgentJobs -Jobs $Jobs @agentParams
     foreach ($a in $answers.Values) { $allAnswers.Add($a) }
     $answers
+}
+# The dry run's totals, printed and written to dry-run.json in the work directory.
+function Complete-DryRun {
+    $path = Join-Path $WorkDir 'dry-run.json'
+    [IO.File]::WriteAllText($path, ([ordered]@{ title = $title; locale = $Locale; stages = $dryStages } | ConvertTo-Json -Depth 5), $Utf8)
+    Write-Host 'Dry run: no agent was called and nothing was written but the checks and this summary.'
+    Write-Host '| Stage | Calls | Prompt bytes | Median | Keys | Key digest |'
+    Write-Host '|---|---:|---:|---:|---:|---|'
+    foreach ($s in $dryStages.Keys) {
+        $d = $dryStages[$s]
+        Write-Host ('| {0} | {1:N0} | {2:N0} | {3:N0} | {4:N0} | {5} |' -f $s, $d.calls, $d.promptBytes, $d.medianPromptBytes, $d.keyCount, $d.keyDigest)
+    }
+    Write-Host "Keys per stage: $path"
 }
 function New-AgentJob([string]$Stage, [string]$Template, $Unit, [hashtable]$Values, $Expected, [string]$Dir = $Stage) {
     @{ Stage = $Stage; Name = $Unit.Id; Prompt = (Format-Prompt (Join-Path $prompts $Template) $Values)
@@ -177,12 +209,15 @@ if ($scenarioTerms -and -not (Test-Path $scenarioTerms)) {
             TITLE = $title; LANGUAGE = $language; LOCALE = $Locale; TERMS = (Format-TermTable $layers $language); STRINGS = (ConvertTo-PromptJson $chunk) } $null 'terms'
     }
     $mined = Invoke-Stage 'terms' $jobs
-    $terms = @(Merge-MinedTerms @($mined.Values | ForEach-Object { $_.items }) $layers[0].Base)
-    New-Item -ItemType Directory -Force (Split-Path $scenarioTerms) | Out-Null
-    [IO.File]::WriteAllText($scenarioTerms, (Format-MinedTermBase $terms $title $Locale), $Utf8)
-    Write-Host "Wrote $($terms.Count) scenario terms to $scenarioTerms. Review them before the forward stage."
+    if ($DryRun) { Write-Host "  No scenario terms in a dry run: the later stages go without them." }
+    else {
+        $terms = @(Merge-MinedTerms @($mined.Values | ForEach-Object { $_.items }) $layers[0].Base)
+        New-Item -ItemType Directory -Force (Split-Path $scenarioTerms) | Out-Null
+        [IO.File]::WriteAllText($scenarioTerms, (Format-MinedTermBase $terms $title $Locale), $Utf8)
+        Write-Host "Wrote $($terms.Count) scenario terms to $scenarioTerms. Review them before the forward stage."
+    }
 }
-if ($StopAfter -eq 'terms') { return }
+if ($StopAfter -eq 'terms') { if ($DryRun) { Complete-DryRun }; return }
 if ($scenarioTerms -and (Test-Path $scenarioTerms)) {
     $layers += @{ Title = "Scenario terms ($title)"; Base = (Read-TermBase $scenarioTerms); Path = (Resolve-Path $scenarioTerms).Path }
 }
@@ -218,7 +253,7 @@ $jobs = foreach ($unit in $units) {
 }
 $answers = Invoke-Stage 'forward' @($jobs)
 foreach ($a in $answers.Values) { foreach ($i in $a.items) { $strings[$i.key].Forward = $i.translation; $strings[$i.key].ForwardNote = $i.note } }
-if ($StopAfter -eq 'forward') { return }
+if ($StopAfter -eq 'forward') { if ($DryRun) { Complete-DryRun }; return }
 
 # --- Checks ------------------------------------------------------------------------------------
 # Checks every record's $Field and returns key -> result; a string the checker didn't report fails.
@@ -306,6 +341,7 @@ if ($revised) {
         }
     }
 }
+if ($DryRun) { Complete-DryRun; return }
 
 # --- Final strings and origins -----------------------------------------------------------------
 foreach ($rec in $strings.Values) {

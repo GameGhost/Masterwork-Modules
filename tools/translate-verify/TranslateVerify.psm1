@@ -534,6 +534,56 @@ function Wait-UsageLimitReset([string]$Message, [scriptblock]$Clock, [scriptbloc
 
 #endregion
 
+#region Dry run
+
+# What a stage's jobs would send: @{ Calls; PromptBytes; MedianBytes; Keys (ordinal-sorted) }.
+function Measure-AgentJobs($Jobs) {
+    $sizes = [long[]]@(@($Jobs) | ForEach-Object { $script:Utf8.GetByteCount([string]$_.Prompt) })
+    [Array]::Sort($sizes)
+    $n = $sizes.Count
+    $median = if (-not $n) { 0 } elseif ($n % 2) { $sizes[[int](($n - 1) / 2)] } else { ($sizes[[int]($n / 2) - 1] + $sizes[[int]($n / 2)]) / 2 }
+    $set = [Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
+    foreach ($job in @($Jobs)) { foreach ($k in @($job.ExpectedKeys)) { if ($null -ne $k) { [void]$set.Add($k) } } }
+    $keys = [string[]]@($set)
+    [Array]::Sort($keys, [StringComparer]::Ordinal)
+    $total = [long]0
+    foreach ($s in $sizes) { $total += $s }
+    @{ Calls = $n; PromptBytes = $total; MedianBytes = $median; Keys = $keys }
+}
+
+# Every answer item stored under a stage directory, by key. Files are read oldest first, so the
+# newest answer wins for a key stored more than once.
+function Get-CachedAnswerItems([string]$Dir) {
+    $byKey = [Collections.Generic.Dictionary[string, object]]::new([StringComparer]::Ordinal)
+    if (-not (Test-Path -LiteralPath $Dir)) { return , $byKey }
+    foreach ($f in Get-ChildItem -LiteralPath $Dir -File | Where-Object Extension -eq '.json' | Sort-Object LastWriteTimeUtc, Name) {
+        $stored = [IO.File]::ReadAllText($f.FullName) | ConvertFrom-Json -AsHashtable
+        foreach ($i in @($stored['items'])) { if ($i -is [hashtable] -and $i['key']) { $byKey[$i.key] = $i } }
+    }
+    , $byKey
+}
+
+# Answers for -DryRun from the answers already in each job's directory, matched by key with the
+# request hash ignored. $Cache: directory -> items by key, filled as directories are read.
+# Returns @{ Answers = OutFile -> @{ items }; Uncached = keys with no stored answer }.
+function Get-DryRunAnswers($Jobs, [hashtable]$Cache) {
+    $answers = @{}
+    $uncached = [Collections.Generic.List[string]]::new()
+    foreach ($job in @($Jobs)) {
+        $dir = Split-Path $job.OutFile
+        if (-not $Cache.ContainsKey($dir)) { $Cache[$dir] = Get-CachedAnswerItems $dir }
+        $stored = $Cache[$dir]
+        $items = foreach ($k in @($job.ExpectedKeys)) {
+            if ($null -eq $k) { continue }
+            if ($stored.ContainsKey($k)) { $stored[$k] } else { $uncached.Add($k) }
+        }
+        $answers[$job.OutFile] = @{ items = @($items); cost = 0 }
+    }
+    @{ Answers = $answers; Uncached = @($uncached) }
+}
+
+#endregion
+
 #region Checks
 
 # Runs `checktranslation --fix` over candidate strings. Pairs: @{ Key; En; Text }.
