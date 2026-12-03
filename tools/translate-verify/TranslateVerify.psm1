@@ -121,7 +121,7 @@ function Format-ResxFile([Collections.IDictionary]$Values) {
 # Example_Entry is in scope; both rules pick the same scenario passages.
 function Test-DevNotePassage([string]$Id, [string[]]$Tags) {
     $Id -match '(?i)note|examples?$' -or ($Id -replace ' ', '') -match '(?i)^VariableList' -or
-    $Id -cin 'Extra Code', 'DECREESLIST', 'OUTDATEDFirstPara', 'FixIt' -or ($Tags | Where-Object { $_ -ieq 'NOTE' })
+    $Id -cin 'Extra Code', 'DECREESLIST', 'OUTDATEDFirstPara' -or ($Tags | Where-Object { $_ -ieq 'NOTE' })
 }
 
 # A manifest's title: a plain string, or a localized list's en-US entry (else its first). $null if absent.
