@@ -578,5 +578,14 @@ Test 'a dry run calls no agent and feeds each stage from the stored answers by k
     Assert (@($run.Lines | Where-Object { $_ -match '^\| judge \(revision\) \| 1 \|' }).Count -eq 1) "a summary row per stage:`n$($run.Lines -join "`n")"
 }
 
+Test 'a dry run with no stored answers still sizes every stage' {
+    $f = New-Fixture
+    $run = Invoke-RunnerOutput $f @{} @{ DryRun = $true; Agent = @('no-such-agent') }
+    Assert (-not $run.Error) "the dry run finishes: $($run.Error)"
+    $dry = Get-Content "$($f.Work)/dry-run.json" -Raw | ConvertFrom-Json
+    AssertEqual $dry.stages.judge.keyCount $dry.stages.judge.uncached 'no key has a stored judge answer'
+    Assert ($dry.stages.forward.calls -gt 0) 'the forward stage is sized'
+}
+
 Write-Host "`n$($script:ran - $script:failures)/$($script:ran) passed"
 if ($script:failures) { exit 1 }

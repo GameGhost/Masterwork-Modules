@@ -351,6 +351,8 @@ foreach ($a in $answers.Values) { foreach ($i in $a.items) { $strings[$i.key].Ju
 # --- Revision ----------------------------------------------------------------------------------
 foreach ($rec in $strings.Values) {
     $j = $rec.Judge1
+    # Only a dry run leaves a string without a verdict: one with no stored answer.
+    if ($null -eq $j) { continue }
     if ($j.verdict -eq 'pass') {
         if ($rec.Checks1.Failures.Count) { $rec.Status = 'unresolved'; $rec.Problem = 'The judge passed a string that fails the hard checks.' }
         else { $rec.Status = 'pass' }
@@ -373,7 +375,7 @@ if ($revised) {
         foreach ($a in $answers.Values) { foreach ($i in $a.items) { $strings[$i.key].Judge2 = $i } }
         foreach ($k in $again) {
             $rec = $strings[$k]
-            if ($rec.Judge2.verdict -eq 'pass' -and -not $rec.Checks2.Failures.Count) { $rec.Status = 'revised' }
+            if ($null -ne $rec.Judge2 -and $rec.Judge2.verdict -eq 'pass' -and -not $rec.Checks2.Failures.Count) { $rec.Status = 'revised' }
             else { $rec.Status = 'unresolved'; $rec.Problem = if ($rec.Checks2.Failures.Count) { 'The fix fails the hard checks.' } else { 'The revision failed the judge again.' } }
         }
     }
