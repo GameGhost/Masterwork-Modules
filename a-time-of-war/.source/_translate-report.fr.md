@@ -18399,6 +18399,7 @@ An unresolved string ships its latest attempt that passes the hard checks. When 
 - `WarningEvent_010`: « assis, ceinture solidement bouclée. » keeps the firm belts. As an absolute construction it agrees with both « un autre scientifique » and « deux autres scientifiques », which « sanglés à leur siège » did not.
 - `ATOW_End4_008`: the reversed opening of `ATOW_End4_002` now keeps the « et » of « au fur et à mesure »: « mesure à et fur au ».
 - `Reign8b_006`: « peuvent désormais être dépensés » restores "now", as `Reign8b_004` has it.
+- `Scoring_HelpBody`: « Ajoutez tous les éventuels points supplémentaires dus aux Aménagements fastueux de Domaine », A Time of War's official French for the same sentence (its `Scoring_002`), without the final period, as in the English. « vaniteux » rendered "Vanity" literally; every official text says « fastueux », the rulebook's word for these upgrades. Changed in the template and all three scenarios, and the shared term base now lists Vanity Estate Upgrade so the checks catch it.
 
 `checktranslation --fix` then put the non-breaking spaces inside the guillemets. The hard checks pass on both files after these changes.
 
