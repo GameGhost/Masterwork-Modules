@@ -134,7 +134,7 @@ function Get-Calls($Fixture) {
 
 # key -> @{ Value; Origin } from a written restext file.
 function Read-Written([string]$Path) {
-    $map = @{}; $origin = $null
+    $map = [hashtable]::new([StringComparer]::Ordinal); $origin = $null
     foreach ($line in Get-Content $Path -Encoding utf8) {
         if ($line -match '^# origin: (.*)$') { $origin = $Matches[1]; continue }
         if ($line -match '^([^#=\s][^=]*)=(.*)$') { $map[$Matches[1]] = @{ Value = $Matches[2]; Origin = $origin }; $origin = $null }
@@ -585,6 +585,33 @@ Test 'a dry run with no stored answers still sizes every stage' {
     $dry = Get-Content "$($f.Work)/dry-run.json" -Raw | ConvertFrom-Json
     AssertEqual $dry.stages.judge.keyCount $dry.stages.judge.uncached 'no key has a stored judge answer'
     Assert ($dry.stages.forward.calls -gt 0) 'the forward stage is sized'
+}
+
+Test 'keys that differ only in case are separate strings' {
+    $f = New-Fixture
+    Add-Content "$($f.Module)/en-US.restext" -Encoding utf8 -Value "Door_001=Go north`ndoor_001=Go south`nExit_001=Leave`nexit_001=Stay"
+    Add-Content "$($f.Module)/fr.restext" -Encoding utf8 -Value "# origin: official`nDoor_001=Allez au nord`n# origin: official`ndoor_001=Allez au sud"
+    Set-Content "$($f.Module)/passages/00003-Door.mws.yaml" -Encoding utf8 -Value @'
+format: 'mws/0.6'
+passage_id: 'Door'
+nodes:
+- type: 'text'
+  value: 'restext://Door_001'
+- type: 'text'
+  value: 'restext://door_001'
+- type: 'link'
+  label: 'restext://Exit_001'
+- type: 'link'
+  label: 'restext://exit_001'
+'@
+    Invoke-Runner $f $goodForward
+    $fr = Read-Written "$($f.Module)/fr.restext"
+    AssertEqual 'Allez au nord' $fr['Door_001'].Value 'Door_001 keeps its own translation'
+    AssertEqual 'Allez au sud' $fr['door_001'].Value 'door_001 keeps its own translation'
+    AssertEqual 'FR Leave' $fr['Exit_001'].Value 'Exit_001 is translated from its own English'
+    AssertEqual 'FR Stay' $fr['exit_001'].Value 'exit_001 is translated from its own English'
+    $judged = @(Get-Calls $f | Where-Object stage -eq 'judge' | ForEach-Object { $_.keys })
+    foreach ($k in 'Door_001', 'door_001', 'Exit_001', 'exit_001') { Assert ($judged -ccontains $k) "$k is judged" }
 }
 
 Write-Host "`n$($script:ran - $script:failures)/$($script:ran) passed"

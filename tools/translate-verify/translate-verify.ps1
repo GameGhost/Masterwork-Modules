@@ -411,7 +411,7 @@ foreach ($rec in $strings.Values) {
 
 # --- Write -------------------------------------------------------------------------------------
 if ($scope.Kind -eq 'restext') {
-    $main = @{}; $over = @{}
+    $main = New-KeyMap; $over = New-KeyMap
     foreach ($k in $scope.Preserved.Keys) {
         $p = $scope.Preserved[$k]
         $target = if ($p.File -eq 'overrides') { $over } else { $main }
@@ -431,7 +431,7 @@ if ($scope.Kind -eq 'restext') {
     }
 }
 else {
-    $values = @{}
+    $values = New-KeyMap
     foreach ($rec in $strings.Values) { if ($null -ne $rec.Written -and $rec.Written -cne $rec.Input) { $values[$rec.Key] = $rec.Written } }
     if (Test-Path $localeResx) {
         $bytes = [IO.File]::ReadAllBytes($localeResx)

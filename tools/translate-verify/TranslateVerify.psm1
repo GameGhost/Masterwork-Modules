@@ -8,11 +8,16 @@ $script:ChunkSize = 40
 
 #region Restext and resx
 
+# Maps keyed by restext key, resx name or passage id, which are case-sensitive (SmugEvent2Aa and
+# SmugEvent2aa are two keys); PowerShell's @{} and [ordered]@{} ignore case.
+function New-KeyMap { [hashtable]::new([StringComparer]::Ordinal) }
+function New-OrderedKeyMap { [Collections.Specialized.OrderedDictionary]::new([StringComparer]::Ordinal) }
+
 # Lines of a restext file in order, its values, and the `# origin:` comment directly above each key.
 function Read-Restext([string]$Path) {
     $lines = [Collections.Generic.List[hashtable]]::new()
-    $values = [ordered]@{}
-    $origins = @{}
+    $values = New-OrderedKeyMap
+    $origins = New-KeyMap
     if (Test-Path -LiteralPath $Path) {
         $origin = $null
         foreach ($raw in [IO.File]::ReadAllLines($Path, [Text.Encoding]::UTF8)) {
@@ -42,7 +47,7 @@ function Format-Restext($Layout, [hashtable]$Entries, [string[]]$Header) {
     foreach ($h in $Header) { [void]$sb.Append($h).Append("`n") }
     $heading = [Collections.Generic.List[string]]::new()
     $previousWasKey = $false
-    $written = @{}
+    $written = New-KeyMap
     foreach ($line in $Layout) {
         if ($line.Kind -ne 'key') {
             if ($previousWasKey -or $line.Kind -eq 'blank') { $heading.Clear() }
@@ -76,7 +81,7 @@ function ConvertTo-XmlText([string]$Value) {
 
 # The string entries of a resx file, name -> decoded value, in file order.
 function Read-Resx([string]$Path) {
-    $values = [ordered]@{}
+    $values = New-OrderedKeyMap
     if (Test-Path -LiteralPath $Path) {
         foreach ($m in $script:ResxData.Matches([IO.File]::ReadAllText($Path))) {
             if ($m.Groups['attrs'].Value -match '\b(type|mimetype)=') { continue }
@@ -88,7 +93,7 @@ function Read-Resx([string]$Path) {
 
 # Rewrites changed values in place and adds new keys before </root>, leaving everything else as it was.
 function Update-ResxText([string]$Text, [hashtable]$Values) {
-    $seen = @{}
+    $seen = New-KeyMap
     $updated = $script:ResxData.Replace($Text, {
             param($m)
             $name = $m.Groups['name'].Value
@@ -140,7 +145,7 @@ function Get-ManifestTitle([string]$ManifestText) {
 
 # Passages in load order: passages/ by file name, then passages-override/ (same id replaces in place).
 function Get-Passages([string]$ModuleDir) {
-    $byId = [ordered]@{}
+    $byId = New-OrderedKeyMap
     foreach ($dir in 'passages', 'passages-override') {
         $path = Join-Path $ModuleDir $dir
         if (-not (Test-Path $path)) { continue }
@@ -197,14 +202,14 @@ function Get-ModuleScope([string]$ModuleDir, [string]$Locale, [hashtable]$PriorD
     $trMain = Read-Restext (Join-Path $ModuleDir "$Locale.restext")
     $trOv = Read-Restext (Join-Path $ModuleDir "$Locale.overrides.restext")
 
-    $en = [ordered]@{}; $file = @{}
+    $en = New-OrderedKeyMap; $file = New-KeyMap
     foreach ($k in $enMain.Values.Keys) { $en[$k] = $enMain.Values[$k]; $file[$k] = 'main' }
     foreach ($k in $enOv.Values.Keys) { $en[$k] = $enOv.Values[$k]; $file[$k] = 'overrides' }
-    $tr = @{}; $trOrigin = @{}
+    $tr = New-KeyMap; $trOrigin = New-KeyMap
     foreach ($src in $trMain, $trOv) { foreach ($k in $src.Values.Keys) { $tr[$k] = $src.Values[$k]; $trOrigin[$k] = $src.Origins[$k] } }
 
     $passages = Get-Passages $ModuleDir
-    $usedBy = @{}; $usedAny = @{}
+    $usedBy = New-KeyMap; $usedAny = New-KeyMap
     foreach ($p in $passages) {
         foreach ($k in $p.Keys) {
             $usedAny[$k] = $true
@@ -214,7 +219,7 @@ function Get-ModuleScope([string]$ModuleDir, [string]$Locale, [hashtable]$PriorD
     $inScope = { param($k) -not ($usedAny.ContainsKey($k) -and -not $usedBy.ContainsKey($k)) }
 
     $units = [Collections.Generic.List[hashtable]]::new()
-    $unitOf = @{}
+    $unitOf = New-KeyMap
     foreach ($p in $passages | Where-Object { -not $_.DevNote }) {
         $context = @($p.Keys | Where-Object { $en.Contains($_) })
         $owned = @($context | Where-Object { -not $unitOf.ContainsKey($_) })
@@ -230,8 +235,8 @@ function Get-ModuleScope([string]$ModuleDir, [string]$Locale, [hashtable]$PriorD
         $units.Add(@{ Id = $id; Name = 'strings used outside passages'; Keys = $chunk; Context = $chunk })
     }
 
-    $records = [ordered]@{}
-    $preserved = @{}
+    $records = New-OrderedKeyMap
+    $preserved = New-KeyMap
     foreach ($k in $en.Keys) {
         if (-not $unitOf.ContainsKey($k)) {
             if ($tr.ContainsKey($k)) { $preserved[$k] = @{ Value = $tr[$k]; Origin = $trOrigin[$k]; File = $file[$k] } }
@@ -253,14 +258,14 @@ function Get-ModuleScope([string]$ModuleDir, [string]$Locale, [hashtable]$PriorD
 function Get-ResxScope([string]$EnglishPath, [string]$LocalePath) {
     $en = Read-Resx $EnglishPath
     $tr = Read-Resx $LocalePath
-    $groups = [ordered]@{}
+    $groups = New-OrderedKeyMap
     foreach ($k in $en.Keys) {
         $prefix = ($k -split '_', 2)[0]
         if (-not $groups.Contains($prefix)) { $groups[$prefix] = [Collections.Generic.List[string]]::new() }
         $groups[$prefix].Add($k)
     }
     $units = [Collections.Generic.List[hashtable]]::new()
-    $records = [ordered]@{}
+    $records = New-OrderedKeyMap
     foreach ($prefix in $groups.Keys) {
         foreach ($chunk in @(Split-Chunks @($groups[$prefix]) $script:ChunkSize)) {
             $id = New-UnitId ($units.Count + 1) $prefix
@@ -271,7 +276,7 @@ function Get-ResxScope([string]$EnglishPath, [string]$LocalePath) {
             }
         }
     }
-    @{ Kind = 'resx'; Records = $records; Units = $units; Preserved = @{} }
+    @{ Kind = 'resx'; Records = $records; Units = $units; Preserved = (New-KeyMap) }
 }
 
 #endregion
@@ -527,7 +532,7 @@ function Invoke-AgentJobs {
                     $got = @($items | ForEach-Object { $_['key'] })
                     $missing = @($job.ExpectedKeys | Where-Object { $_ -cnotin $got })
                     $extra = @($got | Where-Object { $_ -cnotin $job.ExpectedKeys })
-                    $dupes = @($got | Group-Object | Where-Object Count -gt 1 | ForEach-Object Name)
+                    $dupes = @($got | Group-Object -CaseSensitive | Where-Object Count -gt 1 | ForEach-Object Name)
                     if ($missing -or $extra -or $dupes) { throw "answer keys don't match: missing [$($missing -join ', ')], unexpected [$($extra -join ', ')], repeated [$($dupes -join ', ')]" }
                 }
                 $stored = [ordered]@{ hash = $job.Hash; stage = $job.Stage; unit = $job.Name; cost = $r['total_cost_usd'] ?? 0; items = $items }
@@ -637,8 +642,8 @@ function Invoke-Checks {
     param([string]$Name, [string]$Kind, [string]$Locale, $Pairs, [string[]]$TermBases, [string]$WorkDir, [string[]]$Checker)
     $dir = Join-Path $WorkDir "checks/$Name"
     New-Item -ItemType Directory -Force $dir | Out-Null
-    $result = @{}
-    $en = [ordered]@{}; $tr = [ordered]@{}
+    $result = New-KeyMap
+    $en = New-OrderedKeyMap; $tr = New-OrderedKeyMap
     foreach ($p in $Pairs) {
         $en[$p.Key] = $p.En
         if ($p.Text -match '[\r\n]') { $result[$p.Key] = @{ Text = $p.Text; Fixed = $false; Fixes = @(); Failures = @('multi-line: the translation has a line break'); Flags = @() } }
