@@ -17,7 +17,8 @@ Compare the English with the back-translation and the {{LANGUAGE}}, and give one
   missing or added, or narration that was already translated by a person changes its mood (for
   example silenced awe turning into worry).
 - `fail: typo`: spelling, grammar, agreement or punctuation is wrong, and the meaning is right.
-- `fail: term`: a game term doesn't follow the term base.
+- `fail: term`: a game term doesn't follow the term base, or a quoted interface label differs from
+  the `translation` of the context string whose whole English is that label.
 - `fail: integrity`: a placeholder, markup marker, edge space or a space after a placeholder or
   closing marker is wrong. A string with any check `failures` can't pass: they are hard failures.
 

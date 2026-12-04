@@ -255,6 +255,28 @@ function Get-ModuleScope([string]$ModuleDir, [string]$Locale, [hashtable]$PriorD
 }
 
 # The app UI: one unit per key prefix (MainMenu_, Help_, …), split into chunks.
+# The keys of the interface labels that $Keys' strings quote ("New Game", "Update to v…"), in order of
+# first quote, leaving out $Keys themselves: every other key whose whole English is the quoted text,
+# a {0} placeholder in it matching any text. Sent as context, so a string names a button by the
+# label's existing translation rather than a guess.
+function Get-QuotedLabelKeys($English, [string[]]$Keys) {
+    $quoted = [Collections.Generic.List[string]]::new()
+    foreach ($k in $Keys) {
+        foreach ($m in [regex]::Matches("$($English[$k])", '"([^"\r\n]{1,80})"')) { if (-not $quoted.Contains($m.Groups[1].Value)) { $quoted.Add($m.Groups[1].Value) } }
+    }
+    $found = [Collections.Generic.List[string]]::new()
+    foreach ($q in $quoted) {
+        foreach ($k in $English.Keys) {
+            if ($k -cin $Keys -or $found.Contains($k)) { continue }
+            $label = "$($English[$k])"
+            if ($label.Length -eq 0 -or $label.Length -gt 80) { continue }
+            $pattern = '^' + ([regex]::Escape($label) -replace '\\\{\d+(:[^}]*)?}', '.+') + '$'
+            if ($q -cmatch $pattern) { $found.Add($k) }
+        }
+    }
+    $found.ToArray()
+}
+
 function Get-ResxScope([string]$EnglishPath, [string]$LocalePath) {
     $en = Read-Resx $EnglishPath
     $tr = Read-Resx $LocalePath
@@ -269,7 +291,8 @@ function Get-ResxScope([string]$EnglishPath, [string]$LocalePath) {
     foreach ($prefix in $groups.Keys) {
         foreach ($chunk in @(Split-Chunks @($groups[$prefix]) $script:ChunkSize)) {
             $id = New-UnitId ($units.Count + 1) $prefix
-            $units.Add(@{ Id = $id; Name = "app strings $prefix*"; Keys = $chunk; Context = $chunk })
+            $context = @($chunk) + @(Get-QuotedLabelKeys $en @($chunk))
+            $units.Add(@{ Id = $id; Name = "app strings $prefix*"; Keys = $chunk; Context = $context })
             foreach ($k in $chunk) {
                 $records[$k] = @{ Key = $k; En = $en[$k]; Input = $tr[$k]; Origin = $null; Bucket = $(if ($tr.Contains($k)) { 'verify' } else { 'gap' })
                     File = 'resx'; Unit = $id; PriorDraft = $null; Passages = @() }

@@ -28,6 +28,10 @@ run across several keys, but never answer for them. A key used in other passages
 (`alsoUsedIn`) needs one string that fits every use. A key can appear in more than one passage
 below, as context in one and to translate in another: answer for it once.
 
+App strings often quote an interface label, such as "New Game". When a context string's whole
+English is that label, quote its `translation` exactly, as written there. When no context string
+gives the label, translate it and say so in your note.
+
 ## Integrity
 
 Each string is shown on its own, one line, and spliced together with its neighbours at run time.

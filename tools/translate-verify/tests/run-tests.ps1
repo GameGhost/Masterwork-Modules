@@ -377,6 +377,35 @@ Test 'the app resx is verified and missing keys are added' {
     Assert (Test-Path "$($f.Work)/report.md") 'the app report goes to the work directory'
 }
 
+Test 'an app string that quotes an interface label gets that label as context' {
+    Import-Module (Join-Path $PSScriptRoot '../TranslateVerify.psm1') -Force
+    $root = Join-Path ([IO.Path]::GetTempPath()) "tv-test-$([guid]::NewGuid().ToString('N').Substring(0, 8))"
+    New-Item -ItemType Directory -Force $root | Out-Null
+    Set-Content "$root/AppStrings.resx" -Encoding utf8 -Value @'
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="MainMenu_Play" xml:space="preserve"><value>Play</value></data>
+  <data name="Store_UpdateTo" xml:space="preserve"><value>Update to v{0}</value></data>
+  <data name="Store_Quit" xml:space="preserve"><value>Quit</value></data>
+  <data name="Help_Body" xml:space="preserve"><value>Press "Play", or "Update to v…" for a newer one. "Unknown" is no label.</value></data>
+  <data name="Help_Quit" xml:space="preserve"><value>"Help" is its own group's.</value></data>
+  <data name="Help_Title" xml:space="preserve"><value>Help</value></data>
+</root>
+'@
+    Set-Content "$root/AppStrings.fr.resx" -Encoding utf8 -Value @'
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="MainMenu_Play" xml:space="preserve"><value>Jouer</value></data>
+</root>
+'@
+    $scope = Get-ResxScope "$root/AppStrings.resx" "$root/AppStrings.fr.resx"
+    $help = @($scope.Units | Where-Object Name -eq 'app strings Help*')[0]
+    AssertEqual 'Help_Body,Help_Quit,Help_Title' ($help.Keys -join ',') 'the unit still owns only its own keys'
+    AssertEqual 'Help_Body,Help_Quit,Help_Title,MainMenu_Play,Store_UpdateTo' ($help.Context -join ',') 'quoted labels follow as context, a placeholder matching any text'
+    $menu = @($scope.Units | Where-Object Name -eq 'app strings MainMenu*')[0]
+    AssertEqual 'MainMenu_Play' ($menu.Context -join ',') 'a unit that quotes nothing gets no extra context'
+}
+
 Test 'passages share a call, each under its own heading, with unique keys' {
     $f = New-Fixture
     $s = $goodForward.Clone(); $s.judge = @{ Setup_Title = @{ verdict = 'fail: meaning'; reason = 'wrong'; fix = 'Le Hameau' } }

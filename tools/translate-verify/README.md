@@ -153,13 +153,39 @@ the agents see keys, not comments. Then copy each verified string into its manif
 list entry with an `# origin:` YAML comment, or into the stylesheet as a `:lang(<locale>)`
 override. The report lists every string's English, so it is all a rerun needs.
 
+### Adding or changing app strings
+
+The app's interface strings live in Masterwork's `AppStrings.resx`, and each language in
+`AppStrings.<locale>.resx` beside it. Masterwork's test suite fails until every English key has a
+French entry, so translate a new or changed string in the same change that adds it:
+
+1. Add the English key, or change its text. Never write the translation yourself: leave a new key
+   out of the locale file, and delete the locale entry of a key whose English you rewrote. Text
+   already in the file counts as a person's, and the judge only fails it for a real error, so a
+   stale entry gets a minimal fix instead of a fresh translation.
+2. When a string names a button or a setting, quote its label exactly as its own key's English
+   says it, in straight double quotes: `"Save and Quit"`. Write a placeholder's part as `…`:
+   `"Update to v…"` names `Update to v{0}`. The runner then sends that key's translation along as
+   context, and the agents use it rather than guessing.
+3. Keep each key prefix (`Help_`, `ManageModules_`) at 40 keys or fewer. A bigger group is split in
+   two, which renumbers every later group and reruns all their calls.
+4. Run the command above. It needs `claude` on the `PATH`; with Claude Code installed only as the
+   VS Code extension, add the extension's `resources/native-binary` folder to the `PATH` rather than
+   passing `-Agent`, since the agent command is part of every call's hash (see below).
+5. Read the report (`report.md` in the work directory): each translator note, and every string
+   with the game's name or another placeholder filled in. A placeholder hides grammar around it from
+   the judge, such as French's `de` before a title that starts with an article.
+6. Commit the locale file with the English. Commit a report for the strings you changed beside the
+   resx's other reports in Masterwork's `docs/` (`translate-report.AppStrings.<locale>.<topic>.md`),
+   noting any hand fixes.
+
 ### Stopping and resuming
 
 Each agent answer is saved under the work directory with a hash of its exact request. Run the same
 command again and finished calls are skipped, so an interrupted or failed run picks up where it
 stopped. A call whose input changed (an edited string or term, a new forward draft) runs again, and
 only that one: an unchanged translation keeps its back-translation. A call is a group of about 40
-strings, so an edit reruns its whole group, not just its passage. A change to `-Model`,
+strings, so an edit reruns its whole group, not just its passage. A change to `-Model`, `-Agent`,
 `-StageModel` or `-GroupSize` reruns every call it touches.
 
 A failed call is retried once, then left with a `.err` file beside its answer's place. A usage
