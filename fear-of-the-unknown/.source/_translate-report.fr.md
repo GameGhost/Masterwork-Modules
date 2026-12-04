@@ -22178,6 +22178,7 @@ An unresolved string ships its latest attempt that passes the hard checks. When 
 - `Scoring_005`, `TheCreatureCard_004`, `TheCreatureCard2_005`: the Masterwork card name is « Grand Œuvre - La Créature », with a capital article, as the judge asked. The term-case fix kept lowering it, because the scenario term for The Creature was « la Créature »; that term is now « Créature », with the article in its note.
 - `BusinessMeetb_001`: « Un investissement sournois », the same as the heading `Heading_ASlyInvestment` and the term base. « sournois » is closer to "sly" than « douteux », and the lowercase follows French title case.
 - `Scoring_HelpBody`: « Ajoutez tous les éventuels points supplémentaires dus aux Aménagements fastueux de Domaine », A Time of War's official French for the same sentence (its `Scoring_002`), without the final period, as in the English. « vaniteux » rendered "Vanity" literally; every official text says « fastueux », the rulebook's word for these upgrades. Changed in the template and all three scenarios, and the shared term base now lists Vanity Estate Upgrade so the checks catch it.
+- `S4Kill1_004`, `SmugEvent2A_003`, `IsoIdentificationSignIn_004`: back to « la bouchère de la ville », « notre belle ville » and « enveloppait la ville », as the official text has them. The fixer had capitalized them because the source's Town Hall counted as the Town game space; the shared Town term now leaves Town Hall out.
 
 Kept as shipped:
 

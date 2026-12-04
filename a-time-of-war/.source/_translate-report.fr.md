@@ -18400,6 +18400,7 @@ An unresolved string ships its latest attempt that passes the hard checks. When 
 - `ATOW_End4_008`: the reversed opening of `ATOW_End4_002` now keeps the « et » of « au fur et à mesure »: « mesure à et fur au ».
 - `Reign8b_006`: « peuvent désormais être dépensés » restores "now", as `Reign8b_004` has it.
 - `Scoring_HelpBody`: « Ajoutez tous les éventuels points supplémentaires dus aux Aménagements fastueux de Domaine », A Time of War's official French for the same sentence (its `Scoring_002`), without the final period, as in the English. « vaniteux » rendered "Vanity" literally; every official text says « fastueux », the rulebook's word for these upgrades. Changed in the template and all three scenarios, and the shared term base now lists Vanity Estate Upgrade so the checks catch it.
+- `IntroConflict_002`, `TakeEventFlag_002`: back to « la petite ville » and « la ville avait finalement entendu raison ». The fixer had capitalized them because the source's Town Hall counted as the Town game space; the shared Town term now leaves Town Hall out. The same two strings, and `TakeEvent_003`, now write « l'Hôtel de ville », the scenario term's majority spelling, which the Town term had kept from applying.
 
 `checktranslation --fix` then put the non-breaking spaces inside the guillemets. The hard checks pass on both files after these changes.
 
