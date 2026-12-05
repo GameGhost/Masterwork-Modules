@@ -32,6 +32,7 @@ what was kept as shipped and what is deferred.
   out outside the Paradox rounds.
 - **Pages 17 and 20 in the Warning hubs** (`Warning2`, `Warning3`) link the Church explanation, as
   Monarch Reign 3 does, since the printed pages carry its variable action.
-- **Text slips**: "against" no longer shows literal markup, and a missing space after the village
+- **Text slips**: "against" no longer shows literal markup, "When the the round" and "{faction}'s noble
+  cause" (on plural faction names) are corrected, and a missing space after the village
   name and after the Crown directions is restored.
 - **Naming the village "debug"** no longer prints a version number in the Gen III intros.
