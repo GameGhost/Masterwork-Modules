@@ -111,20 +111,5 @@ nodes:
         value: 'restext://SmugEvent2A_010'
       # ../.source/FearoftheUnknown_Eng_v15.cs:12538
       - type: 'break'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:12540
-    - type: 'conditional'
-      if: 'idA != "yes" && idB != "yes" && idC != "yes" && idD != "yes" && idE != "yes"'
-      then:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:12542
-      - type: 'text'
-        # ../en-US.restext:1051 | "{nameA} loses **{tempcree..."
-        value: 'restext://SmugEvent2A_005'
-    else:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:12555
-    - type: 'assign'
-      var: 'tempcreep'
-      expr: 'rand_between(2, 3, "SmugEvent2A_1")'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:12556
-    - type: 'text'
-      # ../en-US.restext:1051 | "{nameA} loses **{tempcree..."
-      value: 'restext://SmugEvent2A_005'
+    # ../.source/FearoftheUnknown_Eng_v15.cs:12540-12558 also gave nameA the bonus when nobody had
+    # visited the Town Hall. Removed: nobody gains it then.
