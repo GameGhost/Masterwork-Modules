@@ -25,6 +25,28 @@ the full licensing boundary (never commit `.source/` or anything CC BY-NC-SA-der
 (`_Setup_01`–`07`, `_Scoring_01`–`04`) not already replacing an extracted passage_id — 373 total as
 loaded (`ModuleLoader`'s `module.Passages.Count`).
 
+## Changes from the original
+
+Where this module knowingly plays differently from the original app's script. The bugs were triaged
+in [Masterwork-Modules#8](https://github.com/GameGhost/Masterwork-Modules/issues/8), which also lists
+what was kept as shipped.
+
+- **Sealed Envelope passwords** (`Passcodechk`) ignore case and spaces, and the French edition's
+  passwords work whatever the text language. The original took only the exact lower-case or
+  capitalized English word.
+- **A wrong password** (`EnvPasscode`) asks again. Extraction had lost the source's `else`, which left
+  no way on.
+- **Town-name secrets** "Rage" and "Kraven" (`Dubious`) ignore case and spaces.
+- **The Fraternity of Hunters** (`HuntersHUBcode`) no longer stops the game at every player count. It
+  picks the two hunting pairs directly: a fixed pair for 2 players, and for 3 one player hunts twice.
+- **"Still Wary"** (`Evilsforgive`) lists only the Wolves allies. The original always added the first
+  player too.
+- **The Immortality Masterwork Upgrade** is now recorded when it's handed out
+  (`ImmortalityMWUpdate2`), so "Escaping the Curse" (`RippedMasterwork`) tells its holder to discard
+  it. The original never set that flag.
+- **Kept as shipped:** the Gen III Gloomy Gothic passages test `exposeA <= 1` (and B, C) where
+  others test `> 0`. It looks inconsistent, but it's the same in every version of the source.
+
 ## Re-extracting
 
 Run from [Masterwork](https://github.com/GameGhost/Masterwork) (the code repo, a sibling of this repo) after building the extractor:
