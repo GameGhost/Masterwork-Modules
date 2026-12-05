@@ -79,6 +79,25 @@ nodes:
 - type: 'assign'
   var: 'war'
   expr: 'rand_between(1, 2, "ATimeofWarIntro_0")'
+# Not in the source: the "Paradox" and "Destruction" village names force the Gen II branch from the
+# start, so the early rumors agree with it. The source applied them only later, and not on every
+# route (TakeSides3 skipped it when heading straight to TowardsWar). The English names are canonical
+# in every language. Case and spaces are ignored.
+- type: 'let'
+  var: 'townKey'
+  expr: 'townname.toLower().replace(" ", "")'
+- type: 'conditional'
+  conditions:
+  - if: 'townKey == "paradox"'
+    then:
+    - type: 'assign'
+      var: 'war'
+      expr: '1'
+  - if: 'townKey == "destruction"'
+    then:
+    - type: 'assign'
+      var: 'war'
+      expr: '2'
 # ../.source/ATimeofWar_Eng_v8.cs:1319
 - type: 'assign'
   var: 'warwinner'

@@ -20,6 +20,8 @@ nodes:
   target: 'BenevolenceBonus' # ./00138-BenevolenceBonus.mws.yaml
   snapshot: true
 # ../.source/ATimeofWar_Eng_v8.cs:24343
+# The source compared players B and C only with the players after them, so a tie could still name
+# a winner. At 3 and 4 players each one is now compared with all the others.
 - type: 'switch'
   on: 'benevolent'
   cases:
@@ -63,7 +65,7 @@ nodes:
             - type: 'assign'
               var: 'mostben'
               expr: 'nameA'
-          - if: 'plbreigng > max(plcreigng)'
+          - if: 'plbreigng > max(plareigng, plcreigng)'
             then:
             # ../.source/ATimeofWar_Eng_v8.cs:24368
             - type: 'assign'
@@ -92,13 +94,13 @@ nodes:
             - type: 'assign'
               var: 'mostben'
               expr: 'nameA'
-          - if: 'plbreigng > max(plcreigng, pldreigng)'
+          - if: 'plbreigng > max(plareigng, plcreigng, pldreigng)'
             then:
             # ../.source/ATimeofWar_Eng_v8.cs:24387
             - type: 'assign'
               var: 'mostben'
               expr: 'nameB'
-          - if: 'plcreigng > max(pldreigng)'
+          - if: 'plcreigng > max(plareigng, plbreigng, pldreigng)'
             then:
             # ../.source/ATimeofWar_Eng_v8.cs:24391
             - type: 'assign'
@@ -196,7 +198,7 @@ nodes:
             - type: 'assign'
               var: 'mostben'
               expr: 'nameA'
-          - if: 'plbreigne > max(plcreigne)'
+          - if: 'plbreigne > max(plareigne, plcreigne)'
             then:
             # ../.source/ATimeofWar_Eng_v8.cs:24455
             - type: 'assign'
@@ -225,13 +227,13 @@ nodes:
             - type: 'assign'
               var: 'mostben'
               expr: 'nameA'
-          - if: 'plbreigne > max(plcreigne, pldreigne)'
+          - if: 'plbreigne > max(plareigne, plcreigne, pldreigne)'
             then:
             # ../.source/ATimeofWar_Eng_v8.cs:24474
             - type: 'assign'
               var: 'mostben'
               expr: 'nameB'
-          - if: 'plcreigne > max(pldreigne)'
+          - if: 'plcreigne > max(plareigne, plbreigne, pldreigne)'
             then:
             # ../.source/ATimeofWar_Eng_v8.cs:24478
             - type: 'assign'

@@ -72,19 +72,12 @@ nodes:
   snapshot: true
 # ../.source/ATimeofWar_Eng_v8.cs:4290
 - type: 'break'
-# ../.source/ATimeofWar_Eng_v8.cs:4291
-- type: 'conditional'
-  if: 'townname == "debug"'
-  then:
-  # ../.source/ATimeofWar_Eng_v8.cs:4293
-  - type: 'text'
-    # ../en-US.restext:49 | "v1.0"
-    value: 'restext://Common_VersionOnePointZero'
 # ../.source/ATimeofWar_Eng_v8.cs:4295
 - type: 'assign'
   var: 'accolade'
   expr: 'rand_between(12, 13, "ParadoxIntro_0")'
-# ../.source/ATimeofWar_Eng_v8.cs:4296
+# ../.source/ATimeofWar_Eng_v8.cs:4296 drew 1-8 here, which ParadoxEvent then used even when no
+# paradox happened (ParadoxRandoEvent draws the real one). Starts at 0, ParadoxEvent's no-paradox case.
 - type: 'assign'
   var: 'timemistake'
-  expr: 'rand_between(1, 8, "ParadoxIntro_1")'
+  expr: '0'

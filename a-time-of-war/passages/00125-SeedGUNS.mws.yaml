@@ -10,17 +10,21 @@ title: '{gunsbonus == 1 ? "restext://SeedGUNS_001" : gunsbonus == 2 ? "restext:/
 layout: 'narration'
 nodes:
 # ../.source/ATimeofWar_Eng_v8.cs:14192
+# Town-name secrets ignore case and spaces; the source matched the exact word.
+- type: 'let'
+  var: 'townKey'
+  expr: 'townname.toLower().replace(" ", "")'
 - type: 'switch'
-  on: 'townname'
+  on: 'townKey'
   cases:
   # ../en-US.restext:285 | "Paradox"
-  - match: 'restext://Town_Paradox'
+  - match: 'paradox'
     nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:14194
     - type: 'assign'
       var: 'war'
       expr: '1'
-  - match: 'Destruction'
+  - match: 'destruction'
     nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:14198
     - type: 'assign'

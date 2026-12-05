@@ -162,17 +162,21 @@ nodes:
       if: 'pass == "Warwarn"'
       then:
       # ../.source/ATimeofWar_Eng_v8.cs:2248
+      # Town-name secrets ignore case and spaces; the source matched the exact word.
+      - type: 'let'
+        var: 'townKey'
+        expr: 'townname.toLower().replace(" ", "")'
       - type: 'switch'
-        on: 'townname'
+        on: 'townKey'
         cases:
         # ../en-US.restext:285 | "Paradox"
-        - match: 'restext://Town_Paradox'
+        - match: 'paradox'
           nodes:
           # ../.source/ATimeofWar_Eng_v8.cs:2250
           - type: 'assign'
             var: 'war'
             expr: '1'
-        - match: 'Destruction'
+        - match: 'destruction'
           nodes:
           # ../.source/ATimeofWar_Eng_v8.cs:2254
           - type: 'assign'

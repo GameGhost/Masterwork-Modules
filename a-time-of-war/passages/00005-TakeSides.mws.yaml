@@ -18,6 +18,45 @@ nodes:
 - type: 'conditional'
   if: '!rumblings'
   then:
+  # The source drew the tracker space and start player inside the setup popup, so every hub visit
+  # before the first Town Hall visit showed new ones. They're drawn once now, on the first visit.
+  - type: 'conditional'
+    if: 'takeSidesStart == ""'
+    then:
+    # ../.source/ATimeofWar_Eng_v8.cs:1537
+    - type: 'switch'
+      on: 'players'
+      cases:
+      - match: 2
+        nodes:
+        # ../.source/ATimeofWar_Eng_v8.cs:1539
+        - type: 'assign'
+          var: 'tracker'
+          expr: 'rand_between(4, 6, "TakeSides_0")'
+        # ../.source/ATimeofWar_Eng_v8.cs:1567
+        - type: 'assign'
+          var: 'takeSidesStart'
+          expr: '[nameA, nameB].shuffled("TakeSides_4")[0]'
+      - match: 3
+        nodes:
+        # ../.source/ATimeofWar_Eng_v8.cs:1543
+        - type: 'assign'
+          var: 'tracker'
+          expr: 'rand_between(6, 8, "TakeSides_1")'
+        # ../.source/ATimeofWar_Eng_v8.cs:1571
+        - type: 'assign'
+          var: 'takeSidesStart'
+          expr: '[nameA, nameB, nameC].shuffled("TakeSides_5")[0]'
+      - match: 4
+        nodes:
+        # ../.source/ATimeofWar_Eng_v8.cs:1547
+        - type: 'assign'
+          var: 'tracker'
+          expr: 'rand_between(7, 9, "TakeSides_2")'
+        # ../.source/ATimeofWar_Eng_v8.cs:1575
+        - type: 'assign'
+          var: 'takeSidesStart'
+          expr: '[nameA, nameB, nameC, nameD].shuffled("TakeSides_6")[0]'
   # ../.source/ATimeofWar_Eng_v8.cs:1499
   - type: 'popup'
     layout: 'setup'
@@ -33,62 +72,9 @@ nodes:
     - type: 'text'
       # ../en-US.restext:336 | "Turn to the **A Time of W..."
       value: 'restext://TakeSides_004'
-    # ../.source/ATimeofWar_Eng_v8.cs:1537
-    - type: 'switch'
-      on: 'players'
-      cases:
-      - match: 2
-        nodes:
-        # ../.source/ATimeofWar_Eng_v8.cs:1539
-        - type: 'assign'
-          var: 'tracker'
-          expr: 'rand_between(4, 6, "TakeSides_0")'
-      - match: 3
-        nodes:
-        # ../.source/ATimeofWar_Eng_v8.cs:1543
-        - type: 'assign'
-          var: 'tracker'
-          expr: 'rand_between(6, 8, "TakeSides_1")'
-      - match: 4
-        nodes:
-        # ../.source/ATimeofWar_Eng_v8.cs:1547
-        - type: 'assign'
-          var: 'tracker'
-          expr: 'rand_between(7, 9, "TakeSides_2")'
-      - match: 5
-        nodes:
-        # ../.source/ATimeofWar_Eng_v8.cs:1551
-        - type: 'assign'
-          var: 'tracker'
-          expr: 'rand_between(9, 11, "TakeSides_3")'
-    # ../.source/ATimeofWar_Eng_v8.cs:1565
-    - type: 'switch'
-      on: 'players'
-      cases:
-      - match: 2
-        nodes:
-        # ../.source/ATimeofWar_Eng_v8.cs:1567
-        - type: 'let'
-          var: '_rnd_TakeSides_0'
-          expr: '[nameA, nameB].shuffled("TakeSides_4")[0]'
-      - match: 3
-        nodes:
-        # ../.source/ATimeofWar_Eng_v8.cs:1571
-        - type: 'let'
-          var: '_rnd_TakeSides_0'
-          expr: '[nameA, nameB, nameC].shuffled("TakeSides_5")[0]'
-      - match: 4
-        nodes:
-        # ../.source/ATimeofWar_Eng_v8.cs:1575
-        - type: 'let'
-          var: '_rnd_TakeSides_0'
-          expr: '[nameA, nameB, nameC, nameD].shuffled("TakeSides_6")[0]'
-      - match: 5
-        nodes:
-        # ../.source/ATimeofWar_Eng_v8.cs:1579
-        - type: 'let'
-          var: '_rnd_TakeSides_0'
-          expr: '[nameA, nameB, nameC, nameD, nameE].shuffled("TakeSides_7")[0]'
+    - type: 'let'
+      var: '_rnd_TakeSides_0'
+      expr: 'takeSidesStart'
     # ../.source/ATimeofWar_Eng_v8.cs:1532
     - type: 'break'
       style: 'paragraph'
