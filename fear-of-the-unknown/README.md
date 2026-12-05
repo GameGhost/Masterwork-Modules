@@ -10,6 +10,8 @@ Where this module knowingly plays differently from the original app's script. Th
 in [Masterwork-Modules#8](https://github.com/GameGhost/Masterwork-Modules/issues/8), which also lists
 what was kept as shipped and what is deferred.
 
+- **The Gen I tracker space** (`Mania`) is drawn once. The original drew a new one every time the hub
+  was shown before its setup was done.
 - **Retrieval of Property** (`AsylumMeet`) checks the visiting player's own visits. The original sent
   everyone to the completed version once any player had visited twice.
 - **The Town Hall bonus in the Smuggler's event** (`SmugEvent2A`) goes only to players who have

@@ -18,21 +18,12 @@ nodes:
 - type: 'conditional'
   if: '!whpg'
   then:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:1831
-  - type: 'popup'
-    layout: 'setup'
-    # ../en-US.restext:370 | "Accept"
-    okay: 'restext://UIButton_Accept'
-    header:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:1835
-    - type: 'image'
-      asset: 'image://setup/AngryMobSetup1'
-      style: 'setup-image'
-    content:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:1837
-    - type: 'text'
-      # ../en-US.restext:417 | "Turn to the **Fear of the..."
-      value: 'restext://Mania_004'
+  # The source drew the tracker space inside the setup popup, so every hub visit before the flag was
+  # set showed a new one. It's drawn once now, on the first visit. The start player comes from
+  # FearoftheUnknownStart; the source's second draw here never ran in extraction (duplicate cases).
+  - type: 'conditional'
+    if: 'tracker == 0'
+    then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:1863
     - type: 'switch'
       on: 'players'
@@ -55,40 +46,21 @@ nodes:
         - type: 'assign'
           var: 'tracker'
           expr: 'rand_between(7, 9, "Mania_1")'
-      - match: 5
-        nodes:
-        # ../.source/FearoftheUnknown_Eng_v15.cs:1877
-        - type: 'assign'
-          var: 'tracker'
-          expr: 'rand_between(8, 10, "Mania_2")'
-      - match: 2
-        nodes:
-        # ../.source/FearoftheUnknown_Eng_v15.cs:1891
-        - type: 'assign'
-          var: 'randomplayer'
-          expr: '[nameA, nameB].shuffled("Mania_3")[0]'
-      - match: 3
-        nodes:
-        # ../.source/FearoftheUnknown_Eng_v15.cs:1895
-        - type: 'assign'
-          var: 'randomplayer'
-          expr: '[nameA, nameB, nameC].shuffled("Mania_4")[0]'
-      - match: 4
-        nodes:
-        # ../.source/FearoftheUnknown_Eng_v15.cs:1899
-        - type: 'assign'
-          var: 'randomplayer'
-          expr: '[nameA, nameB, nameC, nameD].shuffled("Mania_5")[0]'
-      - match: 5
-        nodes:
-        # ../.source/FearoftheUnknown_Eng_v15.cs:1903
-        - type: 'assign'
-          var: 'randomplayer'
-          expr: '[nameA, nameB, nameC, nameD, nameE].shuffled("Mania_6")[0]'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:1905
-    - type: 'assign'
-      var: 'randomname'
-      expr: 'randomplayer'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:1831
+  - type: 'popup'
+    layout: 'setup'
+    # ../en-US.restext:370 | "Accept"
+    okay: 'restext://UIButton_Accept'
+    header:
+    # ../.source/FearoftheUnknown_Eng_v15.cs:1835
+    - type: 'image'
+      asset: 'image://setup/AngryMobSetup1'
+      style: 'setup-image'
+    content:
+    # ../.source/FearoftheUnknown_Eng_v15.cs:1837
+    - type: 'text'
+      # ../en-US.restext:417 | "Turn to the **Fear of the..."
+      value: 'restext://Mania_004'
     # ../.source/FearoftheUnknown_Eng_v15.cs:1858
     - type: 'break'
       style: 'paragraph'
