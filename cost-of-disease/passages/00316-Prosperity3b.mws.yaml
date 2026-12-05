@@ -89,12 +89,29 @@ nodes:
     # ../.source/TheCostofDisease_Eng_v10.cs:32509
     - type: 'break'
       style: 'paragraph'
-    # ../.source/TheCostofDisease_Eng_v10.cs:32512
-    - type: 'link'
+    # ../.source/TheCostofDisease_Eng_v10.cs:32512 linked straight to scoring. Like Prosperity3, end
+    # the Generation with the end-of-round popup, which also advances the round progress.
+    - type: 'popup'
+      layout: 'end_of_round'
       # ../en-US.restext:46 | "Click at the end of the G..."
       label: 'restext://Click_EndGeneration_FinalScoring'
       target: 'Scoring' # ./00013-Scoring.mws.yaml
+      # ../en-US.restext:360 | "End of Round"
+      okay: 'restext://UIButton_EndOfRound'
+      onclose:
+      - type: 'assign'
+        var: '_ProgressRound'
+        expr: '9'
       snapshot: true
+      content:
+      - type: 'text'
+        # ../en-US.restext:307 | "The Late Years of the Thi..."
+        value: 'restext://Round_GenerationIII_LateEnded'
+      - type: 'break'
+        style: 'paragraph'
+      - type: 'text'
+        # ../en-US.restext:305 | "Perform any End of Round ..."
+        value: 'restext://Round_EndOfRoundActions_Rule'
   else:
   # ../.source/TheCostofDisease_Eng_v10.cs:32522
   - type: 'popup'
@@ -170,9 +187,26 @@ nodes:
     # ../.source/TheCostofDisease_Eng_v10.cs:32598
     - type: 'break'
       style: 'paragraph'
-    # ../.source/TheCostofDisease_Eng_v10.cs:32601
-    - type: 'link'
+    # ../.source/TheCostofDisease_Eng_v10.cs:32601 linked straight to scoring. Like Prosperity3, end
+    # the Generation with the end-of-round popup, which also advances the round progress.
+    - type: 'popup'
+      layout: 'end_of_round'
       # ../en-US.restext:46 | "Click at the end of the G..."
       label: 'restext://Click_EndGeneration_FinalScoring'
       target: 'Scoring' # ./00013-Scoring.mws.yaml
+      # ../en-US.restext:360 | "End of Round"
+      okay: 'restext://UIButton_EndOfRound'
+      onclose:
+      - type: 'assign'
+        var: '_ProgressRound'
+        expr: '9'
       snapshot: true
+      content:
+      - type: 'text'
+        # ../en-US.restext:307 | "The Late Years of the Thi..."
+        value: 'restext://Round_GenerationIII_LateEnded'
+      - type: 'break'
+        style: 'paragraph'
+      - type: 'text'
+        # ../en-US.restext:305 | "Perform any End of Round ..."
+        value: 'restext://Round_EndOfRoundActions_Rule'

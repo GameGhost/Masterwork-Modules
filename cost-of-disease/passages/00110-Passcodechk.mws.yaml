@@ -5,106 +5,114 @@ passage_id: 'Passcodechk'
 layout: 'narration'
 nodes:
 # ../.source/TheCostofDisease_Eng_v10.cs:12053
-# Envelope passwords ignore case and spaces. The source matched only exact lower-case or
-# capitalized words.
+# Envelope passwords ignore case and spaces, and each works once; a reused one fails like a wrong one.
+# The source matched only exact lower-case or capitalized words, and any number of times.
 - type: 'let'
   var: 'passwordKey'
   expr: 'password.toLower().replace(" ", "")'
+# The French edition's envelopes print French passwords (alpha is the same in both). Accepting
+# either edition's lets a player use their own envelopes whatever the text language.
 - type: 'switch'
   on: 'passwordKey'
   cases:
   - match: 'alpha'
     nodes:
-    # ../.source/TheCostofDisease_Eng_v10.cs:12055
-    - type: 'assign'
-      var: 'meet'
-      expr: 'let1'
-    # ../.source/TheCostofDisease_Eng_v10.cs:12056
-    - type: 'goto'
-      target: 'HubertusWolves1' # ./00046-HubertusWolves1.mws.yaml
-  - match: 'moon'
+    - type: 'let'
+      var: 'envelope'
+      expr: '"w1"'
+  - match: ['moon', 'lune']
     nodes:
-    # ../.source/TheCostofDisease_Eng_v10.cs:12060
-    - type: 'assign'
-      var: 'meet'
-      expr: 'let2'
-    # ../.source/TheCostofDisease_Eng_v10.cs:12061
-    - type: 'goto'
-      target: 'HubertusWolves2' # ./00103-HubertusWolves2.mws.yaml
-  - match: 'howl'
+    - type: 'let'
+      var: 'envelope'
+      expr: '"w2"'
+  - match: ['howl', 'hurlement']
     nodes:
-    # ../.source/TheCostofDisease_Eng_v10.cs:12065
-    - type: 'assign'
-      var: 'meet'
-      expr: 'let3'
-    # ../.source/TheCostofDisease_Eng_v10.cs:12066
-    - type: 'goto'
-      target: 'HubertusWolves3' # ./00105-HubertusWolves3.mws.yaml
-  - match: 'right'
+    - type: 'let'
+      var: 'envelope'
+      expr: '"w3"'
+  - match: ['right', 'droite']
     nodes:
-    # ../.source/TheCostofDisease_Eng_v10.cs:12070
-    - type: 'assign'
-      var: 'meet'
-      expr: 'let4'
-    # ../.source/TheCostofDisease_Eng_v10.cs:12071
-    - type: 'goto'
-      target: 'HubertusHunters1' # ./00106-HubertusHunters1.mws.yaml
-  - match: 'cross'
+    - type: 'let'
+      var: 'envelope'
+      expr: '"h1"'
+  - match: ['cross', 'croix']
     nodes:
-    # ../.source/TheCostofDisease_Eng_v10.cs:12075
-    - type: 'assign'
-      var: 'meet'
-      expr: 'let5'
-    # ../.source/TheCostofDisease_Eng_v10.cs:12076
-    - type: 'goto'
-      target: 'HubertusHunters2' # ./00108-HubertusHunters2.mws.yaml
-  - match: 'bolt'
+    - type: 'let'
+      var: 'envelope'
+      expr: '"h2"'
+  - match: ['bolt', 'boulon']
     nodes:
-    # ../.source/TheCostofDisease_Eng_v10.cs:12080
-    - type: 'assign'
-      var: 'meet'
-      expr: 'let6'
-    # ../.source/TheCostofDisease_Eng_v10.cs:12081
-    - type: 'goto'
-      target: 'HubertusHunters3' # ./00109-HubertusHunters3.mws.yaml
-  # The French edition's envelopes print French passwords (alpha is the same in both). Accepting
-  # either edition's lets a player use their own envelopes whatever the text language.
-  - match: 'lune'
-    nodes:
-    - type: 'assign'
-      var: 'meet'
-      expr: 'let2'
-    - type: 'goto'
-      target: 'HubertusWolves2' # ./00103-HubertusWolves2.mws.yaml
-  - match: 'hurlement'
-    nodes:
-    - type: 'assign'
-      var: 'meet'
-      expr: 'let3'
-    - type: 'goto'
-      target: 'HubertusWolves3' # ./00105-HubertusWolves3.mws.yaml
-  - match: 'droite'
-    nodes:
-    - type: 'assign'
-      var: 'meet'
-      expr: 'let4'
-    - type: 'goto'
-      target: 'HubertusHunters1' # ./00106-HubertusHunters1.mws.yaml
-  - match: 'croix'
-    nodes:
-    - type: 'assign'
-      var: 'meet'
-      expr: 'let5'
-    - type: 'goto'
-      target: 'HubertusHunters2' # ./00108-HubertusHunters2.mws.yaml
-  - match: 'boulon'
-    nodes:
-    - type: 'assign'
-      var: 'meet'
-      expr: 'let6'
-    - type: 'goto'
-      target: 'HubertusHunters3' # ./00109-HubertusHunters3.mws.yaml
+    - type: 'let'
+      var: 'envelope'
+      expr: '"h3"'
   default:
+  - type: 'let'
+    var: 'envelope'
+    expr: '""'
+- type: 'conditional'
+  if: 'envelope == "" || usedEnvelopes.contains("|" + envelope + "|")'
+  then:
   # ../.source/TheCostofDisease_Eng_v10.cs:12115
   - type: 'goto'
     target: 'FailedMeeting' # ./00313-FailedMeeting.mws.yaml
+  else:
+  - type: 'assign'
+    var: 'usedEnvelopes'
+    expr: 'usedEnvelopes + "|" + envelope + "|"'
+  - type: 'switch'
+    on: 'envelope'
+    cases:
+    - match: 'w1'
+      nodes:
+      # ../.source/TheCostofDisease_Eng_v10.cs:12055
+      - type: 'assign'
+        var: 'meet'
+        expr: 'let1'
+      # ../.source/TheCostofDisease_Eng_v10.cs:12056
+      - type: 'goto'
+        target: 'HubertusWolves1' # ./00046-HubertusWolves1.mws.yaml
+    - match: 'w2'
+      nodes:
+      # ../.source/TheCostofDisease_Eng_v10.cs:12060
+      - type: 'assign'
+        var: 'meet'
+        expr: 'let2'
+      # ../.source/TheCostofDisease_Eng_v10.cs:12061
+      - type: 'goto'
+        target: 'HubertusWolves2' # ./00103-HubertusWolves2.mws.yaml
+    - match: 'w3'
+      nodes:
+      # ../.source/TheCostofDisease_Eng_v10.cs:12065
+      - type: 'assign'
+        var: 'meet'
+        expr: 'let3'
+      # ../.source/TheCostofDisease_Eng_v10.cs:12066
+      - type: 'goto'
+        target: 'HubertusWolves3' # ./00105-HubertusWolves3.mws.yaml
+    - match: 'h1'
+      nodes:
+      # ../.source/TheCostofDisease_Eng_v10.cs:12070
+      - type: 'assign'
+        var: 'meet'
+        expr: 'let4'
+      # ../.source/TheCostofDisease_Eng_v10.cs:12071
+      - type: 'goto'
+        target: 'HubertusHunters1' # ./00106-HubertusHunters1.mws.yaml
+    - match: 'h2'
+      nodes:
+      # ../.source/TheCostofDisease_Eng_v10.cs:12075
+      - type: 'assign'
+        var: 'meet'
+        expr: 'let5'
+      # ../.source/TheCostofDisease_Eng_v10.cs:12076
+      - type: 'goto'
+        target: 'HubertusHunters2' # ./00108-HubertusHunters2.mws.yaml
+    - match: 'h3'
+      nodes:
+      # ../.source/TheCostofDisease_Eng_v10.cs:12080
+      - type: 'assign'
+        var: 'meet'
+        expr: 'let6'
+      # ../.source/TheCostofDisease_Eng_v10.cs:12081
+      - type: 'goto'
+        target: 'HubertusHunters3' # ./00109-HubertusHunters3.mws.yaml

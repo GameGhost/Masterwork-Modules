@@ -31,11 +31,13 @@ Where this module knowingly plays differently from the original app's script. Th
 in [Masterwork-Modules#8](https://github.com/GameGhost/Masterwork-Modules/issues/8), which also lists
 what was kept as shipped.
 
-- **Sealed Envelope passwords** (`Passcodechk`) ignore case and spaces, and the French edition's
-  passwords work whatever the text language. The original took only the exact lower-case or
-  capitalized English word.
+- **Sealed Envelope passwords** (`Passcodechk`) ignore case and spaces, each works once, and the
+  French edition's passwords work whatever the text language. A reused password fails like a wrong
+  one. The original took only the exact lower-case or capitalized English word, any number of times.
 - **A wrong password** (`EnvPasscode`) asks again. Extraction had lost the source's `else`, which left
   no way on.
+- **The Gen I start player** (`Fever1`) is drawn once. The original drew a new one every time the
+  hub was shown before the first track visit.
 - **Town-name secrets** "Rage" and "Kraven" (`Dubious`) ignore case and spaces.
 - **The Fraternity of Hunters** (`HuntersHUBcode`) no longer stops the game at every player count. It
   picks the two hunting pairs directly: a fixed pair for 2 players, and for 3 one player hunts twice.
@@ -44,6 +46,8 @@ what was kept as shipped.
 - **The Immortality Masterwork Upgrade** is now recorded when it's handed out
   (`ImmortalityMWUpdate2`), so "Escaping the Curse" (`RippedMasterwork`) tells its holder to discard
   it. The original never set that flag.
+- **"A Return to Evil"** (`Prosperity3b`) ends the Generation with the end-of-round popup, as
+  `Prosperity3` does. The original went straight to final scoring.
 - **Kept as shipped:** the Gen III Gloomy Gothic passages test `exposeA <= 1` (and B, C) where
   others test `> 0`. It looks inconsistent, but it's the same in every version of the source.
 
