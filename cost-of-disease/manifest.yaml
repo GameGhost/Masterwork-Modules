@@ -23,10 +23,20 @@ info:
   - fr: '180 minutes'  # origin: agent
 entry: 'Setup_01_PlayerCountSelect'
 
-# Shown with every save of this module, styled by the theme through mws-save-meta-town.
+# Shown with every save, each styled by the theme through mws-save-meta-{key}. round is 0 until
+# the first Generation I hub (Setup); _ProgressRound reaches 9 once the last round ends (Finale,
+# endings included). A blank round is left off the save.
 save_metadata:
 - key: 'town'
   value: '{townname}'
+- key: 'generation'
+  value:
+  - en-US: '{round == 0 ? "Setup" : _ProgressRound >= 9 ? "Finale" : _ProgressRound < 3 ? "Generation I" : _ProgressRound < 6 ? "Generation II" : "Generation III"}'
+  - fr: '{round == 0 ? "Mise en place" : _ProgressRound >= 9 ? "Fin de partie" : _ProgressRound < 3 ? "Génération I" : _ProgressRound < 6 ? "Génération II" : "Génération III"}'  # origin: agent
+- key: 'round'
+  value:
+  - en-US: '{round == 0 || _ProgressRound >= 9 ? "" : _ProgressRound % 3 == 0 ? "Early Years" : _ProgressRound % 3 == 1 ? "Middle Years" : "Late Years"}'
+  - fr: '{round == 0 || _ProgressRound >= 9 ? "" : _ProgressRound % 3 == 0 ? "Début de cycle" : _ProgressRound % 3 == 1 ? "Milieu de cycle" : "Fin de cycle"}'  # origin: official
 
 # Extractor-owned passages vs. hand-maintained ones. Base passages load first; passage_overrides
 # load after and win on a matching passage_id (new IDs are simply added). Re-running the extractor
