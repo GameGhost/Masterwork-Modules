@@ -95,7 +95,8 @@ if (options.Quality is not { } quality)
 }
 
 var stereo = measured.Where(m => m.SideToMidDb > StereoThresholdDb).ToList();
-var unsafeGain = measured.Where(m => m.Job.Gain != 0 && m.TruePeakDb + m.Job.Gain > TruePeakCeilingDb).ToList();
+// ebur128 reports true peak to 0.1 dB, so compare at that precision.
+var unsafeGain = measured.Where(m => m.Job.Gain != 0 && Math.Round(m.TruePeakDb + m.Job.Gain, 1) > TruePeakCeilingDb).ToList();
 if (stereo.Count > 0 || unsafeGain.Count > 0)
 {
     Console.Error.WriteLine("Nothing was encoded:");
