@@ -14,6 +14,5 @@ Per that release, individual files may be copied and modified as needed.
 Each file is named after the narration slug its passage plays (`audio://vo/<slug>`); `audio-map.json`
 at the Masterwork-Modules repo root maps each slug to its passage.
 
-The female track has no `gloomywolvesintro`. The release's female take for that passage is a mismatched
-file in the male folder, not a distinct recording, so it was left out rather than guessed at. The
-passage plays no narration on the female track.
+One exception: `female/gloomywolvesintro.ogg` comes from `Assets/SFX/Male VO oggs/GloomeyWolvesIntro-The Order Revealed.ogg`.
+Despite its folder, that clip is the female reading of the passage.
