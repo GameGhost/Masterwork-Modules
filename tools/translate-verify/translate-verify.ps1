@@ -143,6 +143,8 @@ if (-not $WorkDir) { $WorkDir = Join-Path $PSScriptRoot "../../.translate-verify
 New-Item -ItemType Directory -Force $WorkDir | Out-Null
 $WorkDir = (Resolve-Path $WorkDir).Path
 if (-not $Report) { $Report = Join-Path $WorkDir 'report.md' }
+# .NET resolves a relative path against the process folder, not the current location.
+$Report = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($Report)
 
 $strings = $scope.Records
 $units = $scope.Units
