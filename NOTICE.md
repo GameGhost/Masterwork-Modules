@@ -85,7 +85,9 @@ is one voice pack with a `male` and a `female` track, at `assets/audio/vo/en-US/
 Each pack's own `NOTICE.md` gives its provenance. `audio-map.json` (repo root) maps each narrated
 passage to its slug: 28 passages, 11 in *A Time of War*, 9 in *The Cost of Disease* and 8 in *Fear of
 the Unknown*. Each male file comes from `Assets/SFX/Male VO oggs/<clip>.ogg` and each female file from
-`Assets/SFX/female Takes VO oggs/<clip>.ogg` in the community-resources release.
+`Assets/SFX/female Takes VO oggs/<clip>.ogg` in the community-resources release. The files are
+re-encoded from those clips to mono Ogg Vorbis at about 49 kbit/s, with a per-file gain, by
+`scripts/encode-voices.cs` (see each pack's `NOTICE.md`).
 
 One exception: *The Cost of Disease*'s female `gloomywolvesintro` comes from the male-take folder,
 `Assets/SFX/Male VO oggs/GloomeyWolvesIntro-The Order Revealed.ogg`. Despite its folder and name,

@@ -16,3 +16,13 @@ at the Masterwork-Modules repo root maps each slug to its passage.
 
 One exception: `female/gloomywolvesintro.ogg` comes from `Assets/SFX/Male VO oggs/GloomeyWolvesIntro-The Order Revealed.ogg`.
 Despite its folder, that clip is the female reading of the passage.
+
+## Re-encoding
+
+These files are not the release's own encodes. `scripts/encode-voices.cs` makes them from the release's
+original clips, which `scripts/voice-sources.json` names with their SHA-256: mono Ogg Vorbis at libvorbis
+quality 0 (about 49 kbit/s), 44.1 kHz as in the originals, with no cuts, trimming or dynamic processing.
+Every male file is turned down by 4.1 to 5.1 dB, so its true peak stays at or below −1 dBTP; the
+originals peak above 0 dBFS. Female `gloomywolvesintro` is turned down 1.9 dB to match the other female
+files, and female `gloomyhunterintro` 0.6 dB to keep its true peak at or below −1 dBTP.
+The exact gain for each file is in `scripts/voice-sources.json`.

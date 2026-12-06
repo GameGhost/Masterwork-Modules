@@ -16,3 +16,12 @@ at the Masterwork-Modules repo root maps each slug to its passage.
 
 `WarningIntro` and `ParadoxIntro` tell the same story, and the release has one recording per narrator
 for both, so both passages play `paradoxintro.ogg`.
+
+## Re-encoding
+
+These files are not the release's own encodes. `scripts/encode-voices.cs` makes them from the release's
+original clips, which `scripts/voice-sources.json` names with their SHA-256: mono Ogg Vorbis at libvorbis
+quality 0 (about 49 kbit/s), 44.1 kHz as in the originals, with no cuts, trimming or dynamic processing.
+Every male file is turned down by 3.0 to 4.2 dB, so its true peak stays at or below −1 dBTP; the
+originals peak above 0 dBFS.
+The exact gain for each file is in `scripts/voice-sources.json`.
