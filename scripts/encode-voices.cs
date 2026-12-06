@@ -95,7 +95,7 @@ if (options.Quality is not { } quality)
 }
 
 var stereo = measured.Where(m => m.SideToMidDb > StereoThresholdDb).ToList();
-var unsafeGain = measured.Where(m => m.Job.Gain > 0 && m.TruePeakDb + m.Job.Gain > TruePeakCeilingDb).ToList();
+var unsafeGain = measured.Where(m => m.Job.Gain != 0 && m.TruePeakDb + m.Job.Gain > TruePeakCeilingDb).ToList();
 if (stereo.Count > 0 || unsafeGain.Count > 0)
 {
     Console.Error.WriteLine("Nothing was encoded:");
@@ -105,7 +105,7 @@ if (stereo.Count > 0 || unsafeGain.Count > 0)
     }
     foreach (var m in unsafeGain)
     {
-        Console.Error.WriteLine($"  {m.Job.Key}: gain {Db(m.Job.Gain)} dB lifts true peak to {Db(m.TruePeakDb + m.Job.Gain)} dBTP, above {TruePeakCeilingDb} dBTP");
+        Console.Error.WriteLine($"  {m.Job.Key}: gain {Db(m.Job.Gain)} dB leaves true peak at {Db(m.TruePeakDb + m.Job.Gain)} dBTP, above {TruePeakCeilingDb} dBTP");
     }
     return 1;
 }
@@ -137,7 +137,7 @@ List<Job> LoadJobs(string path, IReadOnlyList<string> only)
         var parts = key.Split('/');
         const string marker = "-voices-";
         var languageAt = parts[0].LastIndexOf(marker, StringComparison.Ordinal);
-        if (parts.Length != 3 || parts.Any(p => p.Length == 0) || languageAt < 0)
+        if (parts.Length != 3 || parts.Any(p => p.Length == 0) || languageAt <= 0 || parts[0].EndsWith(marker, StringComparison.Ordinal))
         {
             throw new FormatException($"{key}: a key is <pack>-voices-<language>/<track>/<slug>");
         }
@@ -197,9 +197,9 @@ List<TResult>? RunAll<TIn, TResult>(IReadOnlyList<TIn> items, Func<TIn, TResult>
         {
             results.Add((i, work(items[i])));
         }
-        catch (Exception ex) when (ex is InvalidOperationException or IOException or System.ComponentModel.Win32Exception)
+        catch (Exception ex)
         {
-            failures.Add(ex.Message);
+            failures.Add(ex is InvalidOperationException ? ex.Message : $"{ex.GetType().Name}: {ex.Message}");
         }
         Console.Write($"\r  {Interlocked.Increment(ref done)}/{items.Count}");
     });
@@ -219,14 +219,14 @@ List<TResult>? RunAll<TIn, TResult>(IReadOnlyList<TIn> items, Func<TIn, TResult>
 Measured Measure(Job job)
 {
     var clip = ClipPath(job);
-    var probe = Probe(clip);
+    var probe = ProbeFile(job.Key, clip);
     if (probe.Channels != 2)
     {
         throw new InvalidOperationException($"{job.Key}: {job.Clip} has {probe.Channels} channel(s); the sources are stereo");
     }
 
     var stats = "astats@{0}=metadata=0:measure_perchannel=none:measure_overall=RMS_level+Peak_level,anullsink";
-    var graph = $"[0:a]{Trim(job)}asplit=3[l][s][m];[l]ebur128=peak=true:framelog=quiet[out];"
+    var graph = $"[0:a]{TrimFilter(job)}asplit=3[l][s][m];[l]ebur128=peak=true:framelog=quiet[out];"
         + $"[s]pan=mono|c0=0.5*c0-0.5*c1,{string.Format(inv, stats, "side")};"
         + $"[m]pan=mono|c0=0.5*c0+0.5*c1,{string.Format(inv, stats, "mid")}";
     var log = Ffmpeg(job.Key, ["-i", clip, "-filter_complex", graph, "-map", "[out]", "-f", "null", "-"]);
@@ -234,6 +234,10 @@ Measured Measure(Job job)
     var (lufs, truePeak) = Ebur128(job.Key, log);
     var sideRms = Stat(job.Key, log, "side", "RMS level dB");
     var midRms = Stat(job.Key, log, "mid", "RMS level dB");
+    if (job.End > probe.Duration || job.Start >= probe.Duration)
+    {
+        throw new InvalidOperationException($"{job.Key}: start/end lie past the end of {job.Clip} ({probe.Duration.ToString("F2", inv)}s)");
+    }
     var duration = (job.End ?? probe.Duration) - (job.Start ?? 0);
     return new Measured(job, duration, probe.Bitrate, lufs, truePeak, sideRms - midRms, Stat(job.Key, log, "side", "Peak level dB"));
 }
@@ -249,7 +253,7 @@ Encoded Encode(Measured source, double quality)
     {
         Ffmpeg(job.Key, [
             "-i", ClipPath(job),
-            "-af", $"{Trim(job)}pan=mono|c0=0.5*c0+0.5*c1{gain}",
+            "-af", $"{TrimFilter(job)}pan=mono|c0=0.5*c0+0.5*c1{gain}",
             "-map_metadata", "-1", "-fflags", "+bitexact", "-flags:a", "+bitexact",
             "-c:a", "libvorbis", "-q:a", quality.ToString(inv),
             "-f", "ogg", "-y", temp,
@@ -265,11 +269,11 @@ Encoded Encode(Measured source, double quality)
     // which is what the stereo source's figure measured.
     var log = Ffmpeg(job.Key, ["-i", target, "-af", "ebur128=peak=true:dualmono=true:framelog=quiet", "-f", "null", "-"]);
     var (lufs, truePeak) = Ebur128(job.Key, log);
-    var probe = Probe(target);
+    var probe = ProbeFile(job.Key, target);
     return new Encoded(source, new FileInfo(target).Length, probe.Duration, probe.Bitrate, lufs, truePeak);
 }
 
-string Trim(Job job)
+string TrimFilter(Job job)
 {
     if (job.Start is null && job.End is null)
     {
@@ -289,9 +293,9 @@ string Trim(Job job)
 
 string ClipPath(Job job) => Path.Combine(archiveRoot, job.Clip);
 
-Probe Probe(string path)
+Probe ProbeFile(string key, string path)
 {
-    var json = Run("ffprobe", path, ["-v", "error", "-select_streams", "a:0",
+    var json = Run("ffprobe", key, ["-v", "error", "-select_streams", "a:0",
         "-show_entries", "stream=channels:format=duration,size", "-of", "json", path]).Output;
     using var doc = JsonDocument.Parse(json);
     var format = doc.RootElement.GetProperty("format");
@@ -346,18 +350,18 @@ double Number(string key, string text, string pattern)
 
 Loudness LoudnessSummary(List<Measured> rows)
 {
-    var sorted = rows.Select(r => r.Lufs).Order().ToList();
+    // A recording shared by several files counts once.
+    var sorted = rows.DistinctBy(r => (r.Job.Clip, r.Job.Start, r.Job.End)).Select(r => r.Lufs).Order().ToList();
     var median = sorted.Count % 2 == 1
         ? sorted[sorted.Count / 2]
         : (sorted[sorted.Count / 2 - 1] + sorted[sorted.Count / 2]) / 2;
     var gains = rows.Select(r =>
     {
         var wanted = median - r.Lufs;
-        // Only a boost is capped; a cut never raises the peak.
-        var gain = wanted > 0 ? Math.Max(0, Math.Min(wanted, TruePeakCeilingDb - r.TruePeakDb)) : wanted;
+        var gain = Math.Min(wanted, TruePeakCeilingDb - r.TruePeakDb);
         return new SuggestedGain(r.Job.Key, Math.Round(wanted, 1), Math.Round(gain, 1));
     }).ToList();
-    return new Loudness(median, sorted[^1] - sorted[0], gains);
+    return new Loudness(median, sorted[^1] - sorted[0], sorted.Count, gains);
 }
 
 void PrintSources(List<Measured> rows)
@@ -371,20 +375,20 @@ void PrintSources(List<Measured> rows)
     var stereo = rows.Count(m => m.SideToMidDb > StereoThresholdDb);
     Console.WriteLine();
     Console.WriteLine(stereo == 0
-        ? $"Channels: every side (L−R) channel is more than {-StereoThresholdDb} dB below its mid; downmixing to mono loses nothing audible."
-        : $"Channels: {stereo} source(s) have a side channel within {-StereoThresholdDb} dB of the mid: real stereo content.");
+        ? $"Channels: every side (L−R) channel is more than {-StereoThresholdDb} dB below its mid."
+        : $"Channels: {stereo} source(s) have a side channel within {-StereoThresholdDb} dB of the mid, which may be real stereo content.");
 }
 
-void PrintLoudness(Loudness l)
+void PrintLoudness(Loudness loudness)
 {
-    Console.WriteLine(string.Create(inv, $"Loudness: median {l.MedianLufs:F1} LUFS, spread {l.SpreadLu:F1} LU (normalize only past about 3 LU)."));
-    var capped = l.Gains.Where(g => g.Capped < g.ToMedian - 0.05).ToList();
-    if (l.SpreadLu > 3)
+    Console.WriteLine(string.Create(inv, $"Loudness over the {loudness.Recordings} selected recording(s): median {loudness.MedianLufs:F1} LUFS, spread {loudness.SpreadLu:F1} LU (normalize only past about 3 LU)."));
+    if (loudness.SpreadLu > 3)
     {
-        Console.WriteLine($"Gain to the median under a {TruePeakCeilingDb} dBTP ceiling:");
-        foreach (var g in l.Gains.Where(g => Math.Abs(g.Capped) >= 0.1))
+        Console.WriteLine($"Gain to the median, capped so true peak ends at or below {TruePeakCeilingDb} dBTP:");
+        foreach (var g in loudness.Gains.Where(g => Math.Abs(g.Capped) >= 0.1))
         {
-            Console.WriteLine(string.Create(inv, $"  {g.Key,-58} {g.Capped,6:+0.0;-0.0} dB{(capped.Contains(g) ? $" (wanted {g.ToMedian:+0.0;-0.0}, capped)" : "")}"));
+            var missed = g.Capped < g.ToMedian - 0.05 ? string.Create(inv, $" (wanted {g.ToMedian:+0.0;-0.0}: misses the median under the cap)") : "";
+            Console.WriteLine(string.Create(inv, $"  {g.Key,-58} {g.Capped,6:+0.0;-0.0} dB{missed}"));
         }
     }
 }
@@ -396,7 +400,13 @@ void PrintEncoded(List<Encoded> rows)
     foreach (var e in rows)
     {
         var before = SourceBytes(e.Source);
-        Console.WriteLine(string.Create(inv, $"{e.Source.Job.Key,-58} {e.Kbps,7:F1} {e.Lufs,6:F1} {e.TruePeakDb,6:F1} {Db(e.Source.SideToMidDb),7} {Kb(e.Bytes),9} {Percent(e.Bytes, before),7}"));
+        var overCeiling = e.TruePeakDb > TruePeakCeilingDb ? " *" : "";
+        Console.WriteLine(string.Create(inv, $"{e.Source.Job.Key,-58} {e.Kbps,7:F1} {e.Lufs,6:F1} {e.TruePeakDb,6:F1} {Db(e.Source.SideToMidDb),7} {Kb(e.Bytes),9} {Percent(e.Bytes, before),7}{overCeiling}"));
+    }
+    var over = rows.Count(e => e.TruePeakDb > TruePeakCeilingDb);
+    if (over > 0)
+    {
+        Console.WriteLine($"* {over} output(s) have a true peak above {TruePeakCeilingDb} dBTP.");
     }
     var sourceBytes = rows.Sum(e => SourceBytes(e.Source));
     var outputBytes = rows.Sum(e => e.Bytes);
@@ -441,7 +451,7 @@ record Encoded(Measured Source, long Bytes, double Duration, double Kbps, double
 
 record SuggestedGain(string Key, double ToMedian, double Capped);
 
-record Loudness(double MedianLufs, double SpreadLu, List<SuggestedGain> Gains);
+record Loudness(double MedianLufs, double SpreadLu, int Recordings, List<SuggestedGain> Gains);
 
 record FileReport(Measured Source, Encoded? Output);
 
@@ -476,14 +486,16 @@ record Options(string ArchiveRoot, double? Quality, string? Out, string? Sources
 
           --measure          Encode nothing. Report each source clip's length, bitrate, integrated
                              loudness (LUFS, EBU R128), true peak, and side (L-R) level relative to
-                             mid (L+R), then the loudness spread and median. With a spread past
-                             about 3 LU it also lists each file's gain to the median, capped so
-                             true peak stays at or below -1 dBTP.
+                             mid (L+R), then the loudness spread and median of the selected
+                             recordings. With a spread past about 3 LU it also lists each file's
+                             gain to the median, capped so true peak ends at or below -1 dBTP,
+                             and marks the files the cap keeps from the median.
           --quality <q>      Measure, then encode each clip to mono Ogg Vorbis (libvorbis -q:a <q>,
                              fractions allowed) with its start/end cut and gain, no resampling.
-                             Refuses if any source has real stereo content (side within 30 dB of
-                             mid) or a positive gain lifts true peak past -1 dBTP. Reports each
-                             output's bitrate, loudness (dual-mono), true peak and size.
+                             Refuses if any source may have stereo content (side within 30 dB of
+                             mid) or a file's gain leaves its true peak above -1 dBTP. Reports
+                             each output's bitrate, loudness (dual-mono), true peak (marking any
+                             above -1 dBTP) and size.
           --out <dir>        Write outputs under <dir>, in the same <pack>/assets/... layout,
                              instead of over the voice packs' own files.
           --only <glob>      Only the keys (<pack>/<track>/<slug>) matching <glob>. Repeatable.
@@ -553,14 +565,23 @@ static class Glob
 {
     public static Regex ToRegex(string glob)
     {
+        var g = glob.Replace('\\', '/');
         var sb = new StringBuilder("^");
-        for (var i = 0; i < glob.Length; i++)
+        for (var i = 0; i < g.Length; i++)
         {
-            var c = glob[i];
-            if (c == '*' && i + 1 < glob.Length && glob[i + 1] == '*')
+            var c = g[i];
+            if (c == '*' && i + 1 < g.Length && g[i + 1] == '*')
             {
                 i++;
-                sb.Append(".*");
+                if (i + 1 < g.Length && g[i + 1] == '/')
+                {
+                    i++;
+                    sb.Append("(?:.*/)?");
+                }
+                else
+                {
+                    sb.Append(".*");
+                }
             }
             else if (c == '*')
             {
