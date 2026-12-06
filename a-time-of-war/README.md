@@ -34,5 +34,7 @@ what was kept as shipped and what is deferred.
   Monarch Reign 3 does, since the printed pages carry its variable action.
 - **Text slips**: "against" no longer shows literal markup, "When the the round" and "{faction}'s noble
   cause" (on plural faction names) are corrected, and a missing space after the village
-  name and after the Crown directions is restored.
+  name and after the Crown directions is restored. `ParadoxIntro` and `WarningIntro`, which share
+  one narration, now show the same paragraphs: "steamer car, which" with its comma, and "However,
+  when I spoke…" as the narration reads it.
 - **Naming the village "debug"** no longer prints a version number in the Gen III intros.
