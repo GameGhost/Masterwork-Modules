@@ -85,13 +85,13 @@ is one voice pack with a `male` and a `female` track, at `assets/audio/vo/en-US/
 Each pack's own `NOTICE.md` gives its provenance. `audio-map.json` (repo root) maps each narrated
 passage to its slug: 28 passages, 11 in *A Time of War*, 9 in *The Cost of Disease* and 8 in *Fear of
 the Unknown*. Each male file comes from `Assets/SFX/Male VO oggs/<clip>.ogg` and each female file from
-`Assets/SFX/female Takes VO oggs/<clip>.ogg` in the community-resources release.
+`Assets/SFX/female Takes VO oggs/<clip>.ogg` in the community-resources release. The files are
+re-encoded from those clips to mono Ogg Vorbis at about 49 kbit/s, with a per-file gain, by
+`scripts/encode-voices.cs` (see each pack's `NOTICE.md`).
 
-*The Cost of Disease*'s female track has no `gloomywolvesintro`. The release's female take for
-`GloomyWolvesIntro` is a mismatched file in the male-take folder, not a distinct recording, so it was
-left out rather than guessed at. On the female track that passage plays no narration (the app hides
-its player). A genuine female take, if one is ever sourced, only needs adding at
-`cost-of-disease-voices-en-US/assets/audio/vo/en-US/female/gloomywolvesintro.ogg`.
+One exception: *The Cost of Disease*'s female `gloomywolvesintro` comes from the male-take folder,
+`Assets/SFX/Male VO oggs/GloomeyWolvesIntro-The Order Revealed.ogg`. Despite its folder and name,
+that clip is the female reading of `GloomyWolvesIntro`.
 
 No non-English voiceover exists anywhere in the source material.
 

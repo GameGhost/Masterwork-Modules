@@ -204,7 +204,10 @@ parameter/example reference) is the normal way to invoke it from this repo:
   coverage ("9 of 9 narrated passages"). The module never lists its voice pack in `dependencies:`;
   the pack's `for: min_version:` is the oldest module version whose slugs it matches, so raise it
   whenever a module release renames or adds narration the pack now relies on. Every scenario's
-  narration is the `audio://vo/<slug>` named in `audio-map.json`.
+  narration is the `audio://vo/<slug>` named in `audio-map.json`. The `.ogg` files are encoded by
+  `scripts/encode-voices.cs` (needs ffmpeg; `--help`) from the reference-archive clips and gains in
+  `scripts/voice-sources.json`: to add or change a narration file, edit that map and re-run the
+  script at `--quality 0`, rather than copying a clip into the pack.
 
 ### Signing
 
