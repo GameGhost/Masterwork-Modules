@@ -25,7 +25,7 @@ nodes:
   layout: 'setup'
   # ../en-US.restext:28 | "Click to continue..."
   label: 'restext://Click_ContinueEllipsis_C'
-  target: '${round == 4 ? "TimeTravel" : round == 5 ? "TimeTravel2" : "TimeTravel3"}' # ./00017-TimeTravel.mws.yaml, ./00032-TimeTravel2.mws.yaml, ./00018-TimeTravel3.mws.yaml
+  target: '${currentRound == 4 ? "TimeTravel" : currentRound == 5 ? "TimeTravel2" : "TimeTravel3"}' # ./00017-TimeTravel.mws.yaml, ./00032-TimeTravel2.mws.yaml, ./00018-TimeTravel3.mws.yaml
   # ../en-US.restext:289 | "Close"
   okay: 'restext://UIButton_Close'
   snapshot: true
@@ -37,7 +37,7 @@ nodes:
   content:
   # ../.source/ATimeofWar_Eng_v8.cs:15554
   - type: 'switch'
-    on: 'round'
+    on: 'currentRound'
     cases:
     - match: 4
       nodes:
