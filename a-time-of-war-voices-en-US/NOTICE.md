@@ -13,3 +13,6 @@ Per that release, individual files may be copied and modified as needed.
 
 Each file is named after the narration slug its passage plays (`audio://vo/<slug>`); `audio-map.json`
 at the Masterwork-Modules repo root maps each slug to its passage.
+
+`WarningIntro` and `ParadoxIntro` tell the same story, and the release has one recording per narrator
+for both, so both passages play `paradoxintro.ogg`.
