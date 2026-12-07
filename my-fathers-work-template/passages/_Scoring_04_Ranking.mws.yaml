@@ -26,7 +26,7 @@
 ---
 format: 'mws/0.6'
 passage_id: 'Ranking'
-title: 'restext://Scoring_Rank_Title'
+title: 'restext://FinalScoring_Rank_Title'
 layout: 'ranking'
 nodes:
 - type: 'let'
@@ -37,7 +37,7 @@ nodes:
   expr: 'playerScores.toSorted("descending", "points")'
 - type: 'assign'
   var: 'winnerName'
-  expr: 'winnerCount > 1 ? "restext://Scoring_Winner_TheFamily" : rankedPlayers[0].player_name'
+  expr: 'winnerCount > 1 ? "restext://FinalScoring_Winner_TheFamily" : rankedPlayers[0].player_name'
 - type: 'let'
   var: 'topScore'
   expr: 'rankedPlayers[0].points'
@@ -48,7 +48,7 @@ nodes:
     style: 'rank-row'
     content:
     - type: 'text'
-      value: 'restext://Scoring_Rank_1st'
+      value: 'restext://FinalScoring_Rank_1st'
       style: 'rank-degree'
     - type: 'text'
       value: '{rankedPlayers[0].player_name}'
@@ -62,7 +62,7 @@ nodes:
     style: 'rank-row'
     content:
     - type: 'text'
-      value: 'restext://Scoring_Rank_2nd'
+      value: 'restext://FinalScoring_Rank_2nd'
       style: 'rank-degree'
     - type: 'text'
       value: '{rankedPlayers[1].player_name}'
@@ -79,7 +79,7 @@ nodes:
       if: 'playerCount >= 3'
       then:
       - type: 'text'
-        value: 'restext://Scoring_Rank_3rd'
+        value: 'restext://FinalScoring_Rank_3rd'
         style: 'rank-degree'
       - type: 'text'
         value: '{rankedPlayers[2].player_name}'
@@ -96,7 +96,7 @@ nodes:
       if: 'playerCount >= 4'
       then:
       - type: 'text'
-        value: 'restext://Scoring_Rank_4th'
+        value: 'restext://FinalScoring_Rank_4th'
         style: 'rank-degree'
       - type: 'text'
         value: '{rankedPlayers[3].player_name}'
