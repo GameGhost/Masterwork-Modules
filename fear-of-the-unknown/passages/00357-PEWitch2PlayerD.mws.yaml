@@ -2,7 +2,7 @@
 ---
 format: 'mws/0.6'
 passage_id: 'PEWitch2PlayerD'
-# ../en-US.restext:2733 | "{nameD}'s Obsession"
+# ../en-US.restext:2733 | "{playerNameD}'s Obsession"
 title: 'restext://PEWitch2PlayerD_001'
 tags:
 - 'revised'
@@ -10,7 +10,7 @@ layout: 'narration'
 nodes:
 # ../.source/FearoftheUnknown_Eng_v15.cs:24676
 - type: 'text'
-  # ../en-US.restext:2734 | "**Journal of {nameD} -** "
+  # ../en-US.restext:2734 | "**Journal of {playerNameD} -** "
   value: 'restext://PEWitch2PlayerD_002'
 # ../.source/FearoftheUnknown_Eng_v15.cs:24682
 - type: 'include_passage'
@@ -21,7 +21,7 @@ nodes:
 # ../.source/FearoftheUnknown_Eng_v15.cs:24687
 - type: 'conditional'
   conditions:
-  - if: 'nameD == fate1'
+  - if: 'playerNameD == fate1'
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:24689
     - type: 'text'
@@ -30,7 +30,7 @@ nodes:
     # ../.source/FearoftheUnknown_Eng_v15.cs:24690
     - type: 'break'
       style: 'paragraph'
-  - if: 'nameD == fate2'
+  - if: 'playerNameD == fate2'
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:24696
     - type: 'text'
@@ -39,7 +39,7 @@ nodes:
     # ../.source/FearoftheUnknown_Eng_v15.cs:24699
     - type: 'break'
       style: 'paragraph'
-  - if: 'nameD == fate3'
+  - if: 'playerNameD == fate3'
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:24705
     - type: 'text'
@@ -48,7 +48,7 @@ nodes:
     # ../.source/FearoftheUnknown_Eng_v15.cs:24706
     - type: 'break'
       style: 'paragraph'
-  - if: 'nameD == fate4'
+  - if: 'playerNameD == fate4'
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:24712
     - type: 'text'
@@ -57,7 +57,7 @@ nodes:
     # ../.source/FearoftheUnknown_Eng_v15.cs:24715
     - type: 'break'
       style: 'paragraph'
-  - if: 'nameD == fate5'
+  - if: 'playerNameD == fate5'
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:24721
     - type: 'text'
@@ -79,38 +79,38 @@ nodes:
   layout: 'setup'
   # ../en-US.restext:29 | "Click to continue..."
   label: 'restext://Click_ContinueEllipsis_C'
-  target: '${players > 4 ? "PEWitch2PlayerE" : "PEExplanation1"}' # ./00358-PEWitch2PlayerE.mws.yaml, ./00229-PEExplanation1.mws.yaml
+  target: '${playerCount > 4 ? "PEWitch2PlayerE" : "PEExplanation1"}' # ./00358-PEWitch2PlayerE.mws.yaml, ./00229-PEExplanation1.mws.yaml
   # ../en-US.restext:371 | "Close"
   okay: 'restext://UIButton_Close'
   snapshot: true
   header:
   - type: 'conditional'
     conditions:
-    - if: 'nameD == fate1'
+    - if: 'playerNameD == fate1'
       then:
       # ../.source/FearoftheUnknown_Eng_v15.cs:24764
       - type: 'image'
         asset: 'image://setup/S2_Obsession'
         style: 'setup-image'
-    - if: 'nameD == fate2'
+    - if: 'playerNameD == fate2'
       then:
       # ../.source/FearoftheUnknown_Eng_v15.cs:24781
       - type: 'image'
         asset: 'image://setup/S2_Obsession'
         style: 'setup-image'
-    - if: 'nameD == fate3'
+    - if: 'playerNameD == fate3'
       then:
       # ../.source/FearoftheUnknown_Eng_v15.cs:24798
       - type: 'image'
         asset: 'image://setup/S2_Obsession'
         style: 'setup-image'
-    - if: 'nameD == fate4'
+    - if: 'playerNameD == fate4'
       then:
       # ../.source/FearoftheUnknown_Eng_v15.cs:24815
       - type: 'image'
         asset: 'image://setup/S2_Obsession'
         style: 'setup-image'
-    - if: 'nameD == fate5'
+    - if: 'playerNameD == fate5'
       then:
       # ../.source/FearoftheUnknown_Eng_v15.cs:24832
       - type: 'image'
@@ -124,31 +124,31 @@ nodes:
   content:
   - type: 'conditional'
     conditions:
-    - if: 'nameD == fate1'
+    - if: 'playerNameD == fate1'
       then:
       # ../.source/FearoftheUnknown_Eng_v15.cs:24769
       - type: 'text'
         # ../en-US.restext:276 | "**{fate1} receives the FO..."
         value: 'restext://Obsession_Fate1Fame'
-    - if: 'nameD == fate2'
+    - if: 'playerNameD == fate2'
       then:
       # ../.source/FearoftheUnknown_Eng_v15.cs:24786
       - type: 'text'
         # ../en-US.restext:277 | "**{fate2} gains the FOR K..."
         value: 'restext://Obsession_Fate2Knowledge'
-    - if: 'nameD == fate3'
+    - if: 'playerNameD == fate3'
       then:
       # ../.source/FearoftheUnknown_Eng_v15.cs:24803
       - type: 'text'
         # ../en-US.restext:278 | "**{fate3} gains the FOR S..."
         value: 'restext://Obsession_Fate3Science'
-    - if: 'nameD == fate4'
+    - if: 'playerNameD == fate4'
       then:
       # ../.source/FearoftheUnknown_Eng_v15.cs:24820
       - type: 'text'
         # ../en-US.restext:279 | "**{fate4} gains the FOR R..."
         value: 'restext://Obsession_Fate4Revenge'
-    - if: 'nameD == fate5'
+    - if: 'playerNameD == fate5'
       then:
       # ../.source/FearoftheUnknown_Eng_v15.cs:24837
       - type: 'text'
@@ -157,5 +157,5 @@ nodes:
     else:
     # ../.source/FearoftheUnknown_Eng_v15.cs:24854
     - type: 'text'
-      # ../en-US.restext:2735 | "**{nameD} gains the FOR E..."
+      # ../en-US.restext:2735 | "**{playerNameD} gains the FOR E..."
       value: 'restext://PEWitch2PlayerD_003'

@@ -1,5 +1,5 @@
 # Exercises let+.shuffled() (a flavor line drawn from a shuffled array), rand_between()+switch (a
-# random encounter), assign (accumulating demoWellVisits, which Demo_Hub gates its own text and its
+# random encounter), assign (accumulating demoWellVisitCount, which Demo_Hub gates its own text and its
 # ending link on), and checkpoint. Part of the Demo Module logic/expression showcase — see
 # Demo_Hub.mws.yaml.
 format: 'mws/0.6'
@@ -9,10 +9,10 @@ layout: 'narration'
 nodes:
 - type: 'assign'
   var: '_ProgressRound'
-  expr: 'demoRoundNum - 1'
+  expr: 'demoRound - 1'
 - type: 'let'
   var: 'demoWellFlavor'
-  expr: '["restext://Demo_Well_Flavor1", "restext://Demo_Well_Flavor2", "restext://Demo_Well_Flavor3"].shuffled("demo_well_flavor")[0]'
+  expr: '["restext://Demo_Well_Flavor_1", "restext://Demo_Well_Flavor_2", "restext://Demo_Well_Flavor_3"].shuffled("demo_well_flavor")[0]'
 - type: 'text'
   value: '{demoWellFlavor}'
 - type: 'let'
@@ -24,24 +24,24 @@ nodes:
   - match: 1
     nodes:
     - type: 'text'
-      value: 'restext://Demo_Well_Encounter1'
+      value: 'restext://Demo_Well_Encounter_1'
   - match: 2
     nodes:
     - type: 'text'
-      value: 'restext://Demo_Well_Encounter2'
+      value: 'restext://Demo_Well_Encounter_2'
   - match: 3
     nodes:
     - type: 'text'
-      value: 'restext://Demo_Well_Encounter3'
+      value: 'restext://Demo_Well_Encounter_3'
   default:
   - type: 'text'
-    value: 'restext://Demo_Well_Silent'
+    value: 'restext://Demo_Well_Narrative_Silent'
 - type: 'assign'
-  var: 'demoWellVisits'
-  expr: 'demoWellVisits + 1'
+  var: 'demoWellVisitCount'
+  expr: 'demoWellVisitCount + 1'
 - type: 'checkpoint'
   id: 'demo_visited_well'
-  display: 'restext://Demo_Well_Checkpoint'
+  display: 'restext://Checkpoint_DemoVisitedWell'
   diagnostic: 'checkpoint:demo_well'
 - type: 'break'
   style: 'paragraph'

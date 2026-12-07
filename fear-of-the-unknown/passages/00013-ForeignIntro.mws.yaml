@@ -18,32 +18,32 @@ nodes:
   bgm_behavior: 'pause'
 # ../.source/FearoftheUnknown_Eng_v15.cs:3164
 - type: 'switch'
-  on: 'players'
+  on: 'playerCount'
   cases:
   - match: 2
     nodes:
     # ../.source/FearoftheUnknown_Eng_v15.cs:3166
     - type: 'assign'
       var: 'randomplayer'
-      expr: '[nameA, nameB].shuffled("ForeignIntro_0")[0]'
+      expr: '[playerNameA, playerNameB].shuffled("ForeignIntro_0")[0]'
   - match: 3
     nodes:
     # ../.source/FearoftheUnknown_Eng_v15.cs:3170
     - type: 'assign'
       var: 'randomplayer'
-      expr: '[nameA, nameB, nameC].shuffled("ForeignIntro_1")[0]'
+      expr: '[playerNameA, playerNameB, playerNameC].shuffled("ForeignIntro_1")[0]'
   - match: 4
     nodes:
     # ../.source/FearoftheUnknown_Eng_v15.cs:3174
     - type: 'assign'
       var: 'randomplayer'
-      expr: '[nameA, nameB, nameC, nameD].shuffled("ForeignIntro_2")[0]'
+      expr: '[playerNameA, playerNameB, playerNameC, playerNameD].shuffled("ForeignIntro_2")[0]'
   - match: 5
     nodes:
     # ../.source/FearoftheUnknown_Eng_v15.cs:3178
     - type: 'assign'
       var: 'randomplayer'
-      expr: '[nameA, nameB, nameC, nameD, nameE].shuffled("ForeignIntro_3")[0]'
+      expr: '[playerNameA, playerNameB, playerNameC, playerNameD, playerNameE].shuffled("ForeignIntro_3")[0]'
 # ../.source/FearoftheUnknown_Eng_v15.cs:3180
 - type: 'assign'
   var: 'randomname'
@@ -123,32 +123,32 @@ nodes:
       expr: '"restext://ForeignIntro_011"'
 # ../.source/FearoftheUnknown_Eng_v15.cs:3220
 - type: 'switch'
-  on: 'players'
+  on: 'playerCount'
   cases:
   - match: 2
     nodes:
     # ../.source/FearoftheUnknown_Eng_v15.cs:3222
     - type: 'assign'
       var: 'witch'
-      expr: '[nameA, nameB, nameA, nameB, wsuspect].shuffled("ForeignIntro_5")[0]'
+      expr: '[playerNameA, playerNameB, playerNameA, playerNameB, wsuspect].shuffled("ForeignIntro_5")[0]'
   - match: 3
     nodes:
     # ../.source/FearoftheUnknown_Eng_v15.cs:3226
     - type: 'assign'
       var: 'witch'
-      expr: '[nameA, nameB, nameC, nameA, nameB, nameC, wsuspect].shuffled("ForeignIntro_6")[0]'
+      expr: '[playerNameA, playerNameB, playerNameC, playerNameA, playerNameB, playerNameC, wsuspect].shuffled("ForeignIntro_6")[0]'
   - match: 4
     nodes:
     # ../.source/FearoftheUnknown_Eng_v15.cs:3230
     - type: 'assign'
       var: 'witch'
-      expr: '[nameA, nameB, nameC, nameD].shuffled("ForeignIntro_7")[0]'
+      expr: '[playerNameA, playerNameB, playerNameC, playerNameD].shuffled("ForeignIntro_7")[0]'
   - match: 5
     nodes:
     # ../.source/FearoftheUnknown_Eng_v15.cs:3234
     - type: 'assign'
       var: 'witch'
-      expr: '[nameA, nameB, nameC, nameD, nameE].shuffled("ForeignIntro_8")[0]'
+      expr: '[playerNameA, playerNameB, playerNameC, playerNameD, playerNameE].shuffled("ForeignIntro_8")[0]'
 # ../.source/FearoftheUnknown_Eng_v15.cs:3236
 - type: 'assign'
   var: 'witAI'
@@ -166,12 +166,12 @@ nodes:
 # ../.source/FearoftheUnknown_Eng_v15.cs:3238
 - type: 'conditional'
   conditions:
-  - if: 'players == 2'
+  - if: 'playerCount == 2'
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:3240
     - type: 'assign'
       var: 'pointAI'
-      expr: '[nameA, nameB].shuffled("ForeignIntro_11")[0]'
+      expr: '[playerNameA, playerNameB].shuffled("ForeignIntro_11")[0]'
     # ../.source/FearoftheUnknown_Eng_v15.cs:3241
     - type: 'switch'
       on: 'wsuspect'
@@ -192,12 +192,12 @@ nodes:
           # ../en-US.restext:492 | ForeignIntro_011 | "Blacksmith's Apprentice"
           # ../en-US.restext:338 | Title_LaborersUnion | "Laborer's Union"
           expr: '["restext://ForeignIntro_011", "restext://Title_LaborersUnion"].shuffled("ForeignIntro_13")[0]'
-  - if: 'players == 3'
+  - if: 'playerCount == 3'
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:3252
     - type: 'assign'
       var: 'pointAI'
-      expr: '[nameA, nameB, nameC].shuffled("ForeignIntro_14")[0]'
+      expr: '[playerNameA, playerNameB, playerNameC].shuffled("ForeignIntro_14")[0]'
     # ../.source/FearoftheUnknown_Eng_v15.cs:3253
     - type: 'switch'
       on: 'wsuspect'

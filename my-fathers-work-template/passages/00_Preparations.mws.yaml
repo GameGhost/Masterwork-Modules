@@ -1,7 +1,7 @@
 # Masterwork-authored onboarding passage (not extractor output) — see Modules/cost-of-disease/README.md.
 # Near-duplicate of passages/00222-Preparations-TCOD.mws.yaml, minus the assigns that pulled
-# nameA-D/players/townname from app-injected `global:` values — the preceding Setup_0x passages
-# already set all of those directly through play. The playtxt derivation (switch on players) is
+# playerNameA-D/playerCount/townName from app-injected `global:` values — the preceding Setup_0x passages
+# already set all of those directly through play. The playerCountText derivation (switch on playerCount) is
 # kept since it's a real derived value, not a global-sourced one. Continues to the original,
 # unmodified Preface-TCOD — the existing module content takes over from there.
 #
@@ -12,7 +12,7 @@
 # cost-of-disease/layouts/setup_scenario.mws.yaml) but was never the right one for this specific
 # passage — VIEW-REQUIREMENTS.md's own narration entry already said as much. _ProgressRound is
 # hardcoded to 0 (roundNum = min(0 + 1, 9) = 1, matching the reference screenshot's own footer)
-# rather than derived from demoRoundNum like the Showcase_* narration demos — this passage is
+# rather than derived from demoRound like the Showcase_* narration demos — this passage is
 # reached before Example_Entry ever initializes that variable, upstream of the round selector
 # entirely.
 #
@@ -31,7 +31,7 @@ nodes:
   var: '_ProgressRound'
   expr: '0'
 - type: 'text'
-  value: 'restext://Preparations_Body1'
+  value: 'restext://Preparations_Body_StandardSetup'
 - type: 'break'
   style: 'paragraph'
 - type: 'image'
@@ -42,7 +42,7 @@ nodes:
 - type: 'break'
   style: 'paragraph'
 - type: 'text'
-  value: 'restext://Preparations_Body2'
+  value: 'restext://Preparations_Body_ScenarioBox'
 - type: 'break'
   style: 'paragraph'
 - type: 'link'

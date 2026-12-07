@@ -2,6 +2,7 @@
 ---
 format: 'mws/0.6'
 passage_id: '4Note'
+suppress: [passage-key-role, numbered-key, run-numbering]  # An authors' note, never reached in play; its keys keep their numbers
 tags:
 - 'notext'
 layout: 'narration'
@@ -108,7 +109,7 @@ nodes:
 # Town-name secrets ignore case and spaces; the source matched the exact word.
 - type: 'let'
   var: 'townKey'
-  expr: 'townname.toLower().replace(" ", "")'
+  expr: 'townName.toLower().replace(" ", "")'
 - type: 'switch'
   on: 'townKey'
   cases:

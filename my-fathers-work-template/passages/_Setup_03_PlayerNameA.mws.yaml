@@ -1,7 +1,7 @@
 # Masterwork-authored onboarding passage (not extractor output) — see Modules/cost-of-disease/README.md.
 # Self-navigating link (target is this same passage_id — precedented by the extracted EnvPasscode
-# passage) re-renders once nameA is set, switching from the input branch to the greeting branch.
-# The input's "required" behavior is implicit: the link stays disabled until nameA has a value.
+# passage) re-renders once playerNameA is set, switching from the input branch to the greeting branch.
+# The input's "required" behavior is implicit: the link stays disabled until playerNameA has a value.
 ---
 format: 'mws/0.6'
 passage_id: 'Setup_03_PlayerNameA'
@@ -11,7 +11,7 @@ audio:
   music: 'audio://bgm/setup_theme'
 nodes:
 - type: 'conditional'
-  if: 'nameA == ""'
+  if: 'playerNameA == ""'
   then:
   - type: 'text'
     value: '{icon:alert} **restext://Setup_PassBook_A**'
@@ -19,17 +19,17 @@ nodes:
   - type: 'break'
     style: 'paragraph'
   - type: 'text'
-    value: 'restext://Setup_NameEntry_LabelA'
+    value: 'restext://Setup_NameEntry_Label_A'
     style: 'setup-input-label'
   - type: 'input'
-    var: 'nameA'
+    var: 'playerNameA'
     style: 'setup-input'
   - type: 'link'
     label: 'restext://Common_Continue'
     style: 'btn-brown'
     target: 'Setup_03_PlayerNameA'
     snapshot: false
-  # Torn-parchment note popup (screenshot: Setup-04) — auto-displays once nameA is set, replacing
+  # Torn-parchment note popup (screenshot: Setup-04) — auto-displays once playerNameA is set, replacing
   # this passage's own re-render of the input branch above.
   else:
   - type: 'popup'
@@ -37,12 +37,12 @@ nodes:
     content:
     - type: 'let'
       var: 'nameGreeting'
-      expr: '["restext://Setup_Greeting_1", "restext://Setup_Greeting_2", "restext://Setup_Greeting_3", "restext://Setup_Greeting_4"].shuffled("Setup03Greeting")[0]'
+      expr: '["restext://Setup_Greeting_Welcome", "restext://Setup_Greeting_GreetingsAndWelcome", "restext://Setup_Greeting_Delighted", "restext://Setup_Greeting_DearSibling"].shuffled("Setup03Greeting")[0]'
     - type: 'text'
       value: '{nameGreeting}'
     - type: 'break'
     - type: 'text'
-      value: '{nameA}'
+      value: '{playerNameA}'
       style: 'text-xl'
     - type: 'break'
       style: 'paragraph'

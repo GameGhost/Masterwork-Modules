@@ -21,6 +21,15 @@ self-contained scenario rather than another layout demo. Each layout demo links 
 showcase; the showcase's own last link continues into the real scoring flow
 (`Scoring_01_ScoreEntry.mws.yaml` etc.), which is itself part of the catalog.
 
+## Naming keys and variables
+
+Restext keys and variable names follow the naming convention in Masterwork's
+[`docs/naming-convention.md`](https://github.com/GameGhost/Masterwork/blob/main/docs/naming-convention.md).
+Packing checks them: this module's project file, `my-fathers-work-template.mwproj`, sets the five
+naming checks to `error`, so a key or variable that breaks the convention stops the pack. The word
+choices the convention leaves open, such as `playerCount` or `townName`, are in this repo's
+`renames/vocabulary.md`.
+
 ## Layout catalog
 
 | Layout | Demo passage(s) | Reference |
@@ -103,7 +112,7 @@ in the layout catalog above (they reuse the plain `narration` layout throughout,
 popup layouts noted below). Reached from the Layout Showcase hub's own "Demo Module" section. Where
 the layout catalog exercises *visual* chrome, this exercises MWS *logic and expression* capability:
 
-- An evolving hub whose text is gated on a visit count (`demoWellVisits`).
+- An evolving hub whose text is gated on a visit count (`demoWellVisitCount`).
 - A random flavor line picked via `.shuffled(...)[0]`, and a `rand_between()` roll dispatched
   through `switch` (`Demo_Well`), plus a `checkpoint`.
 - An `input` field collected inside a real `prompt`-layout popup (`Demo_Survey`), rather than
@@ -118,7 +127,7 @@ the layout catalog exercises *visual* chrome, this exercises MWS *logic and expr
 - A `.shuffled()` array iterated in full via `foreach` (`Demo_Rumors`).
 - An intentionally-unresolved `{icon:...}` reference on `Demo_Hub` (shown as the engine's own
   fallback icon).
-- A real terminal passage (`Demo_Ending`, reached only once `demoWellVisits >= 3`) mirroring
+- A real terminal passage (`Demo_Ending`, reached only once `demoWellVisitCount >= 3`) mirroring
   `02_Ending.mws.yaml`'s own real-ending pattern exactly: `narration` with title *and* subtitle, a
   `game_complete` popup carrying the assign-driven ending name, and an Okay resolving to the
   `app::gameover` sentinel target — this genuinely ends the playthrough (deletes the autosave,

@@ -234,14 +234,16 @@ foreach ($file in $overridePassages) {
 }
 
 # ── Variable declarations backing the copied override passages ───────────────
-# players.yaml (nameA-D/players/playtxt/townname) and scoring.yaml (score_mwA-D/score_euA-D/
-# winnerA-D/winnerCount) back the Setup/Scoring passages just copied above — without them, any
+# players.yaml (playerNameA-D/playerCount/playerCountText/townName) and scoring.yaml (scoreA-D/
+# masterworkCompletedA-D/estateUpgradeCountA-D/winnerA-D/winnerCount/winnerName) back the
+# Setup/Scoring passages just copied above — without them, any
 # session variable a target module hasn't already declared via extraction throws
 # Masterwork.Engine.StoryEvalException ("Unknown variable") the first time a passage reads it (this
 # is exactly the bug that motivated adding this section — cost-of-disease happened to already have
 # every name covered via its own extraction + its own pre-existing variables/scoring.yaml, so it
 # never hit this, but a module without that luck will). progress.yaml (roundNum) and game.yaml
-# (ending) are template-showcase-only — every module-facing layout derives roundNum via a 'let' (see
+# (VarEndingsPassage_next) are template-showcase-only — every module-facing layout derives roundNum
+# via a 'let' (see
 # the roundNum patch above), never a persistent declaration, and ending-selection is each module's
 # own responsibility, not something the showcase demonstrates — and showcase.yaml is demo-only
 # bookkeeping, same as assets/images/_demo/ — so none of those three are copied.

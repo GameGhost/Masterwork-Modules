@@ -1,0 +1,435 @@
+# Naming vocabulary
+
+How the rename batches spell words in variable names and restext keys, so the same thing gets the same
+name in every module. Every batch reads this file before drafting its map and adds the choices it makes
+to it, in the same pull request. The rules themselves are the naming convention, `docs/naming-convention.md`
+in the Masterwork repo; this file holds the word choices the convention leaves open.
+
+## Game nouns
+
+A game noun is spelled the way the term bases spell it in English, in PascalCase in a key
+(`Building_PetStore`) and camelCase in a variable (`estateUpgradeCountA`). Apostrophes and punctuation
+drop out (`Hunter's Lodge` → `HuntersLodge`), `&` becomes `And`, and where a term lists alternatives
+(`bid / bidding`) the first is used.
+
+The table was seeded from the English side of the term bases: the shared one in
+`tools/translate-verify/terms.fr.yaml` and each scenario's `.source/terms.fr.yaml`, leaving out the
+titles and headings. Add a noun when a batch names one that isn't here.
+
+| Term | In names | Term base |
+|---|---|---|
+| A Fabric That Cannot Become Stained | `AFabricThatCannotBecomeStained` | FotU |
+| A Robot Servant That Prepares Meals with Lasers | `ARobotServantThatPreparesMealsWithLasers` | FotU |
+| Acceptance | `Acceptance` | FotU |
+| Achievements | `Achievements` | shared |
+| action space | `ActionSpace` | CoD |
+| Advanced Ingredient | `AdvancedIngredient` | ATOW |
+| Advanced Weaponry | `AdvancedWeaponry` | ATOW |
+| Advisor | `Advisor` | ATOW |
+| Agility | `Agility` | FotU |
+| alienist | `Alienist` | FotU |
+| Angry Mob | `AngryMob` | shared |
+| animal token | `AnimalToken` | ATOW |
+| Assistant | `Assistant` | shared |
+| Asylum | `Asylum` | shared, FotU |
+| Asylum Program | `AsylumProgram` | FotU |
+| Asylum Share | `AsylumShare` | FotU |
+| B or C-Level Experiment | `BOrCLevelExperiment` | CoD |
+| B-Level Experiment | `BLevelExperiment` | CoD |
+| Ball & Chain | `BallAndChain` | FotU |
+| Ball and Chain | `BallAndChain` | FotU |
+| Bank | `Bank` | ATOW, FotU |
+| Bank & Library | `BankAndLibrary` | FotU |
+| Barracks | `Barracks` | ATOW |
+| Battle | `Battle` | ATOW, FotU |
+| Battle card | `BattleCard` | ATOW |
+| Battledome | `Battledome` | FotU |
+| Battledome Warrior | `BattledomeWarrior` | FotU |
+| Battledome Warrior tile | `BattledomeWarriorTile` | FotU |
+| battlefield | `Battlefield` | ATOW |
+| Believe the Hunters | `BelieveTheHunters` | CoD |
+| benevolence | `Benevolence` | ATOW |
+| Benevolence Bonus | `BenevolenceBonus` | ATOW |
+| Benevolent | `Benevolent` | ATOW |
+| bid / bidding | `Bid` | shared |
+| Biology | `Biology` | ATOW, CoD, FotU |
+| Biology award | `BiologyAward` | CoD |
+| Biology Experiment | `BiologyExperiment` | FotU |
+| Blacksmith | `Blacksmith` | ATOW, CoD, FotU |
+| Blessing of the Strigoi | `BlessingOfTheStrigoi` | FotU |
+| Book Store | `BookStore` | CoD |
+| Bottle | `Bottle` | CoD |
+| Brick | `Brick` | FotU |
+| Brick token | `BrickToken` | FotU |
+| Bride | `Bride` | FotU |
+| Builder's Office | `BuildersOffice` | FotU |
+| Building | `Building` | CoD |
+| Building tile | `BuildingTile` | CoD |
+| Bunker | `Bunker` | ATOW |
+| Businessman | `Businessman` | FotU |
+| Butcher | `Butcher` | FotU |
+| C-level Experiment | `CLevelExperiment` | ATOW |
+| C-Level Occult Experiment | `CLevelOccultExperiment` | FotU |
+| Cabinet of Curiosities | `CabinetOfCuriosities` | FotU |
+| Campaign | `Campaign` | ATOW |
+| Caravan | `Caravan` | FotU |
+| caretaker | `Caretaker` | ATOW, CoD, FotU |
+| Carpathian Mountains | `CarpathianMountains` | ATOW |
+| Case Number | `CaseNumber` | FotU |
+| Cemetery | `Cemetery` | CoD, FotU |
+| Charitable Church | `CharitableChurch` | ATOW, CoD |
+| Charity Memorial | `CharityMemorial` | CoD |
+| Chemicals | `Chemicals` | shared |
+| Chemistry | `Chemistry` | ATOW, CoD, FotU |
+| Chemistry and Biology Master's Study | `ChemistryAndBiologyMastersStudy` | CoD |
+| Chemistry Experiment | `ChemistryExperiment` | FotU |
+| Church | `Church` | ATOW, FotU |
+| Clue | `Clue` | FotU |
+| Collaboration token | `CollaborationToken` | FotU |
+| Collaborative Experiment | `CollaborativeExperiment` | FotU |
+| Commemorative Mayoral Coin | `CommemorativeMayoralCoin` | CoD |
+| Commemorative Statue | `CommemorativeStatue` | ATOW |
+| Complete | `Complete` | FotU |
+| Completed Experiment | `CompletedExperiment` | ATOW, FotU |
+| Compulsion | `Compulsion` | shared |
+| Confront the Hunters | `ConfrontTheHunters` | CoD |
+| Count | `Count` | FotU |
+| Count Vlad III Dracula | `CountVladIIIDracula` | FotU |
+| cousin | `Cousin` | ATOW |
+| cousins | `Cousins` | ATOW |
+| Creature | `Creature` | FotU |
+| Creepy | `Creepy` | shared |
+| crown | `Crown` | ATOW |
+| Crown token | `CrownToken` | ATOW |
+| Curious Supply Room | `CuriousSupplyRoom` | CoD |
+| cursed witch | `CursedWitch` | FotU |
+| Damage | `Damage` | FotU |
+| deck | `Deck` | ATOW |
+| decree | `Decree` | ATOW |
+| Deepen | `Deepen` | FotU |
+| Deepen Obsession | `DeepenObsession` | FotU |
+| Demonic Creature | `DemonicCreature` | CoD |
+| Director Vlad III | `DirectorVladIII` | FotU |
+| Discharge Report | `DischargeReport` | FotU |
+| Disease card | `DiseaseCard` | CoD |
+| Disease event | `DiseaseEvent` | CoD |
+| Disease Experiment | `DiseaseExperiment` | CoD |
+| Dr. Vlad Dracula | `DrVladDracula` | FotU |
+| Dubious Bartering | `DubiousBartering` | CoD |
+| Duel | `Duel` | ATOW |
+| Early Years | `EarlyYears` | shared |
+| electrical grid | `ElectricalGrid` | CoD |
+| Empire | `Empire` | ATOW |
+| Endings | `Endings` | shared |
+| Engineering | `Engineering` | CoD, FotU |
+| Engineering Experiment | `EngineeringExperiment` | FotU |
+| Engineering Master's Study | `EngineeringMastersStudy` | CoD |
+| Entry Report | `EntryReport` | FotU |
+| essential salts | `EssentialSalts` | FotU |
+| Estate | `Estate` | shared |
+| Estate action | `EstateAction` | FotU |
+| Estate Affairs | `EstateAffairs` | ATOW |
+| Estate board | `EstateBoard` | CoD |
+| Estate plot | `EstatePlot` | CoD |
+| estate tax | `EstateTax` | ATOW |
+| Estate Upgrade | `EstateUpgrade` | shared |
+| Expedition | `Expedition` | FotU |
+| Experiment | `Experiment` | shared |
+| Experiment deck | `ExperimentDeck` | ATOW, CoD |
+| Exposed | `Exposed` | CoD |
+| faction | `Faction` | CoD |
+| Family Plot | `FamilyPlot` | FotU |
+| Family Plot Upgrade | `FamilyPlotUpgrade` | FotU |
+| Farmer's Apprentice | `FarmersApprentice` | FotU |
+| Farmer's Market | `FarmersMarket` | CoD |
+| Final Battle | `FinalBattle` | ATOW |
+| Final Scoring | `FinalScoring` | shared |
+| First Player token | `FirstPlayerToken` | shared |
+| Flag card | `FlagCard` | ATOW |
+| Flag token | `FlagToken` | ATOW |
+| Fortune Teller | `FortuneTeller` | CoD |
+| Fraternity | `Fraternity` | CoD |
+| Fraternity of Hunters | `FraternityOfHunters` | CoD |
+| Friendly Pet Store | `FriendlyPetStore` | CoD |
+| Game End | `GameEnd` | ATOW |
+| Gear | `Gear` | CoD |
+| General Hospital | `GeneralHospital` | CoD |
+| General Store | `GeneralStore` | CoD |
+| Generation | `Generation` | shared |
+| Generation Bonus | `GenerationBonus` | CoD |
+| gentleman | `Gentleman` | CoD |
+| gentlewoman | `Gentlewoman` | CoD |
+| Giant Love Potion | `GiantLovePotion` | ATOW |
+| Giant Masterwork | `GiantMasterwork` | ATOW |
+| Giant Spider Chariot | `GiantSpiderChariot` | ATOW |
+| Giant Teleportation Device | `GiantTeleportationDevice` | ATOW |
+| gift | `Gift` | ATOW |
+| Great War | `GreatWar` | FotU |
+| Hardware Store | `HardwareStore` | CoD |
+| Heart token | `HeartToken` | CoD |
+| Helmet-Mounted Flamethrower | `HelmetMountedFlamethrower` | ATOW |
+| Hereditary Disease | `HereditaryDisease` | CoD |
+| Hereditary Disease Experiment | `HereditaryDiseaseExperiment` | CoD |
+| hex | `Hex` | FotU |
+| hex / hexed | `Hex` | FotU |
+| Holy Water | `HolyWater` | CoD |
+| Hospital Board of Trustees | `HospitalBoardOfTrustees` | CoD |
+| House on the Hill | `HouseOnTheHill` | FotU |
+| HP | `HP` | FotU |
+| Hungarian | `Hungarian` | ATOW |
+| Hungary | `Hungary` | CoD |
+| Hunt | `Hunt` | CoD, FotU |
+| Hunt token | `HuntToken` | FotU |
+| Hunter | `Hunter` | CoD |
+| Hunter token | `HunterToken` | CoD |
+| Hunter's Haven | `HuntersHaven` | CoD |
+| Hunter's Lodge | `HuntersLodge` | CoD |
+| Hunters | `Hunters` | CoD |
+| II | `II` | CoD |
+| III | `III` | CoD |
+| Immortality | `Immortality` | CoD |
+| Immortality card | `ImmortalityCard` | CoD |
+| In Memoriam | `InMemoriam` | ATOW |
+| Incentive | `Incentive` | ATOW |
+| Infamous | `Infamous` | CoD |
+| Ingredient | `Ingredient` | shared |
+| Ingredient Bonus | `IngredientBonus` | ATOW |
+| Injecting an Agitated Gorilla with Hormones and Radium | `InjectingAnAgitatedGorillaWithHormonesAndRadium` | FotU |
+| Insanity | `Insanity` | shared |
+| Insidious | `Insidious` | CoD |
+| International Fraternity of Hunters | `InternationalFraternityOfHunters` | CoD |
+| International Order of St. Hubertus | `InternationalOrderOfStHubertus` | CoD |
+| Iron Fist | `IronFist` | ATOW |
+| Iron Fist Bonus | `IronFistBonus` | ATOW |
+| Jail | `Jail` | FotU |
+| Journal Entry | `JournalEntry` | FotU |
+| Journal Track | `JournalTrack` | shared |
+| Jr. | `Jr` | CoD |
+| Junk Palace | `JunkPalace` | FotU |
+| Knowledge | `Knowledge` | shared |
+| Laborer's Union | `LaborersUnion` | ATOW, CoD, FotU |
+| Late Years | `LateYears` | shared |
+| Lecture Series | `LectureSeries` | CoD |
+| Legendary | `Legendary` | CoD |
+| Letter | `Letter` | CoD |
+| Letter card | `LetterCard` | CoD |
+| Letter from | `LetterFrom` | FotU |
+| Level | `Level` | FotU |
+| Library | `Library` | CoD |
+| Life | `Life` | FotU |
+| Location | `Location` | FotU |
+| Lost | `Lost` | ATOW, CoD, FotU |
+| Lycanthropic Strength | `LycanthropicStrength` | CoD |
+| Major Deleterious Effect | `MajorDeleteriousEffect` | CoD |
+| Maladjustment | `Maladjustment` | ATOW, CoD, FotU |
+| Maladjustment card | `MaladjustmentCard` | CoD |
+| Manticore | `Manticore` | CoD |
+| Marker | `Marker` | ATOW |
+| Market token | `MarketToken` | FotU |
+| Master's Study | `MastersStudy` | CoD |
+| Masterful | `Masterful` | CoD |
+| Masterwork | `Masterwork` | shared |
+| Masterwork Cost | `MasterworkCost` | CoD |
+| Masterwork Upgrade | `MasterworkUpgrade` | CoD |
+| Mayor | `Mayor` | CoD |
+| Memorial | `Memorial` | FotU |
+| Memorial Brick | `MemorialBrick` | FotU |
+| Memorial Wall | `MemorialWall` | FotU |
+| Menagerie | `Menagerie` | FotU |
+| Messenger | `Messenger` | ATOW |
+| Middle Years | `MiddleYears` | shared |
+| Monarchists | `Monarchists` | shared |
+| Monarchy | `Monarchy` | ATOW |
+| Monetary VOTE | `MonetaryVOTE` | FotU |
+| money | `Money` | ATOW |
+| Moon Sickness | `MoonSickness` | CoD |
+| Moonlight Presence | `MoonlightPresence` | CoD |
+| My Father's Work | `MyFathersWork` | shared |
+| Nasty Rumor | `NastyRumor` | CoD |
+| Nationalist | `Nationalist` | FotU |
+| Nefarious | `Nefarious` | CoD |
+| New Meat | `NewMeat` | ATOW |
+| Newsprint | `Newsprint` | FotU |
+| Night of the Hunt | `NightOfTheHunt` | CoD |
+| Obsession | `Obsession` | FotU |
+| Obsession Penalty | `ObsessionPenalty` | FotU |
+| Occult | `Occult` | shared |
+| Office of Public Relations | `OfficeOfPublicRelations` | ATOW |
+| Order | `Order` | CoD |
+| Order of St. Hubertus | `OrderOfStHubertus` | CoD |
+| Outpost | `Outpost` | ATOW |
+| Panacea | `Panacea` | CoD |
+| Panacea: Cure for all Ailments | `PanaceaCureForAllAilments` | CoD |
+| Paradox | `Paradox` | shared |
+| Park | `Park` | ATOW, FotU |
+| Penalty | `Penalty` | FotU |
+| Personal Library | `PersonalLibrary` | CoD |
+| Pet Store | `PetStore` | CoD |
+| Phenomenal | `Phenomenal` | CoD |
+| piece | `Piece` | ATOW |
+| play area | `PlayArea` | ATOW |
+| player | `Player` | shared |
+| player piece | `PlayerPiece` | ATOW, CoD |
+| Player token | `PlayerToken` | FotU |
+| Pledge of Support | `PledgeOfSupport` | ATOW |
+| plot | `Plot` | CoD, FotU |
+| Pricolici | `Pricolici` | CoD |
+| Priest | `Priest` | CoD |
+| program | `Program` | FotU |
+| Public Relations | `PublicRelations` | ATOW |
+| Publish / Patent | `Publish` | CoD |
+| Puppy | `Puppy` | FotU |
+| Quartering | `Quartering` | ATOW |
+| Quarters | `Quarters` | ATOW, CoD, FotU |
+| Queen | `Queen` | ATOW |
+| Reading Room | `ReadingRoom` | CoD |
+| Red diamond | `RedDiamond` | FotU |
+| Regal title | `RegalTitle` | ATOW |
+| Regional Advisor | `RegionalAdvisor` | ATOW |
+| rehabilitation program | `RehabilitationProgram` | FotU |
+| Rehabilitation token | `RehabilitationToken` | FotU |
+| remain silent / accuse | `RemainSilent` | ATOW |
+| research marker | `ResearchMarker` | CoD |
+| Research Track | `ResearchTrack` | CoD |
+| Resistance | `Resistance` | ATOW |
+| Resource | `Resource` | shared |
+| REVEAL | `REVEAL` | shared |
+| Romani | `Romani` | FotU |
+| Romani token | `RomaniToken` | FotU |
+| Romania | `Romania` | FotU |
+| Round | `Round` | shared |
+| royal advisor | `RoyalAdvisor` | ATOW |
+| Royal Decree | `RoyalDecree` | ATOW |
+| royalty | `Royalty` | ATOW |
+| rulebook | `Rulebook` | ATOW |
+| Sanatorium | `Sanatorium` | FotU |
+| scenario box | `ScenarioBox` | ATOW, CoD, FotU |
+| scientific duel | `ScientificDuel` | ATOW |
+| Score Track / VP track | `ScoreTrack` | shared |
+| Score Track Marker | `ScoreTrackMarker` | ATOW |
+| Sealed Envelope card | `SealedEnvelopeCard` | CoD |
+| second home | `SecondHome` | FotU |
+| secret laboratory | `SecretLaboratory` | ATOW |
+| Self | `Self` | ATOW, CoD, FotU |
+| Self piece | `SelfPiece` | FotU |
+| Self token / Self piece | `SelfToken` | FotU |
+| Separatist token | `SeparatistToken` | ATOW |
+| Separatists | `Separatists` | shared |
+| Servant | `Servant` | shared |
+| Shambling Wight | `ShamblingWight` | CoD |
+| Shield | `Shield` | ATOW |
+| Shrine | `Shrine` | CoD |
+| Sickle | `Sickle` | ATOW |
+| Smuggler's Dock | `SmugglersDock` | FotU |
+| Spare Parts | `SpareParts` | shared |
+| Spawning Pods | `SpawningPods` | CoD |
+| Special Event | `SpecialEvent` | FotU |
+| Special Experiment | `SpecialExperiment` | FotU |
+| Spouse | `Spouse` | shared |
+| Stables | `Stables` | CoD |
+| Start of a Generation phase | `StartOfAGenerationPhase` | FotU |
+| Stasis Chamber | `StasisChamber` | CoD |
+| Stat | `Stat` | FotU |
+| Steal Resources | `StealResources` | FotU |
+| Stone Golem | `StoneGolem` | CoD |
+| Storage Shed | `StorageShed` | ATOW, CoD |
+| Stored Experiments | `StoredExperiments` | ATOW, CoD |
+| Storybook | `Storybook` | shared |
+| Storybook App | `StorybookApp` | ATOW |
+| Strength | `Strength` | FotU |
+| Stricter Citizenship and Funding Cuts | `StricterCitizenshipAndFundingCuts` | FotU |
+| Strigoi | `Strigoi` | CoD |
+| strongly-worded letter | `StronglyWordedLetter` | ATOW |
+| Superpower | `Superpower` | CoD |
+| supply | `Supply` | ATOW, CoD, FotU |
+| Suspicion | `Suspicion` | shared |
+| Suspicious Barn | `SuspiciousBarn` | ATOW |
+| Suspicious Building tile | `SuspiciousBuildingTile` | CoD |
+| Suspicious location | `SuspiciousLocation` | CoD |
+| Symposium | `Symposium` | CoD |
+| Technician | `Technician` | ATOW |
+| Temporary Housing | `TemporaryHousing` | ATOW |
+| territory | `Territory` | ATOW |
+| The Bloodsmith | `TheBloodsmith` | FotU |
+| The Count | `TheCount` | FotU |
+| The Creature | `TheCreature` | FotU |
+| The Creature Masterwork Experiment | `TheCreatureMasterworkExperiment` | FotU |
+| The Creature Masterwork Upgrade | `TheCreatureMasterworkUpgrade` | FotU |
+| The Experiment | `TheExperiment` | FotU |
+| The Frenzy | `TheFrenzy` | CoD |
+| The Grand Contest | `TheGrandContest` | CoD |
+| The Hunter's Rest | `TheHuntersRest` | CoD |
+| The Order | `TheOrder` | CoD |
+| thrall | `Thrall` | FotU |
+| tile | `Tile` | ATOW, CoD, FotU |
+| Time Conveyance Device | `TimeConveyanceDevice` | ATOW |
+| time loop | `TimeLoop` | ATOW |
+| Time Machine | `TimeMachine` | ATOW |
+| Time Machine Repairs | `TimeMachineRepairs` | ATOW |
+| Time Paradox | `TimeParadox` | ATOW |
+| Time Travelers | `TimeTravelers` | ATOW |
+| timeline | `Timeline` | ATOW |
+| token | `Token` | shared |
+| Town | `Town` | shared |
+| Town Hall | `TownHall` | ATOW, CoD, FotU |
+| Town Location | `TownLocation` | ATOW |
+| Transcendent | `Transcendent` | CoD |
+| Transylvania | `Transylvania` | FotU |
+| Trauma | `Trauma` | shared |
+| Traveling Caravan | `TravelingCaravan` | CoD, FotU |
+| trial by combat | `TrialByCombat` | FotU |
+| Troll | `Troll` | CoD |
+| turn order | `TurnOrder` | ATOW |
+| Unified Monarchists | `UnifiedMonarchists` | ATOW |
+| University | `University` | ATOW, CoD |
+| University of Iaşi | `UniversityOfIaI` | FotU |
+| Unspeakable | `Unspeakable` | CoD |
+| Update card | `UpdateCard` | ATOW |
+| Upgrade | `Upgrade` | FotU |
+| Utopian Experiment | `UtopianExperiment` | ATOW |
+| Utopian Experiments | `UtopianExperiments` | ATOW |
+| Vanity Estate Upgrade | `VanityEstateUpgrade` | shared, ATOW, CoD, FotU |
+| Vanity Upgrade | `VanityUpgrade` | FotU |
+| Vial token | `VialToken` | CoD |
+| Village Chronicle | `VillageChronicle` | ATOW, CoD, FotU |
+| Vote token | `VoteToken` | shared |
+| VP / Victory Points | `VP` | shared |
+| war effort | `WarEffort` | ATOW |
+| Warehouse | `Warehouse` | CoD |
+| Warrior | `Warrior` | FotU |
+| Weapon token | `WeaponToken` | ATOW |
+| White diamond | `WhiteDiamond` | FotU |
+| Wire Service | `WireService` | CoD |
+| witch | `Witch` | FotU |
+| Witch's Hex token | `WitchsHexToken` | FotU |
+| wooden figure | `WoodenFigure` | ATOW |
+| YAY / NAY | `YAY` | shared |
+| Yellow Fever | `YellowFever` | CoD |
+| Yellow Fever Inoculation | `YellowFeverInoculation` | CoD |
+
+## Naming choices
+
+The choices a batch made that the convention doesn't settle, with the reason when it isn't obvious. Each
+row names the batch that made it.
+
+| Choice | Example | Reason | Batch |
+|---|---|---|---|
+| A count ends in `Count`. | `playerCount`, `demoWellVisitCount`, `estateUpgradeCountA` | | 01 |
+| A value that is another value written out in words ends in `Text`. | `playerCountText` ("three") | | 01 |
+| A player's name is `playerName` and the letter. | `playerNameA` to `playerNameE` | `name` alone could be the town's or a character's. | 01 |
+| The town's name is `townName`. | `townName` | | 01 |
+| A flag says what's true, in the past tense where it's something a player did. | `masterworkCompletedA` | | 01 |
+| A variable holding the passage to go to is named after the passage that goes there. | `VarEndingsPassage_next` (was `ending`) | Its value is one of several passage IDs, so it can't be named after where it goes. | 01 |
+| `Num` and other abbreviations are written out or dropped. | `demoRound` (was `demoRoundNum`) | | 01 |
+| Lets are camelCase too, though the checks don't read them. | `maxScore`, `rankedPlayers`, `topScore` | Translators and editors read them the same way as variables. | 01 |
+| A list of records is named for what each record is. | `playerScores` (name and points per player), `rankedPlayers` | | 01 |
+| `winnerA` to `winnerD`, `winnerCount`, `scoreA` to `scoreD` and `demoEnding` keep their names. | | They already say what they hold. `winnerA` is "player A is one of the winners". | 01 |
+| A shared key in a group (`Setup_`, `Preparations_`, `Showcase_`) whose strings are read in order gets a word for what each says, not a number. | `Preparations_Body_StandardSetup`, `Preparations_Body_ScenarioBox` | A shared key is never numbered, and the group prefix isn't a passage ID, so these can't be a run. `Showcase_Letter_*` already named its paragraphs this way. | 01 |
+| Random alternatives in a shared key are named for what each says. | `Setup_Greeting_Welcome`, `Setup_Greeting_DearSibling` | Same reason: a shared key can't be a random pool, which needs a passage ID. | 01 |
+| A player letter follows its own `_`. | `Setup_NameEntry_Label_A` (was `LabelA`) | Matches `Setup_PassBook_A` and the convention's bare capital letter. | 01 |
+| A key with a passage ID stem uses the pool shape for any random draw, not only a `_rnd_` let: a `.shuffled()` pick, a `rand_between` switch, a shuffled list a `foreach` reads. | `Demo_Well_Flavor_1`, `Demo_Well_Encounter_1`, `Demo_Rumors_Rumor_1` | | 01 |
+| Strings picked by game state get that state as their detail. | `Demo_Hub_Narrative_WellNoVisits` … `_WellManyVisits` | | 01 |
+| A popup's trigger label, okay and cancel are `Button`; a link's label is `Click`. | `Demo_SurveyResult_Button_GotIt`, `Demo_Hub_Click_VisitWell` | | 01 |
+| A checkpoint's timeline label is a shared key, `Checkpoint_` and a description. | `Checkpoint_DemoVisitedWell` | No role word fits a label shown in the timeline rather than on the page. | 01 |
+| An ending's name, assigned to a variable, is a logic value named after the variable's noun. | `DemoEnding_WellDepths` | | 01 |
+| A number that names a passage or is the string's meaning stays. | `Scoring_TieBreaker1_Subtitle` (passage `TieBreaker1`), `Scoring_Rank_1st`, `Countdown_Three` | Not a number that tells near-identical strings apart. | 01 |

@@ -52,27 +52,27 @@ nodes:
 # numbers into hunt1a-hunt3a and mapped each one to a name; only h1a, h1b, h2a and h2b are read.
 # Two players hunt in a fixed order. With three, the second shuffled player is in both hunts.
 - type: 'switch'
-  on: 'players'
+  on: 'playerCount'
   cases:
   - match: 2
     nodes:
     - type: 'assign'
       var: 'h1a'
-      expr: 'nameA'
+      expr: 'playerNameA'
     - type: 'assign'
       var: 'h1b'
-      expr: 'nameB'
+      expr: 'playerNameB'
     - type: 'assign'
       var: 'h2a'
-      expr: 'nameA'
+      expr: 'playerNameA'
     - type: 'assign'
       var: 'h2b'
-      expr: 'nameB'
+      expr: 'playerNameB'
   - match: 3
     nodes:
     - type: 'let'
       var: 'huntOrder'
-      expr: '[nameA, nameB, nameC].shuffled("HuntersHUBcode_2")'
+      expr: '[playerNameA, playerNameB, playerNameC].shuffled("HuntersHUBcode_2")'
     - type: 'assign'
       var: 'h1a'
       expr: 'huntOrder[0]'
@@ -89,7 +89,7 @@ nodes:
     nodes:
     - type: 'let'
       var: 'huntOrder'
-      expr: '[nameA, nameB, nameC, nameD].shuffled("HuntersHUBcode_3")'
+      expr: '[playerNameA, playerNameB, playerNameC, playerNameD].shuffled("HuntersHUBcode_3")'
     - type: 'assign'
       var: 'h1a'
       expr: 'huntOrder[0]'
