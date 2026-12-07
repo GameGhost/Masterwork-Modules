@@ -1,0 +1,100 @@
+# Rename batch 01: the template's names, everywhere they appear (Masterwork-Modules#57).
+# Applied with `ModulePacker rename` (docs/renames.md in the code repo). Word choices follow
+# renames/vocabulary.md.
+keys:
+  # Shared with the scenarios, which copy the template's setup passages.
+  Setup_PlayerIntro_Body1: Setup_PlayerIntro_Body_Inheritance
+  Setup_PlayerIntro_Body2: Setup_PlayerIntro_Body_Names
+  Setup_NameEntry_LabelA: Setup_NameEntry_Label_A
+  Setup_NameEntry_LabelB: Setup_NameEntry_Label_B
+  Setup_NameEntry_LabelC: Setup_NameEntry_Label_C
+  Setup_NameEntry_LabelD: Setup_NameEntry_Label_D
+  Setup_Greeting_1: Setup_Greeting_Welcome
+  Setup_Greeting_2: Setup_Greeting_GreetingsAndWelcome
+  Setup_Greeting_3: Setup_Greeting_Delighted
+  Setup_Greeting_4: Setup_Greeting_DearSibling
+  Setup_TownName_ConfirmBody1: Setup_TownName_ConfirmBody_Apology
+  Setup_TownName_ConfirmBody2: Setup_TownName_ConfirmBody_FittingName
+
+  # The template's own.
+  Preparations_Body1: Preparations_Body_StandardSetup
+  Preparations_Body2: Preparations_Body_ScenarioBox
+  Showcase_NarrationShort_Body1: Showcase_NarrationShort_Body_Fog
+  Showcase_NarrationShort_Body2: Showcase_NarrationShort_Body_Unremarkable
+  Showcase_Introduction_Body1: Showcase_Introduction_Narrative_01
+  Showcase_Introduction_Body2: Showcase_Introduction_Narrative_02
+  Showcase_Event_Body1: Showcase_Event_Directive_01
+  Showcase_Event_Body2: Showcase_Event_Directive_02
+  Showcase_Event_Body3: Showcase_Event_Directive_03
+  Showcase_Countdown_Body1: Showcase_Countdown_Body_Start
+  Showcase_Countdown_Body2: Showcase_Countdown_Body_Reveal
+
+  Demo_Hub_Welcome: Demo_Hub_Narrative_Welcome
+  Demo_Hub_Crest: Demo_Hub_Narrative_Crest
+  Demo_Hub_Well0: Demo_Hub_Narrative_WellNoVisits
+  Demo_Hub_Well1: Demo_Hub_Narrative_WellOneVisit
+  Demo_Hub_Well2: Demo_Hub_Narrative_WellTwoVisits
+  Demo_Hub_Well3: Demo_Hub_Narrative_WellManyVisits
+  Demo_Hub_VisitWell: Demo_Hub_Click_VisitWell
+  Demo_Hub_Rumors: Demo_Hub_Click_Rumors
+  Demo_Hub_Confront: Demo_Hub_Click_Confront
+  Demo_Well_Flavor1: Demo_Well_Flavor_1
+  Demo_Well_Flavor2: Demo_Well_Flavor_2
+  Demo_Well_Flavor3: Demo_Well_Flavor_3
+  Demo_Well_Encounter1: Demo_Well_Encounter_1
+  Demo_Well_Encounter2: Demo_Well_Encounter_2
+  Demo_Well_Encounter3: Demo_Well_Encounter_3
+  Demo_Well_Silent: Demo_Well_Narrative_Silent
+  Demo_Well_Checkpoint: Checkpoint_DemoVisitedWell  # ?
+  Demo_Rumors_Rumor1: Demo_Rumors_Rumor_1
+  Demo_Rumors_Rumor2: Demo_Rumors_Rumor_2
+  Demo_Rumors_Rumor3: Demo_Rumors_Rumor_3
+  Demo_Survey_Intro: Demo_Survey_Narrative
+  Demo_Survey_Question: Demo_Survey_Prompt
+  Demo_Survey_Submit: Demo_Survey_Button
+  Demo_SurveyResult_Body: Demo_SurveyResult_Narrative
+  Demo_SurveyResult_NextLabel: Demo_SurveyResult_Button_WhatNext
+  Demo_SurveyResult_GotIt: Demo_SurveyResult_Button_GotIt
+  Demo_SurveyResult_GenericBody: Demo_SurveyResult_Narrative_GenericPopup
+  Demo_SurveyResult_VoteLabel: Demo_SurveyResult_Button_CastVote
+  Demo_SurveyResult_VoteBody1: Demo_SurveyResult_Directive_01
+  Demo_SurveyResult_VoteBody2: Demo_SurveyResult_Directive_02
+  Demo_SurveyResult_RevealVotes: Demo_SurveyResult_Button_RevealVotes
+  Demo_Ending_Body: Demo_Ending_Narrative
+  Demo_Ending_Name: DemoEnding_WellDepths
+  Demo_Ending_NameQuoted: Demo_Ending_Heading_EndingName
+  Demo_Ending_CloseHint: Demo_Ending_Directive
+
+variables:
+  # Set up at the start of every module.
+  players: playerCount                      # how many players are at the table, chosen at setup
+  playtxt: playerCountText                  # the player count written out in words ("three"), for running text
+  nameA: playerNameA                        # player A's name, entered at setup
+  nameB: playerNameB                        # player B's name, entered at setup
+  nameC: playerNameC                        # player C's name, entered at setup
+  nameD: playerNameD                        # player D's name, entered at setup
+  nameE: playerNameE                        # player E's name, entered at setup (the scenarios' fifth player; the template stops at D)
+  townname: townName                        # the village's name, entered at setup
+  ending: VarEndingsPassage_next            # the ending passage VarEndingsPassage goes to; the scenarios set it, the template only declares it
+
+  # Final scoring and tie-breaks.
+  score_mwA: masterworkCompletedA           # tie-break 1: player A says they completed their Masterwork
+  score_mwB: masterworkCompletedB           # tie-break 1: player B says they completed their Masterwork
+  score_mwC: masterworkCompletedC           # tie-break 1: player C says they completed their Masterwork
+  score_mwD: masterworkCompletedD           # tie-break 1: player D says they completed their Masterwork
+  score_euA: estateUpgradeCountA            # tie-break 2: player A's Estate Upgrade count
+  score_euB: estateUpgradeCountB            # tie-break 2: player B's Estate Upgrade count
+  score_euC: estateUpgradeCountC            # tie-break 2: player C's Estate Upgrade count
+  score_euD: estateUpgradeCountD            # tie-break 2: player D's Estate Upgrade count
+  winner: winnerName                        # the winner's name, or "The family" when the win is shared
+  max_score: maxScore                       # let: the highest score entered
+  checked_count: masterworkCompletedCount   # let: how many tied players completed their Masterwork
+  max_estate_upgrades: maxEstateUpgradeCount  # let: the highest Estate Upgrade count among the tied players
+  players_raw: playerScores                 # let: each player's name and points, in seat order
+  players_ranked: rankedPlayers             # let: the same records sorted by points, highest first
+  top_score: topScore                       # let: the first-ranked player's points
+
+  # The template's showcase and demo.
+  demoRoundNum: demoRound                   # the round the showcase previews (1-9), picked on its round selector
+  demoWellVisits: demoWellVisitCount        # how many times the demo's well has been visited
+  demoSurveyCount: demoPeopleCount          # the demo survey's answer: how many people are in the group
