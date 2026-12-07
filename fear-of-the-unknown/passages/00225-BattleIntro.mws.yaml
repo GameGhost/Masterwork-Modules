@@ -31,7 +31,7 @@ nodes:
 - type: 'break'
 # ../.source/FearoftheUnknown_Eng_v15.cs:25961
 - type: 'text'
-  # ../en-US.restext:1951 | "{nameA}'s {_rpl_BattleInt..."
+  # ../en-US.restext:1951 | "{playerNameA}'s {_rpl_BattleInt..."
   value: 'restext://BattleIntro_004'
   lets:
   - '_rpl_BattleIntro_0'
@@ -43,7 +43,7 @@ nodes:
 - type: 'break'
 # ../.source/FearoftheUnknown_Eng_v15.cs:25968
 - type: 'text'
-  # ../en-US.restext:1952 | "{nameB}'s {_rpl_BattleInt..."
+  # ../en-US.restext:1952 | "{playerNameB}'s {_rpl_BattleInt..."
   value: 'restext://BattleIntro_005'
   lets:
   - '_rpl_BattleIntro_1'
@@ -51,7 +51,7 @@ nodes:
 - type: 'break'
 # ../.source/FearoftheUnknown_Eng_v15.cs:25975
 - type: 'conditional'
-  if: 'players >= 3'
+  if: 'playerCount >= 3'
   then:
   # ../.source/FearoftheUnknown_Eng_v15.cs:25980
   - type: 'let'
@@ -59,7 +59,7 @@ nodes:
     expr: 'warriorC.replace("_3", "")'
   # ../.source/FearoftheUnknown_Eng_v15.cs:25977
   - type: 'text'
-    # ../en-US.restext:1953 | "{nameC}'s {_rpl_BattleInt..."
+    # ../en-US.restext:1953 | "{playerNameC}'s {_rpl_BattleInt..."
     value: 'restext://BattleIntro_006'
     lets:
     - '_rpl_BattleIntro_2'
@@ -67,7 +67,7 @@ nodes:
   - type: 'break'
 # ../.source/FearoftheUnknown_Eng_v15.cs:25985
 - type: 'conditional'
-  if: 'players >= 4'
+  if: 'playerCount >= 4'
   then:
   # ../.source/FearoftheUnknown_Eng_v15.cs:25990
   - type: 'let'
@@ -75,7 +75,7 @@ nodes:
     expr: 'warriorD.replace("_4", "")'
   # ../.source/FearoftheUnknown_Eng_v15.cs:25987
   - type: 'text'
-    # ../en-US.restext:1954 | "{nameD}'s {_rpl_BattleInt..."
+    # ../en-US.restext:1954 | "{playerNameD}'s {_rpl_BattleInt..."
     value: 'restext://BattleIntro_007'
     lets:
     - '_rpl_BattleIntro_3'
@@ -83,7 +83,7 @@ nodes:
   - type: 'break'
 # ../.source/FearoftheUnknown_Eng_v15.cs:25995
 - type: 'conditional'
-  if: 'players >= 5'
+  if: 'playerCount >= 5'
   then:
   # ../.source/FearoftheUnknown_Eng_v15.cs:26000
   - type: 'let'
@@ -91,7 +91,7 @@ nodes:
     expr: 'warriorE.replace("_5", "")'
   # ../.source/FearoftheUnknown_Eng_v15.cs:25997
   - type: 'text'
-    # ../en-US.restext:1955 | "{nameE}'s {_rpl_BattleInt..."
+    # ../en-US.restext:1955 | "{playerNameE}'s {_rpl_BattleInt..."
     value: 'restext://BattleIntro_008'
     lets:
     - '_rpl_BattleIntro_4'
@@ -118,7 +118,7 @@ nodes:
   expr: 'battlecount - 1'
 # ../.source/FearoftheUnknown_Eng_v15.cs:26012
 - type: 'conditional'
-  if: 'players <= 3'
+  if: 'playerCount <= 3'
   then:
   # ../.source/FearoftheUnknown_Eng_v15.cs:26014
   - type: 'conditional'
@@ -126,16 +126,16 @@ nodes:
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:26016
     - type: 'assign'
-      var: 'ending'
+      var: 'VarEndingsPassage_next'
       expr: '"FOTU-End5"' # ./00276-FOTU-End5.mws.yaml
     else:
     # ../.source/FearoftheUnknown_Eng_v15.cs:26020
     - type: 'assign'
-      var: 'ending'
+      var: 'VarEndingsPassage_next'
       expr: '"FOTU-End6"' # ./00277-FOTU-End6.mws.yaml
 # ../.source/FearoftheUnknown_Eng_v15.cs:26023
 - type: 'conditional'
-  if: 'players >= 4'
+  if: 'playerCount >= 4'
   then:
   # ../.source/FearoftheUnknown_Eng_v15.cs:26025
   - type: 'conditional'
@@ -143,10 +143,10 @@ nodes:
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:26027
     - type: 'assign'
-      var: 'ending'
+      var: 'VarEndingsPassage_next'
       expr: '"FOTU-End5"' # ./00276-FOTU-End5.mws.yaml
     else:
     # ../.source/FearoftheUnknown_Eng_v15.cs:26031
     - type: 'assign'
-      var: 'ending'
+      var: 'VarEndingsPassage_next'
       expr: '"FOTU-End6"' # ./00277-FOTU-End6.mws.yaml

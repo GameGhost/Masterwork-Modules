@@ -38,11 +38,11 @@ nodes:
       style: 'score-row'
       content:
       - type: 'text'
-        value: '{nameA}'
+        value: '{playerNameA}'
         style: 'player-label'
       - type: 'input'
         style: 'count-input'
-        var: 'score_euA'
+        var: 'estateUpgradeCountA'
         min: 0
   - type: 'conditional'
     if: 'winnerB'
@@ -51,11 +51,11 @@ nodes:
       style: 'score-row'
       content:
       - type: 'text'
-        value: '{nameB}'
+        value: '{playerNameB}'
         style: 'player-label'
       - type: 'input'
         style: 'count-input'
-        var: 'score_euB'
+        var: 'estateUpgradeCountB'
         min: 0
   - type: 'conditional'
     if: 'winnerC'
@@ -64,11 +64,11 @@ nodes:
       style: 'score-row'
       content:
       - type: 'text'
-        value: '{nameC}'
+        value: '{playerNameC}'
         style: 'player-label'
       - type: 'input'
         style: 'count-input'
-        var: 'score_euC'
+        var: 'estateUpgradeCountC'
         min: 0
   - type: 'conditional'
     if: 'winnerD'
@@ -77,11 +77,11 @@ nodes:
       style: 'score-row'
       content:
       - type: 'text'
-        value: '{nameD}'
+        value: '{playerNameD}'
         style: 'player-label'
       - type: 'input'
         style: 'count-input'
-        var: 'score_euD'
+        var: 'estateUpgradeCountD'
         min: 0
 - type: 'link'
   label: 'restext://Common_Continue'
@@ -90,10 +90,10 @@ nodes:
   target: 'Ranking'
   onclick:
   - type: 'let'
-    var: 'max_estate_upgrades'
-    expr: 'max(score_euA, score_euB, score_euC, score_euD)'
+    var: 'maxEstateUpgradeCount'
+    expr: 'max(estateUpgradeCountA, estateUpgradeCountB, estateUpgradeCountC, estateUpgradeCountD)'
   - type: 'conditional'
-    if: 'winnerA && score_euA != max_estate_upgrades'
+    if: 'winnerA && estateUpgradeCountA != maxEstateUpgradeCount'
     then:
     - type: 'assign'
       var: 'winnerA'
@@ -102,7 +102,7 @@ nodes:
       var: 'winnerCount'
       expr: 'winnerCount - 1'
   - type: 'conditional'
-    if: 'winnerB && score_euB != max_estate_upgrades'
+    if: 'winnerB && estateUpgradeCountB != maxEstateUpgradeCount'
     then:
     - type: 'assign'
       var: 'winnerB'
@@ -111,7 +111,7 @@ nodes:
       var: 'winnerCount'
       expr: 'winnerCount - 1'
   - type: 'conditional'
-    if: 'winnerC && score_euC != max_estate_upgrades'
+    if: 'winnerC && estateUpgradeCountC != maxEstateUpgradeCount'
     then:
     - type: 'assign'
       var: 'winnerC'
@@ -120,7 +120,7 @@ nodes:
       var: 'winnerCount'
       expr: 'winnerCount - 1'
   - type: 'conditional'
-    if: 'winnerD && score_euD != max_estate_upgrades'
+    if: 'winnerD && estateUpgradeCountD != maxEstateUpgradeCount'
     then:
     - type: 'assign'
       var: 'winnerD'

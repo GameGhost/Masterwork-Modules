@@ -10,22 +10,22 @@ audio:
   music: 'audio://bgm/setup_theme'
 nodes:
 - type: 'switch'
-  on: 'players'
+  on: 'playerCount'
   cases:
   - match: 2
     nodes:
     - type: 'assign'
-      var: 'playtxt'
+      var: 'playerCountText'
       expr: '"restext://Number_Two_Lower"'
   - match: 3
     nodes:
     - type: 'assign'
-      var: 'playtxt'
+      var: 'playerCountText'
       expr: '"restext://Number_Three_Lower"'
   - match: 4
     nodes:
     - type: 'assign'
-      var: 'playtxt'
+      var: 'playerCountText'
       expr: '"restext://Number_Four_Lower"'
 # Torn-parchment note popup (screenshot: Setup-02) — auto-displays (no `label`) over the empty
 # `setup`-layout passage beneath it, matching Module-04B's "auto-show over empty passage" pattern.
@@ -33,11 +33,11 @@ nodes:
   layout: 'note_clear'
   content:
   - type: 'text'
-    value: 'restext://Setup_PlayerIntro_Body1'
+    value: 'restext://Setup_PlayerIntro_Body_Inheritance'
   - type: 'break'
     style: 'paragraph'
   - type: 'text'
-    value: 'restext://Setup_PlayerIntro_Body2'
+    value: 'restext://Setup_PlayerIntro_Body_Names'
   okay: 'restext://Common_Continue'
   target: 'Setup_03_PlayerNameA'
   snapshot: false

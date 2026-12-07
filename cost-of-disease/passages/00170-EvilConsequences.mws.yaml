@@ -58,7 +58,7 @@ nodes:
     # ../en-US.restext:122 | Faction_Hunters_Lower | "hunters"
     # ../en-US.restext:122 | Faction_Hunters_Lower | "hunters"
     # ../en-US.restext:122 | Faction_Hunters_Lower | "hunters"
-    if: "players > 4 ? allyA == \"restext://Faction_Hunters_Lower\" && allyB == \"restext://Faction_Hunters_Lower\" && allyC == \"restext://Faction_Hunters_Lower\" && allyD == \"restext://Faction_Hunters_Lower\" && allyE == \"restext://Faction_Hunters_Lower\" :\r\n                    players > 3 ? allyA == \"restext://Faction_Hunters_Lower\" && allyB == \"restext://Faction_Hunters_Lower\" && allyC == \"restext://Faction_Hunters_Lower\" && allyD == \"restext://Faction_Hunters_Lower\" :\r\n                    players > 2 ? allyA == \"restext://Faction_Hunters_Lower\" && allyB == \"restext://Faction_Hunters_Lower\" && allyC == \"restext://Faction_Hunters_Lower\" :\r\n                    allyA == \"restext://Faction_Hunters_Lower\" && allyB == \"restext://Faction_Hunters_Lower\""
+    if: "playerCount > 4 ? allyA == \"restext://Faction_Hunters_Lower\" && allyB == \"restext://Faction_Hunters_Lower\" && allyC == \"restext://Faction_Hunters_Lower\" && allyD == \"restext://Faction_Hunters_Lower\" && allyE == \"restext://Faction_Hunters_Lower\" :\r\n                    playerCount > 3 ? allyA == \"restext://Faction_Hunters_Lower\" && allyB == \"restext://Faction_Hunters_Lower\" && allyC == \"restext://Faction_Hunters_Lower\" && allyD == \"restext://Faction_Hunters_Lower\" :\r\n                    playerCount > 2 ? allyA == \"restext://Faction_Hunters_Lower\" && allyB == \"restext://Faction_Hunters_Lower\" && allyC == \"restext://Faction_Hunters_Lower\" :\r\n                    allyA == \"restext://Faction_Hunters_Lower\" && allyB == \"restext://Faction_Hunters_Lower\""
     then:
     # ../.source/TheCostofDisease_Eng_v10.cs:19529
     - type: 'link'
@@ -89,7 +89,7 @@ nodes:
         then:
         # ../.source/TheCostofDisease_Eng_v10.cs:19571
         - type: 'text'
-          # ../en-US.restext:1518 | "{nameA} III gains 1 {icon..."
+          # ../en-US.restext:1518 | "{playerNameA} III gains 1 {icon..."
           value: 'restext://EvilConsequences_006'
       # ../.source/TheCostofDisease_Eng_v10.cs:19576
       - type: 'break'
@@ -100,13 +100,13 @@ nodes:
         then:
         # ../.source/TheCostofDisease_Eng_v10.cs:19579
         - type: 'text'
-          # ../en-US.restext:1519 | "{nameB} III gains 1 {icon..."
+          # ../en-US.restext:1519 | "{playerNameB} III gains 1 {icon..."
           value: 'restext://EvilConsequences_007'
       # ../.source/TheCostofDisease_Eng_v10.cs:19584
       - type: 'break'
       # ../.source/TheCostofDisease_Eng_v10.cs:19585
       - type: 'conditional'
-        if: 'players >= 3'
+        if: 'playerCount >= 3'
         then:
         # ../.source/TheCostofDisease_Eng_v10.cs:19587
         - type: 'conditional'
@@ -115,13 +115,13 @@ nodes:
           then:
           # ../.source/TheCostofDisease_Eng_v10.cs:19589
           - type: 'text'
-            # ../en-US.restext:1520 | "{nameC} III gains 1 {icon..."
+            # ../en-US.restext:1520 | "{playerNameC} III gains 1 {icon..."
             value: 'restext://EvilConsequences_008'
         # ../.source/TheCostofDisease_Eng_v10.cs:19594
         - type: 'break'
       # ../.source/TheCostofDisease_Eng_v10.cs:19596
       - type: 'conditional'
-        if: 'players >= 4'
+        if: 'playerCount >= 4'
         then:
         # ../.source/TheCostofDisease_Eng_v10.cs:19598
         - type: 'conditional'
@@ -130,13 +130,13 @@ nodes:
           then:
           # ../.source/TheCostofDisease_Eng_v10.cs:19600
           - type: 'text'
-            # ../en-US.restext:1521 | "{nameD} III gains 1 {icon..."
+            # ../en-US.restext:1521 | "{playerNameD} III gains 1 {icon..."
             value: 'restext://EvilConsequences_009'
         # ../.source/TheCostofDisease_Eng_v10.cs:19605
         - type: 'break'
       # ../.source/TheCostofDisease_Eng_v10.cs:19607
       - type: 'conditional'
-        if: 'players >= 5'
+        if: 'playerCount >= 5'
         then:
         # ../.source/TheCostofDisease_Eng_v10.cs:19609
         - type: 'conditional'
@@ -145,7 +145,7 @@ nodes:
           then:
           # ../.source/TheCostofDisease_Eng_v10.cs:19611
           - type: 'text'
-            # ../en-US.restext:1522 | "{nameE} III gains 1 {icon..."
+            # ../en-US.restext:1522 | "{playerNameE} III gains 1 {icon..."
             value: 'restext://EvilConsequences_010'
         # ../.source/TheCostofDisease_Eng_v10.cs:19616
         - type: 'break'
@@ -165,11 +165,11 @@ nodes:
         # ../en-US.restext:122 | Faction_Hunters_Lower | "hunters"
         # ../en-US.restext:122 | Faction_Hunters_Lower | "hunters"
         # ../en-US.restext:122 | Faction_Hunters_Lower | "hunters"
-        if: "players > 4 ? allyA == \"restext://Faction_Hunters_Lower\" && allyB == \"restext://Faction_Hunters_Lower\" && allyC == \"restext://Faction_Hunters_Lower\" && allyD == \"restext://Faction_Hunters_Lower\" && allyE == \"restext://Faction_Hunters_Lower\" :\r\n                    players > 3 ? allyA == \"restext://Faction_Hunters_Lower\" && allyB == \"restext://Faction_Hunters_Lower\" && allyC == \"restext://Faction_Hunters_Lower\" && allyD == \"restext://Faction_Hunters_Lower\" :\r\n                    players > 2 ? allyA == \"restext://Faction_Hunters_Lower\" && allyB == \"restext://Faction_Hunters_Lower\" && allyC == \"restext://Faction_Hunters_Lower\" :\r\n                    allyA == \"restext://Faction_Hunters_Lower\" && allyB == \"restext://Faction_Hunters_Lower\""
+        if: "playerCount > 4 ? allyA == \"restext://Faction_Hunters_Lower\" && allyB == \"restext://Faction_Hunters_Lower\" && allyC == \"restext://Faction_Hunters_Lower\" && allyD == \"restext://Faction_Hunters_Lower\" && allyE == \"restext://Faction_Hunters_Lower\" :\r\n                    playerCount > 3 ? allyA == \"restext://Faction_Hunters_Lower\" && allyB == \"restext://Faction_Hunters_Lower\" && allyC == \"restext://Faction_Hunters_Lower\" && allyD == \"restext://Faction_Hunters_Lower\" :\r\n                    playerCount > 2 ? allyA == \"restext://Faction_Hunters_Lower\" && allyB == \"restext://Faction_Hunters_Lower\" && allyC == \"restext://Faction_Hunters_Lower\" :\r\n                    allyA == \"restext://Faction_Hunters_Lower\" && allyB == \"restext://Faction_Hunters_Lower\""
         then:
         # ../.source/TheCostofDisease_Eng_v10.cs:19623
         - type: 'text'
-          # ../en-US.restext:1518 | "{nameA} III gains 1 {icon..."
+          # ../en-US.restext:1518 | "{playerNameA} III gains 1 {icon..."
           value: 'restext://EvilConsequences_006'
   else:
   # ../.source/TheCostofDisease_Eng_v10.cs:19541
@@ -188,7 +188,7 @@ nodes:
     # ../en-US.restext:127 | Faction_Wolves_Lower | "wolves"
     # ../en-US.restext:127 | Faction_Wolves_Lower | "wolves"
     # ../en-US.restext:127 | Faction_Wolves_Lower | "wolves"
-    if: "players > 4 ? allyA == \"restext://Faction_Wolves_Lower\" && allyB == \"restext://Faction_Wolves_Lower\" && allyC == \"restext://Faction_Wolves_Lower\" && allyD == \"restext://Faction_Wolves_Lower\" && allyE == \"restext://Faction_Wolves_Lower\" :\r\n                    players > 3 ? allyA == \"restext://Faction_Wolves_Lower\" && allyB == \"restext://Faction_Wolves_Lower\" && allyC == \"restext://Faction_Wolves_Lower\" && allyD == \"restext://Faction_Wolves_Lower\" :\r\n                    players > 2 ? allyA == \"restext://Faction_Wolves_Lower\" && allyB == \"restext://Faction_Wolves_Lower\" && allyC == \"restext://Faction_Wolves_Lower\" :\r\n                    allyA == \"restext://Faction_Wolves_Lower\" && allyB == \"restext://Faction_Wolves_Lower\""
+    if: "playerCount > 4 ? allyA == \"restext://Faction_Wolves_Lower\" && allyB == \"restext://Faction_Wolves_Lower\" && allyC == \"restext://Faction_Wolves_Lower\" && allyD == \"restext://Faction_Wolves_Lower\" && allyE == \"restext://Faction_Wolves_Lower\" :\r\n                    playerCount > 3 ? allyA == \"restext://Faction_Wolves_Lower\" && allyB == \"restext://Faction_Wolves_Lower\" && allyC == \"restext://Faction_Wolves_Lower\" && allyD == \"restext://Faction_Wolves_Lower\" :\r\n                    playerCount > 2 ? allyA == \"restext://Faction_Wolves_Lower\" && allyB == \"restext://Faction_Wolves_Lower\" && allyC == \"restext://Faction_Wolves_Lower\" :\r\n                    allyA == \"restext://Faction_Wolves_Lower\" && allyB == \"restext://Faction_Wolves_Lower\""
     then:
     # ../.source/TheCostofDisease_Eng_v10.cs:19546
     - type: 'link'
@@ -219,7 +219,7 @@ nodes:
         then:
         # ../.source/TheCostofDisease_Eng_v10.cs:19654
         - type: 'text'
-          # ../en-US.restext:1518 | "{nameA} III gains 1 {icon..."
+          # ../en-US.restext:1518 | "{playerNameA} III gains 1 {icon..."
           value: 'restext://EvilConsequences_006'
       # ../.source/TheCostofDisease_Eng_v10.cs:19659
       - type: 'break'
@@ -230,13 +230,13 @@ nodes:
         then:
         # ../.source/TheCostofDisease_Eng_v10.cs:19662
         - type: 'text'
-          # ../en-US.restext:1519 | "{nameB} III gains 1 {icon..."
+          # ../en-US.restext:1519 | "{playerNameB} III gains 1 {icon..."
           value: 'restext://EvilConsequences_007'
       # ../.source/TheCostofDisease_Eng_v10.cs:19667
       - type: 'break'
       # ../.source/TheCostofDisease_Eng_v10.cs:19668
       - type: 'conditional'
-        if: 'players >= 3'
+        if: 'playerCount >= 3'
         then:
         # ../.source/TheCostofDisease_Eng_v10.cs:19670
         - type: 'conditional'
@@ -245,13 +245,13 @@ nodes:
           then:
           # ../.source/TheCostofDisease_Eng_v10.cs:19672
           - type: 'text'
-            # ../en-US.restext:1520 | "{nameC} III gains 1 {icon..."
+            # ../en-US.restext:1520 | "{playerNameC} III gains 1 {icon..."
             value: 'restext://EvilConsequences_008'
         # ../.source/TheCostofDisease_Eng_v10.cs:19677
         - type: 'break'
       # ../.source/TheCostofDisease_Eng_v10.cs:19679
       - type: 'conditional'
-        if: 'players >= 4'
+        if: 'playerCount >= 4'
         then:
         # ../.source/TheCostofDisease_Eng_v10.cs:19681
         - type: 'conditional'
@@ -260,13 +260,13 @@ nodes:
           then:
           # ../.source/TheCostofDisease_Eng_v10.cs:19683
           - type: 'text'
-            # ../en-US.restext:1521 | "{nameD} III gains 1 {icon..."
+            # ../en-US.restext:1521 | "{playerNameD} III gains 1 {icon..."
             value: 'restext://EvilConsequences_009'
         # ../.source/TheCostofDisease_Eng_v10.cs:19688
         - type: 'break'
       # ../.source/TheCostofDisease_Eng_v10.cs:19690
       - type: 'conditional'
-        if: 'players >= 5'
+        if: 'playerCount >= 5'
         then:
         # ../.source/TheCostofDisease_Eng_v10.cs:19692
         - type: 'conditional'
@@ -275,7 +275,7 @@ nodes:
           then:
           # ../.source/TheCostofDisease_Eng_v10.cs:19694
           - type: 'text'
-            # ../en-US.restext:1522 | "{nameE} III gains 1 {icon..."
+            # ../en-US.restext:1522 | "{playerNameE} III gains 1 {icon..."
             value: 'restext://EvilConsequences_010'
         # ../.source/TheCostofDisease_Eng_v10.cs:19699
         - type: 'break'
@@ -295,9 +295,9 @@ nodes:
         # ../en-US.restext:127 | Faction_Wolves_Lower | "wolves"
         # ../en-US.restext:127 | Faction_Wolves_Lower | "wolves"
         # ../en-US.restext:127 | Faction_Wolves_Lower | "wolves"
-        if: "players > 4 ? allyA == \"restext://Faction_Wolves_Lower\" && allyB == \"restext://Faction_Wolves_Lower\" && allyC == \"restext://Faction_Wolves_Lower\" && allyD == \"restext://Faction_Wolves_Lower\" && allyE == \"restext://Faction_Wolves_Lower\" :\r\n                    players > 3 ? allyA == \"restext://Faction_Wolves_Lower\" && allyB == \"restext://Faction_Wolves_Lower\" && allyC == \"restext://Faction_Wolves_Lower\" && allyD == \"restext://Faction_Wolves_Lower\" :\r\n                    players > 2 ? allyA == \"restext://Faction_Wolves_Lower\" && allyB == \"restext://Faction_Wolves_Lower\" && allyC == \"restext://Faction_Wolves_Lower\" :\r\n                    allyA == \"restext://Faction_Wolves_Lower\" && allyB == \"restext://Faction_Wolves_Lower\""
+        if: "playerCount > 4 ? allyA == \"restext://Faction_Wolves_Lower\" && allyB == \"restext://Faction_Wolves_Lower\" && allyC == \"restext://Faction_Wolves_Lower\" && allyD == \"restext://Faction_Wolves_Lower\" && allyE == \"restext://Faction_Wolves_Lower\" :\r\n                    playerCount > 3 ? allyA == \"restext://Faction_Wolves_Lower\" && allyB == \"restext://Faction_Wolves_Lower\" && allyC == \"restext://Faction_Wolves_Lower\" && allyD == \"restext://Faction_Wolves_Lower\" :\r\n                    playerCount > 2 ? allyA == \"restext://Faction_Wolves_Lower\" && allyB == \"restext://Faction_Wolves_Lower\" && allyC == \"restext://Faction_Wolves_Lower\" :\r\n                    allyA == \"restext://Faction_Wolves_Lower\" && allyB == \"restext://Faction_Wolves_Lower\""
         then:
         # ../.source/TheCostofDisease_Eng_v10.cs:19706
         - type: 'text'
-          # ../en-US.restext:1518 | "{nameA} III gains 1 {icon..."
+          # ../en-US.restext:1518 | "{playerNameA} III gains 1 {icon..."
           value: 'restext://EvilConsequences_006'

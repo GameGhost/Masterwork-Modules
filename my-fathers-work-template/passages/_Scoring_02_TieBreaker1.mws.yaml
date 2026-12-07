@@ -37,11 +37,11 @@ nodes:
       style: 'score-row'
       content:
       - type: 'text'
-        value: '{nameA}'
+        value: '{playerNameA}'
         style: 'player-label'
       - type: 'input'
         style: 'check-input'
-        var: 'score_mwA'
+        var: 'masterworkCompletedA'
   - type: 'conditional'
     if: 'winnerB'
     then:
@@ -49,11 +49,11 @@ nodes:
       style: 'score-row'
       content:
       - type: 'text'
-        value: '{nameB}'
+        value: '{playerNameB}'
         style: 'player-label'
       - type: 'input'
         style: 'check-input'
-        var: 'score_mwB'
+        var: 'masterworkCompletedB'
   - type: 'conditional'
     if: 'winnerC'
     then:
@@ -61,11 +61,11 @@ nodes:
       style: 'score-row'
       content:
       - type: 'text'
-        value: '{nameC}'
+        value: '{playerNameC}'
         style: 'player-label'
       - type: 'input'
         style: 'check-input'
-        var: 'score_mwC'
+        var: 'masterworkCompletedC'
   - type: 'conditional'
     if: 'winnerD'
     then:
@@ -73,23 +73,23 @@ nodes:
       style: 'score-row'
       content:
       - type: 'text'
-        value: '{nameD}'
+        value: '{playerNameD}'
         style: 'player-label'
       - type: 'input'
         style: 'check-input'
-        var: 'score_mwD'
+        var: 'masterworkCompletedD'
 - type: 'link'
   label: 'restext://Common_Continue'
   style: 'btn-brown'
   onclick:
   - type: 'let'
-    var: 'checked_count'
-    expr: '(score_mwA ? 1 : 0) + (score_mwB ? 1 : 0) + (score_mwC ? 1 : 0) + (score_mwD ? 1 : 0)'
+    var: 'masterworkCompletedCount'
+    expr: '(masterworkCompletedA ? 1 : 0) + (masterworkCompletedB ? 1 : 0) + (masterworkCompletedC ? 1 : 0) + (masterworkCompletedD ? 1 : 0)'
   - type: 'conditional'
-    if: 'checked_count > 0'
+    if: 'masterworkCompletedCount > 0'
     then:
     - type: 'conditional'
-      if: 'winnerA && !score_mwA'
+      if: 'winnerA && !masterworkCompletedA'
       then:
       - type: 'assign'
         var: 'winnerA'
@@ -98,7 +98,7 @@ nodes:
         var: 'winnerCount'
         expr: 'winnerCount - 1'
     - type: 'conditional'
-      if: 'winnerB && !score_mwB'
+      if: 'winnerB && !masterworkCompletedB'
       then:
       - type: 'assign'
         var: 'winnerB'
@@ -107,7 +107,7 @@ nodes:
         var: 'winnerCount'
         expr: 'winnerCount - 1'
     - type: 'conditional'
-      if: 'winnerC && !score_mwC'
+      if: 'winnerC && !masterworkCompletedC'
       then:
       - type: 'assign'
         var: 'winnerC'
@@ -116,7 +116,7 @@ nodes:
         var: 'winnerCount'
         expr: 'winnerCount - 1'
     - type: 'conditional'
-      if: 'winnerD && !score_mwD'
+      if: 'winnerD && !masterworkCompletedD'
       then:
       - type: 'assign'
         var: 'winnerD'

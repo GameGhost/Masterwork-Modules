@@ -43,7 +43,7 @@ nodes:
     style: 'score-row'
     content:
     - type: 'text'
-      value: '{nameA}'
+      value: '{playerNameA}'
       style: 'player-label'
     - type: 'input'
       style: 'score-input'
@@ -53,33 +53,33 @@ nodes:
     style: 'score-row'
     content:
     - type: 'text'
-      value: '{nameB}'
+      value: '{playerNameB}'
       style: 'player-label'
     - type: 'input'
       style: 'score-input'
       var: 'scoreB'
       min: 0
   - type: 'conditional'
-    if: 'players >= 3'
+    if: 'playerCount >= 3'
     then:
     - type: 'section'
       style: 'score-row'
       content:
       - type: 'text'
-        value: '{nameC}'
+        value: '{playerNameC}'
         style: 'player-label'
       - type: 'input'
         style: 'score-input'
         var: 'scoreC'
         min: 0
   - type: 'conditional'
-    if: 'players >= 4'
+    if: 'playerCount >= 4'
     then:
     - type: 'section'
       style: 'score-row'
       content:
       - type: 'text'
-        value: '{nameD}'
+        value: '{playerNameD}'
         style: 'player-label'
       - type: 'input'
         style: 'score-input'
@@ -90,10 +90,10 @@ nodes:
   style: 'btn-brown'
   onclick:
   - type: 'let'
-    var: 'max_score'
+    var: 'maxScore'
     expr: 'max(scoreA, scoreB, scoreC, scoreD)'
   - type: 'conditional'
-    if: 'scoreA == max_score'
+    if: 'scoreA == maxScore'
     then:
     - type: 'assign'
       var: 'winnerA'
@@ -102,7 +102,7 @@ nodes:
       var: 'winnerCount'
       expr: 'winnerCount + 1'
   - type: 'conditional'
-    if: 'scoreB == max_score'
+    if: 'scoreB == maxScore'
     then:
     - type: 'assign'
       var: 'winnerB'
@@ -111,7 +111,7 @@ nodes:
       var: 'winnerCount'
       expr: 'winnerCount + 1'
   - type: 'conditional'
-    if: 'players >= 3 && scoreC == max_score'
+    if: 'playerCount >= 3 && scoreC == maxScore'
     then:
     - type: 'assign'
       var: 'winnerC'
@@ -120,7 +120,7 @@ nodes:
       var: 'winnerCount'
       expr: 'winnerCount + 1'
   - type: 'conditional'
-    if: 'players >= 4 && scoreD == max_score'
+    if: 'playerCount >= 4 && scoreD == maxScore'
     then:
     - type: 'assign'
       var: 'winnerD'

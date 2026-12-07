@@ -9,12 +9,12 @@ layout: 'narration'
 nodes:
 # ../.source/ATimeofWar_Eng_v8.cs:23668
 - type: 'conditional'
-  if: 'players == 2'
+  if: 'playerCount == 2'
   then:
   # ../.source/ATimeofWar_Eng_v8.cs:23670
   - type: 'let'
     var: '_rnd_ATOW_CommonCode_0'
-    expr: '[nameA, nameB].shuffled("ATOW-CommonCode_0")[0]'
+    expr: '[playerNameA, playerNameB].shuffled("ATOW-CommonCode_0")[0]'
   # ../.source/ATimeofWar_Eng_v8.cs:23670
   - type: 'text'
     value: '{_rnd_ATOW_CommonCode_0}'
@@ -24,12 +24,12 @@ nodes:
 - type: 'break'
 # ../.source/ATimeofWar_Eng_v8.cs:23673
 - type: 'conditional'
-  if: 'players == 3'
+  if: 'playerCount == 3'
   then:
   # ../.source/ATimeofWar_Eng_v8.cs:23675
   - type: 'let'
     var: '_rnd_ATOW_CommonCode_1'
-    expr: '[nameA, nameB, nameC].shuffled("ATOW-CommonCode_1")[0]'
+    expr: '[playerNameA, playerNameB, playerNameC].shuffled("ATOW-CommonCode_1")[0]'
   # ../.source/ATimeofWar_Eng_v8.cs:23675
   - type: 'text'
     value: '{_rnd_ATOW_CommonCode_1}'
@@ -39,12 +39,12 @@ nodes:
 - type: 'break'
 # ../.source/ATimeofWar_Eng_v8.cs:23678
 - type: 'conditional'
-  if: 'players == 4'
+  if: 'playerCount == 4'
   then:
   # ../.source/ATimeofWar_Eng_v8.cs:23680
   - type: 'let'
     var: '_rnd_ATOW_CommonCode_2'
-    expr: '[nameA, nameB, nameC, nameD].shuffled("ATOW-CommonCode_2")[0]'
+    expr: '[playerNameA, playerNameB, playerNameC, playerNameD].shuffled("ATOW-CommonCode_2")[0]'
   # ../.source/ATimeofWar_Eng_v8.cs:23680
   - type: 'text'
     value: '{_rnd_ATOW_CommonCode_2}'
@@ -54,12 +54,12 @@ nodes:
 - type: 'break'
 # ../.source/ATimeofWar_Eng_v8.cs:23683
 - type: 'conditional'
-  if: 'players == 5'
+  if: 'playerCount == 5'
   then:
   # ../.source/ATimeofWar_Eng_v8.cs:23685
   - type: 'let'
     var: '_rnd_ATOW_CommonCode_3'
-    expr: '[nameA, nameB, nameC, nameD, nameE].shuffled("ATOW-CommonCode_3")[0]'
+    expr: '[playerNameA, playerNameB, playerNameC, playerNameD, playerNameE].shuffled("ATOW-CommonCode_3")[0]'
   # ../.source/ATimeofWar_Eng_v8.cs:23685
   - type: 'text'
     value: '{_rnd_ATOW_CommonCode_3}'
@@ -86,71 +86,71 @@ nodes:
   style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:23708
 - type: 'link'
-  label: '{nameA}'
+  label: '{playerNameA}'
   target: 'ReignHUB' # ./00266-ReignHUB.mws.yaml
   snapshot: true
   onclick:
   # ../.source/ATimeofWar_Eng_v8.cs:23748
   - type: 'assign'
     var: 'signincomm'
-    expr: 'nameA'
+    expr: 'playerNameA'
 # ../.source/ATimeofWar_Eng_v8.cs:23709
 - type: 'break'
 # ../.source/ATimeofWar_Eng_v8.cs:23711
 - type: 'link'
-  label: '{nameB}'
+  label: '{playerNameB}'
   target: 'ReignHUB' # ./00266-ReignHUB.mws.yaml
   snapshot: true
   onclick:
   # ../.source/ATimeofWar_Eng_v8.cs:23755
   - type: 'assign'
     var: 'signincomm'
-    expr: 'nameB'
+    expr: 'playerNameB'
 # ../.source/ATimeofWar_Eng_v8.cs:23712
 - type: 'break'
 # ../.source/ATimeofWar_Eng_v8.cs:23713
 - type: 'conditional'
-  if: 'players > 2'
+  if: 'playerCount > 2'
   then:
   # ../.source/ATimeofWar_Eng_v8.cs:23716
   - type: 'link'
-    label: '{nameC}'
+    label: '{playerNameC}'
     target: 'ReignHUB' # ./00266-ReignHUB.mws.yaml
     snapshot: true
     onclick:
     # ../.source/ATimeofWar_Eng_v8.cs:23762
     - type: 'assign'
       var: 'signincomm'
-      expr: 'nameC'
+      expr: 'playerNameC'
   # ../.source/ATimeofWar_Eng_v8.cs:23717
   - type: 'break'
 # ../.source/ATimeofWar_Eng_v8.cs:23719
 - type: 'conditional'
-  if: 'players > 3'
+  if: 'playerCount > 3'
   then:
   # ../.source/ATimeofWar_Eng_v8.cs:23722
   - type: 'link'
-    label: '{nameD}'
+    label: '{playerNameD}'
     target: 'ReignHUB' # ./00266-ReignHUB.mws.yaml
     snapshot: true
     onclick:
     # ../.source/ATimeofWar_Eng_v8.cs:23769
     - type: 'assign'
       var: 'signincomm'
-      expr: 'nameD'
+      expr: 'playerNameD'
   # ../.source/ATimeofWar_Eng_v8.cs:23723
   - type: 'break'
 # ../.source/ATimeofWar_Eng_v8.cs:23725
 - type: 'conditional'
-  if: 'players > 4'
+  if: 'playerCount > 4'
   then:
   # ../.source/ATimeofWar_Eng_v8.cs:23728
   - type: 'link'
-    label: '{nameE}'
+    label: '{playerNameE}'
     target: 'ReignHUB' # ./00266-ReignHUB.mws.yaml
     snapshot: true
     onclick:
     # ../.source/ATimeofWar_Eng_v8.cs:23776
     - type: 'assign'
       var: 'signincomm'
-      expr: 'nameE'
+      expr: 'playerNameE'
