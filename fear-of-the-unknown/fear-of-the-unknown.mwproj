@@ -1,0 +1,18 @@
+# Module checks run by packing and `ModulePacker check`. See docs/module-project.md in the code repo.
+format: 'mwproj/0.1'
+checks:
+  # Correctness checks: packing stops on a finding.
+  undeclared-variable: error
+  compare-by-key:
+    severity: error
+    options:
+      # Literals in logic that equal a restext value but don't compare displayed text.
+      literals:
+      - 'Isolation'  # passage id: several hubs and Caravancheck link to the Isolation passage
+  # Naming checks (docs/naming-convention.md in the code repo): reported, not blocking, until the
+  # module's names follow the convention.
+  passage-key-role: warning
+  numbered-key: warning
+  run-numbering: warning
+  variable-camel-case: warning
+  variable-type-marker: warning
