@@ -140,8 +140,10 @@ knows (`docs/mws-format-latest.md` §3 in Masterwork); use one of those.
 A manifest's display metadata (`title`, `description`, `info.playtime`, voice track names) and a
 label a stylesheet draws with `content:` aren't restext, but they are verified the same way. Write
 them into an `en-US.restext` in a scratch folder under `.translate-verify/` (gitignored), with a
-`manifest.yaml` giving just the package's `title`, and run the runner on that folder with `-Report`
-pointing beside the package:
+`manifest.yaml` giving just the package's `title`. Copy the package's `.source/terms.<locale>.yaml`
+into the scratch folder's `.source/` before every run: the runner reads the scenario terms from the
+folder it's given, and an old copy brings back term mistakes since fixed in the package. Then run the
+runner on that folder with `-Report` pointing beside the package:
 
 ```powershell
 ./tools/translate-verify/translate-verify.ps1 -Module .translate-verify/_staging/mwf-common-assets -Locale fr -Report mwf-common-assets/.source/_translate-report.fr.md

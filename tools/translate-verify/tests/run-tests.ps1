@@ -168,6 +168,21 @@ Test 'a clean run writes every string with its origin' {
     Assert ($report -match '(?s)### `Hall_001`.*?\*\*Checks:\*\* clean \(mechanically fixed: typography\)') "the Checks line names the fixes:`n$report"
 }
 
+Test 'a relative -Report is written beside the current location, not the process folder' {
+    $f = New-Fixture
+    $elsewhere = Join-Path $f.Root 'elsewhere'
+    New-Item -ItemType Directory -Force (Join-Path $elsewhere 'reports') | Out-Null
+    $processFolder = [Environment]::CurrentDirectory
+    Push-Location $f.Root
+    try {
+        [Environment]::CurrentDirectory = $elsewhere
+        Invoke-Runner $f $goodForward @{ Report = 'reports/report.md' }
+    }
+    finally { [Environment]::CurrentDirectory = $processFolder; Pop-Location }
+    Assert (Test-Path (Join-Path $f.Root 'reports/report.md')) 'the report is written under the current location'
+    Assert (-not (Test-Path (Join-Path $elsewhere 'reports/report.md'))) 'nothing is written under the process folder'
+}
+
 Test 'a rerun resumes without repeating finished agent calls' {
     $f = New-Fixture
     Invoke-Runner $f $goodForward
