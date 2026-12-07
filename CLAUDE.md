@@ -79,7 +79,7 @@ Each module directory (e.g. `cost-of-disease/`) follows the same shape:
 | `.source/terms.{locale}.yaml` | generated, then hand-reviewed | The scenario terms, mined once by `tools/translate-verify` from its existing translation |
 | `.source/drafts.{locale}.json` | hand-maintained (optional) | Earlier translations from another source (the Unity app's French, say), with their origin; revised for strings the locale file lacks |
 | `.source/_reconcile-report.{locale}.md`, `.source/_translate-report.{locale}.md` | generated | Reconciliation and translate-verify reports. A package's strings outside restext (manifest metadata, stylesheet labels) have their own report: `_translate-report.{locale}.manifest.md` beside a restext report, else `_translate-report.{locale}.md`. An asset pack keeps its report in `.source/` too |
-| `logic-lint.allowlist.yaml` | hand-maintained (optional) | Exemptions for the packer's compare-by-key lint (`docs/mws-format-latest.md`, "Comparing by key", in the code repo): literals in logic that equal a restext value without comparing displayed text, such as passage ids. One trailing `#` comment per entry gives its reason. Never packaged |
+| `{module}.mwproj` | hand-maintained | The project file: which module checks packing and `ModulePacker check` run, and how strictly (`docs/module-project.md` in the code repo). The correctness checks (`undeclared-variable`, and `compare-by-key`, the logic lint) are at `error`; the five naming checks are at `warning`, so their counts track the renames still to do. The logic lint's `literals:` option lists literals in logic that equal a restext value without comparing displayed text, such as passage ids, each with a trailing `#` comment giving its reason. A passage exempts itself from a check with `suppress:`, again with a comment saying why. Never packaged |
 | `.source/*.cs` | extraction input | The canonical Cradle complete-class C# source this module is extracted from — from RGS's community-resources release, see Licensing above and `NOTICE.md` |
 | `.source/en-US.common.restext` | hand-maintained | Curated `Key=Value` file giving *stable* names to strings that would otherwise get an auto-renumbered `Common_NNN` id (fed to `--common-restext`). Any override passage referencing a Common string should use one of these curated names. Lives in `.source/` because, like the Cradle source itself, it's an extraction *input*, not output — but unlike the `.cs` file it's hand-maintained, original content |
 
@@ -181,9 +181,11 @@ parameter/example reference) is the normal way to invoke it from this repo:
 - **module** (default) — `ModulePackage.WriteToBytes(moduleDir)` bundles a module folder's
   `passages/`, `passages-override/`, `layouts/`, `variables/`, `assets/`, `manifest.yaml`,
   `_variables.yaml`, and `{locale}.restext` files into a `.mwm` (excluding `.source/`, a root
-  `README.md` and `logic-lint.allowlist.yaml`, none of which belongs in a distributable bundle). It
-  refuses to pack a module that fails the compare-by-key lint (also in **standalone** mode); the
-  failure names each site and the allowlist entry that would exempt it. `dependencies:` is left exactly
+  `README.md` and the `.mwproj`, none of which belongs in a distributable bundle). It runs the
+  module's checks first (also in **standalone** mode): warnings print as one count per check, and an
+  error stops the pack, naming the site and, for the logic lint, the `literals:` entry that would
+  exempt it. `ModulePacker check <module-dir> mwf-common-assets` lists every finding without packing.
+  `dependencies:` is left exactly
   as declared — this is what a real release ships. `ModulePackage.ReadFromBytes(bytes)` is the
   inverse, returning a `ModulePackageContents` record the app loads via `ModuleLoader.LoadFromSources`.
 - **asset** — `AssetPackPackage.WriteToBytes(sourceDir)` bundles an asset-pack directory (no
