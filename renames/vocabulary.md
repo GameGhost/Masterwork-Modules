@@ -303,6 +303,7 @@ titles and headings. Add a noun when a batch names one that isn't here.
 | royalty | `Royalty` | ATOW |
 | rulebook | `Rulebook` | ATOW |
 | Sanatorium | `Sanatorium` | FotU |
+| scenario | `Scenario` | none (batch 02) |
 | scenario box | `ScenarioBox` | ATOW, CoD, FotU |
 | scientific duel | `ScientificDuel` | ATOW |
 | Score Track / VP track | `ScoreTrack` | shared |
@@ -433,3 +434,10 @@ row names the batch that made it.
 | A checkpoint's timeline label is a shared key, `Checkpoint_` and a description. | `Checkpoint_DemoVisitedWell` | No role word fits a label shown in the timeline rather than on the page. | 01 |
 | An ending's name, assigned to a variable, is a logic value named after the variable's noun. | `DemoEnding_WellDepths` | | 01 |
 | A number that names a passage or is the string's meaning stays. | `Scoring_TieBreaker1_Subtitle` (passage `TieBreaker1`), `Scoring_Rank_1st`, `Countdown_Three` | Not a number that tells near-identical strings apart. | 01 |
+| A shared key's prefix is never a passage ID's key form in any module. | `FinalScoring_Rank_1st` (was `Scoring_Rank_1st`) | Every scenario has a passage `Scoring`, so the naming checks read the template's `Scoring_` group as that passage's keys. | 02 |
+| Of near-identical shared strings, the one every scenario uses drops its letter, and a variant is named for what differs. | `Directive_3Player_PassMarker` (was `_A`) | Cost of Disease's `_B` differs only by the hyphen in "3-player". | 02 |
+| A suffix that tells shared strings apart by punctuation or case names it. | `Click_HereForSpecialMessage_Period`, `Click_ToContinue_TitleCase` | Matches `Click_Here_Period` and `Choice_Yes_Period`. | 02 |
+| A player letter after a description follows its own `_` there too. | `Storybook_HandDeviceToPlayer_A` (was `ToNameA`) | | 02 |
+| A scenario's title, as a string, is `Scenario_` and the title. | `Scenario_TheCostOfDisease` | | 02 |
+| Where copies of a passage in different modules give one key different roles, it takes the role that keeps one run valid in every copy. | `Scoring_Directive_04`: a rule in Cost of Disease, the Masterwork's name heading the rule in the other two | A key is renamed the same way in every module. | 02 |
+| Keys of the deprecated Cradle onboarding and title passages keep their names: `Start2`, `TITLE_SCREEN`, `StoryBook`, `PlayerNameIntro`, `NameEntryA` to `NameEntryE`, `NameEntryTownConfirm`. A scenario's batch skips its other passages of that flow too. | `Start2_003`, `TITLE_SCREEN_002` | The template's setup passages replaced them and nothing live reaches them. The module logic review (Masterwork-Modules#35) removes them, and a key there can mean different strings in different scenarios, which one rename can't name. | 02 |
