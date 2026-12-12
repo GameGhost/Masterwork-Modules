@@ -4,6 +4,9 @@ format: 'mws/0.6'
 passage_id: 'NameEntryC'
 suppress:
 - undeclared-variable  # Unreachable Cradle leftover (global:); removed by the logic review
+- passage-key-role  # Cradle's old onboarding, replaced by the template's setup passages and never reached in play; its keys keep their names until the logic review removes it
+- numbered-key
+- run-numbering
 layout: 'narration'
 nodes:
 # ../.source/FearoftheUnknown_Eng_v15.cs:13586
@@ -47,13 +50,13 @@ nodes:
   # ../.source/FearoftheUnknown_Eng_v15.cs:13607
   - type: 'link'
     # ../en-US.restext:29 | "Click to continue..."
-    label: 'restext://Click_ContinueEllipsis_C'
+    label: 'restext://Click_ToContinue'
     target: 'NameEntryD' # ./00109-NameEntryD.mws.yaml
     snapshot: true
   else:
   # ../.source/FearoftheUnknown_Eng_v15.cs:13611
   - type: 'link'
     # ../en-US.restext:29 | "Click to continue..."
-    label: 'restext://Click_ContinueEllipsis_C'
+    label: 'restext://Click_ToContinue'
     target: 'NameEntryTown' # ./00187-NameEntryTown.mws.yaml
     snapshot: true
