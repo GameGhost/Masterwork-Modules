@@ -1,0 +1,363 @@
+# Rename batch 08: The Cost of Disease's variables, generated lets and logic-value keys, and the two
+# names it shares only with Fear of the Unknown, for every module that uses them
+# (Masterwork-Modules#64). Applied with `ModulePacker rename` (docs/renames.md in the code repo). Word
+# choices follow renames/vocabulary.md.
+#
+# Not renamed here: `round` and the reserved `_ProgressRound` and `_icon`; the names batches 01 and 03
+# already gave (`playerNameA`, `townName`, `suspicionMarkerSpace`, `generationThreeSetupShown`,
+# `immortalityMasterworkUpgradeInPlay`, the scoring variables); `usedEnvelopes` and the lets that already
+# say what they hold (`huntOrder`, `envelope`, `passwordKey`, `generation`); `ending_text`, a let the
+# ending popups of A Time of War share, which no batch has renamed; logic values whose keys already name
+# what they're a value of (`Faction_*`, `Location_*`, `Building_*`, `Focus_*`, `HuntBeast_*`,
+# `Masterwork_Type_*`); string literals (`"visited"`, `"unleash"`, `"success"`); and the strings random
+# draws pick, which are random pools, left to the key batches.
+#
+# `fever1Start`, `society` and `_rnd_Fever1_0` are per-module entries only because A Time of War
+# already has the names they take (`startPlayerName`, `winningFaction`, `_rnd_startPlayerName`), for
+# the same things there: a flat entry would make `replay` print A Time of War's own names back as
+# Cost of Disease's old ones.
+keys:
+  # Logic values: strings assigned to a variable or compared, named after what they're a value of.
+  Choice_Yes_Lower: YesNo_Yes  # ? every yes/no flag of the module: creepyOfferAccepted, hospitalVisitedA, universityBuilt and 20 more
+  Choice_No_Lower: YesNo_No  # ? the same flags' "no"
+  Choice_Evil_Lower: Alignment_Evil                       # wolvesAlignment, huntersAlignment
+  Choice_Good_Lower: Alignment_Good
+  Moon_Presence_004: HuntBeast_MoonlightPresence          # huntBeast, beside HuntBeast_Wight and the others
+  Gen1Insanity_NoAction_002: VacationOffer_Complete  # ? vacationOfferAccepted once the refused offer's reward is given ("complete")
+
+variables:
+  # Shared only with Fear of the Unknown, the same meaning in both (Cost of Disease declares them and
+  # never uses them).
+  randomplayer: drawnPlayerName             # a player's name, drawn at random among the players
+  randomname: featuredPlayerName            # the drawn player the scene is about, shown in its letters and journals
+
+  # Generation I: Yellow Fever.
+  fever1Start:                              # the Generation I start player's name, drawn once on the first Fever1 visit
+    renegade.cost_of_disease: startPlayerName
+  tcodgen1: yellowFeverSetupShown  # ? the Yellow Fever hub's setup popup has been shown; set when the Creepy or Sanity event opens, cleared by S5Special1
+  gen1creep: creepyEventPlayerName          # the name of the player who reached space 4 of the Creepy track (Attracting Attention)
+  creepy4: creepyEventResolved              # the Creepy event has been resolved, so the hub stops offering it
+  seedy: creepyOfferAccepted                # the Creepy player accepted the representative's offer (YesNo_Yes/YesNo_No)
+  gen1sane: sanityEventPlayerName           # the name of the player who reached space 3 of the Insanity track (The Mark of Genius)
+  sane3: sanityEventResolved                # the Sanity event has been resolved, so the hub stops offering it
+  vacation: vacationOfferAccepted           # the Sanity player accepted the vacation offer (YesNo_*), or VacationOffer_Complete
+  randrew: refusalOutcome                   # Gen1CreepyNo and Gen1SanityNo: 1 the refusal has a consequence, 2 play returns to the hub
+  instemp: absentParentOutcome              # Gen1Insanity-Yes and -Yes2: which of the two outcomes (1-2) follows
+  thirtyFivevp: thirtyFiveVPPenalty         # what the first player to reach 35VP suffers: "creep" (a Nasty Rumor) or "vp" (an accident)
+  trigger35: thirtyFiveVPReached            # a player has reached 35VP, so the hubs stop offering the event
+  mayor: mayorName                          # the name of the player elected Mayor
+  building: mayorsBuilding                  # the building the Mayor chose to build: Location_Bank_Lower or Location_Library_Lower
+  charitytotal: charityHeartTokenCount      # how many Heart tokens all players collected, entered by the players
+  charitytotal_submitted: charityHeartTokenCount_submitted  # the Heart token count has been entered
+  heart: hospitalHeartTokenBase             # the Heart tokens the Hospital needs before the draw (by player count)
+  hearttotal: hospitalHeartTokenThreshold   # the Heart tokens charity must exceed to build the Hospital: the base and a draw
+  charity: mostCharitablePlayerName         # the name of the player with the most Heart tokens (Legacy of Charity)
+  peeps: electricalGridVotedDown  # ? 1 when the electrical grid vote went Nay (ElecN), 0 when Yay; NoUni3 then turns to NoUni3b
+  Gen1CreepyNonextPsg: Gen1CreepyNo_next    # Gen1CreepyNo's outcome (1-2), drawn once
+  Gen1SanityNonextPsg: Gen1SanityNo_next    # Gen1SanityNo's outcome (1-2), drawn once
+  Gen1Insanity_YesnextPsg: gen1InsanityYes_next   # Gen1Insanity-Yes's outcome (1-2), drawn once; its ID has a hyphen
+  Gen1Insanity_Yes2nextPsg: gen1InsanityYes2_next # Gen1Insanity-Yes2's outcome (1-2), drawn once
+  feverheartnextPsg: FeverHeart2_next       # the passage after FeverHeart2 (S5Fate1 or S5Fate2), drawn once
+
+  # Generation II: Devastation (the secret societies and the suspicious buildings).
+  Devastation1: devastationStarted          # Devastation's one-time start effects have been applied
+  devpage: devastationSetupShown            # the Devastation hub's setup popup has been shown
+  wolves: wolvesAlignment                   # whether the Order of St. Hubertus (the wolves) is good or evil: Alignment_Good or Alignment_Evil
+  hunters: huntersAlignment                 # the same for the Fraternity of Hunters, always the other alignment
+  allyA: joinedFactionA                     # the faction player A joined: Faction_Wolves_Lower or Faction_Hunters_Lower, 0 when none
+  allyB: joinedFactionB                     # the faction player B joined
+  allyC: joinedFactionC                     # the faction player C joined
+  allyD: joinedFactionD                     # the faction player D joined
+  allyE: joinedFactionE                     # the faction player E joined
+  wcount: wolvesJoinedCount                 # how many players joined the Order of St. Hubertus
+  hcount: huntersJoinedCount                # how many players joined the Fraternity of Hunters
+  refusaltoken: refusalTokenPlaced          # the Storybook token has been placed for the Refusal event (YesNo_*)
+  letter: letterCardNumbers                 # the Letter card numbers, shuffled
+  letterSetRandomize: letterCardsDealt      # the Letter cards have been dealt, so returning to Lettercode doesn't deal them again
+  pa: letterCardNumberA                     # the Letter card number player A collects
+  pb: letterCardNumberB                     # the Letter card number player B collects
+  pc: letterCardNumberC                     # the Letter card number player C collects
+  pd: letterCardNumberD                     # the Letter card number player D collects
+  pe: letterCardNumberE                     # the Letter card number player E collects
+  let1: letterCardHolderName1               # the name of the player holding Letter card 1
+  let2: letterCardHolderName2               # the name of the player holding Letter card 2
+  let3: letterCardHolderName3               # the name of the player holding Letter card 3
+  let4: letterCardHolderName4               # the name of the player holding Letter card 4
+  let5: letterCardHolderName5               # the name of the player holding Letter card 5
+  let6: letterCardHolderName6               # the name of the player holding Letter card 6
+  password: envelopePassword                # the Sealed Envelope password a player entered
+  password_submitted: envelopePassword_submitted  # the password has been entered
+  meet: secretMeetingPlayerName             # the name of the player whose Letter card the password matched, who met a secret society
+  build: buildingTileNumbers                # the Building tiles (1-5) that can go on spots A to C, shuffled
+  buildA: spotABuildingNumber               # the Building tile (1-5) drawn for spot A
+  buildB: spotBBuildingNumber               # the Building tile drawn for spot B
+  buildC: spotCBuildingNumber               # the Building tile for spot C, set by the Mayor's building
+  ba: spotABuilding                         # the Building on spot A of the Village Chronicle (Building_*)
+  bb: spotBBuilding                         # the Building on spot B
+  bc: spotCBuilding                         # the Building on spot C
+  letA: spotALetter  # ? the authors' list: "Building A"; set to 0 in DevastationIntro, never read
+  letB: spotBLetter  # ? the same for Building B
+  letC: spotCLetter  # ? the same for Building C
+  letterA: spotALetterNumber  # ? DevastationIntro draws it from a shuffled 1-5, never read
+  letterB: spotBLetterNumber  # ? the same for spot B
+  letterC: spotCLetterNumber  # ? the same for spot C
+  inv: investigatedBuilding                 # the Building being investigated (spotABuilding, spotBBuilding or spotCBuilding)
+  exposeA: spotAExposureCount               # how many times spot A's Building was exposed, less the times it was concealed
+  exposeB: spotBExposureCount               # the same for spot B
+  exposeC: spotCExposureCount               # the same for spot C
+  pAA: spotAInvestigatedByA                 # player A helped investigate spot A's Building (YesNo_Yes)
+  pAB: spotBInvestigatedByA                 # player A helped investigate spot B's Building
+  pAC: spotCInvestigatedByA                 # player A helped investigate spot C's Building
+  pBA: spotAInvestigatedByB                 # player B helped investigate spot A's Building
+  pBB: spotBInvestigatedByB                 # player B helped investigate spot B's Building
+  pBC: spotCInvestigatedByB                 # player B helped investigate spot C's Building
+  pCA: spotAInvestigatedByC                 # player C helped investigate spot A's Building
+  pCB: spotBInvestigatedByC                 # player C helped investigate spot B's Building
+  pCC: spotCInvestigatedByC                 # player C helped investigate spot C's Building
+  pDA: spotAInvestigatedByD                 # player D helped investigate spot A's Building
+  pDB: spotBInvestigatedByD                 # player D helped investigate spot B's Building
+  pDC: spotCInvestigatedByD                 # player D helped investigate spot C's Building
+  pEA: spotAInvestigatedByE                 # player E helped investigate spot A's Building
+  pEB: spotBInvestigatedByE                 # player E helped investigate spot B's Building
+  pEC: spotCInvestigatedByE                 # player E helped investigate spot C's Building
+  playA: investigationCountA                # how many investigations player A has made
+  playB: investigationCountB                # how many investigations player B has made
+  playC: investigationCountC                # how many investigations player C has made
+  playD: investigationCountD                # how many investigations player D has made
+  playE: investigationCountE                # how many investigations player E has made
+  play: investigationCounts                 # a let: every player's investigation count
+  max_play: maxInvestigationCount           # a let: the highest investigation count
+  most: mostInvestigationsPlayerName        # the name of the player with the most investigations, 0 when tied
+  goodcount: exposedBuildingCount           # how many Buildings were exposed by the end of Devastation
+  society:                                  # the faction that won the secret battle: Faction_OrderOfStHubertus_Plain or Faction_FraternityOfHunters_Plain
+    renegade.cost_of_disease: winningFaction
+  sick: sickCount  # ? set to 0 in DevastationIntro, never read
+  disease1: diseaseEventOutcome1            # Diseases1's draw (1-2): A Year of Sickness or Rest and Time
+  disease2: diseaseEventOutcome2            # Diseases2's draw (1-2): A Cleansing or Wasted Potential
+  tempdisease: inheritedDiseaseOutcome      # DiseaseEffect's draw (1-2): the disease passed down, or not
+  Diseases2nextPsg: Diseases2_next          # Diseases2's draw (1-2), drawn once
+
+  # Generation II: Hospital (Thriving).
+  Hospital1: hospitalStarted                # the Hospital hub's one-time start effects have been applied
+  twopage: hospitalSetupShown               # the Hospital hub's setup popup has been shown
+  hos: hospitalSetupNumber  # ? 4 when the Mayor built the Bank, else 5; never read
+  hospsign: hospitalVisitorName             # the name of the player who signed in at the Hospital
+  hospA: hospitalVisitedA                   # player A has visited the Hospital (YesNo_Yes)
+  hospB: hospitalVisitedB                   # player B has visited the Hospital
+  hospC: hospitalVisitedC                   # player C has visited the Hospital
+  hospD: hospitalVisitedD                   # player D has visited the Hospital
+  hospE: hospitalVisitedE                   # player E has visited the Hospital
+  hospcount: hospitalVisitCount             # how many players have visited the Hospital
+  hospentry: hospitalVisitReport            # which visitation report (1-2) the Hospital visit shows, drawn
+  HospitalNegativenextPsg: HospitalNegative_next  # the passage after HospitalNegative (S5HospA1 to S5HospA3), drawn once
+  NoHospitalConsnextPsg: NoHospitalCons_next      # the same after NoHospitalCons
+  sci3: symposiumField                      # the Symposium's field of science (Focus_Chemistry, Focus_Engineering or Focus_Biology)
+  symp: symposiumExperimentThreshold        # how many Experiments in the Symposium's field all players must complete for it to succeed
+  sym: symposiumOutcome  # ? declared, never used; the authors' list: 1 success, 2 failure
+  uni: universityBuilt                      # the Symposium succeeded, so the University is built (YesNo_*)
+  final5: universityOutcome  # ? 3 no University, 5 the Symposium failed, 6 it succeeded; never read
+  midquote: symposiumQuote                  # which quote (1-3) the Symposium's notes show
+  SymposiumMiddlenextPsg: SymposiumMiddle_next    # SymposiumMiddle's quote (1-3), drawn once
+  gen2exp: threeExperimentsPlayerName       # the name of the player who completed 3 B or C-Level Experiments in the Symposium's field
+  sciadv: scienceAdvancementClaimed         # the Advancements in the Symposium's field have been claimed, so the hubs stop offering them
+  fevervp: yellowFeverPublishVP             # the VP for publishing the Yellow Fever cure (4-7)
+  fevermoney: yellowFeverPatentMoney        # the dollars for patenting the cure (8-11)
+  fevercure: yellowFeverCurePlayerName      # the name of the player who cured Yellow Fever
+  pub: yellowFeverCurePublished             # the cure was published (YesNo_Yes) rather than patented
+  cured: cureOutcome                        # 0 no cure yet, 1 the Yellow Fever cure, 2 the Panacea
+  panacure: panaceaCreatorName              # the name of the player who created the Panacea
+  pana: panaceaChoice                       # what the Panacea's creator chose: "publish" or "unleash"
+  tempjournal: panaceaJournalWriterName     # the name of the player whose journal tells of the unleashed Panacea (not its creator)
+  life: immortalScientistCount              # how many players completed the third level of the Research Track (immortality)
+  lifeA: achievedImmortalityA               # player A completed the Research Track (YesNo_Yes)
+  lifeB: achievedImmortalityB               # player B completed the Research Track
+  lifeC: achievedImmortalityC               # player C completed the Research Track
+  lifeD: achievedImmortalityD               # player D completed the Research Track
+  lifeE: achievedImmortalityE               # player E completed the Research Track
+  tempinf: infinityResearcherName           # the name of the player who just completed the Research Track
+  S5HospA1nextPsg: S5HospA1_next            # the passage after S5HospA1 (S5HospA1Yes or S5HospA1No), drawn once
+  immort: immortalityMasterworkExperimentInPlay  # a player has the Immortality Masterwork Experiment (YesNo_Yes)
+  setinf: immortalityMasterworkAsked        # the players have been asked about the Immortality Masterwork Experiment
+  imm: immortalityCardStatus  # ? "none" when no player has Immortality cards left (OptiontoKillQuestion)
+  det1: deleteriousEffectSeen1              # Major Deleterious Effect 1 has been shown ("visited")
+  det2: deleteriousEffectSeen2              # effect 2 has been shown
+  det3: deleteriousEffectSeen3              # effect 3 has been shown
+  det4: deleteriousEffectSeen4              # effect 4 has been shown
+  effect: deleteriousEffects                # the deleterious effect passages not yet shown, shuffled
+  tempeffect: EffectRandomizer_next         # the deleterious effect passage EffectRandomizer goes to
+  killed: deathEffectApplied                # the death effect (DetEffect1) has been applied (YesNo_Yes)
+
+  # Generation III.
+  Prosperity1: prosperityStarted            # the Prosperity hub's one-time start effects have been applied
+  University1: universityStarted             # the University hub's one-time start effects have been applied
+  prosp: prosperityHuntersStarted  # ? set in ProsperityHunterIntro, never read
+  bar: barventureShown  # ? set to 0 in NoUniversityIntro, never read
+  barin: barventureIntro                    # which introduction (1-3) the Bar-venture's legal note has, drawn
+  bar1: barventureStory1                    # which of the two stories (1-2) the first sworn statement (bar1) tells, drawn
+  bar2: barventureStory2                    # the same in bar2
+  bar3: barventureStory3                    # the same in bar3
+  bar4: barventureStory4                    # the same in bar4
+  bar5: barventureStory5                    # the same in bar5
+  amtoken: angryMobStory                    # which story (1-2) A Frightful Day tells, drawn
+  conpat: patronageOutcome                  # Condescending Patronage's draw (1-2)
+  mental: insanityBonusSpace                # the Insanity track space whose players gain 5VP at the end of the Generation (3-7)
+  saneplayer: insanitySpaceChooserName      # the name of the player who chose that space
+  trig: newMasterworkPlayerNumber           # the player (1-5, A to E) whose new Masterwork was set up last
+  disA: masterworkFocusA                    # player A's Masterwork focus (Focus_*_Lower)
+  disB: masterworkFocusB                    # player B's Masterwork focus
+  disC: masterworkFocusC                    # player C's Masterwork focus
+  disD: masterworkFocusD                    # player D's Masterwork focus
+  disE: masterworkFocusE                    # player E's Masterwork focus
+  typeA: masterworkTypeA                    # the type of creation player A's Masterwork is ("creature", "robot", "ritual" and others)
+  typeB: masterworkTypeB                    # player B's Masterwork type
+  typeC: masterworkTypeC                    # player C's Masterwork type
+  typeD: masterworkTypeD                    # player D's Masterwork type
+  typeE: masterworkTypeE                    # player E's Masterwork type
+  costA: masterworkCostKnowledgeA           # the Knowledge (Focus_*) in player A's Masterwork Cost, drawn
+  costB: masterworkCostKnowledgeB           # the same for player B
+  costC: masterworkCostKnowledgeC           # the same for player C
+  costD: masterworkCostKnowledgeD           # the same for player D
+  costE: masterworkCostKnowledgeE           # the same for player E
+  cost2A: masterworkCostResourceA           # the resource (Masterwork_Type_Animal, _Gear or _Bottle) in player A's Masterwork Cost
+  cost2B: masterworkCostResourceB           # the same for player B
+  cost2C: masterworkCostResourceC           # the same for player C
+  cost2D: masterworkCostResourceD           # the same for player D
+  cost2E: masterworkCostResourceE           # the same for player E
+  creationA: masterworkNameA                # the name player A gave their Masterwork
+  creationA_submitted: masterworkNameA_submitted  # player A's Masterwork name has been entered
+  creationB: masterworkNameB                # the name player B gave their Masterwork
+  creationB_submitted: masterworkNameB_submitted
+  creationC: masterworkNameC                # the name player C gave their Masterwork
+  creationC_submitted: masterworkNameC_submitted
+  creationD: masterworkNameD                # the name player D gave their Masterwork
+  creationD_submitted: masterworkNameD_submitted
+  creationE: masterworkNameE                # the name player E gave their Masterwork
+  creationE_submitted: masterworkNameE_submitted
+  tempcheck: masterworkRecipePlayerName     # the name of the player viewing their Masterwork recipe
+  tempcomp: masterworkCompletedPlayerName   # the name of the player who just completed their Masterwork
+  theme: universityField  # ? drawn among "Chemistry", "Engineering" and "Biology" in UniversityIntro, never read
+  ultimate: ultimateDiseaseSucceeded  # ? the Ultimate Disease was released with "A Wondrous Success" (YesNo_Yes)
+  lycan: lycanthropicStrengthInPlay         # a player has the Lycanthropic Strength Masterwork Experiment (YesNo_Yes)
+  vialuse: vialUsedForChange                # the vial was used to cleanse the town (YesNo_Yes) rather than sold
+  vial: vialOutcome  # ? declared, never used
+  frenzy: frenzyStarted  # ? the town started the Frenzy (YesNo_*); never read
+  aide: aideAccepted  # ? the authors' note GoodNote-Goals shows a link when "yes"; never set
+  eviltax: evilHuntersConfronted  # ? declared, never used; the authors' list: "did we confront them about their deception?"
+  confront: confrontedHunters               # the players confronted the Hunters (YesNo_*)
+  taxes: hunterConfrontationFailed  # ? YesNo_Yes when the Hunters returned in triumph (ConfrontationFail), YesNo_No when they were hanged
+  huntvp: huntExperimentBonusVP             # the VP for contributing the Experiment with the highest VP (4-5)
+  huntnum: unleashedExperimentThreshold     # the value the unleashed experiments must reach to succeed (drawn by player count)
+  huntcount: successfulHuntCount            # how many Hunts succeeded
+  huntresult: huntOutcome                   # the Hunts' end: "success" or "failure"
+  overrun: townOverrun                      # the town was overrun after the Hunts failed (YesNo_*)
+  h1a: firstHuntPlayerName1                 # the name of the first player chosen for the first Hunt
+  h1b: firstHuntPlayerName2                 # the second player chosen for the first Hunt
+  h2a: secondHuntPlayerName1                # the first player chosen for the second Hunt
+  h2b: secondHuntPlayerName2                # the second player chosen for the second Hunt
+  huntname: huntPerspectivePlayerName       # the name of the Hunt player whose view the beast's passage takes, drawn
+  rew: huntRewards                          # the eight Hunt rewards, shuffled
+  reward1: firstHuntRewardNorth             # what the first Hunt gives for going north
+  reward2: firstHuntRewardEast              # the same for going east
+  reward3: firstHuntRewardWest              # the same for going west
+  reward4: firstHuntRewardSouth             # the same for going south
+  reward5: secondHuntRewardNorth            # what the second Hunt gives for going north
+  reward6: secondHuntRewardEast             # the same for going east
+  reward7: secondHuntRewardWest             # the same for going west
+  reward8: secondHuntRewardSouth            # the same for going south
+  huntreward1: firstHuntChosenReward        # the reward of the direction chosen for the first Hunt
+  huntreward2: secondHuntChosenReward       # the same for the second Hunt
+  huntreward: huntChosenReward  # ? declared, never used
+  direction: huntDirection                  # the passage of the direction chosen (HuntNorth to HuntSouth), which HuntNight1 and HuntNight2 go to
+  huntbeast: huntBeast                      # the beast the Hunt found (HuntBeast_*)
+  HuntNorthnextPsg: HuntNorth_next          # the beast passage after HuntNorth (Wight or Moon Presence), drawn once
+  HuntEastnextPsg: HuntEast_next            # the same after HuntEast (Pricolici or Troll)
+  HuntWestnextPsg: HuntWest_next            # the same after HuntWest (Golem or Manticore)
+  HuntSouthnextPsg: HuntSouth_next          # the same after HuntSouth (Strigoi or Priest)
+  TaxesEventNoConfrontationnextPsg: TaxesEventNoConfrontation_next  # the passage after TaxesEventNoConfrontation, drawn once
+
+  # Generated lets: the prefix stays, the passage-and-index tail becomes what it holds.
+  _rnd_Fever1_0:                            # the start player's name, for the setup popup
+    renegade.cost_of_disease: _rnd_startPlayerName
+  _rnd_S5Fate2_0: _rnd_hospitalHeartTokenExtra  # the Heart tokens (1-6) drawn on top of the Hospital's base
+  _rnd_SanityCheck_0: _rnd_insanitySpaceChooserVP  # the VP the space's chooser gains instead (8-9)
+  _rnd_Barventures_0: _rnd_legalNoteValue   # the kind of value the legal note may have ("historical", "comical", "scientific"), drawn
+  _rnd_Barventures_1: _rnd_barventureStatementEarly   # the sworn statement passage (bar1 to bar7) shown in round 16
+  _rnd_Barventures_2: _rnd_barventureStatementMiddle  # the same in round 17
+  _rnd_Barventures_3: _rnd_barventureStatementLate    # the same in round 18
+  _rnd_bar1_0: _rnd_caseNumber1             # the first sworn statement's case number (1-999)
+  _rnd_bar1_1: _rnd_caseFileNumber1         # the number after its "-HDG-" (1-999)
+  _rnd_bar2_0: _rnd_caseNumber2             # the same in the second statement
+  _rnd_bar2_1: _rnd_caseFileNumber2
+  _rnd_bar3_0: _rnd_caseNumber3             # the same in the third
+  _rnd_bar3_1: _rnd_caseFileNumber3
+  _rnd_bar4_0: _rnd_caseNumber4             # the same in the fourth
+  _rnd_bar4_1: _rnd_caseFileNumber4
+  _rnd_bar5_0: _rnd_caseNumber5             # the same in the fifth
+  _rnd_bar5_1: _rnd_caseFileNumber5
+  _rnd_bar6_0: _rnd_caseNumber6             # the same in the sixth
+  _rnd_bar6_1: _rnd_caseFileNumber6
+  _rnd_bar7_0: _rnd_caseNumber7             # the same in the seventh
+  _rnd_bar7_1: _rnd_caseFileNumber7
+  _rnd_BuildplayA_0: _rnd_buildingGuardA    # who stood guard at the building player A investigated (a gentleman or gentlewoman), drawn
+  _rnd_BuildplayB_0: _rnd_buildingGuardB    # the same for player B
+  _rnd_BuildplayC_0: _rnd_buildingGuardC    # the same for player C
+  _rnd_BuildplayD_0: _rnd_buildingGuardD    # the same for player D
+  _rnd_BuildplayE_0: _rnd_buildingGuardE    # the same for player E
+  _rnd_HubertusWolves1_0: _rnd_wolvesLetterMonth1   # the month of the first letter about the Order of St. Hubertus, drawn
+  _rnd_HubertusWolves1_1: _rnd_wolvesLetterDay1     # its day (1-29)
+  _rnd_HubertusWolves2_0: _rnd_wolvesLetterMonth2   # the same in the second letter
+  _rnd_HubertusWolves2_1: _rnd_wolvesLetterDay2
+  _rnd_HubertusWolves3_0: _rnd_wolvesLetterMonth3   # the same in the third letter
+  _rnd_HubertusWolves3_1: _rnd_wolvesLetterDay3
+  _rnd_HubertusHunters1_0: _rnd_huntersLetterMonth1 # the month of the first letter about the Fraternity of Hunters, drawn
+  _rnd_HubertusHunters1_1: _rnd_huntersLetterDay1   # its day (1-29)
+  _rnd_HubertusHunters2_0: _rnd_huntersLetterMonth2 # the same in the second letter
+  _rnd_HubertusHunters2_1: _rnd_huntersLetterDay2
+  _rnd_HubertusHunters3_0: _rnd_huntersLetterMonth3 # the same in the third letter
+  _rnd_HubertusHunters3_1: _rnd_huntersLetterDay3
+  _rnd_HospitalVisitCheck2_0: _rnd_hospitalReportOneEnding  # which ending (1-2) the first visitation report has, drawn
+  _rnd_HospitalVisitCheck2_1: _rnd_hospitalReportTwoEnding  # the same for the second report
+  _rnd_S5HospA1_0: _rnd_immortalScientistThreshold2  # how many immortal scientists lead to S5HospA1Yes with 2 players (1-2)
+  _rnd_S5HospA1_1: _rnd_immortalScientistThreshold4  # the same with 4 players (2-3)
+  _rnd_S5HospA1_2: _rnd_immortalScientistThreshold5  # the same with 5 players (2-4)
+  _rnd_Panacea1_0: _rnd_panaceaVP           # the VP for publishing the Panacea (2-4)
+  _rnd_DetEffect3_0: _rnd_immortalityVPLoss # the VP each Immortality card holder loses (1-2)
+  _rnd_DetEffectRandom_0: _rnd_dangerSimile # the simile for the immortals' danger ("as a spider held by a thread …"), drawn
+  _rnd_InfinityClick2_0: _rnd_infinityJournalTitle  # the word before "Infinity Journal Entry" ("Secret to", "Marvelous" …), drawn
+  _rnd_InfinityClick2_1: _rnd_journalMind   # how the journal's writer calls their mind ("immaculate brain"), drawn
+  _rnd_InfinityClick2_2: _rnd_journalBoast  # the boast after "With this research completed,", drawn
+  _rnd_InfinityClick2_3: _rnd_journalFutureWord  # "infinite" or "future", drawn
+  _rnd_SymposiumFail_0: _rnd_failedDemonstration      # the failed Symposium's demonstration, drawn
+  _rnd_SymposiumSuccess_0: _rnd_successfulDemonstration  # what the successful Symposium's presenter began with, drawn
+  _rnd_UniEvent2_UltimateDisease_0: _rnd_studyOwnerName2  # whose study the cousins met in, among 2 players
+  _rnd_UniEvent2_UltimateDisease_1: _rnd_studyOwnerName3  # among 3
+  _rnd_UniEvent2_UltimateDisease_2: _rnd_studyOwnerName4  # among 4
+  _rnd_UniEvent2_UltimateDisease_3: _rnd_studyOwnerName5  # among 5
+  _rnd_UniEvent2_UltimateDisease_4: _rnd_studyOwnerNameDefault  # ? the same drawn among 2 outside the player-count switch
+  _rnd_NewMaster3A_0: _rnd_masterworkAdjectiveA  # the adjective before player A's Masterwork name, drawn
+  _rnd_NewMaster3B_0: _rnd_masterworkAdjectiveB  # the same for player B
+  _rnd_NewMaster3C_0: _rnd_masterworkAdjectiveC  # the same for player C
+  _rnd_NewMaster3D_0: _rnd_masterworkAdjectiveD  # the same for player D
+  _rnd_NewMaster3E_0: _rnd_masterworkAdjectiveE  # the same for player E
+  _rnd_MWCompleteHubA_0: _rnd_masterworkExclamationA  # player A's exclamation heading their completed Masterwork's journal, drawn
+  _rnd_MWCompleteHubB_0: _rnd_masterworkExclamationB  # the same for player B
+  _rnd_MWCompleteHubC_0: _rnd_masterworkExclamationC  # the same for player C
+  _rnd_MWCompleteHubD_0: _rnd_masterworkExclamationD  # the same for player D
+  _rnd_MWCompleteHubE_0: _rnd_masterworkExclamationE  # the same for player E
+  _rnd_AngryMobStorybook_0: _rnd_angryMobVPLoss  # the VP lost in the Late Years (2-3)
+  _rnd_ConfrontationFail_0: _rnd_angryMobShift  # how many spaces (2-3) the Angry Mob token moves left
+  _rnd_MayorResolveHunters_0: _rnd_mayorVP  # the VP the Mayor gains (1-2)
+  _rnd_TieredRewards1_0: _rnd_tieredRewardSmall1   # the first tier's reward (1VP, an Ingredient, nothing or -1VP), drawn
+  _rnd_TieredRewards1_1: _rnd_tieredRewardMedium1  # the second tier's (a Knowledge, $2 or 2VP)
+  _rnd_TieredRewards1_2: _rnd_tieredRewardLarge1   # the third tier's (4VP or $4)
+  _rnd_TieredRewards2_0: _rnd_tieredRewardSmall2   # the same in TieredRewards2
+  _rnd_TieredRewards2_1: _rnd_tieredRewardMedium2
+  _rnd_TieredRewards2_2: _rnd_tieredRewardLarge2
+  _rnd_HuntersChoice1_0: _rnd_firstHuntDirectionChooserName   # the first Hunt player who chooses the direction, drawn
+  _rnd_HuntersChoice2_0: _rnd_secondHuntDirectionChooserName  # the same for the second Hunt
+  _rnd_HuntSuccess1_0: _rnd_huntSuccessReward  # ? also the title's adjective ("Majestic"), drawn into the same let before the reward
+  _rnd_HuntSuccess1_1: _rnd_beastDeathCry   # the sound the beast makes as it dies, drawn
+  _rnd_HuntFail1_0: _rnd_huntFailureAdjective  # the adjective in the failed Hunt's title ("Miserable", "Grim" …), drawn
+  _rnd_HuntFail1_1: _rnd_beastTriumph       # what the beast did as it surveyed the scene, drawn
+  _rnd_HuntSuccessCheck_0: _rnd_huntFateAdjective   # "Righteous" or "Wondrous", in the successful Hunts' title
+  _rnd_HuntSuccessCheck_1: _rnd_overrunCreatures    # "Demons" or "Monsters", in the failed Hunts' title
