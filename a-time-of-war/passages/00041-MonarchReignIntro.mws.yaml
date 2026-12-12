@@ -54,36 +54,36 @@ nodes:
 - type: 'break'
 # ../.source/ATimeofWar_Eng_v8.cs:5548
 - type: 'conditional'
-  if: '!MonarchReignIntro'
+  if: '!monarchReignStarted'
   then:
   # ../.source/ATimeofWar_Eng_v8.cs:5550
   - type: 'assign'
-    var: 'MonarchReignIntro'
+    var: 'monarchReignStarted'
     expr: '1'
   # ../.source/ATimeofWar_Eng_v8.cs:5551
   - type: 'assign'
-    var: 'tracker'
-    expr: 'tracker - 1'
+    var: 'suspicionMarkerSpace'
+    expr: 'suspicionMarkerSpace - 1'
   # ../.source/ATimeofWar_Eng_v8.cs:5552
   - type: 'conditional'
     if: 'playerCount == 5'
     then:
     # ../.source/ATimeofWar_Eng_v8.cs:5554
     - type: 'assign'
-      var: 'tracker'
-      expr: 'tracker - 1'
+      var: 'suspicionMarkerSpace'
+      expr: 'suspicionMarkerSpace - 1'
 # ../.source/ATimeofWar_Eng_v8.cs:5557
 - type: 'assign'
-  var: 'decbon'
+  var: 'decreeBonusVP'
   expr: 'rand_between(5, 8, "MonarchReignIntro_0")'
 # ../.source/ATimeofWar_Eng_v8.cs:5558
 - type: 'conditional'
   # ../en-US.restext:285 | "Unified Monarchists"
-  if: 'warloser == "restext://Title_UnifiedMonarchists"'
+  if: 'losingFaction == "restext://Faction_UnifiedMonarchists"'
   then:
   # ../.source/ATimeofWar_Eng_v8.cs:5560
   - type: 'assign'
-    var: 'endchange'
+    var: 'warPathGenerationThreeReached'
     expr: '"yes"'
 # ../.source/ATimeofWar_Eng_v8.cs:5562
 - type: 'switch'
@@ -93,79 +93,79 @@ nodes:
     nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:5564
     - type: 'assign'
-      var: 'commtrigger'
+      var: 'statueAdvisorEventThreshold'
       expr: 'rand_between(2, 4, "MonarchReignIntro_1")'
   - match: 3
     nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:5568
     - type: 'assign'
-      var: 'commtrigger'
+      var: 'statueAdvisorEventThreshold'
       expr: 'rand_between(3, 5, "MonarchReignIntro_2")'
   - match: 4
     nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:5572
     - type: 'assign'
-      var: 'commtrigger'
+      var: 'statueAdvisorEventThreshold'
       expr: 'rand_between(4, 6, "MonarchReignIntro_3")'
   - match: 5
     nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:5576
     - type: 'assign'
-      var: 'commtrigger'
+      var: 'statueAdvisorEventThreshold'
       expr: 'rand_between(5, 7, "MonarchReignIntro_4")'
 # ../.source/ATimeofWar_Eng_v8.cs:5578
 - type: 'assign'
-  var: 'plareigng'
+  var: 'benevolentDecreeCountA'
   expr: '0'
 # ../.source/ATimeofWar_Eng_v8.cs:5579
 - type: 'assign'
-  var: 'plbreigng'
+  var: 'benevolentDecreeCountB'
   expr: '0'
 # ../.source/ATimeofWar_Eng_v8.cs:5580
 - type: 'assign'
-  var: 'plcreigng'
+  var: 'benevolentDecreeCountC'
   expr: '0'
 # ../.source/ATimeofWar_Eng_v8.cs:5581
 - type: 'assign'
-  var: 'pldreigng'
+  var: 'benevolentDecreeCountD'
   expr: '0'
 # ../.source/ATimeofWar_Eng_v8.cs:5582
 - type: 'assign'
-  var: 'plereigng'
+  var: 'benevolentDecreeCountE'
   expr: '0'
 # ../.source/ATimeofWar_Eng_v8.cs:5583
 - type: 'assign'
-  var: 'plareigne'
+  var: 'ironFistDecreeCountA'
   expr: '0'
 # ../.source/ATimeofWar_Eng_v8.cs:5584
 - type: 'assign'
-  var: 'plbreigne'
+  var: 'ironFistDecreeCountB'
   expr: '0'
 # ../.source/ATimeofWar_Eng_v8.cs:5585
 - type: 'assign'
-  var: 'plcreigne'
+  var: 'ironFistDecreeCountC'
   expr: '0'
 # ../.source/ATimeofWar_Eng_v8.cs:5586
 - type: 'assign'
-  var: 'pldreigne'
+  var: 'ironFistDecreeCountD'
   expr: '0'
 # ../.source/ATimeofWar_Eng_v8.cs:5587
 - type: 'assign'
-  var: 'plereigne'
+  var: 'ironFistDecreeCountE'
   expr: '0'
 # ../.source/ATimeofWar_Eng_v8.cs:5588
 - type: 'assign'
-  var: 'advisorcount'
+  var: 'advisorEventCount'
   expr: '0'
 # ../.source/ATimeofWar_Eng_v8.cs:5589
 - type: 'assign'
-  var: 'crowncount'
+  var: 'crownConsequenceCount'
   expr: '0'
 # ../.source/ATimeofWar_Eng_v8.cs:5590
 - type: 'assign'
-  var: 'reignsep'
+  var: 'crackedDownOnDemonstrations'
   expr: '0'
 # ../.source/ATimeofWar_Eng_v8.cs:5591
 - type: 'assign'
-  var: 'weaponrew'
+  var: 'weaponReward'
   expr: '0'

@@ -43,11 +43,11 @@ nodes:
     style: 'paragraph'
   # ../.source/ATimeofWar_Eng_v8.cs:2394
   - type: 'conditional'
-    if: 'war == 2'
+    if: 'generationTwoPath == 2'
     then:
     # ../.source/ATimeofWar_Eng_v8.cs:2396
     - type: 'conditional'
-      if: 'quarter == "yes"'
+      if: 'quarteringEnforced == "yes"'
       then:
       # ../.source/ATimeofWar_Eng_v8.cs:2398
       - type: 'text'
@@ -60,32 +60,32 @@ nodes:
   - type: 'link'
     # ../en-US.restext:33 | "When you have finished re..."
     label: 'restext://Click_FinishedReadingContinue'
-    target: '${RumorD3nextPsg}'
+    target: '${RumorD3_next}'
     snapshot: true
     onclick:
     # ../.source/ATimeofWar_Eng_v8.cs:2424
     - type: 'conditional'
-      if: 'RumorD3nextPsg == "" || RumorD3nextPsg == 0'
+      if: 'RumorD3_next == "" || RumorD3_next == 0'
       then:
       # ../.source/ATimeofWar_Eng_v8.cs:2426
       - type: 'assign'
-        var: 'RumorD3nextPsg'
+        var: 'RumorD3_next'
         expr: '["RumorIngredient", "RumorKnowledge", "RumorPitch"].shuffled("RumorD3_0")[0]'
 # ../.source/ATimeofWar_Eng_v8.cs:2364
 - type: 'switch'
-  on: 'warwinner'
+  on: 'winningFaction'
   cases:
   # ../en-US.restext:273 | "Separatists"
-  - match: 'restext://Title_Separatists'
+  - match: 'restext://Faction_Separatists'
     nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:2366
     - type: 'assign'
-      var: 'mon'
+      var: 'monarchistBonusSide'
       expr: '"lose"'
   # ../en-US.restext:285 | "Unified Monarchists"
-  - match: 'restext://Title_UnifiedMonarchists'
+  - match: 'restext://Faction_UnifiedMonarchists'
     nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:2370
     - type: 'assign'
-      var: 'mon'
+      var: 'monarchistBonusSide'
       expr: '"win"'

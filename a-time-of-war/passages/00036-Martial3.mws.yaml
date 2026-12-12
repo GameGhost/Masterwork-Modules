@@ -16,16 +16,16 @@ nodes:
   expr: '9'
 # ../.source/ATimeofWar_Eng_v8.cs:4961
 - type: 'assign'
-  var: 'sabotagee1'
+  var: 'sabotagedPlayerName'
   # ../en-US.restext:16 | "none"
-  expr: '"restext://Choice_None"'
+  expr: '"restext://Player_None"'
 # ../.source/ATimeofWar_Eng_v8.cs:4963
 - type: 'conditional'
-  if: 'martial <= 2'
+  if: 'martialLawSetupShownCount <= 2'
   then:
   # ../.source/ATimeofWar_Eng_v8.cs:4965
   - type: 'conditional'
-    if: 'warpage2 == 1'
+    if: 'secondBuildingDestroyed == 1'
     then:
     # ../.source/ATimeofWar_Eng_v8.cs:4969
     - type: 'popup'
@@ -50,12 +50,12 @@ nodes:
   content:
   # ../.source/ATimeofWar_Eng_v8.cs:4998
   - type: 'text'
-    # ../en-US.restext:114 | "The {warloser} are desper..."
+    # ../en-US.restext:114 | "The {losingFaction} are desper..."
     value: 'restext://Directive_WarloserDesperateAdvancedWeaponry_Fragment'
   # ../.source/ATimeofWar_Eng_v8.cs:5007
   - type: 'conditional'
     # ../en-US.restext:273 | "Separatists"
-    if: 'warloser == "restext://Title_Separatists"'
+    if: 'losingFaction == "restext://Faction_Separatists"'
     then:
     # ../.source/ATimeofWar_Eng_v8.cs:5011
     - type: 'text'
@@ -75,7 +75,7 @@ nodes:
   style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:5028
 - type: 'conditional'
-  if: 'martweapons == 0'
+  if: 'weaponsBonusClaimed == 0'
   then:
   # ../.source/ATimeofWar_Eng_v8.cs:5032
   - type: 'section'
@@ -98,15 +98,15 @@ nodes:
     style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:5052
 - type: 'switch'
-  on: 'warwinner'
+  on: 'winningFaction'
   cases:
   # ../en-US.restext:285 | "Unified Monarchists"
-  - match: 'restext://Title_UnifiedMonarchists'
+  - match: 'restext://Faction_UnifiedMonarchists'
     nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:5054
     - type: 'conditional'
       # ../en-US.restext:249 | "Barracks"
-      if: 'bldg1 != "restext://Title_Barracks"'
+      if: 'sabotagedBuilding1 != "restext://Building_Barracks"'
       then:
       # ../.source/ATimeofWar_Eng_v8.cs:5058
       - type: 'section'
@@ -126,12 +126,12 @@ nodes:
           # ../en-US.restext:552 | "When placing a piece on t..."
           value: 'restext://Martial3_001'
   # ../en-US.restext:273 | "Separatists"
-  - match: 'restext://Title_Separatists'
+  - match: 'restext://Faction_Separatists'
     nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:5087
     - type: 'conditional'
       # ../en-US.restext:249 | "Barracks"
-      if: 'bldg1 != "restext://Title_Barracks"'
+      if: 'sabotagedBuilding1 != "restext://Building_Barracks"'
       then:
       # ../.source/ATimeofWar_Eng_v8.cs:5091
       - type: 'section'
@@ -155,7 +155,7 @@ nodes:
       style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:5114
 - type: 'conditional'
-  if: 'bribe == "yes"'
+  if: 'bribeSucceeded == "yes"'
   then:
   # ../.source/ATimeofWar_Eng_v8.cs:5116
   - type: 'break'
@@ -175,7 +175,7 @@ nodes:
     style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:5140
 - type: 'conditional'
-  if: 'wardestroy < 2'
+  if: 'destroyedBuildingCount < 2'
   then:
   # ../.source/ATimeofWar_Eng_v8.cs:5146
   - type: 'section'

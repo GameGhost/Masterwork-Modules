@@ -27,11 +27,11 @@ nodes:
   content:
   # ../.source/ATimeofWar_Eng_v8.cs:7145
   - type: 'text'
-    # ../en-US.restext:677 | "Turn to page **{cont}** o..."
+    # ../en-US.restext:677 | "Turn to page **{timeShiftPage}** o..."
     value: 'restext://Warning2_002'
 # ../.source/ATimeofWar_Eng_v8.cs:7155
 - type: 'switch'
-  on: 'cont'
+  on: 'timeShiftPage'
   cases:
   - match: 17
     nodes:
@@ -70,8 +70,8 @@ nodes:
         onclick:
         # ../.source/ATimeofWar_Eng_v8.cs:7465
         - type: 'assign'
-          var: 'search'
-          expr: 'search + 1'
+          var: 'timeShiftCount'
+          expr: 'timeShiftCount + 1'
     # Not in the source: the printed pages 17 and 20 carry the Church's variable action, so the
     # hub links its explanation as Monarch Reign 3 does.
     - type: 'break'
@@ -103,7 +103,7 @@ nodes:
         value: 'restext://Narrative_WorldChangedUnfinishedPage'
       # ../.source/ATimeofWar_Eng_v8.cs:7215
       - type: 'let'
-        var: '_rnd_Warning2_0'
+        var: '_rnd_unfinishedPageMiddle'
         # ../en-US.restext:215 | Narrative_UnfinishedPage_GameDesignerWeight | "We feel the emotional wei..."
         # ../en-US.restext:214 | Narrative_UnfinishedPage_EmptyPageVoid | "I think an empty page is ..."
         expr: '["restext://Narrative_UnfinishedPage_GameDesignerWeight", "restext://Narrative_UnfinishedPage_EmptyPageVoid"].shuffled("Warning2_0")[0]'
@@ -112,9 +112,9 @@ nodes:
         style: 'paragraph'
       # ../.source/ATimeofWar_Eng_v8.cs:7215
       - type: 'text'
-        value: '{_rnd_Warning2_0}'
+        value: '{_rnd_unfinishedPageMiddle}'
         lets:
-        - '_rnd_Warning2_0'
+        - '_rnd_unfinishedPageMiddle'
     # ../.source/ATimeofWar_Eng_v8.cs:7219
     - type: 'break'
       style: 'paragraph'
@@ -140,8 +140,8 @@ nodes:
         onclick:
         # ../.source/ATimeofWar_Eng_v8.cs:7465
         - type: 'assign'
-          var: 'search'
-          expr: 'search + 1'
+          var: 'timeShiftCount'
+          expr: 'timeShiftCount + 1'
   - match: 19
     nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:7249
@@ -192,8 +192,8 @@ nodes:
         onclick:
         # ../.source/ATimeofWar_Eng_v8.cs:7465
         - type: 'assign'
-          var: 'search'
-          expr: 'search + 1'
+          var: 'timeShiftCount'
+          expr: 'timeShiftCount + 1'
   - match: 20
     nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:7316
@@ -231,8 +231,8 @@ nodes:
         onclick:
         # ../.source/ATimeofWar_Eng_v8.cs:7465
         - type: 'assign'
-          var: 'search'
-          expr: 'search + 1'
+          var: 'timeShiftCount'
+          expr: 'timeShiftCount + 1'
     # Not in the source: the printed pages 17 and 20 carry the Church's variable action, so the
     # hub links its explanation as Monarch Reign 3 does.
     - type: 'break'
@@ -287,8 +287,8 @@ nodes:
         onclick:
         # ../.source/ATimeofWar_Eng_v8.cs:7465
         - type: 'assign'
-          var: 'search'
-          expr: 'search + 1'
+          var: 'timeShiftCount'
+          expr: 'timeShiftCount + 1'
   - match: 22
     nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:7398
@@ -333,8 +333,8 @@ nodes:
         onclick:
         # ../.source/ATimeofWar_Eng_v8.cs:7465
         - type: 'assign'
-          var: 'search'
-          expr: 'search + 1'
+          var: 'timeShiftCount'
+          expr: 'timeShiftCount + 1'
 # ../.source/ATimeofWar_Eng_v8.cs:7439
 - type: 'break'
 # ../.source/ATimeofWar_Eng_v8.cs:7443
@@ -365,8 +365,8 @@ nodes:
     onclose:
     # ../.source/ATimeofWar_Eng_v8.cs:7472
     - type: 'assign'
-      var: 'search'
-      expr: 'search + 1'
+      var: 'timeShiftCount'
+      expr: 'timeShiftCount + 1'
     - type: 'assign'
       var: '_ProgressRound'
       expr: '8'

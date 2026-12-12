@@ -6,7 +6,7 @@ passage_id: 'SeedGUNS'
 # ../en-US.restext:1097 | SeedGUNS_002 | "Ingredient Bonus"
 # ../en-US.restext:1098 | SeedGUNS_003 | "Wealth Bonus"
 # ../en-US.restext:1096 | SeedGUNS_001 | "Knowledge Bonus"
-title: '{gunsbonus == 1 ? "restext://SeedGUNS_001" : gunsbonus == 2 ? "restext://SeedGUNS_002" : gunsbonus == 3 ? "restext://SeedGUNS_003" : "restext://SeedGUNS_001"}'
+title: '{competitiveBonus == 1 ? "restext://SeedGUNS_001" : competitiveBonus == 2 ? "restext://SeedGUNS_002" : competitiveBonus == 3 ? "restext://SeedGUNS_003" : "restext://SeedGUNS_001"}'
 layout: 'narration'
 nodes:
 # ../.source/ATimeofWar_Eng_v8.cs:14192
@@ -22,17 +22,17 @@ nodes:
     nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:14194
     - type: 'assign'
-      var: 'war'
+      var: 'generationTwoPath'
       expr: '1'
   - match: 'destruction'
     nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:14198
     - type: 'assign'
-      var: 'war'
+      var: 'generationTwoPath'
       expr: '2'
 # ../.source/ATimeofWar_Eng_v8.cs:14200
 - type: 'switch'
-  on: 'gunsbonus'
+  on: 'competitiveBonus'
   cases:
   - match: 1
     nodes:
@@ -48,7 +48,7 @@ nodes:
       layout: 'setup'
       # ../en-US.restext:28 | "Click to continue..."
       label: 'restext://Click_ToContinue'
-      target: '${war == 1 ? "Warwarn" : "TowardsWar"}' # ./00112-Warwarn.mws.yaml, ./00014-TowardsWar.mws.yaml
+      target: '${generationTwoPath == 1 ? "Warwarn" : "TowardsWar"}' # ./00112-Warwarn.mws.yaml, ./00014-TowardsWar.mws.yaml
       # ../en-US.restext:289 | "Close"
       okay: 'restext://UIButton_Close'
       snapshot: true
@@ -60,14 +60,14 @@ nodes:
       content:
       # ../.source/ATimeofWar_Eng_v8.cs:14314
       - type: 'let'
-        var: '_rnd_SeedGUNS_0'
+        var: '_rnd_storybookTokenVP'
         expr: 'rand_between(2, 3, "SeedGUNS_0")'
       # ../.source/ATimeofWar_Eng_v8.cs:14305
       - type: 'text'
         # ../en-US.restext:1100 | "Any player with a {icon:s..."
         value: 'restext://SeedGUNS_005'
         lets:
-        - '_rnd_SeedGUNS_0'
+        - '_rnd_storybookTokenVP'
   - match: 2
     nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:14230
@@ -82,7 +82,7 @@ nodes:
       layout: 'setup'
       # ../en-US.restext:28 | "Click to continue..."
       label: 'restext://Click_ToContinue'
-      target: '${war == 1 ? "Warwarn" : "TowardsWar"}' # ./00112-Warwarn.mws.yaml, ./00014-TowardsWar.mws.yaml
+      target: '${generationTwoPath == 1 ? "Warwarn" : "TowardsWar"}' # ./00112-Warwarn.mws.yaml, ./00014-TowardsWar.mws.yaml
       # ../en-US.restext:289 | "Close"
       okay: 'restext://UIButton_Close'
       snapshot: true
@@ -94,14 +94,14 @@ nodes:
       content:
       # ../.source/ATimeofWar_Eng_v8.cs:14348
       - type: 'let'
-        var: '_rnd_SeedGUNS_0'
+        var: '_rnd_storybookTokenVP'
         expr: 'rand_between(2, 3, "SeedGUNS_1")'
       # ../.source/ATimeofWar_Eng_v8.cs:14339
       - type: 'text'
         # ../en-US.restext:1100 | "Any player with a {icon:s..."
         value: 'restext://SeedGUNS_005'
         lets:
-        - '_rnd_SeedGUNS_0'
+        - '_rnd_storybookTokenVP'
   - match: 3
     nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:14252
@@ -116,7 +116,7 @@ nodes:
       layout: 'setup'
       # ../en-US.restext:28 | "Click to continue..."
       label: 'restext://Click_ToContinue'
-      target: '${war == 1 ? "Warwarn" : "TowardsWar"}' # ./00112-Warwarn.mws.yaml, ./00014-TowardsWar.mws.yaml
+      target: '${generationTwoPath == 1 ? "Warwarn" : "TowardsWar"}' # ./00112-Warwarn.mws.yaml, ./00014-TowardsWar.mws.yaml
       # ../en-US.restext:289 | "Close"
       okay: 'restext://UIButton_Close'
       snapshot: true
@@ -128,14 +128,14 @@ nodes:
       content:
       # ../.source/ATimeofWar_Eng_v8.cs:14382
       - type: 'let'
-        var: '_rnd_SeedGUNS_0'
+        var: '_rnd_storybookTokenVP'
         expr: 'rand_between(2, 3, "SeedGUNS_2")'
       # ../.source/ATimeofWar_Eng_v8.cs:14373
       - type: 'text'
         # ../en-US.restext:1100 | "Any player with a {icon:s..."
         value: 'restext://SeedGUNS_005'
         lets:
-        - '_rnd_SeedGUNS_0'
+        - '_rnd_storybookTokenVP'
   default:
   # ../.source/ATimeofWar_Eng_v8.cs:14274
   - type: 'text'
@@ -149,7 +149,7 @@ nodes:
     layout: 'setup'
     # ../en-US.restext:28 | "Click to continue..."
     label: 'restext://Click_ToContinue'
-    target: '${war == 1 ? "Warwarn" : "TowardsWar"}' # ./00112-Warwarn.mws.yaml, ./00014-TowardsWar.mws.yaml
+    target: '${generationTwoPath == 1 ? "Warwarn" : "TowardsWar"}' # ./00112-Warwarn.mws.yaml, ./00014-TowardsWar.mws.yaml
     # ../en-US.restext:289 | "Close"
     okay: 'restext://UIButton_Close'
     snapshot: true
@@ -161,11 +161,11 @@ nodes:
     content:
     # ../.source/ATimeofWar_Eng_v8.cs:14314
     - type: 'let'
-      var: '_rnd_SeedGUNS_0'
+      var: '_rnd_storybookTokenVP'
       expr: 'rand_between(2, 3, "SeedGUNS_3")'
     # ../.source/ATimeofWar_Eng_v8.cs:14305
     - type: 'text'
       # ../en-US.restext:1100 | "Any player with a {icon:s..."
       value: 'restext://SeedGUNS_005'
       lets:
-      - '_rnd_SeedGUNS_0'
+      - '_rnd_storybookTokenVP'

@@ -9,7 +9,7 @@ nodes:
 # ../.source/ATimeofWar_Eng_v8.cs:21941
 - type: 'conditional'
   # ../en-US.restext:16 | "none"
-  if: 'sabotagee1 == "restext://Choice_None"'
+  if: 'sabotagedPlayerName == "restext://Player_None"'
   then:
   # ../.source/ATimeofWar_Eng_v8.cs:21944
   - type: 'conditional'
@@ -25,7 +25,7 @@ nodes:
   else:
   # ../.source/ATimeofWar_Eng_v8.cs:21963
   - type: 'let'
-    var: '_rnd_Sabotage1Now_0'
+    var: '_rnd_sabotageDamage'
     # ../en-US.restext:1822 | Sabotage1Now_002 | "The exterior wall near th..."
     # ../en-US.restext:1823 | Sabotage1Now_003 | "The papers within my labo..."
     expr: '["restext://Sabotage1Now_002", "restext://Sabotage1Now_003"].shuffled("Sabotage1Now_0")[0]'
@@ -34,7 +34,7 @@ nodes:
     # ../en-US.restext:1824 | "I awoke to discover a sec..."
     value: 'restext://Sabotage1Now_004'
     lets:
-    - '_rnd_Sabotage1Now_0'
+    - '_rnd_sabotageDamage'
   # ../.source/ATimeofWar_Eng_v8.cs:21964
   - type: 'break'
     style: 'paragraph'
@@ -62,7 +62,7 @@ nodes:
     content:
     # ../.source/ATimeofWar_Eng_v8.cs:22000
     - type: 'let'
-      var: '_rnd_Sabotage1Now_0'
+      var: '_rnd_sabotageDamage'
       # ../en-US.restext:1826 | "and must **discard 1 Expe..."
       expr: '[".", "restext://Sabotage1Now_006"].shuffled("Sabotage1Now_1")[0]'
     # ../.source/ATimeofWar_Eng_v8.cs:21992
@@ -70,7 +70,7 @@ nodes:
       style: 'paragraph'
     # ../.source/ATimeofWar_Eng_v8.cs:21994
     - type: 'text'
-      # ../en-US.restext:1827 | "{sabotagee1} **loses 3VP*..."
+      # ../en-US.restext:1827 | "{sabotagedPlayerName} **loses 3VP*..."
       value: 'restext://Sabotage1Now_007'
       lets:
-      - '_rnd_Sabotage1Now_0'
+      - '_rnd_sabotageDamage'

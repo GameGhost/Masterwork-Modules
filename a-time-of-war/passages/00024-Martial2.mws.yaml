@@ -16,16 +16,16 @@ nodes:
   expr: '8'
 # ../.source/ATimeofWar_Eng_v8.cs:3862
 - type: 'assign'
-  var: 'sabotagee1'
+  var: 'sabotagedPlayerName'
   # ../en-US.restext:16 | "none"
-  expr: '"restext://Choice_None"'
+  expr: '"restext://Player_None"'
 # ../.source/ATimeofWar_Eng_v8.cs:3864
 - type: 'conditional'
-  if: 'martial <= 1'
+  if: 'martialLawSetupShownCount <= 1'
   then:
   # ../.source/ATimeofWar_Eng_v8.cs:3866
   - type: 'conditional'
-    if: 'wardestroy == 1'
+    if: 'destroyedBuildingCount == 1'
     then:
     # ../.source/ATimeofWar_Eng_v8.cs:3870
     - type: 'popup'
@@ -50,12 +50,12 @@ nodes:
   content:
   # ../.source/ATimeofWar_Eng_v8.cs:3899
   - type: 'text'
-    # ../en-US.restext:114 | "The {warloser} are desper..."
+    # ../en-US.restext:114 | "The {losingFaction} are desper..."
     value: 'restext://Directive_WarloserDesperateAdvancedWeaponry_Fragment'
   # ../.source/ATimeofWar_Eng_v8.cs:3908
   - type: 'conditional'
     # ../en-US.restext:273 | "Separatists"
-    if: 'warloser == "restext://Title_Separatists"'
+    if: 'losingFaction == "restext://Faction_Separatists"'
     then:
     # ../.source/ATimeofWar_Eng_v8.cs:3912
     - type: 'text'
@@ -75,7 +75,7 @@ nodes:
   style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:3929
 - type: 'conditional'
-  if: 'martweapons == 0'
+  if: 'weaponsBonusClaimed == 0'
   then:
   # ../.source/ATimeofWar_Eng_v8.cs:3933
   - type: 'section'
@@ -98,15 +98,15 @@ nodes:
     style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:3954
 - type: 'switch'
-  on: 'warwinner'
+  on: 'winningFaction'
   cases:
   # ../en-US.restext:285 | "Unified Monarchists"
-  - match: 'restext://Title_UnifiedMonarchists'
+  - match: 'restext://Faction_UnifiedMonarchists'
     nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:3956
     - type: 'conditional'
       # ../en-US.restext:249 | "Barracks"
-      if: 'bldg1 != "restext://Title_Barracks"'
+      if: 'sabotagedBuilding1 != "restext://Building_Barracks"'
       then:
       # ../.source/ATimeofWar_Eng_v8.cs:3960
       - type: 'section'
@@ -126,12 +126,12 @@ nodes:
           # ../en-US.restext:92 | "When placing a piece on t..."
           value: 'restext://Directive_PlaceOnBarracksNoBonus'
   # ../en-US.restext:273 | "Separatists"
-  - match: 'restext://Title_Separatists'
+  - match: 'restext://Faction_Separatists'
     nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:3985
     - type: 'conditional'
       # ../en-US.restext:249 | "Barracks"
-      if: 'bldg1 != "restext://Title_Barracks"'
+      if: 'sabotagedBuilding1 != "restext://Building_Barracks"'
       then:
       # ../.source/ATimeofWar_Eng_v8.cs:3989
       - type: 'section'
@@ -177,7 +177,7 @@ nodes:
     layout: 'end_of_generation'
     # ../en-US.restext:31 | "Click here at the end of ..."
     label: 'restext://Click_EndRound_NextRound'
-    target: '${warwinner == "restext://Title_UnifiedMonarchists" ? (rumor2 == "visited" ? ("AMessenger2") : ("AfternoonTea")) : (wardestroy == 1 ? ("ATOWSabotageIntro2Sep") : ("ATOWSabotageIntro2"))}' # ./00033-AMessenger2.mws.yaml, ./00134-AfternoonTea.mws.yaml, ./00210-ATOWSabotageIntro2Sep.mws.yaml, ./00206-ATOWSabotageIntro2.mws.yaml
+    target: '${winningFaction == "restext://Faction_UnifiedMonarchists" ? (gentlemanVisited == "visited" ? ("AMessenger2") : ("AfternoonTea")) : (destroyedBuildingCount == 1 ? ("ATOWSabotageIntro2Sep") : ("ATOWSabotageIntro2"))}' # ./00033-AMessenger2.mws.yaml, ./00134-AfternoonTea.mws.yaml, ./00210-ATOWSabotageIntro2Sep.mws.yaml, ./00206-ATOWSabotageIntro2.mws.yaml
     # ../en-US.restext:289 | "Close"
     okay: 'restext://UIButton_Close'
     snapshot: true
@@ -194,10 +194,10 @@ nodes:
       value: 'restext://Directive_DoNotPerformEndOfRoundYet'
     - type: 'conditional'
       # ../en-US.restext:285 | "Unified Monarchists"
-      if: 'warwinner == "restext://Title_UnifiedMonarchists"'
+      if: 'winningFaction == "restext://Faction_UnifiedMonarchists"'
       then:
       - type: 'conditional'
-        if: 'rumor2 == "visited"'
+        if: 'gentlemanVisited == "visited"'
         then:
         - type: 'let'
           var: 'passageName'
@@ -208,7 +208,7 @@ nodes:
           expr: '"AfternoonTea"'
       else:
       - type: 'conditional'
-        if: 'wardestroy == 1'
+        if: 'destroyedBuildingCount == 1'
         then:
         - type: 'let'
           var: 'passageName'
@@ -220,4 +220,4 @@ nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:4043
     - type: 'let'
       var: 'passage'
-      expr: 'warwinner == "restext://Title_UnifiedMonarchists" ? (rumor2 == "visited" ? ("AMessenger2") : ("AfternoonTea")) : (wardestroy == 1 ? ("ATOWSabotageIntro2Sep") : ("ATOWSabotageIntro2"))'
+      expr: 'winningFaction == "restext://Faction_UnifiedMonarchists" ? (gentlemanVisited == "visited" ? ("AMessenger2") : ("AfternoonTea")) : (destroyedBuildingCount == 1 ? ("ATOWSabotageIntro2Sep") : ("ATOWSabotageIntro2"))'

@@ -23,7 +23,7 @@ nodes:
 # The source compared players B and C only with the players after them, so a tie could still name
 # a winner. At 3 and 4 players each one is now compared with all the others.
 - type: 'switch'
-  on: 'benevolent'
+  on: 'decreeBonusKind'
   cases:
   - match: 'good'
     nodes:
@@ -36,128 +36,128 @@ nodes:
         # ../.source/ATimeofWar_Eng_v8.cs:24347
         - type: 'conditional'
           conditions:
-          - if: 'plareigng > plbreigng'
+          - if: 'benevolentDecreeCountA > benevolentDecreeCountB'
             then:
             # ../.source/ATimeofWar_Eng_v8.cs:24349
             - type: 'assign'
-              var: 'mostben'
+              var: 'decreeBonusWinnerName'
               expr: 'playerNameA'
-          - if: 'plbreigng > plareigng'
+          - if: 'benevolentDecreeCountB > benevolentDecreeCountA'
             then:
             # ../.source/ATimeofWar_Eng_v8.cs:24353
             - type: 'assign'
-              var: 'mostben'
+              var: 'decreeBonusWinnerName'
               expr: 'playerNameB'
           else:
           # ../.source/ATimeofWar_Eng_v8.cs:24357
           - type: 'assign'
-            var: 'mostben'
+            var: 'decreeBonusWinnerName'
             # ../en-US.restext:1992 | "Multiple players are tied..."
-            expr: '"restext://ShadowBonus_003"'
+            expr: '"restext://DecreeBonusWinner_TiedNoPlayer"'
       - match: 3
         nodes:
         # ../.source/ATimeofWar_Eng_v8.cs:24362
         - type: 'conditional'
           conditions:
-          - if: 'plareigng > max(plbreigng, plcreigng)'
+          - if: 'benevolentDecreeCountA > max(benevolentDecreeCountB, benevolentDecreeCountC)'
             then:
             # ../.source/ATimeofWar_Eng_v8.cs:24364
             - type: 'assign'
-              var: 'mostben'
+              var: 'decreeBonusWinnerName'
               expr: 'playerNameA'
-          - if: 'plbreigng > max(plareigng, plcreigng)'
+          - if: 'benevolentDecreeCountB > max(benevolentDecreeCountA, benevolentDecreeCountC)'
             then:
             # ../.source/ATimeofWar_Eng_v8.cs:24368
             - type: 'assign'
-              var: 'mostben'
+              var: 'decreeBonusWinnerName'
               expr: 'playerNameB'
-          - if: 'plcreigng > max(plareigng, plbreigng)'
+          - if: 'benevolentDecreeCountC > max(benevolentDecreeCountA, benevolentDecreeCountB)'
             then:
             # ../.source/ATimeofWar_Eng_v8.cs:24372
             - type: 'assign'
-              var: 'mostben'
+              var: 'decreeBonusWinnerName'
               expr: 'playerNameC'
           else:
           # ../.source/ATimeofWar_Eng_v8.cs:24376
           - type: 'assign'
-            var: 'mostben'
+            var: 'decreeBonusWinnerName'
             # ../en-US.restext:1992 | "Multiple players are tied..."
-            expr: '"restext://ShadowBonus_003"'
+            expr: '"restext://DecreeBonusWinner_TiedNoPlayer"'
       - match: 4
         nodes:
         # ../.source/ATimeofWar_Eng_v8.cs:24381
         - type: 'conditional'
           conditions:
-          - if: 'plareigng > max(plbreigng, plcreigng, pldreigng)'
+          - if: 'benevolentDecreeCountA > max(benevolentDecreeCountB, benevolentDecreeCountC, benevolentDecreeCountD)'
             then:
             # ../.source/ATimeofWar_Eng_v8.cs:24383
             - type: 'assign'
-              var: 'mostben'
+              var: 'decreeBonusWinnerName'
               expr: 'playerNameA'
-          - if: 'plbreigng > max(plareigng, plcreigng, pldreigng)'
+          - if: 'benevolentDecreeCountB > max(benevolentDecreeCountA, benevolentDecreeCountC, benevolentDecreeCountD)'
             then:
             # ../.source/ATimeofWar_Eng_v8.cs:24387
             - type: 'assign'
-              var: 'mostben'
+              var: 'decreeBonusWinnerName'
               expr: 'playerNameB'
-          - if: 'plcreigng > max(plareigng, plbreigng, pldreigng)'
+          - if: 'benevolentDecreeCountC > max(benevolentDecreeCountA, benevolentDecreeCountB, benevolentDecreeCountD)'
             then:
             # ../.source/ATimeofWar_Eng_v8.cs:24391
             - type: 'assign'
-              var: 'mostben'
+              var: 'decreeBonusWinnerName'
               expr: 'playerNameC'
-          - if: 'pldreigng > max(plbreigng, plcreigng, plareigng)'
+          - if: 'benevolentDecreeCountD > max(benevolentDecreeCountB, benevolentDecreeCountC, benevolentDecreeCountA)'
             then:
             # ../.source/ATimeofWar_Eng_v8.cs:24395
             - type: 'assign'
-              var: 'mostben'
+              var: 'decreeBonusWinnerName'
               expr: 'playerNameD'
           else:
           # ../.source/ATimeofWar_Eng_v8.cs:24399
           - type: 'assign'
-            var: 'mostben'
+            var: 'decreeBonusWinnerName'
             # ../en-US.restext:1992 | "Multiple players are tied..."
-            expr: '"restext://ShadowBonus_003"'
+            expr: '"restext://DecreeBonusWinner_TiedNoPlayer"'
       default:
       # ../.source/ATimeofWar_Eng_v8.cs:24404
       - type: 'conditional'
         conditions:
-        - if: 'plareigng > max(plbreigng, plcreigng, pldreigng, plereigng)'
+        - if: 'benevolentDecreeCountA > max(benevolentDecreeCountB, benevolentDecreeCountC, benevolentDecreeCountD, benevolentDecreeCountE)'
           then:
           # ../.source/ATimeofWar_Eng_v8.cs:24406
           - type: 'assign'
-            var: 'mostben'
+            var: 'decreeBonusWinnerName'
             expr: 'playerNameA'
-        - if: 'plbreigng > max(plcreigng, pldreigng, plereigng)'
+        - if: 'benevolentDecreeCountB > max(benevolentDecreeCountC, benevolentDecreeCountD, benevolentDecreeCountE)'
           then:
           # ../.source/ATimeofWar_Eng_v8.cs:24410
           - type: 'assign'
-            var: 'mostben'
+            var: 'decreeBonusWinnerName'
             expr: 'playerNameB'
-        - if: 'plcreigng > max(pldreigng, plereigng)'
+        - if: 'benevolentDecreeCountC > max(benevolentDecreeCountD, benevolentDecreeCountE)'
           then:
           # ../.source/ATimeofWar_Eng_v8.cs:24414
           - type: 'assign'
-            var: 'mostben'
+            var: 'decreeBonusWinnerName'
             expr: 'playerNameC'
-        - if: 'pldreigng > max(plereigng)'
+        - if: 'benevolentDecreeCountD > max(benevolentDecreeCountE)'
           then:
           # ../.source/ATimeofWar_Eng_v8.cs:24418
           - type: 'assign'
-            var: 'mostben'
+            var: 'decreeBonusWinnerName'
             expr: 'playerNameD'
-        - if: 'plereigng > max(plbreigng, plcreigng, pldreigng, plareigng)'
+        - if: 'benevolentDecreeCountE > max(benevolentDecreeCountB, benevolentDecreeCountC, benevolentDecreeCountD, benevolentDecreeCountA)'
           then:
           # ../.source/ATimeofWar_Eng_v8.cs:24422
           - type: 'assign'
-            var: 'mostben'
+            var: 'decreeBonusWinnerName'
             expr: 'playerNameE'
         else:
         # ../.source/ATimeofWar_Eng_v8.cs:24426
         - type: 'assign'
-          var: 'mostben'
+          var: 'decreeBonusWinnerName'
           # ../en-US.restext:1992 | "Multiple players are tied..."
-          expr: '"restext://ShadowBonus_003"'
+          expr: '"restext://DecreeBonusWinner_TiedNoPlayer"'
   - match: 'evil'
     nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:24432
@@ -169,128 +169,128 @@ nodes:
         # ../.source/ATimeofWar_Eng_v8.cs:24434
         - type: 'conditional'
           conditions:
-          - if: 'plareigne > plbreigne'
+          - if: 'ironFistDecreeCountA > ironFistDecreeCountB'
             then:
             # ../.source/ATimeofWar_Eng_v8.cs:24436
             - type: 'assign'
-              var: 'mostben'
+              var: 'decreeBonusWinnerName'
               expr: 'playerNameA'
-          - if: 'plbreigne > plareigne'
+          - if: 'ironFistDecreeCountB > ironFistDecreeCountA'
             then:
             # ../.source/ATimeofWar_Eng_v8.cs:24440
             - type: 'assign'
-              var: 'mostben'
+              var: 'decreeBonusWinnerName'
               expr: 'playerNameB'
           else:
           # ../.source/ATimeofWar_Eng_v8.cs:24444
           - type: 'assign'
-            var: 'mostben'
+            var: 'decreeBonusWinnerName'
             # ../en-US.restext:1992 | "Multiple players are tied..."
-            expr: '"restext://ShadowBonus_003"'
+            expr: '"restext://DecreeBonusWinner_TiedNoPlayer"'
       - match: 3
         nodes:
         # ../.source/ATimeofWar_Eng_v8.cs:24449
         - type: 'conditional'
           conditions:
-          - if: 'plareigne > max(plbreigne, plcreigne)'
+          - if: 'ironFistDecreeCountA > max(ironFistDecreeCountB, ironFistDecreeCountC)'
             then:
             # ../.source/ATimeofWar_Eng_v8.cs:24451
             - type: 'assign'
-              var: 'mostben'
+              var: 'decreeBonusWinnerName'
               expr: 'playerNameA'
-          - if: 'plbreigne > max(plareigne, plcreigne)'
+          - if: 'ironFistDecreeCountB > max(ironFistDecreeCountA, ironFistDecreeCountC)'
             then:
             # ../.source/ATimeofWar_Eng_v8.cs:24455
             - type: 'assign'
-              var: 'mostben'
+              var: 'decreeBonusWinnerName'
               expr: 'playerNameB'
-          - if: 'plcreigne > max(plareigne, plbreigne)'
+          - if: 'ironFistDecreeCountC > max(ironFistDecreeCountA, ironFistDecreeCountB)'
             then:
             # ../.source/ATimeofWar_Eng_v8.cs:24459
             - type: 'assign'
-              var: 'mostben'
+              var: 'decreeBonusWinnerName'
               expr: 'playerNameC'
           else:
           # ../.source/ATimeofWar_Eng_v8.cs:24463
           - type: 'assign'
-            var: 'mostben'
+            var: 'decreeBonusWinnerName'
             # ../en-US.restext:1992 | "Multiple players are tied..."
-            expr: '"restext://ShadowBonus_003"'
+            expr: '"restext://DecreeBonusWinner_TiedNoPlayer"'
       - match: 4
         nodes:
         # ../.source/ATimeofWar_Eng_v8.cs:24468
         - type: 'conditional'
           conditions:
-          - if: 'plareigne > max(plbreigne, plcreigne, pldreigne)'
+          - if: 'ironFistDecreeCountA > max(ironFistDecreeCountB, ironFistDecreeCountC, ironFistDecreeCountD)'
             then:
             # ../.source/ATimeofWar_Eng_v8.cs:24470
             - type: 'assign'
-              var: 'mostben'
+              var: 'decreeBonusWinnerName'
               expr: 'playerNameA'
-          - if: 'plbreigne > max(plareigne, plcreigne, pldreigne)'
+          - if: 'ironFistDecreeCountB > max(ironFistDecreeCountA, ironFistDecreeCountC, ironFistDecreeCountD)'
             then:
             # ../.source/ATimeofWar_Eng_v8.cs:24474
             - type: 'assign'
-              var: 'mostben'
+              var: 'decreeBonusWinnerName'
               expr: 'playerNameB'
-          - if: 'plcreigne > max(plareigne, plbreigne, pldreigne)'
+          - if: 'ironFistDecreeCountC > max(ironFistDecreeCountA, ironFistDecreeCountB, ironFistDecreeCountD)'
             then:
             # ../.source/ATimeofWar_Eng_v8.cs:24478
             - type: 'assign'
-              var: 'mostben'
+              var: 'decreeBonusWinnerName'
               expr: 'playerNameC'
-          - if: 'pldreigne > max(plareigne, plbreigne, plcreigne)'
+          - if: 'ironFistDecreeCountD > max(ironFistDecreeCountA, ironFistDecreeCountB, ironFistDecreeCountC)'
             then:
             # ../.source/ATimeofWar_Eng_v8.cs:24482
             - type: 'assign'
-              var: 'mostben'
+              var: 'decreeBonusWinnerName'
               expr: 'playerNameD'
           else:
           # ../.source/ATimeofWar_Eng_v8.cs:24486
           - type: 'assign'
-            var: 'mostben'
+            var: 'decreeBonusWinnerName'
             # ../en-US.restext:1992 | "Multiple players are tied..."
-            expr: '"restext://ShadowBonus_003"'
+            expr: '"restext://DecreeBonusWinner_TiedNoPlayer"'
       default:
       # ../.source/ATimeofWar_Eng_v8.cs:24491
       - type: 'conditional'
         conditions:
-        - if: 'plareigne > max(plbreigne, plcreigne, pldreigne, plereigne)'
+        - if: 'ironFistDecreeCountA > max(ironFistDecreeCountB, ironFistDecreeCountC, ironFistDecreeCountD, ironFistDecreeCountE)'
           then:
           # ../.source/ATimeofWar_Eng_v8.cs:24493
           - type: 'assign'
-            var: 'mostben'
+            var: 'decreeBonusWinnerName'
             expr: 'playerNameA'
-        - if: 'plbreigne > max(plcreigne, pldreigne, plereigne)'
+        - if: 'ironFistDecreeCountB > max(ironFistDecreeCountC, ironFistDecreeCountD, ironFistDecreeCountE)'
           then:
           # ../.source/ATimeofWar_Eng_v8.cs:24497
           - type: 'assign'
-            var: 'mostben'
+            var: 'decreeBonusWinnerName'
             expr: 'playerNameB'
-        - if: 'plcreigne > max(pldreigne, plereigne)'
+        - if: 'ironFistDecreeCountC > max(ironFistDecreeCountD, ironFistDecreeCountE)'
           then:
           # ../.source/ATimeofWar_Eng_v8.cs:24501
           - type: 'assign'
-            var: 'mostben'
+            var: 'decreeBonusWinnerName'
             expr: 'playerNameC'
-        - if: 'pldreigne > max(plereigne)'
+        - if: 'ironFistDecreeCountD > max(ironFistDecreeCountE)'
           then:
           # ../.source/ATimeofWar_Eng_v8.cs:24505
           - type: 'assign'
-            var: 'mostben'
+            var: 'decreeBonusWinnerName'
             expr: 'playerNameD'
-        - if: 'plereigne > max(plbreigne, plcreigne, pldreigne, plareigne)'
+        - if: 'ironFistDecreeCountE > max(ironFistDecreeCountB, ironFistDecreeCountC, ironFistDecreeCountD, ironFistDecreeCountA)'
           then:
           # ../.source/ATimeofWar_Eng_v8.cs:24509
           - type: 'assign'
-            var: 'mostben'
+            var: 'decreeBonusWinnerName'
             expr: 'playerNameE'
         else:
         # ../.source/ATimeofWar_Eng_v8.cs:24513
         - type: 'assign'
-          var: 'mostben'
+          var: 'decreeBonusWinnerName'
           # ../en-US.restext:1992 | "Multiple players are tied..."
-          expr: '"restext://ShadowBonus_003"'
+          expr: '"restext://DecreeBonusWinner_TiedNoPlayer"'
 # ../.source/ATimeofWar_Eng_v8.cs:24517
 - type: 'switch'
   on: 'playerCount'
@@ -299,7 +299,7 @@ nodes:
     nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:24519
     - type: 'conditional'
-      if: 'crowncount > 0'
+      if: 'crownConsequenceCount > 0'
       then:
       # ../.source/ATimeofWar_Eng_v8.cs:24521
       - type: 'assign'
@@ -314,7 +314,7 @@ nodes:
     nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:24530
     - type: 'conditional'
-      if: 'crowncount > 1'
+      if: 'crownConsequenceCount > 1'
       then:
       # ../.source/ATimeofWar_Eng_v8.cs:24532
       - type: 'assign'
@@ -329,7 +329,7 @@ nodes:
     nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:24541
     - type: 'conditional'
-      if: 'crowncount > 2'
+      if: 'crownConsequenceCount > 2'
       then:
       # ../.source/ATimeofWar_Eng_v8.cs:24543
       - type: 'assign'
@@ -344,7 +344,7 @@ nodes:
     nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:24552
     - type: 'conditional'
-      if: 'crowncount > 2'
+      if: 'crownConsequenceCount > 2'
       then:
       # ../.source/ATimeofWar_Eng_v8.cs:24554
       - type: 'assign'

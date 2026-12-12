@@ -17,7 +17,7 @@ nodes:
 # ../.source/ATimeofWar_Eng_v8.cs:8994
 - type: 'conditional'
   conditions:
-  - if: '!reignsep'
+  - if: '!crackedDownOnDemonstrations'
     then:
     # ../.source/ATimeofWar_Eng_v8.cs:8998
     - type: 'section'
@@ -29,7 +29,7 @@ nodes:
       - type: 'text'
         # ../en-US.restext:86 | "If a player does **NOT** ..."
         value: 'restext://Directive_NoMonarchistFlag_OnceAction'
-  - if: 'reignsep == "yes"'
+  - if: 'crackedDownOnDemonstrations == "yes"'
     then:
     # ../.source/ATimeofWar_Eng_v8.cs:9031
     - type: 'section'
@@ -75,7 +75,7 @@ nodes:
     value: 'restext://Directive_PlayerWhoMakesTheMost_Fragment'
   # ../.source/ATimeofWar_Eng_v8.cs:9092
   - type: 'conditional'
-    if: 'benevolent == "good"'
+    if: 'decreeBonusKind == "good"'
     then:
     # ../.source/ATimeofWar_Eng_v8.cs:9094
     - type: 'text'
@@ -118,7 +118,7 @@ nodes:
     value: 'restext://Directive_OverlapsExceedsCrownToken_Fragment'
   # ../.source/ATimeofWar_Eng_v8.cs:9162
   - type: 'conditional'
-    if: 'onestcrown == 0'
+    if: 'firstCrownConsequenceApplied == 0'
     then:
     # ../.source/ATimeofWar_Eng_v8.cs:9164
     - type: 'link'
@@ -138,7 +138,7 @@ nodes:
   style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:9174
 - type: 'conditional'
-  if: 'onestcrown == 1'
+  if: 'firstCrownConsequenceApplied == 1'
   then:
   # ../.source/ATimeofWar_Eng_v8.cs:9179
   - type: 'section'
@@ -155,7 +155,7 @@ nodes:
     style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:9202
 - type: 'switch'
-  on: 'weaponrew'
+  on: 'weaponReward'
   cases:
   - match: 'money'
     nodes:
@@ -193,7 +193,7 @@ nodes:
     layout: 'end_of_round'
     # ../en-US.restext:31 | "Click here at the end of ..."
     label: 'restext://Click_EndRound_NextRound'
-    target: '${advisorcount >= commtrigger ? "CommemorativeStatueEvent" : "MonarchReign3"}' # ./00165-CommemorativeStatueEvent.mws.yaml, ./00069-MonarchReign3.mws.yaml
+    target: '${advisorEventCount >= statueAdvisorEventThreshold ? "CommemorativeStatueEvent" : "MonarchReign3"}' # ./00165-CommemorativeStatueEvent.mws.yaml, ./00069-MonarchReign3.mws.yaml
     # ../en-US.restext:292 | "End of Round"
     okay: 'restext://UIButton_EndOfRound'
     onclose:

@@ -28,7 +28,7 @@ nodes:
 # ../.source/ATimeofWar_Eng_v8.cs:19440
 - type: 'conditional'
   # ../en-US.restext:20 | "science"
-  if: 'dueltype == "restext://Choice_Science"'
+  if: 'duelType == "restext://DuelType_Science"'
   then:
   # ../.source/ATimeofWar_Eng_v8.cs:19442
   - type: 'text'
@@ -51,42 +51,42 @@ nodes:
 # ../.source/ATimeofWar_Eng_v8.cs:19454
 - type: 'conditional'
   # ../en-US.restext:20 | "science"
-  if: 'dueltype == "restext://Choice_Science"'
+  if: 'duelType == "restext://DuelType_Science"'
   then:
   # ../.source/ATimeofWar_Eng_v8.cs:19456
   - type: 'assign'
-    var: 'duelsci'
+    var: 'duelScience'
     # ../en-US.restext:118 | Focus_Engineering | "Engineering"
     # ../en-US.restext:117 | Focus_Chemistry | "Chemistry"
     # ../en-US.restext:116 | Focus_Biology | "Biology"
-    # ../en-US.restext:1620 | DuelResolution1_010 | "Occult"
-    expr: '["restext://Focus_Engineering", "restext://Focus_Chemistry", "restext://Focus_Biology", "restext://DuelResolution1_010"].shuffled("DuelResolution1_0")[0]'
+    # ../en-US.restext:1620 | Focus_Occult | "Occult"
+    expr: '["restext://Focus_Engineering", "restext://Focus_Chemistry", "restext://Focus_Biology", "restext://Focus_Occult"].shuffled("DuelResolution1_0")[0]'
   else:
   # ../.source/ATimeofWar_Eng_v8.cs:19460
   - type: 'assign'
-    var: 'duelshot'
+    var: 'duelShot'
     expr: 'rand_between(1, 5, "DuelResolution1_1")'
   # ../.source/ATimeofWar_Eng_v8.cs:19461
   - type: 'conditional'
-    if: 'duelshot < 3'
+    if: 'duelShot < 3'
     then:
     # ../.source/ATimeofWar_Eng_v8.cs:19463
     - type: 'assign'
-      var: 'duelwinner'
-      expr: 'sabotagee1'
+      var: 'duelWinnerName'
+      expr: 'sabotagedPlayerName'
     # ../.source/ATimeofWar_Eng_v8.cs:19464
     - type: 'assign'
-      var: 'duelloser'
-      expr: 'playersabotage1'
+      var: 'duelLoserName'
+      expr: 'saboteurName'
   # ../.source/ATimeofWar_Eng_v8.cs:19466
   - type: 'conditional'
-    if: 'duelshot > 2'
+    if: 'duelShot > 2'
     then:
     # ../.source/ATimeofWar_Eng_v8.cs:19468
     - type: 'assign'
-      var: 'duelwinner'
-      expr: 'playersabotage1'
+      var: 'duelWinnerName'
+      expr: 'saboteurName'
     # ../.source/ATimeofWar_Eng_v8.cs:19469
     - type: 'assign'
-      var: 'duelloser'
-      expr: 'sabotagee1'
+      var: 'duelLoserName'
+      expr: 'sabotagedPlayerName'

@@ -26,7 +26,7 @@ nodes:
     value: 'restext://RumorD1_004'
   # ../.source/ATimeofWar_Eng_v8.cs:1994
   - type: 'conditional'
-    if: 'war == 1'
+    if: 'generationTwoPath == 1'
     then:
     # ../.source/ATimeofWar_Eng_v8.cs:1996
     - type: 'text'
@@ -47,13 +47,13 @@ nodes:
       layout: 'setup'
       # ../en-US.restext:27 | "Click here to continue..."
       label: 'restext://Click_HereToContinue'
-      target: '${RumorD1nextPsg}'
+      target: '${RumorD1_next}'
       # ../en-US.restext:289 | "Close"
       okay: 'restext://UIButton_Close'
       snapshot: true
       header:
       - type: 'conditional'
-        if: 'crest == "restext://ATimeofWarIntro_014"'
+        if: 'winningFactionCrest == "restext://Crest_Sickle"'
         then:
         - type: 'image'
           asset: 'image://setup/S3_SickleToken'
@@ -65,17 +65,17 @@ nodes:
       content:
       # ../.source/ATimeofWar_Eng_v8.cs:1918
       - type: 'conditional'
-        if: 'RumorD1nextPsg == "" || RumorD1nextPsg == 0'
+        if: 'RumorD1_next == "" || RumorD1_next == 0'
         then:
         # ../.source/ATimeofWar_Eng_v8.cs:1920
         - type: 'assign'
-          var: 'RumorD1nextPsg'
+          var: 'RumorD1_next'
           expr: '["RumorIngredient", "RumorKnowledge", "RumorPitch"].shuffled("RumorD1_0")[0]'
       # ../.source/ATimeofWar_Eng_v8.cs:1929
       - type: 'break'
       # ../.source/ATimeofWar_Eng_v8.cs:1932
       - type: 'text'
-        # ../en-US.restext:365 | "**Gain the {crest} token.**"
+        # ../en-US.restext:365 | "**Gain the {winningFactionCrest} token.**"
         value: 'restext://RumorD1_009'
     else:
     # ../.source/ATimeofWar_Eng_v8.cs:2011
@@ -110,7 +110,7 @@ nodes:
       snapshot: true
       header:
       - type: 'conditional'
-        if: 'crest == "restext://ATimeofWarIntro_014"'
+        if: 'winningFactionCrest == "restext://Crest_Sickle"'
         then:
         - type: 'image'
           asset: 'image://setup/S3_SickleToken'
@@ -122,9 +122,9 @@ nodes:
       content:
       # ../.source/ATimeofWar_Eng_v8.cs:1971
       - type: 'text'
-        # ../en-US.restext:365 | "**Gain the {crest} token.**"
+        # ../en-US.restext:365 | "**Gain the {winningFactionCrest} token.**"
         value: 'restext://RumorD1_009'
 # ../.source/ATimeofWar_Eng_v8.cs:1905
 - type: 'assign'
-  var: 'rumor1'
+  var: 'guardVisited'
   expr: '"visited"'

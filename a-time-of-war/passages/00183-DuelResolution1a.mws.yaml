@@ -2,15 +2,15 @@
 ---
 format: 'mws/0.6'
 passage_id: 'DuelResolution1a'
-# ../en-US.restext:20 | Choice_Science | "science"
+# ../en-US.restext:20 | DuelType_Science | "science"
 # ../en-US.restext:1623 | DuelResolution1a_001 | "The Moment of Truth"
-title: '{dueltype == "restext://Choice_Science" ? duelsci : "restext://DuelResolution1a_001"}'
+title: '{duelType == "restext://DuelType_Science" ? duelScience : "restext://DuelResolution1a_001"}'
 layout: 'narration'
 nodes:
 # ../.source/ATimeofWar_Eng_v8.cs:19486
 - type: 'conditional'
   # ../en-US.restext:20 | "science"
-  if: 'dueltype == "restext://Choice_Science"'
+  if: 'duelType == "restext://DuelType_Science"'
   then:
   # ../.source/ATimeofWar_Eng_v8.cs:19494
   - type: 'text'
@@ -36,7 +36,7 @@ nodes:
     content:
     # ../.source/ATimeofWar_Eng_v8.cs:19539
     - type: 'text'
-      # ../en-US.restext:1626 | "{sabotagee1} and {players..."
+      # ../en-US.restext:1626 | "{sabotagedPlayerName} and {players..."
       value: 'restext://DuelResolution1a_004'
     # ../.source/ATimeofWar_Eng_v8.cs:19545
     - type: 'break'

@@ -16,7 +16,7 @@ nodes:
   expr: '21'
 # ../.source/ATimeofWar_Eng_v8.cs:6285
 - type: 'conditional'
-  if: '!pea3'
+  if: '!worldConquestSetupShown3'
   then:
   # ../.source/ATimeofWar_Eng_v8.cs:6289
   - type: 'popup'
@@ -36,13 +36,13 @@ nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:6297
     - type: 'conditional'
       conditions:
-      - if: 'tempbs == 1'
+      - if: 'peaceWeaponTokenCount == 1'
         then:
         # ../.source/ATimeofWar_Eng_v8.cs:6299
         - type: 'text'
           # ../en-US.restext:237 | "**1 {icon:s3_weapontoken}..."
           value: 'restext://Score_OneWeaponToken'
-      - if: 'tempbs == 2'
+      - if: 'peaceWeaponTokenCount == 2'
         then:
         # ../.source/ATimeofWar_Eng_v8.cs:6305
         - type: 'text'
@@ -50,7 +50,7 @@ nodes:
           value: 'restext://Score_TwoWeaponTokens'
     # ../.source/ATimeofWar_Eng_v8.cs:6310
     - type: 'conditional'
-      if: 'wardestroy >= 2'
+      if: 'destroyedBuildingCount >= 2'
       then:
       # ../.source/ATimeofWar_Eng_v8.cs:6312
       - type: 'text'
@@ -71,7 +71,7 @@ nodes:
   style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:6355
 - type: 'conditional'
-  if: 'bribe == "yes"'
+  if: 'bribeSucceeded == "yes"'
   then:
   # ../.source/ATimeofWar_Eng_v8.cs:6357
   - type: 'break'
@@ -91,7 +91,7 @@ nodes:
     style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:6380
 - type: 'conditional'
-  if: 'peac == 2'
+  if: 'peaceEventOutcome == 2'
   then:
   # ../.source/ATimeofWar_Eng_v8.cs:6384
   - type: 'section'
@@ -129,7 +129,7 @@ nodes:
     style: 'paragraph'
   # ../.source/ATimeofWar_Eng_v8.cs:6425
   - type: 'conditional'
-    if: 'peac == 1'
+    if: 'peaceEventOutcome == 1'
     then:
     # ../.source/ATimeofWar_Eng_v8.cs:6427
     - type: 'text'

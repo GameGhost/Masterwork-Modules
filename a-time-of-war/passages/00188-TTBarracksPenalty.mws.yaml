@@ -8,7 +8,7 @@ layout: 'narration'
 nodes:
 # ../.source/ATimeofWar_Eng_v8.cs:20003
 - type: 'conditional'
-  if: 'barracks == "no"'
+  if: 'barracksBuilt == "no"'
   then:
   # ../.source/ATimeofWar_Eng_v8.cs:20010
   - type: 'text'
@@ -21,26 +21,26 @@ nodes:
   - type: 'link'
     # ../en-US.restext:28 | "Click to continue..."
     label: 'restext://Click_ToContinue'
-    target: '${TTBarracksPenaltynextPsg}'
+    target: '${TTBarracksPenalty_next}'
     snapshot: true
     onclick:
     # ../.source/ATimeofWar_Eng_v8.cs:20041
     - type: 'conditional'
-      if: 'TTBarracksPenaltynextPsg == "" || TTBarracksPenaltynextPsg == 0'
+      if: 'TTBarracksPenalty_next == "" || TTBarracksPenalty_next == 0'
       then:
       # ../.source/ATimeofWar_Eng_v8.cs:20043
       - type: 'assign'
-        var: 'TTBarracksPenaltynextPsg'
+        var: 'TTBarracksPenalty_next'
         expr: '["TimeEnd1", "TimeEnd2"].shuffled("TTBarracksPenalty_0")[0]'
   else:
   # ../.source/ATimeofWar_Eng_v8.cs:20028
   - type: 'conditional'
-    if: 'TTBarracksPenaltynextPsg == "" || TTBarracksPenaltynextPsg == 0'
+    if: 'TTBarracksPenalty_next == "" || TTBarracksPenalty_next == 0'
     then:
     # ../.source/ATimeofWar_Eng_v8.cs:20030
     - type: 'assign'
-      var: 'TTBarracksPenaltynextPsg'
+      var: 'TTBarracksPenalty_next'
       expr: '["TimeEnd1", "TimeEnd2"].shuffled("TTBarracksPenalty_1")[0]'
   # ../.source/ATimeofWar_Eng_v8.cs:20032
   - type: 'goto'
-    target: '${TTBarracksPenaltynextPsg}'
+    target: '${TTBarracksPenalty_next}'

@@ -4,21 +4,21 @@ format: 'mws/0.6'
 passage_id: 'ParadoxEvent'
 # ../en-US.restext:813 | ParadoxEvent_001 | "Monument to Progress"
 # ../en-US.restext:814 | ParadoxEvent_002 | "Rebuilding"
-title: '{timemistake < 8 ? "restext://ParadoxEvent_001" : timemistake == 8 ? "restext://ParadoxEvent_002" : ""}'
+title: '{paradoxOutcome < 8 ? "restext://ParadoxEvent_001" : paradoxOutcome == 8 ? "restext://ParadoxEvent_002" : ""}'
 layout: 'narration'
 nodes:
 # ../.source/ATimeofWar_Eng_v8.cs:10012
 - type: 'conditional'
-  if: 'timemistake < 8'
+  if: 'paradoxOutcome < 8'
   then:
   # ../.source/ATimeofWar_Eng_v8.cs:10019
   - type: 'conditional'
-    if: 'release >= 1'
+    if: 'schematicsReleaseCount >= 1'
     then:
     # ../.source/ATimeofWar_Eng_v8.cs:10021
     - type: 'assign'
-      var: 'giants'
-      expr: 'giants - 1'
+      var: 'giantMasterworkCount'
+      expr: 'giantMasterworkCount - 1'
   # ../.source/ATimeofWar_Eng_v8.cs:10024
   - type: 'text'
     # ../en-US.restext:815 | "The town offered a token ..."
@@ -43,7 +43,7 @@ nodes:
     content:
     # ../.source/ATimeofWar_Eng_v8.cs:10117
     - type: 'conditional'
-      if: 'release >= 1'
+      if: 'schematicsReleaseCount >= 1'
       then:
       # ../.source/ATimeofWar_Eng_v8.cs:10119
       - type: 'text'
@@ -60,7 +60,7 @@ nodes:
       value: 'restext://ParadoxEvent_006'
 # ../.source/ATimeofWar_Eng_v8.cs:10033
 - type: 'conditional'
-  if: 'timemistake == 8'
+  if: 'paradoxOutcome == 8'
   then:
   # ../.source/ATimeofWar_Eng_v8.cs:10039
   - type: 'break'
@@ -93,7 +93,7 @@ nodes:
     nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:10058
     - type: 'conditional'
-      if: 'giants >= 1'
+      if: 'giantMasterworkCount >= 1'
       then:
       # ../.source/ATimeofWar_Eng_v8.cs:10060
       - type: 'assign'
@@ -108,7 +108,7 @@ nodes:
     nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:10069
     - type: 'conditional'
-      if: 'giants >= 2'
+      if: 'giantMasterworkCount >= 2'
       then:
       # ../.source/ATimeofWar_Eng_v8.cs:10071
       - type: 'assign'
@@ -123,7 +123,7 @@ nodes:
     nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:10080
     - type: 'conditional'
-      if: 'giants >= 3'
+      if: 'giantMasterworkCount >= 3'
       then:
       # ../.source/ATimeofWar_Eng_v8.cs:10082
       - type: 'assign'
@@ -138,7 +138,7 @@ nodes:
     nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:10091
     - type: 'conditional'
-      if: 'giants >= 3'
+      if: 'giantMasterworkCount >= 3'
       then:
       # ../.source/ATimeofWar_Eng_v8.cs:10093
       - type: 'assign'

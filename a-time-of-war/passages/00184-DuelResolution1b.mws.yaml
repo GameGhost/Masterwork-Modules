@@ -4,16 +4,16 @@ format: 'mws/0.6'
 passage_id: 'DuelResolution1b'
 # ../en-US.restext:1631 | DuelResolution1b_001 | "An Unfortunate Death"
 # ../en-US.restext:1632 | DuelResolution1b_002 | "Wounded Pride"
-title: '{duelresult == 1 ? "restext://DuelResolution1b_001" : "restext://DuelResolution1b_002"}'
+title: '{duelOutcome == 1 ? "restext://DuelResolution1b_001" : "restext://DuelResolution1b_002"}'
 layout: 'narration'
 nodes:
 # ../.source/ATimeofWar_Eng_v8.cs:19578
 - type: 'assign'
-  var: 'duelresult'
+  var: 'duelOutcome'
   expr: 'rand_between(1, 5, "DuelResolution1b_0")'
 # ../.source/ATimeofWar_Eng_v8.cs:19579
 - type: 'conditional'
-  if: 'duelresult == 1'
+  if: 'duelOutcome == 1'
   then:
   # ../.source/ATimeofWar_Eng_v8.cs:19586
   - type: 'text'
@@ -22,11 +22,11 @@ nodes:
   # ../.source/ATimeofWar_Eng_v8.cs:19591
   - type: 'conditional'
     # ../en-US.restext:20 | "science"
-    if: 'dueltype == "restext://Choice_Science"'
+    if: 'duelType == "restext://DuelType_Science"'
     then:
     # ../.source/ATimeofWar_Eng_v8.cs:19593
     - type: 'switch'
-      on: 'duelsci'
+      on: 'duelScience'
       cases:
       # ../en-US.restext:118 | "Engineering"
       - match: 'restext://Focus_Engineering'
@@ -93,7 +93,7 @@ nodes:
     content:
     # ../.source/ATimeofWar_Eng_v8.cs:19708
     - type: 'text'
-      # ../en-US.restext:1648 | "{duelloser} must place th..."
+      # ../en-US.restext:1648 | "{duelLoserName} must place th..."
       value: 'restext://DuelResolution1b_019'
     # ../.source/ATimeofWar_Eng_v8.cs:19715
     - type: 'conditional'
@@ -104,14 +104,14 @@ nodes:
         style: 'paragraph'
       # ../.source/ATimeofWar_Eng_v8.cs:19719
       - type: 'text'
-        # ../en-US.restext:1649 | "{duelloser} gains their C..."
+        # ../en-US.restext:1649 | "{duelLoserName} gains their C..."
         value: 'restext://DuelResolution1b_020'
     # ../.source/ATimeofWar_Eng_v8.cs:19727
     - type: 'break'
       style: 'paragraph'
     # ../.source/ATimeofWar_Eng_v8.cs:19729
     - type: 'text'
-      # ../en-US.restext:1650 | "Also, {duelloser} gains a..."
+      # ../en-US.restext:1650 | "Also, {duelLoserName} gains a..."
       value: 'restext://DuelResolution1b_021'
   else:
   # ../.source/ATimeofWar_Eng_v8.cs:19644
@@ -121,11 +121,11 @@ nodes:
   # ../.source/ATimeofWar_Eng_v8.cs:19646
   - type: 'conditional'
     # ../en-US.restext:20 | "science"
-    if: 'dueltype == "restext://Choice_Science"'
+    if: 'duelType == "restext://DuelType_Science"'
     then:
     # ../.source/ATimeofWar_Eng_v8.cs:19648
     - type: 'switch'
-      on: 'duelsci'
+      on: 'duelScience'
       cases:
       # ../en-US.restext:118 | "Engineering"
       - match: 'restext://Focus_Engineering'
@@ -189,5 +189,5 @@ nodes:
     content:
     # ../.source/ATimeofWar_Eng_v8.cs:19756
     - type: 'text'
-      # ../en-US.restext:1640 | "{duelloser} loses **3VP**."
+      # ../en-US.restext:1640 | "{duelLoserName} loses **3VP**."
       value: 'restext://DuelResolution1b_011'

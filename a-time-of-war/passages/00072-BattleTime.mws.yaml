@@ -12,34 +12,34 @@ nodes:
   - if: 'playerCount > 4'
     then:
     - type: 'let'
-      var: '_rnd_BattleTime_0'
+      var: '_rnd_battlePlayerName'
       expr: '[playerNameA, playerNameB, playerNameC, playerNameD, playerNameE].shuffled("BattleTime_0")[0]'
   - if: 'playerCount > 3'
     then:
     - type: 'let'
-      var: '_rnd_BattleTime_0'
+      var: '_rnd_battlePlayerName'
       expr: '[playerNameA, playerNameB, playerNameC, playerNameD].shuffled("BattleTime_1")[0]'
   - if: 'playerCount > 2'
     then:
     - type: 'let'
-      var: '_rnd_BattleTime_0'
+      var: '_rnd_battlePlayerName'
       expr: '[playerNameA, playerNameB, playerNameC].shuffled("BattleTime_2")[0]'
   else:
   - type: 'let'
-    var: '_rnd_BattleTime_0'
+    var: '_rnd_battlePlayerName'
     expr: '[playerNameA, playerNameB].shuffled("BattleTime_3")[0]'
 # ../.source/ATimeofWar_Eng_v8.cs:9772
 - type: 'let'
-  var: '_rnd_BattleTime_1'
+  var: '_rnd_battleBoast'
   # ../en-US.restext:802 | BattleTime_002 | "I alone deserved recognit..."
   # ../en-US.restext:803 | BattleTime_003 | "The fate of the world res..."
   # ../en-US.restext:804 | BattleTime_004 | "Fame meant little to me i..."
   expr: '["restext://BattleTime_002", "restext://BattleTime_003", "restext://BattleTime_004"].shuffled("BattleTime_4")[0]'
 # ../.source/ATimeofWar_Eng_v8.cs:9772
 - type: 'text'
-  value: '{_rnd_BattleTime_1}'
+  value: '{_rnd_battleBoast}'
   lets:
-  - '_rnd_BattleTime_1'
+  - '_rnd_battleBoast'
 # ../.source/ATimeofWar_Eng_v8.cs:9773
 - type: 'break'
   style: 'paragraph'
