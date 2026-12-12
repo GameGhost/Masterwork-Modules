@@ -208,6 +208,7 @@ titles and headings. Add a noun when a batch names one that isn't here.
 | Jr. | `Jr` | CoD |
 | Junk Palace | `JunkPalace` | FotU |
 | Knowledge | `Knowledge` | shared |
+| Knowledge Bonus | `KnowledgeBonus` | none (batch 05) |
 | Laborer's Union | `LaborersUnion` | ATOW, CoD, FotU |
 | Late Years | `LateYears` | shared |
 | Lecture Series | `LectureSeries` | CoD |
@@ -403,6 +404,7 @@ titles and headings. Add a noun when a batch names one that isn't here.
 | war effort | `WarEffort` | ATOW |
 | Warehouse | `Warehouse` | CoD |
 | Warrior | `Warrior` | FotU |
+| Wealth Bonus | `WealthBonus` | none (batch 05) |
 | Weapon token | `WeaponToken` | ATOW |
 | White diamond | `WhiteDiamond` | FotU |
 | Wire Service | `WireService` | CoD |
@@ -471,3 +473,12 @@ row names the batch that made it.
 | Text in the narrator's voice is `Narrative` even when it states a rule; text addressed to the players is `Directive`. | `RumorD4_Narrative_03` ("I was able to discern … **Any player who supports the Separatists gains 2VP.**"), `AMessenger_Directive` | | 04 |
 | A random pool whose let the passage also draws something else into is named for what the pool says. | `TimeWarp_TimeShiftScene_1` (feeds `_rnd_timeShiftVP`, named in batch 03 for the VP drawn later) | A pool named after that let would read as amounts of VP. | 04 |
 | A shared key that isn't a score doesn't start with `Score_`. | `Reward_OneWeaponToken` (was `Score_OneWeaponToken`) | It's what each player collects, beside the other `Reward_` keys. | 04 |
+| A popup's trigger label that answers a question is a `Choice`, like a link that does. | `ResistEnd2_Choice_WinningFaction` ("The {winningFaction}", answering `ResistEnd2_Prompt`, "Who won the war?") | What the label says to the player matters more than whether it opens a popup. Extends batch 04's `Choice`. | 05 |
+| Links that a random draw picks to offer are `Choice`s named for what they offer, not a random pool. | `RumorD6Guns_Choice_Knowledge`, `_Choice_Ingredients`, `_Choice_Money` | The draw picks which options appear, the player picks the one that counts, and later passages name it (`SeedGUNS_Title_KnowledgeBonus`). | 05 |
+| When a passage's alternatives of one role get details, its other single string of that role gets a detail too. | `ReignIntro_Narrative_SignGuestBook` beside `_FirstVisit` and `_LaterVisit`, `FinalBattleTime_Directive_MostTokensWin` | A bare `ReignIntro_Narrative` would read as the text the detailed ones vary. A run beside them keeps its numbers (`HowtoWar_Directive_01`). | 05 |
+| Alternatives picked by the player count name the count in words. | `HowtoWar_Directive_BattleVP_TwoPlayers`, `_ThreePlayers`, `_FourOrMorePlayers` | | 05 |
+| Each piece of a sentence split around alternatives is a `_Fragment` named for what it says. | `BenevolenceBonus_Directive_PlayerWithMost_Fragment`, `_Benevolent_Fragment`, `_IronFist_Fragment`, `_DecreesReceiveBonus_Fragment` | | 05 |
+| A per-player line that reports a count is a `Directive` named for what it counts, then the player letter. | `BenevolenceBonus_Directive_BenevolentDecrees_A` ("{playerNameA} : {benevolentDecreeCountA} Benevolent decrees.") | | 05 |
+| A placeholder string is named for what its node does. | `Reign10_Choice_Benevolent` ("Choice 1", which counts a benevolent decree) | The text says nothing about it. | 05 |
+| A shared key for a word inside a sentence takes that sentence's role, not `Choice_`. | `Directive_Benevolent_Fragment` (was `Choice_Benevolent`) | It's the decree kind in "The player who makes the most **benevolent** decrees", and nothing chooses it. | 05 |
+| A Time of War's `TownNameEntry`, its `NameEntryTownConfirm`, belongs to the deprecated onboarding: its keys keep their names, and it suppresses the key checks like the rest of that flow. | `TownNameEntry_001` | Only the unreachable `TownNameEntryIntro` links to it. Batch 02's onboarding list names the other scenarios' passage, which has a different ID here. | 05 |

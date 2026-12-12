@@ -2,15 +2,15 @@
 ---
 format: 'mws/0.6'
 passage_id: 'BenevolenceBonus'
-# ../en-US.restext:1154 | BenevolenceBonus_001 | "Benevolence Bonus"
-# ../en-US.restext:1155 | BenevolenceBonus_002 | "Iron Fist Bonus"
-title: '{decreeBonusKind == "good" ? "restext://BenevolenceBonus_001" : "restext://BenevolenceBonus_002"}'
+# ../en-US.restext:1154 | BenevolenceBonus_Title_Benevolent | "Benevolence Bonus"
+# ../en-US.restext:1155 | BenevolenceBonus_Title_IronFist | "Iron Fist Bonus"
+title: '{decreeBonusKind == "good" ? "restext://BenevolenceBonus_Title_Benevolent" : "restext://BenevolenceBonus_Title_IronFist"}'
 layout: 'narration'
 nodes:
 # ../.source/ATimeofWar_Eng_v8.cs:15211
 - type: 'text'
   # ../en-US.restext:1156 | "The player with the most "
-  value: 'restext://BenevolenceBonus_003'
+  value: 'restext://BenevolenceBonus_Directive_PlayerWithMost_Fragment'
 # ../.source/ATimeofWar_Eng_v8.cs:15212
 - type: 'conditional'
   if: 'decreeBonusKind == "good"'
@@ -18,16 +18,16 @@ nodes:
   # ../.source/ATimeofWar_Eng_v8.cs:15216
   - type: 'text'
     # ../en-US.restext:1158 | "**Benevolent**"
-    value: 'restext://BenevolenceBonus_005'
+    value: 'restext://BenevolenceBonus_Directive_Benevolent_Fragment'
   else:
   # ../.source/ATimeofWar_Eng_v8.cs:15223
   - type: 'text'
     # ../en-US.restext:1157 | "**Iron Fist**"
-    value: 'restext://BenevolenceBonus_004'
+    value: 'restext://BenevolenceBonus_Directive_IronFist_Fragment'
 # ../.source/ATimeofWar_Eng_v8.cs:15226
 - type: 'text'
   # ../en-US.restext:1159 | " decrees will now receive..."
-  value: 'restext://BenevolenceBonus_006'
+  value: 'restext://BenevolenceBonus_Directive_DecreesReceiveBonus_Fragment'
 # ../.source/ATimeofWar_Eng_v8.cs:15232
 - type: 'break'
   style: 'paragraph'
@@ -40,13 +40,13 @@ nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:15236
     - type: 'text'
       # ../en-US.restext:1160 | "{playerNameA} : {benevolentDecreeCountA} Ben..."
-      value: 'restext://BenevolenceBonus_007'
+      value: 'restext://BenevolenceBonus_Directive_BenevolentDecrees_A'
     # ../.source/ATimeofWar_Eng_v8.cs:15240
     - type: 'break'
     # ../.source/ATimeofWar_Eng_v8.cs:15241
     - type: 'text'
       # ../en-US.restext:1161 | "{playerNameB} : {benevolentDecreeCountB} Ben..."
-      value: 'restext://BenevolenceBonus_008'
+      value: 'restext://BenevolenceBonus_Directive_BenevolentDecrees_B'
     # ../.source/ATimeofWar_Eng_v8.cs:15245
     - type: 'break'
     # ../.source/ATimeofWar_Eng_v8.cs:15246
@@ -56,7 +56,7 @@ nodes:
       # ../.source/ATimeofWar_Eng_v8.cs:15248
       - type: 'text'
         # ../en-US.restext:1162 | "{playerNameC} : {benevolentDecreeCountC} Ben..."
-        value: 'restext://BenevolenceBonus_009'
+        value: 'restext://BenevolenceBonus_Directive_BenevolentDecrees_C'
       # ../.source/ATimeofWar_Eng_v8.cs:15252
       - type: 'break'
     # ../.source/ATimeofWar_Eng_v8.cs:15254
@@ -66,7 +66,7 @@ nodes:
       # ../.source/ATimeofWar_Eng_v8.cs:15256
       - type: 'text'
         # ../en-US.restext:1163 | "{playerNameD} : {benevolentDecreeCountD} Ben..."
-        value: 'restext://BenevolenceBonus_010'
+        value: 'restext://BenevolenceBonus_Directive_BenevolentDecrees_D'
       # ../.source/ATimeofWar_Eng_v8.cs:15260
       - type: 'break'
     # ../.source/ATimeofWar_Eng_v8.cs:15262
@@ -76,7 +76,7 @@ nodes:
       # ../.source/ATimeofWar_Eng_v8.cs:15264
       - type: 'text'
         # ../en-US.restext:1164 | "{playerNameE} : {benevolentDecreeCountE} Ben..."
-        value: 'restext://BenevolenceBonus_011'
+        value: 'restext://BenevolenceBonus_Directive_BenevolentDecrees_E'
       # ../.source/ATimeofWar_Eng_v8.cs:15268
       - type: 'break'
   - match: 'evil'
@@ -84,13 +84,13 @@ nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:15273
     - type: 'text'
       # ../en-US.restext:1165 | "{playerNameA} : {ironFistDecreeCountA} Iro..."
-      value: 'restext://BenevolenceBonus_012'
+      value: 'restext://BenevolenceBonus_Directive_IronFistDecrees_A'
     # ../.source/ATimeofWar_Eng_v8.cs:15277
     - type: 'break'
     # ../.source/ATimeofWar_Eng_v8.cs:15278
     - type: 'text'
       # ../en-US.restext:1166 | "{playerNameB} : {ironFistDecreeCountB} Iro..."
-      value: 'restext://BenevolenceBonus_013'
+      value: 'restext://BenevolenceBonus_Directive_IronFistDecrees_B'
     # ../.source/ATimeofWar_Eng_v8.cs:15282
     - type: 'break'
     # ../.source/ATimeofWar_Eng_v8.cs:15283
@@ -100,7 +100,7 @@ nodes:
       # ../.source/ATimeofWar_Eng_v8.cs:15285
       - type: 'text'
         # ../en-US.restext:1167 | "{playerNameC} : {ironFistDecreeCountC} Iro..."
-        value: 'restext://BenevolenceBonus_014'
+        value: 'restext://BenevolenceBonus_Directive_IronFistDecrees_C'
       # ../.source/ATimeofWar_Eng_v8.cs:15289
       - type: 'break'
     # ../.source/ATimeofWar_Eng_v8.cs:15291
@@ -110,7 +110,7 @@ nodes:
       # ../.source/ATimeofWar_Eng_v8.cs:15293
       - type: 'text'
         # ../en-US.restext:1168 | "{playerNameD} : {ironFistDecreeCountD} Iro..."
-        value: 'restext://BenevolenceBonus_015'
+        value: 'restext://BenevolenceBonus_Directive_IronFistDecrees_D'
       # ../.source/ATimeofWar_Eng_v8.cs:15297
       - type: 'break'
     # ../.source/ATimeofWar_Eng_v8.cs:15299
@@ -120,7 +120,7 @@ nodes:
       # ../.source/ATimeofWar_Eng_v8.cs:15301
       - type: 'text'
         # ../en-US.restext:1169 | "{playerNameE} : {ironFistDecreeCountE} Iro..."
-        value: 'restext://BenevolenceBonus_016'
+        value: 'restext://BenevolenceBonus_Directive_IronFistDecrees_E'
       # ../.source/ATimeofWar_Eng_v8.cs:15305
       - type: 'break'
 # ../.source/ATimeofWar_Eng_v8.cs:15308
@@ -130,7 +130,7 @@ nodes:
 - type: 'popup'
   layout: 'setup'
   # ../en-US.restext:1170 | "Click to continue to Fina..."
-  label: 'restext://BenevolenceBonus_017'
+  label: 'restext://BenevolenceBonus_Button'
   target: 'Scoring' # ./00004-Scoring.mws.yaml
   # ../en-US.restext:289 | "Close"
   okay: 'restext://UIButton_Close'
@@ -144,4 +144,4 @@ nodes:
   # ../.source/ATimeofWar_Eng_v8.cs:15330
   - type: 'text'
     # ../en-US.restext:1171 | "{decreeBonusWinnerName} gains {decreeBonusVP}VP."
-    value: 'restext://BenevolenceBonus_018'
+    value: 'restext://BenevolenceBonus_Directive_WinnerGainsVP'
