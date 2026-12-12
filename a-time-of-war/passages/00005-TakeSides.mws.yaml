@@ -16,12 +16,12 @@ nodes:
   expr: '1'
 # ../.source/ATimeofWar_Eng_v8.cs:1494
 - type: 'conditional'
-  if: '!rumblings'
+  if: '!townHallVisitCount'
   then:
   # The source drew the tracker space and start player inside the setup popup, so every hub visit
   # before the first Town Hall visit showed new ones. They're drawn once now, on the first visit.
   - type: 'conditional'
-    if: 'takeSidesStart == ""'
+    if: 'startPlayerName == ""'
     then:
     # ../.source/ATimeofWar_Eng_v8.cs:1537
     - type: 'switch'
@@ -31,31 +31,31 @@ nodes:
         nodes:
         # ../.source/ATimeofWar_Eng_v8.cs:1539
         - type: 'assign'
-          var: 'tracker'
+          var: 'suspicionMarkerSpace'
           expr: 'rand_between(4, 6, "TakeSides_0")'
         # ../.source/ATimeofWar_Eng_v8.cs:1567
         - type: 'assign'
-          var: 'takeSidesStart'
+          var: 'startPlayerName'
           expr: '[playerNameA, playerNameB].shuffled("TakeSides_4")[0]'
       - match: 3
         nodes:
         # ../.source/ATimeofWar_Eng_v8.cs:1543
         - type: 'assign'
-          var: 'tracker'
+          var: 'suspicionMarkerSpace'
           expr: 'rand_between(6, 8, "TakeSides_1")'
         # ../.source/ATimeofWar_Eng_v8.cs:1571
         - type: 'assign'
-          var: 'takeSidesStart'
+          var: 'startPlayerName'
           expr: '[playerNameA, playerNameB, playerNameC].shuffled("TakeSides_5")[0]'
       - match: 4
         nodes:
         # ../.source/ATimeofWar_Eng_v8.cs:1547
         - type: 'assign'
-          var: 'tracker'
+          var: 'suspicionMarkerSpace'
           expr: 'rand_between(7, 9, "TakeSides_2")'
         # ../.source/ATimeofWar_Eng_v8.cs:1575
         - type: 'assign'
-          var: 'takeSidesStart'
+          var: 'startPlayerName'
           expr: '[playerNameA, playerNameB, playerNameC, playerNameD].shuffled("TakeSides_6")[0]'
   # ../.source/ATimeofWar_Eng_v8.cs:1499
   - type: 'popup'
@@ -73,8 +73,8 @@ nodes:
       # ../en-US.restext:338 | "Turn to the **A Time of W..."
       value: 'restext://TakeSides_004'
     - type: 'let'
-      var: '_rnd_TakeSides_0'
-      expr: 'takeSidesStart'
+      var: '_rnd_startPlayerName'
+      expr: 'startPlayerName'
     # ../.source/ATimeofWar_Eng_v8.cs:1532
     - type: 'break'
       style: 'paragraph'
@@ -82,7 +82,7 @@ nodes:
       # ../en-US.restext:339 | "Place the Suspicion Marke..."
       value: 'restext://TakeSides_005'
       lets:
-      - '_rnd_TakeSides_0'
+      - '_rnd_startPlayerName'
 # ../.source/ATimeofWar_Eng_v8.cs:1589
 - type: 'section'
   # ../en-US.restext:167 | "{icon:storybooktoken} **T..."

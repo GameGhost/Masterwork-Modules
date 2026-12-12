@@ -15,7 +15,7 @@ nodes:
   style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:15813
 - type: 'switch'
-  on: 'gunsbonus'
+  on: 'competitiveBonus'
   cases:
   - match: 1
     nodes:
@@ -42,18 +42,18 @@ nodes:
 - type: 'link'
   # ../en-US.restext:27 | "Click here to continue..."
   label: 'restext://Click_HereToContinue'
-  target: '${RumorD6ConfirmnextPsg}'
+  target: '${RumorD6Confirm_next}'
   snapshot: true
   onclick:
   # ../.source/ATimeofWar_Eng_v8.cs:15854
   - type: 'assign'
-    var: 'rumor6'
+    var: 'mayorsAssistantVisited'
     expr: '"visited"'
   # ../.source/ATimeofWar_Eng_v8.cs:15855
   - type: 'conditional'
-    if: 'RumorD6ConfirmnextPsg == "" || RumorD6ConfirmnextPsg == 0'
+    if: 'RumorD6Confirm_next == "" || RumorD6Confirm_next == 0'
     then:
     # ../.source/ATimeofWar_Eng_v8.cs:15857
     - type: 'assign'
-      var: 'RumorD6ConfirmnextPsg'
+      var: 'RumorD6Confirm_next'
       expr: '["RumorIngredient", "RumorKnowledge", "RumorPitch"].shuffled("RumorD6Confirm_0")[0]'

@@ -16,11 +16,11 @@ nodes:
   expr: '20'
 # ../.source/ATimeofWar_Eng_v8.cs:6124
 - type: 'assign'
-  var: 'tempbs'
+  var: 'peaceWeaponTokenCount'
   expr: 'rand_between(1, 2, "Peace2_0")'
 # ../.source/ATimeofWar_Eng_v8.cs:6127
 - type: 'conditional'
-  if: '!pea2'
+  if: '!worldConquestSetupShown2'
   then:
   # ../.source/ATimeofWar_Eng_v8.cs:6131
   - type: 'popup'
@@ -39,7 +39,7 @@ nodes:
       value: 'restext://Directive_EachPlayerCollects_Fragment'
     # ../.source/ATimeofWar_Eng_v8.cs:6140
     - type: 'conditional'
-      if: 'tempbs == 1'
+      if: 'peaceWeaponTokenCount == 1'
       then:
       # ../.source/ATimeofWar_Eng_v8.cs:6142
       - type: 'text'
@@ -52,7 +52,7 @@ nodes:
         value: 'restext://Score_TwoWeaponTokens'
     # ../.source/ATimeofWar_Eng_v8.cs:6153
     - type: 'conditional'
-      if: 'wardestroy >= 2'
+      if: 'destroyedBuildingCount >= 2'
       then:
       # ../.source/ATimeofWar_Eng_v8.cs:6155
       - type: 'text'
@@ -94,7 +94,7 @@ nodes:
   style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:6220
 - type: 'conditional'
-  if: 'bribe == "yes"'
+  if: 'bribeSucceeded == "yes"'
   then:
   # ../.source/ATimeofWar_Eng_v8.cs:6222
   - type: 'break'

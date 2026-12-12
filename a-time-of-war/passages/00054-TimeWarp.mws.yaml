@@ -8,7 +8,7 @@ layout: 'narration'
 nodes:
 # ../.source/ATimeofWar_Eng_v8.cs:6967
 - type: 'let'
-  var: '_rnd_TimeWarp_0'
+  var: '_rnd_timeShiftVP'
   # ../en-US.restext:669 | TimeWarp_002 | "I could see a rift - a sh..."
   # ../en-US.restext:670 | TimeWarp_003 | "After conducting my busin..."
   # ../en-US.restext:671 | TimeWarp_004 | "A bolt of lightning carve..."
@@ -16,57 +16,57 @@ nodes:
   expr: '["restext://TimeWarp_002", "restext://TimeWarp_003", "restext://TimeWarp_004", "restext://TimeWarp_005"].shuffled("TimeWarp_0")[0]'
 # ../.source/ATimeofWar_Eng_v8.cs:6967
 - type: 'text'
-  value: '{_rnd_TimeWarp_0}'
+  value: '{_rnd_timeShiftVP}'
   lets:
-  - '_rnd_TimeWarp_0'
+  - '_rnd_timeShiftVP'
 # ../.source/ATimeofWar_Eng_v8.cs:6973
 - type: 'assign'
-  var: 'twcode'
+  var: 'timeShiftPages'
   expr: '[17, 18, 19, 20, 21, 22]'
 # ../.source/ATimeofWar_Eng_v8.cs:6974
 - type: 'switch'
-  on: 'cont'
+  on: 'timeShiftPage'
   cases:
   - match: 17
     nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:6976
     - type: 'assign'
-      var: 'twcode'
-      expr: 'twcode.except(17)'
+      var: 'timeShiftPages'
+      expr: 'timeShiftPages.except(17)'
   - match: 18
     nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:6980
     - type: 'assign'
-      var: 'twcode'
-      expr: 'twcode.except(18)'
+      var: 'timeShiftPages'
+      expr: 'timeShiftPages.except(18)'
   - match: 19
     nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:6984
     - type: 'assign'
-      var: 'twcode'
-      expr: 'twcode.except(19)'
+      var: 'timeShiftPages'
+      expr: 'timeShiftPages.except(19)'
   - match: 20
     nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:6988
     - type: 'assign'
-      var: 'twcode'
-      expr: 'twcode.except(20)'
+      var: 'timeShiftPages'
+      expr: 'timeShiftPages.except(20)'
   - match: 21
     nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:6992
     - type: 'assign'
-      var: 'twcode'
-      expr: 'twcode.except(21)'
+      var: 'timeShiftPages'
+      expr: 'timeShiftPages.except(21)'
   - match: 22
     nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:6996
     - type: 'assign'
-      var: 'twcode'
-      expr: 'twcode.except(22)'
+      var: 'timeShiftPages'
+      expr: 'timeShiftPages.except(22)'
 # ../.source/ATimeofWar_Eng_v8.cs:6998
 - type: 'assign'
-  var: 'twcode'
-  expr: 'twcode.shuffled("TimeWarp_1")'
+  var: 'timeShiftPages'
+  expr: 'timeShiftPages.shuffled("TimeWarp_1")'
 # ../.source/ATimeofWar_Eng_v8.cs:6972
 - type: 'break'
   style: 'paragraph'
@@ -82,7 +82,7 @@ nodes:
   layout: 'setup'
   # ../en-US.restext:28 | "Click to continue..."
   label: 'restext://Click_ToContinue'
-  target: '${search >= total ? "WarningEvent2" : round == 14 ? "Warning2" : "Warning3"}' # ./00057-WarningEvent2.mws.yaml, ./00056-Warning2.mws.yaml, ./00059-Warning3.mws.yaml
+  target: '${timeShiftCount >= timeShiftLimit ? "WarningEvent2" : round == 14 ? "Warning2" : "Warning3"}' # ./00057-WarningEvent2.mws.yaml, ./00056-Warning2.mws.yaml, ./00059-Warning3.mws.yaml
   # ../en-US.restext:289 | "Close"
   okay: 'restext://UIButton_Close'
   snapshot: true
@@ -94,8 +94,8 @@ nodes:
   content:
   # ../.source/ATimeofWar_Eng_v8.cs:7036
   - type: 'assign'
-    var: 'cont'
-    expr: 'twcode[0]'
+    var: 'timeShiftPage'
+    expr: 'timeShiftPages[0]'
   # ../.source/ATimeofWar_Eng_v8.cs:7060
   - type: 'break'
     style: 'paragraph'
@@ -105,7 +105,7 @@ nodes:
     value: 'restext://TimeWarp_007'
   # ../.source/ATimeofWar_Eng_v8.cs:7074
   - type: 'let'
-    var: '_rnd_TimeWarp_0'
+    var: '_rnd_timeShiftVP'
     expr: 'rand_between(1, 2, "TimeWarp_2")'
   # ../.source/ATimeofWar_Eng_v8.cs:7068
   - type: 'break'
@@ -115,4 +115,4 @@ nodes:
     # ../en-US.restext:674 | "The player who took the a..."
     value: 'restext://TimeWarp_008'
     lets:
-    - '_rnd_TimeWarp_0'
+    - '_rnd_timeShiftVP'

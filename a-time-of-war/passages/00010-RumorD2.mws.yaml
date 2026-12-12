@@ -40,7 +40,7 @@ nodes:
     value: 'restext://RumorD2_003'
   # ../.source/ATimeofWar_Eng_v8.cs:2329
   - type: 'assign'
-    var: 'rumor2'
+    var: 'gentlemanVisited'
     expr: '"visited"'
   # ../.source/ATimeofWar_Eng_v8.cs:2321
   - type: 'break'
@@ -50,13 +50,13 @@ nodes:
     layout: 'setup'
     # ../en-US.restext:33 | "When you have finished re..."
     label: 'restext://Click_FinishedReadingContinue'
-    target: '${RumorD2nextPsg}'
+    target: '${RumorD2_next}'
     # ../en-US.restext:289 | "Close"
     okay: 'restext://UIButton_Close'
     snapshot: true
     header:
     - type: 'conditional'
-      if: 'figure == "restext://ATimeofWarIntro_014"'
+      if: 'losingFactionCrest == "restext://Crest_Sickle"'
       then:
       - type: 'image'
         asset: 'image://setup/S3_SickleToken'
@@ -68,13 +68,13 @@ nodes:
     content:
     # ../.source/ATimeofWar_Eng_v8.cs:2289
     - type: 'conditional'
-      if: 'RumorD2nextPsg == "" || RumorD2nextPsg == 0'
+      if: 'RumorD2_next == "" || RumorD2_next == 0'
       then:
       # ../.source/ATimeofWar_Eng_v8.cs:2291
       - type: 'assign'
-        var: 'RumorD2nextPsg'
+        var: 'RumorD2_next'
         expr: '["RumorIngredient", "RumorKnowledge", "RumorPitch"].shuffled("RumorD2_0")[0]'
     # ../.source/ATimeofWar_Eng_v8.cs:2298
     - type: 'text'
-      # ../en-US.restext:386 | "Gain the {figure} token."
+      # ../en-US.restext:386 | "Gain the {losingFactionCrest} token."
       value: 'restext://RumorD2_005'

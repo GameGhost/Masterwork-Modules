@@ -6,41 +6,41 @@ layout: 'narration'
 nodes:
 # ../.source/ATimeofWar_Eng_v8.cs:13040
 - type: 'assign'
-  var: 'th'
-  expr: 'th + 1'
+  var: 'townHallEventTurnCount'
+  expr: 'townHallEventTurnCount + 1'
 # ../.source/ATimeofWar_Eng_v8.cs:13041
 - type: 'switch'
-  on: 'th'
+  on: 'townHallEventTurnCount'
   cases:
   - match: 1
     nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:13043
     - type: 'let'
-      var: '_rnd_TownHallS1_0'
+      var: '_rnd_townHallEventPlayerName'
       expr: 'playerNameA'
   - match: 2
     nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:13047
     - type: 'let'
-      var: '_rnd_TownHallS1_0'
+      var: '_rnd_townHallEventPlayerName'
       expr: 'playerNameB'
   - match: 3
     nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:13051
     - type: 'let'
-      var: '_rnd_TownHallS1_0'
+      var: '_rnd_townHallEventPlayerName'
       expr: 'playerNameC'
   - match: 4
     nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:13055
     - type: 'let'
-      var: '_rnd_TownHallS1_0'
+      var: '_rnd_townHallEventPlayerName'
       expr: 'playerNameD'
   - match: 5
     nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:13059
     - type: 'let'
-      var: '_rnd_TownHallS1_0'
+      var: '_rnd_townHallEventPlayerName'
       expr: 'playerNameE'
   default:
   # ../.source/ATimeofWar_Eng_v8.cs:13063
@@ -51,7 +51,7 @@ nodes:
   # ../en-US.restext:994 | "**Carefully hand this Sto..."
   value: 'restext://TownHallS1_001'
   lets:
-  - '_rnd_TownHallS1_0'
+  - '_rnd_townHallEventPlayerName'
 # ../.source/ATimeofWar_Eng_v8.cs:13066
 - type: 'break'
   style: 'paragraph'
@@ -61,50 +61,50 @@ nodes:
   value: 'restext://TownHallS1_002'
 # ../.source/ATimeofWar_Eng_v8.cs:13071
 - type: 'assign'
-  var: 'rumor'
+  var: 'townHallPeople'
   expr: '[1, 2, 3, 4, 5, 6]'
 # ../.source/ATimeofWar_Eng_v8.cs:13072
 - type: 'conditional'
-  if: 'rumor1 == "visited"'
+  if: 'guardVisited == "visited"'
   then:
   # ../.source/ATimeofWar_Eng_v8.cs:13074
   - type: 'assign'
-    var: 'rumor'
-    expr: 'rumor.except(1)'
+    var: 'townHallPeople'
+    expr: 'townHallPeople.except(1)'
 # ../.source/ATimeofWar_Eng_v8.cs:13076
 - type: 'conditional'
-  if: 'rumor2 == "visited"'
+  if: 'gentlemanVisited == "visited"'
   then:
   # ../.source/ATimeofWar_Eng_v8.cs:13078
   - type: 'assign'
-    var: 'rumor'
-    expr: 'rumor.except(2)'
+    var: 'townHallPeople'
+    expr: 'townHallPeople.except(2)'
 # ../.source/ATimeofWar_Eng_v8.cs:13080
 - type: 'conditional'
-  if: 'rumor6 == "visited"'
+  if: 'mayorsAssistantVisited == "visited"'
   then:
   # ../.source/ATimeofWar_Eng_v8.cs:13082
   - type: 'assign'
-    var: 'rumor'
-    expr: 'rumor.except(6)'
+    var: 'townHallPeople'
+    expr: 'townHallPeople.except(6)'
 # ../.source/ATimeofWar_Eng_v8.cs:13084
 - type: 'assign'
-  var: 'rumor'
-  expr: 'rumor.shuffled("TownHallS1_0")'
+  var: 'townHallPeople'
+  expr: 'townHallPeople.shuffled("TownHallS1_0")'
 # ../.source/ATimeofWar_Eng_v8.cs:13085
 - type: 'assign'
-  var: 'opt1'
-  expr: 'rumor[0]'
+  var: 'townHallPerson1'
+  expr: 'townHallPeople[0]'
 # ../.source/ATimeofWar_Eng_v8.cs:13086
 - type: 'assign'
-  var: 'opt2'
-  expr: 'rumor[1]'
+  var: 'townHallPerson2'
+  expr: 'townHallPeople[1]'
 # ../.source/ATimeofWar_Eng_v8.cs:13069
 - type: 'break'
   style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:13087
 - type: 'switch'
-  on: 'opt1'
+  on: 'townHallPerson1'
   cases:
   - match: 1
     nodes:
@@ -158,7 +158,7 @@ nodes:
   style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:13115
 - type: 'switch'
-  on: 'opt2'
+  on: 'townHallPerson2'
   cases:
   - match: 1
     nodes:

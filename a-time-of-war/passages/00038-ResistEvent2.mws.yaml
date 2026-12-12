@@ -18,7 +18,7 @@ nodes:
   layout: 'setup'
   # ../en-US.restext:28 | "Click to continue..."
   label: 'restext://Click_ToContinue'
-  target: '${warwinner == "restext://Title_Separatists" ? "MartialSepEvent" : "BarracksSimple2"}' # ./00070-MartialSepEvent.mws.yaml, ./00158-BarracksSimple2.mws.yaml
+  target: '${winningFaction == "restext://Faction_Separatists" ? "MartialSepEvent" : "BarracksSimple2"}' # ./00070-MartialSepEvent.mws.yaml, ./00158-BarracksSimple2.mws.yaml
   # ../en-US.restext:289 | "Close"
   okay: 'restext://UIButton_Close'
   snapshot: true
@@ -30,7 +30,7 @@ nodes:
   content:
   # ../.source/ATimeofWar_Eng_v8.cs:5310
   - type: 'let'
-    var: '_rnd_ResistEvent2_0'
+    var: '_rnd_voluntaryQuarteringVP'
     expr: 'rand_between(1, 4, "ResistEvent2_0")'
   # ../.source/ATimeofWar_Eng_v8.cs:5305
   - type: 'break'
@@ -40,4 +40,4 @@ nodes:
     # ../en-US.restext:566 | "**Award {_rnd_ResistEvent..."
     value: 'restext://ResistEvent2_003'
     lets:
-    - '_rnd_ResistEvent2_0'
+    - '_rnd_voluntaryQuarteringVP'

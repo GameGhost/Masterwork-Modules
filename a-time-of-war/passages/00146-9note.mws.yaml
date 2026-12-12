@@ -96,7 +96,7 @@ nodes:
   value: 'restext://_9note_014'
 # ../.source/ATimeofWar_Eng_v8.cs:15980
 - type: 'assign'
-  var: 'destroy'
+  var: 'destroyedBuildingPage'
   expr: 'rand_between(5, 6, "9note_0")'
 # ../.source/ATimeofWar_Eng_v8.cs:15978
 - type: 'break'
@@ -235,53 +235,53 @@ nodes:
   value: 'restext://_9note_035'
 # ../.source/ATimeofWar_Eng_v8.cs:16046
 - type: 'assign'
-  var: 'sabo'
+  var: 'sabotageTargets'
   expr: '[1, 2, 3]'
 # ../.source/ATimeofWar_Eng_v8.cs:16048
 - type: 'conditional'
   # ../en-US.restext:1280 | "destroyed"
-  if: 'bldg1 == "restext://_9note_037"'
+  if: 'sabotagedBuilding1 == "restext://_9note_037"'
   then:
   # ../.source/ATimeofWar_Eng_v8.cs:16050
   - type: 'assign'
-    var: 'sabo'
-    expr: 'sabo.except(1)'
+    var: 'sabotageTargets'
+    expr: 'sabotageTargets.except(1)'
 # ../.source/ATimeofWar_Eng_v8.cs:16053
 - type: 'conditional'
   # ../en-US.restext:1280 | "destroyed"
-  if: 'bldg2 == "restext://_9note_037"'
+  if: 'sabotagedBuilding2 == "restext://_9note_037"'
   then:
   # ../.source/ATimeofWar_Eng_v8.cs:16055
   - type: 'assign'
-    var: 'sabo'
-    expr: 'sabo.except(2)'
+    var: 'sabotageTargets'
+    expr: 'sabotageTargets.except(2)'
 # ../.source/ATimeofWar_Eng_v8.cs:16058
 - type: 'conditional'
   # ../en-US.restext:1280 | "destroyed"
-  if: 'bldg3 == "restext://_9note_037"'
+  if: 'sabotagedBuilding3 == "restext://_9note_037"'
   then:
   # ../.source/ATimeofWar_Eng_v8.cs:16060
   - type: 'assign'
-    var: 'sabo'
-    expr: 'sabo.except(3)'
+    var: 'sabotageTargets'
+    expr: 'sabotageTargets.except(3)'
 # ../.source/ATimeofWar_Eng_v8.cs:16063
 - type: 'assign'
-  var: 'sabo'
-  expr: 'sabo.shuffled("9note_1")'
+  var: 'sabotageTargets'
+  expr: 'sabotageTargets.shuffled("9note_1")'
 # ../.source/ATimeofWar_Eng_v8.cs:16065
 - type: 'assign'
-  var: 'sab1'
-  expr: 'sabo[0]'
+  var: 'sabotageTarget1'
+  expr: 'sabotageTargets[0]'
 # ../.source/ATimeofWar_Eng_v8.cs:16067
 - type: 'assign'
-  var: 'sab2'
-  expr: 'sabo[1]'
+  var: 'sabotageTarget2'
+  expr: 'sabotageTargets[1]'
 # ../.source/ATimeofWar_Eng_v8.cs:16044
 - type: 'break'
   style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:16070
 - type: 'conditional'
-  if: 'sab1 == 1'
+  if: 'sabotageTarget1 == 1'
   then:
   # ../.source/ATimeofWar_Eng_v8.cs:16073
   - type: 'link'
@@ -292,14 +292,14 @@ nodes:
     onclick:
     # ../.source/ATimeofWar_Eng_v8.cs:16113
     - type: 'assign'
-      var: 'bldg1'
+      var: 'sabotagedBuilding1'
       # ../en-US.restext:1280 | "destroyed"
       expr: '"restext://_9note_037"'
 # ../.source/ATimeofWar_Eng_v8.cs:16075
 - type: 'break'
 # ../.source/ATimeofWar_Eng_v8.cs:16076
 - type: 'conditional'
-  if: 'sab1 == 2'
+  if: 'sabotageTarget1 == 2'
   then:
   # ../.source/ATimeofWar_Eng_v8.cs:16079
   - type: 'link'
@@ -310,14 +310,14 @@ nodes:
     onclick:
     # ../.source/ATimeofWar_Eng_v8.cs:16120
     - type: 'assign'
-      var: 'bldg2'
+      var: 'sabotagedBuilding2'
       # ../en-US.restext:1280 | "destroyed"
       expr: '"restext://_9note_037"'
 # ../.source/ATimeofWar_Eng_v8.cs:16081
 - type: 'break'
 # ../.source/ATimeofWar_Eng_v8.cs:16082
 - type: 'conditional'
-  if: 'sab1 == 3'
+  if: 'sabotageTarget1 == 3'
   then:
   # ../.source/ATimeofWar_Eng_v8.cs:16085
   - type: 'link'
@@ -328,7 +328,7 @@ nodes:
     onclick:
     # ../.source/ATimeofWar_Eng_v8.cs:16127
     - type: 'assign'
-      var: 'bldg3'
+      var: 'sabotagedBuilding3'
       # ../en-US.restext:1280 | "destroyed"
       expr: '"restext://_9note_037"'
 # ../.source/ATimeofWar_Eng_v8.cs:16087
@@ -336,7 +336,7 @@ nodes:
   style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:16090
 - type: 'conditional'
-  if: 'sab2 == 1'
+  if: 'sabotageTarget2 == 1'
   then:
   # ../.source/ATimeofWar_Eng_v8.cs:16093
   - type: 'link'
@@ -347,14 +347,14 @@ nodes:
     onclick:
     # ../.source/ATimeofWar_Eng_v8.cs:16134
     - type: 'assign'
-      var: 'bldg1'
+      var: 'sabotagedBuilding1'
       # ../en-US.restext:1280 | "destroyed"
       expr: '"restext://_9note_037"'
 # ../.source/ATimeofWar_Eng_v8.cs:16095
 - type: 'break'
 # ../.source/ATimeofWar_Eng_v8.cs:16096
 - type: 'conditional'
-  if: 'sab2 == 2'
+  if: 'sabotageTarget2 == 2'
   then:
   # ../.source/ATimeofWar_Eng_v8.cs:16099
   - type: 'link'
@@ -365,14 +365,14 @@ nodes:
     onclick:
     # ../.source/ATimeofWar_Eng_v8.cs:16141
     - type: 'assign'
-      var: 'bldg2'
+      var: 'sabotagedBuilding2'
       # ../en-US.restext:1280 | "destroyed"
       expr: '"restext://_9note_037"'
 # ../.source/ATimeofWar_Eng_v8.cs:16101
 - type: 'break'
 # ../.source/ATimeofWar_Eng_v8.cs:16102
 - type: 'conditional'
-  if: 'sab2 == 3'
+  if: 'sabotageTarget2 == 3'
   then:
   # ../.source/ATimeofWar_Eng_v8.cs:16105
   - type: 'link'
@@ -383,6 +383,6 @@ nodes:
     onclick:
     # ../.source/ATimeofWar_Eng_v8.cs:16148
     - type: 'assign'
-      var: 'bldg3'
+      var: 'sabotagedBuilding3'
       # ../en-US.restext:1280 | "destroyed"
       expr: '"restext://_9note_037"'

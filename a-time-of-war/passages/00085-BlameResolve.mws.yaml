@@ -23,14 +23,14 @@ nodes:
 # ../.source/ATimeofWar_Eng_v8.cs:11021
 - type: 'conditional'
   conditions:
-  - if: 'buy == 1'
+  - if: 'flagPurchaseCount == 1'
     then:
     # ../.source/ATimeofWar_Eng_v8.cs:11026
     - type: 'popup'
       layout: 'setup'
       # ../en-US.restext:28 | "Click to continue..."
       label: 'restext://Click_ToContinue'
-      target: '${pl1 > pl2 && pl1 > pl3 && pl1 > pl4 && pl1 > pl5 ? "BlameOut1" : pl2 > pl1 && pl2 > pl3 && pl2 > pl4 && pl2 > pl5 ? "BlameOut1" : pl3 > pl1 && pl3 > pl2 && pl3 > pl4 && pl3 > pl5 ? "BlameOut1" : pl4 > pl1 && pl4 > pl2 && pl4 > pl3 && pl4 > pl5 ? "BlameOut1" : pl5 > pl1 && pl5 > pl2 && pl5 > pl3 && pl5 > pl4 ? "BlameOut1" : pl1 + pl2 + pl3 + pl4 + pl5 == 0 ? "TimeTravel3" : "BlameOut2"}' # ./00079-BlameOut1.mws.yaml, ./00018-TimeTravel3.mws.yaml, ./00080-BlameOut2.mws.yaml
+      target: '${blameVoteCountA > blameVoteCountB && blameVoteCountA > blameVoteCountC && blameVoteCountA > blameVoteCountD && blameVoteCountA > blameVoteCountE ? "BlameOut1" : blameVoteCountB > blameVoteCountA && blameVoteCountB > blameVoteCountC && blameVoteCountB > blameVoteCountD && blameVoteCountB > blameVoteCountE ? "BlameOut1" : blameVoteCountC > blameVoteCountA && blameVoteCountC > blameVoteCountB && blameVoteCountC > blameVoteCountD && blameVoteCountC > blameVoteCountE ? "BlameOut1" : blameVoteCountD > blameVoteCountA && blameVoteCountD > blameVoteCountB && blameVoteCountD > blameVoteCountC && blameVoteCountD > blameVoteCountE ? "BlameOut1" : blameVoteCountE > blameVoteCountA && blameVoteCountE > blameVoteCountB && blameVoteCountE > blameVoteCountC && blameVoteCountE > blameVoteCountD ? "BlameOut1" : blameVoteCountA + blameVoteCountB + blameVoteCountC + blameVoteCountD + blameVoteCountE == 0 ? "TimeTravel3" : "BlameOut2"}' # ./00079-BlameOut1.mws.yaml, ./00018-TimeTravel3.mws.yaml, ./00080-BlameOut2.mws.yaml
       # ../en-US.restext:289 | "Close"
       okay: 'restext://UIButton_Close'
       snapshot: true
@@ -43,66 +43,66 @@ nodes:
       # ../.source/ATimeofWar_Eng_v8.cs:11084
       - type: 'conditional'
         conditions:
-        - if: 'pl1 > pl2 && pl1 > pl3 && pl1 > pl4 && pl1 > pl5'
+        - if: 'blameVoteCountA > blameVoteCountB && blameVoteCountA > blameVoteCountC && blameVoteCountA > blameVoteCountD && blameVoteCountA > blameVoteCountE'
           then:
           # ../.source/ATimeofWar_Eng_v8.cs:11086
           - type: 'assign'
-            var: 'blame'
+            var: 'blamedPlayerName'
             expr: 'playerNameA'
           # ../.source/ATimeofWar_Eng_v8.cs:11087
           - type: 'assign'
-            var: 'late'
+            var: 'blameOutcome'
             expr: '1'
-        - if: 'pl2 > pl1 && pl2 > pl3 && pl2 > pl4 && pl2 > pl5'
+        - if: 'blameVoteCountB > blameVoteCountA && blameVoteCountB > blameVoteCountC && blameVoteCountB > blameVoteCountD && blameVoteCountB > blameVoteCountE'
           then:
           # ../.source/ATimeofWar_Eng_v8.cs:11093
           - type: 'assign'
-            var: 'blame'
+            var: 'blamedPlayerName'
             expr: 'playerNameB'
           # ../.source/ATimeofWar_Eng_v8.cs:11094
           - type: 'assign'
-            var: 'late'
+            var: 'blameOutcome'
             expr: '1'
-        - if: 'pl3 > pl1 && pl3 > pl2 && pl3 > pl4 && pl3 > pl5'
+        - if: 'blameVoteCountC > blameVoteCountA && blameVoteCountC > blameVoteCountB && blameVoteCountC > blameVoteCountD && blameVoteCountC > blameVoteCountE'
           then:
           # ../.source/ATimeofWar_Eng_v8.cs:11100
           - type: 'assign'
-            var: 'blame'
+            var: 'blamedPlayerName'
             expr: 'playerNameC'
           # ../.source/ATimeofWar_Eng_v8.cs:11101
           - type: 'assign'
-            var: 'late'
+            var: 'blameOutcome'
             expr: '1'
-        - if: 'pl4 > pl1 && pl4 > pl2 && pl4 > pl3 && pl4 > pl5'
+        - if: 'blameVoteCountD > blameVoteCountA && blameVoteCountD > blameVoteCountB && blameVoteCountD > blameVoteCountC && blameVoteCountD > blameVoteCountE'
           then:
           # ../.source/ATimeofWar_Eng_v8.cs:11107
           - type: 'assign'
-            var: 'blame'
+            var: 'blamedPlayerName'
             expr: 'playerNameD'
           # ../.source/ATimeofWar_Eng_v8.cs:11108
           - type: 'assign'
-            var: 'late'
+            var: 'blameOutcome'
             expr: '1'
-        - if: 'pl5 > pl1 && pl5 > pl2 && pl5 > pl3 && pl5 > pl4'
+        - if: 'blameVoteCountE > blameVoteCountA && blameVoteCountE > blameVoteCountB && blameVoteCountE > blameVoteCountC && blameVoteCountE > blameVoteCountD'
           then:
           # ../.source/ATimeofWar_Eng_v8.cs:11114
           - type: 'assign'
-            var: 'blame'
+            var: 'blamedPlayerName'
             expr: 'playerNameE'
           # ../.source/ATimeofWar_Eng_v8.cs:11115
           - type: 'assign'
-            var: 'late'
+            var: 'blameOutcome'
             expr: '1'
-        - if: 'pl1 + pl2 + pl3 + pl4 + pl5 == 0'
+        - if: 'blameVoteCountA + blameVoteCountB + blameVoteCountC + blameVoteCountD + blameVoteCountE == 0'
           then:
           # ../.source/ATimeofWar_Eng_v8.cs:11121
           - type: 'assign'
-            var: 'blame'
+            var: 'blamedPlayerName'
             # ../en-US.restext:16 | "none"
-            expr: '"restext://Choice_None"'
+            expr: '"restext://Player_None"'
           # ../.source/ATimeofWar_Eng_v8.cs:11122
           - type: 'assign'
-            var: 'late'
+            var: 'blameOutcome'
             expr: '2'
         else: []
       # ../.source/ATimeofWar_Eng_v8.cs:11138
@@ -111,14 +111,14 @@ nodes:
       - type: 'text'
         # ../en-US.restext:863 | "The player who chose to p..."
         value: 'restext://BlameResolve_003'
-  - if: 'buy > 1'
+  - if: 'flagPurchaseCount > 1'
     then:
     # ../.source/ATimeofWar_Eng_v8.cs:11033
     - type: 'popup'
       layout: 'setup'
       # ../en-US.restext:28 | "Click to continue..."
       label: 'restext://Click_ToContinue'
-      target: '${pl1 > pl2 && pl1 > pl3 && pl1 > pl4 && pl1 > pl5 ? "BlameOut1" : pl2 > pl1 && pl2 > pl3 && pl2 > pl4 && pl2 > pl5 ? "BlameOut1" : pl3 > pl1 && pl3 > pl2 && pl3 > pl4 && pl3 > pl5 ? "BlameOut1" : pl4 > pl1 && pl4 > pl2 && pl4 > pl3 && pl4 > pl5 ? "BlameOut1" : pl5 > pl1 && pl5 > pl2 && pl5 > pl3 && pl5 > pl4 ? "BlameOut1" : pl1 + pl2 + pl3 + pl4 + pl5 == 0 ? "TimeTravel3" : "BlameOut2"}' # ./00079-BlameOut1.mws.yaml, ./00018-TimeTravel3.mws.yaml, ./00080-BlameOut2.mws.yaml
+      target: '${blameVoteCountA > blameVoteCountB && blameVoteCountA > blameVoteCountC && blameVoteCountA > blameVoteCountD && blameVoteCountA > blameVoteCountE ? "BlameOut1" : blameVoteCountB > blameVoteCountA && blameVoteCountB > blameVoteCountC && blameVoteCountB > blameVoteCountD && blameVoteCountB > blameVoteCountE ? "BlameOut1" : blameVoteCountC > blameVoteCountA && blameVoteCountC > blameVoteCountB && blameVoteCountC > blameVoteCountD && blameVoteCountC > blameVoteCountE ? "BlameOut1" : blameVoteCountD > blameVoteCountA && blameVoteCountD > blameVoteCountB && blameVoteCountD > blameVoteCountC && blameVoteCountD > blameVoteCountE ? "BlameOut1" : blameVoteCountE > blameVoteCountA && blameVoteCountE > blameVoteCountB && blameVoteCountE > blameVoteCountC && blameVoteCountE > blameVoteCountD ? "BlameOut1" : blameVoteCountA + blameVoteCountB + blameVoteCountC + blameVoteCountD + blameVoteCountE == 0 ? "TimeTravel3" : "BlameOut2"}' # ./00079-BlameOut1.mws.yaml, ./00018-TimeTravel3.mws.yaml, ./00080-BlameOut2.mws.yaml
       # ../en-US.restext:289 | "Close"
       okay: 'restext://UIButton_Close'
       snapshot: true
@@ -131,66 +131,66 @@ nodes:
       # ../.source/ATimeofWar_Eng_v8.cs:11156
       - type: 'conditional'
         conditions:
-        - if: 'pl1 > pl2 && pl1 > pl3 && pl1 > pl4 && pl1 > pl5'
+        - if: 'blameVoteCountA > blameVoteCountB && blameVoteCountA > blameVoteCountC && blameVoteCountA > blameVoteCountD && blameVoteCountA > blameVoteCountE'
           then:
           # ../.source/ATimeofWar_Eng_v8.cs:11158
           - type: 'assign'
-            var: 'blame'
+            var: 'blamedPlayerName'
             expr: 'playerNameA'
           # ../.source/ATimeofWar_Eng_v8.cs:11159
           - type: 'assign'
-            var: 'late'
+            var: 'blameOutcome'
             expr: '1'
-        - if: 'pl2 > pl1 && pl2 > pl3 && pl2 > pl4 && pl2 > pl5'
+        - if: 'blameVoteCountB > blameVoteCountA && blameVoteCountB > blameVoteCountC && blameVoteCountB > blameVoteCountD && blameVoteCountB > blameVoteCountE'
           then:
           # ../.source/ATimeofWar_Eng_v8.cs:11165
           - type: 'assign'
-            var: 'blame'
+            var: 'blamedPlayerName'
             expr: 'playerNameB'
           # ../.source/ATimeofWar_Eng_v8.cs:11166
           - type: 'assign'
-            var: 'late'
+            var: 'blameOutcome'
             expr: '1'
-        - if: 'pl3 > pl1 && pl3 > pl2 && pl3 > pl4 && pl3 > pl5'
+        - if: 'blameVoteCountC > blameVoteCountA && blameVoteCountC > blameVoteCountB && blameVoteCountC > blameVoteCountD && blameVoteCountC > blameVoteCountE'
           then:
           # ../.source/ATimeofWar_Eng_v8.cs:11172
           - type: 'assign'
-            var: 'blame'
+            var: 'blamedPlayerName'
             expr: 'playerNameC'
           # ../.source/ATimeofWar_Eng_v8.cs:11173
           - type: 'assign'
-            var: 'late'
+            var: 'blameOutcome'
             expr: '1'
-        - if: 'pl4 > pl1 && pl4 > pl2 && pl4 > pl3 && pl4 > pl5'
+        - if: 'blameVoteCountD > blameVoteCountA && blameVoteCountD > blameVoteCountB && blameVoteCountD > blameVoteCountC && blameVoteCountD > blameVoteCountE'
           then:
           # ../.source/ATimeofWar_Eng_v8.cs:11179
           - type: 'assign'
-            var: 'blame'
+            var: 'blamedPlayerName'
             expr: 'playerNameD'
           # ../.source/ATimeofWar_Eng_v8.cs:11180
           - type: 'assign'
-            var: 'late'
+            var: 'blameOutcome'
             expr: '1'
-        - if: 'pl5 > pl1 && pl5 > pl2 && pl5 > pl3 && pl5 > pl4'
+        - if: 'blameVoteCountE > blameVoteCountA && blameVoteCountE > blameVoteCountB && blameVoteCountE > blameVoteCountC && blameVoteCountE > blameVoteCountD'
           then:
           # ../.source/ATimeofWar_Eng_v8.cs:11186
           - type: 'assign'
-            var: 'blame'
+            var: 'blamedPlayerName'
             expr: 'playerNameE'
           # ../.source/ATimeofWar_Eng_v8.cs:11187
           - type: 'assign'
-            var: 'late'
+            var: 'blameOutcome'
             expr: '1'
-        - if: 'pl1 + pl2 + pl3 + pl4 + pl5 == 0'
+        - if: 'blameVoteCountA + blameVoteCountB + blameVoteCountC + blameVoteCountD + blameVoteCountE == 0'
           then:
           # ../.source/ATimeofWar_Eng_v8.cs:11193
           - type: 'assign'
-            var: 'blame'
+            var: 'blamedPlayerName'
             # ../en-US.restext:16 | "none"
-            expr: '"restext://Choice_None"'
+            expr: '"restext://Player_None"'
           # ../.source/ATimeofWar_Eng_v8.cs:11194
           - type: 'assign'
-            var: 'late'
+            var: 'blameOutcome'
             expr: '2'
         else: []
       # ../.source/ATimeofWar_Eng_v8.cs:11210
@@ -203,15 +203,15 @@ nodes:
   # ../.source/ATimeofWar_Eng_v8.cs:11038
   - type: 'conditional'
     conditions:
-    - if: 'pl1 > pl2 && pl1 > pl3 && pl1 > pl4 && pl1 > pl5'
+    - if: 'blameVoteCountA > blameVoteCountB && blameVoteCountA > blameVoteCountC && blameVoteCountA > blameVoteCountD && blameVoteCountA > blameVoteCountE'
       then:
       # ../.source/ATimeofWar_Eng_v8.cs:11040
       - type: 'assign'
-        var: 'blame'
+        var: 'blamedPlayerName'
         expr: 'playerNameA'
       # ../.source/ATimeofWar_Eng_v8.cs:11041
       - type: 'assign'
-        var: 'late'
+        var: 'blameOutcome'
         expr: '1'
       # ../.source/ATimeofWar_Eng_v8.cs:11042
       - type: 'link'
@@ -219,15 +219,15 @@ nodes:
         label: 'restext://Click_ToContinue'
         target: 'BlameOut1' # ./00079-BlameOut1.mws.yaml
         snapshot: true
-    - if: 'pl2 > pl1 && pl2 > pl3 && pl2 > pl4 && pl2 > pl5'
+    - if: 'blameVoteCountB > blameVoteCountA && blameVoteCountB > blameVoteCountC && blameVoteCountB > blameVoteCountD && blameVoteCountB > blameVoteCountE'
       then:
       # ../.source/ATimeofWar_Eng_v8.cs:11046
       - type: 'assign'
-        var: 'blame'
+        var: 'blamedPlayerName'
         expr: 'playerNameB'
       # ../.source/ATimeofWar_Eng_v8.cs:11047
       - type: 'assign'
-        var: 'late'
+        var: 'blameOutcome'
         expr: '1'
       # ../.source/ATimeofWar_Eng_v8.cs:11048
       - type: 'link'
@@ -235,15 +235,15 @@ nodes:
         label: 'restext://Click_ToContinue'
         target: 'BlameOut1' # ./00079-BlameOut1.mws.yaml
         snapshot: true
-    - if: 'pl3 > pl1 && pl3 > pl2 && pl3 > pl4 && pl3 > pl5'
+    - if: 'blameVoteCountC > blameVoteCountA && blameVoteCountC > blameVoteCountB && blameVoteCountC > blameVoteCountD && blameVoteCountC > blameVoteCountE'
       then:
       # ../.source/ATimeofWar_Eng_v8.cs:11052
       - type: 'assign'
-        var: 'blame'
+        var: 'blamedPlayerName'
         expr: 'playerNameC'
       # ../.source/ATimeofWar_Eng_v8.cs:11053
       - type: 'assign'
-        var: 'late'
+        var: 'blameOutcome'
         expr: '1'
       # ../.source/ATimeofWar_Eng_v8.cs:11054
       - type: 'link'
@@ -251,15 +251,15 @@ nodes:
         label: 'restext://Click_ToContinue'
         target: 'BlameOut1' # ./00079-BlameOut1.mws.yaml
         snapshot: true
-    - if: 'pl4 > pl1 && pl4 > pl2 && pl4 > pl3 && pl4 > pl5'
+    - if: 'blameVoteCountD > blameVoteCountA && blameVoteCountD > blameVoteCountB && blameVoteCountD > blameVoteCountC && blameVoteCountD > blameVoteCountE'
       then:
       # ../.source/ATimeofWar_Eng_v8.cs:11058
       - type: 'assign'
-        var: 'blame'
+        var: 'blamedPlayerName'
         expr: 'playerNameD'
       # ../.source/ATimeofWar_Eng_v8.cs:11059
       - type: 'assign'
-        var: 'late'
+        var: 'blameOutcome'
         expr: '1'
       # ../.source/ATimeofWar_Eng_v8.cs:11060
       - type: 'link'
@@ -267,15 +267,15 @@ nodes:
         label: 'restext://Click_ToContinue'
         target: 'BlameOut1' # ./00079-BlameOut1.mws.yaml
         snapshot: true
-    - if: 'pl5 > pl1 && pl5 > pl2 && pl5 > pl3 && pl5 > pl4'
+    - if: 'blameVoteCountE > blameVoteCountA && blameVoteCountE > blameVoteCountB && blameVoteCountE > blameVoteCountC && blameVoteCountE > blameVoteCountD'
       then:
       # ../.source/ATimeofWar_Eng_v8.cs:11064
       - type: 'assign'
-        var: 'blame'
+        var: 'blamedPlayerName'
         expr: 'playerNameE'
       # ../.source/ATimeofWar_Eng_v8.cs:11065
       - type: 'assign'
-        var: 'late'
+        var: 'blameOutcome'
         expr: '1'
       # ../.source/ATimeofWar_Eng_v8.cs:11066
       - type: 'link'
@@ -283,16 +283,16 @@ nodes:
         label: 'restext://Click_ToContinue'
         target: 'BlameOut1' # ./00079-BlameOut1.mws.yaml
         snapshot: true
-    - if: 'pl1 + pl2 + pl3 + pl4 + pl5 == 0'
+    - if: 'blameVoteCountA + blameVoteCountB + blameVoteCountC + blameVoteCountD + blameVoteCountE == 0'
       then:
       # ../.source/ATimeofWar_Eng_v8.cs:11070
       - type: 'assign'
-        var: 'blame'
+        var: 'blamedPlayerName'
         # ../en-US.restext:16 | "none"
-        expr: '"restext://Choice_None"'
+        expr: '"restext://Player_None"'
       # ../.source/ATimeofWar_Eng_v8.cs:11071
       - type: 'assign'
-        var: 'late'
+        var: 'blameOutcome'
         expr: '2'
       # ../.source/ATimeofWar_Eng_v8.cs:11072
       - type: 'link'

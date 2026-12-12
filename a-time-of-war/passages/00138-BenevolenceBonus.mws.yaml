@@ -4,7 +4,7 @@ format: 'mws/0.6'
 passage_id: 'BenevolenceBonus'
 # ../en-US.restext:1154 | BenevolenceBonus_001 | "Benevolence Bonus"
 # ../en-US.restext:1155 | BenevolenceBonus_002 | "Iron Fist Bonus"
-title: '{benevolent == "good" ? "restext://BenevolenceBonus_001" : "restext://BenevolenceBonus_002"}'
+title: '{decreeBonusKind == "good" ? "restext://BenevolenceBonus_001" : "restext://BenevolenceBonus_002"}'
 layout: 'narration'
 nodes:
 # ../.source/ATimeofWar_Eng_v8.cs:15211
@@ -13,7 +13,7 @@ nodes:
   value: 'restext://BenevolenceBonus_003'
 # ../.source/ATimeofWar_Eng_v8.cs:15212
 - type: 'conditional'
-  if: 'benevolent == "good"'
+  if: 'decreeBonusKind == "good"'
   then:
   # ../.source/ATimeofWar_Eng_v8.cs:15216
   - type: 'text'
@@ -33,19 +33,19 @@ nodes:
   style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:15234
 - type: 'switch'
-  on: 'benevolent'
+  on: 'decreeBonusKind'
   cases:
   - match: 'good'
     nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:15236
     - type: 'text'
-      # ../en-US.restext:1160 | "{playerNameA} : {plareigng} Ben..."
+      # ../en-US.restext:1160 | "{playerNameA} : {benevolentDecreeCountA} Ben..."
       value: 'restext://BenevolenceBonus_007'
     # ../.source/ATimeofWar_Eng_v8.cs:15240
     - type: 'break'
     # ../.source/ATimeofWar_Eng_v8.cs:15241
     - type: 'text'
-      # ../en-US.restext:1161 | "{playerNameB} : {plbreigng} Ben..."
+      # ../en-US.restext:1161 | "{playerNameB} : {benevolentDecreeCountB} Ben..."
       value: 'restext://BenevolenceBonus_008'
     # ../.source/ATimeofWar_Eng_v8.cs:15245
     - type: 'break'
@@ -55,7 +55,7 @@ nodes:
       then:
       # ../.source/ATimeofWar_Eng_v8.cs:15248
       - type: 'text'
-        # ../en-US.restext:1162 | "{playerNameC} : {plcreigng} Ben..."
+        # ../en-US.restext:1162 | "{playerNameC} : {benevolentDecreeCountC} Ben..."
         value: 'restext://BenevolenceBonus_009'
       # ../.source/ATimeofWar_Eng_v8.cs:15252
       - type: 'break'
@@ -65,7 +65,7 @@ nodes:
       then:
       # ../.source/ATimeofWar_Eng_v8.cs:15256
       - type: 'text'
-        # ../en-US.restext:1163 | "{playerNameD} : {pldreigng} Ben..."
+        # ../en-US.restext:1163 | "{playerNameD} : {benevolentDecreeCountD} Ben..."
         value: 'restext://BenevolenceBonus_010'
       # ../.source/ATimeofWar_Eng_v8.cs:15260
       - type: 'break'
@@ -75,7 +75,7 @@ nodes:
       then:
       # ../.source/ATimeofWar_Eng_v8.cs:15264
       - type: 'text'
-        # ../en-US.restext:1164 | "{playerNameE} : {plereigng} Ben..."
+        # ../en-US.restext:1164 | "{playerNameE} : {benevolentDecreeCountE} Ben..."
         value: 'restext://BenevolenceBonus_011'
       # ../.source/ATimeofWar_Eng_v8.cs:15268
       - type: 'break'
@@ -83,13 +83,13 @@ nodes:
     nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:15273
     - type: 'text'
-      # ../en-US.restext:1165 | "{playerNameA} : {plareigne} Iro..."
+      # ../en-US.restext:1165 | "{playerNameA} : {ironFistDecreeCountA} Iro..."
       value: 'restext://BenevolenceBonus_012'
     # ../.source/ATimeofWar_Eng_v8.cs:15277
     - type: 'break'
     # ../.source/ATimeofWar_Eng_v8.cs:15278
     - type: 'text'
-      # ../en-US.restext:1166 | "{playerNameB} : {plbreigne} Iro..."
+      # ../en-US.restext:1166 | "{playerNameB} : {ironFistDecreeCountB} Iro..."
       value: 'restext://BenevolenceBonus_013'
     # ../.source/ATimeofWar_Eng_v8.cs:15282
     - type: 'break'
@@ -99,7 +99,7 @@ nodes:
       then:
       # ../.source/ATimeofWar_Eng_v8.cs:15285
       - type: 'text'
-        # ../en-US.restext:1167 | "{playerNameC} : {plcreigne} Iro..."
+        # ../en-US.restext:1167 | "{playerNameC} : {ironFistDecreeCountC} Iro..."
         value: 'restext://BenevolenceBonus_014'
       # ../.source/ATimeofWar_Eng_v8.cs:15289
       - type: 'break'
@@ -109,7 +109,7 @@ nodes:
       then:
       # ../.source/ATimeofWar_Eng_v8.cs:15293
       - type: 'text'
-        # ../en-US.restext:1168 | "{playerNameD} : {pldreigne} Iro..."
+        # ../en-US.restext:1168 | "{playerNameD} : {ironFistDecreeCountD} Iro..."
         value: 'restext://BenevolenceBonus_015'
       # ../.source/ATimeofWar_Eng_v8.cs:15297
       - type: 'break'
@@ -119,7 +119,7 @@ nodes:
       then:
       # ../.source/ATimeofWar_Eng_v8.cs:15301
       - type: 'text'
-        # ../en-US.restext:1169 | "{playerNameE} : {plereigne} Iro..."
+        # ../en-US.restext:1169 | "{playerNameE} : {ironFistDecreeCountE} Iro..."
         value: 'restext://BenevolenceBonus_016'
       # ../.source/ATimeofWar_Eng_v8.cs:15305
       - type: 'break'
@@ -143,5 +143,5 @@ nodes:
   content:
   # ../.source/ATimeofWar_Eng_v8.cs:15330
   - type: 'text'
-    # ../en-US.restext:1171 | "{mostben} gains {decbon}VP."
+    # ../en-US.restext:1171 | "{decreeBonusWinnerName} gains {decreeBonusVP}VP."
     value: 'restext://BenevolenceBonus_018'

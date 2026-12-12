@@ -16,7 +16,7 @@ nodes:
   expr: '16'
 # ../.source/ATimeofWar_Eng_v8.cs:5661
 - type: 'conditional'
-  if: '!gen3pg'
+  if: '!generationThreeSetupShown'
   then:
   # ../.source/ATimeofWar_Eng_v8.cs:5665
   - type: 'popup'
@@ -46,7 +46,7 @@ nodes:
 # ../.source/ATimeofWar_Eng_v8.cs:5688
 - type: 'conditional'
   conditions:
-  - if: '!reignsep'
+  - if: '!crackedDownOnDemonstrations'
     then:
     # ../.source/ATimeofWar_Eng_v8.cs:5692
     - type: 'section'
@@ -58,7 +58,7 @@ nodes:
       - type: 'text'
         # ../en-US.restext:86 | "If a player does **NOT** ..."
         value: 'restext://Directive_NoMonarchistFlag_OnceAction'
-  - if: 'reignsep == "yes"'
+  - if: 'crackedDownOnDemonstrations == "yes"'
     then:
     # ../.source/ATimeofWar_Eng_v8.cs:5725
     - type: 'section'
@@ -130,7 +130,7 @@ nodes:
     value: 'restext://Directive_OverlapsExceedsCrownToken_Fragment'
   # ../.source/ATimeofWar_Eng_v8.cs:5840
   - type: 'conditional'
-    if: 'onestcrown == 0'
+    if: 'firstCrownConsequenceApplied == 0'
     then:
     # ../.source/ATimeofWar_Eng_v8.cs:5842
     - type: 'link'
@@ -150,7 +150,7 @@ nodes:
   style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:5851
 - type: 'conditional'
-  if: 'onestcrown == 1'
+  if: 'firstCrownConsequenceApplied == 1'
   then:
   # ../.source/ATimeofWar_Eng_v8.cs:5856
   - type: 'section'
@@ -167,7 +167,7 @@ nodes:
     style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:5879
 - type: 'switch'
-  on: 'weaponrew'
+  on: 'weaponReward'
   cases:
   - match: 'money'
     nodes:
@@ -210,7 +210,7 @@ nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:5933
     - type: 'let'
       var: 'psn'
-      expr: 'crazy == 0 ? ("CoWEvent") : ("Stickfun")'
+      expr: 'oldManVisitCount == 0 ? ("CoWEvent") : ("Stickfun")'
     # ../.source/ATimeofWar_Eng_v8.cs:5934
     - type: 'assign'
       var: '_ProgressRound'

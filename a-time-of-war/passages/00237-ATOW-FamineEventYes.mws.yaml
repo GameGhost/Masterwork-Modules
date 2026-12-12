@@ -8,7 +8,7 @@ layout: 'narration'
 nodes:
 # ../.source/ATimeofWar_Eng_v8.cs:23830
 - type: 'conditional'
-  if: '!newmeat_submitted'
+  if: '!newMeatName_submitted'
   then:
   - type: 'popup'
     layout: 'prompt'
@@ -18,12 +18,12 @@ nodes:
       value: 'restext://ATOW_FamineEventYes_002'
     - type: 'input'
       label: ''
-      var: 'newmeat'
+      var: 'newMeatName'
     # ../en-US.restext:291 | "Continue"
     okay: 'restext://UIButton_Continue'
     onclose:
     - type: 'assign'
-      var: 'newmeat_submitted'
+      var: 'newMeatName_submitted'
       expr: 'true'
     snapshot: true
     target: 'ATOW-FamineEventYes' # ./00237-ATOW-FamineEventYes.mws.yaml
@@ -51,8 +51,8 @@ nodes:
   content:
   # ../.source/ATimeofWar_Eng_v8.cs:23885
   - type: 'assign'
-    var: 'peacecount'
-    expr: 'peacecount + 1'
+    var: 'peaceEventYesCount'
+    expr: 'peaceEventYesCount + 1'
   # ../.source/ATimeofWar_Eng_v8.cs:23894
   - type: 'break'
   # ../.source/ATimeofWar_Eng_v8.cs:23895

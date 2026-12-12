@@ -9,45 +9,45 @@ nodes:
 # ../.source/ATimeofWar_Eng_v8.cs:18659
 - type: 'conditional'
   # ../en-US.restext:270 | "Outpost"
-  if: 'teaopt == "restext://Title_Outpost"'
+  if: 'afternoonTeaTarget == "restext://Building_Outpost"'
   then:
   # ../.source/ATimeofWar_Eng_v8.cs:18661
   - type: 'assign'
-    var: 'wardestroy'
+    var: 'destroyedBuildingCount'
     expr: '2'
   # ../.source/ATimeofWar_Eng_v8.cs:18662 always used page 8. Page 7 is the Outpost's page when the
   # Laborer's Union went earlier, as in ATOWSabotageIntro2Sep.
   - type: 'assign'
-    var: 'sabpage'
+    var: 'sabotagePage'
     # ../en-US.restext:1428 | "Laborer's Union"
-    expr: 'bldg1 == "restext://ATOWSabotage1_006" ? 7 : 8'
+    expr: 'sabotagedBuilding1 == "restext://Building_LaborersUnion" ? 7 : 8'
   # Not in the source: record the destroyed Outpost, as ATOWSabotageIntro2Sep does.
   - type: 'assign'
-    var: 'bldg2'
+    var: 'sabotagedBuilding2'
     # ../en-US.restext:270 | "Outpost"
-    expr: '"restext://Title_Outpost"'
+    expr: '"restext://Building_Outpost"'
   else:
   # ../.source/ATimeofWar_Eng_v8.cs:18666
   - type: 'assign'
-    var: 'wardestroy'
+    var: 'destroyedBuildingCount'
     expr: '1'
   # ../.source/ATimeofWar_Eng_v8.cs:18667
   - type: 'assign'
-    var: 'sabpage'
+    var: 'sabotagePage'
     expr: '5'
   # Not in the source: record the destroyed Barracks, so the Late hub and BarracksSimple3 stop
   # treating it as standing.
   - type: 'assign'
-    var: 'bldg1'
+    var: 'sabotagedBuilding1'
     # ../en-US.restext:249 | "Barracks"
-    expr: '"restext://Title_Barracks"'
+    expr: '"restext://Building_Barracks"'
 # Not in the source: like the other sabotage confirmations, have the Late setup name the page.
 - type: 'assign'
-  var: 'warpage2'
+  var: 'secondBuildingDestroyed'
   expr: '1'
 # ../.source/ATimeofWar_Eng_v8.cs:18670
 - type: 'text'
-  # ../en-US.restext:1511 | "The {teaopt} was no match..."
+  # ../en-US.restext:1511 | "The {afternoonTeaTarget} was no match..."
   value: 'restext://AfternoonTeaResolutionYAY_002'
 # ../.source/ATimeofWar_Eng_v8.cs:18677
 - type: 'break'
@@ -55,7 +55,7 @@ nodes:
 # ../.source/ATimeofWar_Eng_v8.cs:18679
 - type: 'conditional'
   # ../en-US.restext:249 | "Barracks"
-  if: 'teaopt == "restext://Title_Barracks"'
+  if: 'afternoonTeaTarget == "restext://Building_Barracks"'
   then:
   # ../.source/ATimeofWar_Eng_v8.cs:18681
   - type: 'text'

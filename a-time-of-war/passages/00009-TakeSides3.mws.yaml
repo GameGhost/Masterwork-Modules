@@ -16,7 +16,7 @@ nodes:
   expr: '3'
 # ../.source/ATimeofWar_Eng_v8.cs:2067
 - type: 'conditional'
-  if: 'barracks == "yes"'
+  if: 'barracksBuilt == "yes"'
   then:
   # ../.source/ATimeofWar_Eng_v8.cs:2071
   - type: 'popup'
@@ -42,7 +42,7 @@ nodes:
       value: 'restext://TakeSides3_004'
   # ../.source/ATimeofWar_Eng_v8.cs:2098
   - type: 'conditional'
-    if: 'barracksact == "mean"'
+    if: 'barracksMood == "mean"'
     then:
     # ../.source/ATimeofWar_Eng_v8.cs:2102
     - type: 'section'
@@ -96,7 +96,7 @@ nodes:
   style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:2172
 - type: 'switch'
-  on: 'gunsbonus'
+  on: 'competitiveBonus'
   cases:
   - match: 1
     nodes:
@@ -156,7 +156,7 @@ nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:2245
     - type: 'let'
       var: 'pass'
-      expr: 'barracks != "yes" ? (gunsbonus == 0 ? (war == 1 ? ("Warwarn") : ("TowardsWar")) : ("SeedGUNS")) : ("TSBarracksPenalty")'
+      expr: 'barracksBuilt != "yes" ? (competitiveBonus == 0 ? (generationTwoPath == 1 ? ("Warwarn") : ("TowardsWar")) : ("SeedGUNS")) : ("TSBarracksPenalty")'
     # ../.source/ATimeofWar_Eng_v8.cs:2246
     - type: 'conditional'
       if: 'pass == "Warwarn"'
@@ -174,13 +174,13 @@ nodes:
           nodes:
           # ../.source/ATimeofWar_Eng_v8.cs:2250
           - type: 'assign'
-            var: 'war'
+            var: 'generationTwoPath'
             expr: '1'
         - match: 'destruction'
           nodes:
           # ../.source/ATimeofWar_Eng_v8.cs:2254
           - type: 'assign'
-            var: 'war'
+            var: 'generationTwoPath'
             expr: '2'
     # ../.source/ATimeofWar_Eng_v8.cs:2257
     - type: 'assign'

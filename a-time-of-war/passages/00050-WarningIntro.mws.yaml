@@ -68,7 +68,7 @@ nodes:
   value: ' '
 # ../.source/ATimeofWar_Eng_v8.cs:6660
 - type: 'assign'
-  var: 'total'
+  var: 'timeShiftLimit'
   expr: 'rand_between(6, 10, "WarningIntro_0")'
 # ../.source/ATimeofWar_Eng_v8.cs:6661
 - type: 'switch'
@@ -78,27 +78,27 @@ nodes:
     nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:6663
     - type: 'assign'
-      var: 'total'
-      expr: 'total - 1'
+      var: 'timeShiftLimit'
+      expr: 'timeShiftLimit - 1'
   - match: 3
     nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:6667
     - type: 'assign'
-      var: 'total'
-      expr: 'total - 2'
+      var: 'timeShiftLimit'
+      expr: 'timeShiftLimit - 2'
   - match: 2
     nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:6671
     - type: 'assign'
-      var: 'total'
-      expr: 'total - 3'
+      var: 'timeShiftLimit'
+      expr: 'timeShiftLimit - 3'
 # ../.source/ATimeofWar_Eng_v8.cs:6673
 - type: 'assign'
-  var: 'search'
+  var: 'timeShiftCount'
   expr: '0'
 # ../.source/ATimeofWar_Eng_v8.cs:6674
 - type: 'assign'
-  var: 'stasis'
+  var: 'timeShiftsStopped'
   expr: '"no"'
 # ../.source/ATimeofWar_Eng_v8.cs:6675
 - type: 'assign'
@@ -106,28 +106,28 @@ nodes:
   expr: '"ATOW-End4"' # ./00254-ATOW-End4.mws.yaml
 # ../.source/ATimeofWar_Eng_v8.cs:6676
 - type: 'assign'
-  var: 'master'
+  var: 'greatGrandfathersMasterworkCompleted'
   expr: '0'
 # ../.source/ATimeofWar_Eng_v8.cs:6659
 - type: 'break'
 # ../.source/ATimeofWar_Eng_v8.cs:6677
 - type: 'conditional'
-  if: 'crazy >= 1'
+  if: 'oldManVisitCount >= 1'
   then:
   # ../.source/ATimeofWar_Eng_v8.cs:6680
   - type: 'link'
     # ../en-US.restext:28 | "Click to continue..."
     label: 'restext://Click_ToContinue'
-    target: '${WarningIntronextPsg}'
+    target: '${WarningIntro_next}'
     snapshot: true
     onclick:
     # ../.source/ATimeofWar_Eng_v8.cs:6696
     - type: 'conditional'
-      if: 'WarningIntronextPsg == "" || WarningIntronextPsg == 0'
+      if: 'WarningIntro_next == "" || WarningIntro_next == 0'
       then:
       # ../.source/ATimeofWar_Eng_v8.cs:6698
       - type: 'assign'
-        var: 'WarningIntronextPsg'
+        var: 'WarningIntro_next'
         expr: '["CostStick", "CostStick2"].shuffled("WarningIntro_1")[0]'
   else:
   # ../.source/ATimeofWar_Eng_v8.cs:6684

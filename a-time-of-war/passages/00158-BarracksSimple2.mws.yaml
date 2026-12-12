@@ -8,17 +8,17 @@ layout: 'narration'
 nodes:
 # ../.source/ATimeofWar_Eng_v8.cs:17379
 - type: 'assign'
-  var: 'barrackpen'
+  var: 'barracksPenalty'
   expr: 'rand_between(1, 5, "BarracksSimple2_0")'
 # ../.source/ATimeofWar_Eng_v8.cs:17380
 - type: 'conditional'
   conditions:
-  - if: 'bldg1 == "restext://ATOWSabotage1_006"'
+  - if: 'sabotagedBuilding1 == "restext://Building_LaborersUnion"'
     then:
     # ../.source/ATimeofWar_Eng_v8.cs:17382
     - type: 'conditional'
       # ../en-US.restext:285 | "Unified Monarchists"
-      if: 'warwinner == "restext://Title_UnifiedMonarchists"'
+      if: 'winningFaction == "restext://Faction_UnifiedMonarchists"'
       then:
       # ../.source/ATimeofWar_Eng_v8.cs:17389
       - type: 'text'
@@ -48,20 +48,20 @@ nodes:
           value: 'restext://Directive_DidNotPlaceOnBarracks_Fragment'
         # ../.source/ATimeofWar_Eng_v8.cs:17440
         - type: 'switch'
-          on: 'barrackpen'
+          on: 'barracksPenalty'
           cases:
           - match: 1
             nodes:
             # ../.source/ATimeofWar_Eng_v8.cs:17445
             - type: 'let'
-              var: '_rnd_BarracksSimple2_0'
+              var: '_rnd_barracksCreepyGain2'
               expr: 'rand_between(1, 2, "BarracksSimple2_1")'
             # ../.source/ATimeofWar_Eng_v8.cs:17442
             - type: 'text'
               # ../en-US.restext:1415 | "gains **{_rnd_BarracksSim..."
               value: 'restext://BarracksSimple2_001'
               lets:
-              - '_rnd_BarracksSimple2_0'
+              - '_rnd_barracksCreepyGain2'
           - match: 2
             nodes:
             # ../.source/ATimeofWar_Eng_v8.cs:17452
@@ -72,14 +72,14 @@ nodes:
             nodes:
             # ../.source/ATimeofWar_Eng_v8.cs:17468
             - type: 'let'
-              var: '_rnd_BarracksSimple2_1'
+              var: '_rnd_barracksVPLoss2'
               expr: 'rand_between(2, 3, "BarracksSimple2_2")'
             # ../.source/ATimeofWar_Eng_v8.cs:17463
             - type: 'text'
               # ../en-US.restext:1416 | "**must** immediately lose..."
               value: 'restext://BarracksSimple2_002'
               lets:
-              - '_rnd_BarracksSimple2_1'
+              - '_rnd_barracksVPLoss2'
           - match: 4
             nodes:
             # ../.source/ATimeofWar_Eng_v8.cs:17477
@@ -95,12 +95,12 @@ nodes:
       # ../.source/ATimeofWar_Eng_v8.cs:17397
       - type: 'goto'
         target: 'Sabotage1Now' # ./00213-Sabotage1Now.mws.yaml
-  - if: '!bldg1'
+  - if: '!sabotagedBuilding1'
     then:
     # ../.source/ATimeofWar_Eng_v8.cs:17402
     - type: 'conditional'
       # ../en-US.restext:285 | "Unified Monarchists"
-      if: 'warwinner == "restext://Title_UnifiedMonarchists"'
+      if: 'winningFaction == "restext://Faction_UnifiedMonarchists"'
       then:
       # ../.source/ATimeofWar_Eng_v8.cs:17409
       - type: 'text'
@@ -130,20 +130,20 @@ nodes:
           value: 'restext://Directive_DidNotPlaceOnBarracks_Fragment'
         # ../.source/ATimeofWar_Eng_v8.cs:17515
         - type: 'switch'
-          on: 'barrackpen'
+          on: 'barracksPenalty'
           cases:
           - match: 1
             nodes:
             # ../.source/ATimeofWar_Eng_v8.cs:17520
             - type: 'let'
-              var: '_rnd_BarracksSimple2_0'
+              var: '_rnd_barracksCreepyGain2'
               expr: 'rand_between(1, 2, "BarracksSimple2_3")'
             # ../.source/ATimeofWar_Eng_v8.cs:17517
             - type: 'text'
               # ../en-US.restext:1415 | "gains **{_rnd_BarracksSim..."
               value: 'restext://BarracksSimple2_001'
               lets:
-              - '_rnd_BarracksSimple2_0'
+              - '_rnd_barracksCreepyGain2'
           - match: 2
             nodes:
             # ../.source/ATimeofWar_Eng_v8.cs:17527
@@ -154,14 +154,14 @@ nodes:
             nodes:
             # ../.source/ATimeofWar_Eng_v8.cs:17543
             - type: 'let'
-              var: '_rnd_BarracksSimple2_1'
+              var: '_rnd_barracksVPLoss2'
               expr: 'rand_between(2, 3, "BarracksSimple2_4")'
             # ../.source/ATimeofWar_Eng_v8.cs:17538
             - type: 'text'
               # ../en-US.restext:1416 | "**must** immediately lose..."
               value: 'restext://BarracksSimple2_002'
               lets:
-              - '_rnd_BarracksSimple2_1'
+              - '_rnd_barracksVPLoss2'
           - match: 4
             nodes:
             # ../.source/ATimeofWar_Eng_v8.cs:17552

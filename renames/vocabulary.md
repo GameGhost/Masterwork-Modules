@@ -99,6 +99,7 @@ titles and headings. Add a noun when a batch names one that isn't here.
 | cousins | `Cousins` | ATOW |
 | Creature | `Creature` | FotU |
 | Creepy | `Creepy` | shared |
+| crest | `Crest` | none (batch 03) |
 | crown | `Crown` | ATOW |
 | Crown token | `CrownToken` | ATOW |
 | Curious Supply Room | `CuriousSupplyRoom` | CoD |
@@ -226,6 +227,7 @@ titles and headings. Add a noun when a batch names one that isn't here.
 | Manticore | `Manticore` | CoD |
 | Marker | `Marker` | ATOW |
 | Market token | `MarketToken` | FotU |
+| Martial Law | `MartialLaw` | none (batch 03) |
 | Master's Study | `MastersStudy` | CoD |
 | Masterful | `Masterful` | CoD |
 | Masterwork | `Masterwork` | shared |
@@ -238,6 +240,7 @@ titles and headings. Add a noun when a batch names one that isn't here.
 | Menagerie | `Menagerie` | FotU |
 | Messenger | `Messenger` | ATOW |
 | Middle Years | `MiddleYears` | shared |
+| Monarch Reign | `MonarchReign` | none (batch 03) |
 | Monarchists | `Monarchists` | shared |
 | Monarchy | `Monarchy` | ATOW |
 | Monetary VOTE | `MonetaryVOTE` | FotU |
@@ -344,6 +347,7 @@ titles and headings. Add a noun when a batch names one that isn't here.
 | Superpower | `Superpower` | CoD |
 | supply | `Supply` | ATOW, CoD, FotU |
 | Suspicion | `Suspicion` | shared |
+| Suspicion Marker | `SuspicionMarker` | none (batch 03) |
 | Suspicious Barn | `SuspiciousBarn` | ATOW |
 | Suspicious Building tile | `SuspiciousBuildingTile` | CoD |
 | Suspicious location | `SuspiciousLocation` | CoD |
@@ -368,6 +372,7 @@ titles and headings. Add a noun when a batch names one that isn't here.
 | Time Machine | `TimeMachine` | ATOW |
 | Time Machine Repairs | `TimeMachineRepairs` | ATOW |
 | Time Paradox | `TimeParadox` | ATOW |
+| Time Shift | `TimeShift` | none (batch 03) |
 | Time Travelers | `TimeTravelers` | ATOW |
 | timeline | `Timeline` | ATOW |
 | token | `Token` | shared |
@@ -404,6 +409,7 @@ titles and headings. Add a noun when a batch names one that isn't here.
 | witch | `Witch` | FotU |
 | Witch's Hex token | `WitchsHexToken` | FotU |
 | wooden figure | `WoodenFigure` | ATOW |
+| World Conquest | `WorldConquest` | none (batch 03) |
 | YAY / NAY | `YAY` | shared |
 | Yellow Fever | `YellowFever` | CoD |
 | Yellow Fever Inoculation | `YellowFeverInoculation` | CoD |
@@ -441,3 +447,18 @@ row names the batch that made it.
 | A scenario's title, as a string, is `Scenario_` and the title. | `Scenario_TheCostOfDisease` | | 02 |
 | Where copies of a passage in different modules give one key different roles, it takes the role that keeps one run valid in every copy. | `Scoring_Directive_04`: a rule in Cost of Disease, the Masterwork's name heading the rule in the other two | A key is renamed the same way in every module. | 02 |
 | Keys of the deprecated Cradle onboarding and title passages keep their names: `Start2`, `TITLE_SCREEN`, `StoryBook`, `PlayerNameIntro`, `NameEntryA` to `NameEntryE`, `NameEntryTownConfirm`. A scenario's batch skips its other passages of that flow too. | `Start2_003`, `TITLE_SCREEN_002` | The template's setup passages replaced them and nothing live reaches them. The module logic review (Masterwork-Modules#35) removes them, and a key there can mean different strings in different scenarios, which one rename can't name. | 02 |
+| A variable that holds a player's name ends in `Name`. | `blamedPlayerName` (was `blame`), `saboteurName`, `statuePlayerName` | Extends batch 01's `playerName` and `winnerName`: `blame` or `heat` alone doesn't say the value is a name. | 03 |
+| A flag that lets a hub skip its setup popup when play returns to it is the hub and `SetupShown`. A family of hubs takes the year's digit last. | `timeTravelEarlySetupShown` (was `pg13`), `generationThreeSetupShown` (was `gen3pg`), `worldConquestSetupShown1` (was `pea1`) | | 03 |
+| A flag that guards a passage's one-time start effects is what starts and `Started`, not the passage ID. | `martialLawStarted` (was `Martial1`), `monarchReignStarted` | | 03 |
+| A number an outcome is compared against ends in `Threshold`, or `Limit` when it caps a count. | `resistanceVictoryThreshold`, `paradoxTokenThreshold`, `timeShiftLimit`, `weaponTokenLimit` | | 03 |
+| An amount of VP ends in `VP`, capitalized as in keys. | `decreeBonusVP`, `_rnd_storybookTokenVP`, `_rnd_barracksVPLoss1` | | 03 |
+| A flag that a place or person was visited names who was visited. | `guardVisited` (was `rumor1`), `mayorsAssistantVisited` (was `rumor6`) | | 03 |
+| The war's two sides are `winningFaction` and `losingFaction`, whose values are `Faction_` keys; what belongs to a side follows its name. | `winningFactionCrest` (was `crest`), `losingFactionCrestSpace` (was `accolade`) | | 03 |
+| A logic value that variables of different nouns share is named for what they have in common; one that a single variable holds is named for that variable's noun. | `Player_None` (blamedPlayerName, sabotagedPlayerName), `DuelWinner_Tied`, `TimeMachineRepairCount_Zero` | | 03 |
+| A let that a passage draws into twice is named for the draw a translator sees in a restext value. | `_rnd_timeShiftVP` (`TimeWarp_008`), `_rnd_sabotageDamage` | A module has one name, so the two draws can't be told apart. | 03 |
+| Lets of the same pool in different passages are told apart by what differs between the passages. | `_rnd_unfinishedPageMiddle`, `_rnd_unfinishedPageLate` | Lets and variables share one name space per module, so two lets can't both become `_rnd_unfinishedPage`. | 03 |
+| A generated let that doesn't draw anything still keeps its `_rnd_` prefix. | `_rnd_townHallEventPlayerName` | The tools rely on the prefix. | 03 |
+| A declared variable nothing uses is named after its family and marked `# ?` in the map. | `advisorEventSeen9` to `advisorEventSeen16`, `decreeCountA` | The module logic review (Masterwork-Modules#35) decides whether to remove it. | 03 |
+| A string a random draw assigns to a session variable is a random pool member, left to the key batch, like a `_rnd_` let's. | `AdvancedWeaponryIntro_006` (`separatistBarracksIncentive1`), `ReignHUB_001` (`choiceEffectText1`) | Batch 01's rule: any random draw uses the pool shape. | 03 |
+| `round` keeps its name in every module. | | It says what it holds. | 03 |
+| A variable whose name is also a let that a popup binds to a layout property is renamed by hand, beside the map. | `regalTitle` (was `title`), `regalTitle_submitted` | A module has one name space, so a map entry would rename the lets too and empty the layout's property. | 03 |

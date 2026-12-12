@@ -10,14 +10,14 @@ passage_id: 'ParadoxTimeRandom'
 # ../en-US.restext:1332 | ParadoxTimeRandom_006 | "A Return to Suspicion"
 # ../en-US.restext:1333 | ParadoxTimeRandom_007 | "Targeted"
 # ../en-US.restext:1334 | ParadoxTimeRandom_008 | "Utter Catastrophe"
-title: '{timemistake == 1 ? "restext://ParadoxTimeRandom_001" : timemistake == 2 ? "restext://ParadoxTimeRandom_002" : timemistake == 3 ? "restext://ParadoxTimeRandom_003" : timemistake == 4 ? "restext://ParadoxTimeRandom_004" : timemistake == 5 ? "restext://ParadoxTimeRandom_005" : timemistake == 6 ? "restext://ParadoxTimeRandom_006" : timemistake == 7 ? "restext://ParadoxTimeRandom_007" : timemistake == 8 ? "restext://ParadoxTimeRandom_008" : ""}'
+title: '{paradoxOutcome == 1 ? "restext://ParadoxTimeRandom_001" : paradoxOutcome == 2 ? "restext://ParadoxTimeRandom_002" : paradoxOutcome == 3 ? "restext://ParadoxTimeRandom_003" : paradoxOutcome == 4 ? "restext://ParadoxTimeRandom_004" : paradoxOutcome == 5 ? "restext://ParadoxTimeRandom_005" : paradoxOutcome == 6 ? "restext://ParadoxTimeRandom_006" : paradoxOutcome == 7 ? "restext://ParadoxTimeRandom_007" : paradoxOutcome == 8 ? "restext://ParadoxTimeRandom_008" : ""}'
 tags:
 - 'Incomplete'
 layout: 'narration'
 nodes:
 # ../.source/ATimeofWar_Eng_v8.cs:16379
 - type: 'switch'
-  on: 'timemistake'
+  on: 'paradoxOutcome'
   cases:
   - match: 1
     nodes:
@@ -190,13 +190,13 @@ nodes:
   layout: 'setup'
   # ../en-US.restext:28 | "Click to continue..."
   label: 'restext://Click_ToContinue'
-  target: '${timemistake == 6 ? "Paradox3b" : timemistake == 8 ? "Paradox3b" : "Paradox3"}' # ./00298-Paradox3b.mws.yaml, ./00075-Paradox3.mws.yaml
+  target: '${paradoxOutcome == 6 ? "Paradox3b" : paradoxOutcome == 8 ? "Paradox3b" : "Paradox3"}' # ./00298-Paradox3b.mws.yaml, ./00075-Paradox3.mws.yaml
   # ../en-US.restext:289 | "Close"
   okay: 'restext://UIButton_Close'
   snapshot: true
   header:
   - type: 'switch'
-    on: 'timemistake'
+    on: 'paradoxOutcome'
     cases:
     - match: 1
       nodes:
@@ -248,7 +248,7 @@ nodes:
         style: 'setup-image'
   content:
   - type: 'switch'
-    on: 'timemistake'
+    on: 'paradoxOutcome'
     cases:
     - match: 1
       nodes:
@@ -297,7 +297,7 @@ nodes:
       nodes:
       # ../.source/ATimeofWar_Eng_v8.cs:16680
       - type: 'conditional'
-        if: 'platm == "yes"'
+        if: 'releasedSchematicsA == "yes"'
         then:
         # ../.source/ATimeofWar_Eng_v8.cs:16682
         - type: 'text'
@@ -307,7 +307,7 @@ nodes:
         - type: 'break'
       # ../.source/ATimeofWar_Eng_v8.cs:16686
       - type: 'conditional'
-        if: 'plbtm == "yes"'
+        if: 'releasedSchematicsB == "yes"'
         then:
         # ../.source/ATimeofWar_Eng_v8.cs:16688
         - type: 'text'
@@ -317,7 +317,7 @@ nodes:
         - type: 'break'
       # ../.source/ATimeofWar_Eng_v8.cs:16692
       - type: 'conditional'
-        if: 'plctm == "yes"'
+        if: 'releasedSchematicsC == "yes"'
         then:
         # ../.source/ATimeofWar_Eng_v8.cs:16694
         - type: 'text'
@@ -327,7 +327,7 @@ nodes:
         - type: 'break'
       # ../.source/ATimeofWar_Eng_v8.cs:16698
       - type: 'conditional'
-        if: 'pldtm == "yes"'
+        if: 'releasedSchematicsD == "yes"'
         then:
         # ../.source/ATimeofWar_Eng_v8.cs:16700
         - type: 'text'
@@ -337,7 +337,7 @@ nodes:
         - type: 'break'
       # ../.source/ATimeofWar_Eng_v8.cs:16704
       - type: 'conditional'
-        if: 'pletm == "yes"'
+        if: 'releasedSchematicsE == "yes"'
         then:
         # ../.source/ATimeofWar_Eng_v8.cs:16706
         - type: 'text'

@@ -8,7 +8,7 @@ layout: 'narration'
 nodes:
 # ../.source/ATimeofWar_Eng_v8.cs:14535
 - type: 'text'
-  # ../en-US.restext:1117 | "While the {warwinner} wer..."
+  # ../en-US.restext:1117 | "While the {winningFaction} wer..."
   value: 'restext://PackingHeat1a_002'
 # ../.source/ATimeofWar_Eng_v8.cs:14544
 - type: 'break'
@@ -36,43 +36,43 @@ nodes:
       nodes:
       # ../.source/ATimeofWar_Eng_v8.cs:14581
       - type: 'assign'
-        var: 'martweapons'
+        var: 'weaponsBonusClaimed'
         expr: '1'
       # ../.source/ATimeofWar_Eng_v8.cs:14582
       - type: 'assign'
-        var: 'martial'
+        var: 'martialLawSetupShownCount'
         expr: '1'
     - match: 8
       nodes:
       # ../.source/ATimeofWar_Eng_v8.cs:14589
       - type: 'assign'
-        var: 'martweapons'
+        var: 'weaponsBonusClaimed'
         expr: '1'
       # ../.source/ATimeofWar_Eng_v8.cs:14590
       - type: 'assign'
-        var: 'martial'
+        var: 'martialLawSetupShownCount'
         expr: '2'
     default:
     # ../.source/ATimeofWar_Eng_v8.cs:14598
     - type: 'assign'
-      var: 'martweapons'
+      var: 'weaponsBonusClaimed'
       expr: '1'
     # ../.source/ATimeofWar_Eng_v8.cs:14599
     - type: 'assign'
-      var: 'martial'
+      var: 'martialLawSetupShownCount'
       expr: '3'
   # ../.source/ATimeofWar_Eng_v8.cs:14615
   - type: 'let'
-    var: '_rnd_PackingHeat1a_0'
+    var: '_rnd_packingHeatReward'
     # ../en-US.restext:1118 | PackingHeat1a_003 | "1 {icon:creepy_icon} and ..."
     # ../en-US.restext:1119 | PackingHeat1a_004 | "1 Resource of their choic..."
     expr: '["restext://PackingHeat1a_003", "restext://PackingHeat1a_004"].shuffled("PackingHeat1a_0")[0]'
   # ../.source/ATimeofWar_Eng_v8.cs:14612
   - type: 'text'
-    # ../en-US.restext:1120 | "{heat} gains {_rnd_Packin..."
+    # ../en-US.restext:1120 | "{armedPlayerName} gains {_rnd_Packin..."
     value: 'restext://PackingHeat1a_005'
     lets:
-    - '_rnd_PackingHeat1a_0'
+    - '_rnd_packingHeatReward'
   # ../.source/ATimeofWar_Eng_v8.cs:14617
   - type: 'break'
     style: 'paragraph'

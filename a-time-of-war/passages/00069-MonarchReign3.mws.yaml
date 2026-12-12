@@ -16,7 +16,7 @@ nodes:
   expr: '18'
 # ../.source/ATimeofWar_Eng_v8.cs:9278
 - type: 'conditional'
-  if: 'pageturn == "yes"'
+  if: 'commemorativeStatueBuilt == "yes"'
   then:
   # ../.source/ATimeofWar_Eng_v8.cs:9282
   - type: 'section'
@@ -59,7 +59,7 @@ nodes:
 # ../.source/ATimeofWar_Eng_v8.cs:9316
 - type: 'conditional'
   conditions:
-  - if: '!reignsep'
+  - if: '!crackedDownOnDemonstrations'
     then:
     # ../.source/ATimeofWar_Eng_v8.cs:9320
     - type: 'section'
@@ -71,7 +71,7 @@ nodes:
       - type: 'text'
         # ../en-US.restext:86 | "If a player does **NOT** ..."
         value: 'restext://Directive_NoMonarchistFlag_OnceAction'
-  - if: 'reignsep == "yes"'
+  - if: 'crackedDownOnDemonstrations == "yes"'
     then:
     # ../.source/ATimeofWar_Eng_v8.cs:9354
     - type: 'section'
@@ -117,7 +117,7 @@ nodes:
     value: 'restext://Directive_PlayerWhoMakesTheMost_Fragment'
   # ../.source/ATimeofWar_Eng_v8.cs:9416
   - type: 'conditional'
-    if: 'benevolent == "good"'
+    if: 'decreeBonusKind == "good"'
     then:
     # ../.source/ATimeofWar_Eng_v8.cs:9418
     - type: 'text'
@@ -160,7 +160,7 @@ nodes:
     value: 'restext://Directive_OverlapsExceedsCrownToken_Fragment'
   # ../.source/ATimeofWar_Eng_v8.cs:9484
   - type: 'conditional'
-    if: 'onestcrown == 0'
+    if: 'firstCrownConsequenceApplied == 0'
     then:
     # ../.source/ATimeofWar_Eng_v8.cs:9486
     - type: 'link'
@@ -180,7 +180,7 @@ nodes:
   style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:9496
 - type: 'conditional'
-  if: 'onestcrown == 1'
+  if: 'firstCrownConsequenceApplied == 1'
   then:
   # ../.source/ATimeofWar_Eng_v8.cs:9500
   - type: 'section'
@@ -197,7 +197,7 @@ nodes:
     style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:9523
 - type: 'switch'
-  on: 'weaponrew'
+  on: 'weaponReward'
   cases:
   - match: 'money'
     nodes:

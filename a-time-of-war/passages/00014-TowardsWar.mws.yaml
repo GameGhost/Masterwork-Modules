@@ -22,18 +22,18 @@ nodes:
     expr: '3'
 # ../.source/ATimeofWar_Eng_v8.cs:2678
 - type: 'text'
-  # ../en-US.restext:414 | "The {warwinner} have push..."
+  # ../en-US.restext:414 | "The {winningFaction} have push..."
   value: 'restext://TowardsWar_004'
 # ../.source/ATimeofWar_Eng_v8.cs:2683
 - type: 'conditional'
   conditions:
-  - if: 'barracks == "no"'
+  - if: 'barracksBuilt == "no"'
     then:
     # ../.source/ATimeofWar_Eng_v8.cs:2685
     - type: 'text'
       # ../en-US.restext:415 | "Against my wishes, the Ba..."
       value: 'restext://TowardsWar_005'
-  - if: 'barracks == "yes"'
+  - if: 'barracksBuilt == "yes"'
     then:
     # ../.source/ATimeofWar_Eng_v8.cs:2693
     - type: 'text'
@@ -52,7 +52,7 @@ nodes:
 # ../.source/ATimeofWar_Eng_v8.cs:2710
 - type: 'conditional'
   # ../en-US.restext:273 | "Separatists"
-  if: 'warwinner == "restext://Title_Separatists"'
+  if: 'winningFaction == "restext://Faction_Separatists"'
   then:
   # ../.source/ATimeofWar_Eng_v8.cs:2712
   - type: 'link'

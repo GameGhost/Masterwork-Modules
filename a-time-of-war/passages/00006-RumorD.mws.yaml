@@ -8,7 +8,7 @@ layout: 'narration'
 nodes:
 # ../.source/ATimeofWar_Eng_v8.cs:1658
 - type: 'let'
-  var: '_rnd_RumorD_0'
+  var: '_rnd_townHallScene'
   # ../en-US.restext:345 | RumorD_002 | "For such a small, rural v..."
   # ../en-US.restext:346 | RumorD_003 | "While the sights - and sm..."
   # ../en-US.restext:347 | RumorD_004 | "I was never quite fond of..."
@@ -19,11 +19,11 @@ nodes:
   # ../en-US.restext:349 | "I decided to attend one o..."
   value: 'restext://RumorD_006'
   lets:
-  - '_rnd_RumorD_0'
+  - '_rnd_townHallScene'
 # ../.source/ATimeofWar_Eng_v8.cs:1663
 - type: 'assign'
-  var: 'rumblings'
-  expr: 'rumblings + 1'
+  var: 'townHallVisitCount'
+  expr: 'townHallVisitCount + 1'
 # ../.source/ATimeofWar_Eng_v8.cs:1662
 - type: 'break'
   style: 'paragraph'
@@ -33,50 +33,50 @@ nodes:
   value: 'restext://RumorD_007'
 # ../.source/ATimeofWar_Eng_v8.cs:1668
 - type: 'assign'
-  var: 'rumor'
+  var: 'townHallPeople'
   expr: '[1, 2, 3, 4, 5, 6]'
 # ../.source/ATimeofWar_Eng_v8.cs:1669
 - type: 'conditional'
-  if: 'rumor1 == "visited"'
+  if: 'guardVisited == "visited"'
   then:
   # ../.source/ATimeofWar_Eng_v8.cs:1671
   - type: 'assign'
-    var: 'rumor'
-    expr: 'rumor.except(1)'
+    var: 'townHallPeople'
+    expr: 'townHallPeople.except(1)'
 # ../.source/ATimeofWar_Eng_v8.cs:1673
 - type: 'conditional'
-  if: 'rumor2 == "visited"'
+  if: 'gentlemanVisited == "visited"'
   then:
   # ../.source/ATimeofWar_Eng_v8.cs:1675
   - type: 'assign'
-    var: 'rumor'
-    expr: 'rumor.except(2)'
+    var: 'townHallPeople'
+    expr: 'townHallPeople.except(2)'
 # ../.source/ATimeofWar_Eng_v8.cs:1677
 - type: 'conditional'
-  if: 'rumor6 == "visited"'
+  if: 'mayorsAssistantVisited == "visited"'
   then:
   # ../.source/ATimeofWar_Eng_v8.cs:1679
   - type: 'assign'
-    var: 'rumor'
-    expr: 'rumor.except(6)'
+    var: 'townHallPeople'
+    expr: 'townHallPeople.except(6)'
 # ../.source/ATimeofWar_Eng_v8.cs:1681
 - type: 'assign'
-  var: 'rumor'
-  expr: 'rumor.shuffled("RumorD_1")'
+  var: 'townHallPeople'
+  expr: 'townHallPeople.shuffled("RumorD_1")'
 # ../.source/ATimeofWar_Eng_v8.cs:1682
 - type: 'assign'
-  var: 'opt1'
-  expr: 'rumor[0]'
+  var: 'townHallPerson1'
+  expr: 'townHallPeople[0]'
 # ../.source/ATimeofWar_Eng_v8.cs:1683
 - type: 'assign'
-  var: 'opt2'
-  expr: 'rumor[1]'
+  var: 'townHallPerson2'
+  expr: 'townHallPeople[1]'
 # ../.source/ATimeofWar_Eng_v8.cs:1666
 - type: 'break'
   style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:1684
 - type: 'switch'
-  on: 'opt1'
+  on: 'townHallPerson1'
   cases:
   - match: 1
     nodes:
@@ -131,7 +131,7 @@ nodes:
   style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:1711
 - type: 'switch'
-  on: 'opt2'
+  on: 'townHallPerson2'
   cases:
   - match: 1
     nodes:
