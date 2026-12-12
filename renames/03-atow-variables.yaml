@@ -1,0 +1,276 @@
+# Rename batch 03: A Time of War's variables, generated lets and logic-value keys, and the names it
+# shares with other modules, for every module that uses them (Masterwork-Modules#59). Applied with
+# `ModulePacker rename` (docs/renames.md in the code repo). Word choices follow renames/vocabulary.md.
+#
+# Renamed by hand in the map's commit, not here: `title` and `title_submitted` became `regalTitle` and
+# `regalTitle_submitted` (the title the reigning player chooses in Reign7, which Reign7c puts before
+# their name). The 14 end-of-generation popups in Martial1, Martial2 and ResistEnd to ResistEnd3 bind a
+# let called `title` to their layout's `title` property, and a module has one name space, so a map
+# entry would rename those lets too.
+#
+# Not renamed here: `round`, which says what it holds in every module; the authors' note 9note's logic
+# value `_9note_037`, exempt since batch 01;
+# `Number_*_Lower`, `Setup_Greeting_*` and `FinalScoring_Winner_TheFamily`, named in batches 01 and 02;
+# and strings a random draw or a drawn number picks (`AdvancedWeaponryIntro_*`, `ReignHUB_*`), which
+# are random pools, left to the key batches.
+keys:
+  # Logic values: strings assigned to a variable or compared, named after what they're a value of.
+  Title_Separatists: Faction_Separatists                  # winningFaction, losingFaction
+  Title_UnifiedMonarchists: Faction_UnifiedMonarchists
+  ATimeofWarIntro_014: Crest_Sickle                       # winningFactionCrest, losingFactionCrest
+  ATimeofWarIntro_013: Crest_Shield
+  Title_Barracks: Building_Barracks                       # sabotagedBuilding1, afternoonTeaTarget
+  Title_Outpost: Building_Outpost                         # sabotagedBuilding2, afternoonTeaTarget
+  ATOWSabotage1_006: Building_LaborersUnion               # sabotagedBuilding1
+  Choice_Science: DuelType_Science                        # duelType
+  DuelRules1_008: DuelType_Pistols
+  DuelResolution1_010: Focus_Occult                       # duelScience, beside Focus_Biology, _Chemistry, _Engineering
+  DuelResolution1sci_006: DuelWinner_Tied                 # duelWinnerName and duelLoserName when the science duel ties
+  ShadowBonus_003: DecreeBonusWinner_TiedNoPlayer         # decreeBonusWinnerName: "Multiple players are tied, so no player"
+  Choice_None: Player_None  # ? blamedPlayerName, sabotagedPlayerName; also famineRelief's "none", which nothing reads
+  Choice_ZeroPieces: TimeMachineRepairCount_Zero          # timeMachineRepairCountText
+  TimeEnd2_009: TimeMachineRepairCount_One
+  TimeEnd2_011: TimeMachineRepairCount_Two
+
+variables:
+  # Shared with other scenarios.
+  tracker: suspicionMarkerSpace             # the Creepy Track space the Suspicion Marker is placed on; the same in all three scenarios
+  gen3pg: generationThreeSetupShown         # the first Generation III hub's setup popup has been shown, so returning to the hub skips it (ATOW: Monarch Reign; CoD, FotU: their Gen III hubs)
+  bribe: bribeSucceeded                     # ATOW: the Military accepted the players' bribe; FotU: the Liberal event's bribe was paid ("yes"/"no")
+  counter: blameVoteTurn                    # the player (1-5, A to E) whose turn it is in the blame vote; FotU's copy is in its authors' note Extracodes
+  pl1: blameVoteCountA                      # how many players blamed player A in the blame vote
+  pl2: blameVoteCountB                      # how many players blamed player B
+  pl3: blameVoteCountC                      # how many players blamed player C
+  pl4: blameVoteCountD                      # how many players blamed player D
+  pl5: blameVoteCountE                      # how many players blamed player E
+  tmmasterwork:                             # a different flag in each module
+    renegade.a_time_of_war: timeMachineMasterworkInPlay        # a player has the Time Machine Masterwork Experiment, so final scoring adds its rule
+    renegade.cost_of_disease: immortalityMasterworkUpgradeInPlay  # a player holds the Immortality Masterwork Upgrade ("yes"/"no" logic values)
+  tempbs:                                   # a different draw in each module
+    renegade.a_time_of_war: peaceWeaponTokenCount              # how many Weapon tokens each player collects in World Conquest's Middle and Late Years (1-2)
+    renegade.fear_of_the_unknown: smugglingConfessionOutcome  # S4Con3: 1 nothing happens, 2 the confessing player gains 1 Creepy
+  rumor:                                    # the template's is a loop variable over its demo rumors
+    renegade.a_time_of_war: townHallPeople    # the Town Hall people (1-6) a player can still talk to, shuffled; the visited ones are removed
+    masterwork.template: rumor
+
+  # Generation I: taking sides.
+  war: generationTwoPath                    # Generation II's path: 1 Time Travel, 2 War; drawn at the start, or set by the village names "Paradox" and "Destruction"
+  warwinner: winningFaction                 # the faction winning the war: Faction_Separatists or Faction_UnifiedMonarchists
+  warloser: losingFaction                   # the other faction
+  crest: winningFactionCrest                # the winning faction's crest token (Crest_Sickle or Crest_Shield), given by the guard at the Town Hall
+  figure: losingFactionCrest                # the losing faction's crest token, given by the gentleman at the Town Hall
+  quarter: quarteringEnforced               # whether the Separatists enforce troop quartering in Generation II ("yes"/"no")
+  barracksact: barracksMood  # ? "mean" (the Late Years' Military Demands card) or "nice" (Military Service, 5VP penalty), drawn at the start
+  barracks: barracksBuilt                   # the village voted to build the Barracks in Generation I ("yes"/"no")
+  sep: separatistBonusSide                  # which side of the Barracks vote gets the Separatists' 2VP bonus: "win" or "lose"; set when the protesters are visited
+  mon: monarchistBonusSide                  # which side gets the Monarchists' 2-Resource bonus: "win" or "lose"; set when the elderly woman is visited
+  gunsbonus: competitiveBonus               # the End of Generation bonus the mayor's assistant set: 0 none, 1 Knowledge, 2 Ingredient, 3 Wealth
+  gunschoice: competitiveBonusOptions       # the three competitive bonuses, shuffled; the first two are offered
+  gun1: competitiveBonusOption1             # the first bonus offered
+  gun2: competitiveBonusOption2             # the second bonus offered
+  takereact: allegianceChanged  # ? the village changed its allegiance, so Generation II swaps the factions; never set
+  takeSidesStart: startPlayerName           # the Generation I start player's name, drawn once on the first TakeSides visit
+
+  # The Town Hall.
+  rumblings: townHallVisitCount             # how many times players have visited the Town Hall
+  opt1: townHallPerson1                     # the first Town Hall person offered (1-6)
+  opt2: townHallPerson2                     # the second Town Hall person offered
+  rumor1: guardVisited                      # a player has talked to the guard in military regalia (RumorD1)
+  rumor2: gentlemanVisited                  # a player has talked to the distinguished gentleman (RumorD2)
+  rumor3: oldManVisited  # ? the hunched old man (RumorD5); only the authors' code Extra_Code reads it, and nothing sets it
+  rumor6: mayorsAssistantVisited            # a player has talked to the mayor's assistant (RumorD6Guns)
+  crazy: oldManVisitCount                   # how many times players have talked to the hunched old man (RumorD5)
+  nomore: townHallEventActive               # the Village Meeting is under way, so each player in turn talks to someone at the Town Hall
+  th: townHallEventTurnCount                # how many players have had their turn at the Village Meeting
+  RumorD1nextPsg: RumorD1_next              # the rumor passage (Ingredient, Knowledge or Pitch) after RumorD1, drawn once
+  RumorD2nextPsg: RumorD2_next              # the same after RumorD2
+  RumorD3nextPsg: RumorD3_next              # the same after RumorD3
+  RumorD4nextPsg: RumorD4_next              # the same after RumorD4
+  RumorD6ConfirmnextPsg: RumorD6Confirm_next # the same after RumorD6Confirm
+
+  # The blame vote (BlameResolve).
+  silentA: remainedSilentA                  # player A remained silent in the blame vote
+  silentB: remainedSilentB                  # player B remained silent
+  silentC: remainedSilentC                  # player C remained silent
+  silentD: remainedSilentD                  # player D remained silent
+  silentE: remainedSilentE                  # player E remained silent
+  blame: blamedPlayerName                   # the name of the player most blamed, or Player_None
+  late: blameOutcome                        # how the blame vote ended: 1 a player was blamed, 2 the Gift of Silence (everyone gains 2 Resources)
+  buy: flagPurchaseCount                    # how many players bought a Flag token from the riflemen
+
+  # Generation II: the Time Travel path.
+  tmrepair: timeMachineRepaired             # the Time Machine has been repaired ("yes"/"no")
+  ttset: paradoxicalMendingRewardClaimed    # a player has claimed the Paradoxical Mending Reward
+  pg13: timeTravelEarlySetupShown           # the Time Travel Early Years setup popup (page 13) has been shown
+  pg14: timeTravelLateSetupShown            # the Time Travel Late Years setup popup (page 14) has been shown
+  TTBarracksPenaltynextPsg: TTBarracksPenalty_next # the Generation II ending after TTBarracksPenalty (TimeEnd1 or TimeEnd2), drawn once
+  dox: paradoxTokenThreshold                # how many Paradox tokens left on the board may alter the timeline at Generation II's end (drawn by player count)
+  tmnumber: timeMachineRepairCountText      # how many Time Machine Repairs a player made, in words (TimeMachineRepairCount_*)
+  per: utopianExperimentThreshold           # TimeEnd3, an old passage: the Utopian Experiment count that decides its ending
+  parasecret: secretParadoxBonus  # ? drawn (1-2) in SecretParadoxBonus, never read
+
+  # Generation III: the Time Travel path (Paradox and Warning hubs).
+  pgGen3: timeTravelGenerationThreeSetupShown  # the Paradox or Warning hub's Early Years setup popup has been shown
+  ParadoxFirstnextPsg: ParadoxFirst_next    # the passage after ParadoxFirst (FutureStick or CostStick1), drawn once
+  OUTDATEDFirstParanextPsg: OUTDATEDFirstPara_next # the same in OUTDATEDFirstPara, an old copy
+  accolade: losingFactionCrestSpace         # the Creepy Track space the losing faction's crest token goes on (12-13)
+  timemistake: paradoxOutcome               # which of the eight paradox outcomes the timeline drew (ParadoxTimeRandom); 0 until one is drawn
+  release: schematicsReleaseCount           # how many players released the Time Machine schematics
+  platm: releasedSchematicsA                # player A released the Time Machine schematics ("yes"/"no")
+  plbtm: releasedSchematicsB                # player B released the schematics
+  plctm: releasedSchematicsC                # player C released the schematics
+  pldtm: releasedSchematicsD                # player D released the schematics
+  pletm: releasedSchematicsE                # player E released the schematics
+  giants: giantMasterworkCount              # how many players completed their Giant Masterwork, one fewer if the schematics were released
+  WarningIntronextPsg: WarningIntro_next    # the passage after WarningIntro (CostStick or CostStick2), drawn once
+  total: timeShiftLimit                     # how many Time Shifts end in stasis (6-10, fewer with fewer players)
+  search: timeShiftCount                    # how many Time Shifts have happened
+  cont: timeShiftPage                       # the Village Chronicle page the current Time Shift turns to (17-22)
+  twcode: timeShiftPages                    # the Time Shift pages other than the current one, shuffled
+  stasis: timeShiftsStopped                 # the Time Shifts have stopped (A Semblance of Stasis), "yes"/"no"
+  master: greatGrandfathersMasterworkCompleted  # a player completed the great-grandfather's Masterwork (Stasis)
+
+  # Generation II: the War path.
+  Martial1: martialLawStarted               # Martial Law's one-time start effects have been applied
+  martial: martialLawSetupShownCount        # how many Martial Law hubs (1-3) have shown their setup popup
+  martweapons: weaponsBonusClaimed          # the Weapons Bonus has been claimed (PackingHeat1a)
+  heat: armedPlayerName  # ? the player chosen in PackingHeat1, who gains a reward and may flip their Flag token
+  sepinc1: separatistBarracksIncentive1     # what a Separatist-held Barracks gives a placed piece in the Early Years, drawn
+  sepinc2: separatistBarracksIncentive2     # the same in the Middle Years
+  sepinc3: separatistBarracksIncentive3     # the same in the Late Years
+  moninc3: monarchistBarracksIncentive3     # what a Monarchist-held Barracks gives a placed piece in the Late Years, drawn
+  wardetermine: resistanceVictoryThreshold  # how many destroyed buildings let the losing faction overtake the town (1-2)
+  defense: advancedWeaponryThreshold        # how many completed Advanced Weaponry Experiments let the losing faction overtake the town
+  wardestroy: destroyedBuildingCount        # how many buildings sabotage has destroyed (0-2)
+  warpage2: secondBuildingDestroyed  # ? the second sabotage destroyed a building, so Martial Law's Late Years turns to its page
+  bldg1: sabotagedBuilding1                 # the building the first sabotage targeted (Building_*), 0 when none
+  bldg2: sabotagedBuilding2                 # the building the second sabotage targeted
+  bldg3: sabotagedBuilding3                 # a third, in the authors' note 9note only
+  sabpage: sabotagePage                     # the Village Chronicle page for the destroyed building (5-8)
+  teaopt: afternoonTeaTarget                # the building the Afternoon Tea vote would destroy
+  barrackpen: barracksPenalty               # which penalty (1-5) players who skipped the Barracks suffer
+  playersabotage1: saboteurName             # the name of the player who signed in to sabotage
+  sabotagee1: sabotagedPlayerName           # the name of the player whose estate was sabotaged, or Player_None
+  dueltype: duelType                        # the duel's kind: DuelType_Science or DuelType_Pistols
+  duelsci: duelScience                      # the science duel's field (Focus_*), drawn
+  duelshot: duelShot                        # the pistol duel's draw (1-5): 1-2 the saboteur loses, 3-5 they win
+  duelresult: duelOutcome                   # the pistol duel's aftermath draw (1-5): 1 the loser dies, otherwise wounded pride
+  duelwinner: duelWinnerName                # the duel winner's name, or DuelWinner_Tied
+  duelloser: duelLoserName                  # the duel loser's name, or DuelWinner_Tied
+  milit: militaryBribeCost                  # how many dollars the Military needs from all players for the bribe to work
+  sepevent: largestBribeBonus  # ? 2 when the player who offered the most money also gains 3VP (drawn 1-2)
+  iou: messengerOfferAccepted  # ? the players accepted the messenger's envelope (AMessYes2b), so the generation ends with ResistEnd
+  barn: consortedWithEnemy  # ? a player signed the messenger's papers (Amessyes2), so the Barn checks punish consorting with the enemy
+  ResistSidesnextPsg: ResistSides_next      # the Generation II ending after ResistSides (ResistEnd, ResistEnd2 or ResistEnd3), drawn once
+  sabo: sabotageTargets                     # the authors' note 9note: the buildings (1-3) left to sabotage, shuffled
+  sab1: sabotageTarget1                     # 9note: the first sabotage target drawn
+  sab2: sabotageTarget2                     # 9note: the second sabotage target drawn
+  destroy: destroyedBuildingPage  # ? 9note: a page (5-6) drawn and never read
+
+  # Generation III: Monarch Reign.
+  MonarchReignIntro: monarchReignStarted    # Monarch Reign's one-time start effects have been applied
+  endchange: warPathGenerationThreeReached  # ? the War path reached Generation III (Monarch Reign or World Conquest), which changes ending 5's text
+  decbon: decreeBonusVP                     # the VP the decree bonus pays at the End of the Generation (5-8)
+  benevolent: decreeBonusKind               # which decrees the bonus rewards: "good" (Benevolence Bonus) or "evil" (Iron Fist Bonus)
+  mostben: decreeBonusWinnerName            # the name of the player with the most rewarded decrees, or DecreeBonusWinner_TiedNoPlayer
+  plareign: decreeCountA  # ? declared, never used
+  plareigng: benevolentDecreeCountA         # how many Benevolent decrees player A has made
+  plbreigng: benevolentDecreeCountB         # how many Benevolent decrees player B has made
+  plcreigng: benevolentDecreeCountC         # how many Benevolent decrees player C has made
+  pldreigng: benevolentDecreeCountD         # how many Benevolent decrees player D has made
+  plereigng: benevolentDecreeCountE         # how many Benevolent decrees player E has made
+  plareigne: ironFistDecreeCountA           # how many Iron Fist decrees player A has made
+  plbreigne: ironFistDecreeCountB           # how many Iron Fist decrees player B has made
+  plcreigne: ironFistDecreeCountC           # how many Iron Fist decrees player C has made
+  pldreigne: ironFistDecreeCountD           # how many Iron Fist decrees player D has made
+  plereigne: ironFistDecreeCountE           # how many Iron Fist decrees player E has made
+  reigntemp: reigningPlayerName             # the name of the player handling the royal advisor's request
+  royaladvisor: reignIntroVisitCount        # how many times ReignIntro has been visited, so its first-visit text shows once
+  advise: advisorEvents                     # the royal advisor events (1-8) not yet seen, shuffled; event 5 is never offered
+  reigning: advisorEvent                    # the royal advisor event drawn (Reign1 to Reign8)
+  advisorcount: advisorEventCount           # how many royal advisor events have been drawn
+  commtrigger: statueAdvisorEventThreshold  # the advisor event count that brings the Commemorative Statue event (drawn by player count)
+  r1: advisorEventSeen1  # ? declared, never used: event 1 can repeat
+  r2: advisorEventSeen2                     # royal advisor event 2 has been seen
+  r3: advisorEventSeen3                     # event 3 has been seen
+  r4: advisorEventSeen4                     # event 4 has been seen
+  r5: advisorEventSeen5  # ? declared, never used: event 5 is never offered
+  r6: advisorEventSeen6                     # event 6 has been seen
+  r7: advisorEventSeen7                     # event 7 has been seen
+  r8: advisorEventSeen8                     # event 8 has been seen
+  r9: advisorEventSeen9  # ? declared, never used
+  r10: advisorEventSeen10  # ? declared, never used
+  r11: advisorEventSeen11  # ? declared, never used
+  r12: advisorEventSeen12  # ? declared, never used
+  r13: advisorEventSeen13  # ? declared, never used
+  r14: advisorEventSeen14  # ? declared, never used
+  r15: advisorEventSeen15  # ? declared, never used
+  r16: advisorEventSeen16  # ? declared, never used
+  genericr: choiceEffects                   # the fourteen effects an advisor event's choices can have, shuffled
+  gen1: choiceEffect1                       # the first choice's effect (1-14)
+  gen2: choiceEffect2                       # the second choice's effect
+  ch1: choiceEffectText1                    # the first choice's effect, as text
+  ch2: choiceEffectText2                    # the second choice's effect, as text
+  crownL: crownMoveLeftText                 # "Move the Crown token 1 space to the left", or empty, drawn
+  crownR: crownMoveRightText                # "Move the Crown token 1 space to the right", or empty, drawn
+  rc: advisorChoice                         # which of the advisor event's two choices the player made (1-2)
+  reignsep: crackedDownOnDemonstrations     # the Freedom of Speech event cracked down ("yes") or allowed demonstrations ("no")
+  weaponrew: weaponReward                   # what the Weapons decree rewards: "money" or "vp"
+  crowncount: crownConsequenceCount         # how many times a player has reached the Crown token
+  onestcrown: firstCrownConsequenceApplied  # the first player to reach the Crown token has suffered its consequence
+  pageturn: commemorativeStatueBuilt        # the Commemorative Statue event has happened, so Monarch Reign's Late Years shows the statue
+  ATOWStatue: statuePlayerName              # the name of the player the Commemorative Statue honors
+  signincomm: statueVisitorName             # the name of the player who signed in at the Commemorative Statue
+
+  # Generation III: World Conquest (the Peace passages).
+  Peace1: worldConquestStarted              # World Conquest's one-time start effects have been applied
+  pea1: worldConquestSetupShown1            # the Early Years setup popup has been shown
+  pea2: worldConquestSetupShown2            # the Middle Years setup popup has been shown
+  pea3: worldConquestSetupShown3            # the Late Years setup popup has been shown
+  wlimit: weaponTokenLimit                  # how many Weapon tokens a player may keep (4-5)
+  peac: peaceEventOutcome  # ? 1 the gas was refused (PeaceEventNo), 2 it was used (PeaceEventGas)
+  peacecount: peaceEventYesCount  # ? how many World Conquest votes passed (the gas, the famine relief)
+  famine: famineRelief  # ? "meat" when the famine vote chose the New Meat, else Player_None; never read
+  newmeat: newMeatName                      # the name the players gave the New Meat
+  newmeat_submitted: newMeatName_submitted  # the New Meat name has been entered
+
+  # Generated lets: the prefix stays, the passage-and-index tail becomes what it holds.
+  _rnd_TakeSides_0: _rnd_startPlayerName    # the start player's name, for the setup popup
+  _rnd_RumorD_0: _rnd_townHallScene         # a description of the Town Hall meeting, drawn
+  _rnd_RumorD4_0: _rnd_protestersWelcome    # how the protesters greeted the narrator, drawn
+  _rnd_RumorD4_1: _rnd_protestersReaction   # how the protesters reacted, drawn; leads into the sentence after it
+  _rnd_TownHallS1_0: _rnd_townHallEventPlayerName   # not random: the player whose turn it is
+  _rnd_SeedGUNS_0: _rnd_storybookTokenVP    # the VP each Storybook token holder gains (2-3)
+  _rnd_NoteFactions_0: _rnd_factionTokenThreshold # the authors' note NoteFactions: how many tokens trigger its rule (5-6)
+  _rnd_Martial1_0: _rnd_suspicionMarkerShift # how many spaces (0-1) the Suspicion Marker moves back
+  _rnd_ResistEvent1_0: _rnd_enforcedQuarteringVP # the VP players who quartered troops gain when quartering is enforced (1-3)
+  _rnd_ResistEvent2_0: _rnd_voluntaryQuarteringVP # the same when it isn't (1-4)
+  _rnd_ResistSides_0: _rnd_advancedWeaponryRequirement # how many Advanced Weaponry Experiments a player must have built to change sides (1-2)
+  _rnd_PackingHeat1a_0: _rnd_packingHeatReward # what the armed player gains, drawn
+  _rnd_BarracksSimple1_0: _rnd_barracksCreepyGain1 # the Creepy a player who skipped the Barracks gains in the Early Years (1-2)
+  _rnd_BarracksSimple1_1: _rnd_barracksVPLoss1 # the VP they lose instead (2-3)
+  _rnd_BarracksSimple2_0: _rnd_barracksCreepyGain2 # the same in the Middle Years
+  _rnd_BarracksSimple2_1: _rnd_barracksVPLoss2 # the same in the Middle Years
+  _rnd_BarracksSimple3_0: _rnd_barracksCreepyGain3 # the same in the Late Years
+  _rnd_BarracksSimple3_1: _rnd_barracksVPLoss3 # the same in the Late Years
+  _rnd_Sabotage1Now_0: _rnd_sabotageDamage  # ? also the penalty's tail in Sabotage1Now_007, drawn into the same let
+  _rnd_AcceptDuel1b_0: _rnd_duelAcceptance  # why the narrator accepted the duel, drawn
+  _rnd_TriggerParadox_0: _rnd_paradoxicalMendingVP # the VP the Paradoxical Mending Reward pays (3-4)
+  _rnd_TimeWarp_0: _rnd_timeShiftVP  # ? also the passage's opening narration, drawn into the same let
+  _rnd_Warning2_0: _rnd_unfinishedPageMiddle # the unfinished-page note shown in the Warning hub's Middle Years, drawn
+  _rnd_Warning3_0: _rnd_unfinishedPageLate  # the same in the Late Years
+  _rnd_BattleTime_0: _rnd_battlePlayerName  # a random player's name
+  _rnd_BattleTime_1: _rnd_battleBoast       # the narrator's boast before the battle, drawn
+  _rnd_BattleCompleteReturn_0: _rnd_battleName # what the finished battle is called ("Engagement" or "Campaign"), drawn
+  _rnd_RoyalDecreeExplain_0: _rnd_advancedWeapon1 # an Advanced Weaponry invention's name, drawn
+  _rnd_RoyalDecreeExplain_1: _rnd_advancedWeapon2 # a second one
+  _rnd_CommemorativeOTHER_0: _rnd_statueApproach # how the narrator approached the statue, drawn
+  _rnd_Reign1_0: _rnd_dilemmaTitle          # the royal matter's title word ("Decision", "Dilemma", "Conundrum"), drawn
+  _rnd_Reign1_1: _rnd_dinnerOpening         # the phrase that opens the dinner scene, drawn
+  _rnd_Reign1b_0: _rnd_advisorPastime       # what the advisor was busy with, drawn
+  _rnd_ATOW_CommonCode_0: _rnd_chosenPlayerName2    # the authors' code: a random player among 2
+  _rnd_ATOW_CommonCode_1: _rnd_chosenPlayerName3    # among 3
+  _rnd_ATOW_CommonCode_2: _rnd_chosenPlayerName4    # among 4
+  _rnd_ATOW_CommonCode_3: _rnd_chosenPlayerName5    # among 5
+  _rnd_ATOW_End1_0: _rnd_giantInvention     # a giant invention's name, drawn
+  _rnd_ATOW_End7_0: _rnd_examWeapon         # the Advanced Weaponry invention the history exam asks about, drawn
