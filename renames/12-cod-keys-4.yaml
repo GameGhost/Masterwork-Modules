@@ -1,0 +1,594 @@
+# Rename batch 12: The Cost of Disease's passage keys for passages 00182 to 00282 (by passages/ file
+# number), and the scenario's own shared keys that first appear there and whose names mislead
+# (Masterwork-Modules#68). Preparations-TCOD's passages-override/ file was renamed in batch 02, and the
+# base passage it replaces has no keys of its own. Applied with `ModulePacker rename` (docs/renames.md
+# in the code repo). Word choices follow renames/vocabulary.md.
+#
+# Not renamed here: the authors' notes GoodNote-Goals_, PostUniversity-Notes, ENDNOTE, EvilWolves1Note
+# and NoUni3Note, which suppress the key checks; the deprecated onboarding passages TCOD-TownName and
+# NameEntryTownConfirm, whose keys keep their names (batch 02); and RefusalWolves, RefusalHunters,
+# HuntersHUBcode, EffectRandomizer and WireService2, which have no keys of their own.
+keys:
+  # Shared keys the extractor numbered: the headings of the hunt encounters, by what each says.
+  Common_001: Heading_BeastAmongstTheStonyCrags         # "**A Beast Amongst the Stony Crags**", Golem and Manticore
+  Common_002: Heading_PathwayWasBlocked                 # "**The Pathway Was Blocked**", Moon Presence and Wight
+  Common_003: Heading_MonsterEmergesFromTheForest       # "**A Monster Emerges from the Forest**", Pricolici and Troll
+  Common_004: Heading_TownEncounter                     # "**A Town Encounter**", Strigoi and Priest
+  # Shared keys told apart by a number: a shared key is never numbered (batch 04), as batch 10's
+  # VP_GainNineteen. VP_Lose3 first appears in a later batch's range.
+  VP_Gain1: VP_GainOne                                  # "Gain 1VP.", drawn by TieredRewards1
+  VP_Gain2: VP_GainTwo
+  VP_Gain4: VP_GainFour
+  # Shared keys with a letter that isn't a player's. The tally rules differ in their opening words;
+  # Vote_TallyRule_B ("Once all players have chosen, …") and _C first appear in a later batch's range.
+  Vote_TallyRule_A: Vote_TallyRule_WhenAllChosen        # "When all players have chosen, all players reveal their votes. Tally …"
+  Vote_TieBreakNote_A: Vote_TieBreakNote                # "_(Ties are broken, by the last player in turn order.)_", the only one
+  # A link's label, beside the Choice to pledge service to a faction
+  Directive_DoNothingInstead: Choice_DoNothingInstead   # "Decide to do nothing instead."
+
+  # GoodConsequences
+  GoodConsequences_001: GoodConsequences_Title
+  GoodConsequences_002: GoodConsequences_Narrative_01
+  GoodConsequences_003: GoodConsequences_Narrative_02
+  GoodConsequences_004: GoodConsequences_Directive_01
+  GoodConsequences_005: GoodConsequences_Directive_02
+
+  # RefusalReveal: the stable hand's account, by each faction's alignment, then three choices
+  RefusalReveal_001: RefusalReveal_Narrative_01
+  RefusalReveal_003: RefusalReveal_Narrative_WolvesGood  # "\"The Order wants the village to become a haven for outcasts. …"
+  RefusalReveal_002: RefusalReveal_Narrative_WolvesEvil  # "\"The Order - not sure what they really want per se. …"
+  RefusalReveal_005: RefusalReveal_Narrative_HuntersGood # "\" The Fraternity; the usual good guy routine. …"
+  RefusalReveal_004: RefusalReveal_Narrative_HuntersEvil # "\" **Money**, power, influence. …"
+  RefusalReveal_006: RefusalReveal_Narrative_02          # " He punctuated his final statement with a puff of acrid tobacco."
+  RefusalReveal_007: RefusalReveal_Narrative_03
+  RefusalReveal_008: RefusalReveal_Prompt                # "**You may choose to:**"
+  RefusalReveal_009: RefusalReveal_Choice_JoinOrderOfStHubertus
+  RefusalReveal_010: RefusalReveal_Choice_JoinFraternityOfHunters
+  RefusalReveal_011: RefusalReveal_Choice_LeaveAndDoNothing
+
+  # EvilHunter1Event: a vote
+  EvilHunter1Event_001: EvilHunter1Event_Title           # "Preposterous"
+  EvilHunter1Event_002: EvilHunter1Event_Narrative_01
+  EvilHunter1Event_003: EvilHunter1Event_Narrative_02
+  EvilHunter1Event_005: EvilHunter1Event_Directive_01
+  EvilHunter1Event_006: EvilHunter1Event_Directive_02    # "A **Yay** vote is a vote to **Challenge the Hunters** …"
+  EvilHunter1Event_007: EvilHunter1Event_Directive_03
+
+  # WolvesEvil1: one directive between two shared ones
+  WolvesEvil1_001: WolvesEvil1_Title
+  WolvesEvil1_002: WolvesEvil1_Narrative_01
+  WolvesEvil1_003: WolvesEvil1_Narrative_02
+  WolvesEvil1_004: WolvesEvil1_Narrative_03
+  WolvesEvil1_006: WolvesEvil1_Directive                 # "If a player donates, they will receive an immediate bonus …"
+
+  # DiseaseEffect: one of two outcomes, by inheritedDiseaseOutcome; the second story is two paragraphs
+  DiseaseEffect_001: DiseaseEffect_Title_ContinuingMalady  # "A Continuing Malady"
+  DiseaseEffect_002: DiseaseEffect_Title_NotPassedDown     # "Not Passed Down"
+  DiseaseEffect_006: DiseaseEffect_Narrative_ContinuingMalady
+  DiseaseEffect_007: DiseaseEffect_Directive_ContinuingMalady
+  DiseaseEffect_003: DiseaseEffect_Narrative_01
+  DiseaseEffect_004: DiseaseEffect_Narrative_02          # "Family curse? They dismissed it as simple superstition."
+  DiseaseEffect_005: DiseaseEffect_Directive_NotPassedDown
+
+  # TaxesEventNoConfrontation
+  TaxesEventNoConfrontation_001: TaxesEventNoConfrontation_Title
+  TaxesEventNoConfrontation_002: TaxesEventNoConfrontation_Narrative
+  TaxesEventNoConfrontation_004: TaxesEventNoConfrontation_Directive  # "Alternatively, any player with a Hunter token **MUST** now discard it …"
+
+  # TaxesEventStart
+  TaxesEventStart_001: TaxesEventStart_Title
+  TaxesEventStart_002: TaxesEventStart_Narrative_01
+  TaxesEventStart_003: TaxesEventStart_Narrative_02
+  TaxesEventStart_004: TaxesEventStart_Narrative_03
+
+  # EvilHunter1EventYes
+  EvilHunter1EventYes_001: EvilHunter1EventYes_Title
+  EvilHunter1EventYes_002: EvilHunter1EventYes_Narrative_01
+  EvilHunter1EventYes_003: EvilHunter1EventYes_Narrative_02
+  EvilHunter1EventYes_004: EvilHunter1EventYes_Narrative_03
+
+  # HunterConfrontation
+  HunterConfrontation_001: HunterConfrontation_Title
+  HunterConfrontation_002: HunterConfrontation_Subtitle  # "April, 1902"
+  HunterConfrontation_003: HunterConfrontation_Narrative_01
+  HunterConfrontation_004: HunterConfrontation_Narrative_02
+  HunterConfrontation_005: HunterConfrontation_Narrative_03
+  HunterConfrontation_006: HunterConfrontation_Click     # "Click to Resolve the Event..."
+
+  # OhYesTheyDead
+  OhYesTheyDead_001: OhYesTheyDead_Title
+  OhYesTheyDead_002: OhYesTheyDead_Narrative_01
+  OhYesTheyDead_003: OhYesTheyDead_Narrative_02
+  OhYesTheyDead_004: OhYesTheyDead_Narrative_03
+  OhYesTheyDead_005: OhYesTheyDead_Directive_01
+  OhYesTheyDead_006: OhYesTheyDead_Directive_02
+  OhYesTheyDead_007: OhYesTheyDead_Directive_03
+
+  # ConfrontationFail: the bonus, then a list of penalties to choose from
+  ConfrontationFail_001: ConfrontationFail_Title
+  ConfrontationFail_002: ConfrontationFail_Narrative_01
+  ConfrontationFail_003: ConfrontationFail_Narrative_02
+  ConfrontationFail_004: ConfrontationFail_Heading       # "**Experimental Bonus**"
+  ConfrontationFail_005: ConfrontationFail_Directive_01
+  ConfrontationFail_006: ConfrontationFail_Directive_02
+  ConfrontationFail_007: ConfrontationFail_Directive_03  # "Move the {icon:angrymob_icon} token {_rnd_angryMobShift} spaces to the left."
+  ConfrontationFail_008: ConfrontationFail_Directive_04  # "**ALL players must choose and perform one penalty:**"
+  ConfrontationFail_009: ConfrontationFail_Directive_05  # "Pay $3."
+  ConfrontationFail_010: ConfrontationFail_Directive_06
+  ConfrontationFail_011: ConfrontationFail_Directive_07
+  ConfrontationFail_012: ConfrontationFail_Directive_08  # "_If this is not possible, they instead_ **lose 5VP**_._"
+
+  # HunterConf2: a bid
+  HunterConf2_001: HunterConf2_Title
+  HunterConf2_002: HunterConf2_Directive_01
+  HunterConf2_003: HunterConf2_Directive_02
+  HunterConf2_004: HunterConf2_Directive_03
+  HunterConf2_005: HunterConf2_Directive_04              # "If the value is equal to {unleashedExperimentThreshold} or higher, …"
+  HunterConf2_006: HunterConf2_Directive_05
+  HunterConf2_007: HunterConf2_Button                    # "Click to start the bid.", a popup's trigger label
+
+  # TaxesEventNoConfrontation2
+  TaxesEventNoConfrontation2_001: TaxesEventNoConfrontation2_Title
+  TaxesEventNoConfrontation2_002: TaxesEventNoConfrontation2_Narrative
+  TaxesEventNoConfrontation2_003: TaxesEventNoConfrontation2_Directive
+
+  # UniMayor: a sentence that opens by whether the University was built
+  UniMayor_001: UniMayor_Title
+  UniMayor_003: UniMayor_Narrative_UniversityBuilt_Fragment     # "With the continued success of the University"
+  UniMayor_002: UniMayor_Narrative_UniversityNotBuilt_Fragment  # ? "To christen the advantageous construction of the new university"; universityBuilt is set by the symposium, so this is the University the town is only now building
+  UniMayor_004: UniMayor_Narrative_Closing_Fragment     # " and the return of the eccentric family … arranged a large parade."
+  UniMayor_005: UniMayor_Narrative_01
+  UniMayor_006: UniMayor_Narrative_02
+  UniMayor_007: UniMayor_Directive_01
+  UniMayor_008: UniMayor_Directive_02
+
+  # UniCharity: by whether the Mayor is also the most charitable player; each branch's story is two
+  # paragraphs, so the stories are one run
+  UniCharity_001: UniCharity_Title
+  UniCharity_004: UniCharity_Narrative_01                # the Mayor is the most charitable player
+  UniCharity_005: UniCharity_Narrative_02
+  UniCharity_002: UniCharity_Narrative_03                # another player is
+  UniCharity_003: UniCharity_Narrative_04
+  UniCharity_007: UniCharity_Directive_MayorMostCharitable        # "Immediately move **1 space forward** on the Journal track …"
+  UniCharity_006: UniCharity_Directive_OtherPlayerMostCharitable  # "Retrieve a **Charity Memorial** Estate Tile … {mostCharitablePlayerName} III may build this …"
+
+  # UniEquity, UniEquity1
+  UniEquity_001: UniEquity_Title
+  UniEquity_002: UniEquity_Narrative_01
+  UniEquity_003: UniEquity_Narrative_02
+  UniEquity1_001: UniEquity1_Title
+  UniEquity1_002: UniEquity1_Narrative_01
+  UniEquity1_003: UniEquity1_Narrative_02
+
+  # UniEvent1-UltimateDisease
+  UniEvent1_UltimateDisease_001: UniEvent1_UltimateDisease_Title
+  UniEvent1_UltimateDisease_002: UniEvent1_UltimateDisease_Narrative_01
+  UniEvent1_UltimateDisease_003: UniEvent1_UltimateDisease_Narrative_02
+  UniEvent1_UltimateDisease_004: UniEvent1_UltimateDisease_Narrative_03
+  UniEvent1_UltimateDisease_005: UniEvent1_UltimateDisease_Narrative_04
+
+  # UniEvent2-UltimateDisease: a sentence around the study's owner, a player drawn by player count,
+  # then a vote. The five StudyOwner strings hold nothing but their own let's placeholder, one let per
+  # player count; the module logic review (#35) folds them into one draw inside a single sentence.
+  UniEvent2_UltimateDisease_001: UniEvent2_UltimateDisease_Title
+  UniEvent2_UltimateDisease_002: UniEvent2_UltimateDisease_Narrative_Opening_Fragment  # "As the oppressive sunshine illuminated the study of "
+  UniEvent2_UltimateDisease_004: UniEvent2_UltimateDisease_Narrative_StudyOwner_TwoPlayers_Fragment    # ? "{_rnd_studyOwnerName2} ", only a placeholder; for the logic review
+  UniEvent2_UltimateDisease_005: UniEvent2_UltimateDisease_Narrative_StudyOwner_ThreePlayers_Fragment  # ? as above
+  UniEvent2_UltimateDisease_006: UniEvent2_UltimateDisease_Narrative_StudyOwner_FourPlayers_Fragment   # ? as above
+  UniEvent2_UltimateDisease_007: UniEvent2_UltimateDisease_Narrative_StudyOwner_FivePlayers_Fragment   # ? as above
+  UniEvent2_UltimateDisease_003: UniEvent2_UltimateDisease_Narrative_StudyOwner_OtherPlayerCount_Fragment  # ? "{_rnd_studyOwnerNameDefault} ", the switch's default, which 2 to 5 players never reach; for the logic review
+  UniEvent2_UltimateDisease_008: UniEvent2_UltimateDisease_Narrative_Closing_Fragment  # "III, the cousins assembled to finalize their creation. …"
+  UniEvent2_UltimateDisease_009: UniEvent2_UltimateDisease_Narrative_SomeMoreForthcoming  # "Some, however, were more forthcoming with information than others."
+  UniEvent2_UltimateDisease_010: UniEvent2_UltimateDisease_Directive_01
+  UniEvent2_UltimateDisease_011: UniEvent2_UltimateDisease_Directive_02
+  UniEvent2_UltimateDisease_012: UniEvent2_UltimateDisease_Directive_03
+  UniEvent2_UltimateDisease_013: UniEvent2_UltimateDisease_Directive_04
+
+  # UniEvent2-Success
+  UniEvent2_Success_001: UniEvent2_Success_Title
+  UniEvent2_Success_002: UniEvent2_Success_Narrative_01  # "Symptoms: Nausea, fever, vomiting, …"
+  UniEvent2_Success_003: UniEvent2_Success_Narrative_02
+  UniEvent2_Success_004: UniEvent2_Success_Narrative_03
+  UniEvent2_Success_005: UniEvent2_Success_Narrative_04
+  UniEvent2_Success_006: UniEvent2_Success_Directive_01
+  UniEvent2_Success_007: UniEvent2_Success_Directive_02
+
+  # UniEvent2-Failure: the research penalty by player count
+  UniEvent2_Failure_001: UniEvent2_Failure_Title
+  UniEvent2_Failure_002: UniEvent2_Failure_Narrative_01
+  UniEvent2_Failure_003: UniEvent2_Failure_Narrative_02
+  UniEvent2_Failure_004: UniEvent2_Failure_Narrative_03
+  UniEvent2_Failure_005: UniEvent2_Failure_Directive_TwoOrThreePlayers   # "… The player with the lowest total **moves their resear…"
+  UniEvent2_Failure_006: UniEvent2_Failure_Directive_FourOrMorePlayers   # "… The **2** players with the lowest total …"
+  UniEvent2_Failure_007: UniEvent2_Failure_Directive_YayVoters           # "Any player that voted \"yay\" to contribute does not discard an Experiment. …"
+
+  # CharityAwardGood
+  CharityAwardGood_002: CharityAwardGood_Heading         # "**Consideration of Righteousness**"
+  CharityAwardGood_003: CharityAwardGood_Narrative_01
+  CharityAwardGood_004: CharityAwardGood_Narrative_02
+  CharityAwardGood_005: CharityAwardGood_Directive
+
+  # MayoralAward
+  MayoralAward_002: MayoralAward_Heading                 # "**The Benefit of Knowledge**"
+  MayoralAward_003: MayoralAward_Narrative_01
+  MayoralAward_004: MayoralAward_Narrative_02
+  MayoralAward_005: MayoralAward_Directive_01
+  MayoralAward_006: MayoralAward_Directive_02
+
+  # HunterJoin and WolfJoin: pledge service or Choice_DoNothingInstead
+  HunterJoin_001: HunterJoin_Narrative
+  HunterJoin_002: HunterJoin_Choice_PledgeService        # "Pledge your service to the Fraternity of Hunters."
+
+  # RefusalEvent: links labelled with a bare player name follow
+  RefusalEvent_001: RefusalEvent_Title
+  RefusalEvent_002: RefusalEvent_Narrative
+  RefusalEvent_003: RefusalEvent_Prompt                  # "**I introduced myself as:**"
+
+  # JoinedAlready
+  JoinedAlready_001: JoinedAlready_Title
+  JoinedAlready_002: JoinedAlready_Narrative
+
+  # EquitableValues: a paragraph whose second sentence depends on the side that won the war, then the
+  # reward by player count
+  EquitableValues_001: EquitableValues_Title
+  EquitableValues_002: EquitableValues_Narrative_Opening_Fragment     # "For the first time in decades, … a singular and modern identity. "
+  EquitableValues_004: EquitableValues_Narrative_WolvesWon_Fragment   # "The Order of St. Hubertus remained an official moniker, …"
+  EquitableValues_003: EquitableValues_Narrative_HuntersWon_Fragment  # "While members of the Fraternity attended to their dark business, …"
+  EquitableValues_005: EquitableValues_Narrative_01
+  EquitableValues_006: EquitableValues_Narrative_02
+  EquitableValues_007: EquitableValues_Directive_TwoOrThreePlayers    # "The player with the fewest VP gains 1 of their Servants from Lost. …"
+  EquitableValues_008: EquitableValues_Directive_FourOrMorePlayers
+  EquitableValues_009: EquitableValues_Directive_MostPoints           # "The player with the most points gains 2 {icon:creepy_icon}."
+
+  # LycanMessageGood
+  LycanMessageGood_001: LycanMessageGood_Narrative
+
+  # WolvesEco-Friendly
+  WolvesEco_Friendly_001: WolvesEco_Friendly_Title
+  WolvesEco_Friendly_002: WolvesEco_Friendly_Narrative_01
+  WolvesEco_Friendly_003: WolvesEco_Friendly_Narrative_02
+  WolvesEco_Friendly_004: WolvesEco_Friendly_Narrative_03
+  WolvesEco_Friendly_005: WolvesEco_Friendly_Narrative_04
+  WolvesEco_Friendly_006: WolvesEco_Friendly_Narrative_05
+  WolvesEco_Friendly_007: WolvesEco_Friendly_Directive
+
+  # AngryMobStorybook: one of two stories, by angryMobStory; each is four paragraphs, so they're one run
+  AngryMobStorybook_001: AngryMobStorybook_Title
+  AngryMobStorybook_006: AngryMobStorybook_Narrative_01  # angryMobStory 1: "There were moments when the rage amongst the townsfolk …"
+  AngryMobStorybook_007: AngryMobStorybook_Narrative_02
+  AngryMobStorybook_008: AngryMobStorybook_Narrative_03
+  AngryMobStorybook_009: AngryMobStorybook_Narrative_04
+  AngryMobStorybook_002: AngryMobStorybook_Narrative_05  # angryMobStory 2: "To be awakened early morning after a late night's work …"
+  AngryMobStorybook_003: AngryMobStorybook_Narrative_06
+  AngryMobStorybook_004: AngryMobStorybook_Narrative_07
+  AngryMobStorybook_005: AngryMobStorybook_Narrative_08
+  AngryMobStorybook_010: AngryMobStorybook_Directive_01  # "Return a Servant to Lost. "
+  AngryMobStorybook_011: AngryMobStorybook_Directive_02  # "Then lose **{_rnd_angryMobVPLoss}VP**.", only in round 15
+  AngryMobStorybook_012: AngryMobStorybook_Directive_03
+
+  # GoodFrenzyEvent, YesFrenzy, NoFrenzy
+  GoodFrenzyEvent_001: GoodFrenzyEvent_Title
+  GoodFrenzyEvent_002: GoodFrenzyEvent_Narrative_01
+  GoodFrenzyEvent_003: GoodFrenzyEvent_Narrative_02
+  GoodFrenzyEvent_004: GoodFrenzyEvent_Narrative_03
+  YesFrenzy_001: YesFrenzy_Title
+  YesFrenzy_002: YesFrenzy_Narrative_01
+  YesFrenzy_003: YesFrenzy_Narrative_02
+  YesFrenzy_004: YesFrenzy_Narrative_03
+  NoFrenzy_001: NoFrenzy_Title
+  NoFrenzy_002: NoFrenzy_Narrative_01
+  NoFrenzy_003: NoFrenzy_Narrative_02
+  NoFrenzy_004: NoFrenzy_Directive
+
+  # WolvesEvil2: as WolvesEvil1
+  WolvesEvil2_001: WolvesEvil2_Title
+  WolvesEvil2_002: WolvesEvil2_Narrative_01
+  WolvesEvil2_003: WolvesEvil2_Narrative_02
+  WolvesEvil2_004: WolvesEvil2_Directive
+
+  # Preface-TCOD: a foreword, signed
+  Preface_TCOD_001: Preface_TCOD_Title                   # "A Foreword"
+  Preface_TCOD_002: Preface_TCOD_Narrative_01
+  Preface_TCOD_003: Preface_TCOD_Narrative_02
+  Preface_TCOD_004: Preface_TCOD_Narrative_03
+  Preface_TCOD_005: Preface_TCOD_Narrative_04            # "In good health,"
+  Preface_TCOD_006: Preface_TCOD_Narrative_05            # "Dr. Ensign Benwallis"
+
+  # ImmortalitySetup
+  ImmortalitySetup_001: ImmortalitySetup_Heading         # "**To Infinity**"
+
+  # Diseases2: one of two outcomes, by diseaseEventOutcome2, as Diseases1 (batch 10)
+  Diseases2_001: Diseases2_Title_Cleansing               # "A Cleansing"
+  Diseases2_002: Diseases2_Title_WastedPotential         # "Wasted Potential"
+  Diseases2_005: Diseases2_Narrative_Cleansing
+  Diseases2_006: Diseases2_Directive_Cleansing           # "… must **discard an Estate Upgrade tile** to the box or **lose 3VP**."
+  Diseases2_003: Diseases2_Narrative_WastedPotential
+  Diseases2_004: Diseases2_Directive_WastedPotential     # "… must **lose 2VP**."
+
+  # DiseaseEnd
+  DiseaseEnd_001: DiseaseEnd_Title
+  DiseaseEnd_002: DiseaseEnd_Narrative
+  DiseaseEnd_003: DiseaseEnd_Button                      # "Click here to determine the fate of the town...", a popup's trigger label
+  DiseaseEnd_004: DiseaseEnd_Directive_01
+  DiseaseEnd_005: DiseaseEnd_Directive_02
+
+  WolfJoin_001: WolfJoin_Narrative
+  WolfJoin_002: WolfJoin_Choice_PledgeService            # "Pledge your service to the Order of St. Hubertus."
+
+  # HelpingEvil: each player who joined the winning faction is rewarded
+  HelpingEvil_001: HelpingEvil_Title
+  HelpingEvil_002: HelpingEvil_Narrative
+  HelpingEvil_003: HelpingEvil_Directive_RetrieveTokens  # "Retrieve the **{winningFaction}** tokens. …"
+  HelpingEvil_004: HelpingEvil_Directive_FactionReward_A # "{playerNameA} III gains **4VP** and gains a {winningFaction} token."
+  HelpingEvil_005: HelpingEvil_Directive_FactionReward_B
+  HelpingEvil_006: HelpingEvil_Directive_FactionReward_C
+  HelpingEvil_007: HelpingEvil_Directive_FactionReward_D
+  HelpingEvil_008: HelpingEvil_Directive_FactionReward_E
+
+  # MWTokenResolve
+  MWTokenResolve_001: MWTokenResolve_Title
+  MWTokenResolve_002: MWTokenResolve_Narrative_01
+  MWTokenResolve_003: MWTokenResolve_Narrative_02
+  MWTokenResolve_004: MWTokenResolve_Narrative_03
+  MWTokenResolve_005: MWTokenResolve_Directive
+
+  # Evilsforgive: by the side that won; the Fraternity's story starts with the shared
+  # Narrative_FraternityRevelry, and each player who joined the wolves gains Creepy
+  Evilsforgive_001: Evilsforgive_Title_WolvesWon         # "Forgiveness"
+  Evilsforgive_002: Evilsforgive_Title_HuntersWon        # "Still Wary"
+  Evilsforgive_009: Evilsforgive_Narrative_01            # the Order of St. Hubertus won
+  Evilsforgive_010: Evilsforgive_Narrative_02
+  Evilsforgive_011: Evilsforgive_Narrative_03
+  Evilsforgive_012: Evilsforgive_Directive_01            # "Retrieve the **Master's Study** Vanity Estate Upgrade tiles."
+  Evilsforgive_013: Evilsforgive_Directive_02
+  Evilsforgive_003: Evilsforgive_Narrative_04            # the Fraternity won
+  Evilsforgive_004: Evilsforgive_Directive_GainCreepy_A  # "{playerNameA} III **immediately gains 1** {icon:creepy_icon}."
+  Evilsforgive_005: Evilsforgive_Directive_GainCreepy_B
+  Evilsforgive_006: Evilsforgive_Directive_GainCreepy_C
+  Evilsforgive_007: Evilsforgive_Directive_GainCreepy_D
+  Evilsforgive_008: Evilsforgive_Directive_GainCreepy_E
+
+  # SymposiumMiddle: a quote drawn into symposiumQuote, one of whose outcomes is two strings, so the
+  # quotes stay in the run; then the outcome by whether the Yellow Fever cure was published
+  SymposiumMiddle_001: SymposiumMiddle_Title
+  SymposiumMiddle_002: SymposiumMiddle_Narrative_01      # "\"Vague, tawdry.\" The notes from the lectures created a tableau of mixed reactions. "
+  SymposiumMiddle_004: SymposiumMiddle_Narrative_02      # symposiumQuote 1
+  SymposiumMiddle_005: SymposiumMiddle_Narrative_03      # symposiumQuote 2: "\"Of note, however, was one intriguing if not juvenile statement. …"
+  SymposiumMiddle_006: SymposiumMiddle_Narrative_04      # symposiumQuote 2: "'It's simple. Wash your hands after you touch your butt.'\""
+  SymposiumMiddle_003: SymposiumMiddle_Narrative_05      # symposiumQuote 3, the default
+  SymposiumMiddle_007: SymposiumMiddle_Narrative_06
+  SymposiumMiddle_009: SymposiumMiddle_Narrative_YellowFeverCurePublished     # "And it was the **publication** of a **Yellow Fever** inoculation …"
+  SymposiumMiddle_008: SymposiumMiddle_Narrative_YellowFeverCureNotPublished  # "And without the publication of a proposed **Yellow Fever** inoculation, …"
+
+  # PanaceaUnleashCons1 and 2
+  PanaceaUnleashCons1_002: PanaceaUnleashCons1_Narrative
+  PanaceaUnleashCons1_003: PanaceaUnleashCons1_Directive
+  PanaceaUnleashCons2_001: PanaceaUnleashCons2_Narrative
+  PanaceaUnleashCons2_002: PanaceaUnleashCons2_Directive
+
+  # TipsnTricks: advice to the players
+  TipsnTricks_001: TipsnTricks_Directive_01              # "It is almost never advantageous for all players to take the same route."
+  TipsnTricks_002: TipsnTricks_Directive_02
+
+  # NoHospitalCons: a heading for each player who didn't visit the Hospital, each followed by one directive
+  NoHospitalCons_001: NoHospitalCons_Title
+  NoHospitalCons_002: NoHospitalCons_Narrative
+  NoHospitalCons_003: NoHospitalCons_Heading_A           # "**Dr. {playerNameA} III**"
+  NoHospitalCons_005: NoHospitalCons_Heading_B
+  NoHospitalCons_006: NoHospitalCons_Heading_C
+  NoHospitalCons_007: NoHospitalCons_Heading_D
+  NoHospitalCons_008: NoHospitalCons_Heading_E
+  NoHospitalCons_004: NoHospitalCons_Directive           # "Move forward **1 level on the Journal Track of your choice**.", after each heading
+
+  # S5HospA3: by the Panacea choice; each branch's story is two paragraphs, so the stories are one run
+  S5HospA3_001: S5HospA3_Title_RelentlessOpposition      # no choice, or the Panacea unleashed
+  S5HospA3_002: S5HospA3_Title_AllureOfDiscovery         # the Panacea published
+  S5HospA3_005: S5HospA3_Narrative_01                    # no choice: "… without the hope pr…"
+  S5HospA3_006: S5HospA3_Narrative_02                    # both: "A most pitiful display …"
+  S5HospA3_007: S5HospA3_Narrative_03                    # unleashed: "… the nonsensical dec…"
+  S5HospA3_003: S5HospA3_Narrative_04                    # published
+  S5HospA3_004: S5HospA3_Narrative_05
+
+  # NewMaster3E, MWCreationHubE and MWCompleteHubE: player E's, as players A to D's (batches 10 and 11)
+  NewMaster3E_001: NewMaster3E_Title                     # "The {_rnd_masterworkAdjectiveE} {masterworkNameE}"
+  MWCreationHubE_001: MWCreationHubE_Heading             # "**{masterworkNameE}**"
+  MWCreationHubE_003: MWCreationHubE_Directive_Cost_Creature
+  MWCreationHubE_004: MWCreationHubE_Directive_Cost_Superpower
+  MWCreationHubE_005: MWCreationHubE_Directive_Cost_Robot
+  MWCreationHubE_006: MWCreationHubE_Directive_Cost_Weapon
+  MWCreationHubE_007: MWCreationHubE_Directive_Cost_Medicine
+  MWCreationHubE_008: MWCreationHubE_Directive_Cost_Drug
+  MWCreationHubE_009: MWCreationHubE_Directive_Cost_DemonicCreature
+  MWCreationHubE_002: MWCreationHubE_Directive_Cost_Ritual          # the default case
+  MWCompleteHubE_001: MWCompleteHubE_Heading             # "**{_rnd_masterworkExclamationE} - {playerNameE} - Journal Entry Excerpt**"
+  MWCompleteHubE_003: MWCompleteHubE_Narrative_MasterworkCreation_Superpower
+  MWCompleteHubE_004: MWCompleteHubE_Narrative_MasterworkCreation_Robot
+  MWCompleteHubE_005: MWCompleteHubE_Narrative_MasterworkCreation_Medicine
+  MWCompleteHubE_006: MWCompleteHubE_Narrative_MasterworkCreation_Drug
+  MWCompleteHubE_007: MWCompleteHubE_Narrative_MasterworkCreation_DemonicCreature  # shown when masterworkTypeD is "demon", as the source has it
+  MWCompleteHubE_002: MWCompleteHubE_Narrative_MasterworkCreation_Ritual
+
+  # CureNegCons
+  CureNegCons_001: CureNegCons_Title
+  CureNegCons_002: CureNegCons_Narrative_01
+  CureNegCons_003: CureNegCons_Narrative_02
+  CureNegCons_004: CureNegCons_Directive
+
+  # YellowFeverCureSignin: links labelled with each player's shared Character_DrName key follow
+  YellowFeverCureSignin_001: YellowFeverCureSignin_Title
+  YellowFeverCureSignin_002: YellowFeverCureSignin_Narrative
+  YellowFeverCureSignin_003: YellowFeverCureSignin_Prompt  # "**Which individual completed the Yellow Fever Inoculation Experiment?**"
+
+  # The action spaces: University, Church, HardwareStore1, BookStore3, Warehouse4 and PetStore5
+  University_001: University_Directive                   # "Pay $1 to gain a Caretaker from Lost and place it in your Quarters. "
+  Church_001: Church_Directive_01
+  Church_002: Church_Directive_02                        # "_For example, if the cost is 1/2/3 and you pay $2, you will lose 2 Creepy._"
+  HardwareStore1_001: HardwareStore1_Directive_01
+  HardwareStore1_002: HardwareStore1_Directive_02
+  BookStore3_001: BookStore3_Directive                   # before the shared Directive_MultiplePieces_KnowledgeType
+  Warehouse4_001: Warehouse4_Directive_01
+  Warehouse4_002: Warehouse4_Directive_02
+  PetStore5_001: PetStore5_Title                         # "Friendly Pet Store"
+  PetStore5_002: PetStore5_Directive
+
+  # 3ExperimentsRes: a sentence around the laboratory, by symposiumField
+  _3ExperimentsRes_001: _3ExperimentsRes_Narrative_01
+  _3ExperimentsRes_002: _3ExperimentsRes_Narrative_Opening_Fragment      # "One such visitation occurred at the laboratory of … by the excee…"
+  _3ExperimentsRes_003: _3ExperimentsRes_Narrative_Biology_Fragment      # "display of colorful Chemicals and unique specimens …"
+  _3ExperimentsRes_004: _3ExperimentsRes_Narrative_Chemistry_Fragment
+  _3ExperimentsRes_005: _3ExperimentsRes_Narrative_Engineering_Fragment
+  _3ExperimentsRes_006: _3ExperimentsRes_Narrative_Closing_Fragment      # " Certainly immense strides forward had been made in {symposiumField}."
+  _3ExperimentsRes_007: _3ExperimentsRes_Narrative_02
+  _3ExperimentsRes_008: _3ExperimentsRes_Directive
+
+  # PanaceaMessage: the secret conversation, in a popup, and the choice it ends with
+  PanaceaMessage_001: PanaceaMessage_Heading             # "**Unintended Results**"
+  PanaceaMessage_002: PanaceaMessage_Narrative_01
+  PanaceaMessage_003: PanaceaMessage_Narrative_02
+  PanaceaMessage_004: PanaceaMessage_Narrative_03
+  PanaceaMessage_005: PanaceaMessage_Prompt              # "**Do you wish to publish your findings or would you like unleash your creation on your rivals?**"
+  PanaceaMessage_006: PanaceaMessage_Choice_Publish      # "Publish my findings for fame.", panaceaChoice "publish"
+  PanaceaMessage_008: PanaceaMessage_Choice_Unleash      # "Unleash my creation!", panaceaChoice "unleash"
+
+  # ImmortalityMWUpdate and ImmortalityMWUpdate2
+  ImmortalityMWUpdate_001: ImmortalityMWUpdate_Title
+  ImmortalityMWUpdate_002: ImmortalityMWUpdate_Narrative
+  ImmortalityMWUpdate_003: ImmortalityMWUpdate_Prompt    # "Does any player have the **Immortality** Masterwork Experiment?"
+  ImmortalityMWUpdate2_001: ImmortalityMWUpdate2_Title
+  ImmortalityMWUpdate2_002: ImmortalityMWUpdate2_Narrative
+  ImmortalityMWUpdate2_003: ImmortalityMWUpdate2_Directive
+
+  # SpecialGen1: setup, in a popup
+  SpecialGen1_001: SpecialGen1_Directive_01              # "**Retrieve the {icon:storybook} tokens.**"
+  SpecialGen1_002: SpecialGen1_Directive_02
+  SpecialGen1_003: SpecialGen1_Directive_03
+  SpecialGen1_004: SpecialGen1_Directive_04
+
+  # SymposiumEvent2: a sentence around the lecturers, by symposiumField
+  SymposiumEvent2_001: SymposiumEvent2_Title
+  SymposiumEvent2_002: SymposiumEvent2_Narrative_Opening_Fragment        # "The symposium began with a series of lectures from various noted "
+  SymposiumEvent2_004: SymposiumEvent2_Narrative_Biology_Fragment        # "biologists"
+  SymposiumEvent2_005: SymposiumEvent2_Narrative_Chemistry_Fragment      # "chemists"
+  SymposiumEvent2_003: SymposiumEvent2_Narrative_Engineering_Fragment    # "engineers", the default case
+  SymposiumEvent2_006: SymposiumEvent2_Narrative_Closing_Fragment        # " from Eastern Europe. …"
+  SymposiumEvent2_007: SymposiumEvent2_Narrative_01
+  SymposiumEvent2_008: SymposiumEvent2_Narrative_02
+
+  # 1sttime-Suspicion: setup, in a popup
+  _1sttime_Suspicion_001: _1sttime_Suspicion_Directive_01  # "Place the Suspicion marker on space **{suspicionMarkerSpace}** …"
+  _1sttime_Suspicion_002: _1sttime_Suspicion_Heading       # "**Suspicion Marker**"
+  _1sttime_Suspicion_003: _1sttime_Suspicion_Directive_02
+
+  # University1: a sentence after the shared Directive_PlaceSuspicionMarker_Lead
+  University1_001: University1_Directive_TurnToPageTen   # "Turn to page **10** of the Village Chronicle."
+  University1_002: University1_Directive_SuspicionMarkerSpace_Fragment  # "**{suspicionMarkerSpace}** and the {icon:angrymob_icon} token one space to the left. "
+
+  # EvilWolvesEventStart
+  EvilWolvesEventStart_001: EvilWolvesEventStart_Title
+  EvilWolvesEventStart_002: EvilWolvesEventStart_Narrative_01
+  EvilWolvesEventStart_003: EvilWolvesEventStart_Narrative_02
+  EvilWolvesEventStart_004: EvilWolvesEventStart_Narrative_03
+  EvilWolvesEventStart_005: EvilWolvesEventStart_Narrative_04
+
+  # roundEndKnowledge: reached from NoUni1 in round 16, then from NoUni2
+  roundEndKnowledge_001: roundEndKnowledge_Title
+  roundEndKnowledge_003: roundEndKnowledge_Narrative_RoundSixteen  # "The townsfolk chose to remain ignorant of the technological advances …"
+  roundEndKnowledge_002: roundEndKnowledge_Narrative_LaterRounds   # "The hostility had not abated. …"
+  roundEndKnowledge_004: roundEndKnowledge_Directive
+
+  # TieredRewards1: the rewards are shared keys, drawn by donation level
+  TieredRewards1_001: TieredRewards1_Title
+  TieredRewards1_002: TieredRewards1_Narrative
+  TieredRewards1_014: TieredRewards1_Directive           # "Any player that chose not to donate **returns a Servant to Lost** …"
+
+  # CannotParticipate
+  CannotParticipate_001: CannotParticipate_Title
+  CannotParticipate_002: CannotParticipate_Narrative_01
+  CannotParticipate_003: CannotParticipate_Narrative_02
+  CannotParticipate_004: CannotParticipate_Narrative_03
+  CannotParticipate_005: CannotParticipate_Directive
+
+  # HuntNorth, HuntWest, HuntEast, HuntSouth: where the hunting party went, before the beast passage
+  # it draws
+  HuntNorth_001: HuntNorth_Narrative                     # "The Hunting party explored the foggy Moors to the North."
+  HuntWest_001: HuntWest_Narrative
+  HuntEast_001: HuntEast_Narrative
+  HuntSouth_001: HuntSouth_Narrative
+
+  # The beast passages, included by the hunts: an encounter, and the line that ends it, before
+  # HuntNight1 or HuntNight2 names the sacrifice in its title
+  Pricolici_002: Pricolici_Narrative_01
+  Pricolici_003: Pricolici_Narrative_02
+  Pricolici_004: Pricolici_Narrative_SacrificeRequired   # "The **Pricolici** required a sacrifice: "
+  Moon_Presence_002: Moon_Presence_Narrative_01
+  Moon_Presence_003: Moon_Presence_Narrative_02
+  Moon_Presence_005: Moon_Presence_Narrative_SacrificeRequired
+  Wight_001: Wight_Narrative_Encounter                   # the one paragraph of the encounter
+  Wight_002: Wight_Narrative_SacrificeRequired
+  Troll_001: Troll_Narrative_01
+  Troll_002: Troll_Narrative_02
+  Troll_003: Troll_Narrative_SacrificeRequired
+  Golem_002: Golem_Narrative_01
+  Golem_003: Golem_Narrative_02
+  Golem_004: Golem_Narrative_SacrificeRequired
+  Manticore_001: Manticore_Narrative_01
+  Manticore_002: Manticore_Narrative_02
+  Manticore_003: Manticore_Narrative_SacrificeRequired
+  Strigoi_002: Strigoi_Narrative_01
+  Strigoi_003: Strigoi_Narrative_02
+  Strigoi_004: Strigoi_Narrative_SacrificeRequired
+  Priest_001: Priest_Narrative_01
+  Priest_002: Priest_Narrative_02
+  Priest_003: Priest_Narrative_SacrificeRequired
+
+  # HuntSuccess1: three random pools. The title's adjective and the reward are drawn into the same
+  # let, _rnd_huntSuccessReward (named for the reward), so the adjectives' pool is named for what it
+  # says; its members take their place in the list, which shared Masterwork_Adjective_ keys share.
+  HuntSuccess1_001: HuntSuccess1_Title                   # "{_rnd_huntSuccessReward} Success!"
+  HuntSuccess1_002: HuntSuccess1_SuccessAdjective_1      # "Majestic"
+  HuntSuccess1_003: HuntSuccess1_SuccessAdjective_3      # "Grand"
+  HuntSuccess1_004: HuntSuccess1_SuccessAdjective_5      # "Extraordinary"
+  HuntSuccess1_005: HuntSuccess1_BeastDeathCry_1         # "loud shriek", _rnd_beastDeathCry
+  HuntSuccess1_006: HuntSuccess1_BeastDeathCry_2
+  HuntSuccess1_007: HuntSuccess1_BeastDeathCry_3
+  HuntSuccess1_008: HuntSuccess1_Narrative
+  HuntSuccess1_009: HuntSuccess1_HuntSuccessReward_1     # "2VP", _rnd_huntSuccessReward
+  HuntSuccess1_010: HuntSuccess1_HuntSuccessReward_2     # "3VP"
+  HuntSuccess1_011: HuntSuccess1_HuntSuccessReward_3     # "a Knowledge of your choice"
+  HuntSuccess1_012: HuntSuccess1_Directive
+
+  # HuntFail1: two random pools
+  HuntFail1_001: HuntFail1_Title                         # "{_rnd_huntFailureAdjective} Failure!"
+  HuntFail1_002: HuntFail1_HuntFailureAdjective_1        # "Miserable"
+  HuntFail1_003: HuntFail1_HuntFailureAdjective_2
+  HuntFail1_004: HuntFail1_HuntFailureAdjective_3
+  HuntFail1_005: HuntFail1_HuntFailureAdjective_4
+  HuntFail1_006: HuntFail1_HuntFailureAdjective_5
+  HuntFail1_007: HuntFail1_BeastTriumph_1                # "seemed to cackle to itself", _rnd_beastTriumph
+  HuntFail1_008: HuntFail1_BeastTriumph_2
+  HuntFail1_009: HuntFail1_BeastTriumph_3
+  HuntFail1_010: HuntFail1_Narrative
+  HuntFail1_011: HuntFail1_Directive
+
+  # OptiontoKillYes: the choice, then a lead-in to the shared Click_ContinueNoPunct
+  OptiontoKillYes_001: OptiontoKillYes_Title
+  OptiontoKillYes_002: OptiontoKillYes_Narrative_01
+  OptiontoKillYes_003: OptiontoKillYes_Narrative_02
+  OptiontoKillYes_004: OptiontoKillYes_Directive_01
+  OptiontoKillYes_005: OptiontoKillYes_Directive_02      # "If a player **discards an Immortality card**, they immediately:"
+  OptiontoKillYes_006: OptiontoKillYes_Directive_03
+  OptiontoKillYes_007: OptiontoKillYes_Directive_04
+  OptiontoKillYes_008: OptiontoKillYes_Directive_OnceAllChosen_Fragment  # "Once all players have chosen", before "click here to continue"
+
+  # OptiontoKillStart
+  OptiontoKillStart_001: OptiontoKillStart_Title
+  OptiontoKillStart_002: OptiontoKillStart_Narrative_01
+  OptiontoKillStart_003: OptiontoKillStart_Narrative_02
+  OptiontoKillStart_004: OptiontoKillStart_Narrative_03  # "… The note reads:"
+  OptiontoKillStart_005: OptiontoKillStart_Narrative_04
+
+  # S5SpecialVote: the electricity vote
+  S5SpecialVote_001: S5SpecialVote_Title                 # "VOTE"
+  S5SpecialVote_002: S5SpecialVote_Directive_01
+  S5SpecialVote_003: S5SpecialVote_Directive_02          # "**Yay** is a vote to facilitate electricity, …"
+  S5SpecialVote_004: S5SpecialVote_Directive_03
