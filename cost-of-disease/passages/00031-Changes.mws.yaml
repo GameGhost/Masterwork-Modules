@@ -26,7 +26,7 @@ nodes:
   value: 'restext://Changes_004'
 # ../.source/TheCostofDisease_Eng_v10.cs:4328
 - type: 'assign'
-  var: 'devpage'
+  var: 'devastationSetupShown'
   expr: '0'
 # ../.source/TheCostofDisease_Eng_v10.cs:4327
 - type: 'break'
@@ -52,168 +52,168 @@ nodes:
     value: 'restext://Changes_005'
   # ../.source/TheCostofDisease_Eng_v10.cs:4354
   - type: 'assign'
-    var: 'build'
+    var: 'buildingTileNumbers'
     expr: '[1, 2, 3, 4, 5]'
   # ../.source/TheCostofDisease_Eng_v10.cs:4355
   - type: 'conditional'
     # ../en-US.restext:201 | "bank"
-    if: 'building == "restext://Location_Bank_Lower"'
+    if: 'mayorsBuilding == "restext://Location_Bank_Lower"'
     then:
     # ../.source/TheCostofDisease_Eng_v10.cs:4357
     - type: 'assign'
-      var: 'build'
-      expr: 'build.except(2)'
+      var: 'buildingTileNumbers'
+      expr: 'buildingTileNumbers.except(2)'
     else:
     # ../.source/TheCostofDisease_Eng_v10.cs:4362
     - type: 'assign'
-      var: 'build'
-      expr: 'build.except(3)'
+      var: 'buildingTileNumbers'
+      expr: 'buildingTileNumbers.except(3)'
   # ../.source/TheCostofDisease_Eng_v10.cs:4364
   - type: 'assign'
-    var: 'build'
-    expr: 'build.shuffled("Changes_0")'
+    var: 'buildingTileNumbers'
+    expr: 'buildingTileNumbers.shuffled("Changes_0")'
   # ../.source/TheCostofDisease_Eng_v10.cs:4365
   - type: 'assign'
-    var: 'buildA'
-    expr: 'build[0]'
+    var: 'spotABuildingNumber'
+    expr: 'buildingTileNumbers[0]'
   # ../.source/TheCostofDisease_Eng_v10.cs:4366
   - type: 'assign'
-    var: 'buildB'
-    expr: 'build[1]'
+    var: 'spotBBuildingNumber'
+    expr: 'buildingTileNumbers[1]'
   # ../.source/TheCostofDisease_Eng_v10.cs:4367
   - type: 'switch'
-    on: 'building'
+    on: 'mayorsBuilding'
     cases:
     # ../en-US.restext:201 | "bank"
     - match: 'restext://Location_Bank_Lower'
       nodes:
       # ../.source/TheCostofDisease_Eng_v10.cs:4369
       - type: 'assign'
-        var: 'buildC'
+        var: 'spotCBuildingNumber'
         expr: '2'
     # ../en-US.restext:202 | "library"
     - match: 'restext://Location_Library_Lower'
       nodes:
       # ../.source/TheCostofDisease_Eng_v10.cs:4373
       - type: 'assign'
-        var: 'buildC'
+        var: 'spotCBuildingNumber'
         expr: '3'
     default:
     # ../.source/TheCostofDisease_Eng_v10.cs:4377
     - type: 'assign'
-      var: 'buildC'
-      expr: 'build[2]'
+      var: 'spotCBuildingNumber'
+      expr: 'buildingTileNumbers[2]'
   # ../.source/TheCostofDisease_Eng_v10.cs:4379
   - type: 'switch'
-    on: 'buildA'
+    on: 'spotABuildingNumber'
     cases:
     - match: 1
       nodes:
       # ../.source/TheCostofDisease_Eng_v10.cs:4381
       - type: 'assign'
-        var: 'ba'
+        var: 'spotABuilding'
         # ../en-US.restext:11 | "Hardware Store"
         expr: '"restext://Building_HardwareStore"'
     - match: 2
       nodes:
       # ../.source/TheCostofDisease_Eng_v10.cs:4385
       - type: 'assign'
-        var: 'ba'
+        var: 'spotABuilding'
         # ../en-US.restext:14 | "Wire Service"
         expr: '"restext://Building_WireService"'
     - match: 3
       nodes:
       # ../.source/TheCostofDisease_Eng_v10.cs:4389
       - type: 'assign'
-        var: 'ba'
+        var: 'spotABuilding'
         # ../en-US.restext:9 | "Book Store"
         expr: '"restext://Building_BookStore"'
     - match: 4
       nodes:
       # ../.source/TheCostofDisease_Eng_v10.cs:4393
       - type: 'assign'
-        var: 'ba'
+        var: 'spotABuilding'
         # ../en-US.restext:13 | "Warehouse"
         expr: '"restext://Building_Warehouse"'
     default:
     # ../.source/TheCostofDisease_Eng_v10.cs:4398
     - type: 'assign'
-      var: 'ba'
+      var: 'spotABuilding'
       # ../en-US.restext:12 | "Pet Store"
       expr: '"restext://Building_PetStore"'
   # ../.source/TheCostofDisease_Eng_v10.cs:4400
   - type: 'switch'
-    on: 'buildB'
+    on: 'spotBBuildingNumber'
     cases:
     - match: 1
       nodes:
       # ../.source/TheCostofDisease_Eng_v10.cs:4402
       - type: 'assign'
-        var: 'bb'
+        var: 'spotBBuilding'
         # ../en-US.restext:11 | "Hardware Store"
         expr: '"restext://Building_HardwareStore"'
     - match: 2
       nodes:
       # ../.source/TheCostofDisease_Eng_v10.cs:4406
       - type: 'assign'
-        var: 'bb'
+        var: 'spotBBuilding'
         # ../en-US.restext:14 | "Wire Service"
         expr: '"restext://Building_WireService"'
     - match: 3
       nodes:
       # ../.source/TheCostofDisease_Eng_v10.cs:4410
       - type: 'assign'
-        var: 'bb'
+        var: 'spotBBuilding'
         # ../en-US.restext:9 | "Book Store"
         expr: '"restext://Building_BookStore"'
     - match: 4
       nodes:
       # ../.source/TheCostofDisease_Eng_v10.cs:4414
       - type: 'assign'
-        var: 'bb'
+        var: 'spotBBuilding'
         # ../en-US.restext:13 | "Warehouse"
         expr: '"restext://Building_Warehouse"'
     default:
     # ../.source/TheCostofDisease_Eng_v10.cs:4419
     - type: 'assign'
-      var: 'bb'
+      var: 'spotBBuilding'
       # ../en-US.restext:12 | "Pet Store"
       expr: '"restext://Building_PetStore"'
   # ../.source/TheCostofDisease_Eng_v10.cs:4421
   - type: 'switch'
-    on: 'buildC'
+    on: 'spotCBuildingNumber'
     cases:
     - match: 1
       nodes:
       # ../.source/TheCostofDisease_Eng_v10.cs:4423
       - type: 'assign'
-        var: 'bc'
+        var: 'spotCBuilding'
         # ../en-US.restext:11 | "Hardware Store"
         expr: '"restext://Building_HardwareStore"'
     - match: 2
       nodes:
       # ../.source/TheCostofDisease_Eng_v10.cs:4427
       - type: 'assign'
-        var: 'bc'
+        var: 'spotCBuilding'
         # ../en-US.restext:14 | "Wire Service"
         expr: '"restext://Building_WireService"'
     - match: 3
       nodes:
       # ../.source/TheCostofDisease_Eng_v10.cs:4431
       - type: 'assign'
-        var: 'bc'
+        var: 'spotCBuilding'
         # ../en-US.restext:9 | "Book Store"
         expr: '"restext://Building_BookStore"'
     - match: 4
       nodes:
       # ../.source/TheCostofDisease_Eng_v10.cs:4435
       - type: 'assign'
-        var: 'bc'
+        var: 'spotCBuilding'
         # ../en-US.restext:13 | "Warehouse"
         expr: '"restext://Building_Warehouse"'
     default:
     # ../.source/TheCostofDisease_Eng_v10.cs:4440
     - type: 'assign'
-      var: 'bc'
+      var: 'spotCBuilding'
       # ../en-US.restext:12 | "Pet Store"
       expr: '"restext://Building_PetStore"'

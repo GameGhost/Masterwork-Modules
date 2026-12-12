@@ -6,7 +6,7 @@ layout: 'narration'
 nodes:
 # ../.source/TheCostofDisease_Eng_v10.cs:11213
 - type: 'conditional'
-  if: '!meet'
+  if: '!secretMeetingPlayerName'
   then:
   # ../.source/TheCostofDisease_Eng_v10.cs:11215
   - type: 'goto'
@@ -29,27 +29,27 @@ nodes:
   content:
   # ../.source/TheCostofDisease_Eng_v10.cs:11263
   - type: 'let'
-    var: '_rnd_HubertusWolves2_0'
+    var: '_rnd_wolvesLetterMonth2'
     # ../en-US.restext:15 | Calendar_April | "April"
     # ../en-US.restext:16 | Calendar_August | "August"
     # ../en-US.restext:17 | Calendar_October | "October"
     expr: '["restext://Calendar_April", "restext://Calendar_August", "restext://Calendar_October"].shuffled("HubertusWolves2_0")[0]'
   # ../.source/TheCostofDisease_Eng_v10.cs:11265
   - type: 'let'
-    var: '_rnd_HubertusWolves2_1'
+    var: '_rnd_wolvesLetterDay2'
     expr: 'rand_between(1, 29, "HubertusWolves2_1")'
   # ../.source/TheCostofDisease_Eng_v10.cs:11262
   - type: 'text'
     # ../en-US.restext:1156 | "**Upon a Secret Meeting -..."
     value: 'restext://HubertusWolves2_001'
     lets:
-    - '_rnd_HubertusWolves2_0'
-    - '_rnd_HubertusWolves2_1'
+    - '_rnd_wolvesLetterMonth2'
+    - '_rnd_wolvesLetterDay2'
   # ../.source/TheCostofDisease_Eng_v10.cs:11268
   - type: 'break'
   # ../.source/TheCostofDisease_Eng_v10.cs:11269
   - type: 'text'
-    # ../en-US.restext:265 | "I, {meet}, am writing thi..."
+    # ../en-US.restext:265 | "I, {secretMeetingPlayerName}, am writing thi..."
     value: 'restext://Narrative_Letter_HubertusMeeting'
   # ../.source/TheCostofDisease_Eng_v10.cs:11274
   - type: 'break'
@@ -62,14 +62,14 @@ nodes:
   - type: 'conditional'
     conditions:
     # ../en-US.restext:28 | "evil"
-    - if: 'wolves == "restext://Choice_Evil_Lower"'
+    - if: 'wolvesAlignment == "restext://Alignment_Evil"'
       then:
       # ../.source/TheCostofDisease_Eng_v10.cs:11279
       - type: 'text'
         # ../en-US.restext:263 | "nefarious. The malevolent..."
         value: 'restext://Narrative_Letter_HubertusIntentNefarious'
     # ../en-US.restext:29 | "good"
-    - if: 'wolves == "restext://Choice_Good_Lower"'
+    - if: 'wolvesAlignment == "restext://Alignment_Good"'
       then:
       # ../.source/TheCostofDisease_Eng_v10.cs:11291
       - type: 'text'
@@ -105,47 +105,47 @@ nodes:
     onclick:
     # ../.source/TheCostofDisease_Eng_v10.cs:11234
     - type: 'conditional'
-      if: 'meet == playerNameA'
+      if: 'secretMeetingPlayerName == playerNameA'
       then:
       # ../.source/TheCostofDisease_Eng_v10.cs:11236
       - type: 'assign'
-        var: 'allyA'
+        var: 'joinedFactionA'
         # ../en-US.restext:127 | "wolves"
         expr: '"restext://Faction_Wolves_Lower"'
     # ../.source/TheCostofDisease_Eng_v10.cs:11238
     - type: 'conditional'
-      if: 'meet == playerNameB'
+      if: 'secretMeetingPlayerName == playerNameB'
       then:
       # ../.source/TheCostofDisease_Eng_v10.cs:11240
       - type: 'assign'
-        var: 'allyB'
+        var: 'joinedFactionB'
         # ../en-US.restext:127 | "wolves"
         expr: '"restext://Faction_Wolves_Lower"'
     # ../.source/TheCostofDisease_Eng_v10.cs:11242
     - type: 'conditional'
-      if: 'meet == playerNameC'
+      if: 'secretMeetingPlayerName == playerNameC'
       then:
       # ../.source/TheCostofDisease_Eng_v10.cs:11244
       - type: 'assign'
-        var: 'allyC'
+        var: 'joinedFactionC'
         # ../en-US.restext:127 | "wolves"
         expr: '"restext://Faction_Wolves_Lower"'
     # ../.source/TheCostofDisease_Eng_v10.cs:11246
     - type: 'conditional'
-      if: 'meet == playerNameD'
+      if: 'secretMeetingPlayerName == playerNameD'
       then:
       # ../.source/TheCostofDisease_Eng_v10.cs:11248
       - type: 'assign'
-        var: 'allyD'
+        var: 'joinedFactionD'
         # ../en-US.restext:127 | "wolves"
         expr: '"restext://Faction_Wolves_Lower"'
     # ../.source/TheCostofDisease_Eng_v10.cs:11250
     - type: 'conditional'
-      if: 'meet == playerNameE'
+      if: 'secretMeetingPlayerName == playerNameE'
       then:
       # ../.source/TheCostofDisease_Eng_v10.cs:11252
       - type: 'assign'
-        var: 'allyE'
+        var: 'joinedFactionE'
         # ../en-US.restext:127 | "wolves"
         expr: '"restext://Faction_Wolves_Lower"'
   # ../.source/TheCostofDisease_Eng_v10.cs:11314

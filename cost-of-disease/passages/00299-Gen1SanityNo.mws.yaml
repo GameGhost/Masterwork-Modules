@@ -8,31 +8,31 @@ layout: 'narration'
 nodes:
 # ../.source/TheCostofDisease_Eng_v10.cs:30803
 - type: 'assign'
-  var: 'vacation'
+  var: 'vacationOfferAccepted'
   # ../en-US.restext:30 | "no"
-  expr: '"restext://Choice_No_Lower"'
+  expr: '"restext://YesNo_No"'
 # ../.source/TheCostofDisease_Eng_v10.cs:30805
 - type: 'text'
   # ../en-US.restext:2483 | "There was no time to rest..."
   value: 'restext://Gen1SanityNo_002'
 # ../.source/TheCostofDisease_Eng_v10.cs:30812
 - type: 'conditional'
-  if: 'Gen1SanityNonextPsg == "" || Gen1SanityNonextPsg == 0'
+  if: 'Gen1SanityNo_next == "" || Gen1SanityNo_next == 0'
   then:
   # ../.source/TheCostofDisease_Eng_v10.cs:30814
   - type: 'assign'
-    var: 'Gen1SanityNonextPsg'
+    var: 'Gen1SanityNo_next'
     expr: 'rand_between(1, 2, "Gen1SanityNo_0")'
 # ../.source/TheCostofDisease_Eng_v10.cs:30816
 - type: 'assign'
-  var: 'randrew'
-  expr: 'Gen1SanityNonextPsg'
+  var: 'refusalOutcome'
+  expr: 'Gen1SanityNo_next'
 # ../.source/TheCostofDisease_Eng_v10.cs:30810
 - type: 'break'
   style: 'paragraph'
 # ../.source/TheCostofDisease_Eng_v10.cs:30817
 - type: 'conditional'
-  if: 'randrew == 1'
+  if: 'refusalOutcome == 1'
   then:
   # ../.source/TheCostofDisease_Eng_v10.cs:30821
   - type: 'popup'
@@ -51,7 +51,7 @@ nodes:
     content:
     # ../.source/TheCostofDisease_Eng_v10.cs:30849
     - type: 'assign'
-      var: 'sane3'
+      var: 'sanityEventResolved'
       expr: '1'
     # ../.source/TheCostofDisease_Eng_v10.cs:30858
     - type: 'break'
@@ -69,7 +69,7 @@ nodes:
       nodes:
       # ../.source/TheCostofDisease_Eng_v10.cs:30828
       - type: 'assign'
-        var: 'sane3'
+        var: 'sanityEventResolved'
         expr: '1'
       # ../.source/TheCostofDisease_Eng_v10.cs:30829
       - type: 'link'
@@ -81,7 +81,7 @@ nodes:
       nodes:
       # ../.source/TheCostofDisease_Eng_v10.cs:30833
       - type: 'assign'
-        var: 'sane3'
+        var: 'sanityEventResolved'
         expr: '1'
       # ../.source/TheCostofDisease_Eng_v10.cs:30834
       - type: 'link'
@@ -92,7 +92,7 @@ nodes:
     default:
     # ../.source/TheCostofDisease_Eng_v10.cs:30839
     - type: 'assign'
-      var: 'sane3'
+      var: 'sanityEventResolved'
       expr: '1'
     # ../.source/TheCostofDisease_Eng_v10.cs:30840
     - type: 'link'

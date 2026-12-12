@@ -17,11 +17,11 @@ nodes:
 # ../.source/TheCostofDisease_Eng_v10.cs:5014
 - type: 'conditional'
   # ../en-US.restext:34 | "yes"
-  if: 'uni == "restext://Choice_Yes_Lower"'
+  if: 'universityBuilt == "restext://YesNo_Yes"'
   then:
   # ../.source/TheCostofDisease_Eng_v10.cs:5016
   - type: 'conditional'
-    if: 'twopage == 0'
+    if: 'hospitalSetupShown == 0'
     then:
     # ../.source/TheCostofDisease_Eng_v10.cs:5020
     - type: 'popup'
@@ -37,7 +37,7 @@ nodes:
       # ../.source/TheCostofDisease_Eng_v10.cs:5026
       - type: 'conditional'
         # ../en-US.restext:201 | "bank"
-        if: 'building == "restext://Location_Bank_Lower"'
+        if: 'mayorsBuilding == "restext://Location_Bank_Lower"'
         then:
         # ../.source/TheCostofDisease_Eng_v10.cs:5028
         - type: 'text'
@@ -76,7 +76,7 @@ nodes:
   style: 'paragraph'
 # ../.source/TheCostofDisease_Eng_v10.cs:5076
 - type: 'switch'
-  on: 'cured'
+  on: 'cureOutcome'
   cases:
   - match: 0
     nodes:
@@ -119,7 +119,7 @@ nodes:
   style: 'paragraph'
 # ../.source/TheCostofDisease_Eng_v10.cs:5120
 - type: 'conditional'
-  if: 'trigger35 == 0'
+  if: 'thirtyFiveVPReached == 0'
   then:
   # ../.source/TheCostofDisease_Eng_v10.cs:5125
   - type: 'section'
@@ -145,7 +145,7 @@ nodes:
   style: 'paragraph'
 # ../.source/TheCostofDisease_Eng_v10.cs:5143
 - type: 'conditional'
-  if: 'sciadv == 0'
+  if: 'scienceAdvancementClaimed == 0'
   then:
   # ../.source/TheCostofDisease_Eng_v10.cs:5147
   - type: 'section'

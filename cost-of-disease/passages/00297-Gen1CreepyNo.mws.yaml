@@ -8,9 +8,9 @@ layout: 'narration'
 nodes:
 # ../.source/TheCostofDisease_Eng_v10.cs:30603
 - type: 'assign'
-  var: 'seedy'
+  var: 'creepyOfferAccepted'
   # ../en-US.restext:30 | "no"
-  expr: '"restext://Choice_No_Lower"'
+  expr: '"restext://YesNo_No"'
 # ../.source/TheCostofDisease_Eng_v10.cs:30605
 - type: 'text'
   # ../en-US.restext:2469 | "As one might expect, the ..."
@@ -31,22 +31,22 @@ nodes:
   value: 'restext://Gen1CreepyNo_004'
 # ../.source/TheCostofDisease_Eng_v10.cs:30622
 - type: 'conditional'
-  if: 'Gen1CreepyNonextPsg == "" || Gen1CreepyNonextPsg == 0'
+  if: 'Gen1CreepyNo_next == "" || Gen1CreepyNo_next == 0'
   then:
   # ../.source/TheCostofDisease_Eng_v10.cs:30622
   - type: 'assign'
-    var: 'Gen1CreepyNonextPsg'
+    var: 'Gen1CreepyNo_next'
     expr: 'rand_between(1, 2, "Gen1CreepyNo_0")'
 # ../.source/TheCostofDisease_Eng_v10.cs:30623
 - type: 'assign'
-  var: 'randrew'
-  expr: 'Gen1CreepyNonextPsg'
+  var: 'refusalOutcome'
+  expr: 'Gen1CreepyNo_next'
 # ../.source/TheCostofDisease_Eng_v10.cs:30620
 - type: 'break'
   style: 'paragraph'
 # ../.source/TheCostofDisease_Eng_v10.cs:30624
 - type: 'conditional'
-  if: 'randrew == 1'
+  if: 'refusalOutcome == 1'
   then:
   # ../.source/TheCostofDisease_Eng_v10.cs:30628
   - type: 'popup'
@@ -65,7 +65,7 @@ nodes:
     content:
     # ../.source/TheCostofDisease_Eng_v10.cs:30654
     - type: 'assign'
-      var: 'creepy4'
+      var: 'creepyEventResolved'
       expr: '1'
     # ../.source/TheCostofDisease_Eng_v10.cs:30663
     - type: 'break'
@@ -83,7 +83,7 @@ nodes:
       nodes:
       # ../.source/TheCostofDisease_Eng_v10.cs:30634
       - type: 'assign'
-        var: 'creepy4'
+        var: 'creepyEventResolved'
         expr: '1'
       # ../.source/TheCostofDisease_Eng_v10.cs:30635
       - type: 'link'
@@ -95,7 +95,7 @@ nodes:
       nodes:
       # ../.source/TheCostofDisease_Eng_v10.cs:30639
       - type: 'assign'
-        var: 'creepy4'
+        var: 'creepyEventResolved'
         expr: '1'
       # ../.source/TheCostofDisease_Eng_v10.cs:30640
       - type: 'link'
@@ -106,7 +106,7 @@ nodes:
     default:
     # ../.source/TheCostofDisease_Eng_v10.cs:30645
     - type: 'assign'
-      var: 'creepy4'
+      var: 'creepyEventResolved'
       expr: '1'
     # ../.source/TheCostofDisease_Eng_v10.cs:30646
     - type: 'link'

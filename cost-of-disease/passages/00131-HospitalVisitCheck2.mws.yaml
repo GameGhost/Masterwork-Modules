@@ -10,14 +10,14 @@ nodes:
   value: 'restext://Storybook_PickUpPrivate_Bold'
 # ../.source/TheCostofDisease_Eng_v10.cs:14750
 - type: 'assign'
-  var: 'hospentry'
+  var: 'hospitalVisitReport'
   expr: 'rand_between(1, 2, "HospitalVisitCheck2_0")'
 # ../.source/TheCostofDisease_Eng_v10.cs:14749
 - type: 'break'
   style: 'paragraph'
 # ../.source/TheCostofDisease_Eng_v10.cs:14752
 - type: 'conditional'
-  if: 'hospentry == 1'
+  if: 'hospitalVisitReport == 1'
   then:
   # ../.source/TheCostofDisease_Eng_v10.cs:14756
   - type: 'text'
@@ -27,18 +27,18 @@ nodes:
   - type: 'break'
   # ../.source/TheCostofDisease_Eng_v10.cs:14761
   - type: 'text'
-    # ../en-US.restext:1290 | "Dr. {hospsign} seemed in ..."
+    # ../en-US.restext:1290 | "Dr. {hospitalVisitorName} seemed in ..."
     value: 'restext://HospitalVisitCheck2_006'
   # ../.source/TheCostofDisease_Eng_v10.cs:14768
   - type: 'let'
-    var: '_rnd_HospitalVisitCheck2_0'
+    var: '_rnd_hospitalReportOneEnding'
     expr: 'rand_between(1, 2, "HospitalVisitCheck2_1")'
   # ../.source/TheCostofDisease_Eng_v10.cs:14766
   - type: 'break'
     style: 'paragraph'
   # ../.source/TheCostofDisease_Eng_v10.cs:14768
   - type: 'conditional'
-    if: '_rnd_HospitalVisitCheck2_0 == 1'
+    if: '_rnd_hospitalReportOneEnding == 1'
     then:
     # ../.source/TheCostofDisease_Eng_v10.cs:14770
     - type: 'text'
@@ -54,7 +54,7 @@ nodes:
     style: 'paragraph'
   # ../.source/TheCostofDisease_Eng_v10.cs:14782
   - type: 'text'
-    # ../en-US.restext:1293 | "At this point, {hospsign}..."
+    # ../en-US.restext:1293 | "At this point, {hospitalVisitorName}..."
     value: 'restext://HospitalVisitCheck2_009'
   else:
   # ../.source/TheCostofDisease_Eng_v10.cs:14792
@@ -69,14 +69,14 @@ nodes:
     value: 'restext://HospitalVisitCheck2_002'
   # ../.source/TheCostofDisease_Eng_v10.cs:14802
   - type: 'let'
-    var: '_rnd_HospitalVisitCheck2_1'
+    var: '_rnd_hospitalReportTwoEnding'
     expr: 'rand_between(1, 2, "HospitalVisitCheck2_2")'
   # ../.source/TheCostofDisease_Eng_v10.cs:14800
   - type: 'break'
     style: 'paragraph'
   # ../.source/TheCostofDisease_Eng_v10.cs:14802
   - type: 'conditional'
-    if: '_rnd_HospitalVisitCheck2_1 == 1'
+    if: '_rnd_hospitalReportTwoEnding == 1'
     then:
     # ../.source/TheCostofDisease_Eng_v10.cs:14804
     - type: 'text'
@@ -106,43 +106,43 @@ nodes:
   onclick:
   # ../.source/TheCostofDisease_Eng_v10.cs:14836
   - type: 'assign'
-    var: 'hospcount'
-    expr: 'hospcount + 1'
+    var: 'hospitalVisitCount'
+    expr: 'hospitalVisitCount + 1'
   # ../.source/TheCostofDisease_Eng_v10.cs:14837
   - type: 'conditional'
     conditions:
-    - if: 'hospsign == playerNameA'
+    - if: 'hospitalVisitorName == playerNameA'
       then:
       # ../.source/TheCostofDisease_Eng_v10.cs:14839
       - type: 'assign'
-        var: 'hospA'
+        var: 'hospitalVisitedA'
         # ../en-US.restext:34 | "yes"
-        expr: '"restext://Choice_Yes_Lower"'
-    - if: 'hospsign == playerNameB'
+        expr: '"restext://YesNo_Yes"'
+    - if: 'hospitalVisitorName == playerNameB'
       then:
       # ../.source/TheCostofDisease_Eng_v10.cs:14843
       - type: 'assign'
-        var: 'hospB'
+        var: 'hospitalVisitedB'
         # ../en-US.restext:34 | "yes"
-        expr: '"restext://Choice_Yes_Lower"'
-    - if: 'hospsign == playerNameC'
+        expr: '"restext://YesNo_Yes"'
+    - if: 'hospitalVisitorName == playerNameC'
       then:
       # ../.source/TheCostofDisease_Eng_v10.cs:14847
       - type: 'assign'
-        var: 'hospC'
+        var: 'hospitalVisitedC'
         # ../en-US.restext:34 | "yes"
-        expr: '"restext://Choice_Yes_Lower"'
-    - if: 'hospsign == playerNameD'
+        expr: '"restext://YesNo_Yes"'
+    - if: 'hospitalVisitorName == playerNameD'
       then:
       # ../.source/TheCostofDisease_Eng_v10.cs:14851
       - type: 'assign'
-        var: 'hospD'
+        var: 'hospitalVisitedD'
         # ../en-US.restext:34 | "yes"
-        expr: '"restext://Choice_Yes_Lower"'
-    - if: 'hospsign == playerNameE'
+        expr: '"restext://YesNo_Yes"'
+    - if: 'hospitalVisitorName == playerNameE'
       then:
       # ../.source/TheCostofDisease_Eng_v10.cs:14855
       - type: 'assign'
-        var: 'hospE'
+        var: 'hospitalVisitedE'
         # ../en-US.restext:34 | "yes"
-        expr: '"restext://Choice_Yes_Lower"'
+        expr: '"restext://YesNo_Yes"'

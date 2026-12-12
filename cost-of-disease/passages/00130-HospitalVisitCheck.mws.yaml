@@ -12,7 +12,7 @@ nodes:
   value: 'restext://HospitalVisitCheck_002'
 # ../.source/TheCostofDisease_Eng_v10.cs:14509
 - type: 'assign'
-  var: 'twopage'
+  var: 'hospitalSetupShown'
   expr: '1'
 # ../.source/TheCostofDisease_Eng_v10.cs:14508
 - type: 'break'
@@ -24,7 +24,7 @@ nodes:
 # ../.source/TheCostofDisease_Eng_v10.cs:14513
 - type: 'conditional'
   # ../en-US.restext:34 | "yes"
-  if: 'pub == "restext://Choice_Yes_Lower"'
+  if: 'yellowFeverCurePublished == "restext://YesNo_Yes"'
   then:
   # ../.source/TheCostofDisease_Eng_v10.cs:14515
   - type: 'text'
@@ -51,37 +51,37 @@ nodes:
   onclick:
   # ../.source/TheCostofDisease_Eng_v10.cs:14563
   - type: 'assign'
-    var: 'hospsign'
+    var: 'hospitalVisitorName'
     expr: 'playerNameA'
   # ../.source/TheCostofDisease_Eng_v10.cs:14564
   - type: 'conditional'
     conditions:
     # ../en-US.restext:34 | "yes"
-    - if: 'hospsign == playerNameA && hospA == "restext://Choice_Yes_Lower"'
+    - if: 'hospitalVisitorName == playerNameA && hospitalVisitedA == "restext://YesNo_Yes"'
       then:
       # ../.source/TheCostofDisease_Eng_v10.cs:14566
       - type: 'goto'
         target: 'HospitalVisitReject' # ./00358-HospitalVisitReject.mws.yaml
     # ../en-US.restext:34 | "yes"
-    - if: 'hospsign == playerNameB && hospB == "restext://Choice_Yes_Lower"'
+    - if: 'hospitalVisitorName == playerNameB && hospitalVisitedB == "restext://YesNo_Yes"'
       then:
       # ../.source/TheCostofDisease_Eng_v10.cs:14570
       - type: 'goto'
         target: 'HospitalVisitReject' # ./00358-HospitalVisitReject.mws.yaml
     # ../en-US.restext:34 | "yes"
-    - if: 'hospsign == playerNameC && hospC == "restext://Choice_Yes_Lower"'
+    - if: 'hospitalVisitorName == playerNameC && hospitalVisitedC == "restext://YesNo_Yes"'
       then:
       # ../.source/TheCostofDisease_Eng_v10.cs:14574
       - type: 'goto'
         target: 'HospitalVisitReject' # ./00358-HospitalVisitReject.mws.yaml
     # ../en-US.restext:34 | "yes"
-    - if: 'hospsign == playerNameD && hospD == "restext://Choice_Yes_Lower"'
+    - if: 'hospitalVisitorName == playerNameD && hospitalVisitedD == "restext://YesNo_Yes"'
       then:
       # ../.source/TheCostofDisease_Eng_v10.cs:14578
       - type: 'goto'
         target: 'HospitalVisitReject' # ./00358-HospitalVisitReject.mws.yaml
     # ../en-US.restext:34 | "yes"
-    - if: 'hospsign == playerNameE && hospE == "restext://Choice_Yes_Lower"'
+    - if: 'hospitalVisitorName == playerNameE && hospitalVisitedE == "restext://YesNo_Yes"'
       then:
       # ../.source/TheCostofDisease_Eng_v10.cs:14582
       - type: 'goto'
@@ -101,37 +101,37 @@ nodes:
   onclick:
   # ../.source/TheCostofDisease_Eng_v10.cs:14593
   - type: 'assign'
-    var: 'hospsign'
+    var: 'hospitalVisitorName'
     expr: 'playerNameB'
   # ../.source/TheCostofDisease_Eng_v10.cs:14594
   - type: 'conditional'
     conditions:
     # ../en-US.restext:34 | "yes"
-    - if: 'hospsign == playerNameA && hospA == "restext://Choice_Yes_Lower"'
+    - if: 'hospitalVisitorName == playerNameA && hospitalVisitedA == "restext://YesNo_Yes"'
       then:
       # ../.source/TheCostofDisease_Eng_v10.cs:14596
       - type: 'goto'
         target: 'HospitalVisitReject' # ./00358-HospitalVisitReject.mws.yaml
     # ../en-US.restext:34 | "yes"
-    - if: 'hospsign == playerNameB && hospB == "restext://Choice_Yes_Lower"'
+    - if: 'hospitalVisitorName == playerNameB && hospitalVisitedB == "restext://YesNo_Yes"'
       then:
       # ../.source/TheCostofDisease_Eng_v10.cs:14600
       - type: 'goto'
         target: 'HospitalVisitReject' # ./00358-HospitalVisitReject.mws.yaml
     # ../en-US.restext:34 | "yes"
-    - if: 'hospsign == playerNameC && hospC == "restext://Choice_Yes_Lower"'
+    - if: 'hospitalVisitorName == playerNameC && hospitalVisitedC == "restext://YesNo_Yes"'
       then:
       # ../.source/TheCostofDisease_Eng_v10.cs:14604
       - type: 'goto'
         target: 'HospitalVisitReject' # ./00358-HospitalVisitReject.mws.yaml
     # ../en-US.restext:34 | "yes"
-    - if: 'hospsign == playerNameD && hospD == "restext://Choice_Yes_Lower"'
+    - if: 'hospitalVisitorName == playerNameD && hospitalVisitedD == "restext://YesNo_Yes"'
       then:
       # ../.source/TheCostofDisease_Eng_v10.cs:14608
       - type: 'goto'
         target: 'HospitalVisitReject' # ./00358-HospitalVisitReject.mws.yaml
     # ../en-US.restext:34 | "yes"
-    - if: 'hospsign == playerNameE && hospE == "restext://Choice_Yes_Lower"'
+    - if: 'hospitalVisitorName == playerNameE && hospitalVisitedE == "restext://YesNo_Yes"'
       then:
       # ../.source/TheCostofDisease_Eng_v10.cs:14612
       - type: 'goto'
@@ -155,37 +155,37 @@ nodes:
     onclick:
     # ../.source/TheCostofDisease_Eng_v10.cs:14623
     - type: 'assign'
-      var: 'hospsign'
+      var: 'hospitalVisitorName'
       expr: 'playerNameC'
     # ../.source/TheCostofDisease_Eng_v10.cs:14624
     - type: 'conditional'
       conditions:
       # ../en-US.restext:34 | "yes"
-      - if: 'hospsign == playerNameA && hospA == "restext://Choice_Yes_Lower"'
+      - if: 'hospitalVisitorName == playerNameA && hospitalVisitedA == "restext://YesNo_Yes"'
         then:
         # ../.source/TheCostofDisease_Eng_v10.cs:14626
         - type: 'goto'
           target: 'HospitalVisitReject' # ./00358-HospitalVisitReject.mws.yaml
       # ../en-US.restext:34 | "yes"
-      - if: 'hospsign == playerNameB && hospB == "restext://Choice_Yes_Lower"'
+      - if: 'hospitalVisitorName == playerNameB && hospitalVisitedB == "restext://YesNo_Yes"'
         then:
         # ../.source/TheCostofDisease_Eng_v10.cs:14630
         - type: 'goto'
           target: 'HospitalVisitReject' # ./00358-HospitalVisitReject.mws.yaml
       # ../en-US.restext:34 | "yes"
-      - if: 'hospsign == playerNameC && hospC == "restext://Choice_Yes_Lower"'
+      - if: 'hospitalVisitorName == playerNameC && hospitalVisitedC == "restext://YesNo_Yes"'
         then:
         # ../.source/TheCostofDisease_Eng_v10.cs:14634
         - type: 'goto'
           target: 'HospitalVisitReject' # ./00358-HospitalVisitReject.mws.yaml
       # ../en-US.restext:34 | "yes"
-      - if: 'hospsign == playerNameD && hospD == "restext://Choice_Yes_Lower"'
+      - if: 'hospitalVisitorName == playerNameD && hospitalVisitedD == "restext://YesNo_Yes"'
         then:
         # ../.source/TheCostofDisease_Eng_v10.cs:14638
         - type: 'goto'
           target: 'HospitalVisitReject' # ./00358-HospitalVisitReject.mws.yaml
       # ../en-US.restext:34 | "yes"
-      - if: 'hospsign == playerNameE && hospE == "restext://Choice_Yes_Lower"'
+      - if: 'hospitalVisitorName == playerNameE && hospitalVisitedE == "restext://YesNo_Yes"'
         then:
         # ../.source/TheCostofDisease_Eng_v10.cs:14642
         - type: 'goto'
@@ -209,37 +209,37 @@ nodes:
     onclick:
     # ../.source/TheCostofDisease_Eng_v10.cs:14653
     - type: 'assign'
-      var: 'hospsign'
+      var: 'hospitalVisitorName'
       expr: 'playerNameD'
     # ../.source/TheCostofDisease_Eng_v10.cs:14654
     - type: 'conditional'
       conditions:
       # ../en-US.restext:34 | "yes"
-      - if: 'hospsign == playerNameA && hospA == "restext://Choice_Yes_Lower"'
+      - if: 'hospitalVisitorName == playerNameA && hospitalVisitedA == "restext://YesNo_Yes"'
         then:
         # ../.source/TheCostofDisease_Eng_v10.cs:14656
         - type: 'goto'
           target: 'HospitalVisitReject' # ./00358-HospitalVisitReject.mws.yaml
       # ../en-US.restext:34 | "yes"
-      - if: 'hospsign == playerNameB && hospB == "restext://Choice_Yes_Lower"'
+      - if: 'hospitalVisitorName == playerNameB && hospitalVisitedB == "restext://YesNo_Yes"'
         then:
         # ../.source/TheCostofDisease_Eng_v10.cs:14660
         - type: 'goto'
           target: 'HospitalVisitReject' # ./00358-HospitalVisitReject.mws.yaml
       # ../en-US.restext:34 | "yes"
-      - if: 'hospsign == playerNameC && hospC == "restext://Choice_Yes_Lower"'
+      - if: 'hospitalVisitorName == playerNameC && hospitalVisitedC == "restext://YesNo_Yes"'
         then:
         # ../.source/TheCostofDisease_Eng_v10.cs:14664
         - type: 'goto'
           target: 'HospitalVisitReject' # ./00358-HospitalVisitReject.mws.yaml
       # ../en-US.restext:34 | "yes"
-      - if: 'hospsign == playerNameD && hospD == "restext://Choice_Yes_Lower"'
+      - if: 'hospitalVisitorName == playerNameD && hospitalVisitedD == "restext://YesNo_Yes"'
         then:
         # ../.source/TheCostofDisease_Eng_v10.cs:14668
         - type: 'goto'
           target: 'HospitalVisitReject' # ./00358-HospitalVisitReject.mws.yaml
       # ../en-US.restext:34 | "yes"
-      - if: 'hospsign == playerNameE && hospE == "restext://Choice_Yes_Lower"'
+      - if: 'hospitalVisitorName == playerNameE && hospitalVisitedE == "restext://YesNo_Yes"'
         then:
         # ../.source/TheCostofDisease_Eng_v10.cs:14672
         - type: 'goto'
@@ -263,37 +263,37 @@ nodes:
     onclick:
     # ../.source/TheCostofDisease_Eng_v10.cs:14683
     - type: 'assign'
-      var: 'hospsign'
+      var: 'hospitalVisitorName'
       expr: 'playerNameE'
     # ../.source/TheCostofDisease_Eng_v10.cs:14684
     - type: 'conditional'
       conditions:
       # ../en-US.restext:34 | "yes"
-      - if: 'hospsign == playerNameA && hospA == "restext://Choice_Yes_Lower"'
+      - if: 'hospitalVisitorName == playerNameA && hospitalVisitedA == "restext://YesNo_Yes"'
         then:
         # ../.source/TheCostofDisease_Eng_v10.cs:14686
         - type: 'goto'
           target: 'HospitalVisitReject' # ./00358-HospitalVisitReject.mws.yaml
       # ../en-US.restext:34 | "yes"
-      - if: 'hospsign == playerNameB && hospB == "restext://Choice_Yes_Lower"'
+      - if: 'hospitalVisitorName == playerNameB && hospitalVisitedB == "restext://YesNo_Yes"'
         then:
         # ../.source/TheCostofDisease_Eng_v10.cs:14690
         - type: 'goto'
           target: 'HospitalVisitReject' # ./00358-HospitalVisitReject.mws.yaml
       # ../en-US.restext:34 | "yes"
-      - if: 'hospsign == playerNameC && hospC == "restext://Choice_Yes_Lower"'
+      - if: 'hospitalVisitorName == playerNameC && hospitalVisitedC == "restext://YesNo_Yes"'
         then:
         # ../.source/TheCostofDisease_Eng_v10.cs:14694
         - type: 'goto'
           target: 'HospitalVisitReject' # ./00358-HospitalVisitReject.mws.yaml
       # ../en-US.restext:34 | "yes"
-      - if: 'hospsign == playerNameD && hospD == "restext://Choice_Yes_Lower"'
+      - if: 'hospitalVisitorName == playerNameD && hospitalVisitedD == "restext://YesNo_Yes"'
         then:
         # ../.source/TheCostofDisease_Eng_v10.cs:14698
         - type: 'goto'
           target: 'HospitalVisitReject' # ./00358-HospitalVisitReject.mws.yaml
       # ../en-US.restext:34 | "yes"
-      - if: 'hospsign == playerNameE && hospE == "restext://Choice_Yes_Lower"'
+      - if: 'hospitalVisitorName == playerNameE && hospitalVisitedE == "restext://YesNo_Yes"'
         then:
         # ../.source/TheCostofDisease_Eng_v10.cs:14702
         - type: 'goto'

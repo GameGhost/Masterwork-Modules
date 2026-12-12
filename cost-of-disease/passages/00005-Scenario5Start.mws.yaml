@@ -59,27 +59,27 @@ nodes:
   snapshot: true
 # ../.source/TheCostofDisease_Eng_v10.cs:2271
 - type: 'assign'
-  var: 'wolves'
-  # ../en-US.restext:28 | Choice_Evil_Lower | "evil"
-  # ../en-US.restext:29 | Choice_Good_Lower | "good"
-  expr: '["restext://Choice_Evil_Lower", "restext://Choice_Good_Lower"].shuffled("Scenario5Start_0")[0]'
+  var: 'wolvesAlignment'
+  # ../en-US.restext:28 | Alignment_Evil | "evil"
+  # ../en-US.restext:29 | Alignment_Good | "good"
+  expr: '["restext://Alignment_Evil", "restext://Alignment_Good"].shuffled("Scenario5Start_0")[0]'
 # ../.source/TheCostofDisease_Eng_v10.cs:2272
 - type: 'conditional'
   # ../en-US.restext:29 | "good"
-  if: 'wolves == "restext://Choice_Good_Lower"'
+  if: 'wolvesAlignment == "restext://Alignment_Good"'
   then:
   # ../.source/TheCostofDisease_Eng_v10.cs:2274
   - type: 'assign'
-    var: 'hunters'
+    var: 'huntersAlignment'
     # ../en-US.restext:28 | "evil"
-    expr: '"restext://Choice_Evil_Lower"'
+    expr: '"restext://Alignment_Evil"'
   else:
   # ../.source/TheCostofDisease_Eng_v10.cs:2279
   - type: 'assign'
-    var: 'hunters'
+    var: 'huntersAlignment'
     # ../en-US.restext:29 | "good"
-    expr: '"restext://Choice_Good_Lower"'
+    expr: '"restext://Alignment_Good"'
 # ../.source/TheCostofDisease_Eng_v10.cs:2281
 - type: 'assign'
-  var: 'tcodgen1'
+  var: 'yellowFeverSetupShown'
   expr: '0'

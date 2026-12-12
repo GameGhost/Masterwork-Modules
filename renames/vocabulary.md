@@ -28,6 +28,7 @@ titles and headings. Add a noun when a batch names one that isn't here.
 | Advisor | `Advisor` | ATOW |
 | Agility | `Agility` | FotU |
 | alienist | `Alienist` | FotU |
+| alignment (a faction's good or evil) | `Alignment` | none (batch 08) |
 | Angry Mob | `AngryMob` | shared |
 | animal token | `AnimalToken` | ATOW |
 | Assistant | `Assistant` | shared |
@@ -40,6 +41,7 @@ titles and headings. Add a noun when a batch names one that isn't here.
 | Ball and Chain | `BallAndChain` | FotU |
 | Bank | `Bank` | ATOW, FotU |
 | Bank & Library | `BankAndLibrary` | FotU |
+| Bar-venture | `Barventure` | none (batch 08) |
 | Barracks | `Barracks` | ATOW |
 | Battle | `Battle` | ATOW, FotU |
 | Battle card | `BattleCard` | ATOW |
@@ -331,6 +333,7 @@ titles and headings. Add a noun when a batch names one that isn't here.
 | Spawning Pods | `SpawningPods` | CoD |
 | Special Event | `SpecialEvent` | FotU |
 | Special Experiment | `SpecialExperiment` | FotU |
+| spot (a building location on the Village Chronicle) | `Spot` | none (batch 08) |
 | Spouse | `Spouse` | shared |
 | Stables | `Stables` | CoD |
 | Start of a Generation phase | `StartOfAGenerationPhase` | FotU |
@@ -500,3 +503,14 @@ row names the batch that made it.
 | A draw between a clause and nothing, whose clause other passages insert, is a `_Fragment` with the drawing passage's ID as its stem. | `ReignHUB_Directive_MoveCrownLeft_Fragment` (into `crownMoveLeftText`, which Reign1b to Reign8b show) | A passage key belongs to the passage that uses the key. Extends batch 06's clause drawn with nothing. | 07 |
 | The royal advisor's two choices are named for the decree each counts, and the lines that go with them follow: the effect shown beside a choice is its `Result`, the effect applied after it its `Effect`, and the story after it the choice's kind. | `Reign2_Choice_Benevolent`, `Reign2_Directive_BenevolentResult`, `Reign2b_Directive_BenevolentEffect`, `Reign2b_Narrative_IronFist`, shared `Directive_IronFistChoiceEffect` (was `Directive_CrownRCh2_Bare`) | The first choice always counts a benevolent decree and moves the Crown left. Matches batch 05's `Reign10_Choice_Benevolent`. | 07 |
 | A string that logic assigns to a player's name is a logic value of `PlayerName`, with the player letter. | `PlayerName_WithRegalTitle_A` ("{regalTitle} {playerNameA}") | Batch 03's rule: a logic value one variable holds is named for that variable's noun. | 07 |
+| A next-passage variable whose passage ID isn't a valid name, as one with a hyphen, takes the ID in camelCase as its base. | `gen1InsanityYes_next` (passage `Gen1Insanity-Yes`, was `Gen1Insanity_YesnextPsg`) | The `variable-camel-case` check accepts a `_next` base that is a loaded passage ID or camelCase, and `Gen1Insanity_Yes` is neither. | 08 |
+| A variable holding the passage that more than one passage goes to is named for what that passage is, not `_next`. | `huntDirection` (was `direction`; HuntNight1 and HuntNight2 go to it) | `<PassageId>_next` names the one passage that goes there. | 08 |
+| A building spot on the Village Chronicle is `spot` and its letter, first; a player letter still comes last. | `spotABuilding` (was `ba`), `spotAExposureCount`, `spotBInvestigatedByA` (was `pAB`) | One name holds two letters, so the spot's goes where it reads as the spot's. | 08 |
+| The yes/no logic values that flags of every kind share are `YesNo_Yes` and `YesNo_No`. | `YesNo_Yes` (was `Choice_Yes_Lower`), held by `creepyOfferAccepted`, `hospitalVisitedA`, `universityBuilt` | They're never a choice's label. Batch 03's rule: a value variables of different nouns share is named for what they have in common. | 08 |
+| A faction's good or evil is its `Alignment`. | `wolvesAlignment`, `huntersAlignment`, `Alignment_Good`, `Alignment_Evil` (were `Choice_Good_Lower`, `Choice_Evil_Lower`) | | 08 |
+| A drawn number that picks one of a passage's outcomes is the event and `Outcome`; one that picks which story is told is the event and `Story`. | `refusalOutcome`, `diseaseEventOutcome1`, `angryMobStory`, `barventureStory1` | Matches batch 03's `duelOutcome` and `paradoxOutcome`. | 08 |
+| A flag that a hub's one-time event has been dealt with, so the hub stops offering it, is the event and `Resolved`. | `creepyEventResolved` (was `creepy4`), `sanityEventResolved` (was `sane3`) | | 08 |
+| A player's Masterwork details are `masterwork` and what each is, then the player letter. | `masterworkNameA` (was `creationA`), `masterworkTypeA`, `masterworkFocusA`, `masterworkCostKnowledgeA`, `masterworkCostResourceA` | | 08 |
+| Values that differ by the direction a player chooses name the direction. | `firstHuntRewardNorth` (was `reward1`) to `secondHuntRewardSouth` (was `reward8`) | | 08 |
+| A variable one scenario declares and never uses, shared with one that does, is named for the other's use. | `drawnPlayerName` (was `randomplayer`), `featuredPlayerName` (was `randomname`), used by Fear of the Unknown | | 08 |
+| An entry whose new name another module already has, for the same thing, is a per-module entry for the modules that rename into it. | `fever1Start` and `society`: Cost of Disease only, since A Time of War already has `startPlayerName` and `winningFaction` | `replay` reads a flat entry backwards in every module, so it would print the other module's own name back as the old one. | 08 |

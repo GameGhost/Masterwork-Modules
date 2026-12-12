@@ -5,7 +5,7 @@ passage_id: 'LosingOrderAid'
 # ../en-US.restext:125 | Faction_OrderOfStHubertus_Plain | "Order of St. Hubertus"
 # ../en-US.restext:843 | LosingOrderAid_001 | "Despite the Hunters' Loss"
 # ../en-US.restext:844 | LosingOrderAid_002 | "Despite the wolves' Loss"
-title: '{society == "restext://Faction_OrderOfStHubertus_Plain" ? "restext://LosingOrderAid_001" : "restext://LosingOrderAid_002"}'
+title: '{winningFaction == "restext://Faction_OrderOfStHubertus_Plain" ? "restext://LosingOrderAid_001" : "restext://LosingOrderAid_002"}'
 tags:
 - 'code'
 layout: 'narration'
@@ -13,11 +13,11 @@ nodes:
 # ../.source/TheCostofDisease_Eng_v10.cs:7553
 - type: 'conditional'
   # ../en-US.restext:125 | "Order of St. Hubertus"
-  if: 'society == "restext://Faction_OrderOfStHubertus_Plain"'
+  if: 'winningFaction == "restext://Faction_OrderOfStHubertus_Plain"'
   then:
   # ../.source/TheCostofDisease_Eng_v10.cs:7555
   - type: 'conditional'
-    if: 'hcount == 0'
+    if: 'huntersJoinedCount == 0'
     then:
     # ../.source/TheCostofDisease_Eng_v10.cs:7557
     - type: 'goto'
@@ -43,7 +43,7 @@ nodes:
       # ../en-US.restext:122 | Faction_Hunters_Lower | "hunters"
       # ../en-US.restext:122 | Faction_Hunters_Lower | "hunters"
       # ../en-US.restext:122 | Faction_Hunters_Lower | "hunters"
-      if: '(allyA != "restext://Faction_Hunters_Lower") && (allyB != "restext://Faction_Hunters_Lower") && (allyC != "restext://Faction_Hunters_Lower") && (allyD != "restext://Faction_Hunters_Lower")'
+      if: '(joinedFactionA != "restext://Faction_Hunters_Lower") && (joinedFactionB != "restext://Faction_Hunters_Lower") && (joinedFactionC != "restext://Faction_Hunters_Lower") && (joinedFactionD != "restext://Faction_Hunters_Lower")'
       then:
       # ../.source/TheCostofDisease_Eng_v10.cs:7575
       - type: 'link'
@@ -70,7 +70,7 @@ nodes:
         # ../.source/TheCostofDisease_Eng_v10.cs:7631
         - type: 'conditional'
           # ../en-US.restext:122 | "hunters"
-          if: 'allyA == "restext://Faction_Hunters_Lower"'
+          if: 'joinedFactionA == "restext://Faction_Hunters_Lower"'
           then:
           # ../.source/TheCostofDisease_Eng_v10.cs:7633
           - type: 'text'
@@ -81,7 +81,7 @@ nodes:
         # ../.source/TheCostofDisease_Eng_v10.cs:7642
         - type: 'conditional'
           # ../en-US.restext:122 | "hunters"
-          if: 'allyB == "restext://Faction_Hunters_Lower"'
+          if: 'joinedFactionB == "restext://Faction_Hunters_Lower"'
           then:
           # ../.source/TheCostofDisease_Eng_v10.cs:7644
           - type: 'text'
@@ -92,7 +92,7 @@ nodes:
         # ../.source/TheCostofDisease_Eng_v10.cs:7653
         - type: 'conditional'
           # ../en-US.restext:122 | "hunters"
-          if: 'allyC == "restext://Faction_Hunters_Lower"'
+          if: 'joinedFactionC == "restext://Faction_Hunters_Lower"'
           then:
           # ../.source/TheCostofDisease_Eng_v10.cs:7655
           - type: 'text'
@@ -103,7 +103,7 @@ nodes:
         # ../.source/TheCostofDisease_Eng_v10.cs:7664
         - type: 'conditional'
           # ../en-US.restext:122 | "hunters"
-          if: 'allyD == "restext://Faction_Hunters_Lower"'
+          if: 'joinedFactionD == "restext://Faction_Hunters_Lower"'
           then:
           # ../.source/TheCostofDisease_Eng_v10.cs:7666
           - type: 'text'
@@ -114,7 +114,7 @@ nodes:
         # ../.source/TheCostofDisease_Eng_v10.cs:7675
         - type: 'conditional'
           # ../en-US.restext:122 | "hunters"
-          if: 'allyE == "restext://Faction_Hunters_Lower"'
+          if: 'joinedFactionE == "restext://Faction_Hunters_Lower"'
           then:
           # ../.source/TheCostofDisease_Eng_v10.cs:7677
           - type: 'text'
@@ -128,7 +128,7 @@ nodes:
           # ../en-US.restext:122 | Faction_Hunters_Lower | "hunters"
           # ../en-US.restext:122 | Faction_Hunters_Lower | "hunters"
           # ../en-US.restext:122 | Faction_Hunters_Lower | "hunters"
-          if: '(allyA != "restext://Faction_Hunters_Lower") && (allyB != "restext://Faction_Hunters_Lower") && (allyC != "restext://Faction_Hunters_Lower") && (allyD != "restext://Faction_Hunters_Lower")'
+          if: '(joinedFactionA != "restext://Faction_Hunters_Lower") && (joinedFactionB != "restext://Faction_Hunters_Lower") && (joinedFactionC != "restext://Faction_Hunters_Lower") && (joinedFactionD != "restext://Faction_Hunters_Lower")'
           then:
           # ../.source/TheCostofDisease_Eng_v10.cs:7688
           - type: 'text'
@@ -137,7 +137,7 @@ nodes:
   else:
   # ../.source/TheCostofDisease_Eng_v10.cs:7587
   - type: 'conditional'
-    if: 'wcount == 0'
+    if: 'wolvesJoinedCount == 0'
     then:
     # ../.source/TheCostofDisease_Eng_v10.cs:7589
     - type: 'goto'
@@ -163,7 +163,7 @@ nodes:
       # ../en-US.restext:127 | Faction_Wolves_Lower | "wolves"
       # ../en-US.restext:127 | Faction_Wolves_Lower | "wolves"
       # ../en-US.restext:127 | Faction_Wolves_Lower | "wolves"
-      if: '(allyA != "restext://Faction_Wolves_Lower") && (allyB != "restext://Faction_Wolves_Lower") && (allyC != "restext://Faction_Wolves_Lower") && (allyD != "restext://Faction_Wolves_Lower")'
+      if: '(joinedFactionA != "restext://Faction_Wolves_Lower") && (joinedFactionB != "restext://Faction_Wolves_Lower") && (joinedFactionC != "restext://Faction_Wolves_Lower") && (joinedFactionD != "restext://Faction_Wolves_Lower")'
       then:
       # ../.source/TheCostofDisease_Eng_v10.cs:7607
       - type: 'link'
@@ -190,7 +190,7 @@ nodes:
         # ../.source/TheCostofDisease_Eng_v10.cs:7720
         - type: 'conditional'
           # ../en-US.restext:127 | "wolves"
-          if: 'allyA == "restext://Faction_Wolves_Lower"'
+          if: 'joinedFactionA == "restext://Faction_Wolves_Lower"'
           then:
           # ../.source/TheCostofDisease_Eng_v10.cs:7722
           - type: 'text'
@@ -201,7 +201,7 @@ nodes:
         # ../.source/TheCostofDisease_Eng_v10.cs:7731
         - type: 'conditional'
           # ../en-US.restext:127 | "wolves"
-          if: 'allyB == "restext://Faction_Wolves_Lower"'
+          if: 'joinedFactionB == "restext://Faction_Wolves_Lower"'
           then:
           # ../.source/TheCostofDisease_Eng_v10.cs:7733
           - type: 'text'
@@ -212,7 +212,7 @@ nodes:
         # ../.source/TheCostofDisease_Eng_v10.cs:7742
         - type: 'conditional'
           # ../en-US.restext:127 | "wolves"
-          if: 'allyC == "restext://Faction_Wolves_Lower"'
+          if: 'joinedFactionC == "restext://Faction_Wolves_Lower"'
           then:
           # ../.source/TheCostofDisease_Eng_v10.cs:7744
           - type: 'text'
@@ -223,7 +223,7 @@ nodes:
         # ../.source/TheCostofDisease_Eng_v10.cs:7753
         - type: 'conditional'
           # ../en-US.restext:127 | "wolves"
-          if: 'allyD == "restext://Faction_Wolves_Lower"'
+          if: 'joinedFactionD == "restext://Faction_Wolves_Lower"'
           then:
           # ../.source/TheCostofDisease_Eng_v10.cs:7755
           - type: 'text'
@@ -234,7 +234,7 @@ nodes:
         # ../.source/TheCostofDisease_Eng_v10.cs:7764
         - type: 'conditional'
           # ../en-US.restext:127 | "wolves"
-          if: 'allyE == "restext://Faction_Wolves_Lower"'
+          if: 'joinedFactionE == "restext://Faction_Wolves_Lower"'
           then:
           # ../.source/TheCostofDisease_Eng_v10.cs:7766
           - type: 'text'
@@ -248,7 +248,7 @@ nodes:
           # ../en-US.restext:127 | Faction_Wolves_Lower | "wolves"
           # ../en-US.restext:127 | Faction_Wolves_Lower | "wolves"
           # ../en-US.restext:127 | Faction_Wolves_Lower | "wolves"
-          if: '(allyA != "restext://Faction_Wolves_Lower") && (allyB != "restext://Faction_Wolves_Lower") && (allyC != "restext://Faction_Wolves_Lower") && (allyD != "restext://Faction_Wolves_Lower")'
+          if: '(joinedFactionA != "restext://Faction_Wolves_Lower") && (joinedFactionB != "restext://Faction_Wolves_Lower") && (joinedFactionC != "restext://Faction_Wolves_Lower") && (joinedFactionD != "restext://Faction_Wolves_Lower")'
           then:
           # ../.source/TheCostofDisease_Eng_v10.cs:7777
           - type: 'text'

@@ -5,7 +5,7 @@ passage_id: 'S5HospA3'
 # ../en-US.restext:2069 | S5HospA3_001 | "Relentless Opposition"
 # ../en-US.restext:2069 | S5HospA3_001 | "Relentless Opposition"
 # ../en-US.restext:2070 | S5HospA3_002 | "The Allure of Discovery"
-title: '{!pana ? "restext://S5HospA3_001" : pana == "unleash" ? "restext://S5HospA3_001" : "restext://S5HospA3_002"}'
+title: '{!panaceaChoice ? "restext://S5HospA3_001" : panaceaChoice == "unleash" ? "restext://S5HospA3_001" : "restext://S5HospA3_002"}'
 tags:
 - 'END'
 layout: 'narration'
@@ -13,7 +13,7 @@ nodes:
 # ../.source/TheCostofDisease_Eng_v10.cs:26043
 - type: 'conditional'
   conditions:
-  - if: '!pana'
+  - if: '!panaceaChoice'
     then:
     # ../.source/TheCostofDisease_Eng_v10.cs:26050
     - type: 'text'
@@ -35,7 +35,7 @@ nodes:
       label: 'restext://Click_HereToContinue'
       target: 'RippedMasterwork' # ./00164-RippedMasterwork.mws.yaml
       snapshot: true
-  - if: 'pana == "unleash"'
+  - if: 'panaceaChoice == "unleash"'
     then:
     # ../.source/TheCostofDisease_Eng_v10.cs:26074
     - type: 'text'

@@ -11,7 +11,7 @@ nodes:
 # ../.source/TheCostofDisease_Eng_v10.cs:34874
 - type: 'conditional'
   # ../en-US.restext:202 | "library"
-  if: 'building == "restext://Location_Library_Lower"'
+  if: 'mayorsBuilding == "restext://Location_Library_Lower"'
   then:
   # ../.source/TheCostofDisease_Eng_v10.cs:34884
   - type: 'text'
@@ -29,7 +29,7 @@ nodes:
   # ../.source/TheCostofDisease_Eng_v10.cs:34899
   - type: 'conditional'
     # ../en-US.restext:121 | "Fraternity of Hunters"
-    if: 'society == "restext://Faction_FraternityOfHunters_Plain"'
+    if: 'winningFaction == "restext://Faction_FraternityOfHunters_Plain"'
     then:
     # ../.source/TheCostofDisease_Eng_v10.cs:34901
     - type: 'text'
@@ -48,7 +48,7 @@ nodes:
     layout: 'setup'
     # ../en-US.restext:39 | "Click to continue..."
     label: 'restext://Click_ToContinue'
-    target: '${hcount == 0 && society == "restext://Faction_OrderOfStHubertus_Plain" ? "EvilWolvesEventStart" : "LosingOrderAid"}' # ./00259-EvilWolvesEventStart.mws.yaml, ./00064-LosingOrderAid.mws.yaml
+    target: '${huntersJoinedCount == 0 && winningFaction == "restext://Faction_OrderOfStHubertus_Plain" ? "EvilWolvesEventStart" : "LosingOrderAid"}' # ./00259-EvilWolvesEventStart.mws.yaml, ./00064-LosingOrderAid.mws.yaml
     # ../en-US.restext:356 | "Close"
     okay: 'restext://UIButton_Close'
     snapshot: true
@@ -60,13 +60,13 @@ nodes:
     content:
     # ../.source/TheCostofDisease_Eng_v10.cs:34945
     - type: 'text'
-      # ../en-US.restext:2829 | "{mayor} gains 2 {icon:cre..."
+      # ../en-US.restext:2829 | "{mayorName} gains 2 {icon:cre..."
       value: 'restext://MayorLibraryEvil_006'
   else:
   # ../.source/TheCostofDisease_Eng_v10.cs:34919
   - type: 'conditional'
     # ../en-US.restext:125 | "Order of St. Hubertus"
-    if: 'hcount == 0 && society == "restext://Faction_OrderOfStHubertus_Plain"'
+    if: 'huntersJoinedCount == 0 && winningFaction == "restext://Faction_OrderOfStHubertus_Plain"'
     then:
     # ../.source/TheCostofDisease_Eng_v10.cs:34921
     - type: 'goto'

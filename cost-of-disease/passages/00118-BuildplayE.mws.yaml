@@ -21,13 +21,13 @@ nodes:
 # ../.source/TheCostofDisease_Eng_v10.cs:12787
 - type: 'conditional'
   conditions:
-  - if: 'inv == ba'
+  - if: 'investigatedBuilding == spotABuilding'
     then:
     # ../.source/TheCostofDisease_Eng_v10.cs:12789
     - type: 'text'
-      # ../en-US.restext:255 | "I arrived at the {ba} und..."
+      # ../en-US.restext:255 | "I arrived at the {spotABuilding} und..."
       value: 'restext://Narrative_Investigate_A_Arrival'
-  - if: 'inv == bb'
+  - if: 'investigatedBuilding == spotBBuilding'
     then:
     # ../.source/TheCostofDisease_Eng_v10.cs:12797
     - type: 'text'
@@ -36,7 +36,7 @@ nodes:
   else:
   # ../.source/TheCostofDisease_Eng_v10.cs:12808
   - type: 'let'
-    var: '_rnd_BuildplayE_0'
+    var: '_rnd_buildingGuardE'
     # ../en-US.restext:72 | Common_Gentleman | "gentleman"
     # ../en-US.restext:73 | Common_Gentlewoman | "gentlewoman"
     expr: '["restext://Common_Gentleman", "restext://Common_Gentlewoman"].shuffled("BuildplayE_0")[0]'
@@ -45,7 +45,7 @@ nodes:
     # ../en-US.restext:1219 | "To my chagrin, a {_rnd_Bu..."
     value: 'restext://BuildplayE_002'
     lets:
-    - '_rnd_BuildplayE_0'
+    - '_rnd_buildingGuardE'
 # ../.source/TheCostofDisease_Eng_v10.cs:12811
 - type: 'break'
   style: 'paragraph'
@@ -55,8 +55,8 @@ nodes:
   value: 'restext://Narrative_Investigate_ExposeOrConceal'
 # ../.source/TheCostofDisease_Eng_v10.cs:12832
 - type: 'assign'
-  var: 'playE'
-  expr: 'playE + 1'
+  var: 'investigationCountE'
+  expr: 'investigationCountE + 1'
 # ../.source/TheCostofDisease_Eng_v10.cs:12830
 - type: 'break'
   style: 'paragraph'
@@ -69,43 +69,43 @@ nodes:
   onclick:
   # ../.source/TheCostofDisease_Eng_v10.cs:12845
   - type: 'conditional'
-    if: 'inv == ba'
+    if: 'investigatedBuilding == spotABuilding'
     then:
     # ../.source/TheCostofDisease_Eng_v10.cs:12847
     - type: 'assign'
-      var: 'pEA'
+      var: 'spotAInvestigatedByE'
       # ../en-US.restext:34 | "yes"
-      expr: '"restext://Choice_Yes_Lower"'
+      expr: '"restext://YesNo_Yes"'
     # ../.source/TheCostofDisease_Eng_v10.cs:12848
     - type: 'assign'
-      var: 'exposeA'
-      expr: 'exposeA + 1'
+      var: 'spotAExposureCount'
+      expr: 'spotAExposureCount + 1'
   # ../.source/TheCostofDisease_Eng_v10.cs:12850
   - type: 'conditional'
-    if: 'inv == bb'
+    if: 'investigatedBuilding == spotBBuilding'
     then:
     # ../.source/TheCostofDisease_Eng_v10.cs:12852
     - type: 'assign'
-      var: 'pEB'
+      var: 'spotBInvestigatedByE'
       # ../en-US.restext:34 | "yes"
-      expr: '"restext://Choice_Yes_Lower"'
+      expr: '"restext://YesNo_Yes"'
     # ../.source/TheCostofDisease_Eng_v10.cs:12853
     - type: 'assign'
-      var: 'exposeB'
-      expr: 'exposeB + 1'
+      var: 'spotBExposureCount'
+      expr: 'spotBExposureCount + 1'
   # ../.source/TheCostofDisease_Eng_v10.cs:12855
   - type: 'conditional'
-    if: 'inv == bc'
+    if: 'investigatedBuilding == spotCBuilding'
     then:
     # ../.source/TheCostofDisease_Eng_v10.cs:12857
     - type: 'assign'
-      var: 'pEC'
+      var: 'spotCInvestigatedByE'
       # ../en-US.restext:34 | "yes"
-      expr: '"restext://Choice_Yes_Lower"'
+      expr: '"restext://YesNo_Yes"'
     # ../.source/TheCostofDisease_Eng_v10.cs:12858
     - type: 'assign'
-      var: 'exposeC'
-      expr: 'exposeC + 1'
+      var: 'spotCExposureCount'
+      expr: 'spotCExposureCount + 1'
 # ../.source/TheCostofDisease_Eng_v10.cs:12835
 - type: 'break'
   style: 'paragraph'
@@ -118,25 +118,25 @@ nodes:
   onclick:
   # ../.source/TheCostofDisease_Eng_v10.cs:12866
   - type: 'conditional'
-    if: 'inv == ba'
+    if: 'investigatedBuilding == spotABuilding'
     then:
     # ../.source/TheCostofDisease_Eng_v10.cs:12868
     - type: 'assign'
-      var: 'exposeA'
-      expr: 'exposeA - 1'
+      var: 'spotAExposureCount'
+      expr: 'spotAExposureCount - 1'
   # ../.source/TheCostofDisease_Eng_v10.cs:12870
   - type: 'conditional'
-    if: 'inv == bb'
+    if: 'investigatedBuilding == spotBBuilding'
     then:
     # ../.source/TheCostofDisease_Eng_v10.cs:12872
     - type: 'assign'
-      var: 'exposeB'
-      expr: 'exposeB - 1'
+      var: 'spotBExposureCount'
+      expr: 'spotBExposureCount - 1'
   # ../.source/TheCostofDisease_Eng_v10.cs:12874
   - type: 'conditional'
-    if: 'inv == bc'
+    if: 'investigatedBuilding == spotCBuilding'
     then:
     # ../.source/TheCostofDisease_Eng_v10.cs:12876
     - type: 'assign'
-      var: 'exposeC'
-      expr: 'exposeC - 1'
+      var: 'spotCExposureCount'
+      expr: 'spotCExposureCount - 1'

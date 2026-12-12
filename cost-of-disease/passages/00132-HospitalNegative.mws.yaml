@@ -8,19 +8,19 @@ layout: 'narration'
 nodes:
 # ../.source/TheCostofDisease_Eng_v10.cs:14938
 - type: 'conditional'
-  if: 'hospcount == playerCount'
+  if: 'hospitalVisitCount == playerCount'
   then:
   # ../.source/TheCostofDisease_Eng_v10.cs:14940
   - type: 'conditional'
-    if: 'HospitalNegativenextPsg == "" || HospitalNegativenextPsg == 0'
+    if: 'HospitalNegative_next == "" || HospitalNegative_next == 0'
     then:
     # ../.source/TheCostofDisease_Eng_v10.cs:14942
     - type: 'assign'
-      var: 'HospitalNegativenextPsg'
+      var: 'HospitalNegative_next'
       expr: '["S5HospA1", "S5HospA2", "S5HospA3"].shuffled("HospitalNegative_0")[0]'
   # ../.source/TheCostofDisease_Eng_v10.cs:14944
   - type: 'goto'
-    target: '${HospitalNegativenextPsg}'
+    target: '${HospitalNegative_next}'
   else:
   # ../.source/TheCostofDisease_Eng_v10.cs:14953
   - type: 'text'
@@ -31,7 +31,7 @@ nodes:
     style: 'paragraph'
   # ../.source/TheCostofDisease_Eng_v10.cs:14959
   - type: 'conditional'
-    if: "(playerCount > 4 ? hospA == \"\" || hospB == \"\" || hospC == \"\" || hospD == \"\" || hospE == \"\" || hospA == 0 || hospB == 0 || hospC == 0 || hospD == 0 || hospE == 0 :\r\n                    playerCount > 3 ? hospA == \"\" || hospB == \"\" || hospC == \"\" || hospD == \"\" || hospA == 0 || hospB == 0 || hospC == 0 || hospD == 0 :\r\n                    playerCount > 2 ? hospA == \"\" || hospB == \"\" || hospC == \"\" || hospA == 0 || hospB == 0 || hospC == 0 : hospA == \"\" || hospB == \"\" || hospA == 0 || hospB == 0)"
+    if: "(playerCount > 4 ? hospitalVisitedA == \"\" || hospitalVisitedB == \"\" || hospitalVisitedC == \"\" || hospitalVisitedD == \"\" || hospitalVisitedE == \"\" || hospitalVisitedA == 0 || hospitalVisitedB == 0 || hospitalVisitedC == 0 || hospitalVisitedD == 0 || hospitalVisitedE == 0 :\r\n                    playerCount > 3 ? hospitalVisitedA == \"\" || hospitalVisitedB == \"\" || hospitalVisitedC == \"\" || hospitalVisitedD == \"\" || hospitalVisitedA == 0 || hospitalVisitedB == 0 || hospitalVisitedC == 0 || hospitalVisitedD == 0 :\r\n                    playerCount > 2 ? hospitalVisitedA == \"\" || hospitalVisitedB == \"\" || hospitalVisitedC == \"\" || hospitalVisitedA == 0 || hospitalVisitedB == 0 || hospitalVisitedC == 0 : hospitalVisitedA == \"\" || hospitalVisitedB == \"\" || hospitalVisitedA == 0 || hospitalVisitedB == 0)"
     then:
     # ../.source/TheCostofDisease_Eng_v10.cs:14964
     - type: 'popup'
@@ -50,7 +50,7 @@ nodes:
       content:
       # ../.source/TheCostofDisease_Eng_v10.cs:14988
       - type: 'conditional'
-        if: '!hospA'
+        if: '!hospitalVisitedA'
         then:
         # ../.source/TheCostofDisease_Eng_v10.cs:14990
         - type: 'text'
@@ -61,7 +61,7 @@ nodes:
           style: 'paragraph'
       # ../.source/TheCostofDisease_Eng_v10.cs:14996
       - type: 'conditional'
-        if: '!hospB'
+        if: '!hospitalVisitedB'
         then:
         # ../.source/TheCostofDisease_Eng_v10.cs:14998
         - type: 'text'
@@ -76,7 +76,7 @@ nodes:
         then:
         # ../.source/TheCostofDisease_Eng_v10.cs:15006
         - type: 'conditional'
-          if: '!hospC'
+          if: '!hospitalVisitedC'
           then:
           # ../.source/TheCostofDisease_Eng_v10.cs:15008
           - type: 'text'
@@ -91,7 +91,7 @@ nodes:
         then:
         # ../.source/TheCostofDisease_Eng_v10.cs:15017
         - type: 'conditional'
-          if: '!hospD'
+          if: '!hospitalVisitedD'
           then:
           # ../.source/TheCostofDisease_Eng_v10.cs:15019
           - type: 'text'
@@ -106,7 +106,7 @@ nodes:
         then:
         # ../.source/TheCostofDisease_Eng_v10.cs:15028
         - type: 'conditional'
-          if: '!hospE'
+          if: '!hospitalVisitedE'
           then:
           # ../.source/TheCostofDisease_Eng_v10.cs:15030
           - type: 'text'
@@ -117,7 +117,7 @@ nodes:
             style: 'paragraph'
       # ../.source/TheCostofDisease_Eng_v10.cs:15037
       - type: 'conditional'
-        if: "!(playerCount > 4 ? hospA == \"\" || hospB == \"\" || hospC == \"\" || hospD == \"\" || hospE == \"\" || hospA == 0 || hospB == 0 || hospC == 0 || hospD == 0 || hospE == 0 :\r\n                    playerCount > 3 ? hospA == \"\" || hospB == \"\" || hospC == \"\" || hospD == \"\" || hospA == 0 || hospB == 0 || hospC == 0 || hospD == 0 :\r\n                    playerCount > 2 ? hospA == \"\" || hospB == \"\" || hospC == \"\" || hospA == 0 || hospB == 0 || hospC == 0 : hospA == \"\" || hospB == \"\" || hospA == 0 || hospB == 0)"
+        if: "!(playerCount > 4 ? hospitalVisitedA == \"\" || hospitalVisitedB == \"\" || hospitalVisitedC == \"\" || hospitalVisitedD == \"\" || hospitalVisitedE == \"\" || hospitalVisitedA == 0 || hospitalVisitedB == 0 || hospitalVisitedC == 0 || hospitalVisitedD == 0 || hospitalVisitedE == 0 :\r\n                    playerCount > 3 ? hospitalVisitedA == \"\" || hospitalVisitedB == \"\" || hospitalVisitedC == \"\" || hospitalVisitedD == \"\" || hospitalVisitedA == 0 || hospitalVisitedB == 0 || hospitalVisitedC == 0 || hospitalVisitedD == 0 :\r\n                    playerCount > 2 ? hospitalVisitedA == \"\" || hospitalVisitedB == \"\" || hospitalVisitedC == \"\" || hospitalVisitedA == 0 || hospitalVisitedB == 0 || hospitalVisitedC == 0 : hospitalVisitedA == \"\" || hospitalVisitedB == \"\" || hospitalVisitedA == 0 || hospitalVisitedB == 0)"
         then:
         # ../.source/TheCostofDisease_Eng_v10.cs:15041
         - type: 'text'

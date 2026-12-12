@@ -6,7 +6,7 @@ layout: 'narration'
 nodes:
 # ../.source/TheCostofDisease_Eng_v10.cs:11182
 - type: 'conditional'
-  if: '!password_submitted'
+  if: '!envelopePassword_submitted'
   then:
   - type: 'popup'
     layout: 'prompt'
@@ -16,19 +16,19 @@ nodes:
       value: 'restext://EnvPasscode_001'
     - type: 'input'
       label: ''
-      var: 'password'
+      var: 'envelopePassword'
     # ../en-US.restext:358 | "Continue"
     okay: 'restext://UIButton_Continue'
     onclose:
     - type: 'assign'
-      var: 'password_submitted'
+      var: 'envelopePassword_submitted'
       expr: 'true'
     snapshot: true
     target: 'EnvPasscode' # ./00102-EnvPasscode.mws.yaml
   # ../.source/TheCostofDisease_Eng_v10.cs:11189
   else:
   - type: 'assign'
-    var: 'password_submitted'
+    var: 'envelopePassword_submitted'
     expr: 'false'
   # ../.source/TheCostofDisease_Eng_v10.cs:11195
   - type: 'goto'

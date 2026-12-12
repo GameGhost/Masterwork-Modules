@@ -18,7 +18,7 @@ nodes:
   layout: 'setup'
   # ../en-US.restext:39 | "Click to continue..."
   label: 'restext://Click_ToContinue'
-  target: '${NoHospitalConsnextPsg}'
+  target: '${NoHospitalCons_next}'
   # ../en-US.restext:356 | "Close"
   okay: 'restext://UIButton_Close'
   snapshot: true
@@ -30,18 +30,18 @@ nodes:
   content:
   # ../.source/TheCostofDisease_Eng_v10.cs:25899
   - type: 'conditional'
-    if: 'NoHospitalConsnextPsg == "" || NoHospitalConsnextPsg == 0'
+    if: 'NoHospitalCons_next == "" || NoHospitalCons_next == 0'
     then:
     # ../.source/TheCostofDisease_Eng_v10.cs:25901
     - type: 'assign'
-      var: 'NoHospitalConsnextPsg'
+      var: 'NoHospitalCons_next'
       expr: '["S5HospA1", "S5HospA2", "S5HospA3"].shuffled("NoHospitalCons_0")[0]'
   # ../.source/TheCostofDisease_Eng_v10.cs:25911
   - type: 'break'
     style: 'paragraph'
   # ../.source/TheCostofDisease_Eng_v10.cs:25913
   - type: 'conditional'
-    if: '!hospA'
+    if: '!hospitalVisitedA'
     then:
     # ../.source/TheCostofDisease_Eng_v10.cs:25917
     - type: 'text'
@@ -58,7 +58,7 @@ nodes:
       style: 'paragraph'
   # ../.source/TheCostofDisease_Eng_v10.cs:25931
   - type: 'conditional'
-    if: '!hospB'
+    if: '!hospitalVisitedB'
     then:
     # ../.source/TheCostofDisease_Eng_v10.cs:25935
     - type: 'text'
@@ -79,7 +79,7 @@ nodes:
     then:
     # ../.source/TheCostofDisease_Eng_v10.cs:25951
     - type: 'conditional'
-      if: '!hospC'
+      if: '!hospitalVisitedC'
       then:
       # ../.source/TheCostofDisease_Eng_v10.cs:25955
       - type: 'text'
@@ -100,7 +100,7 @@ nodes:
     then:
     # ../.source/TheCostofDisease_Eng_v10.cs:25972
     - type: 'conditional'
-      if: '!hospD'
+      if: '!hospitalVisitedD'
       then:
       # ../.source/TheCostofDisease_Eng_v10.cs:25976
       - type: 'text'
@@ -121,7 +121,7 @@ nodes:
     then:
     # ../.source/TheCostofDisease_Eng_v10.cs:25993
     - type: 'conditional'
-      if: '!hospE'
+      if: '!hospitalVisitedE'
       then:
       # ../.source/TheCostofDisease_Eng_v10.cs:25997
       - type: 'text'
