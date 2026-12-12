@@ -8,12 +8,12 @@ layout: 'narration'
 nodes:
 # ../.source/TheCostofDisease_Eng_v10.cs:31279
 - type: 'assign'
-  var: 'letterSetRandomize'
+  var: 'letterCardsDealt'
   expr: '1'
 # ../.source/TheCostofDisease_Eng_v10.cs:31280
 - type: 'conditional'
   # ../en-US.restext:34 | "yes"
-  if: 'vacation == "restext://Choice_Yes_Lower"'
+  if: 'vacationOfferAccepted == "restext://YesNo_Yes"'
   then:
   # ../.source/TheCostofDisease_Eng_v10.cs:31289
   - type: 'text'
@@ -21,11 +21,11 @@ nodes:
     value: 'restext://Storybook_HandToGen1Sane'
   # ../.source/TheCostofDisease_Eng_v10.cs:31302
   - type: 'conditional'
-    if: 'Gen1Insanity_YesnextPsg == "" || Gen1Insanity_YesnextPsg == 0'
+    if: 'gen1InsanityYes_next == "" || gen1InsanityYes_next == 0'
     then:
     # ../.source/TheCostofDisease_Eng_v10.cs:31304
     - type: 'assign'
-      var: 'Gen1Insanity_YesnextPsg'
+      var: 'gen1InsanityYes_next'
       expr: 'rand_between(1, 2, "Gen1Insanity-Yes_0")'
   # ../.source/TheCostofDisease_Eng_v10.cs:31293
   - type: 'break'
@@ -36,8 +36,8 @@ nodes:
     value: 'restext://Gen1Insanity_Yes_003'
   # ../.source/TheCostofDisease_Eng_v10.cs:31306
   - type: 'assign'
-    var: 'instemp'
-    expr: 'Gen1Insanity_YesnextPsg'
+    var: 'absentParentOutcome'
+    expr: 'gen1InsanityYes_next'
   # ../.source/TheCostofDisease_Eng_v10.cs:31307
   - type: 'break'
     style: 'paragraph'
@@ -52,7 +52,7 @@ nodes:
     snapshot: true
     header:
     - type: 'conditional'
-      if: 'instemp == 1'
+      if: 'absentParentOutcome == 1'
       then:
       # ../.source/TheCostofDisease_Eng_v10.cs:31332
       - type: 'image'
@@ -65,7 +65,7 @@ nodes:
         style: 'setup-image'
     content:
     - type: 'conditional'
-      if: 'instemp == 1'
+      if: 'absentParentOutcome == 1'
       then:
       # ../.source/TheCostofDisease_Eng_v10.cs:31333
       - type: 'break'

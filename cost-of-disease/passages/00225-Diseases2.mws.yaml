@@ -4,28 +4,28 @@ format: 'mws/0.6'
 passage_id: 'Diseases2'
 # ../en-US.restext:1985 | Diseases2_001 | "A Cleansing"
 # ../en-US.restext:1986 | Diseases2_002 | "Wasted Potential"
-title: '{disease2 == 1 ? "restext://Diseases2_001" : "restext://Diseases2_002"}'
+title: '{diseaseEventOutcome2 == 1 ? "restext://Diseases2_001" : "restext://Diseases2_002"}'
 layout: 'narration'
 nodes:
 # ../.source/TheCostofDisease_Eng_v10.cs:24768
 - type: 'conditional'
-  if: 'Diseases2nextPsg == "" || Diseases2nextPsg == 0'
+  if: 'Diseases2_next == "" || Diseases2_next == 0'
   then:
   # ../.source/TheCostofDisease_Eng_v10.cs:24769
   - type: 'assign'
-    var: 'Diseases2nextPsg'
+    var: 'Diseases2_next'
     expr: 'rand_between(1, 2, "Diseases2_0")'
 # ../.source/TheCostofDisease_Eng_v10.cs:24770
 - type: 'assign'
-  var: 'disease2'
-  expr: 'Diseases2nextPsg'
+  var: 'diseaseEventOutcome2'
+  expr: 'Diseases2_next'
 # ../.source/TheCostofDisease_Eng_v10.cs:24771
 - type: 'assign'
-  var: 'devpage'
+  var: 'devastationSetupShown'
   expr: '0'
 # ../.source/TheCostofDisease_Eng_v10.cs:24772
 - type: 'conditional'
-  if: 'disease2 == 1'
+  if: 'diseaseEventOutcome2 == 1'
   then:
   # ../.source/TheCostofDisease_Eng_v10.cs:24779
   - type: 'text'
@@ -39,7 +39,7 @@ nodes:
     layout: 'setup'
     # ../en-US.restext:39 | "Click to continue..."
     label: 'restext://Click_ToContinue'
-    target: '${seedy == "restext://Choice_Yes_Lower" ? "Gen1Creepy-ConcealExpose" : "Devastation3"}' # ./00294-Gen1Creepy-ConcealExpose.mws.yaml, ./00032-Devastation3.mws.yaml
+    target: '${creepyOfferAccepted == "restext://YesNo_Yes" ? "Gen1Creepy-ConcealExpose" : "Devastation3"}' # ./00294-Gen1Creepy-ConcealExpose.mws.yaml, ./00032-Devastation3.mws.yaml
     # ../en-US.restext:356 | "Close"
     okay: 'restext://UIButton_Close'
     snapshot: true
@@ -66,7 +66,7 @@ nodes:
     layout: 'setup'
     # ../en-US.restext:39 | "Click to continue..."
     label: 'restext://Click_ToContinue'
-    target: '${seedy == "restext://Choice_Yes_Lower" ? "Gen1Creepy-ConcealExpose" : "Devastation3"}' # ./00294-Gen1Creepy-ConcealExpose.mws.yaml, ./00032-Devastation3.mws.yaml
+    target: '${creepyOfferAccepted == "restext://YesNo_Yes" ? "Gen1Creepy-ConcealExpose" : "Devastation3"}' # ./00294-Gen1Creepy-ConcealExpose.mws.yaml, ./00032-Devastation3.mws.yaml
     # ../en-US.restext:356 | "Close"
     okay: 'restext://UIButton_Close'
     snapshot: true

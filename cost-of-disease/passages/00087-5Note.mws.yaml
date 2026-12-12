@@ -62,19 +62,19 @@ nodes:
 - type: 'conditional'
   conditions:
   # ../en-US.restext:11 | "Hardware Store"
-  - if: 'ba == "restext://Building_HardwareStore"'
+  - if: 'spotABuilding == "restext://Building_HardwareStore"'
     then: []
   # ../en-US.restext:14 | "Wire Service"
-  - if: 'ba == "restext://Building_WireService"'
+  - if: 'spotABuilding == "restext://Building_WireService"'
     then: []
   # ../en-US.restext:9 | "Book Store"
-  - if: 'ba == "restext://Building_BookStore"'
+  - if: 'spotABuilding == "restext://Building_BookStore"'
     then: []
   # ../en-US.restext:13 | "Warehouse"
-  - if: 'ba == "restext://Building_Warehouse"'
+  - if: 'spotABuilding == "restext://Building_Warehouse"'
     then: []
   # ../en-US.restext:12 | "Pet Store"
-  - if: 'ba == "restext://Building_PetStore"'
+  - if: 'spotABuilding == "restext://Building_PetStore"'
     then: []
 # ../.source/TheCostofDisease_Eng_v10.cs:9645
 - type: 'break'
@@ -88,37 +88,37 @@ nodes:
   style: 'paragraph'
 # ../.source/TheCostofDisease_Eng_v10.cs:9670
 - type: 'text'
-  # ../en-US.restext:1001 | "{pa}, {allyA}"
+  # ../en-US.restext:1001 | "{letterCardNumberA}, {joinedFactionA}"
   value: 'restext://_5Note_010'
 # ../.source/TheCostofDisease_Eng_v10.cs:9673
 - type: 'break'
 # ../.source/TheCostofDisease_Eng_v10.cs:9674
 - type: 'text'
-  # ../en-US.restext:1002 | "{pb}, {allyB}"
+  # ../en-US.restext:1002 | "{letterCardNumberB}, {joinedFactionB}"
   value: 'restext://_5Note_011'
 # ../.source/TheCostofDisease_Eng_v10.cs:9677
 - type: 'break'
 # ../.source/TheCostofDisease_Eng_v10.cs:9678
 - type: 'text'
-  # ../en-US.restext:1003 | "{pc}, {allyC}"
+  # ../en-US.restext:1003 | "{letterCardNumberC}, {joinedFactionC}"
   value: 'restext://_5Note_012'
 # ../.source/TheCostofDisease_Eng_v10.cs:9681
 - type: 'break'
 # ../.source/TheCostofDisease_Eng_v10.cs:9682
 - type: 'text'
-  # ../en-US.restext:1004 | "{pd}, {allyD}"
+  # ../en-US.restext:1004 | "{letterCardNumberD}, {joinedFactionD}"
   value: 'restext://_5Note_013'
 # ../.source/TheCostofDisease_Eng_v10.cs:9685
 - type: 'break'
   style: 'paragraph'
 # ../.source/TheCostofDisease_Eng_v10.cs:9687
 - type: 'text'
-  value: '{playA}'
+  value: '{investigationCountA}'
 # ../.source/TheCostofDisease_Eng_v10.cs:9688
 - type: 'break'
 # ../.source/TheCostofDisease_Eng_v10.cs:9689
 - type: 'text'
-  value: '{playB}'
+  value: '{investigationCountB}'
 # ../.source/TheCostofDisease_Eng_v10.cs:9690
 - type: 'break'
   style: 'paragraph'
@@ -309,7 +309,7 @@ nodes:
 # ../.source/TheCostofDisease_Eng_v10.cs:9783
 - type: 'conditional'
   # ../en-US.restext:125 | "Order of St. Hubertus"
-  if: 'society == "restext://Faction_OrderOfStHubertus_Plain"'
+  if: 'winningFaction == "restext://Faction_OrderOfStHubertus_Plain"'
   then:
   # ../.source/TheCostofDisease_Eng_v10.cs:9785
   - type: 'text'
@@ -365,31 +365,31 @@ nodes:
   - type: 'break'
   # ../.source/TheCostofDisease_Eng_v10.cs:9837
   - type: 'conditional'
-    if: 'exposeA > 0'
+    if: 'spotAExposureCount > 0'
     then:
     # ../.source/TheCostofDisease_Eng_v10.cs:9839
     - type: 'text'
-      # ../en-US.restext:1031 | "Place the {ba}tile over s..."
+      # ../en-US.restext:1031 | "Place the {spotABuilding}tile over s..."
       value: 'restext://_5Note_040'
     # ../.source/TheCostofDisease_Eng_v10.cs:9842
     - type: 'break'
   # ../.source/TheCostofDisease_Eng_v10.cs:9844
   - type: 'conditional'
-    if: 'exposeB > 0'
+    if: 'spotBExposureCount > 0'
     then:
     # ../.source/TheCostofDisease_Eng_v10.cs:9846
     - type: 'text'
-      # ../en-US.restext:1032 | "Place the {bb}tile over s..."
+      # ../en-US.restext:1032 | "Place the {spotBBuilding}tile over s..."
       value: 'restext://_5Note_041'
     # ../.source/TheCostofDisease_Eng_v10.cs:9849
     - type: 'break'
   # ../.source/TheCostofDisease_Eng_v10.cs:9851
   - type: 'conditional'
-    if: 'exposeC > 0'
+    if: 'spotCExposureCount > 0'
     then:
     # ../.source/TheCostofDisease_Eng_v10.cs:9853
     - type: 'text'
-      # ../en-US.restext:1033 | "Place the {bc}tile over s..."
+      # ../en-US.restext:1033 | "Place the {spotCBuilding}tile over s..."
       value: 'restext://_5Note_042'
   # ../.source/TheCostofDisease_Eng_v10.cs:9857
   - type: 'text'
@@ -480,31 +480,31 @@ nodes:
     style: 'paragraph'
   # ../.source/TheCostofDisease_Eng_v10.cs:9955
   - type: 'conditional'
-    if: 'exposeA > 0'
+    if: 'spotAExposureCount > 0'
     then:
     # ../.source/TheCostofDisease_Eng_v10.cs:9957
     - type: 'text'
-      # ../en-US.restext:1031 | "Place the {ba}tile over s..."
+      # ../en-US.restext:1031 | "Place the {spotABuilding}tile over s..."
       value: 'restext://_5Note_040'
     # ../.source/TheCostofDisease_Eng_v10.cs:9960
     - type: 'break'
   # ../.source/TheCostofDisease_Eng_v10.cs:9962
   - type: 'conditional'
-    if: 'exposeB > 0'
+    if: 'spotBExposureCount > 0'
     then:
     # ../.source/TheCostofDisease_Eng_v10.cs:9964
     - type: 'text'
-      # ../en-US.restext:1032 | "Place the {bb}tile over s..."
+      # ../en-US.restext:1032 | "Place the {spotBBuilding}tile over s..."
       value: 'restext://_5Note_041'
     # ../.source/TheCostofDisease_Eng_v10.cs:9967
     - type: 'break'
   # ../.source/TheCostofDisease_Eng_v10.cs:9969
   - type: 'conditional'
-    if: 'exposeC > 0'
+    if: 'spotCExposureCount > 0'
     then:
     # ../.source/TheCostofDisease_Eng_v10.cs:9971
     - type: 'text'
-      # ../en-US.restext:1033 | "Place the {bc}tile over s..."
+      # ../en-US.restext:1033 | "Place the {spotCBuilding}tile over s..."
       value: 'restext://_5Note_042'
   # ../.source/TheCostofDisease_Eng_v10.cs:9975
   - type: 'text'

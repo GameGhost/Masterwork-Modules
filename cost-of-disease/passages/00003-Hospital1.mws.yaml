@@ -16,7 +16,7 @@ nodes:
   expr: '7'
 # ../.source/TheCostofDisease_Eng_v10.cs:1831
 - type: 'conditional'
-  if: '!twopage'
+  if: '!hospitalSetupShown'
   then:
   # ../.source/TheCostofDisease_Eng_v10.cs:1835
   - type: 'popup'
@@ -25,7 +25,7 @@ nodes:
     okay: 'restext://UIButton_Accept'
     header:
     - type: 'conditional'
-      if: 'seedy == "restext://Choice_Yes_Lower"'
+      if: 'creepyOfferAccepted == "restext://YesNo_Yes"'
       then:
       # ../.source/TheCostofDisease_Eng_v10.cs:1841
       - type: 'image'
@@ -40,7 +40,7 @@ nodes:
     # ../.source/TheCostofDisease_Eng_v10.cs:1850
     - type: 'conditional'
       # ../en-US.restext:201 | "bank"
-      if: 'building == "restext://Location_Bank_Lower"'
+      if: 'mayorsBuilding == "restext://Location_Bank_Lower"'
       then:
       # ../.source/TheCostofDisease_Eng_v10.cs:1852
       - type: 'text'
@@ -53,11 +53,11 @@ nodes:
         value: 'restext://Hospital1_002'
     # ../.source/TheCostofDisease_Eng_v10.cs:1863
     - type: 'conditional'
-      if: 'playerCount > 3 && (!Hospital1)'
+      if: 'playerCount > 3 && (!hospitalStarted)'
       then:
       # ../.source/TheCostofDisease_Eng_v10.cs:1865
       - type: 'assign'
-        var: 'Hospital1'
+        var: 'hospitalStarted'
         expr: '1'
       # ../.source/TheCostofDisease_Eng_v10.cs:1866
       - type: 'assign'
@@ -72,7 +72,7 @@ nodes:
     # ../.source/TheCostofDisease_Eng_v10.cs:1875
     - type: 'conditional'
       # ../en-US.restext:34 | "yes"
-      if: 'seedy == "restext://Choice_Yes_Lower"'
+      if: 'creepyOfferAccepted == "restext://YesNo_Yes"'
       then:
       # ../.source/TheCostofDisease_Eng_v10.cs:1879
       - type: 'text'
@@ -152,7 +152,7 @@ nodes:
   style: 'paragraph'
 # ../.source/TheCostofDisease_Eng_v10.cs:1956
 - type: 'switch'
-  on: 'cured'
+  on: 'cureOutcome'
   cases:
   - match: 0
     nodes:
@@ -195,7 +195,7 @@ nodes:
   style: 'paragraph'
 # ../.source/TheCostofDisease_Eng_v10.cs:2001
 - type: 'conditional'
-  if: 'sciadv == 0'
+  if: 'scienceAdvancementClaimed == 0'
   then:
   # ../.source/TheCostofDisease_Eng_v10.cs:2005
   - type: 'section'
@@ -218,7 +218,7 @@ nodes:
     style: 'paragraph'
 # ../.source/TheCostofDisease_Eng_v10.cs:2023
 - type: 'conditional'
-  if: 'trigger35 == 0'
+  if: 'thirtyFiveVPReached == 0'
   then:
   # ../.source/TheCostofDisease_Eng_v10.cs:2027
   - type: 'section'

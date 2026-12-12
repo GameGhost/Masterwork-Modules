@@ -8,7 +8,7 @@ layout: 'narration'
 nodes:
 # ../.source/TheCostofDisease_Eng_v10.cs:17502
 - type: 'text'
-  # ../en-US.restext:1384 | "With my unique {disC} ski..."
+  # ../en-US.restext:1384 | "With my unique {masterworkFocusC} ski..."
   value: 'restext://NewMaster2C_001'
 # ../.source/TheCostofDisease_Eng_v10.cs:17507
 - type: 'break'
@@ -22,14 +22,14 @@ nodes:
   style: 'paragraph'
 # ../.source/TheCostofDisease_Eng_v10.cs:17512
 - type: 'switch'
-  on: 'disC'
+  on: 'masterworkFocusC'
   cases:
   # ../en-US.restext:130 | "biology"
   - match: 'restext://Focus_Biology_Lower'
     nodes:
     # ../.source/TheCostofDisease_Eng_v10.cs:17514
     - type: 'assign'
-      var: 'costC'
+      var: 'masterworkCostKnowledgeC'
       # ../en-US.restext:135 | Focus_Engineering | "Engineering"
       # ../en-US.restext:132 | Focus_Chemistry | "Chemistry"
       expr: '["restext://Focus_Engineering", "restext://Focus_Chemistry"].shuffled("NewMaster2C_0")[0]'
@@ -42,7 +42,7 @@ nodes:
       onclick:
       # ../.source/TheCostofDisease_Eng_v10.cs:17562
       - type: 'assign'
-        var: 'typeC'
+        var: 'masterworkTypeC'
         expr: '"creature"'
     # ../.source/TheCostofDisease_Eng_v10.cs:17517
     - type: 'break'
@@ -56,14 +56,14 @@ nodes:
       onclick:
       # ../.source/TheCostofDisease_Eng_v10.cs:17569
       - type: 'assign'
-        var: 'typeC'
+        var: 'masterworkTypeC'
         expr: '"power"'
   # ../en-US.restext:136 | "engineering"
   - match: 'restext://Focus_Engineering_Lower'
     nodes:
     # ../.source/TheCostofDisease_Eng_v10.cs:17525
     - type: 'assign'
-      var: 'costC'
+      var: 'masterworkCostKnowledgeC'
       # ../en-US.restext:129 | Focus_Biology | "Biology"
       # ../en-US.restext:132 | Focus_Chemistry | "Chemistry"
       expr: '["restext://Focus_Biology", "restext://Focus_Chemistry"].shuffled("NewMaster2C_1")[0]'
@@ -76,7 +76,7 @@ nodes:
       onclick:
       # ../.source/TheCostofDisease_Eng_v10.cs:17576
       - type: 'assign'
-        var: 'typeC'
+        var: 'masterworkTypeC'
         expr: '"robot"'
     # ../.source/TheCostofDisease_Eng_v10.cs:17528
     - type: 'break'
@@ -90,14 +90,14 @@ nodes:
       onclick:
       # ../.source/TheCostofDisease_Eng_v10.cs:17583
       - type: 'assign'
-        var: 'typeC'
+        var: 'masterworkTypeC'
         expr: '"weapon"'
   # ../en-US.restext:133 | "chemistry"
   - match: 'restext://Focus_Chemistry_Lower'
     nodes:
     # ../.source/TheCostofDisease_Eng_v10.cs:17536
     - type: 'assign'
-      var: 'costC'
+      var: 'masterworkCostKnowledgeC'
       # ../en-US.restext:135 | Focus_Engineering | "Engineering"
       # ../en-US.restext:129 | Focus_Biology | "Biology"
       expr: '["restext://Focus_Engineering", "restext://Focus_Biology"].shuffled("NewMaster2C_2")[0]'
@@ -110,7 +110,7 @@ nodes:
       onclick:
       # ../.source/TheCostofDisease_Eng_v10.cs:17590
       - type: 'assign'
-        var: 'typeC'
+        var: 'masterworkTypeC'
         expr: '"medicine"'
     # ../.source/TheCostofDisease_Eng_v10.cs:17539
     - type: 'break'
@@ -124,12 +124,12 @@ nodes:
       onclick:
       # ../.source/TheCostofDisease_Eng_v10.cs:17597
       - type: 'assign'
-        var: 'typeC'
+        var: 'masterworkTypeC'
         expr: '"drug"'
   default:
   # ../.source/TheCostofDisease_Eng_v10.cs:17547
   - type: 'assign'
-    var: 'costC'
+    var: 'masterworkCostKnowledgeC'
     # ../en-US.restext:135 | Focus_Engineering | "Engineering"
     # ../en-US.restext:132 | Focus_Chemistry | "Chemistry"
     # ../en-US.restext:129 | Focus_Biology | "Biology"
@@ -143,7 +143,7 @@ nodes:
     onclick:
     # ../.source/TheCostofDisease_Eng_v10.cs:17604
     - type: 'assign'
-      var: 'typeC'
+      var: 'masterworkTypeC'
       expr: '"demon"'
   # ../.source/TheCostofDisease_Eng_v10.cs:17550
   - type: 'break'
@@ -157,5 +157,5 @@ nodes:
     onclick:
     # ../.source/TheCostofDisease_Eng_v10.cs:17611
     - type: 'assign'
-      var: 'typeC'
+      var: 'masterworkTypeC'
       expr: '"ritual"'

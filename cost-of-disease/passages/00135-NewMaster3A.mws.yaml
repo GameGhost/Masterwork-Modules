@@ -2,20 +2,20 @@
 ---
 format: 'mws/0.6'
 passage_id: 'NewMaster3A'
-# ../en-US.restext:1312 | "The {_rnd_NewMaster3A_0} ..."
+# ../en-US.restext:1312 | "The {_rnd_masterworkAdjectiveA} ..."
 title: 'restext://NewMaster3A_001'
 layout: 'narration'
 nodes:
 # ../.source/TheCostofDisease_Eng_v10.cs:15299
 - type: 'switch'
-  on: 'costA'
+  on: 'masterworkCostKnowledgeA'
   cases:
   # ../en-US.restext:129 | "Biology"
   - match: 'restext://Focus_Biology'
     nodes:
     # ../.source/TheCostofDisease_Eng_v10.cs:15301
     - type: 'assign'
-      var: 'cost2A'
+      var: 'masterworkCostResourceA'
       # ../en-US.restext:223 | "Animal"
       expr: '"restext://Masterwork_Type_Animal"'
   # ../en-US.restext:135 | "Engineering"
@@ -23,7 +23,7 @@ nodes:
     nodes:
     # ../.source/TheCostofDisease_Eng_v10.cs:15305
     - type: 'assign'
-      var: 'cost2A'
+      var: 'masterworkCostResourceA'
       # ../en-US.restext:228 | "Gear"
       expr: '"restext://Masterwork_Type_Gear"'
   # ../en-US.restext:132 | "Chemistry"
@@ -31,12 +31,12 @@ nodes:
     nodes:
     # ../.source/TheCostofDisease_Eng_v10.cs:15309
     - type: 'assign'
-      var: 'cost2A'
+      var: 'masterworkCostResourceA'
       # ../en-US.restext:224 | "Bottle"
       expr: '"restext://Masterwork_Type_Bottle"'
 # ../.source/TheCostofDisease_Eng_v10.cs:15313
 - type: 'conditional'
-  if: '!creationA_submitted'
+  if: '!masterworkNameA_submitted'
   then:
   - type: 'popup'
     layout: 'prompt'
@@ -46,18 +46,18 @@ nodes:
       value: 'restext://Masterwork_NamePrompt'
     - type: 'input'
       label: ''
-      var: 'creationA'
+      var: 'masterworkNameA'
     # ../en-US.restext:358 | "Continue"
     okay: 'restext://UIButton_Continue'
     onclose:
     - type: 'assign'
-      var: 'creationA_submitted'
+      var: 'masterworkNameA_submitted'
       expr: 'true'
     snapshot: true
     target: 'NewMaster3A' # ./00135-NewMaster3A.mws.yaml
 # ../.source/TheCostofDisease_Eng_v10.cs:15330
 - type: 'let'
-  var: '_rnd_NewMaster3A_0'
+  var: '_rnd_masterworkAdjectiveA'
   # ../en-US.restext:203 | Masterwork_Adjective_Infamous | "Infamous"
   # ../en-US.restext:212 | Masterwork_Adjective_Transcendent | "Transcendent"
   # ../en-US.restext:207 | Masterwork_Adjective_Monumental | "Monumental"

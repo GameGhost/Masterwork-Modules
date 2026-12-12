@@ -6,7 +6,7 @@ layout: 'narration'
 nodes:
 # ../.source/TheCostofDisease_Eng_v10.cs:11806
 - type: 'conditional'
-  if: '!meet'
+  if: '!secretMeetingPlayerName'
   then:
   # ../.source/TheCostofDisease_Eng_v10.cs:11808
   - type: 'goto'
@@ -29,27 +29,27 @@ nodes:
   content:
   # ../.source/TheCostofDisease_Eng_v10.cs:11857
   - type: 'let'
-    var: '_rnd_HubertusHunters2_0'
+    var: '_rnd_huntersLetterMonth2'
     # ../en-US.restext:15 | Calendar_April | "April"
     # ../en-US.restext:16 | Calendar_August | "August"
     # ../en-US.restext:17 | Calendar_October | "October"
     expr: '["restext://Calendar_April", "restext://Calendar_August", "restext://Calendar_October"].shuffled("HubertusHunters2_0")[0]'
   # ../.source/TheCostofDisease_Eng_v10.cs:11859
   - type: 'let'
-    var: '_rnd_HubertusHunters2_1'
+    var: '_rnd_huntersLetterDay2'
     expr: 'rand_between(1, 29, "HubertusHunters2_1")'
   # ../.source/TheCostofDisease_Eng_v10.cs:11856
   - type: 'text'
     # ../en-US.restext:1183 | "**Upon a Secret Meeting -..."
     value: 'restext://HubertusHunters2_001'
     lets:
-    - '_rnd_HubertusHunters2_0'
-    - '_rnd_HubertusHunters2_1'
+    - '_rnd_huntersLetterMonth2'
+    - '_rnd_huntersLetterDay2'
   # ../.source/TheCostofDisease_Eng_v10.cs:11862
   - type: 'break'
   # ../.source/TheCostofDisease_Eng_v10.cs:11863
   - type: 'text'
-    # ../en-US.restext:262 | "I, {meet}, am writing thi..."
+    # ../en-US.restext:262 | "I, {secretMeetingPlayerName}, am writing thi..."
     value: 'restext://Narrative_Letter_FraternityMeeting'
   # ../.source/TheCostofDisease_Eng_v10.cs:11868
   - type: 'break'
@@ -61,7 +61,7 @@ nodes:
   # ../.source/TheCostofDisease_Eng_v10.cs:11871
   - type: 'conditional'
     # ../en-US.restext:28 | "evil"
-    if: 'hunters == "restext://Choice_Evil_Lower"'
+    if: 'huntersAlignment == "restext://Alignment_Evil"'
     then:
     # ../.source/TheCostofDisease_Eng_v10.cs:11873
     - type: 'text'
@@ -102,47 +102,47 @@ nodes:
     onclick:
     # ../.source/TheCostofDisease_Eng_v10.cs:11828
     - type: 'conditional'
-      if: 'meet == playerNameA'
+      if: 'secretMeetingPlayerName == playerNameA'
       then:
       # ../.source/TheCostofDisease_Eng_v10.cs:11830
       - type: 'assign'
-        var: 'allyA'
+        var: 'joinedFactionA'
         # ../en-US.restext:122 | "hunters"
         expr: '"restext://Faction_Hunters_Lower"'
     # ../.source/TheCostofDisease_Eng_v10.cs:11832
     - type: 'conditional'
-      if: 'meet == playerNameB'
+      if: 'secretMeetingPlayerName == playerNameB'
       then:
       # ../.source/TheCostofDisease_Eng_v10.cs:11834
       - type: 'assign'
-        var: 'allyB'
+        var: 'joinedFactionB'
         # ../en-US.restext:122 | "hunters"
         expr: '"restext://Faction_Hunters_Lower"'
     # ../.source/TheCostofDisease_Eng_v10.cs:11836
     - type: 'conditional'
-      if: 'meet == playerNameC'
+      if: 'secretMeetingPlayerName == playerNameC'
       then:
       # ../.source/TheCostofDisease_Eng_v10.cs:11838
       - type: 'assign'
-        var: 'allyC'
+        var: 'joinedFactionC'
         # ../en-US.restext:122 | "hunters"
         expr: '"restext://Faction_Hunters_Lower"'
     # ../.source/TheCostofDisease_Eng_v10.cs:11840
     - type: 'conditional'
-      if: 'meet == playerNameD'
+      if: 'secretMeetingPlayerName == playerNameD'
       then:
       # ../.source/TheCostofDisease_Eng_v10.cs:11842
       - type: 'assign'
-        var: 'allyD'
+        var: 'joinedFactionD'
         # ../en-US.restext:122 | "hunters"
         expr: '"restext://Faction_Hunters_Lower"'
     # ../.source/TheCostofDisease_Eng_v10.cs:11844
     - type: 'conditional'
-      if: 'meet == playerNameE'
+      if: 'secretMeetingPlayerName == playerNameE'
       then:
       # ../.source/TheCostofDisease_Eng_v10.cs:11846
       - type: 'assign'
-        var: 'allyE'
+        var: 'joinedFactionE'
         # ../en-US.restext:122 | "hunters"
         expr: '"restext://Faction_Hunters_Lower"'
   # ../.source/TheCostofDisease_Eng_v10.cs:11906

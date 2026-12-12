@@ -8,96 +8,96 @@ layout: 'narration'
 nodes:
 # ../.source/TheCostofDisease_Eng_v10.cs:12892
 - type: 'let'
-  var: 'play'
-  expr: '[playA, playB, playC, playD, playE]'
+  var: 'investigationCounts'
+  expr: '[investigationCountA, investigationCountB, investigationCountC, investigationCountD, investigationCountE]'
 # ../.source/TheCostofDisease_Eng_v10.cs:12893
 - type: 'let'
-  var: 'max_play'
-  expr: 'max(playA, playB, playC, playD, playE)'
+  var: 'maxInvestigationCount'
+  expr: 'max(investigationCountA, investigationCountB, investigationCountC, investigationCountD, investigationCountE)'
 # ../.source/TheCostofDisease_Eng_v10.cs:12902
 - type: 'conditional'
-  if: 'play.countif("=" + max_play) > 1'
+  if: 'investigationCounts.countif("=" + maxInvestigationCount) > 1'
   then:
   # ../.source/TheCostofDisease_Eng_v10.cs:12904
   - type: 'assign'
-    var: 'most'
+    var: 'mostInvestigationsPlayerName'
     expr: '0'
   else:
   # ../.source/TheCostofDisease_Eng_v10.cs:12908
   - type: 'conditional'
     conditions:
-    - if: 'playA > max(playB, playC, playD, playE)'
+    - if: 'investigationCountA > max(investigationCountB, investigationCountC, investigationCountD, investigationCountE)'
       then:
       # ../.source/TheCostofDisease_Eng_v10.cs:12910
       - type: 'assign'
-        var: 'most'
+        var: 'mostInvestigationsPlayerName'
         expr: 'playerNameA'
-    - if: 'playB > max(playC, playD, playE)'
+    - if: 'investigationCountB > max(investigationCountC, investigationCountD, investigationCountE)'
       then:
       # ../.source/TheCostofDisease_Eng_v10.cs:12914
       - type: 'assign'
-        var: 'most'
+        var: 'mostInvestigationsPlayerName'
         expr: 'playerNameB'
-    - if: 'playC > max(playD, playE)'
+    - if: 'investigationCountC > max(investigationCountD, investigationCountE)'
       then:
       # ../.source/TheCostofDisease_Eng_v10.cs:12918
       - type: 'assign'
-        var: 'most'
+        var: 'mostInvestigationsPlayerName'
         expr: 'playerNameC'
-    - if: 'playD > max(playE)'
+    - if: 'investigationCountD > max(investigationCountE)'
       then:
       # ../.source/TheCostofDisease_Eng_v10.cs:12922
       - type: 'assign'
-        var: 'most'
+        var: 'mostInvestigationsPlayerName'
         expr: 'playerNameD'
     else:
     # ../.source/TheCostofDisease_Eng_v10.cs:12926
     - type: 'assign'
-      var: 'most'
+      var: 'mostInvestigationsPlayerName'
       expr: 'playerNameE'
 # ../.source/TheCostofDisease_Eng_v10.cs:12933
 - type: 'switch'
-  on: 'hunters'
+  on: 'huntersAlignment'
   cases:
   # ../en-US.restext:28 | "evil"
-  - match: 'restext://Choice_Evil_Lower'
+  - match: 'restext://Alignment_Evil'
     nodes:
     # ../.source/TheCostofDisease_Eng_v10.cs:12935
     - type: 'conditional'
-      if: 'goodcount < 2'
+      if: 'exposedBuildingCount < 2'
       then:
       # ../.source/TheCostofDisease_Eng_v10.cs:12937
       - type: 'assign'
-        var: 'society'
+        var: 'winningFaction'
         # ../en-US.restext:121 | "Fraternity of Hunters"
         expr: '"restext://Faction_FraternityOfHunters_Plain"'
       else:
       # ../.source/TheCostofDisease_Eng_v10.cs:12941
       - type: 'assign'
-        var: 'society'
+        var: 'winningFaction'
         # ../en-US.restext:125 | "Order of St. Hubertus"
         expr: '"restext://Faction_OrderOfStHubertus_Plain"'
   # ../en-US.restext:29 | "good"
-  - match: 'restext://Choice_Good_Lower'
+  - match: 'restext://Alignment_Good'
     nodes:
     # ../.source/TheCostofDisease_Eng_v10.cs:12946
     - type: 'conditional'
-      if: 'goodcount > 1'
+      if: 'exposedBuildingCount > 1'
       then:
       # ../.source/TheCostofDisease_Eng_v10.cs:12948
       - type: 'assign'
-        var: 'society'
+        var: 'winningFaction'
         # ../en-US.restext:121 | "Fraternity of Hunters"
         expr: '"restext://Faction_FraternityOfHunters_Plain"'
       else:
       # ../.source/TheCostofDisease_Eng_v10.cs:12952
       - type: 'assign'
-        var: 'society'
+        var: 'winningFaction'
         # ../en-US.restext:125 | "Order of St. Hubertus"
         expr: '"restext://Faction_OrderOfStHubertus_Plain"'
 # ../.source/TheCostofDisease_Eng_v10.cs:12955
 - type: 'conditional'
-  if: '!most'
+  if: '!mostInvestigationsPlayerName'
   then:
   # ../.source/TheCostofDisease_Eng_v10.cs:12957
   - type: 'goto'
@@ -105,14 +105,14 @@ nodes:
   else:
   # ../.source/TheCostofDisease_Eng_v10.cs:12967
   - type: 'text'
-    # ../en-US.restext:1223 | "{most} performed the most..."
+    # ../en-US.restext:1223 | "{mostInvestigationsPlayerName} performed the most..."
     value: 'restext://MostInvestigated_004'
   # ../.source/TheCostofDisease_Eng_v10.cs:12973
   - type: 'break'
     style: 'paragraph'
   # ../.source/TheCostofDisease_Eng_v10.cs:12977
   - type: 'text'
-    # ../en-US.restext:1224 | "**{most} immediately gain..."
+    # ../en-US.restext:1224 | "**{mostInvestigationsPlayerName} immediately gain..."
     value: 'restext://MostInvestigated_005'
 # ../.source/TheCostofDisease_Eng_v10.cs:12982
 - type: 'break'

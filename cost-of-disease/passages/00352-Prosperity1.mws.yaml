@@ -15,7 +15,7 @@ nodes:
 # ../.source/TheCostofDisease_Eng_v10.cs:13007
 - type: 'conditional'
   # ../en-US.restext:125 | "Order of St. Hubertus"
-  if: 'society == "restext://Faction_OrderOfStHubertus_Plain"'
+  if: 'winningFaction == "restext://Faction_OrderOfStHubertus_Plain"'
   then:
   # ../.source/TheCostofDisease_Eng_v10.cs:13009
   - type: 'conditional'
@@ -42,11 +42,11 @@ nodes:
         value: 'restext://Prosperity1_004'
       # ../.source/TheCostofDisease_Eng_v10.cs:13027
       - type: 'conditional'
-        if: '!Prosperity1'
+        if: '!prosperityStarted'
         then:
         # ../.source/TheCostofDisease_Eng_v10.cs:13029
         - type: 'assign'
-          var: 'Prosperity1'
+          var: 'prosperityStarted'
           expr: '1'
         # ../.source/TheCostofDisease_Eng_v10.cs:13030
         - type: 'assign'
@@ -92,31 +92,31 @@ nodes:
         style: 'paragraph'
       # ../.source/TheCostofDisease_Eng_v10.cs:13071
       - type: 'conditional'
-        if: 'exposeA > 0'
+        if: 'spotAExposureCount > 0'
         then:
         # ../.source/TheCostofDisease_Eng_v10.cs:13073
         - type: 'text'
-          # ../en-US.restext:103 | "Place the {ba} tile over ..."
+          # ../en-US.restext:103 | "Place the {spotABuilding} tile over ..."
           value: 'restext://Directive_PlaceTile_A'
         # ../.source/TheCostofDisease_Eng_v10.cs:13076
         - type: 'break'
       # ../.source/TheCostofDisease_Eng_v10.cs:13078
       - type: 'conditional'
-        if: 'exposeB > 0'
+        if: 'spotBExposureCount > 0'
         then:
         # ../.source/TheCostofDisease_Eng_v10.cs:13080
         - type: 'text'
-          # ../en-US.restext:104 | "Place the {bb} tile over ..."
+          # ../en-US.restext:104 | "Place the {spotBBuilding} tile over ..."
           value: 'restext://Directive_PlaceTile_B'
         # ../.source/TheCostofDisease_Eng_v10.cs:13083
         - type: 'break'
       # ../.source/TheCostofDisease_Eng_v10.cs:13085
       - type: 'conditional'
-        if: 'exposeC > 0'
+        if: 'spotCExposureCount > 0'
         then:
         # ../.source/TheCostofDisease_Eng_v10.cs:13087
         - type: 'text'
-          # ../en-US.restext:2804 | "Place the {bc} tile over ..."
+          # ../en-US.restext:2804 | "Place the {spotCBuilding} tile over ..."
           value: 'restext://Prosperity1_003'
         # ../.source/TheCostofDisease_Eng_v10.cs:13090
         - type: 'break'
@@ -236,31 +236,31 @@ nodes:
         style: 'paragraph'
       # ../.source/TheCostofDisease_Eng_v10.cs:13223
       - type: 'conditional'
-        if: 'exposeA > 0'
+        if: 'spotAExposureCount > 0'
         then:
         # ../.source/TheCostofDisease_Eng_v10.cs:13225
         - type: 'text'
-          # ../en-US.restext:103 | "Place the {ba} tile over ..."
+          # ../en-US.restext:103 | "Place the {spotABuilding} tile over ..."
           value: 'restext://Directive_PlaceTile_A'
         # ../.source/TheCostofDisease_Eng_v10.cs:13228
         - type: 'break'
       # ../.source/TheCostofDisease_Eng_v10.cs:13230
       - type: 'conditional'
-        if: 'exposeB > 0'
+        if: 'spotBExposureCount > 0'
         then:
         # ../.source/TheCostofDisease_Eng_v10.cs:13232
         - type: 'text'
-          # ../en-US.restext:104 | "Place the {bb} tile over ..."
+          # ../en-US.restext:104 | "Place the {spotBBuilding} tile over ..."
           value: 'restext://Directive_PlaceTile_B'
         # ../.source/TheCostofDisease_Eng_v10.cs:13235
         - type: 'break'
       # ../.source/TheCostofDisease_Eng_v10.cs:13237
       - type: 'conditional'
-        if: 'exposeC > 0'
+        if: 'spotCExposureCount > 0'
         then:
         # ../.source/TheCostofDisease_Eng_v10.cs:13239
         - type: 'text'
-          # ../en-US.restext:2804 | "Place the {bc} tile over ..."
+          # ../en-US.restext:2804 | "Place the {spotCBuilding} tile over ..."
           value: 'restext://Prosperity1_003'
         # ../.source/TheCostofDisease_Eng_v10.cs:13242
         - type: 'break'

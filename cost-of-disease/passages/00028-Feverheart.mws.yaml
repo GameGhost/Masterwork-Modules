@@ -8,7 +8,7 @@ layout: 'narration'
 nodes:
 # ../.source/TheCostofDisease_Eng_v10.cs:3758
 - type: 'conditional'
-  if: '!charitytotal_submitted'
+  if: '!charityHeartTokenCount_submitted'
   then:
   - type: 'popup'
     layout: 'prompt'
@@ -18,19 +18,19 @@ nodes:
       value: 'restext://Feverheart_003'
     - type: 'input'
       label: ''
-      var: 'charitytotal'
+      var: 'charityHeartTokenCount'
     # ../en-US.restext:358 | "Continue"
     okay: 'restext://UIButton_Continue'
     onclose:
     - type: 'assign'
-      var: 'charitytotal_submitted'
+      var: 'charityHeartTokenCount_submitted'
       expr: 'true'
     snapshot: true
     target: 'Feverheart' # ./00028-Feverheart.mws.yaml
 # ../.source/TheCostofDisease_Eng_v10.cs:3769
 - type: 'assign'
-  var: 'charitytotal'
-  expr: 'charitytotal'
+  var: 'charityHeartTokenCount'
+  expr: 'charityHeartTokenCount'
 # ../.source/TheCostofDisease_Eng_v10.cs:3771
 - type: 'text'
   # ../en-US.restext:596 | "Now count up the {icon:s1..."

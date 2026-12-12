@@ -4,38 +4,38 @@ format: 'mws/0.6'
 passage_id: 'HuntSuccessCheck'
 # ../en-US.restext:2589 | HuntSuccessCheck_001 | "A {_rnd_HuntSuccessCheck_..."
 # ../en-US.restext:2590 | HuntSuccessCheck_002 | "Overrun By {_rnd_HuntSucc..."
-title: '{huntresult == "success" ? "restext://HuntSuccessCheck_001" : "restext://HuntSuccessCheck_002"}'
+title: '{huntOutcome == "success" ? "restext://HuntSuccessCheck_001" : "restext://HuntSuccessCheck_002"}'
 layout: 'narration'
 nodes:
 # ../.source/TheCostofDisease_Eng_v10.cs:32621
 - type: 'switch'
-  on: 'huntcount'
+  on: 'successfulHuntCount'
   cases:
   - match: 2
     nodes:
     # ../.source/TheCostofDisease_Eng_v10.cs:32623
     - type: 'assign'
-      var: 'huntresult'
+      var: 'huntOutcome'
       expr: '"success"'
   - match: 1
     nodes:
     # ../.source/TheCostofDisease_Eng_v10.cs:32627
     - type: 'assign'
-      var: 'huntresult'
+      var: 'huntOutcome'
       expr: '["success", "failure"].shuffled("HuntSuccessCheck_0")[0]'
   - match: 0
     nodes:
     # ../.source/TheCostofDisease_Eng_v10.cs:32631
     - type: 'assign'
-      var: 'huntresult'
+      var: 'huntOutcome'
       expr: '"failure"'
 # ../.source/TheCostofDisease_Eng_v10.cs:32633
 - type: 'conditional'
-  if: 'huntresult == "success"'
+  if: 'huntOutcome == "success"'
   then:
   # ../.source/TheCostofDisease_Eng_v10.cs:32638
   - type: 'let'
-    var: '_rnd_HuntSuccessCheck_0'
+    var: '_rnd_huntFateAdjective'
     # ../en-US.restext:2596 | HuntSuccessCheck_010 | "Righteous"
     # ../en-US.restext:2597 | HuntSuccessCheck_011 | "Wondrous"
     expr: '["restext://HuntSuccessCheck_010", "restext://HuntSuccessCheck_011"].shuffled("HuntSuccessCheck_1")[0]'
@@ -70,9 +70,9 @@ nodes:
     content:
     # ../.source/TheCostofDisease_Eng_v10.cs:32688
     - type: 'assign'
-      var: 'overrun'
+      var: 'townOverrun'
       # ../en-US.restext:30 | "no"
-      expr: '"restext://Choice_No_Lower"'
+      expr: '"restext://YesNo_No"'
     # ../.source/TheCostofDisease_Eng_v10.cs:32696
     - type: 'break'
     # ../.source/TheCostofDisease_Eng_v10.cs:32697
@@ -82,7 +82,7 @@ nodes:
   else:
   # ../.source/TheCostofDisease_Eng_v10.cs:32661
   - type: 'let'
-    var: '_rnd_HuntSuccessCheck_1'
+    var: '_rnd_overrunCreatures'
     # ../en-US.restext:2591 | HuntSuccessCheck_005 | "Demons"
     # ../en-US.restext:2592 | HuntSuccessCheck_006 | "Monsters"
     expr: '["restext://HuntSuccessCheck_005", "restext://HuntSuccessCheck_006"].shuffled("HuntSuccessCheck_2")[0]'
@@ -106,9 +106,9 @@ nodes:
     value: 'restext://HuntSuccessCheck_009'
   # ../.source/TheCostofDisease_Eng_v10.cs:32678
   - type: 'assign'
-    var: 'overrun'
+    var: 'townOverrun'
     # ../en-US.restext:34 | "yes"
-    expr: '"restext://Choice_Yes_Lower"'
+    expr: '"restext://YesNo_Yes"'
   # ../.source/TheCostofDisease_Eng_v10.cs:32676
   - type: 'break'
     style: 'paragraph'

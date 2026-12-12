@@ -16,12 +16,12 @@ nodes:
   expr: '1'
 # ../.source/TheCostofDisease_Eng_v10.cs:1627
 - type: 'conditional'
-  if: '!tcodgen1'
+  if: '!yellowFeverSetupShown'
   then:
   # The source drew the start player inside the setup popup, so every hub visit before the first
   # track visit showed a new one. It's drawn once now, on the first visit.
   - type: 'conditional'
-    if: 'fever1Start == ""'
+    if: 'startPlayerName == ""'
     then:
     # ../.source/TheCostofDisease_Eng_v10.cs:1672
     - type: 'switch'
@@ -31,19 +31,19 @@ nodes:
         nodes:
         # ../.source/TheCostofDisease_Eng_v10.cs:1674
         - type: 'assign'
-          var: 'fever1Start'
+          var: 'startPlayerName'
           expr: '[playerNameA, playerNameB].shuffled("Fever1_0")[0]'
       - match: 3
         nodes:
         # ../.source/TheCostofDisease_Eng_v10.cs:1678
         - type: 'assign'
-          var: 'fever1Start'
+          var: 'startPlayerName'
           expr: '[playerNameA, playerNameB, playerNameC].shuffled("Fever1_1")[0]'
       - match: 4
         nodes:
         # ../.source/TheCostofDisease_Eng_v10.cs:1682
         - type: 'assign'
-          var: 'fever1Start'
+          var: 'startPlayerName'
           expr: '[playerNameA, playerNameB, playerNameC, playerNameD].shuffled("Fever1_2")[0]'
   # ../.source/TheCostofDisease_Eng_v10.cs:1631
   - type: 'popup'
@@ -67,15 +67,15 @@ nodes:
       # ../en-US.restext:394 | "Retrieve the {icon:s1_hea..."
       value: 'restext://Fever1_005'
     - type: 'let'
-      var: '_rnd_Fever1_0'
-      expr: 'fever1Start'
+      var: '_rnd_startPlayerName'
+      expr: 'startPlayerName'
     # ../.source/TheCostofDisease_Eng_v10.cs:1662
     - type: 'break'
     - type: 'text'
       # ../en-US.restext:395 | "Give the **Start Player**..."
       value: 'restext://Fever1_006'
       lets:
-      - '_rnd_Fever1_0'
+      - '_rnd_startPlayerName'
 # ../.source/TheCostofDisease_Eng_v10.cs:1696
 - type: 'section'
   # ../en-US.restext:145 | "**BUILD A HOSPITAL**"
@@ -98,7 +98,7 @@ nodes:
   style: 'paragraph'
 # ../.source/TheCostofDisease_Eng_v10.cs:1732
 - type: 'conditional'
-  if: 'creepy4 == 0'
+  if: 'creepyEventResolved == 0'
   then:
   # ../.source/TheCostofDisease_Eng_v10.cs:1736
   - type: 'section'
@@ -121,7 +121,7 @@ nodes:
     style: 'paragraph'
 # ../.source/TheCostofDisease_Eng_v10.cs:1758
 - type: 'conditional'
-  if: 'sane3 == 0'
+  if: 'sanityEventResolved == 0'
   then:
   # ../.source/TheCostofDisease_Eng_v10.cs:1762
   - type: 'section'

@@ -10,44 +10,44 @@ nodes:
 # which nothing reads: each Hunt direction passage picks its own beast. Removed.
 # ../.source/TheCostofDisease_Eng_v10.cs:28041
 - type: 'assign'
-  var: 'rew'
+  var: 'huntRewards'
   expr: '["restext://HuntReward_OccultKnowledge", "restext://HuntReward_ChemistryKnowledge", "restext://HuntReward_BiologyKnowledge", "restext://HuntReward_EngineeringKnowledge", "restext://HuntReward_Chemicals", "restext://HuntReward_Animals", "restext://HuntReward_Gears", "$"]'
 # ../.source/TheCostofDisease_Eng_v10.cs:28042
 - type: 'assign'
-  var: 'rew'
-  expr: 'rew.shuffled("HuntersHUBcode_1")'
+  var: 'huntRewards'
+  expr: 'huntRewards.shuffled("HuntersHUBcode_1")'
 # ../.source/TheCostofDisease_Eng_v10.cs:28043
 - type: 'assign'
-  var: 'reward1'
-  expr: 'rew[0]'
+  var: 'firstHuntRewardNorth'
+  expr: 'huntRewards[0]'
 # ../.source/TheCostofDisease_Eng_v10.cs:28044
 - type: 'assign'
-  var: 'reward2'
-  expr: 'rew[1]'
+  var: 'firstHuntRewardEast'
+  expr: 'huntRewards[1]'
 # ../.source/TheCostofDisease_Eng_v10.cs:28045
 - type: 'assign'
-  var: 'reward3'
-  expr: 'rew[2]'
+  var: 'firstHuntRewardWest'
+  expr: 'huntRewards[2]'
 # ../.source/TheCostofDisease_Eng_v10.cs:28046
 - type: 'assign'
-  var: 'reward4'
-  expr: 'rew[3]'
+  var: 'firstHuntRewardSouth'
+  expr: 'huntRewards[3]'
 # ../.source/TheCostofDisease_Eng_v10.cs:28047
 - type: 'assign'
-  var: 'reward5'
-  expr: 'rew[4]'
+  var: 'secondHuntRewardNorth'
+  expr: 'huntRewards[4]'
 # ../.source/TheCostofDisease_Eng_v10.cs:28048
 - type: 'assign'
-  var: 'reward6'
-  expr: 'rew[5]'
+  var: 'secondHuntRewardEast'
+  expr: 'huntRewards[5]'
 # ../.source/TheCostofDisease_Eng_v10.cs:28049
 - type: 'assign'
-  var: 'reward7'
-  expr: 'rew[6]'
+  var: 'secondHuntRewardWest'
+  expr: 'huntRewards[6]'
 # ../.source/TheCostofDisease_Eng_v10.cs:28050
 - type: 'assign'
-  var: 'reward8'
-  expr: 'rew[7]'
+  var: 'secondHuntRewardSouth'
+  expr: 'huntRewards[7]'
 # ../.source/TheCostofDisease_Eng_v10.cs:28051-28185, simplified. The source shuffled player
 # numbers into hunt1a-hunt3a and mapped each one to a name; only the four the hunts read are kept
 # (firstHuntPlayerName1, firstHuntPlayerName2, secondHuntPlayerName1, secondHuntPlayerName2).
@@ -58,16 +58,16 @@ nodes:
   - match: 2
     nodes:
     - type: 'assign'
-      var: 'h1a'
+      var: 'firstHuntPlayerName1'
       expr: 'playerNameA'
     - type: 'assign'
-      var: 'h1b'
+      var: 'firstHuntPlayerName2'
       expr: 'playerNameB'
     - type: 'assign'
-      var: 'h2a'
+      var: 'secondHuntPlayerName1'
       expr: 'playerNameA'
     - type: 'assign'
-      var: 'h2b'
+      var: 'secondHuntPlayerName2'
       expr: 'playerNameB'
   - match: 3
     nodes:
@@ -75,16 +75,16 @@ nodes:
       var: 'huntOrder'
       expr: '[playerNameA, playerNameB, playerNameC].shuffled("HuntersHUBcode_2")'
     - type: 'assign'
-      var: 'h1a'
+      var: 'firstHuntPlayerName1'
       expr: 'huntOrder[0]'
     - type: 'assign'
-      var: 'h1b'
+      var: 'firstHuntPlayerName2'
       expr: 'huntOrder[1]'
     - type: 'assign'
-      var: 'h2a'
+      var: 'secondHuntPlayerName1'
       expr: 'huntOrder[2]'
     - type: 'assign'
-      var: 'h2b'
+      var: 'secondHuntPlayerName2'
       expr: 'huntOrder[1]'
   - match: 4
     nodes:
@@ -92,16 +92,16 @@ nodes:
       var: 'huntOrder'
       expr: '[playerNameA, playerNameB, playerNameC, playerNameD].shuffled("HuntersHUBcode_3")'
     - type: 'assign'
-      var: 'h1a'
+      var: 'firstHuntPlayerName1'
       expr: 'huntOrder[0]'
     - type: 'assign'
-      var: 'h1b'
+      var: 'firstHuntPlayerName2'
       expr: 'huntOrder[1]'
     - type: 'assign'
-      var: 'h2a'
+      var: 'secondHuntPlayerName1'
       expr: 'huntOrder[2]'
     - type: 'assign'
-      var: 'h2b'
+      var: 'secondHuntPlayerName2'
       expr: 'huntOrder[3]'
 # ../.source/TheCostofDisease_Eng_v10.cs:28187
 - type: 'goto'

@@ -6,48 +6,48 @@ layout: 'narration'
 nodes:
 # ../.source/TheCostofDisease_Eng_v10.cs:28941
 - type: 'assign'
-  var: 'effect'
+  var: 'deleteriousEffects'
   expr: '["DetEffect1", "DetEffect2", "DetEffect3", "DetEffect4"]'
 # ../.source/TheCostofDisease_Eng_v10.cs:28943
 - type: 'conditional'
-  if: 'det1 == "visited"'
+  if: 'deleteriousEffectSeen1 == "visited"'
   then:
   # ../.source/TheCostofDisease_Eng_v10.cs:28945
   - type: 'assign'
-    var: 'effect'
-    expr: 'effect.except("DetEffect1")'
+    var: 'deleteriousEffects'
+    expr: 'deleteriousEffects.except("DetEffect1")'
 # ../.source/TheCostofDisease_Eng_v10.cs:28948
 - type: 'conditional'
-  if: 'det2 == "visited"'
+  if: 'deleteriousEffectSeen2 == "visited"'
   then:
   # ../.source/TheCostofDisease_Eng_v10.cs:28950
   - type: 'assign'
-    var: 'effect'
-    expr: 'effect.except("DetEffect2")'
+    var: 'deleteriousEffects'
+    expr: 'deleteriousEffects.except("DetEffect2")'
 # ../.source/TheCostofDisease_Eng_v10.cs:28953
 - type: 'conditional'
-  if: 'det3 == "visited"'
+  if: 'deleteriousEffectSeen3 == "visited"'
   then:
   # ../.source/TheCostofDisease_Eng_v10.cs:28955
   - type: 'assign'
-    var: 'effect'
-    expr: 'effect.except("DetEffect3")'
+    var: 'deleteriousEffects'
+    expr: 'deleteriousEffects.except("DetEffect3")'
 # ../.source/TheCostofDisease_Eng_v10.cs:28958
 - type: 'conditional'
-  if: 'det4 == "visited"'
+  if: 'deleteriousEffectSeen4 == "visited"'
   then:
   # ../.source/TheCostofDisease_Eng_v10.cs:28960
   - type: 'assign'
-    var: 'effect'
-    expr: 'effect.except("DetEffect4")'
+    var: 'deleteriousEffects'
+    expr: 'deleteriousEffects.except("DetEffect4")'
 # ../.source/TheCostofDisease_Eng_v10.cs:28964
 - type: 'assign'
-  var: 'effect'
-  expr: 'effect.shuffled("EffectRandomizer_0")'
+  var: 'deleteriousEffects'
+  expr: 'deleteriousEffects.shuffled("EffectRandomizer_0")'
 # ../.source/TheCostofDisease_Eng_v10.cs:28966
 - type: 'assign'
-  var: 'tempeffect'
-  expr: 'effect[0]'
+  var: 'EffectRandomizer_next'
+  expr: 'deleteriousEffects[0]'
 # ../.source/TheCostofDisease_Eng_v10.cs:28969
 - type: 'goto'
-  target: '${tempeffect}'
+  target: '${EffectRandomizer_next}'

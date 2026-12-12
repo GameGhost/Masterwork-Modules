@@ -28,39 +28,39 @@ nodes:
     nodes:
     # ../.source/TheCostofDisease_Eng_v10.cs:2565
     - type: 'assign'
-      var: 'heart'
+      var: 'hospitalHeartTokenBase'
       expr: '3'
   - match: 3
     nodes:
     # ../.source/TheCostofDisease_Eng_v10.cs:2569
     - type: 'assign'
-      var: 'heart'
+      var: 'hospitalHeartTokenBase'
       expr: '6'
   - match: 4
     nodes:
     # ../.source/TheCostofDisease_Eng_v10.cs:2573
     - type: 'assign'
-      var: 'heart'
+      var: 'hospitalHeartTokenBase'
       expr: '8'
   - match: 5
     nodes:
     # ../.source/TheCostofDisease_Eng_v10.cs:2577
     - type: 'assign'
-      var: 'heart'
+      var: 'hospitalHeartTokenBase'
       expr: '10'
   default:
   # ../.source/TheCostofDisease_Eng_v10.cs:2581
   - type: 'assign'
-    var: 'heart'
+    var: 'hospitalHeartTokenBase'
     expr: '3'
 # ../.source/TheCostofDisease_Eng_v10.cs:2583
 - type: 'let'
-  var: '_rnd_S5Fate2_0'
+  var: '_rnd_hospitalHeartTokenExtra'
   expr: 'rand_between(1, 6, "S5Fate2_0")'
 # ../.source/TheCostofDisease_Eng_v10.cs:2583
 - type: 'assign'
-  var: 'hearttotal'
-  expr: 'heart + _rnd_S5Fate2_0'
+  var: 'hospitalHeartTokenThreshold'
+  expr: 'hospitalHeartTokenBase + _rnd_hospitalHeartTokenExtra'
 # ../.source/TheCostofDisease_Eng_v10.cs:2585
 - type: 'text'
   # ../en-US.restext:453 | "The congregation and citi..."
@@ -70,7 +70,7 @@ nodes:
   style: 'paragraph'
 # ../.source/TheCostofDisease_Eng_v10.cs:2590
 - type: 'conditional'
-  if: 'charitytotal > hearttotal'
+  if: 'charityHeartTokenCount > hospitalHeartTokenThreshold'
   then:
   # ../.source/TheCostofDisease_Eng_v10.cs:2594
   - type: 'text'

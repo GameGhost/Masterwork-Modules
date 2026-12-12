@@ -8,23 +8,23 @@ layout: 'narration'
 nodes:
 # ../.source/TheCostofDisease_Eng_v10.cs:25655
 - type: 'conditional'
-  if: 'SymposiumMiddlenextPsg == "" || SymposiumMiddlenextPsg == 0'
+  if: 'SymposiumMiddle_next == "" || SymposiumMiddle_next == 0'
   then:
   # ../.source/TheCostofDisease_Eng_v10.cs:25657
   - type: 'assign'
-    var: 'SymposiumMiddlenextPsg'
+    var: 'SymposiumMiddle_next'
     expr: 'rand_between(1, 3, "SymposiumMiddle_0")'
 # ../.source/TheCostofDisease_Eng_v10.cs:25659
 - type: 'assign'
-  var: 'midquote'
-  expr: 'SymposiumMiddlenextPsg'
+  var: 'symposiumQuote'
+  expr: 'SymposiumMiddle_next'
 # ../.source/TheCostofDisease_Eng_v10.cs:25661
 - type: 'text'
   # ../en-US.restext:2037 | "\"Vague, tawdry.\" The no..."
   value: 'restext://SymposiumMiddle_002'
 # ../.source/TheCostofDisease_Eng_v10.cs:25663
 - type: 'switch'
-  on: 'midquote'
+  on: 'symposiumQuote'
   cases:
   - match: 1
     nodes:
@@ -63,7 +63,7 @@ nodes:
 # ../.source/TheCostofDisease_Eng_v10.cs:25688
 - type: 'conditional'
   # ../en-US.restext:34 | "yes"
-  if: 'pub == "restext://Choice_Yes_Lower"'
+  if: 'yellowFeverCurePublished == "restext://YesNo_Yes"'
   then:
   # ../.source/TheCostofDisease_Eng_v10.cs:25690
   - type: 'text'

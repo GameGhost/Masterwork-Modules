@@ -4,16 +4,16 @@ format: 'mws/0.6'
 passage_id: 'Diseases1'
 # ../en-US.restext:1159 | Diseases1_001 | "A Year of Sickness"
 # ../en-US.restext:1160 | Diseases1_002 | "Rest and Time"
-title: '{disease1 == 1 ? "restext://Diseases1_001" : disease1 == 2 ? "restext://Diseases1_002" : ""}'
+title: '{diseaseEventOutcome1 == 1 ? "restext://Diseases1_001" : diseaseEventOutcome1 == 2 ? "restext://Diseases1_002" : ""}'
 layout: 'narration'
 nodes:
 # ../.source/TheCostofDisease_Eng_v10.cs:11337
 - type: 'assign'
-  var: 'disease1'
+  var: 'diseaseEventOutcome1'
   expr: 'rand_between(1, 2, "Diseases1_0")'
 # ../.source/TheCostofDisease_Eng_v10.cs:11338
 - type: 'switch'
-  on: 'disease1'
+  on: 'diseaseEventOutcome1'
   cases:
   - match: 1
     nodes:
@@ -29,7 +29,7 @@ nodes:
       layout: 'setup'
       # ../en-US.restext:39 | "Click to continue..."
       label: 'restext://Click_ToContinue'
-      target: '${seedy == "restext://Choice_No_Lower" ? "Gen1Creepy-RefusalBuild" : "Devastation2"}' # ./00295-Gen1Creepy-RefusalBuild.mws.yaml, ./00033-Devastation2.mws.yaml
+      target: '${creepyOfferAccepted == "restext://YesNo_No" ? "Gen1Creepy-RefusalBuild" : "Devastation2"}' # ./00295-Gen1Creepy-RefusalBuild.mws.yaml, ./00033-Devastation2.mws.yaml
       # ../en-US.restext:356 | "Close"
       okay: 'restext://UIButton_Close'
       snapshot: true
@@ -57,7 +57,7 @@ nodes:
       layout: 'setup'
       # ../en-US.restext:39 | "Click to continue..."
       label: 'restext://Click_ToContinue'
-      target: '${seedy == "restext://Choice_No_Lower" ? "Gen1Creepy-RefusalBuild" : "Devastation2"}' # ./00295-Gen1Creepy-RefusalBuild.mws.yaml, ./00033-Devastation2.mws.yaml
+      target: '${creepyOfferAccepted == "restext://YesNo_No" ? "Gen1Creepy-RefusalBuild" : "Devastation2"}' # ./00295-Gen1Creepy-RefusalBuild.mws.yaml, ./00033-Devastation2.mws.yaml
       # ../en-US.restext:356 | "Close"
       okay: 'restext://UIButton_Close'
       snapshot: true

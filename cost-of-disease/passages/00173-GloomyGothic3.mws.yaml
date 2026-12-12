@@ -17,12 +17,12 @@ nodes:
 # ../.source/TheCostofDisease_Eng_v10.cs:20194
 - type: 'conditional'
   # ../en-US.restext:121 | "Fraternity of Hunters"
-  if: 'society == "restext://Faction_FraternityOfHunters_Plain"'
+  if: 'winningFaction == "restext://Faction_FraternityOfHunters_Plain"'
   then:
   # ../.source/TheCostofDisease_Eng_v10.cs:20196
   - type: 'conditional'
     # ../en-US.restext:30 | "no"
-    if: 'taxes == "restext://Choice_No_Lower"'
+    if: 'hunterConfrontationFailed == "restext://YesNo_No"'
     then:
     # ../.source/TheCostofDisease_Eng_v10.cs:20200
     - type: 'popup'
@@ -44,31 +44,31 @@ nodes:
         style: 'paragraph'
       # ../.source/TheCostofDisease_Eng_v10.cs:20215
       - type: 'conditional'
-        if: 'exposeA <= 1'
+        if: 'spotAExposureCount <= 1'
         then:
         # ../.source/TheCostofDisease_Eng_v10.cs:20219
         - type: 'text'
-          # ../en-US.restext:1539 | "_Place the {ba} tile over..."
+          # ../en-US.restext:1539 | "_Place the {spotABuilding} tile over..."
           value: 'restext://GloomyGothic3_003'
         # ../.source/TheCostofDisease_Eng_v10.cs:20223
         - type: 'break'
       # ../.source/TheCostofDisease_Eng_v10.cs:20225
       - type: 'conditional'
-        if: 'exposeB <= 1'
+        if: 'spotBExposureCount <= 1'
         then:
         # ../.source/TheCostofDisease_Eng_v10.cs:20229
         - type: 'text'
-          # ../en-US.restext:1540 | "_Place the {bb} tile over..."
+          # ../en-US.restext:1540 | "_Place the {spotBBuilding} tile over..."
           value: 'restext://GloomyGothic3_004'
         # ../.source/TheCostofDisease_Eng_v10.cs:20233
         - type: 'break'
       # ../.source/TheCostofDisease_Eng_v10.cs:20235
       - type: 'conditional'
-        if: 'exposeC <= 1'
+        if: 'spotCExposureCount <= 1'
         then:
         # ../.source/TheCostofDisease_Eng_v10.cs:20239
         - type: 'text'
-          # ../en-US.restext:1541 | "_Place the {bc} tile over..."
+          # ../en-US.restext:1541 | "_Place the {spotCBuilding} tile over..."
           value: 'restext://GloomyGothic3_005'
         # ../.source/TheCostofDisease_Eng_v10.cs:20243
         - type: 'break'
@@ -178,7 +178,7 @@ nodes:
   # ../.source/TheCostofDisease_Eng_v10.cs:20334
   - type: 'conditional'
     # ../en-US.restext:34 | "yes"
-    if: 'vialuse == "restext://Choice_Yes_Lower"'
+    if: 'vialUsedForChange == "restext://YesNo_Yes"'
     then:
     # ../.source/TheCostofDisease_Eng_v10.cs:20338
     - type: 'popup'
@@ -200,31 +200,31 @@ nodes:
         style: 'paragraph'
       # ../.source/TheCostofDisease_Eng_v10.cs:20353
       - type: 'conditional'
-        if: 'exposeA <= 1'
+        if: 'spotAExposureCount <= 1'
         then:
         # ../.source/TheCostofDisease_Eng_v10.cs:20357
         - type: 'text'
-          # ../en-US.restext:1539 | "_Place the {ba} tile over..."
+          # ../en-US.restext:1539 | "_Place the {spotABuilding} tile over..."
           value: 'restext://GloomyGothic3_003'
         # ../.source/TheCostofDisease_Eng_v10.cs:20361
         - type: 'break'
       # ../.source/TheCostofDisease_Eng_v10.cs:20363
       - type: 'conditional'
-        if: 'exposeB <= 1'
+        if: 'spotBExposureCount <= 1'
         then:
         # ../.source/TheCostofDisease_Eng_v10.cs:20367
         - type: 'text'
-          # ../en-US.restext:1540 | "_Place the {bb} tile over..."
+          # ../en-US.restext:1540 | "_Place the {spotBBuilding} tile over..."
           value: 'restext://GloomyGothic3_004'
         # ../.source/TheCostofDisease_Eng_v10.cs:20371
         - type: 'break'
       # ../.source/TheCostofDisease_Eng_v10.cs:20373
       - type: 'conditional'
-        if: 'exposeC <= 1'
+        if: 'spotCExposureCount <= 1'
         then:
         # ../.source/TheCostofDisease_Eng_v10.cs:20377
         - type: 'text'
-          # ../en-US.restext:1541 | "_Place the {bc} tile over..."
+          # ../en-US.restext:1541 | "_Place the {spotCBuilding} tile over..."
           value: 'restext://GloomyGothic3_005'
     # ../.source/TheCostofDisease_Eng_v10.cs:20387
     - type: 'section'

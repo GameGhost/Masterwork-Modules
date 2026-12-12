@@ -8,7 +8,7 @@ layout: 'narration'
 nodes:
 # ../.source/TheCostofDisease_Eng_v10.cs:3673
 - type: 'assign'
-  var: 'barin'
+  var: 'barventureIntro'
   expr: 'rand_between(1, 3, "Barventures_0")'
 # ../.source/TheCostofDisease_Eng_v10.cs:3674
 - type: 'assign'
@@ -16,7 +16,7 @@ nodes:
   expr: '1'
 # ../.source/TheCostofDisease_Eng_v10.cs:3676
 - type: 'switch'
-  on: 'barin'
+  on: 'barventureIntro'
   cases:
   - match: 1
     nodes:
@@ -33,7 +33,7 @@ nodes:
   default:
   # ../.source/TheCostofDisease_Eng_v10.cs:3701
   - type: 'let'
-    var: '_rnd_Barventures_0'
+    var: '_rnd_legalNoteValue'
     # ../en-US.restext:586 | Barventures_002 | "historical"
     # ../en-US.restext:587 | Barventures_003 | "comical"
     # ../en-US.restext:588 | Barventures_004 | "scientific"
@@ -43,7 +43,7 @@ nodes:
     # ../en-US.restext:589 | "_It is in the interest of..."
     value: 'restext://Barventures_005'
     lets:
-    - '_rnd_Barventures_0'
+    - '_rnd_legalNoteValue'
 # ../.source/TheCostofDisease_Eng_v10.cs:3707
 - type: 'break'
   style: 'paragraph'
@@ -55,28 +55,28 @@ nodes:
     nodes:
     # ../.source/TheCostofDisease_Eng_v10.cs:3711
     - type: 'let'
-      var: '_rnd_Barventures_1'
+      var: '_rnd_barventureStatementEarly'
       expr: '["bar1", "bar2", "bar3", "bar4", "bar5", "bar6", "bar7"].shuffled("Barventures_2")[0]'
     # ../.source/TheCostofDisease_Eng_v10.cs:3711
     - type: 'include_passage'
-      target: '${_rnd_Barventures_1}'
+      target: '${_rnd_barventureStatementEarly}'
   - match: 17
     nodes:
     # ../.source/TheCostofDisease_Eng_v10.cs:3715
     - type: 'let'
-      var: '_rnd_Barventures_2'
+      var: '_rnd_barventureStatementMiddle'
       expr: '["bar1", "bar2", "bar3", "bar4", "bar5", "bar6", "bar7"].shuffled("Barventures_3")[0]'
     # ../.source/TheCostofDisease_Eng_v10.cs:3715
     - type: 'include_passage'
-      target: '${_rnd_Barventures_2}'
+      target: '${_rnd_barventureStatementMiddle}'
   default:
   # ../.source/TheCostofDisease_Eng_v10.cs:3720
   - type: 'let'
-    var: '_rnd_Barventures_3'
+    var: '_rnd_barventureStatementLate'
     expr: '["bar1", "bar2", "bar3", "bar4", "bar6", "bar7"].shuffled("Barventures_4")[0]'
   # ../.source/TheCostofDisease_Eng_v10.cs:3720
   - type: 'include_passage'
-    target: '${_rnd_Barventures_3}'
+    target: '${_rnd_barventureStatementLate}'
 # ../.source/TheCostofDisease_Eng_v10.cs:3722
 - type: 'break'
   style: 'paragraph'
