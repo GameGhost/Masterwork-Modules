@@ -1,0 +1,489 @@
+# Rename batch 07: A Time of War's passage keys for passages 00227 onward (by passages/ file number),
+# including the ending passages' passages-override/ copies, and the scenario's own shared keys that
+# first appear there and whose names mislead (Masterwork-Modules#63). The last key batch for this
+# scenario. Applied with `ModulePacker rename` (docs/renames.md in the code repo). Word choices follow
+# renames/vocabulary.md.
+#
+# Not renamed here: the suppressed passages ATOW-CommonCode, NoteENDings and NoteUtopia, whose keys
+# keep their numbers.
+keys:
+  # MonuRes: whether any player released the Time Machine schematics (schematicsReleaseCount)
+  MonuRes_001: MonuRes_Title_SchematicsReleased
+  MonuRes_002: MonuRes_Title_SchematicsKept
+  MonuRes_004: MonuRes_Narrative_01                                 # "To hell with academia! …" (released)
+  MonuRes_005: MonuRes_Narrative_02                                 # (released)
+  MonuRes_003: MonuRes_Narrative_03                                 # "Bold as it would have been …" (kept)
+  MonuRes_006: MonuRes_Narrative_04
+  MonuRes_007: MonuRes_Directive_RetrieveInMemoriam
+  MonuRes_008: MonuRes_Directive_Gain3VP_A                          # one player released them: "{playerNameA} gains 3VP."
+  MonuRes_009: MonuRes_Directive_Gain3VP_B
+  MonuRes_010: MonuRes_Directive_Gain3VP_C
+  MonuRes_011: MonuRes_Directive_Gain3VP_D
+  MonuRes_012: MonuRes_Directive_Gain3VP_E
+  MonuRes_013: MonuRes_Directive_GainCompulsion_A                   # more than one released them: "{playerNameA} gains a Compulsion."
+  MonuRes_014: MonuRes_Directive_GainCompulsion_B
+  MonuRes_015: MonuRes_Directive_GainCompulsion_C
+  MonuRes_016: MonuRes_Directive_GainCompulsion_D
+  MonuRes_017: MonuRes_Directive_GainCompulsion_E
+  MonuRes_018: MonuRes_Directive_DrawUtopianExperiment_A            # kept them: "{playerNameA} draws 1 Utopian Experiment and gains 1 …"
+  MonuRes_019: MonuRes_Directive_DrawUtopianExperiment_B
+  MonuRes_020: MonuRes_Directive_DrawUtopianExperiment_C
+  MonuRes_021: MonuRes_Directive_DrawUtopianExperiment_D
+  MonuRes_022: MonuRes_Directive_DrawUtopianExperiment_E
+
+  # WhoopsUtopianb
+  WhoopsUtopianb_001: WhoopsUtopianb_Narrative_01
+  WhoopsUtopianb_002: WhoopsUtopianb_Narrative_02
+
+  # BattleCompleteReturn: "{_rnd_battleName} Complete"
+  BattleCompleteReturn_001: BattleCompleteReturn_Title
+  BattleCompleteReturn_002: BattleCompleteReturn_BattleName_1       # "Engagement"
+  BattleCompleteReturn_003: BattleCompleteReturn_BattleName_2       # "Campaign"
+  BattleCompleteReturn_004: BattleCompleteReturn_Directive
+  BattleCompleteReturn_005: BattleCompleteReturn_Click              # "Click to move to the next round..."
+
+  # ATOW-FamineEventYes: the vote chose the New Meat
+  ATOW_FamineEventYes_001: ATOW_FamineEventYes_Title
+  ATOW_FamineEventYes_002: ATOW_FamineEventYes_Prompt               # "… Please enter the name of the new meat product:", above the input
+  ATOW_FamineEventYes_003: ATOW_FamineEventYes_Narrative
+  ATOW_FamineEventYes_004: ATOW_FamineEventYes_Directive
+
+  # ATOW-FamineEventNo: the vote chose empty promises
+  ATOW_FamineEventNo_001: ATOW_FamineEventNo_Title
+  ATOW_FamineEventNo_002: ATOW_FamineEventNo_Narrative
+  ATOW_FamineEventNo_003: ATOW_FamineEventNo_Directive
+
+  # PeaceWar
+  PeaceWar_001: PeaceWar_Title
+  PeaceWar_002: PeaceWar_Narrative_01
+  PeaceWar_003: PeaceWar_Narrative_02
+  PeaceWar_004: PeaceWar_Directive_01                               # "Retrieve the **World Conquest** card …"
+  PeaceWar_005: PeaceWar_Directive_CoverSquare_TwoPlayers           # "For 2 players, cover the bottom-most square …"
+  PeaceWar_006: PeaceWar_Directive_CoverSquare_ThreePlayers         # "For 3 players, cover the top-most square …"
+  PeaceWar_007: PeaceWar_Directive_02                               # "Place an Occult cube onto the highest square."
+
+  # PeaceDiscard
+  PeaceDiscard_001: PeaceDiscard_Title
+  PeaceDiscard_002: PeaceDiscard_Narrative
+  PeaceDiscard_003: PeaceDiscard_Directive
+
+  # PeacePrep
+  PeacePrep_001: PeacePrep_Title
+  PeacePrep_002: PeacePrep_Narrative
+  PeacePrep_003: PeacePrep_Directive_01
+  PeacePrep_004: PeacePrep_Directive_02
+
+  # PeacetoRebuild: "The Separatist government enforced / <the tax, by destroyedBuildingCount>"
+  PeacetoRebuild_001: PeacetoRebuild_Title
+  PeacetoRebuild_002: PeacetoRebuild_Narrative_RebuildingCost       # "The wounds of the recent civil war were still raw …"
+  PeacetoRebuild_003: PeacetoRebuild_Narrative_GovernmentEnforced_Fragment
+  PeacetoRebuild_005: PeacetoRebuild_Narrative_NoBuildingsDestroyed_Fragment   # "no new taxes, thankfully, …"
+  PeacetoRebuild_006: PeacetoRebuild_Narrative_OneBuildingDestroyed_Fragment   # "a one-time estate inheritance tax of $1 …"
+  PeacetoRebuild_004: PeacetoRebuild_Narrative_SeveralBuildingsDestroyed_Fragment  # "a recurring estate tax of $1 …"
+
+  # FinalBattleComplete: by whether the gas was refused (peaceEventOutcome)
+  FinalBattleComplete_001: FinalBattleComplete_Title
+  FinalBattleComplete_004: FinalBattleComplete_Directive_DiscardWeaponTokens   # gas refused: "… **For every 2** … tokens … **gains 1VP**."
+  FinalBattleComplete_002: FinalBattleComplete_Directive_MostWeaponTokens      # gas used: "The player with the most remaining … gains a Vanity Estate Upgrade …"
+  FinalBattleComplete_003: FinalBattleComplete_Directive_PayEstateCost         # "You must still pay the cost to expand your Estate if needed."
+  FinalBattleComplete_005: FinalBattleComplete_Click                # "Click to move to Final Scoring..."
+
+  # ShadowBonus
+  ShadowBonus_001: ShadowBonus_Title
+  ShadowBonus_002: ShadowBonus_Directive
+
+  # CrownCons
+  CrownCons_001: CrownCons_Title
+  CrownCons_002: CrownCons_Narrative
+  CrownCons_003: CrownCons_Directive
+
+  # COWRes: the outcome of the vote on how to rule (decreeBonusKind)
+  COWRes_002: COWRes_Directive                                      # "Tally the vote count …"
+  COWRes_003: COWRes_Choice_Benevolence                             # "We chose to rule with benevolence. (Yay!)"
+  COWRes_005: COWRes_Choice_IronFist                                # "We chose to rule with an iron fist. (Nay!)"
+
+  # PeaceEventb: the rules of the vote on the gas
+  PeaceEventb_001: PeaceEventb_Title
+  PeaceEventb_002: PeaceEventb_Directive_01
+  PeaceEventb_003: PeaceEventb_Directive_02
+  PeaceEventb_004: PeaceEventb_Directive_03
+  PeaceEventb_005: PeaceEventb_Directive_04
+
+  # PeaceStick: by how many wooden figures the old man handed out (oldManVisitCount), as Stickfun names them
+  PeaceStick_001: PeaceStick_Title
+  PeaceStick_002: PeaceStick_Narrative_01
+  PeaceStick_003: PeaceStick_Narrative_02
+  PeaceStick_004: PeaceStick_Narrative_03
+  PeaceStick_006: PeaceStick_Directive_OneFigure                    # "The player with the {icon:s3_woodenfiguretoken} token gains 2 … tokens."
+  PeaceStick_005: PeaceStick_Directive_SeveralFigures               # "Each player with a {icon:s3_woodenfiguretoken} token gains 1 … token."
+  PeaceStick_007: PeaceStick_Directive_DiscardTokens                # "Then, discard the tokens to the Scenario box."
+
+  # ATOW-FamineEventRes
+  ATOW_FamineEventRes_001: ATOW_FamineEventRes_Directive            # "**Tally the vote count.** …"
+
+  # ATOW-FamineEventV: the rules of the famine vote
+  ATOW_FamineEventV_002: ATOW_FamineEventV_Directive_01
+  ATOW_FamineEventV_003: ATOW_FamineEventV_Directive_02             # "**YAY** is a vote to create a new meat product. …"
+  ATOW_FamineEventV_004: ATOW_FamineEventV_Directive_03             # "**NAY** is a vote to weather the storm. …"
+  ATOW_FamineEventV_005: ATOW_FamineEventV_Directive_04
+
+  # ATOW-End1 to ATOW-End8: the endings, also in passages-override/
+  ATOW_End1_001: ATOW_End1_Title
+  ATOW_End1_002: ATOW_End1_Narrative_01
+  ATOW_End1_003: ATOW_End1_Narrative_02
+  ATOW_End1_004: ATOW_End1_Narrative_03                             # only when the schematics were released
+  ATOW_End1_005: ATOW_End1_GiantInvention_1                         # "Giant Spider Chariot"
+  ATOW_End1_006: ATOW_End1_GiantInvention_2                         # "Giant Love Potion"
+  ATOW_End1_007: ATOW_End1_GiantInvention_3                         # "Giant Teleportation Device"
+  ATOW_End1_008: ATOW_End1_Narrative_04
+  ATOW_End1_009: ATOW_End1_Narrative_05
+
+  ATOW_End2_001: ATOW_End2_Title
+  ATOW_End2_002: ATOW_End2_Narrative_01
+  ATOW_End2_003: ATOW_End2_Narrative_02
+  ATOW_End2_004: ATOW_End2_Narrative_03
+  ATOW_End2_005: ATOW_End2_Narrative_04
+
+  ATOW_End3_001: ATOW_End3_Title
+  ATOW_End3_002: ATOW_End3_Narrative_01
+  ATOW_End3_003: ATOW_End3_Narrative_02
+  ATOW_End3_004: ATOW_End3_Narrative_03
+  ATOW_End3_005: ATOW_End3_Narrative_04
+  ATOW_End3_006: ATOW_End3_Narrative_05
+
+  ATOW_End4_001: ATOW_End4_Title
+  ATOW_End4_002: ATOW_End4_Narrative_01
+  ATOW_End4_003: ATOW_End4_Narrative_02
+  ATOW_End4_004: ATOW_End4_Narrative_03                             # "Can you read this?", shown three times
+  ATOW_End4_005: ATOW_End4_Narrative_04
+  ATOW_End4_006: ATOW_End4_Narrative_05
+  ATOW_End4_007: ATOW_End4_Narrative_06
+  ATOW_End4_008: ATOW_End4_Narrative_07
+
+  # ATOW-End5: the second paragraph is split around alternatives by barracksBuilt,
+  # warPathGenerationThreeReached, destroyedBuildingCount and decreeBonusKind
+  ATOW_End5_001: ATOW_End5_Title
+  ATOW_End5_002: ATOW_End5_Narrative_01
+  ATOW_End5_003: ATOW_End5_Narrative_RoyaltyPleased_Fragment        # "The royalty were pleased … when they "
+  ATOW_End5_007: ATOW_End5_Narrative_SupportedStronghold_Fragment   # barracks built, war path reached Generation III: "supported the establishment of an initial barracks and armed stronghold …"
+  ATOW_End5_006: ATOW_End5_Narrative_SupportedRoyalBarracks_Fragment     # built, not reached: "supported the building of a barracks for the royal government."
+  ATOW_End5_005: ATOW_End5_Narrative_RefusedWrongSideBarracks_Fragment   # not built, reached: "could not in good conscience create a barracks for the wrong side …"
+  ATOW_End5_004: ATOW_End5_Narrative_AgainstCostlyBarracks_Fragment      # not built, not reached: "were against the move to establish a costly barracks …"
+  ATOW_End5_008: ATOW_End5_Narrative_RemainedLoyal_Fragment         # "They remained loyal from generation to generation and helped "
+  ATOW_End5_010: ATOW_End5_Narrative_InspireRebellion_Fragment      # reached: "inspire a successful rebellion."
+  ATOW_End5_009: ATOW_End5_Narrative_RetainPower_Fragment           # not reached: "retain power with no compromises."
+  ATOW_End5_011: ATOW_End5_Narrative_PersuasiveTactics_Fragment     # " And when the situation required persuasive tactics, they "
+  ATOW_End5_014: ATOW_End5_Narrative_OrchestrateSabotage_Fragment   # reached, a building destroyed: "used destructive tools to orchestrate a sabotage …"
+  ATOW_End5_013: ATOW_End5_Narrative_PeacefulTransition_Fragment    # reached, none destroyed: "negotiated a peaceful transition …"
+  ATOW_End5_012: ATOW_End5_Narrative_NeverFaltered_Fragment         # not reached: "never faltered. Their outspoken fealty …"
+  ATOW_End5_016: ATOW_End5_Narrative_Benevolent                     # "Their suggestions pressed a positive agenda …"
+  ATOW_End5_015: ATOW_End5_Narrative_IronFist                       # "Their suggestions pressed glory for the crown …"
+  ATOW_End5_017: ATOW_End5_Narrative_ThreeGenerations               # " Three generations of service, dedication, and influence."
+  ATOW_End5_018: ATOW_End5_Narrative_02
+  ATOW_End5_019: ATOW_End5_Narrative_03
+
+  ATOW_End6_001: ATOW_End6_Title
+  ATOW_End6_002: ATOW_End6_Narrative_01
+  ATOW_End6_003: ATOW_End6_Narrative_02
+  ATOW_End6_004: ATOW_End6_Narrative_03
+  ATOW_End6_005: ATOW_End6_Narrative_04
+
+  # ATOW-End7: a coursebook's review questions; question 2 is split around the New Meat's name
+  ATOW_End7_001: ATOW_End7_Title
+  ATOW_End7_002: ATOW_End7_Narrative_01
+  ATOW_End7_003: ATOW_End7_Narrative_02                             # "_Instructors:_ Once reading has been completed, …"
+  ATOW_End7_004: ATOW_End7_Heading                                  # "**REVIEW QUESTIONS**"
+  ATOW_End7_005: ATOW_End7_Narrative_QuestionOne                    # "**1.** Who is **{winnerName}**?"
+  ATOW_End7_006: ATOW_End7_Narrative_QuestionTwo_InWhatYear_Fragment     # "**2.** In what year was **{newMeatName}**"
+  ATOW_End7_007: ATOW_End7_Narrative_QuestionTwo_HowDid_Fragment         # "introduced? How did {newMeatName}"
+  ATOW_End7_008: ATOW_End7_Narrative_QuestionTwo_WarEffort_Fragment      # "affect the great war effort?"
+  ATOW_End7_009: ATOW_End7_Narrative_QuestionThree
+  ATOW_End7_010: ATOW_End7_Narrative_QuestionFour                   # "**4.** What was the critical importance of the **{_rnd_examWeapon}**? …"
+  ATOW_End7_011: ATOW_End7_Narrative_QuestionFive
+
+  # ATOW-End8: by which World Conquest vote passed (peaceEventOutcome)
+  ATOW_End8_001: ATOW_End8_Title
+  ATOW_End8_002: ATOW_End8_Narrative_01
+  ATOW_End8_003: ATOW_End8_Narrative_02
+  ATOW_End8_005: ATOW_End8_Narrative_GasReleased                    # "… those lost in the tragic biochemical release …"
+  ATOW_End8_004: ATOW_End8_Narrative_NewMeat                        # "… the processing of enemy soldiers into consumable goods …"
+  ATOW_End8_006: ATOW_End8_Narrative_03
+  ATOW_End8_007: ATOW_End8_Narrative_04
+
+  # 2PBlameGameEvent
+  _2PBlameGameEvent_001: _2PBlameGameEvent_Title
+  _2PBlameGameEvent_002: _2PBlameGameEvent_Narrative_01
+  _2PBlameGameEvent_003: _2PBlameGameEvent_Narrative_02
+  _2PBlameGameEvent_004: _2PBlameGameEvent_Heading                  # "**Rules**"
+  _2PBlameGameEvent_005: _2PBlameGameEvent_Directive_01             # "If both players _remain silent_, …"
+  _2PBlameGameEvent_006: _2PBlameGameEvent_Directive_02             # "If both players _accuse_ one another …"
+  _2PBlameGameEvent_007: _2PBlameGameEvent_Directive_03             # "If one player accuses and the other remains silent, …"
+
+  # CoWEventb: the rules of the vote on how to rule
+  CoWEventb_002: CoWEventb_Directive_01                             # "A **YAY** vote is a vote to rule with **benevolence**. …"
+  CoWEventb_003: CoWEventb_Directive_02                             # "A **NAY** vote is a vote to rule with an **iron fist**. …"
+  CoWEventb_004: CoWEventb_Directive_03
+  CoWEventb_005: CoWEventb_Directive_04                             # "_A tied vote will result in_ **benevolence** _being chosen._"
+
+  # 2PCoWEvent: the two-player bid on how to rule
+  _2PCoWEvent_003: _2PCoWEvent_Directive_01
+  _2PCoWEvent_004: _2PCoWEvent_Directive_02                         # "**Benevolence** will reward choices …"
+  _2PCoWEvent_005: _2PCoWEvent_Directive_03                         # "**Iron Fist** will reward greedy choices …"
+  _2PCoWEvent_006: _2PCoWEvent_Directive_04
+  _2PCoWEvent_007: _2PCoWEvent_Directive_05                         # "_A tied vote will result in no player winning the bid …_"
+  _2PCoWEvent_009: _2PCoWEvent_Button                               # "Click to complete the bid...", a popup's trigger label
+
+  # 2PCoWRes
+  _2PCoWRes_001: _2PCoWRes_Title
+  _2PCoWRes_002: _2PCoWRes_Directive_01
+  _2PCoWRes_003: _2PCoWRes_Directive_02
+  _2PCoWRes_004: _2PCoWRes_Prompt                                   # "**The winner of the bid chooses an option below:**"
+  _2PCoWRes_005: _2PCoWRes_Choice_Benevolence                       # "We chose to rule with benevolence."
+  _2PCoWRes_006: _2PCoWRes_Choice_IronFist                          # "We chose to rule with an iron fist."
+
+  # ReignHUB: draws the two choice effects (choiceEffectText1 and 2) and whether each moves the Crown
+  ReignHUB_001: ReignHUB_ChoiceEffect_1                             # "Gain $3"
+  ReignHUB_002: ReignHUB_ChoiceEffect_2
+  ReignHUB_003: ReignHUB_ChoiceEffect_3
+  ReignHUB_004: ReignHUB_ChoiceEffect_4
+  ReignHUB_005: ReignHUB_ChoiceEffect_5
+  ReignHUB_006: ReignHUB_ChoiceEffect_6
+  ReignHUB_007: ReignHUB_ChoiceEffect_7
+  ReignHUB_008: ReignHUB_ChoiceEffect_8
+  ReignHUB_009: ReignHUB_ChoiceEffect_9
+  ReignHUB_010: ReignHUB_ChoiceEffect_10
+  ReignHUB_011: ReignHUB_ChoiceEffect_11
+  ReignHUB_012: ReignHUB_ChoiceEffect_12
+  ReignHUB_013: ReignHUB_ChoiceEffect_13
+  ReignHUB_014: ReignHUB_ChoiceEffect_14
+  ReignHUB_015: ReignHUB_Directive_MoveCrownLeft_Fragment           # drawn with "" into crownMoveLeftText: "Move the Crown token \"1 space to the left\". "
+  ReignHUB_016: ReignHUB_Directive_MoveCrownRight_Fragment          # drawn with "" into crownMoveRightText
+
+  # ParadoxGiantCheck: how many players completed their Giant Masterwork? 1 to 3 are Countdown_ keys
+  ParadoxGiantCheck_001: ParadoxGiantCheck_Title
+  ParadoxGiantCheck_002: ParadoxGiantCheck_Prompt
+  ParadoxGiantCheck_003: ParadoxGiantCheck_Choice_Zero
+  ParadoxGiantCheck_004: ParadoxGiantCheck_Choice_Four
+  ParadoxGiantCheck_005: ParadoxGiantCheck_Choice_Five
+
+  # PeaceEventc: the result of the vote on the gas
+  PeaceEventc_001: PeaceEventc_Directive_TallyVotes                 # "**Tally all votes.** …"
+  PeaceEventc_002: PeaceEventc_Prompt                               # "**Please choose the result of the vote:**"
+  PeaceEventc_003: PeaceEventc_Directive_IfGasReleased_Fragment     # "If you voted to release the gas, _(thumbs down)_ ", before the link
+  PeaceEventc_004: PeaceEventc_Choice_GasReleased                   # "click here..."
+  PeaceEventc_005: PeaceEventc_Choice_GasRefused                    # "Otherwise, click here..."
+
+  # 2PFamineBid: the two-player bid on the New Meat
+  _2PFamineBid_001: _2PFamineBid_Directive_01
+  _2PFamineBid_002: _2PFamineBid_Directive_02                       # "**New Meat** will create a new meat product. …"
+  _2PFamineBid_003: _2PFamineBid_Directive_03                       # "**Decline** will ask the people to pull together. …"
+  _2PFamineBid_004: _2PFamineBid_Directive_04                       # "_(Ties are broken by …)_"
+  _2PFamineBid_005: _2PFamineBid_Button                             # "Click here to start the bid...", a popup's trigger label
+
+  # 2pFamineBidRes
+  _2pFamineBidRes_001: _2pFamineBidRes_Title
+  _2pFamineBidRes_002: _2pFamineBidRes_Directive_01
+  _2pFamineBidRes_003: _2pFamineBidRes_Directive_02                 # "They then make the following choice. "
+  _2pFamineBidRes_004: _2pFamineBidRes_Prompt                       # "**Please choose whether to release the new meat product:**"
+
+  # CommemorativeStatueEventb: the bid for the statue
+  CommemorativeStatueEventb_001: CommemorativeStatueEventb_Title    # "Bid"
+  CommemorativeStatueEventb_002: CommemorativeStatueEventb_Directive_01
+  CommemorativeStatueEventb_003: CommemorativeStatueEventb_Directive_02
+  CommemorativeStatueEventb_004: CommemorativeStatueEventb_Directive_03   # "Visiting the statue **of your visage** …"
+  CommemorativeStatueEventb_005: CommemorativeStatueEventb_Directive_04   # "Visiting the statue **of your dear cousin** …"
+  CommemorativeStatueEventb_006: CommemorativeStatueEventb_Directive_05
+  CommemorativeStatueEventb_007: CommemorativeStatueEventb_Directive_06
+  CommemorativeStatueEventb_008: CommemorativeStatueEventb_Button   # "Click to start the bid...", a popup's trigger label
+
+  # CommemorativeStatueEventRes
+  CommemorativeStatueEventRes_001: CommemorativeStatueEventRes_Title
+  CommemorativeStatueEventRes_002: CommemorativeStatueEventRes_Prompt     # "**Choose the name of the player who won the bid:**", above the players' names
+
+  # CommemorativeStatueEventResb
+  CommemorativeStatueEventResb_001: CommemorativeStatueEventResb_Directive_01   # "{statuePlayerName} gains 5VP."
+  CommemorativeStatueEventResb_002: CommemorativeStatueEventResb_Directive_02   # "Turn to page **10** of the Village Chronicle."
+
+  # AfternoonTeab: the rules of the vote on the afternoon tea's target
+  AfternoonTeab_001: AfternoonTeab_Directive_01                     # "A **YAY** vote is a vote to destroy the {afternoonTeaTarget}. …"
+  AfternoonTeab_002: AfternoonTeab_Directive_02                     # "A **NAY** vote is a vote to keep the {afternoonTeaTarget}."
+  AfternoonTeab_003: AfternoonTeab_Directive_03
+
+  # 2PAfternoonBid
+  _2PAfternoonBid_001: _2PAfternoonBid_Directive_01
+  _2PAfternoonBid_002: _2PAfternoonBid_Directive_02
+  _2PAfternoonBid_003: _2PAfternoonBid_Button                       # "Click to start the bid.", a popup's trigger label
+
+  # AfternoonTeaRes
+  AfternoonTeaRes_001: AfternoonTeaRes_Title
+  AfternoonTeaRes_002: AfternoonTeaRes_Directive
+  AfternoonTeaRes_003: AfternoonTeaRes_Prompt                       # "**Choose the outcome of your vote:**"
+  AfternoonTeaRes_004: AfternoonTeaRes_Choice_DestroyTarget         # "We voted to (YAY) destroy the {afternoonTeaTarget}."
+  AfternoonTeaRes_005: AfternoonTeaRes_Choice_KeepTarget            # "We voted to (NAY) keep the {afternoonTeaTarget}."
+
+  # 2PAfternoonBidRes
+  _2PAfternoonBidRes_001: _2PAfternoonBidRes_Title
+  _2PAfternoonBidRes_002: _2PAfternoonBidRes_Directive
+  _2PAfternoonBidRes_003: _2PAfternoonBidRes_Prompt                 # "**The player who won the bid, choose the outcome:**"
+  _2PAfternoonBidRes_004: _2PAfternoonBidRes_Choice_DestroyTarget   # "I choose to destroy the {afternoonTeaTarget}."
+  _2PAfternoonBidRes_005: _2PAfternoonBidRes_Choice_KeepTarget
+
+  # MartialSepEventa: the bribe to the Military
+  MartialSepEventa_001: MartialSepEventa_Title                      # "BRIBE"
+  MartialSepEventa_002: MartialSepEventa_Heading                    # "**The Region Needs Convincing**"
+  MartialSepEventa_003: MartialSepEventa_Directive_01
+  MartialSepEventa_004: MartialSepEventa_Directive_02
+  MartialSepEventa_005: MartialSepEventa_Directive_03
+  MartialSepEventa_006: MartialSepEventa_Directive_04
+  MartialSepEventa_007: MartialSepEventa_Click                      # "Click here to start the bribe..."
+
+  # Martia1Pre2 and MartialPre3: tagged TEMP, end-of-round popups
+  Martia1Pre2_001: Martia1Pre2_Directive                            # "The Early Years of the Second Generation has ended."
+  MartialPre3_001: MartialPre3_Directive                            # "The Middle Years of the Second Generation has ended."
+
+  # ATOW-Church
+  ATOW_Church_001: ATOW_Church_Title
+  ATOW_Church_002: ATOW_Church_Directive_01
+  ATOW_Church_003: ATOW_Church_Directive_02                         # "_For example, if the cost is 1/2/3 …_"
+
+  # Paradox3b: the Late Years' hub cards, by whether the paradox destroyed the town (paradoxOutcome)
+  Paradox3b_004: Paradox3b_Directive_InMemoriamNotAwarded           # "With the near-total destruction of {townName}, … **This will no longer be awarded**."
+  Paradox3b_001: Paradox3b_Heading_AngryMobReturn                   # "**Angry Mob Return**", a card's title
+  Paradox3b_002: Paradox3b_Directive_AngryMobReturn                 # "All {icon:angrymob_icon} icons are in effect once again. …"
+  Paradox3b_003: Paradox3b_Heading_University                       # "{icon:storybooktoken}**University**", a card's title
+
+  # Reign1 to Reign8: the royal advisor's decrees. The first choice counts a benevolent decree and moves
+  # the Crown left, the second an iron fist decree and moves it right.
+  Reign1_002: Reign1_DilemmaTitle_1                                 # "Decision"
+  Reign1_003: Reign1_DilemmaTitle_2                                 # "Dilemma"
+  Reign1_004: Reign1_DilemmaTitle_3                                 # "Conundrum"
+  Reign1_005: Reign1_Heading                                        # "**Royal {_rnd_dilemmaTitle}**"
+  Reign1_006: Reign1_DinnerOpening_1                                # "After a brief dinner,"
+  Reign1_007: Reign1_DinnerOpening_2
+  Reign1_008: Reign1_DinnerOpening_3
+  Reign1_009: Reign1_Narrative_01
+  Reign1_010: Reign1_Narrative_02
+  Reign1_011: Reign1_Choice_Benevolent                              # "I took the side of the people."
+  Reign1_012: Reign1_Directive_BenevolentResult                     # " This will result in: {crownMoveLeftText} {choiceEffectText1}"
+  Reign1_013: Reign1_Choice_IronFist                                # "To hell with the people."
+  Reign1_014: Reign1_Directive_IronFistResult
+
+  Reign2_001: Reign2_Heading                                        # "**Drifters**"
+  Reign2_002: Reign2_Narrative
+  Reign2_003: Reign2_Prompt                                         # "**It was of my most humble opinion that we should:**"
+  Reign2_004: Reign2_Choice_Benevolent                              # "Offer the scamps temporary lodging."
+  Reign2_005: Reign2_Directive_BenevolentResult                     # "_This will result in: {crownMoveLeftText} All players may pay $1 …_"
+  Reign2_006: Reign2_Choice_IronFist                                # "Run the rabble off."
+
+  Reign3_001: Reign3_Heading                                        # "**The Hunting Grounds**"
+  Reign3_002: Reign3_Narrative_01
+  Reign3_003: Reign3_Narrative_02
+  Reign3_004: Reign3_Choice_Benevolent                              # "Allow Hunting."
+  Reign3_005: Reign3_Directive_BenevolentResult
+  Reign3_006: Reign3_Choice_IronFist                                # "Disallow Hunting."
+
+  Reign4_001: Reign4_Heading                                        # "**Freedom of Speech**"
+  Reign4_002: Reign4_Narrative_01
+  Reign4_003: Reign4_Narrative_02
+  Reign4_005: Reign4_Choice_Benevolent                              # "Allow Demonstrations. "
+  Reign4_006: Reign4_Directive_BenevolentResult
+  Reign4_007: Reign4_Choice_IronFist                                # "Crack Down."
+  Reign4_008: Reign4_Directive_IronFistResult
+
+  Reign6_001: Reign6_Heading                                        # "**Spiritualism Craze**"
+  Reign6_002: Reign6_Narrative_01
+  Reign6_003: Reign6_Narrative_02
+  Reign6_004: Reign6_Prompt                                         # "**The choice was obvious to me:**"
+  Reign6_005: Reign6_Choice_Benevolent                              # "Allow the people their fun."
+  Reign6_006: Reign6_Directive_BenevolentResult
+  Reign6_007: Reign6_Choice_IronFist                                # "This is sacrilege!"
+  Reign6_008: Reign6_Directive_IronFistResult
+
+  Reign7_001: Reign7_Heading                                        # "**The Choice of Recognition**"
+  Reign7_002: Reign7_Narrative_01
+  Reign7_003: Reign7_Narrative_02
+  Reign7_004: Reign7_Choice_Benevolent                              # "A little for myself."
+  Reign7_005: Reign7_Directive_BenevolentResult
+  Reign7_006: Reign7_Choice_IronFist                                # "Glory to ME."
+  Reign7_007: Reign7_Directive_IronFistResult                       # "… Choose your own title …"
+
+  Reign8_001: Reign8_Heading                                        # "**Weapon Technology**"
+  Reign8_002: Reign8_Narrative_01
+  Reign8_003: Reign8_Narrative_02
+  Reign8_004: Reign8_Prompt                                         # "**The choice was obvious to me. I chose:**"
+  Reign8_005: Reign8_Choice_Benevolent                              # "Legalize their sale."
+  Reign8_006: Reign8_Directive_BenevolentResult
+  Reign8_007: Reign8_Choice_IronFist                                # "Restrict their sale."
+  Reign8_008: Reign8_Directive_IronFistResult
+
+  # Reign1b to Reign8b, Reign7b, Reign7c and Reign7c2: the advisor's thanks, by the choice made (advisorChoice)
+  Reign1b_002: Reign1b_AdvisorPastime_1                             # "waxing his mustache."
+  Reign1b_003: Reign1b_AdvisorPastime_2
+  Reign1b_004: Reign1b_AdvisorPastime_3
+  Reign1b_005: Reign1b_Narrative
+
+  Reign2b_001: Reign2b_Title
+  Reign2b_002: Reign2b_Narrative_AdvisorThanked
+  Reign2b_003: Reign2b_Narrative_Benevolent                         # "The drifters would certainly be put to work, I'm sure."
+  Reign2b_004: Reign2b_Narrative_IronFist
+  Reign2b_005: Reign2b_Directive_BenevolentEffect                   # "{crownMoveLeftText} Then, all players may pay $1 …"
+
+  Reign3b_002: Reign3b_Narrative_AdvisorThanked
+  Reign3b_003: Reign3b_Narrative_Benevolent                         # "As expected, open season resulted in the extinction …"
+  Reign3b_004: Reign3b_Directive_BenevolentEffect
+
+  Reign4b_001: Reign4b_Narrative_AdvisorThanked
+  Reign4b_002: Reign4b_Narrative_Benevolent                         # "Personal freedom, as always, was paramount to me."
+  Reign4b_003: Reign4b_Narrative_IronFist
+  Reign4b_005: Reign4b_Directive_BenevolentEffect
+  Reign4b_004: Reign4b_Directive_IronFistEffect
+
+  Reign6b_001: Reign6b_Title
+  Reign6b_002: Reign6b_Narrative_AdvisorThanked
+  Reign6b_003: Reign6b_Narrative_Benevolent
+  Reign6b_004: Reign6b_Narrative_IronFist
+  Reign6b_006: Reign6b_Directive_BenevolentEffect
+  Reign6b_005: Reign6b_Directive_IronFistEffect
+
+  Reign8b_001: Reign8b_Narrative_AdvisorThanked
+  Reign8b_002: Reign8b_Narrative_Benevolent
+  Reign8b_003: Reign8b_Narrative_IronFist
+  Reign8b_006: Reign8b_Directive_BenevolentEffect
+  Reign8b_004: Reign8b_Directive_IronFistEffect
+
+  Reign7b_001: Reign7b_Title
+  Reign7b_002: Reign7b_Narrative
+
+  # Reign7c: the reigning player chooses a Regal title, which is put in front of their name
+  Reign7c_001: Reign7c_Prompt                                       # "Please enter your brand new Regal title.", above the input
+  Reign7c_002: PlayerName_WithRegalTitle_A  # ? "{regalTitle} {playerNameA}", assigned to playerNameA, so a logic value of it
+  Reign7c_003: PlayerName_WithRegalTitle_B
+  Reign7c_004: PlayerName_WithRegalTitle_C
+  Reign7c_005: PlayerName_WithRegalTitle_D
+  Reign7c_006: PlayerName_WithRegalTitle_E
+
+  Reign7c2_001: Reign7c2_Title                                      # "Thank You, {reigningPlayerName}"
+  Reign7c2_002: Reign7c2_Narrative
+
+  # SeedResolution: the competitive bonus the players chose (competitiveBonus)
+  SeedResolution_001: SeedResolution_Title_KnowledgeBonus           # "A Place of Knowledge"
+  SeedResolution_002: SeedResolution_Title_IngredientBonus          # "A Wealth of Goods"
+  SeedResolution_003: SeedResolution_Title_WealthBonus              # "An Investor's Paradise"
+  SeedResolution_006: SeedResolution_Narrative_01                   # knowledge
+  SeedResolution_007: SeedResolution_Narrative_02
+  SeedResolution_008: SeedResolution_Narrative_03                   # ingredients
+  SeedResolution_009: SeedResolution_Narrative_04
+  SeedResolution_004: SeedResolution_Narrative_05                   # wealth
+  SeedResolution_005: SeedResolution_Narrative_06
+  SeedResolution_011: SeedResolution_Directive_KnowledgeBonus
+  SeedResolution_012: SeedResolution_Directive_IngredientBonus
+  SeedResolution_010: SeedResolution_Directive_WealthBonus
+
+  # Shared keys: the advisor's choice effects, named for the choice rather than "CrownL"/"Ch1"
+  Directive_CrownLCh1: Directive_BenevolentChoiceEffect             # "{crownMoveLeftText} {choiceEffectText1}"
+  Directive_CrownRCh2_Bare: Directive_IronFistChoiceEffect          # "{crownMoveRightText} {choiceEffectText2}"
+  Directive_ResultInCrownRCh2: Directive_IronFistResult             # "_This will result in: {crownMoveRightText} {choiceEffectText2}_"
+
+  # Shared keys named after the variable batch 03 renamed figure → losingFactionCrest
+  Directive_IgnoreMobIconsFigureTokenStays_Fragment: Directive_IgnoreMobIconsLosingFactionCrestStays_Fragment  # "… The {losingFactionCrest} token remains in the same spot …"
+  Storybook_GiveDeviceToFigureHolder: Storybook_GiveDeviceToLosingFactionCrestHolder  # "**Carefully give this Storybook device to the player with the {losingFactionCrest} token …**"
