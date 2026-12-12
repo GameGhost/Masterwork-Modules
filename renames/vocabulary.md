@@ -119,6 +119,7 @@ titles and headings. Add a noun when a batch names one that isn't here.
 | Disease event | `DiseaseEvent` | CoD |
 | Disease Experiment | `DiseaseExperiment` | CoD |
 | Dr. Vlad Dracula | `DrVladDracula` | FotU |
+| Drug (a Masterwork type) | `Drug` | none (batch 11) |
 | Dubious Bartering | `DubiousBartering` | CoD |
 | Duel | `Duel` | ATOW |
 | Early Years | `EarlyYears` | shared |
@@ -148,6 +149,7 @@ titles and headings. Add a noun when a batch names one that isn't here.
 | Farmer's Market | `FarmersMarket` | CoD |
 | Final Battle | `FinalBattle` | ATOW |
 | Final Scoring | `FinalScoring` | shared |
+| Final Taxation | `FinalTaxation` | none (batch 11) |
 | First Player token | `FirstPlayerToken` | shared |
 | Flag card | `FlagCard` | ATOW |
 | Flag token | `FlagToken` | ATOW |
@@ -189,6 +191,7 @@ titles and headings. Add a noun when a batch names one that isn't here.
 | Hunter token | `HunterToken` | CoD |
 | Hunter's Haven | `HuntersHaven` | CoD |
 | Hunter's Lodge | `HuntersLodge` | CoD |
+| Hunter's Rest | `HuntersRest` | none (batch 11) |
 | Hunters | `Hunters` | CoD |
 | II | `II` | CoD |
 | III | `III` | CoD |
@@ -239,6 +242,7 @@ titles and headings. Add a noun when a batch names one that isn't here.
 | Masterwork Cost | `MasterworkCost` | CoD |
 | Masterwork Upgrade | `MasterworkUpgrade` | CoD |
 | Mayor | `Mayor` | CoD |
+| Medicine (a Masterwork type) | `Medicine` | none (batch 11) |
 | Memorial | `Memorial` | FotU |
 | Memorial Brick | `MemorialBrick` | FotU |
 | Memorial Wall | `MemorialWall` | FotU |
@@ -302,6 +306,8 @@ titles and headings. Add a noun when a batch names one that isn't here.
 | Resistance | `Resistance` | ATOW |
 | Resource | `Resource` | shared |
 | REVEAL | `REVEAL` | shared |
+| Ritual (a Masterwork type) | `Ritual` | none (batch 11) |
+| Robot (a Masterwork type) | `Robot` | none (batch 11) |
 | Romani | `Romani` | FotU |
 | Romani token | `RomaniToken` | FotU |
 | Romania | `Romania` | FotU |
@@ -313,6 +319,7 @@ titles and headings. Add a noun when a batch names one that isn't here.
 | Sanatorium | `Sanatorium` | FotU |
 | scenario | `Scenario` | none (batch 02) |
 | scenario box | `ScenarioBox` | ATOW, CoD, FotU |
+| School for Hybridized Individuals | `SchoolForHybridizedIndividuals` | none (batch 11) |
 | scientific duel | `ScientificDuel` | ATOW |
 | Score Track / VP track | `ScoreTrack` | shared |
 | Score Track Marker | `ScoreTrackMarker` | ATOW |
@@ -410,6 +417,7 @@ titles and headings. Add a noun when a batch names one that isn't here.
 | Warehouse | `Warehouse` | CoD |
 | Warrior | `Warrior` | FotU |
 | Wealth Bonus | `WealthBonus` | none (batch 05) |
+| Weapon (a Masterwork type) | `Weapon` | none (batch 11) |
 | Weapon token | `WeaponToken` | ATOW |
 | White diamond | `WhiteDiamond` | FotU |
 | Wire Service | `WireService` | CoD |
@@ -527,3 +535,10 @@ row names the batch that made it.
 | Alternatives by the side that won and whether it is evil are `HuntersWon` or `WolvesWon`, then `Good` or `Evil`. | `DevastationFate1_Narrative_HuntersWon_Evil`, `_WolvesWon_Good` | Extends batch 09's `HuntersLost`, the branch first and then the alternative (batch 06). | 10 |
 | Alternatives by a player's Masterwork type are named for the type's `Masterwork_Type_` key. | `MWCreationHubA_Directive_Cost_Superpower` (masterworkTypeA "power"), `_Cost_DemonicCreature` ("demon") | The logic compares short literals the players never see. | 10 |
 | A random draw that a condition tests, rather than a switch, is a pool too: the member shown when the condition holds takes the number it tests, the `else` member the other. | `HospitalVisitCheck2_HospitalReportOneEnding_1` (`_rnd_hospitalReportOneEnding == 1`), `_2` | Extends batch 06's switch on a drawn number. | 10 |
+| A Village Chronicle spot's letter in a key is `Spot` and the letter; a bare capital letter is a player's. | `Directive_PlaceTile_SpotA` (was `Directive_PlaceTile_A`), `GloomyGothic3_Directive_PlaceTile_SpotA`, batch 10's `Narrative_Investigate_SpotA_Arrival` | Matches batch 08's `spotABuilding`. | 11 |
+| Of shared strings that differ only by case, the lowercase one ends in `_Lower`. | `Click_HereToContinue_Lower` (was `Click_ContinueEllipsis_Lower1`), beside `Click_HereToContinue` | Extends batch 02's `_TitleCase`. | 11 |
+| Alternatives by whether the University was built are `UniversityBuilt` and `UniversityNotBuilt`. | `S5HospA2_Title_UniversityBuilt`, `S5HospA2_Click_UniversityNotBuilt` | Extends batch 09's `ElectricalGridBuilt`. | 11 |
+| A passage key that is an alternative to shared keys and is picked by a player's Masterwork type takes their description, then the type. | `MWCompleteHubA_Narrative_MasterworkCreation_Superpower`, beside `Narrative_MasterworkCreation_Weapon` | Batch 10's two rules together. | 11 |
+| Alternatives by the hunters' alignment are `HuntersEvil` and `HuntersGood`, as the ending passages are named. Choices in each branch name the branch first. | `Gen1_CreepyTrackRes_Choice_HuntersEvil_Accept`, `_Choice_HuntersGood_Refuse` | The branches word the same choice differently. Batch 06's branch first, then the alternative. | 11 |
+| The result shown beside a `Choice`, as its own line or as an aside after the link, is the choice's name and `Result`. | `Gen1_CreepyTrackRes_Directive_HuntersEvil_AcceptResult` ("(To gain $2.)"), `_35VP_Directive_NastyRumorsResult_Fragment` | Extends batch 07's `Reign2_Directive_BenevolentResult`. | 11 |
+| A sentence split around alternatives names the pieces around them `Opening` and `Closing`, in a branch or not. | `EradicateDisease_Narrative_Opening_Fragment`, `_TwoPlayers_Fragment` ("duo"), `_Closing_Fragment` | Extends batch 06's rule for a sentence inside a branch. | 11 |
