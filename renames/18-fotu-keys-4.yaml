@@ -1,0 +1,493 @@
+# Rename batch 18: Fear of the Unknown's passage keys for passages 00207 to 00280 (by passages/ file
+# number), and the scenario's own shared keys that first appear there and whose names mislead
+# (Masterwork-Modules#74). Applied with `ModulePacker rename` (docs/renames.md in the code repo). Word
+# choices follow renames/vocabulary.md.
+#
+# Not renamed here: the authors' note NoteonDracula, which suppresses the key checks; and BattleChecks,
+# Payment1NoE, Payment1ThanksE, Payment2NoA, AsylumHub and the other passages with no keys of their own.
+# The FOTU-End passages' passages-override/ copies use the same keys as their base files, so they're
+# renamed with them.
+keys:
+  # A shared heading that a passage completes with what follows it ends in _Lead (batch 15); a date in a
+  # shared heading keeps its digits and goes before who wrote it (batch 15). Both take the variables'
+  # new names (batch 04): tempname is signedInPlayerName and cureplayer businessmanCurePlayerName.
+  Heading_LetterFromTempname_Trailing: Heading_LetterFromSignedInPlayer_Lead            # "**Letter from {signedInPlayerName} -** ", before the date passage date1a shows
+  Heading_LetterFromCureplayer_1April1892: Heading_Letter_1April1892_FromBusinessmanCurePlayer  # "**Letter from {businessmanCurePlayerName} - 1 April, 1892. Romania.**"
+  Heading_Newsprint_9Sep1924: Heading_Newsprint_9Sep1924_FromNewspaper                   # "**Newsprint - {newspaperName} -** _9 September, 1924._"
+  # A player letter after a description follows its own _ (batch 02), as in batch 17's journal headings.
+  Heading_ScribbledNote_NameA: Heading_ScribbledNote_OfPlayer_A                          # "**Scribbled Note - {playerNameA}'s Handwriting -** _undated._"
+  Heading_ScribbledNote_NameB: Heading_ScribbledNote_OfPlayer_B
+  Heading_ScribbledNote_NameC: Heading_ScribbledNote_OfPlayer_C
+  Heading_ScribbledNote_NameD: Heading_ScribbledNote_OfPlayer_D
+  Heading_ScribbledNote_NameE: Heading_ScribbledNote_OfPlayer_E
+  # A shared key's role is what the string does: these are only ever a passage title.
+  Heading_PaymentReceived: Title_PaymentReceived                                         # "Payment Received", the title of Payment2ThanksA to Payment2ThanksE
+  Heading_VoteResolution: Title_VoteResolution                                           # "Vote Resolution", the title of WallEvent1b and LiberalEvent1a
+  # The shared line that introduces links answering it is a Prompt (batch 16).
+  Heading_ChoosePlayerJunkPalace: Prompt_ChoosePlayerJunkPalace                          # "**Please choose the player who entered the Junk Palace:**", before the player links
+  # Text above an input whose own label is empty is the input's Prompt (batch 07), for shared keys too.
+  Directive_EnterBiologyVP_Agility: Prompt_EnterBiologyVP_Agility                        # "Please enter the VP of your Biology Experiment - your Warrior's Agility."
+  Directive_EnterEngineeringVP_Strength: Prompt_EnterEngineeringVP_Strength
+  Directive_EnterChemistryOccultVP_Life: Prompt_EnterChemistryOccultVP_Life
+  Directive_EnterWarriorName: Prompt_EnterWarriorName                                    # "Please enter the epic name of your Warrior"
+  # Of shared strings that differ only by case, the lowercase one ends in _Lower (batch 11). Both strings
+  # end in an ellipsis, so "Ellipsis" told nothing apart.
+  Click_ToContinueEllipsis_Lower: Click_ToContinue_Lower                                 # "click to continue...", beside Click_ToContinue
+
+  # date1a: a random date, included by other passages to complete a heading
+  date1a_001: date1a_Heading_Date_Fragment                   # "{_rnd_dateDay} {_rnd_dateMonth}, 1{_rnd_dateYear}."
+
+  # S4Kill3: the result of the vote on the townsperson to execute
+  S4Kill3_001: S4Kill3_Title
+  S4Kill3_002: S4Kill3_Prompt                                # "**Please choose the outcome of your vote:**"
+  S4Kill3_003: S4Kill3_Choice_KillBlacksmith                 # "Vote to kill the Blacksmith. (YAY)"
+  S4Kill3_004: S4Kill3_Choice_KillButcher                    # "Vote to kill the Butcher. (NAY)"
+
+  # FOTU-End1 and FOTU-End2: endings, in their base files and passages-override/ copies
+  FOTU_End1_001: FOTU_End1_Title
+  FOTU_End1_002: FOTU_End1_Heading                           # "**Correspondence - {winnerName} -** _25 June, 1926_"
+  FOTU_End1_003: FOTU_End1_Narrative_01
+  FOTU_End1_004: FOTU_End1_Narrative_02
+  FOTU_End1_005: FOTU_End1_Narrative_03
+  FOTU_End2_001: FOTU_End2_Title
+  FOTU_End2_002: FOTU_End2_Heading
+  FOTU_End2_003: FOTU_End2_Narrative_01
+  FOTU_End2_004: FOTU_End2_Narrative_02
+  FOTU_End2_005: FOTU_End2_Narrative_03
+  FOTU_End2_006: FOTU_End2_Narrative_04
+
+  # IsoIdentificationSignIn and IsoIdentification: a player's citizenship inspection at the Town Hall
+  IsoIdentificationSignIn_001: IsoIdentificationSignIn_Title
+  IsoIdentificationSignIn_002: IsoIdentificationSignIn_Heading_Lead  # "**Journal Entry:** _name illegible -_ ", before the date passage date1a shows
+  IsoIdentificationSignIn_003: IsoIdentificationSignIn_InspectionDayNote_1  # drawn into _rnd_inspectionDayNote
+  IsoIdentificationSignIn_004: IsoIdentificationSignIn_InspectionDayNote_2
+  IsoIdentificationSignIn_005: IsoIdentificationSignIn_Prompt  # "**Please choose which player visited the Town Hall:**"
+  IsoIdentification_001: IsoIdentification_Title
+  IsoIdentification_002: IsoIdentification_Heading_Lead      # "**Journal of {letterWriterName} -** "
+  IsoIdentification_003: IsoIdentification_TownHallImpression_1  # drawn into _rnd_townHallImpression
+  IsoIdentification_004: IsoIdentification_TownHallImpression_2
+  IsoIdentification_005: IsoIdentification_IdentificationTreatment_1  # drawn into _rnd_identificationTreatment
+  IsoIdentification_006: IsoIdentification_IdentificationTreatment_2
+  IsoIdentification_007: IsoIdentification_Narrative
+
+  # SmugEvent2ACont: the smuggled Experiment's rampage, by its field (smugglingExperimentField)
+  SmugEvent2ACont_001: SmugEvent2ACont_Title
+  SmugEvent2ACont_002: SmugEvent2ACont_Heading_Journal       # "**Journal of** **{featuredPlayerName} -** _15 March, 1912._"
+  SmugEvent2ACont_003: SmugEvent2ACont_Heading_Chemistry     # "Experiment Notes - A Fabric That Cannot Become Stained: ", "chem", on its own line before the paragraph # ?
+  SmugEvent2ACont_004: SmugEvent2ACont_Narrative_Chemistry
+  SmugEvent2ACont_005: SmugEvent2ACont_Heading_Engineering   # "eng" # ?
+  SmugEvent2ACont_006: SmugEvent2ACont_Narrative_Engineering
+  SmugEvent2ACont_007: SmugEvent2ACont_Heading_Biology       # "bio" # ?
+  SmugEvent2ACont_008: SmugEvent2ACont_Narrative_Biology
+  SmugEvent2ACont_009: SmugEvent2ACont_Narrative_ExperimentSubdued  # "However, undaunted, the Experiment continued its path of destruction until we were able to subdue it …"
+
+  # PEWitch2, PEWitch3, PEWitch3Intro and PEWitch3b: the Obsessions resolve at the end of Generations II and
+  # III, by the generation's path (generationPath)
+  PEWitch2_001: PEWitch2_Title_Creature                      # "Progression", generationPath "PECreature"
+  PEWitch2_002: PEWitch2_Title_Foreign                       # "Regression", "PEForeign"
+  PEWitch2_004: PEWitch2_Narrative_Creature
+  PEWitch2_003: PEWitch2_Narrative_Foreign
+  PEWitch2_005: PEWitch2_Directive                           # "**Retrieve the Obsession cards** _(18 total)_**.**"
+  PEWitch3_002: PEWitch3_Title_Tension                       # "Exploration", beside the shared Title_Isolation
+  PEWitch3_003: PEWitch3_Title_Privatized                    # "Agitation"
+  PEWitch3_004: PEWitch3_Title_Liberal                       # "A Calmer Mindset", the default
+  PEWitch3_007: PEWitch3_Narrative_Isolation
+  PEWitch3_009: PEWitch3_Narrative_Tension
+  PEWitch3_010: PEWitch3_Narrative_Privatized
+  PEWitch3_005: PEWitch3_Narrative_Liberal
+  PEWitch3_008: PEWitch3_Directive_ObsessionNotCompleted     # "**If you** _did not_ **complete your Obsession, draw a Maladjustment …**", Isolation and Privatized
+  PEWitch3_006: PEWitch3_Directive_ObsessionCompleted        # "**If you completed your Obsession, draw a Maladjustment …**", Tension and Liberal
+  PEWitch3Intro_001: PEWitch3Intro_Directive_01
+  PEWitch3Intro_002: PEWitch3Intro_Directive_02
+  PEWitch3b_001: PEWitch3b_Directive_Fame_Completed          # "If {fameObsessionPlayerName} completed their Obsession, they gain the **INFAMY** card."
+  PEWitch3b_002: PEWitch3b_Directive_Fame_NotCompleted       # "If they **did not**, they gain the **RISING STAR** card."
+  PEWitch3b_003: PEWitch3b_Directive_Knowledge_Completed
+  PEWitch3b_004: PEWitch3b_Directive_Knowledge_NotCompleted
+  PEWitch3b_005: PEWitch3b_Directive_Science_Completed
+  PEWitch3b_006: PEWitch3b_Directive_Science_NotCompleted
+  PEWitch3b_007: PEWitch3b_Directive_Revenge_Completed
+  PEWitch3b_008: PEWitch3b_Directive_Revenge_NotCompleted
+  PEWitch3b_009: PEWitch3b_Directive_Respect_Completed
+  PEWitch3b_010: PEWitch3b_Directive_Respect_NotCompleted
+  PEWitch3b_011: PEWitch3b_Directive_Entertainment_Completed
+  PEWitch3b_012: PEWitch3b_Directive_Entertainment_NotCompleted
+  PEWitch3b_013: PEWitch3b_Directive_DiscardOtherObsessions  # "Discard and return ALL other **Obsession** cards to the Scenario box."
+
+  # PEWitchEnding: the last Obsessions resolve before Final Scoring
+  PEWitchEnding_001: PEWitchEnding_Title
+  PEWitchEnding_002: PEWitchEnding_Directive_01              # "All players who have not resolved their Obsession cards, do so now."
+  PEWitchEnding_003: PEWitchEnding_Directive_02              # "**Any player who did not DEEPEN their Obsession card loses {obsessionPenaltyVP}VP.**", only after two bad outcomes
+  PEWitchEnding_004: PEWitchEnding_Directive_DeepenedObsession_A  # "{playerNameA}, if you have Deepened your Obsession, you **gain 4VP**. Otherwise, you **lose 4VP**."
+  PEWitchEnding_005: PEWitchEnding_Directive_DeepenedObsession_B
+  PEWitchEnding_006: PEWitchEnding_Directive_DeepenedObsession_C
+  PEWitchEnding_007: PEWitchEnding_Directive_DeepenedObsession_D
+  PEWitchEnding_008: PEWitchEnding_Directive_DeepenedObsession_E
+  PEWitchEnding_009: PEWitchEnding_Directive_OnceResolved_Fragment  # "Once this is resolved, "
+  PEWitchEnding_010: PEWitchEnding_Click_FinalScoring        # "click here to move to Final Scoring..."
+
+  # BattlePreparation, BattleDomeExplanation and Player1Stats to Player1Statsfin: the Battledome Warriors are
+  # built, and player A enters theirs
+  BattlePreparation_001: BattlePreparation_Title
+  BattlePreparation_002: BattlePreparation_Directive_01
+  BattlePreparation_003: BattlePreparation_Directive_02
+  BattlePreparation_007: BattlePreparation_Directive_03      # "If you have no completed Experiments of a type, you will enter 0."
+  BattleDomeExplanation_001: BattleDomeExplanation_Title
+  BattleDomeExplanation_002: BattleDomeExplanation_Directive_01
+  BattleDomeExplanation_003: BattleDomeExplanation_Directive_02
+  BattleDomeExplanation_004: BattleDomeExplanation_Directive_03
+  BattleDomeExplanation_005: BattleDomeExplanation_Directive_04  # "The last Warrior remaining will receive **9VP**."
+  Player1Stats_003: Player1Stats_Directive                   # "**{agilityA}** is locked in as how likely you are to dodge an attack."
+  Player1Statsb_003: Player1Statsb_Directive
+  Player1Statsc_003: Player1Statsc_Directive_01
+  Player1Statsc_004: Player1Statsc_Directive_02              # "{playerNameA}'s Warrior is built and prepared for a battle to the death. …" # ?
+  Player1Statsfin_001: Player1Statsfin_Title_Complete        # "{_rpl_completedWarriorNameA} Complete", beside the shared Title_Complete
+  Player1Statsfin_004: Player1Statsfin_Directive_01          # "Agility: **{agilityA}**"
+  Player1Statsfin_005: Player1Statsfin_Directive_02
+  Player1Statsfin_006: Player1Statsfin_Directive_03
+  Player2Stats_001: Player2Stats_Directive
+
+  # BattleStart, BattleIntro and BattleEnd: the battle in the Battledome. Each attack hits or is dodged.
+  BattleStart_001: BattleStart_Title
+  BattleStart_002: BattleStart_AttackMove_1                  # "attacks", drawn into _rnd_attackMove
+  BattleStart_003: BattleStart_AttackMove_2
+  BattleStart_004: BattleStart_AttackMove_3
+  BattleStart_005: BattleStart_AttackMove_4
+  BattleStart_006: BattleStart_AttackMove_5
+  BattleStart_007: BattleStart_AttackMove_6
+  BattleStart_008: BattleStart_AttackMove_7
+  BattleStart_009: BattleStart_AttackMove_8
+  BattleStart_010: BattleStart_AttackMove_9
+  BattleStart_011: BattleStart_AttackMove_10
+  BattleStart_012: BattleStart_AttackMove_11
+  BattleStart_013: BattleStart_AttackMove_12
+  BattleStart_014: BattleStart_AttackMove_13
+  BattleStart_015: BattleStart_Narrative_Attack              # "{_rpl_attackerName} {_rnd_attackMove} {_rpl_defenderNameAttacked}."
+  BattleStart_023: BattleStart_HitReaction_1                 # "is unable to avoid the attack and", drawn into _rnd_hitReaction
+  BattleStart_024: BattleStart_HitReaction_2
+  BattleStart_025: BattleStart_HitReaction_3
+  BattleStart_026: BattleStart_HitReaction_4
+  BattleStart_027: BattleStart_HitReaction_5
+  BattleStart_028: BattleStart_HitReaction_6
+  BattleStart_029: BattleStart_HitReaction_7
+  BattleStart_030: BattleStart_HitReaction_8
+  BattleStart_031: BattleStart_HitReaction_9
+  BattleStart_032: BattleStart_HitReaction_10
+  BattleStart_033: BattleStart_Narrative_Hit                 # "{_rpl_defenderNameHit} {_rnd_hitReaction} takes **{attackerStrength} damage**!"
+  BattleStart_016: BattleStart_DodgeMove_1                   # "dodges the attack!", drawn into _rnd_dodgeMove
+  BattleStart_017: BattleStart_DodgeMove_2
+  BattleStart_018: BattleStart_DodgeMove_3
+  BattleStart_019: BattleStart_DodgeMove_4
+  BattleStart_020: BattleStart_DodgeMove_5
+  BattleStart_021: BattleStart_DodgeMove_6
+  BattleStart_022: BattleStart_Narrative_Dodged              # "{_rpl_defenderNameDodged} {_rnd_dodgeMove}"
+  BattleStart_034: BattleStart_EliminationCollapse_1         # "falls to the floor in a heap of metal and oil.", drawn into _rnd_eliminationCollapse
+  BattleStart_035: BattleStart_EliminationCollapse_2
+  BattleStart_036: BattleStart_EliminationCollapse_3
+  BattleStart_037: BattleStart_EliminationCollapse_4
+  BattleStart_038: BattleStart_EliminationCollapse_5
+  BattleStart_039: BattleStart_EliminationCollapse_6
+  BattleStart_040: BattleStart_EliminationWord_1             # "eliminated!", drawn into _rnd_eliminationWord
+  BattleStart_041: BattleStart_EliminationWord_2
+  BattleStart_042: BattleStart_EliminationWord_3
+  BattleStart_043: BattleStart_Narrative_Eliminated          # "{_rpl_defenderNameEliminated} {_rnd_eliminationCollapse} and is {_rnd_eliminationWord}"
+  BattleStart_044: BattleStart_Click                         # "Click to continue the battle..."
+  BattleIntro_001: BattleIntro_Title
+  BattleIntro_002: BattleIntro_Narrative_01
+  BattleIntro_003: BattleIntro_Heading                       # "**Presenting your combatants for this evening:**"
+  BattleIntro_004: BattleIntro_Narrative_Combatant_A         # "{playerNameA}'s {_rpl_introWarriorNameA}."
+  BattleIntro_005: BattleIntro_Narrative_Combatant_B
+  BattleIntro_006: BattleIntro_Narrative_Combatant_C
+  BattleIntro_007: BattleIntro_Narrative_Combatant_D
+  BattleIntro_008: BattleIntro_Narrative_Combatant_E
+  BattleIntro_009: BattleIntro_Narrative_02
+  BattleEnd_001: BattleEnd_Title
+  BattleEnd_002: BattleEnd_Heading_WinningPlayer_Fragment_A  # "**{playerNameA}**", whose Warrior survived
+  BattleEnd_003: BattleEnd_Heading_WinningPlayer_Fragment_B
+  BattleEnd_004: BattleEnd_Heading_WinningPlayer_Fragment_C
+  BattleEnd_005: BattleEnd_Heading_WinningPlayer_Fragment_D
+  BattleEnd_006: BattleEnd_Heading_WinningPlayer_Fragment_E
+  BattleEnd_007: BattleEnd_Heading_JournalDate_Fragment      # "**'s Journal -** _February 11, 1923._"
+  BattleEnd_008: BattleEnd_Narrative_CrownedChampion_Fragment  # " emerged from the turbid pit of blood, oil, and iron to be crowned champion that day.", after the Warrior's name
+  BattleEnd_009: BattleEnd_Narrative_CousinsDisciplined      # "I have struck the images from my mind, but the savage discipline {wardenName} afforded to each of my cousins …"
+  BattleEnd_010: BattleEnd_Directive_WinnerGainsVP_Fragment  # " gains **9VP**.", after the player's name
+
+  # TownHallExplanation, PEExplanation1, ObsessionFAQ, PEExplanation2 and BankLibExplain: rules explained when
+  # they come into play
+  TownHallExplanation_001: TownHallExplanation_Title
+  TownHallExplanation_002: TownHallExplanation_Directive_01
+  TownHallExplanation_003: TownHallExplanation_Directive_02
+  TownHallExplanation_004: TownHallExplanation_Directive_03  # "The **Key to the City** Estate Upgrade will be awarded …", under Heading_KeyToTheCity
+  TownHallExplanation_005: TownHallExplanation_Directive_04
+  PEExplanation1_001: PEExplanation1_Title
+  PEExplanation1_002: PEExplanation1_Directive_01
+  PEExplanation1_003: PEExplanation1_Directive_02
+  PEExplanation1_004: PEExplanation1_Heading                 # "**OBSESSION DEEPENS**"
+  PEExplanation1_005: PEExplanation1_Directive_03
+  PEExplanation1_006: PEExplanation1_Directive_04
+  ObsessionFAQ_001: ObsessionFAQ_Title
+  ObsessionFAQ_002: ObsessionFAQ_Heading_WhiteDiamondAbilities  # "**White Diamond Abilities**"
+  ObsessionFAQ_003: ObsessionFAQ_Directive_WhiteDiamondAbilities
+  ObsessionFAQ_004: ObsessionFAQ_Heading_ObsessionDeepensTies   # "**Obsession Deepens TIED/NO TIES**"
+  ObsessionFAQ_005: ObsessionFAQ_Directive_ObsessionDeepensTies
+  ObsessionFAQ_006: ObsessionFAQ_Heading_SpecificCards       # "**SPECIFIC CARDS**"
+  ObsessionFAQ_007: ObsessionFAQ_Heading_Infamy              # "**INFAMY**"
+  ObsessionFAQ_008: ObsessionFAQ_Directive_Infamy
+  ObsessionFAQ_009: ObsessionFAQ_Heading_RisingStar          # "**RISING STAR**"
+  ObsessionFAQ_010: ObsessionFAQ_Directive_RisingStar
+  PEExplanation2_001: PEExplanation2_Title
+  PEExplanation2_002: PEExplanation2_Directive_01
+  PEExplanation2_003: PEExplanation2_Directive_02
+  BankLibExplain_001: BankLibExplain_Title
+  BankLibExplain_002: BankLibExplain_Heading_Bank            # "**Bank**"
+  BankLibExplain_003: BankLibExplain_Directive_Bank
+  BankLibExplain_004: BankLibExplain_Heading_Library
+  BankLibExplain_005: BankLibExplain_Directive_Library       # "When you visit the Library, gain **your choice of 1 Knowledge of a type** listed. "
+  BankLibExplain_007: BankLibExplain_Directive_BlacksmithKilled  # "_Due to the death of the Blacksmith, there is no Engineering Knowledge available._"
+  BankLibExplain_006: BankLibExplain_Directive_ButcherKilled
+
+  # PrivateRewardSignIn, JunkPalaceSignIn, JunkPalaceMeet1 and JunkPalaceMeetb: a player's visit to the
+  # Junk Palace and its warden (wardenName)
+  PrivateRewardSignIn_001: PrivateRewardSignIn_Title
+  PrivateRewardSignIn_002: PrivateRewardSignIn_Heading       # "**Journal Entry:** _name illegible_"
+  PrivateRewardSignIn_003: PrivateRewardSignIn_Narrative
+  JunkPalaceSignIn_001: JunkPalaceSignIn_Title
+  JunkPalaceSignIn_002: JunkPalaceSignIn_Heading             # "**Letter from** _name illegible_"
+  JunkPalaceSignIn_003: JunkPalaceSignIn_JunkPalaceArrival_1  # drawn into _rnd_junkPalaceArrival
+  JunkPalaceSignIn_004: JunkPalaceSignIn_JunkPalaceArrival_2
+  JunkPalaceSignIn_005: JunkPalaceSignIn_JunkPalaceArrival_3
+  JunkPalaceMeet1_001: JunkPalaceMeet1_Title
+  JunkPalaceMeet1_004: JunkPalaceMeet1_Narrative_TheButcher  # "{wardenName} stood and wiped her lips …", wardenName Warden_TheButcher
+  JunkPalaceMeet1_003: JunkPalaceMeet1_Narrative_TheBloodsmith  # "{wardenName} stood up from the table … his stained apron."
+  JunkPalaceMeet1_005: JunkPalaceMeet1_Narrative_01
+  JunkPalaceMeet1_006: JunkPalaceMeet1_Narrative_02
+  JunkPalaceMeet1_007: JunkPalaceMeet1_Choice_Decline        # "I kindly declined the offer."
+  JunkPalaceMeet1_008: JunkPalaceMeet1_Choice_OneDollar      # "$1. (to gain 1 Creepy)"
+  JunkPalaceMeet1_010: JunkPalaceMeet1_Choice_TwoDollars
+  JunkPalaceMeet1_012: JunkPalaceMeet1_Choice_ThreeDollars
+  JunkPalaceMeetb_001: JunkPalaceMeetb_Title
+  JunkPalaceMeetb_002: JunkPalaceMeetb_Narrative_01
+  JunkPalaceMeetb_003: JunkPalaceMeetb_Narrative_02          # only while the Creature lives and roams
+  JunkPalaceMeetb_004: JunkPalaceMeetb_Narrative_03
+
+  # JailEvent1b and JailEvent1c: the town under the warden, and what the Asylum's donations bought
+  # (donationOutcome)
+  JailEvent1b_001: JailEvent1b_Title
+  JailEvent1b_002: JailEvent1b_Narrative_01
+  JailEvent1b_003: JailEvent1b_Narrative_02
+  JailEvent1b_004: JailEvent1b_Narrative_03
+  JailEvent1b_005: JailEvent1b_Heading                       # "**New Rules**"
+  JailEvent1b_006: JailEvent1b_Directive_01
+  JailEvent1b_007: JailEvent1b_Directive_02
+  JailEvent1c_001: JailEvent1c_Title_AsylumReceivedMore      # "Merciful Heritage", donationOutcome 1
+  JailEvent1c_002: JailEvent1c_Title_CountReceivedMore       # "A Sacrifice is Required", 2
+  JailEvent1c_005: JailEvent1c_Narrative_AsylumReceivedMore
+  JailEvent1c_006: JailEvent1c_Heading                       # "**{asylumProgram} Rule**"
+  JailEvent1c_007: JailEvent1c_Directive_AsylumReceivedMore  # "When a player with the {asylumProgram} tile visits the Junk Palace, …"
+  JailEvent1c_003: JailEvent1c_Narrative_CountReceivedMore   # "What will I do with this useless addition to my Estate …", only if anyone donated to the Asylum
+  JailEvent1c_004: JailEvent1c_Directive_CountReceivedMore   # "All players return their {asylumProgram} tile to the Scenario box."
+
+  # 2PS4Kill2: the two-player bid for the right to choose who is executed
+  _2PS4Kill2_004: _2PS4Kill2_Directive_01                    # "Players are bidding for the right to choose who is executed. **The player who wins the bid will:**"
+  _2PS4Kill2_005: _2PS4Kill2_Directive_02                    # "**Choose to kill the Butcher or the Blacksmith**."
+
+  # WallEvent1b: the vote on the Memorial Wall
+  WallEvent1b_002: WallEvent1b_Directive
+  WallEvent1b_003: WallEvent1b_Prompt                        # "**Please click on the vote's outcome:**"
+  WallEvent1b_004: WallEvent1b_Choice_Strength               # "We chose Strength."
+  WallEvent1b_005: WallEvent1b_Choice_Acceptance
+
+  # IsolationCaravanResolve, TensionCaravanResolve and TensionSetting
+  IsolationCaravanResolve_001: IsolationCaravanResolve_Title
+  TensionCaravanResolve_001: TensionCaravanResolve_Title
+  TensionSetting_001: TensionSetting_Title
+  TensionSetting_002: TensionSetting_Narrative_01
+  TensionSetting_003: TensionSetting_Narrative_02
+  TensionSetting_004: TensionSetting_Directive_01
+  TensionSetting_005: TensionSetting_Directive_02
+
+  # AsylumSignIn, AsylumComplete and S4Asylum2: visits to the Asylum, and its program (asylumProgram)
+  AsylumSignIn_001: AsylumSignIn_Title
+  AsylumSignIn_002: AsylumSignIn_Narrative
+  AsylumSignIn_003: AsylumSignIn_Prompt                      # "**I gave my name to the receptionist:**", before the player links
+  AsylumComplete_001: AsylumComplete_Title
+  AsylumComplete_002: AsylumComplete_Heading_Lead            # "**Collected Letters - {asylumVisitorName} -** ", before the date passage date1a shows
+  AsylumComplete_003: AsylumComplete_Narrative_01
+  AsylumComplete_004: AsylumComplete_Narrative_02
+  AsylumComplete_005: AsylumComplete_Narrative_03
+  AsylumComplete_006: AsylumComplete_Directive               # "{asylumVisitorName} loses **1VP** _and has wasted everyone's time._"
+  S4Asylum2_001: S4Asylum2_Title
+  S4Asylum2_002: S4Asylum2_Narrative
+  S4Asylum2_005: S4Asylum2_Heading_AsylumLaborUnion          # "**Asylum Labor Union**"
+  S4Asylum2_006: S4Asylum2_Directive_AsylumLaborUnion
+  S4Asylum2_007: S4Asylum2_Heading_KeyToTheAsylum
+  S4Asylum2_008: S4Asylum2_Directive_KeyToTheAsylum
+  S4Asylum2_003: S4Asylum2_Heading_AsylumShare               # "**Asylum Share**", the default
+  S4Asylum2_004: S4Asylum2_Directive_AsylumShare
+  S4Asylum2_009: S4Asylum2_Heading_OptionToDonate            # "**Option to Donate**"
+  S4Asylum2_010: S4Asylum2_Directive_01
+  S4Asylum2_011: S4Asylum2_Directive_02                      # "Once all have chosen, click to accept button."
+
+  # BusinessMeetb: the Count's study
+  BusinessMeetb_001: BusinessMeetb_Title
+  BusinessMeetb_002: BusinessMeetb_Heading_Lead              # "**Journal Entry of {businessmanMeetingPlayerName} -** "
+  BusinessMeetb_003: BusinessMeetb_BusinessmanStudyScene_1   # drawn into _rnd_businessmanStudyScene
+  BusinessMeetb_004: BusinessMeetb_BusinessmanStudyScene_2
+  BusinessMeetb_005: BusinessMeetb_Narrative_01
+  BusinessMeetb_006: BusinessMeetb_Narrative_02
+
+  # PrivateCountCure, LibCountBlessing, S4CountCure and CountCureQuestion: the Count's cure. The two
+  # blessings' own paragraphs differ only by a comma.
+  PrivateCountCure_004: PrivateCountCure_Narrative           # "Ever since, I have felt reinvigorated; … talkative mood, and when I speak, …"
+  LibCountBlessing_001: LibCountBlessing_Narrative           # "… talkative mood and when I speak, …"
+  S4CountCure_001: S4CountCure_Directive_HandDevice          # "**Carefully hand this Storybook device to {businessmanCurePlayerName} …**"
+  S4CountCure_002: S4CountCure_Heading_ACursedCure           # "**A Cursed Cure**"
+  S4CountCure_003: S4CountCure_Heading_Journal_Lead          # "**Journal of {businessmanCurePlayerName} -** ", before the date passage date1a shows
+  S4CountCure_004: S4CountCure_Narrative_01
+  S4CountCure_005: S4CountCure_Narrative_02
+  S4CountCure_006: S4CountCure_Prompt                        # "**Will you offer a cure to the Count for his affliction?**"
+  S4CountCure_007: S4CountCure_Directive_YesResult_Fragment  # " _(You will donate a completed C-Level Occult Experiment.)_", after Choice_Yes_Period
+  S4CountCure_008: S4CountCure_Directive_NoResult_Fragment   # " _(You must choose this option if you do not have …)_", after Choice_No_Period
+  CountCureQuestion_001: CountCureQuestion_Heading           # "**To Remove A Curse**"
+  CountCureQuestion_002: CountCureQuestion_Narrative_01
+  CountCureQuestion_003: CountCureQuestion_Narrative_02
+  CountCureQuestion_004: CountCureQuestion_Narrative_03
+  CountCureQuestion_005: CountCureQuestion_Directive_01
+  CountCureQuestion_006: CountCureQuestion_Directive_02
+
+  # RareCreatureBonus, Expedition2 and Expedition3: the Creature's pages and the hunt for it
+  RareCreatureBonus_001: RareCreatureBonus_Title
+  RareCreatureBonus_002: RareCreatureBonus_Narrative
+  RareCreatureBonus_003: RareCreatureBonus_Directive_01
+  RareCreatureBonus_004: RareCreatureBonus_Directive_02
+  Expedition2_001: Expedition2_Title
+  Expedition2_002: Expedition2_Directive_01
+  Expedition2_003: Expedition2_Directive_02
+  Expedition2_004: Expedition2_Click                         # "Click to resolve the Hunt..."
+  Expedition3_001: Expedition3_Title
+  Expedition3_002: Expedition3_Directive                     # "If the number of Clue symbols … is equal to **{_rnd_expeditionClueThreshold}** or more, …"
+  Expedition3_003: Expedition3_Prompt                        # "**Were you successful in finding the Creature?**"
+
+  # LiberalEventGood, TaxesEventGood, LiberalEvent3 to LiberalEvent3Resa and LiberalReplace: the Liberal
+  # path's events and the Asylum's program, by its field (menagerieField)
+  LiberalEventGood_001: LiberalEventGood_Narrative_01
+  LiberalEventGood_002: LiberalEventGood_Narrative_02
+  LiberalEventGood_003: LiberalEventGood_Narrative_03
+  LiberalEventGood_004: LiberalEventGood_Directive
+  TaxesEventGood_001: TaxesEventGood_Narrative_01
+  TaxesEventGood_002: TaxesEventGood_Narrative_02
+  TaxesEventGood_003: TaxesEventGood_Narrative_03
+  TaxesEventGood_004: TaxesEventGood_Narrative_04
+  TaxesEventGood_005: TaxesEventGood_Directive_01
+  TaxesEventGood_006: TaxesEventGood_Directive_02
+  LiberalEvent3_001: LiberalEvent3_Title
+  LiberalEvent3_002: LiberalEvent3_Narrative_01
+  LiberalEvent3_003: LiberalEvent3_Narrative_02
+  LiberalEvent3_004: LiberalEvent3_Narrative_03
+  LiberalEvent3b_002: LiberalEvent3b_Directive_01            # "Once all players are ready, reveal the amounts bid simultaneously."
+  LiberalEvent3b_003: LiberalEvent3b_Directive_02
+  LiberalEvent3b_004: LiberalEvent3b_Directive_03
+  LiberalEvent3b_005: LiberalEvent3b_Directive_04            # "**Name the Program**."
+  LiberalEvent3b_006: LiberalEvent3b_Directive_05
+  LiberalEvent3Res_001: LiberalEvent3Res_Title
+  LiberalEvent3Res_002: LiberalEvent3Res_Directive_01        # "**Carefully hand this Storybook device to the player who WON the bid.**"
+  LiberalEvent3Res_003: LiberalEvent3Res_Directive_02
+  LiberalEvent3Res_004: LiberalEvent3Res_Prompt              # "**Please choose the Experiment type you would like the program to focus upon:**"
+  LiberalEvent3Res_005: LiberalEvent3Res_Choice_Engineering  # "Engineering."
+  LiberalEvent3Res_007: LiberalEvent3Res_Choice_Chemistry
+  LiberalEvent3Res_009: LiberalEvent3Res_Choice_Biology
+  LiberalEvent3Res_011: LiberalEvent3Res_Choice_Occult
+  LiberalEvent3Resa_001: LiberalEvent3Resa_Prompt            # "Please enter the name of your new rehabilitation program:", above the input
+  LiberalEvent3Resa_002: LiberalEvent3Resa_Heading           # "**Newsprint - {newspaperName} -** _27 February, 1902._"
+  LiberalEvent3Resa_003: LiberalEvent3Resa_Narrative_Opening_Fragment  # "The Asylum has announced a radical change … treatment regimen. "
+  LiberalEvent3Resa_005: LiberalEvent3Resa_Narrative_Engineering_Fragment
+  LiberalEvent3Resa_006: LiberalEvent3Resa_Narrative_Chemistry_Fragment
+  LiberalEvent3Resa_007: LiberalEvent3Resa_Narrative_Biology_Fragment
+  LiberalEvent3Resa_004: LiberalEvent3Resa_Narrative_Occult_Fragment  # the default
+  LiberalEvent3Resa_008: LiberalEvent3Resa_Narrative_CriticsOutspoken  # "While critics of the hospital remain outspoken, …"
+  LiberalEvent3Resa_009: LiberalEvent3Resa_Directive_01      # "You gain **3VP**."
+  LiberalEvent3Resa_010: LiberalEvent3Resa_Directive_RetrieveMenagerie_Fragment  # "Retrieve the **Menagerie** Estate Upgrade"
+  LiberalEvent3Resa_011: LiberalEvent3Resa_Directive_FourOrMorePlayers_Fragment  # "s.", or "." with fewer players
+  LiberalEvent3Resa_012: LiberalEvent3Resa_Directive_02
+  LiberalReplace_001: LiberalReplace_Title
+  LiberalReplace_002: LiberalReplace_Heading                 # "**Letter from {featuredPlayerName} -** _19 May, 1892. Romania._"
+  LiberalReplace_003: LiberalReplace_Narrative_01
+  LiberalReplace_004: LiberalReplace_Narrative_02
+  LiberalReplace_005: LiberalReplace_Narrative_03            # only when the Count received more donations
+  LiberalReplace_006: LiberalReplace_Narrative_04
+  LiberalReplace_007: LiberalReplace_Directive_01
+  LiberalReplace_008: LiberalReplace_Directive_02
+
+  # FOTU-End7, FOTU-End8 and FOTU-End3 to FOTU-End6: endings, in their base files and passages-override/
+  # copies. FOTU-End8's heading names its writer by whether the Count's cure was accepted.
+  FOTU_End7_001: FOTU_End7_Title
+  FOTU_End7_002: FOTU_End7_Heading                           # "**Case File: {winnerName} -** _July, 1926._"
+  FOTU_End7_003: FOTU_End7_Narrative_01
+  FOTU_End7_004: FOTU_End7_Narrative_02
+  FOTU_End7_005: FOTU_End7_Narrative_03
+  FOTU_End7_006: FOTU_End7_Narrative_04
+  FOTU_End8_001: FOTU_End8_Title
+  FOTU_End8_002: FOTU_End8_Heading_Opening_Fragment          # "**Letter from** "
+  FOTU_End8_004: FOTU_End8_Heading_CureAccepted_Fragment     # "**Vlad III Dracula**", businessmanCureAccepted "yes"
+  FOTU_End8_003: FOTU_End8_Heading_CureNotAccepted_Fragment  # "**{winnerName}**"
+  FOTU_End8_005: FOTU_End8_Heading_Closing_Fragment          # " **-** _12 November, 1924._"
+  FOTU_End8_006: FOTU_End8_Narrative_01
+  FOTU_End8_007: FOTU_End8_Narrative_02
+  FOTU_End8_008: FOTU_End8_Narrative_03
+  FOTU_End8_009: FOTU_End8_Narrative_04
+  FOTU_End8_010: FOTU_End8_Narrative_05
+  FOTU_End5_001: FOTU_End5_Title
+  FOTU_End5_002: FOTU_End5_Heading                           # "**Journal Entry - {winnerName} - 16 August, 1929**"
+  FOTU_End5_003: FOTU_End5_Narrative_01
+  FOTU_End5_004: FOTU_End5_Narrative_FamilyCreation_Fragment # "I watch with steady eyes as my family's creation, ", before the winner's Warrior's name
+  FOTU_End5_005: FOTU_End5_Narrative_LiftsSeveredHead_Fragment  # ", with cathartic ambivalence, lifts the severed head of {wardenName} high into the air. …"
+  FOTU_End5_006: FOTU_End5_Narrative_02
+  FOTU_End5_007: FOTU_End5_Narrative_03
+  FOTU_End5_008: FOTU_End5_Narrative_04                      # only when the Creature's request was met
+  FOTU_End5_009: FOTU_End5_Narrative_05
+  FOTU_End6_001: FOTU_End6_Title
+  FOTU_End6_002: FOTU_End6_Heading
+  FOTU_End6_003: FOTU_End6_Narrative_01
+  FOTU_End6_004: FOTU_End6_Narrative_02
+  FOTU_End6_005: FOTU_End6_Narrative_03
+  FOTU_End3_001: FOTU_End3_Title
+  FOTU_End3_002: FOTU_End3_Heading
+  FOTU_End3_003: FOTU_End3_Narrative_01
+  FOTU_End3_004: FOTU_End3_Narrative_02
+  FOTU_End3_005: FOTU_End3_Narrative_03
+  FOTU_End3_006: FOTU_End3_Narrative_04
+  FOTU_End3_007: FOTU_End3_Narrative_05                      # "Yours Always,", before the winner's name
+  FOTU_End4_001: FOTU_End4_Title
+  FOTU_End4_002: FOTU_End4_Heading
+  FOTU_End4_003: FOTU_End4_Narrative_01
+  FOTU_End4_004: FOTU_End4_Narrative_02
+  FOTU_End4_005: FOTU_End4_Narrative_03
+  FOTU_End4_006: FOTU_End4_Narrative_04
+  FOTU_End4_007: FOTU_End4_Narrative_05
+
+  # PaymentOrDeathA and Payment2ThanksA: the Count's men return for player A's debt
+  PaymentOrDeathA_005: PaymentOrDeathA_Narrative             # "They have just announced their intentions. The price has increased! …"
+  PaymentOrDeathA_006: PaymentOrDeathA_Choice_NoRatherDie    # "No, I would rather die. (You must choose this option if you cannot pay. …)", beside Choice_YesWillPayEntireAmount
+  Payment2ThanksA_002: Payment2ThanksA_Heading               # "**Journal Entry - {playerNameA} -** _1911._"
+
+  # EndtotheCount: the Count's farewell letter
+  EndtotheCount_001: EndtotheCount_Title
+  EndtotheCount_002: EndtotheCount_Heading                   # "**A Cryptic Letter -** _Count._"
+  EndtotheCount_003: EndtotheCount_Narrative_01
+  EndtotheCount_004: EndtotheCount_Narrative_02              # "Love and Sincere Thanks,"
+  EndtotheCount_005: EndtotheCount_Narrative_03              # "Vlad III", the signature
+  EndtotheCount_006: EndtotheCount_BusinessmanDepartureEffect_1  # drawn into _rnd_businessmanDepartureEffect
+  EndtotheCount_007: EndtotheCount_BusinessmanDepartureEffect_2
+
+  # PrivateInvestors and PrivatetoJail: the Privatized path. PrivatetoJail's opening sentence names the
+  # Count only when he received more donations (donationOutcome 2).
+  PrivateInvestors_001: PrivateInvestors_Title
+  PrivateInvestors_002: PrivateInvestors_Narrative_01
+  PrivateInvestors_003: PrivateInvestors_Narrative_02
+  PrivateInvestors_004: PrivateInvestors_Directive_01
+  PrivateInvestors_005: PrivateInvestors_Directive_02
+  PrivatetoJail_001: PrivatetoJail_Title
+  PrivatetoJail_002: PrivatetoJail_Narrative_Opening_Fragment  # "I have just returned from a visit to the Asylum, … the {townName} Jail "
+  PrivatetoJail_003: PrivatetoJail_Narrative_CountReceivedMore_Fragment  # "under Count Vlad III Dracula's stewardship"
+  PrivatetoJail_004: PrivatetoJail_Narrative_Closing_Fragment  # ". Hastily built brick structures house hundreds of unfortunate wretches, …"
+  PrivatetoJail_005: PrivatetoJail_Narrative_TestingGround   # "Needless to say, I feel little remorse in utilizing this ghastly place as a continued testing ground. …"
+  PrivatetoJail_006: PrivatetoJail_Directive                 # "Turn to page **8** of the Village Chronicle."
