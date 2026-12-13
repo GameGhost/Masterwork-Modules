@@ -1,0 +1,351 @@
+# Rename batch 15: Fear of the Unknown's passage keys for passages 00001 to 00057 (by passages/ file
+# number), and the scenario's own shared keys that first appear there and whose names mislead
+# (Masterwork-Modules#71). Applied with `ModulePacker rename` (docs/renames.md in the code repo). Word
+# choices follow renames/vocabulary.md.
+#
+# Not renamed here: the deprecated onboarding passages Start2, TITLE_SCREEN and StoryBook, whose keys
+# keep their names (batch 02); Scoring, renamed in batch 02; the authors' notes 4Notes and Extracodes,
+# which suppress the key checks; and Creature3, Liberal2 and LOGO, which have no keys of their own. No
+# passage in the range has a passages-override/ copy. The Score_* keys 4Notes shows first appear in
+# play in the next batch's range (FPFateHub).
+keys:
+  # Shared keys named after a variable take its new name (batch 04): randomname is featuredPlayerName,
+  # tempid letterWriterName, menname menagerieName, mentype menagerieField and asylumup asylumProgram
+  # (batches 08 and 14). A date keeps its digits and goes before who wrote the heading, so the key
+  # doesn't end in digits (batch 04), and "(cont.)" is Continued.
+  Heading_RandomnameJournal_16Sep1850: Heading_Journal_16Sep1850_OfFeaturedPlayer  # "**{featuredPlayerName}'s Journal (cont.) -** _16 September, 1850. Romania._"
+  Heading_LetterFromRandomname_9Feb1892: Heading_Letter_9Feb1892_FromFeaturedPlayer  # "**Letter from** **{featuredPlayerName} -** _9 February, 1892. Romania._"
+  Heading_LetterFromRandomname_25June1901: Heading_Letter_25June1901_FromFeaturedPlayer  # "**Letter from {featuredPlayerName} -** _25 June, 1901._"
+  Heading_LetterFromRandomname_Cont: Heading_LetterFromFeaturedPlayer_Continued       # "**Letter from {featuredPlayerName} -** _(Cont.)_"
+  Heading_LetterFromTempid_Trailing: Heading_LetterFromLetterWriter_Lead              # "**Letter from {letterWriterName} -** ", before the date passage date1a shows
+  Heading_MyDearRandomnameII: Heading_MyDearFeaturedPlayerII                          # "My dear {featuredPlayerName} II,"
+  Heading_MyDearCommaRandomnameII: Heading_MyDearFeaturedPlayerII_Comma               # "My dear, {featuredPlayerName} II,"
+  Heading_Newsprint_13Feb1891: Heading_Newsprint_13Feb1891_FromNewspaper  # "**Newsprint - {newspaperName} -** _13 February, 1891._"
+  Heading_TheMennameProgram: Heading_TheMenagerieNameProgram                          # "**The** **{menagerieName}** **Program**"
+  Reward_MostMentypeExperiments_Menagerie: Reward_MostMenagerieFieldExperiments_Menagerie  # "… the most {menagerieField} Experiments receives the **Menagerie** Upgrade. …"
+  Directive_VisitActivateAsylumupAbility: Directive_VisitActivateAsylumProgramAbility  # "When a player visits this Location, they may activate their {asylumProgram} ability."
+  Directive_EndGeneration_ReturnAsylumupHouseOnHill: Directive_EndGeneration_ReturnAsylumProgramAndHouseOnTheHill  # "… Return any remaining {asylumProgram} tiles to the box. Return the **House on the Hill** …"
+  # Shared keys that end in a number: written out in words (batch 04).
+  Directive_EndGeneration_ReturnStorybookSpace35: Directive_EndGeneration_ReturnStorybookTokenOnSpaceThirtyFive  # "… Return the Storybook token on space 35 to the supply."
+  Heading_StorybookToken_InsanityOf3: Heading_StorybookToken_InsanityOfThree          # "{icon:storybooktoken} **Insanity of 3**"
+  Heading_StorybookToken_ResearchLevel2: Heading_StorybookToken_ResearchLevelTwo      # "{icon:storybooktoken} **Research Level 2**"
+  # Shared keys whose suffix tells nothing apart: the one with no closing punctuation, or nothing
+  # added, has no suffix (batch 09), and a suffix that tells strings apart names what differs (batch 02).
+  Directive_EndGeneration_Bare: Directive_EndGeneration                               # "Remove all player pieces from the board and perform the End of a Generation.", beside _ReturnUnusedStorybookTokens and the rest
+  Click_HereForMessage_NoPunct: Click_HereForMessage                                  # "click here for a message", beside Click_HereForMessage_Period
+  Click_HereForConsequences_NoPunct: Click_HereForConsequences                        # "click here for the consequences"
+  Heading_StorybookToken_TheHuntIsOn_NoSpace: Heading_StorybookToken_TheHuntIsOn      # "{icon:storybooktoken}**The Hunt is On**", the only one
+  Click_HereBare: Click_Here_Capitalized                                              # ? "Click here", beside Click_Here_Plain "click here"
+  Reward_SecondMostExperiments_HasVariant: Reward_SecondMostExperiments_WhoHas        # ? "The player who has the second-most Experiments will also receive this Upgrade."
+  Reward_SecondMostExperiments_WithVariant: Reward_SecondMostExperiments_With         # ? "The player with the second-most Experiments will also receive this Upgrade."
+  Directive_IfFragment: Directive_If_Fragment                                         # "If ", before a number of bricks
+
+  # FearoftheUnknownStart: the scenario's opening letter
+  FearoftheUnknownStart_001: FearoftheUnknownStart_Title
+  FearoftheUnknownStart_002: FearoftheUnknownStart_Subtitle
+  FearoftheUnknownStart_003: FearoftheUnknownStart_Heading           # "**Letter from** **{featuredPlayerName} -** _14 July, 1831._"
+  FearoftheUnknownStart_004: FearoftheUnknownStart_Narrative_01
+  FearoftheUnknownStart_005: FearoftheUnknownStart_Narrative_02
+  FearoftheUnknownStart_006: FearoftheUnknownStart_Narrative_03
+  FearoftheUnknownStart_007: FearoftheUnknownStart_Narrative_04
+  FearoftheUnknownStart_008: FearoftheUnknownStart_Narrative_05
+
+  # Mania, Mania2, Mania3: the Witch Hunt hub, Generation I
+  Mania_004: Mania_Directive_01
+  Mania_005: Mania_Directive_02
+  Mania_014: Mania_Click_ResearchLevelTwo                  # "Click here.", on the Research Level 2 card
+  Mania_025: Mania_Directive_EarlyYearsEnded               # "The Early Years of the First Generation has ended. …", in the end-of-round popup
+  Mania2_003: Mania2_Directive_MiddleYearsEnded            # "The Middle Years of the First Generation has ended. …"
+  Mania3_002: Mania3_Directive_TurnToPageTwo               # when the Butcher was killed
+  Mania3_003: Mania3_Directive_TurnToPageThree             # when the Blacksmith was killed
+  Mania3_004: Mania3_Heading_Paranoia                      # "**PARANOIA - Town Hall**"
+  Mania3_005: Mania3_Directive_Paranoia
+  Mania3_006: Mania3_Click_Creepy                          # "click here…", on the Creepy card
+  Mania3_007: Mania3_Button                                # "Click here at the End of the Generation to continue...", a popup's trigger label
+  Mania3_008: Mania3_Directive_LateYearsEnded              # "The Late Years of the First Generation has ended."
+
+  # S4Kill1: the witch burning
+  S4Kill1_001: S4Kill1_Title
+  S4Kill1_002: S4Kill1_Heading                             # "**{featuredPlayerName}'s Journal -** _16 September, 1850. Romania._"
+  S4Kill1_003: S4Kill1_Narrative_01
+  S4Kill1_004: S4Kill1_Narrative_02
+  S4Kill1_005: S4Kill1_Narrative_03
+  S4Kill1_006: S4Kill1_Narrative_04
+  S4Kill1_007: S4Kill1_Narrative_05
+
+  # S4Blacksmith and S4Butcher: the townsperson burned
+  S4Blacksmith_001: S4Blacksmith_Title
+  S4Blacksmith_003: S4Blacksmith_Narrative_01
+  S4Blacksmith_004: S4Blacksmith_Narrative_02
+  S4Blacksmith_007: S4Blacksmith_Directive                 # "Each player who voted **NAY** … **gains 1** {icon:gears_icon}."
+  S4Butcher_001: S4Butcher_Title
+  S4Butcher_002: S4Butcher_Narrative_01
+  S4Butcher_004: S4Butcher_Narrative_02
+  S4Butcher_005: S4Butcher_Directive                       # "Each player who voted **YAY** … **gains 1** {icon:animal_icon}."
+
+  # S4Witch1: Generation I ends, by the townsperson burned; the letter's paragraphs are one run
+  S4Witch1_001: S4Witch1_Title_ButcherKilled               # "Flames of Hysteria"
+  S4Witch1_002: S4Witch1_Title_BlacksmithKilled            # "Paranoia Fades"
+  S4Witch1_003: S4Witch1_Heading_BlacksmithKilled          # "**Collected Letters -** _Stoker, Victoria - February 1863._", beside the shared January heading
+  S4Witch1_005: S4Witch1_Narrative_01                      # in both branches
+  S4Witch1_010: S4Witch1_Narrative_02
+  S4Witch1_006: S4Witch1_Narrative_03
+  S4Witch1_011: S4Witch1_Click_ButcherKilled               # "Unfortunately, the town became further incensed …", to ForeignIntro
+  S4Witch1_007: S4Witch1_Click_BlacksmithKilled            # "It is a curious thing to observe.", to CreatureIntro
+
+  # S4Witch2: Generation I ends, by whether the mob overtook a player (mobOvertookPlayer)
+  S4Witch2_001: S4Witch2_Title_NoPlayerOvertaken           # "More Secrets to Quell"
+  S4Witch2_002: S4Witch2_Title_PlayerOvertaken             # "A Return to Civility"
+  S4Witch2_003: S4Witch2_Heading_PlayerOvertaken           # "**Collected Letters -** _Stoker, Victoria - February, 1863._"
+  S4Witch2_007: S4Witch2_Narrative_01
+  S4Witch2_008: S4Witch2_Narrative_02
+  S4Witch2_009: S4Witch2_Narrative_03
+  S4Witch2_004: S4Witch2_Narrative_04
+  S4Witch2_005: S4Witch2_Narrative_05
+  S4Witch2_010: S4Witch2_Click_NoPlayerOvertaken           # "I fear their suspicions have increased. …", to ForeignIntro
+  S4Witch2_006: S4Witch2_Click_PlayerOvertaken             # "There is no need to rush home, …", to CreatureIntro
+
+  # Foreign, Foreign2, Foreign3: the Blame it on the Foreigners hub, Generation II
+  Foreign_002: Foreign_Directive_01
+  Foreign_003: Foreign_Directive_02                        # "For {playerCountText} players, you will only need **1 Key to the City** Upgrade.", 2 or 3 players
+  Foreign_008: Foreign_Directive_WitchingHour              # "The **{firstHexedLocation}** has been hexed …"
+  Foreign_013: Foreign_Directive_RumorMill_ChurchHexed     # "With the Church placed under a hex, …"
+  Foreign_012: Foreign_Directive_RumorMill_SeeHexedLocation  # "This will allow you to see which Location a player chose to Hex this round."
+  Foreign_019: Foreign_Heading_BankAndLibrary              # "{icon:storybooktoken} **Bank & Library**"
+  Foreign_020: Foreign_Directive_BankAndLibrary_Fragment   # "… two new makeshift buildings, for an explanation of each, "
+  Foreign2_001: Foreign2_Directive_WitchingHour            # "The **{secondHexedLocation}** has been hexed …"
+  Foreign2_002: Foreign2_Directive_RumorMill_SeeHexedLocation  # " This will allow you to see what location a player chose to hex this round."
+  Foreign2_003: Foreign2_Directive_SecondMostBricks        # Reward_SecondMostBricks with "upgrade" in lower case
+  Foreign2_004: Foreign2_Button                            # "Click here at the end of the second round for a special event.", a popup's trigger label
+  Foreign3_001: Foreign3_Directive_WitchingHour            # "The location in town with the{icon:s2_witchhextoken}token cannot be visited …"
+
+  # Creature: The Creature Re-emerges hub, Generation II; the setup page depends on the townsperson burned
+  Creature_003: Creature_Directive_TurnToPageFour          # when the Butcher was killed
+  Creature_002: Creature_Directive_TurnToPageFive          # otherwise
+  Creature_004: Creature_Directive_PlaceSuspicionMarker_Lead  # " Retrieve the **Puppy** and **Bride** … Place the Suspicion Marker on space "
+  Creature_006: Creature_Directive_CreaturesRequests
+  Creature_007: Creature_Directive_CompletesMonsterExperiment_Fragment  # Directive_CompletesMonsterExperiment_Fragment, worded "However, if …"
+  Creature_012: Creature_Heading_Asylum                    # "**The Asylum**"
+  Creature_013: Creature_Narrative_Asylum
+
+  # ForeignIntro and CreatureIntro: Generation II's opening letters
+  ForeignIntro_001: ForeignIntro_Title
+  ForeignIntro_003: ForeignIntro_Heading                   # "**Letter from** **{featuredPlayerName} -** _April, 1863. Romania._"
+  ForeignIntro_004: ForeignIntro_Narrative_01
+  ForeignIntro_005: ForeignIntro_Narrative_02
+  ForeignIntro_006: ForeignIntro_Narrative_03
+  ForeignIntro_007: ForeignIntro_Narrative_04
+  ForeignIntro_008: ForeignIntro_Narrative_05
+  CreatureIntro_001: CreatureIntro_Title
+  CreatureIntro_002: CreatureIntro_Heading                 # "**Letter from** **{featuredPlayerName} -** _2 March 1863. Romania._"
+  CreatureIntro_003: CreatureIntro_Narrative_01
+  CreatureIntro_004: CreatureIntro_Narrative_02
+  CreatureIntro_005: CreatureIntro_Narrative_03
+  CreatureIntro_006: CreatureIntro_Narrative_04
+  CreatureIntro_007: CreatureIntro_Narrative_05
+  CreatureIntro_008: CreatureIntro_Narrative_06
+  CreatureIntro_013: CreatureIntro_DemandedExperiment_1    # "Puppy", drawn into did1, which S4Creature1 asks about
+  CreatureIntro_014: CreatureIntro_DemandedExperiment_2    # "Bride"
+  CreatureIntro_015: CreatureIntro_DemandedExperiment_3    # "Puppy and Bride"
+
+  # S4Foreign1: the town builds a Memorial Wall or a proper Memorial, by the bricks collected
+  S4Foreign1_001: S4Foreign1_Title
+  S4Foreign1_006: S4Foreign1_Narrative
+  S4Foreign1_007: S4Foreign1_Heading                       # "**Bricks**"
+  S4Foreign1_008: S4Foreign1_Directive_CountBricks
+  S4Foreign1_010: S4Foreign1_Directive_WallHeight_Fragment          # "**{wallHeight}**", after Directive_If_Fragment
+  S4Foreign1_011: S4Foreign1_Directive_BuildMemorialWall_Fragment   # " or more bricks in total have been collected, "
+  S4Foreign1_012: S4Foreign1_Choice_BuildMemorialWall      # "click here to build the Memorial Wall.", to IsolationIntro
+  S4Foreign1_013: S4Foreign1_Directive_BuildProperMemorial_Fragment # "Otherwise, "
+  S4Foreign1_014: S4Foreign1_Choice_BuildProperMemorial    # "click here to build a proper Memorial.", to TensionIntro
+
+  # S4Jail2 and S4Jail1: Generation II ends; each branch's letter is one run
+  S4Jail2_001: S4Jail2_Title
+  S4Jail2_008: S4Jail2_Narrative_01                        # when the donations privatized the Asylum
+  S4Jail2_009: S4Jail2_Narrative_02
+  S4Jail2_005: S4Jail2_Narrative_03                        # otherwise, when they expanded it
+  S4Jail2_006: S4Jail2_Narrative_04
+  S4Jail1_001: S4Jail1_Title
+  S4Jail1_003: S4Jail1_Narrative_01                        # creatureRequestOutcome 2
+  S4Jail1_004: S4Jail1_Narrative_02
+  S4Jail1_005: S4Jail1_Narrative_03                        # creatureRequestOutcome 1
+  S4Jail1_006: S4Jail1_Narrative_04
+  S4Jail1_007: S4Jail1_Narrative_05
+
+  # IsolationIntro and TensionIntro: Generation III's opening letters, after the Memorial Wall or the Memorial
+  IsolationIntro_001: IsolationIntro_Title
+  IsolationIntro_003: IsolationIntro_Heading               # "**Letter from** **{featuredPlayerName} -** _30 March, 1892. Romania._"
+  IsolationIntro_004: IsolationIntro_Narrative_01
+  IsolationIntro_005: IsolationIntro_Narrative_02
+  IsolationIntro_006: IsolationIntro_Narrative_03
+  IsolationIntro_007: IsolationIntro_Narrative_04
+  IsolationIntro_008: IsolationIntro_Narrative_05
+  TensionIntro_001: TensionIntro_Title
+  TensionIntro_002: TensionIntro_Heading                   # "**Journal of** **{featuredPlayerName} -** _April 1892._"
+  TensionIntro_003: TensionIntro_Narrative_01
+  TensionIntro_004: TensionIntro_Narrative_02
+  TensionIntro_005: TensionIntro_Narrative_03
+  TensionIntro_006: TensionIntro_Narrative_04
+  TensionIntro_007: TensionIntro_Narrative_05
+
+  # Isolation, Isolation2, Isolation3: the Walled City hub, Generation III
+  Isolation_002: Isolation_Directive_Setup                 # "Turn to page **14** of the Village Chronicle. Place the Suspicion Marker …"
+  Isolation_003: Isolation_Heading_RisingPrices
+  Isolation_004: Isolation_Directive_RisingPrices
+  Isolation2_004: Isolation2_Heading_Experiment            # "**The Experiment**"
+  Isolation2_005: Isolation2_Directive_Experiment_Opening_Fragment      # "Anytime a player completes "
+  Isolation2_007: Isolation2_Directive_Experiment_Biology_Fragment      # "**a Biology**", smugglingExperimentField "bio"
+  Isolation2_008: Isolation2_Directive_Experiment_Chemistry_Fragment    # "**a Chemistry**"
+  Isolation2_006: Isolation2_Directive_Experiment_Engineering_Fragment  # "**an Engineering**", the default
+  Isolation2_009: Isolation2_Directive_Experiment_Closing_Fragment      # " **Experiment**, that player gains a Collaboration token …"
+  Isolation2_010: Isolation2_Directive_ThreeOrMorePlayers  # "_Only 1 token can be collected per player._"
+  Isolation2_011: Isolation2_Directive_TwoPlayers          # "The player who gains the most **Collaboration** tokens … **4VP.**"
+  Isolation3_001: Isolation3_Directive                     # "Turn to page **{isolationChroniclePage}** of the Village Chronicle."
+
+  # Tension and Tension2: the Tensions Increase hub, Generation III
+  Tension_001: Tension_Title
+  Tension_002: Tension_Directive_01                        # "Turn to page **19** of the Village Chronicle. "
+  Tension_003: Tension_Directive_02                        # "Return all bricks to the box. ", when the wall was built
+  Tension_004: Tension_Directive_03
+  Tension_006: Tension_Directive_SpecialRule               # under Heading_SpecialRule
+  Tension_007: Tension_Heading_SpecialEventResolution      # "{icon:storybooktoken}**Special Event - Resolution**"
+  Tension_008: Tension_Directive_SpecialEventResolution_Fragment
+  Tension_009: Tension_Click_SpecialEventResolution        # "click here to resolve the Special Event."
+  Tension2_006: Tension2_Directive_TurnToPageTwentyOne     # when the tension turned bad
+  Tension2_003: Tension2_Directive_TurnToPageTwenty        # otherwise
+  Tension2_004: Tension2_Heading_Crossroads                # "{icon:storybooktoken}**A Crossroads**"
+
+  # S4Asylum and S4Creature1
+  S4Asylum_002: S4Asylum_Narrative_01
+  S4Asylum_003: S4Asylum_Narrative_02
+  S4Asylum_004: S4Asylum_Directive                         # "Retrieve the **{asylumProgram}** Estate Upgrades from the Scenario box."
+  S4Creature1_001: S4Creature1_Title
+  S4Creature1_002: S4Creature1_Narrative
+  S4Creature1_003: S4Creature1_Prompt                      # "**Did we create the {did1} that the creature requested?**"
+  S4Creature1_004: S4Creature1_Directive_ExperimentCreated_Fragment     # "If we **created the {did1}** as requested, ", to S4GoodCreature
+  S4Creature1_005: S4Creature1_Directive_ExperimentNotCreated_Fragment  # "If we did **NOT**, ", to S4CompareTotals
+
+  # PrivatizedIntro and LiberalIntro: Generation III's opening letters, after the Asylum's fate
+  PrivatizedIntro_001: PrivatizedIntro_Title
+  PrivatizedIntro_LetterHeading: PrivatizedIntro_Heading   # "**Letter from** **{featuredPlayerName} -** _9 August, 1892. Romania._" (overrides)
+  PrivatizedIntro_003: PrivatizedIntro_Narrative_01
+  PrivatizedIntro_004: PrivatizedIntro_Narrative_02
+  PrivatizedIntro_005: PrivatizedIntro_Narrative_03
+  PrivatizedIntro_006: PrivatizedIntro_Narrative_04
+  PrivatizedIntro_007: PrivatizedIntro_Narrative_05
+  PrivatizedIntro_011: PrivatizedIntro_JunkPalacePenalty_1  # "Lose 5VP", drawn into junkPalacePenalty
+  PrivatizedIntro_012: PrivatizedIntro_JunkPalacePenalty_2  # "Discard a Vanity Estate Upgrade from your Estate if possible."
+  LiberalIntro_002: LiberalIntro_Narrative_01
+  LiberalIntro_003: LiberalIntro_Narrative_02
+  LiberalIntro_004: LiberalIntro_Narrative_03
+  LiberalIntro_005: LiberalIntro_Narrative_04
+  LiberalIntro_006: LiberalIntro_Narrative_05
+
+  # Privatized, Privatized2, Privatized3: the Private Investors hub, Generation III
+  Privatized_002: Privatized_Directive_PlaceHuntTokens     # "Shuffle them and randomly place one token on each Location …"
+  Privatized_003: Privatized_Heading_InvestmentInTown
+  Privatized_004: Privatized_Directive_InvestmentInTown
+  Privatized_005: Privatized_Heading_Jail
+  Privatized_006: Privatized_Directive_Jail
+  Privatized_009: Privatized_Directive_ExpeditionKillCreature_Fragment  # Directive_ExpeditionKillCreature_Fragment without the space after "**5VP.**"
+  Privatized2_001: Privatized2_Directive_Setup             # "Remove the **Suspicion Marker** from the {icon:creepy_icon} Track. Return all **Hunt tokens** …"
+  Privatized2_013: Privatized2_Directive_BloodInBattledome_Fragment  # "… players will create a warrior … For a detailed explanation of the final battle, "
+  Privatized3_001: Privatized3_Directive_BloodInBattledome_Fragment  # "… each player will create a Warrior …"
+  Privatized3_002: Privatized3_Button                      # "Click here at the End of the Generation to enter the Battledome...", a popup's trigger label
+
+  # Liberal and Liberal3: the Acceptance hub, Generation III; the setup page depends on the Creature's request
+  Liberal_001: Liberal_Directive_TurnToPageTen             # creatureRequestOutcome 2
+  Liberal_002: Liberal_Directive_TurnToPageEleven          # creatureRequestOutcome 1
+  Liberal_003: Liberal_Directive_PlaceHuntTokens           # "Shuffle them and randomly place one token onto each Location …"
+  Liberal3_001: Liberal3_Heading_RehabilitationToken       # "**RehabilitationToken**", Heading_RehabilitationToken without its space
+  Liberal3_002: Liberal3_Directive_ExpeditionKillCreature_Fragment  # Directive_ExpeditionKillCreature_Fragment, worded slightly differently
+  Liberal3_003: Liberal3_Button                            # "Click here at the end of the round to commence the expedition.", a popup's trigger label
+
+  # S4GoodCreature and S4BadCreature: the Creature's request met or not
+  S4GoodCreature_001: S4GoodCreature_Title
+  S4GoodCreature_002: S4GoodCreature_Narrative_01
+  S4GoodCreature_003: S4GoodCreature_Narrative_02
+  S4BadCreature_001: S4BadCreature_Title
+  S4BadCreature_002: S4BadCreature_Narrative_01
+  S4BadCreature_003: S4BadCreature_Narrative_02
+  S4BadCreature_004: S4BadCreature_Narrative_03
+  S4BadCreature_005: S4BadCreature_Narrative_04
+  S4BadCreature_006: S4BadCreature_Directive_01
+  S4BadCreature_007: S4BadCreature_Directive_02
+
+  # S4Smug: the smuggler's offer
+  S4Smug_001: S4Smug_Title
+  S4Smug_002: S4Smug_Narrative_01
+  S4Smug_003: S4Smug_Narrative_02
+  S4Smug_004: S4Smug_Heading                               # "**Accepting the Offer**"
+  S4Smug_005: S4Smug_Directive_01
+  S4Smug_006: S4Smug_Directive_02                          # "Turn to page **15** in the Village Chronicle.", in the popup
+
+  # S4Con1, S4Con2, S4Con3: the smuggling charges
+  S4Con1_001: S4Con1_Title
+  S4Con1_003: S4Con1_Narrative_01
+  S4Con1_004: S4Con1_Narrative_02
+  S4Con1_005: S4Con1_Directive                             # "**Gain 2 {icon:creepy_icon}.**"
+  S4Con2_001: S4Con2_Title
+  S4Con2_002: S4Con2_Narrative
+  S4Con2_004: S4Con2_Prompt                                # "You may pay **${_rnd_trialBribeCost}** to guarantee the success of your case, OR accept the outcome …"
+  S4Con2_005: S4Con2_Choice_PayBribe                       # "Pay the $ to the supply and click here."
+  S4Con2_006: S4Con2_Choice_AcceptOutcome                  # "Accept the Outcome."
+  S4Con3_001: S4Con3_Title
+  S4Con3_002: S4Con3_Narrative_01
+  S4Con3_003: S4Con3_Narrative_02
+  S4Con3_004: S4Con3_Directive_GainOneCreepy               # "Gain 1 {icon:creepy_icon} for being weird.", beside Directive_NothingHappens
+
+  # ThistenseBad and ThisTenseGood: the tension's end
+  ThistenseBad_001: ThistenseBad_Title
+  ThistenseBad_002: ThistenseBad_Heading                   # "**Journal of {featuredPlayerName} -** _25 June, 1901._"
+  ThistenseBad_003: ThistenseBad_Narrative_01
+  ThistenseBad_004: ThistenseBad_Narrative_02
+  ThistenseBad_005: ThistenseBad_Directive
+  ThisTenseGood_003: ThisTenseGood_Narrative_01
+  ThisTenseGood_004: ThisTenseGood_Narrative_02
+  ThisTenseGood_005: ThisTenseGood_Narrative_03
+  ThisTenseGood_007: ThisTenseGood_Directive
+
+  # S4IsoBrick: the memorial's philanthropist
+  S4IsoBrick_001: S4IsoBrick_Title
+  S4IsoBrick_002: S4IsoBrick_Narrative
+  S4IsoBrick_003: S4IsoBrick_Directive_01
+  S4IsoBrick_004: S4IsoBrick_Directive_02                  # 4 or more players
+  S4IsoBrick_005: S4IsoBrick_Directive_03                  # "_Note: Do not discard the brick tokens until instructed._"
+
+  # CreatureDemands
+  CreatureDemands_001: CreatureDemands_Title
+  CreatureDemands_003: CreatureDemands_Narrative_01
+  CreatureDemands_004: CreatureDemands_Narrative_02
+  CreatureDemands_005: CreatureDemands_Narrative_03
+  CreatureDemands_006: CreatureDemands_Narrative_04
+
+  # Expedition1, ExpYes, ExpNo: the hunt for the Creature
+  Expedition1_003: Expedition1_Heading_ExpeditionOne       # "Expedition 1:", rounds 16 and 19
+  Expedition1_004: Expedition1_Heading_ExpeditionTwo       # "Expedition 2:", round 20
+  Expedition1_002: Expedition1_Heading_ExpeditionThree     # "Expedition 3:", the default
+  Expedition1_005: Expedition1_ExpeditionHardship_1        # drawn into _rnd_expeditionHardship
+  Expedition1_006: Expedition1_ExpeditionHardship_2
+  Expedition1_007: Expedition1_ExpeditionHardship_3
+  Expedition1_008: Expedition1_Narrative                   # " {_rnd_expeditionHardship} However, from the clues …"
+  ExpYes_001: ExpYes_Title
+  ExpYes_002: ExpYes_Heading                               # "**Journal of** _name illegible_"
+  ExpYes_003: ExpYes_Narrative_01
+  ExpYes_004: ExpYes_Narrative_02
+  ExpYes_005: ExpYes_Narrative_03
+  ExpYes_006: ExpYes_Directive_01
+  ExpYes_007: ExpYes_Directive_02
+  ExpNo_001: ExpNo_Title
+  ExpNo_002: ExpNo_Heading                                 # "**Journal of** _name illegible_ **-** _(cont.)_"
+  ExpNo_003: ExpNo_Narrative_01
+  ExpNo_004: ExpNo_Narrative_02
+  ExpNo_007: ExpNo_Directive_01                            # "Collect and return all Hunt tokens …", round 16
+  ExpNo_005: ExpNo_Directive_02                            # otherwise: collect the Hunt tokens …
+  ExpNo_006: ExpNo_Directive_03                            # … and place them again
+
+  # LiberalEvent
+  LiberalEvent_001: LiberalEvent_Title
+  LiberalEvent_002: LiberalEvent_Narrative_01
+  LiberalEvent_003: LiberalEvent_Narrative_02
+  LiberalEvent_004: LiberalEvent_Narrative_03
