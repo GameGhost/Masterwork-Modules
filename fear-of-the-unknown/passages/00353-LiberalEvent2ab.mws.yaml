@@ -35,7 +35,7 @@ nodes:
     expr: '"yes"'
   # ../.source/FearoftheUnknown_Eng_v15.cs:35625
   - type: 'conditional'
-    if: 'creature == 2'
+    if: 'creatureRequestOutcome == 2'
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:35627
     - type: 'goto'
@@ -43,7 +43,7 @@ nodes:
     else:
     # ../.source/FearoftheUnknown_Eng_v15.cs:35631
     - type: 'switch'
-      on: 'lib'
+      on: 'liberalEventChoice'
       cases:
       - match: 'taxes'
         nodes:
@@ -70,7 +70,7 @@ nodes:
     expr: '"no"'
   # ../.source/FearoftheUnknown_Eng_v15.cs:35646
   - type: 'conditional'
-    if: 'creature == 2'
+    if: 'creatureRequestOutcome == 2'
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:35648
     - type: 'goto'
@@ -78,12 +78,12 @@ nodes:
     else:
     # ../.source/FearoftheUnknown_Eng_v15.cs:35652
     - type: 'conditional'
-      if: 'LiberalEvent2abnextpsg == "" || LiberalEvent2abnextpsg == 0'
+      if: 'LiberalEvent2ab_next == "" || LiberalEvent2ab_next == 0'
       then:
       # ../.source/FearoftheUnknown_Eng_v15.cs:35654
       - type: 'assign'
-        var: 'LiberalEvent2abnextpsg'
+        var: 'LiberalEvent2ab_next'
         expr: '["LiberalEventA", "LiberalEventB"].shuffled("LiberalEvent2ab_0")[0]'
     # ../.source/FearoftheUnknown_Eng_v15.cs:35656
     - type: 'goto'
-      target: '${LiberalEvent2abnextpsg}'
+      target: '${LiberalEvent2ab_next}'

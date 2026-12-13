@@ -8,11 +8,11 @@ layout: 'narration'
 nodes:
 # ../.source/FearoftheUnknown_Eng_v15.cs:11834
 - type: 'assign'
-  var: 'isooff'
+  var: 'isolationSetupShown'
   expr: '1'
 # ../.source/FearoftheUnknown_Eng_v15.cs:11838
 - type: 'text'
-  # The source showed {tempid} here, left over from an earlier passage: the player picks their
+  # The source showed {letterWriterName} here, left over from an earlier passage: the player picks their
   # name only further down.
   value: 'restext://SmugConsequence_LetterHeading'
 # ../.source/FearoftheUnknown_Eng_v15.cs:11844
@@ -20,7 +20,7 @@ nodes:
   target: 'date1a' # ./00207-date1a.mws.yaml
 # ../.source/FearoftheUnknown_Eng_v15.cs:11849
 - type: 'let'
-  var: '_rnd_SmugConsequence_0'
+  var: '_rnd_smugglingConfession'
   # ../en-US.restext:1013 | SmugConsequence_002 | "This fortified district o..."
   # ../en-US.restext:1014 | SmugConsequence_003 | "What is this place? It is..."
   # ../en-US.restext:1015 | SmugConsequence_004 | "I ask you to disregard th..."
@@ -30,9 +30,9 @@ nodes:
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:11849
 - type: 'text'
-  value: '{_rnd_SmugConsequence_0}'
+  value: '{_rnd_smugglingConfession}'
   lets:
-  - '_rnd_SmugConsequence_0'
+  - '_rnd_smugglingConfession'
 # ../.source/FearoftheUnknown_Eng_v15.cs:11850
 - type: 'break'
   style: 'paragraph'
@@ -46,24 +46,24 @@ nodes:
 # ../.source/FearoftheUnknown_Eng_v15.cs:11859
 - type: 'link'
   label: '{playerNameA}'
-  target: '${SmugConsequencenextpsg}'
+  target: '${SmugConsequence_next}'
   snapshot: true
   onclick:
   # ../.source/FearoftheUnknown_Eng_v15.cs:11893
   - type: 'assign'
-    var: 'tempid'
+    var: 'letterWriterName'
     expr: 'playerNameA'
   # ../.source/FearoftheUnknown_Eng_v15.cs:11894
   - type: 'assign'
-    var: 'smugA'
-    expr: 'smugA + 1'
+    var: 'smugglingConfessionCountA'
+    expr: 'smugglingConfessionCountA + 1'
   # ../.source/FearoftheUnknown_Eng_v15.cs:11895
   - type: 'conditional'
-    if: 'SmugConsequencenextpsg == "" || SmugConsequencenextpsg == 0'
+    if: 'SmugConsequence_next == "" || SmugConsequence_next == 0'
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:11897
     - type: 'assign'
-      var: 'SmugConsequencenextpsg'
+      var: 'SmugConsequence_next'
       expr: '["S4Con1", "S4Con2", "S4Con3"].shuffled("SmugConsequence_1")[0]'
 # ../.source/FearoftheUnknown_Eng_v15.cs:11860
 - type: 'break'
@@ -71,24 +71,24 @@ nodes:
 # ../.source/FearoftheUnknown_Eng_v15.cs:11863
 - type: 'link'
   label: '{playerNameB}'
-  target: '${SmugConsequencenextpsg}'
+  target: '${SmugConsequence_next}'
   snapshot: true
   onclick:
   # ../.source/FearoftheUnknown_Eng_v15.cs:11905
   - type: 'assign'
-    var: 'tempid'
+    var: 'letterWriterName'
     expr: 'playerNameB'
   # ../.source/FearoftheUnknown_Eng_v15.cs:11906
   - type: 'assign'
-    var: 'smugB'
-    expr: 'smugB + 1'
+    var: 'smugglingConfessionCountB'
+    expr: 'smugglingConfessionCountB + 1'
   # ../.source/FearoftheUnknown_Eng_v15.cs:11907
   - type: 'conditional'
-    if: 'SmugConsequencenextpsg == "" || SmugConsequencenextpsg == 0'
+    if: 'SmugConsequence_next == "" || SmugConsequence_next == 0'
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:11909
     - type: 'assign'
-      var: 'SmugConsequencenextpsg'
+      var: 'SmugConsequence_next'
       expr: '["S4Con1", "S4Con2", "S4Con3"].shuffled("SmugConsequence_2")[0]'
 # ../.source/FearoftheUnknown_Eng_v15.cs:11864
 - type: 'break'
@@ -100,20 +100,20 @@ nodes:
   # ../.source/FearoftheUnknown_Eng_v15.cs:11869
   - type: 'link'
     label: '{playerNameC}'
-    target: '${_rnd_SmugConsequence_0}'
+    target: '${_rnd_smugglingConfession}'
     snapshot: true
     onclick:
     # ../.source/FearoftheUnknown_Eng_v15.cs:11918
     - type: 'assign'
-      var: 'tempid'
+      var: 'letterWriterName'
       expr: 'playerNameC'
     # ../.source/FearoftheUnknown_Eng_v15.cs:11919
     - type: 'assign'
-      var: 'smugC'
-      expr: 'smugC + 1'
+      var: 'smugglingConfessionCountC'
+      expr: 'smugglingConfessionCountC + 1'
     # ../.source/FearoftheUnknown_Eng_v15.cs:11920
     - type: 'let'
-      var: '_rnd_SmugConsequence_0'
+      var: '_rnd_smugglingConfession'
       expr: '["S4Con1", "S4Con2", "S4Con3"].shuffled("SmugConsequence_3")[0]'
 # ../.source/FearoftheUnknown_Eng_v15.cs:11871
 - type: 'break'
@@ -125,24 +125,24 @@ nodes:
   # ../.source/FearoftheUnknown_Eng_v15.cs:11876
   - type: 'link'
     label: '{playerNameD}'
-    target: '${SmugConsequencenextpsg}'
+    target: '${SmugConsequence_next}'
     snapshot: true
     onclick:
     # ../.source/FearoftheUnknown_Eng_v15.cs:11926
     - type: 'assign'
-      var: 'tempid'
+      var: 'letterWriterName'
       expr: 'playerNameD'
     # ../.source/FearoftheUnknown_Eng_v15.cs:11927
     - type: 'assign'
-      var: 'smugD'
-      expr: 'smugD + 1'
+      var: 'smugglingConfessionCountD'
+      expr: 'smugglingConfessionCountD + 1'
     # ../.source/FearoftheUnknown_Eng_v15.cs:11928
     - type: 'conditional'
-      if: 'SmugConsequencenextpsg == "" || SmugConsequencenextpsg == 0'
+      if: 'SmugConsequence_next == "" || SmugConsequence_next == 0'
       then:
       # ../.source/FearoftheUnknown_Eng_v15.cs:11930
       - type: 'assign'
-        var: 'SmugConsequencenextpsg'
+        var: 'SmugConsequence_next'
         expr: '["S4Con1", "S4Con2", "S4Con3"].shuffled("SmugConsequence_4")[0]'
 # ../.source/FearoftheUnknown_Eng_v15.cs:11878
 - type: 'break'
@@ -154,22 +154,22 @@ nodes:
   # ../.source/FearoftheUnknown_Eng_v15.cs:11883
   - type: 'link'
     label: '{playerNameE}'
-    target: '${SmugConsequencenextpsg}'
+    target: '${SmugConsequence_next}'
     snapshot: true
     onclick:
     # ../.source/FearoftheUnknown_Eng_v15.cs:11939
     - type: 'assign'
-      var: 'tempid'
+      var: 'letterWriterName'
       expr: 'playerNameE'
     # ../.source/FearoftheUnknown_Eng_v15.cs:11940
     - type: 'assign'
-      var: 'smugE'
-      expr: 'smugE + 1'
+      var: 'smugglingConfessionCountE'
+      expr: 'smugglingConfessionCountE + 1'
     # ../.source/FearoftheUnknown_Eng_v15.cs:11941
     - type: 'conditional'
-      if: 'SmugConsequencenextpsg == "" || SmugConsequencenextpsg == 0'
+      if: 'SmugConsequence_next == "" || SmugConsequence_next == 0'
       then:
       # ../.source/FearoftheUnknown_Eng_v15.cs:11943
       - type: 'assign'
-        var: 'SmugConsequencenextpsg'
+        var: 'SmugConsequence_next'
         expr: '["S4Con1", "S4Con2", "S4Con3"].shuffled("SmugConsequence_5")[0]'

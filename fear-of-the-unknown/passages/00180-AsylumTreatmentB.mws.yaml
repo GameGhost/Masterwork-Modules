@@ -2,7 +2,7 @@
 ---
 format: 'mws/0.6'
 passage_id: 'AsylumTreatmentB'
-# ../en-US.restext:187 | "Patient {question}"
+# ../en-US.restext:187 | "Patient {patientName}"
 title: 'restext://Heading_PatientQuestion'
 # ../en-US.restext:1540 | "Entry Report"
 subtitle: 'restext://AsylumTreatmentB_002'
@@ -10,11 +10,11 @@ layout: 'narration'
 nodes:
 # ../.source/FearoftheUnknown_Eng_v15.cs:20909
 - type: 'let'
-  var: '_rnd_AsylumTreatmentB_0'
+  var: '_rnd_patientCaseNumber'
   expr: 'rand_between(151, 3000, "AsylumTreatmentB_0")'
 # ../.source/FearoftheUnknown_Eng_v15.cs:20911
 - type: 'let'
-  var: '_rnd_AsylumTreatmentB_1'
+  var: '_rnd_patientCaseLetter'
   # ../en-US.restext:232 | Letter_A | "A"
   # ../en-US.restext:233 | Letter_B | "B"
   # ../en-US.restext:234 | Letter_C | "C"
@@ -25,15 +25,15 @@ nodes:
   # ../en-US.restext:1542 | "**Case Number: {_rnd_Asyl..."
   value: 'restext://AsylumTreatmentB_004'
   lets:
-  - '_rnd_AsylumTreatmentB_0'
-  - '_rnd_AsylumTreatmentB_1'
+  - '_rnd_patientCaseNumber'
+  - '_rnd_patientCaseLetter'
 # ../.source/FearoftheUnknown_Eng_v15.cs:20921
 - type: 'assign'
-  var: 'asylumcount'
-  expr: 'asylumcount + 1'
+  var: 'asylumDonationTotal'
+  expr: 'asylumDonationTotal + 1'
 # ../.source/FearoftheUnknown_Eng_v15.cs:20923
 - type: 'let'
-  var: '_rnd_AsylumTreatmentB_2'
+  var: '_rnd_patientDiagnosis'
   # ../en-US.restext:1543 | AsylumTreatmentB_005 | "Subject shows mild psycho..."
   # ../en-US.restext:1544 | AsylumTreatmentB_006 | "Subject exhibits compulsi..."
   # ../en-US.restext:1545 | AsylumTreatmentB_007 | "Subject is obsessed with ..."
@@ -41,7 +41,7 @@ nodes:
   expr: '["restext://AsylumTreatmentB_005", "restext://AsylumTreatmentB_006", "restext://AsylumTreatmentB_007", "restext://AsylumTreatmentB_008"].shuffled("AsylumTreatmentB_2")[0]'
 # ../.source/FearoftheUnknown_Eng_v15.cs:20926
 - type: 'let'
-  var: '_rnd_AsylumTreatmentB_3'
+  var: '_rnd_patientIncident'
   # ../en-US.restext:1547 | AsylumTreatmentB_009 | "Mild sedatives administer..."
   # ../en-US.restext:1548 | AsylumTreatmentB_010 | "Speaks obsessively about ..."
   # ../en-US.restext:1549 | AsylumTreatmentB_011 | "Lashed out physically aga..."
@@ -52,14 +52,14 @@ nodes:
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:20923
 - type: 'text'
-  # ../en-US.restext:1551 | "{_rnd_AsylumTreatmentB_2}..."
+  # ../en-US.restext:1551 | "{_rnd_patientDiagnosis}..."
   value: 'restext://AsylumTreatmentB_013'
   lets:
-  - '_rnd_AsylumTreatmentB_2'
-  - '_rnd_AsylumTreatmentB_3'
+  - '_rnd_patientDiagnosis'
+  - '_rnd_patientIncident'
 # ../.source/FearoftheUnknown_Eng_v15.cs:20933
 - type: 'let'
-  var: '_rnd_AsylumTreatmentB_4'
+  var: '_rnd_patientComplaint'
   # ../en-US.restext:1552 | AsylumTreatmentB_014 | "Repeated complaints about..."
   # ../en-US.restext:1553 | AsylumTreatmentB_015 | "Demands to be transferred..."
   # ../en-US.restext:1554 | AsylumTreatmentB_016 | "Idle threats to crush 'th..."
@@ -69,12 +69,12 @@ nodes:
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:20933
 - type: 'text'
-  value: '{_rnd_AsylumTreatmentB_4}'
+  value: '{_rnd_patientComplaint}'
   lets:
-  - '_rnd_AsylumTreatmentB_4'
+  - '_rnd_patientComplaint'
 # ../.source/FearoftheUnknown_Eng_v15.cs:20936
 - type: 'let'
-  var: '_rnd_AsylumTreatmentB_5'
+  var: '_rnd_patientEvaluation'
   # ../en-US.restext:1555 | AsylumTreatmentB_017 | "Initial evaluation inconc..."
   # ../en-US.restext:1556 | AsylumTreatmentB_018 | "Subdued and set to physic..."
   # ../en-US.restext:1557 | AsylumTreatmentB_019 | "Assessment remains ongoin..."
@@ -84,9 +84,9 @@ nodes:
 - type: 'break'
 # ../.source/FearoftheUnknown_Eng_v15.cs:20936
 - type: 'text'
-  value: '{_rnd_AsylumTreatmentB_5}'
+  value: '{_rnd_patientEvaluation}'
   lets:
-  - '_rnd_AsylumTreatmentB_5'
+  - '_rnd_patientEvaluation'
 # ../.source/FearoftheUnknown_Eng_v15.cs:20940
 - type: 'break'
   style: 'paragraph'
@@ -96,7 +96,7 @@ nodes:
   value: 'restext://AsylumTreatmentB_021'
 # ../.source/FearoftheUnknown_Eng_v15.cs:20943
 - type: 'conditional'
-  if: 'curecount == "yes"'
+  if: 'businessmanCureAccepted == "yes"'
   then:
   # ../.source/FearoftheUnknown_Eng_v15.cs:20945
   - type: 'text'

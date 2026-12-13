@@ -8,14 +8,14 @@ layout: 'narration'
 nodes:
 # ../.source/FearoftheUnknown_Eng_v15.cs:23805
 - type: 'text'
-  # ../en-US.restext:1824 | "**Journal of {tempid} -** "
+  # ../en-US.restext:1824 | "**Journal of {letterWriterName} -** "
   value: 'restext://IsoIdentification_002'
 # ../.source/FearoftheUnknown_Eng_v15.cs:23809
 - type: 'include_passage'
   target: 'date1a' # ./00207-date1a.mws.yaml
 # ../.source/FearoftheUnknown_Eng_v15.cs:23813
 - type: 'let'
-  var: '_rnd_IsoIdentification_0'
+  var: '_rnd_townHallImpression'
   # ../en-US.restext:1825 | IsoIdentification_003 | "Shoddy. Regrettable. The ..."
   # ../en-US.restext:1826 | IsoIdentification_004 | "I received no cordial gre..."
   expr: '["restext://IsoIdentification_003", "restext://IsoIdentification_004"].shuffled("IsoIdentification_0")[0]'
@@ -24,12 +24,12 @@ nodes:
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:23813
 - type: 'text'
-  value: '{_rnd_IsoIdentification_0}'
+  value: '{_rnd_townHallImpression}'
   lets:
-  - '_rnd_IsoIdentification_0'
+  - '_rnd_townHallImpression'
 # ../.source/FearoftheUnknown_Eng_v15.cs:23818
 - type: 'let'
-  var: '_rnd_IsoIdentification_1'
+  var: '_rnd_identificationTreatment'
   # ../en-US.restext:1827 | IsoIdentification_005 | "Like a mangy hound, I was..."
   # ../en-US.restext:1828 | IsoIdentification_006 | "The interrogation was len..."
   expr: '["restext://IsoIdentification_005", "restext://IsoIdentification_006"].shuffled("IsoIdentification_1")[0]'
@@ -38,9 +38,9 @@ nodes:
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:23818
 - type: 'text'
-  value: '{_rnd_IsoIdentification_1}'
+  value: '{_rnd_identificationTreatment}'
   lets:
-  - '_rnd_IsoIdentification_1'
+  - '_rnd_identificationTreatment'
 # ../.source/FearoftheUnknown_Eng_v15.cs:23822
 - type: 'break'
   style: 'paragraph'
@@ -59,47 +59,47 @@ nodes:
   onclick:
   # ../.source/FearoftheUnknown_Eng_v15.cs:23837
   - type: 'assign'
-    var: 'id'
-    expr: 'id + 1'
+    var: 'identifiedPlayerCount'
+    expr: 'identifiedPlayerCount + 1'
   # ../.source/FearoftheUnknown_Eng_v15.cs:23838
   - type: 'conditional'
-    if: 'tempid == playerNameA'
+    if: 'letterWriterName == playerNameA'
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:23840
     - type: 'assign'
-      var: 'idA'
+      var: 'identifiedA'
       expr: '"yes"'
   # ../.source/FearoftheUnknown_Eng_v15.cs:23842
   - type: 'conditional'
-    if: 'tempid == playerNameB'
+    if: 'letterWriterName == playerNameB'
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:23844
     - type: 'assign'
-      var: 'idB'
+      var: 'identifiedB'
       expr: '"yes"'
   # ../.source/FearoftheUnknown_Eng_v15.cs:23846
   - type: 'conditional'
-    if: 'tempid == playerNameC'
+    if: 'letterWriterName == playerNameC'
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:23848
     - type: 'assign'
-      var: 'idC'
+      var: 'identifiedC'
       expr: '"yes"'
   # ../.source/FearoftheUnknown_Eng_v15.cs:23850
   - type: 'conditional'
-    if: 'tempid == playerNameD'
+    if: 'letterWriterName == playerNameD'
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:23852
     - type: 'assign'
-      var: 'idD'
+      var: 'identifiedD'
       expr: '"yes"'
   # ../.source/FearoftheUnknown_Eng_v15.cs:23854
   - type: 'conditional'
-    if: 'tempid == playerNameE'
+    if: 'letterWriterName == playerNameE'
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:23856
     - type: 'assign'
-      var: 'idE'
+      var: 'identifiedE'
       expr: '"yes"'
   # ../.source/FearoftheUnknown_Eng_v15.cs:23858
   - type: 'switch'

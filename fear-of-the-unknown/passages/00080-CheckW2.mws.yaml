@@ -8,7 +8,7 @@ layout: 'narration'
 nodes:
 # ../.source/FearoftheUnknown_Eng_v15.cs:10792
 - type: 'let'
-  var: '_rnd_CheckW2_0'
+  var: '_rnd_secondReportMonth'
   # ../en-US.restext:12 | Calendar_January | "January"
   # ../en-US.restext:11 | Calendar_February | "February"
   # ../en-US.restext:15 | Calendar_March | "March"
@@ -24,46 +24,46 @@ nodes:
   expr: '["restext://Calendar_January", "restext://Calendar_February", "restext://Calendar_March", "restext://Calendar_April", "restext://Calendar_May", "restext://Calendar_June", "restext://Calendar_July", "restext://Calendar_August", "restext://Calendar_September", "restext://Calendar_October", "restext://Calendar_November", "restext://Calendar_December"].shuffled("CheckW2_0")[0]'
 # ../.source/FearoftheUnknown_Eng_v15.cs:10794
 - type: 'let'
-  var: '_rnd_CheckW2_1'
+  var: '_rnd_secondReportDay'
   expr: 'rand_between(1, 29, "CheckW2_1")'
 # ../.source/FearoftheUnknown_Eng_v15.cs:10786
 - type: 'text'
-  # ../en-US.restext:920 | "**Newsprint - {newspaper}..."
+  # ../en-US.restext:920 | "**Newsprint - {newspaperName}..."
   value: 'restext://CheckW2_001'
   lets:
-  - '_rnd_CheckW2_0'
-  - '_rnd_CheckW2_1'
+  - '_rnd_secondReportMonth'
+  - '_rnd_secondReportDay'
 # ../.source/FearoftheUnknown_Eng_v15.cs:10796
 - type: 'conditional'
   if: 'round == 4'
   then:
   # ../.source/FearoftheUnknown_Eng_v15.cs:10798
   - type: 'let'
-    var: '_rnd_CheckW2_2'
+    var: '_rnd_secondReportYearEarly'
     expr: 'rand_between(863, 871, "CheckW2_2")'
   # ../.source/FearoftheUnknown_Eng_v15.cs:10798
   - type: 'text'
-    # ../en-US.restext:922 | "_{_rnd_CheckW2_2}_"
+    # ../en-US.restext:922 | "_{_rnd_secondReportYearEarly}_"
     value: 'restext://CheckW2_003'
     lets:
-    - '_rnd_CheckW2_2'
+    - '_rnd_secondReportYearEarly'
   else:
   # ../.source/FearoftheUnknown_Eng_v15.cs:10803
   - type: 'let'
-    var: '_rnd_CheckW2_3'
+    var: '_rnd_secondReportYearLate'
     expr: 'rand_between(872, 880, "CheckW2_3")'
   # ../.source/FearoftheUnknown_Eng_v15.cs:10803
   - type: 'text'
-    # ../en-US.restext:921 | "_{_rnd_CheckW2_3}_"
+    # ../en-US.restext:921 | "_{_rnd_secondReportYearLate}_"
     value: 'restext://CheckW2_002'
     lets:
-    - '_rnd_CheckW2_3'
+    - '_rnd_secondReportYearLate'
 # ../.source/FearoftheUnknown_Eng_v15.cs:10805
 - type: 'text'
   value: '_._'
 # ../.source/FearoftheUnknown_Eng_v15.cs:10811
 - type: 'let'
-  var: '_rnd_CheckW2_4'
+  var: '_rnd_collapsedPasserby'
   # ../en-US.restext:923 | CheckW2_004 | "gentleman"
   # ../en-US.restext:924 | CheckW2_005 | "gentlewoman"
   expr: '["restext://CheckW2_004", "restext://CheckW2_005"].shuffled("CheckW2_4")[0]'
@@ -75,7 +75,7 @@ nodes:
   # ../en-US.restext:925 | "Yesterday morning, a {_rn..."
   value: 'restext://CheckW2_006'
   lets:
-  - '_rnd_CheckW2_4'
+  - '_rnd_collapsedPasserby'
 # ../.source/FearoftheUnknown_Eng_v15.cs:10818
 - type: 'break'
   style: 'paragraph'
@@ -101,7 +101,7 @@ nodes:
   onclick:
   # ../.source/FearoftheUnknown_Eng_v15.cs:10865
   - type: 'assign'
-    var: 'rum'
+    var: 'investigatedSuspect'
     expr: '1'
 # ../.source/FearoftheUnknown_Eng_v15.cs:10832
 - type: 'break'
@@ -113,7 +113,7 @@ nodes:
   onclick:
   # ../.source/FearoftheUnknown_Eng_v15.cs:10872
   - type: 'assign'
-    var: 'rum'
+    var: 'investigatedSuspect'
     expr: '2'
 # ../.source/FearoftheUnknown_Eng_v15.cs:10835
 - type: 'break'
@@ -129,7 +129,7 @@ nodes:
     onclick:
     # ../.source/FearoftheUnknown_Eng_v15.cs:10879
     - type: 'assign'
-      var: 'rum'
+      var: 'investigatedSuspect'
       expr: '3'
   # ../.source/FearoftheUnknown_Eng_v15.cs:10840
   - type: 'break'
@@ -145,7 +145,7 @@ nodes:
     onclick:
     # ../.source/FearoftheUnknown_Eng_v15.cs:10886
     - type: 'assign'
-      var: 'rum'
+      var: 'investigatedSuspect'
       expr: '4'
   # ../.source/FearoftheUnknown_Eng_v15.cs:10846
   - type: 'break'
@@ -161,7 +161,7 @@ nodes:
     onclick:
     # ../.source/FearoftheUnknown_Eng_v15.cs:10893
     - type: 'assign'
-      var: 'rum'
+      var: 'investigatedSuspect'
       expr: '5'
   # ../.source/FearoftheUnknown_Eng_v15.cs:10852
   - type: 'break'
@@ -171,11 +171,11 @@ nodes:
   then:
   # ../.source/FearoftheUnknown_Eng_v15.cs:10857
   - type: 'link'
-    label: '{wsuspect}'
+    label: '{apprenticeSuspect}'
     target: 'CheckWitches2' # ./00078-CheckWitches2.mws.yaml
     snapshot: true
     onclick:
     # ../.source/FearoftheUnknown_Eng_v15.cs:10899
     - type: 'assign'
-      var: 'rum'
+      var: 'investigatedSuspect'
       expr: '6'

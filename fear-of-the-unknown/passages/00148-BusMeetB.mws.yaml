@@ -29,11 +29,11 @@ nodes:
     style: 'paragraph'
   # ../.source/FearoftheUnknown_Eng_v15.cs:17875
   - type: 'text'
-    # ../en-US.restext:162 | "**Journal Entry of {busm}..."
+    # ../en-US.restext:162 | "**Journal Entry of {businessmanMeetingPlayerName}..."
     value: 'restext://Heading_JournalEntryOfBusm_Cont'
   # ../.source/FearoftheUnknown_Eng_v15.cs:17886
   - type: 'let'
-    var: '_rnd_BusMeetB_0'
+    var: '_rnd_businessmanMannerB'
     # ../en-US.restext:243 | Narrative_FineHairsOnPalm | "I could distinctly see fi..."
     # ../en-US.restext:250 | Narrative_LeanedForwardCoarseWhisper | "He leaned forward, speaki..."
     expr: '["restext://Narrative_FineHairsOnPalm", "restext://Narrative_LeanedForwardCoarseWhisper"].shuffled("BusMeetB_0")[0]'
@@ -42,16 +42,16 @@ nodes:
     style: 'paragraph'
   # ../.source/FearoftheUnknown_Eng_v15.cs:17886
   - type: 'text'
-    # ../en-US.restext:1409 | "{_rnd_BusMeetB_0} \"Donat..."
+    # ../en-US.restext:1409 | "{_rnd_businessmanMannerB} \"Donat..."
     value: 'restext://BusMeetB_001'
     lets:
-    - '_rnd_BusMeetB_0'
+    - '_rnd_businessmanMannerB'
   # ../.source/FearoftheUnknown_Eng_v15.cs:17901
   - type: 'break'
     style: 'paragraph'
   # ../.source/FearoftheUnknown_Eng_v15.cs:17903
   - type: 'conditional'
-    if: 'busvp == 1'
+    if: 'businessmanBargained == 1'
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:17905
     - type: 'text'
@@ -69,7 +69,7 @@ nodes:
     style: 'paragraph'
   # ../.source/FearoftheUnknown_Eng_v15.cs:17924
   - type: 'conditional'
-    if: 'bnc < 2'
+    if: 'ballAndChainSoldCount < 2'
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:17928
     - type: 'text'
@@ -80,7 +80,7 @@ nodes:
       style: 'paragraph'
   # ../.source/FearoftheUnknown_Eng_v15.cs:17939
   - type: 'conditional'
-    if: '!bhome'
+    if: '!houseOnTheHillOwnerName'
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:17943
     - type: 'text'
@@ -105,7 +105,7 @@ nodes:
     style: 'paragraph'
   # ../.source/FearoftheUnknown_Eng_v15.cs:17965
   - type: 'conditional'
-    if: '!bhome'
+    if: '!houseOnTheHillOwnerName'
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:17968
     - type: 'link'
@@ -116,18 +116,18 @@ nodes:
       onclick:
       # ../.source/FearoftheUnknown_Eng_v15.cs:17832
       - type: 'assign'
-        var: 'Bcont'
-        expr: 'Bcont + 3'
+        var: 'businessmanDebtB'
+        expr: 'businessmanDebtB + 3'
       # ../.source/FearoftheUnknown_Eng_v15.cs:17833
       - type: 'assign'
-        var: 'bhome'
+        var: 'houseOnTheHillOwnerName'
         expr: 'playerNameB'
     # ../.source/FearoftheUnknown_Eng_v15.cs:17969
     - type: 'break'
       style: 'paragraph'
   # ../.source/FearoftheUnknown_Eng_v15.cs:17972
   - type: 'conditional'
-    if: 'bnc < 2'
+    if: 'ballAndChainSoldCount < 2'
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:17975
     - type: 'link'
@@ -138,16 +138,16 @@ nodes:
       onclick:
       # ../.source/FearoftheUnknown_Eng_v15.cs:17840
       - type: 'assign'
-        var: 'Bcont'
-        expr: 'Bcont + 2'
+        var: 'businessmanDebtB'
+        expr: 'businessmanDebtB + 2'
       # ../.source/FearoftheUnknown_Eng_v15.cs:17841
       - type: 'assign'
-        var: 'btemp'
+        var: 'ballAndChainBought'
         expr: '1'
       # ../.source/FearoftheUnknown_Eng_v15.cs:17842
       - type: 'assign'
-        var: 'bnc'
-        expr: 'bnc + 1'
+        var: 'ballAndChainSoldCount'
+        expr: 'ballAndChainSoldCount + 1'
     # ../.source/FearoftheUnknown_Eng_v15.cs:17976
     - type: 'break'
       style: 'paragraph'
@@ -160,14 +160,14 @@ nodes:
     onclick:
     # ../.source/FearoftheUnknown_Eng_v15.cs:17849
     - type: 'assign'
-      var: 'Bcont'
-      expr: 'Bcont + 1'
+      var: 'businessmanDebtB'
+      expr: 'businessmanDebtB + 1'
   # ../.source/FearoftheUnknown_Eng_v15.cs:17981
   - type: 'break'
     style: 'paragraph'
   # ../.source/FearoftheUnknown_Eng_v15.cs:17983
   - type: 'switch'
-    on: 'busvp'
+    on: 'businessmanBargained'
     cases:
     - match: 0
       nodes:
@@ -175,16 +175,16 @@ nodes:
       - type: 'link'
         # ../en-US.restext:25 | "I'm not convinced."
         label: 'restext://Choice_NotConvinced'
-        target: '${BusMeetBnextpsg}'
+        target: '${BusMeetB_next}'
         snapshot: true
         onclick:
         # ../.source/FearoftheUnknown_Eng_v15.cs:17856
         - type: 'conditional'
-          if: 'BusMeetBnextpsg == "" || BusMeetBnextpsg == 0'
+          if: 'BusMeetB_next == "" || BusMeetB_next == 0'
           then:
           # ../.source/FearoftheUnknown_Eng_v15.cs:17858
           - type: 'assign'
-            var: 'BusMeetBnextpsg'
+            var: 'BusMeetB_next'
             expr: '["BusBargain", "BusNo"].shuffled("BusMeetB_1")[0]'
       # ../.source/FearoftheUnknown_Eng_v15.cs:17987
       - type: 'text'

@@ -12,7 +12,7 @@ layout: 'hub_early'
 nodes:
 # ../.source/FearoftheUnknown_Eng_v15.cs:2665
 - type: 'assign'
-  var: 'mog'
+  var: 'blameVoteStarted'
   expr: '0'
 # ../.source/FearoftheUnknown_Eng_v15.cs:2666
 - type: 'assign'
@@ -20,7 +20,7 @@ nodes:
   expr: '4'
 # ../.source/FearoftheUnknown_Eng_v15.cs:2668
 - type: 'conditional'
-  if: '!forpg'
+  if: '!blameForeignersSetupShown'
   then:
   # ../.source/FearoftheUnknown_Eng_v15.cs:2672
   - type: 'popup'
@@ -53,11 +53,11 @@ nodes:
       value: 'restext://Directive_PlaceSuspicionMarker_Lead'
     # ../.source/FearoftheUnknown_Eng_v15.cs:2704
     - type: 'conditional'
-      if: '!Foreign'
+      if: '!blameForeignersStarted'
       then:
       # ../.source/FearoftheUnknown_Eng_v15.cs:2706
       - type: 'assign'
-        var: 'Foreign'
+        var: 'blameForeignersStarted'
         expr: '1'
       # ../.source/FearoftheUnknown_Eng_v15.cs:2707
       - type: 'switch'
@@ -97,7 +97,7 @@ nodes:
   content:
   # ../.source/FearoftheUnknown_Eng_v15.cs:2741
   - type: 'text'
-    # ../en-US.restext:468 | "The **{witch1}** has been..."
+    # ../en-US.restext:468 | "The **{firstHexedLocation}** has been..."
     value: 'restext://Foreign_008'
 # ../.source/FearoftheUnknown_Eng_v15.cs:2749
 - type: 'break'
@@ -105,7 +105,7 @@ nodes:
 # ../.source/FearoftheUnknown_Eng_v15.cs:2751
 - type: 'conditional'
   # ../en-US.restext:327 | "Church"
-  if: 'witch1 == "restext://Title_Church"'
+  if: 'firstHexedLocation == "restext://Location_Church"'
   then:
   # ../.source/FearoftheUnknown_Eng_v15.cs:2755
   - type: 'section'
@@ -220,7 +220,7 @@ nodes:
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:2891
 - type: 'conditional'
-  if: 'revresolve == 0'
+  if: 'revengePlotResolved == 0'
   then:
   # ../.source/FearoftheUnknown_Eng_v15.cs:2895
   - type: 'section'
@@ -234,7 +234,7 @@ nodes:
       value: 'restext://Directive_IfPlayerReaches35VP_Fragment'
     # ../.source/FearoftheUnknown_Eng_v15.cs:2907
     - type: 'conditional'
-      if: 'revplot == "fortune"'
+      if: 'revengePlot == "fortune"'
       then:
       - type: 'link'
         # ../en-US.restext:39 | "click here..."

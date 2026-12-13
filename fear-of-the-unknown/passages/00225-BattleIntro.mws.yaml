@@ -25,8 +25,8 @@ nodes:
   value: 'restext://BattleIntro_003'
 # ../.source/FearoftheUnknown_Eng_v15.cs:25964
 - type: 'let'
-  var: '_rpl_BattleIntro_0'
-  expr: 'warriorA.replace("_1", "")'
+  var: '_rpl_introWarriorNameA'
+  expr: 'warriorNameA.replace("_1", "")'
 # ../.source/FearoftheUnknown_Eng_v15.cs:25960
 - type: 'break'
 # ../.source/FearoftheUnknown_Eng_v15.cs:25961
@@ -34,11 +34,11 @@ nodes:
   # ../en-US.restext:1951 | "{playerNameA}'s {_rpl_BattleInt..."
   value: 'restext://BattleIntro_004'
   lets:
-  - '_rpl_BattleIntro_0'
+  - '_rpl_introWarriorNameA'
 # ../.source/FearoftheUnknown_Eng_v15.cs:25971
 - type: 'let'
-  var: '_rpl_BattleIntro_1'
-  expr: 'warriorB.replace("_2", "")'
+  var: '_rpl_introWarriorNameB'
+  expr: 'warriorNameB.replace("_2", "")'
 # ../.source/FearoftheUnknown_Eng_v15.cs:25967
 - type: 'break'
 # ../.source/FearoftheUnknown_Eng_v15.cs:25968
@@ -46,7 +46,7 @@ nodes:
   # ../en-US.restext:1952 | "{playerNameB}'s {_rpl_BattleInt..."
   value: 'restext://BattleIntro_005'
   lets:
-  - '_rpl_BattleIntro_1'
+  - '_rpl_introWarriorNameB'
 # ../.source/FearoftheUnknown_Eng_v15.cs:25974
 - type: 'break'
 # ../.source/FearoftheUnknown_Eng_v15.cs:25975
@@ -55,14 +55,14 @@ nodes:
   then:
   # ../.source/FearoftheUnknown_Eng_v15.cs:25980
   - type: 'let'
-    var: '_rpl_BattleIntro_2'
-    expr: 'warriorC.replace("_3", "")'
+    var: '_rpl_introWarriorNameC'
+    expr: 'warriorNameC.replace("_3", "")'
   # ../.source/FearoftheUnknown_Eng_v15.cs:25977
   - type: 'text'
     # ../en-US.restext:1953 | "{playerNameC}'s {_rpl_BattleInt..."
     value: 'restext://BattleIntro_006'
     lets:
-    - '_rpl_BattleIntro_2'
+    - '_rpl_introWarriorNameC'
   # ../.source/FearoftheUnknown_Eng_v15.cs:25983
   - type: 'break'
 # ../.source/FearoftheUnknown_Eng_v15.cs:25985
@@ -71,14 +71,14 @@ nodes:
   then:
   # ../.source/FearoftheUnknown_Eng_v15.cs:25990
   - type: 'let'
-    var: '_rpl_BattleIntro_3'
-    expr: 'warriorD.replace("_4", "")'
+    var: '_rpl_introWarriorNameD'
+    expr: 'warriorNameD.replace("_4", "")'
   # ../.source/FearoftheUnknown_Eng_v15.cs:25987
   - type: 'text'
     # ../en-US.restext:1954 | "{playerNameD}'s {_rpl_BattleInt..."
     value: 'restext://BattleIntro_007'
     lets:
-    - '_rpl_BattleIntro_3'
+    - '_rpl_introWarriorNameD'
   # ../.source/FearoftheUnknown_Eng_v15.cs:25993
   - type: 'break'
 # ../.source/FearoftheUnknown_Eng_v15.cs:25995
@@ -87,14 +87,14 @@ nodes:
   then:
   # ../.source/FearoftheUnknown_Eng_v15.cs:26000
   - type: 'let'
-    var: '_rpl_BattleIntro_4'
-    expr: 'warriorE.replace("_5", "")'
+    var: '_rpl_introWarriorNameE'
+    expr: 'warriorNameE.replace("_5", "")'
   # ../.source/FearoftheUnknown_Eng_v15.cs:25997
   - type: 'text'
     # ../en-US.restext:1955 | "{playerNameE}'s {_rpl_BattleInt..."
     value: 'restext://BattleIntro_008'
     lets:
-    - '_rpl_BattleIntro_4'
+    - '_rpl_introWarriorNameE'
   # ../.source/FearoftheUnknown_Eng_v15.cs:26003
   - type: 'break'
 # ../.source/FearoftheUnknown_Eng_v15.cs:26005
@@ -114,15 +114,15 @@ nodes:
   snapshot: true
 # ../.source/FearoftheUnknown_Eng_v15.cs:26011
 - type: 'assign'
-  var: 'battlecount'
-  expr: 'battlecount - 1'
+  var: 'battleWarriorLimit'
+  expr: 'battleWarriorLimit - 1'
 # ../.source/FearoftheUnknown_Eng_v15.cs:26012
 - type: 'conditional'
   if: 'playerCount <= 3'
   then:
   # ../.source/FearoftheUnknown_Eng_v15.cs:26014
   - type: 'conditional'
-    if: 'creepcount >= 2'
+    if: 'creepyRewardClaimCount >= 2'
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:26016
     - type: 'assign'
@@ -139,7 +139,7 @@ nodes:
   then:
   # ../.source/FearoftheUnknown_Eng_v15.cs:26025
   - type: 'conditional'
-    if: 'creepcount >= 3'
+    if: 'creepyRewardClaimCount >= 3'
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:26027
     - type: 'assign'

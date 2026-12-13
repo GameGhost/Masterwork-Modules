@@ -9,7 +9,7 @@ layout: 'narration'
 nodes:
 # ../.source/FearoftheUnknown_Eng_v15.cs:14744
 - type: 'conditional'
-  if: 'revresolve == 0'
+  if: 'revengePlotResolved == 0'
   then:
   # ../.source/FearoftheUnknown_Eng_v15.cs:14746
   - type: 'text'
@@ -17,7 +17,7 @@ nodes:
     value: 'restext://Directive_IfPlayerReaches35VP_Fragment'
   # ../.source/FearoftheUnknown_Eng_v15.cs:14748
   - type: 'conditional'
-    if: 'revplot == "fortune"'
+    if: 'revengePlot == "fortune"'
     then:
     - type: 'link'
       # ../en-US.restext:1261 | "CLICK HERE."
@@ -70,12 +70,12 @@ nodes:
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:14774
 - type: 'conditional'
-  if: 'mobbed == "yes"'
+  if: 'mobOvertookPlayer == "yes"'
   then:
   # ../.source/FearoftheUnknown_Eng_v15.cs:14776
   - type: 'assign'
-    var: 'tensebad'
-    expr: 'tensebad + 1'
+    var: 'tensionBadOutcomeCount'
+    expr: 'tensionBadOutcomeCount + 1'
   # ../.source/FearoftheUnknown_Eng_v15.cs:14777
   - type: 'text'
     # ../en-US.restext:1268 | " The town still talks abo..."
@@ -83,8 +83,8 @@ nodes:
   else:
   # ../.source/FearoftheUnknown_Eng_v15.cs:14785
   - type: 'assign'
-    var: 'tensegood'
-    expr: 'tensegood + 1'
+    var: 'tensionGoodOutcomeCount'
+    expr: 'tensionGoodOutcomeCount + 1'
   # ../.source/FearoftheUnknown_Eng_v15.cs:14786
   - type: 'text'
     # ../en-US.restext:1267 | " The town remembers the d..."

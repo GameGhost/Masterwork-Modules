@@ -8,7 +8,7 @@ layout: 'narration'
 nodes:
 # ../.source/FearoftheUnknown_Eng_v15.cs:18799
 - type: 'text'
-  # ../en-US.restext:162 | "**Journal Entry of {busm}..."
+  # ../en-US.restext:162 | "**Journal Entry of {businessmanMeetingPlayerName}..."
   value: 'restext://Heading_JournalEntryOfBusm_Cont'
 # ../.source/FearoftheUnknown_Eng_v15.cs:18808
 - type: 'break'
@@ -26,7 +26,7 @@ nodes:
   value: 'restext://BusThanks_003'
 # ../.source/FearoftheUnknown_Eng_v15.cs:18815
 - type: 'conditional'
-  if: 'curecount == "no"'
+  if: 'businessmanCureAccepted == "no"'
   then:
   # ../.source/FearoftheUnknown_Eng_v15.cs:18817
   - type: 'text'
@@ -53,7 +53,7 @@ nodes:
     value: 'restext://BusThanks_005'
 # ../.source/FearoftheUnknown_Eng_v15.cs:18832
 - type: 'assign'
-  var: 'crpg'
+  var: 'creatureSetupShown'
   expr: '1'
 # ../.source/FearoftheUnknown_Eng_v15.cs:18831
 - type: 'break'
@@ -61,14 +61,14 @@ nodes:
 # ../.source/FearoftheUnknown_Eng_v15.cs:18834
 - type: 'conditional'
   conditions:
-  - if: 'btemp == 1'
+  - if: 'ballAndChainBought == 1'
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:18838
     - type: 'popup'
       layout: 'setup'
       # ../en-US.restext:29 | "Click to continue..."
       label: 'restext://Click_ToContinue'
-      target: '${curecount == "" || curecount == 0 ? "CountCureQuestion" : round == 8 ? "Creature2" : "Creature3"}' # ./00253-CountCureQuestion.mws.yaml, ./00158-Creature2.mws.yaml, ./00045-Creature3.mws.yaml
+      target: '${businessmanCureAccepted == "" || businessmanCureAccepted == 0 ? "CountCureQuestion" : round == 8 ? "Creature2" : "Creature3"}' # ./00253-CountCureQuestion.mws.yaml, ./00158-Creature2.mws.yaml, ./00045-Creature3.mws.yaml
       # ../en-US.restext:371 | "Close"
       okay: 'restext://UIButton_Close'
       snapshot: true
@@ -87,26 +87,26 @@ nodes:
         style: 'paragraph'
       # ../.source/FearoftheUnknown_Eng_v15.cs:18889
       - type: 'conditional'
-        if: 'busvp == 1'
+        if: 'businessmanBargained == 1'
         then:
         # ../.source/FearoftheUnknown_Eng_v15.cs:18894
         - type: 'let'
-          var: '_rnd_BusThanks_0'
+          var: '_rnd_investmentVP'
           expr: 'rand_between(2, 3, "BusThanks_0")'
         # ../.source/FearoftheUnknown_Eng_v15.cs:18893
         - type: 'text'
           # ../en-US.restext:1451 | "**Immediately gain {_rnd_..."
           value: 'restext://BusThanks_009'
           lets:
-          - '_rnd_BusThanks_0'
-  - if: 'busvp == 1'
+          - '_rnd_investmentVP'
+  - if: 'businessmanBargained == 1'
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:18844
     - type: 'popup'
       layout: 'setup'
       # ../en-US.restext:29 | "Click to continue..."
       label: 'restext://Click_ToContinue'
-      target: '${!curecount ? "CountCureQuestion" : round == 8 ? "Creature2" : "Creature3"}' # ./00253-CountCureQuestion.mws.yaml, ./00158-Creature2.mws.yaml, ./00045-Creature3.mws.yaml
+      target: '${!businessmanCureAccepted ? "CountCureQuestion" : round == 8 ? "Creature2" : "Creature3"}' # ./00253-CountCureQuestion.mws.yaml, ./00158-Creature2.mws.yaml, ./00045-Creature3.mws.yaml
       # ../en-US.restext:371 | "Close"
       okay: 'restext://UIButton_Close'
       snapshot: true
@@ -118,18 +118,18 @@ nodes:
       content:
       # ../.source/FearoftheUnknown_Eng_v15.cs:18924
       - type: 'let'
-        var: '_rnd_BusThanks_0'
+        var: '_rnd_investmentVP'
         expr: 'rand_between(2, 3, "BusThanks_1")'
       # ../.source/FearoftheUnknown_Eng_v15.cs:18923
       - type: 'text'
         # ../en-US.restext:1451 | "**Immediately gain {_rnd_..."
         value: 'restext://BusThanks_009'
         lets:
-        - '_rnd_BusThanks_0'
+        - '_rnd_investmentVP'
   else:
   # ../.source/FearoftheUnknown_Eng_v15.cs:18848
   - type: 'conditional'
-    if: '!curecount'
+    if: '!businessmanCureAccepted'
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:18850
     - type: 'link'

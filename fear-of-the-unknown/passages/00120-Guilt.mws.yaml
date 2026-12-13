@@ -11,7 +11,7 @@ nodes:
   target: 'journal1a' # ./00206-journal1a.mws.yaml
 # ../.source/FearoftheUnknown_Eng_v15.cs:14554
 - type: 'let'
-  var: '_rnd_Guilt_0'
+  var: '_rnd_guiltLament'
   # ../en-US.restext:1244 | Guilt_002 | "Creating life against my ..."
   # ../en-US.restext:1245 | Guilt_003 | "I curse my grandfather fo..."
   expr: '["restext://Guilt_002", "restext://Guilt_003"].shuffled("Guilt_0")[0]'
@@ -20,9 +20,9 @@ nodes:
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:14554
 - type: 'text'
-  value: '{_rnd_Guilt_0}'
+  value: '{_rnd_guiltLament}'
   lets:
-  - '_rnd_Guilt_0'
+  - '_rnd_guiltLament'
 # ../.source/FearoftheUnknown_Eng_v15.cs:14558
 - type: 'break'
   style: 'paragraph'
@@ -32,7 +32,7 @@ nodes:
   value: 'restext://Guilt_004'
 # ../.source/FearoftheUnknown_Eng_v15.cs:14562
 - type: 'assign'
-  var: 'crpg'
+  var: 'creatureSetupShown'
   expr: '1'
 # ../.source/FearoftheUnknown_Eng_v15.cs:14561
 - type: 'break'
@@ -54,8 +54,8 @@ nodes:
   content:
   # ../.source/FearoftheUnknown_Eng_v15.cs:14591
   - type: 'assign'
-    var: 'creaturehelp'
-    expr: 'creaturehelp + 1'
+    var: 'creatureGuiltCount'
+    expr: 'creatureGuiltCount + 1'
   # ../.source/FearoftheUnknown_Eng_v15.cs:14600
   - type: 'break'
     style: 'paragraph'

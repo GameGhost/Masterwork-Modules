@@ -8,7 +8,7 @@ layout: 'narration'
 nodes:
 # ../.source/FearoftheUnknown_Eng_v15.cs:5451
 - type: 'text'
-  # ../en-US.restext:184 | "**Newsprint - {newspaper}..."
+  # ../en-US.restext:184 | "**Newsprint - {newspaperName}..."
   value: 'restext://Heading_Newsprint_13Feb1891'
 # ../.source/FearoftheUnknown_Eng_v15.cs:5460
 - type: 'break'
@@ -25,7 +25,7 @@ nodes:
   layout: 'setup'
   # ../en-US.restext:29 | "Click to continue..."
   label: 'restext://Click_ToContinue'
-  target: '${S4IsoBricknextpsg}'
+  target: '${S4IsoBrick_next}'
   # ../en-US.restext:371 | "Close"
   okay: 'restext://UIButton_Close'
   snapshot: true
@@ -37,17 +37,17 @@ nodes:
   content:
   # ../.source/FearoftheUnknown_Eng_v15.cs:5489
   - type: 'conditional'
-    if: 'S4IsoBricknextpsg == "" || S4IsoBricknextpsg == 0'
+    if: 'S4IsoBrick_next == "" || S4IsoBrick_next == 0'
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:5491
     - type: 'assign'
-      var: 'S4IsoBricknextpsg'
+      var: 'S4IsoBrick_next'
       expr: '["S4Foreign1", "S4Foreign3"].shuffled("S4IsoBrick_0")[0]'
   # ../.source/FearoftheUnknown_Eng_v15.cs:5488
   - type: 'break'
   # ../.source/FearoftheUnknown_Eng_v15.cs:5518
   - type: 'let'
-    var: '_rnd_S4IsoBrick_0'
+    var: '_rnd_mostBricksVP'
     expr: 'rand_between(2, 5, "S4IsoBrick_1")'
   # ../.source/FearoftheUnknown_Eng_v15.cs:5501
   - type: 'break'
@@ -57,7 +57,7 @@ nodes:
     # ../en-US.restext:662 | "The player who collected ..."
     value: 'restext://S4IsoBrick_003'
     lets:
-    - '_rnd_S4IsoBrick_0'
+    - '_rnd_mostBricksVP'
   # ../.source/FearoftheUnknown_Eng_v15.cs:5527
   - type: 'break'
     style: 'paragraph'

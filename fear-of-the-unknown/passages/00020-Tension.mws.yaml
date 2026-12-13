@@ -16,7 +16,7 @@ nodes:
   expr: '13'
 # ../.source/FearoftheUnknown_Eng_v15.cs:3874
 - type: 'conditional'
-  if: '!ten'
+  if: '!tensionConfirmed'
   then:
   # ../.source/FearoftheUnknown_Eng_v15.cs:3878
   - type: 'popup'
@@ -35,7 +35,7 @@ nodes:
       value: 'restext://Tension_002'
     # ../.source/FearoftheUnknown_Eng_v15.cs:3890
     - type: 'conditional'
-      if: 'walls == "yes"'
+      if: 'wallBuilt == "yes"'
       then:
       # ../.source/FearoftheUnknown_Eng_v15.cs:3892
       - type: 'text'
@@ -91,7 +91,7 @@ nodes:
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:3961
 - type: 'conditional'
-  if: 'walls == "no"'
+  if: 'wallBuilt == "no"'
   then:
   # ../.source/FearoftheUnknown_Eng_v15.cs:3965
   - type: 'section'
@@ -149,11 +149,11 @@ nodes:
     value: 'restext://Directive_ChurchExplanation_Fragment'
   # ../.source/FearoftheUnknown_Eng_v15.cs:4033
   - type: 'conditional'
-    if: 'ten == 1'
+    if: 'tensionConfirmed == 1'
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:4035
     - type: 'assign'
-      var: 'eor'
+      var: 'tensionHubVisited'
       expr: '1'
   # ../.source/FearoftheUnknown_Eng_v15.cs:4032
   - type: 'break'
@@ -163,7 +163,7 @@ nodes:
     layout: 'end_of_round'
     # ../en-US.restext:35 | "Click here at the end of ..."
     label: 'restext://Click_EndRound_NextRound'
-    target: '${ten == 0 ? "TenseConfirm" : "ConsequencesTense"}' # ./00128-TenseConfirm.mws.yaml, ./00084-ConsequencesTense.mws.yaml
+    target: '${tensionConfirmed == 0 ? "TenseConfirm" : "ConsequencesTense"}' # ./00128-TenseConfirm.mws.yaml, ./00084-ConsequencesTense.mws.yaml
     # ../en-US.restext:375 | "End of Round"
     okay: 'restext://UIButton_EndOfRound'
     onclose:

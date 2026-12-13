@@ -2,7 +2,7 @@
 ---
 format: 'mws/0.6'
 passage_id: 'AsylumTestResults'
-# ../en-US.restext:187 | "Patient {question}"
+# ../en-US.restext:187 | "Patient {patientName}"
 title: 'restext://Heading_PatientQuestion'
 # ../en-US.restext:147 | "Assessment Results"
 subtitle: 'restext://Heading_AssessmentResults'
@@ -12,7 +12,7 @@ layout: 'narration'
 nodes:
 # ../.source/FearoftheUnknown_Eng_v15.cs:37891
 - type: 'let'
-  var: '_rnd_AsylumTestResults_0'
+  var: '_rnd_metabolismTestResult'
   # ../en-US.restext:2860 | AsylumTestResults_001 | "an abnormally low result ..."
   # ../en-US.restext:2861 | AsylumTestResults_002 | "a reasonably low result w..."
   # ../en-US.restext:2862 | AsylumTestResults_003 | "no statistically signific..."
@@ -21,7 +21,7 @@ nodes:
   expr: '["restext://AsylumTestResults_001", "restext://AsylumTestResults_002", "restext://AsylumTestResults_003", "restext://AsylumTestResults_004", "restext://AsylumTestResults_005"].shuffled("AsylumTestResults_0")[0]'
 # ../.source/FearoftheUnknown_Eng_v15.cs:37897
 - type: 'let'
-  var: '_rnd_AsylumTestResults_1'
+  var: '_rnd_physicalExamResult'
   # ../en-US.restext:2865 | AsylumTestResults_006 | "minor signs of malnutriti..."
   # ../en-US.restext:2866 | AsylumTestResults_007 | "a healthy individual with..."
   # ../en-US.restext:2867 | AsylumTestResults_008 | "nothing particularly conc..."
@@ -32,30 +32,30 @@ nodes:
   # ../en-US.restext:2869 | "After completion of a ful..."
   value: 'restext://AsylumTestResults_010'
   lets:
-  - '_rnd_AsylumTestResults_0'
-  - '_rnd_AsylumTestResults_1'
+  - '_rnd_metabolismTestResult'
+  - '_rnd_physicalExamResult'
 # ../.source/FearoftheUnknown_Eng_v15.cs:37901
 - type: 'break'
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:37903
 - type: 'conditional'
-  if: 'test <= 3'
+  if: 'assessmentScore <= 3'
   then:
   # ../.source/FearoftheUnknown_Eng_v15.cs:37905
   - type: 'conditional'
-    if: 'AsylumTestResultsnextpsg == "" || AsylumTestResultsnextpsg == 0'
+    if: 'assessmentReport == "" || assessmentReport == 0'
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:37907
     - type: 'assign'
-      var: 'AsylumTestResultsnextpsg'
+      var: 'assessmentReport'
       expr: 'rand_between(1, 5, "AsylumTestResults_2")'
   # ../.source/FearoftheUnknown_Eng_v15.cs:37909
   - type: 'assign'
-    var: 'outcome'
-    expr: 'AsylumTestResultsnextpsg'
+    var: 'assessmentReportShown'
+    expr: 'assessmentReport'
   # ../.source/FearoftheUnknown_Eng_v15.cs:37910
   - type: 'switch'
-    on: 'outcome'
+    on: 'assessmentReportShown'
     cases:
     - match: 1
       nodes:
@@ -70,7 +70,7 @@ nodes:
       nodes:
       # ../.source/FearoftheUnknown_Eng_v15.cs:37927
       - type: 'text'
-        # ../en-US.restext:2872 | "Patient {question} has be..."
+        # ../en-US.restext:2872 | "Patient {patientName} has be..."
         value: 'restext://AsylumTestResults_013'
       # ../.source/FearoftheUnknown_Eng_v15.cs:37933
       - type: 'break'
@@ -105,7 +105,7 @@ nodes:
   else:
   # ../.source/FearoftheUnknown_Eng_v15.cs:37969
   - type: 'text'
-    # ../en-US.restext:2870 | "Patient {question} has be..."
+    # ../en-US.restext:2870 | "Patient {patientName} has be..."
     value: 'restext://AsylumTestResults_011'
   # ../.source/FearoftheUnknown_Eng_v15.cs:37972
   - type: 'break'
@@ -124,7 +124,7 @@ nodes:
   snapshot: true
   header:
   - type: 'conditional'
-    if: 'test <= 3'
+    if: 'assessmentScore <= 3'
     then: []
     else:
     # ../.source/FearoftheUnknown_Eng_v15.cs:38118
@@ -133,11 +133,11 @@ nodes:
       style: 'setup-image'
   content:
   - type: 'conditional'
-    if: 'test <= 3'
+    if: 'assessmentScore <= 3'
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:38003
     - type: 'switch'
-      on: 'outcome'
+      on: 'assessmentReportShown'
       cases:
       - match: 1
         nodes:

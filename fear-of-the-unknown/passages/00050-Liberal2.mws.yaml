@@ -57,11 +57,11 @@ nodes:
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:7781
 - type: 'conditional'
-  if: 'creature == 1'
+  if: 'creatureRequestOutcome == 1'
   then:
   # ../.source/FearoftheUnknown_Eng_v15.cs:7783
   - type: 'conditional'
-    if: 'exped == 0'
+    if: 'creatureKilled == 0'
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:7787
     - type: 'section'
@@ -91,7 +91,7 @@ nodes:
       style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:7818
 - type: 'section'
-  # ../en-US.restext:227 | "**The** **{menname}** **P..."
+  # ../en-US.restext:227 | "**The** **{menagerieName}** **P..."
   title: 'restext://Heading_TheMennameProgram'
   style: 'hub-card'
   content:
@@ -112,13 +112,13 @@ nodes:
     style: 'paragraph'
   # ../.source/FearoftheUnknown_Eng_v15.cs:7852
   - type: 'switch'
-    on: 'creature'
+    on: 'creatureRequestOutcome'
     cases:
     - match: 1
       nodes:
       # ../.source/FearoftheUnknown_Eng_v15.cs:7854
       - type: 'switch'
-        on: 'exped'
+        on: 'creatureKilled'
         cases:
         - match: 1
           nodes:
@@ -127,17 +127,17 @@ nodes:
             layout: 'end_of_round'
             # ../en-US.restext:34 | "Click here at the end of ..."
             label: 'restext://Click_EndRound_MoveNextRound'
-            target: '${Liberal2nextpsg}'
+            target: '${Liberal2_next}'
             # ../en-US.restext:375 | "End of Round"
             okay: 'restext://UIButton_EndOfRound'
             onclose:
             # ../.source/FearoftheUnknown_Eng_v15.cs:7883
             - type: 'conditional'
-              if: 'Liberal2nextpsg == "" || Liberal2nextpsg == 0'
+              if: 'Liberal2_next == "" || Liberal2_next == 0'
               then:
               # ../.source/FearoftheUnknown_Eng_v15.cs:7885
               - type: 'assign'
-                var: 'Liberal2nextpsg'
+                var: 'Liberal2_next'
                 expr: '["LiberalEvent", "LiberalTaxes"].shuffled("?")[0]'
             - type: 'assign'
               var: '_ProgressRound'
@@ -183,17 +183,17 @@ nodes:
         layout: 'end_of_round'
         # ../en-US.restext:34 | "Click here at the end of ..."
         label: 'restext://Click_EndRound_MoveNextRound'
-        target: '${Liberal2nextpsg}'
+        target: '${Liberal2_next}'
         # ../en-US.restext:375 | "End of Round"
         okay: 'restext://UIButton_EndOfRound'
         onclose:
         # ../.source/FearoftheUnknown_Eng_v15.cs:7894
         - type: 'conditional'
-          if: 'Liberal2nextpsg == "" || Liberal2nextpsg == 0'
+          if: 'Liberal2_next == "" || Liberal2_next == 0'
           then:
           # ../.source/FearoftheUnknown_Eng_v15.cs:7896
           - type: 'assign'
-            var: 'Liberal2nextpsg'
+            var: 'Liberal2_next'
             expr: '["LiberalEvent", "LiberalTaxes"].shuffled("?")[0]'
         - type: 'assign'
           var: '_ProgressRound'

@@ -10,7 +10,7 @@ layout: 'narration'
 nodes:
 # ../.source/FearoftheUnknown_Eng_v15.cs:26969
 - type: 'text'
-  # ../en-US.restext:179 | "**Letter from {tempname} -** "
+  # ../en-US.restext:179 | "**Letter from {signedInPlayerName} -** "
   value: 'restext://Heading_LetterFromTempname_Trailing'
 # ../.source/FearoftheUnknown_Eng_v15.cs:26975
 - type: 'include_passage'
@@ -21,23 +21,23 @@ nodes:
 # ../.source/FearoftheUnknown_Eng_v15.cs:26980
 - type: 'conditional'
   # ../en-US.restext:354 | "The Butcher"
-  if: 'warden == "restext://Title_TheButcher"'
+  if: 'wardenName == "restext://Warden_TheButcher"'
   then:
   # ../.source/FearoftheUnknown_Eng_v15.cs:26982
   - type: 'text'
-    # ../en-US.restext:2024 | "{warden} stood and wiped ..."
+    # ../en-US.restext:2024 | "{wardenName} stood and wiped ..."
     value: 'restext://JunkPalaceMeet1_004'
   else:
   # ../.source/FearoftheUnknown_Eng_v15.cs:26989
   - type: 'text'
-    # ../en-US.restext:2023 | "{warden} stood up from th..."
+    # ../en-US.restext:2023 | "{wardenName} stood up from th..."
     value: 'restext://JunkPalaceMeet1_003'
 # ../.source/FearoftheUnknown_Eng_v15.cs:26995
 - type: 'break'
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:26997
 - type: 'text'
-  # ../en-US.restext:2025 | "{warden} spoke. \"Since y..."
+  # ../en-US.restext:2025 | "{wardenName} spoke. \"Since y..."
   value: 'restext://JunkPalaceMeet1_005'
 # ../.source/FearoftheUnknown_Eng_v15.cs:27002
 - type: 'break'
@@ -65,7 +65,7 @@ nodes:
   onclick:
   # ../.source/FearoftheUnknown_Eng_v15.cs:27044
   - type: 'assign'
-    var: 'tempcreep'
+    var: 'junkPalaceOffer'
     # ../en-US.restext:103 | "Nothing happens."
     expr: '"restext://Directive_NothingHappens"'
 # ../.source/FearoftheUnknown_Eng_v15.cs:27025
@@ -80,9 +80,9 @@ nodes:
   onclick:
   # ../.source/FearoftheUnknown_Eng_v15.cs:27051
   - type: 'assign'
-    var: 'tempcreep'
+    var: 'junkPalaceOffer'
     # ../en-US.restext:2029 | "Pay $1. Gain 1 Creepy."
-    expr: '"restext://JunkPalaceMeet1_009"'
+    expr: '"restext://JunkPalaceOffer_PayOneDollar"'
 # ../.source/FearoftheUnknown_Eng_v15.cs:27029
 - type: 'break'
   style: 'paragraph'
@@ -95,9 +95,9 @@ nodes:
   onclick:
   # ../.source/FearoftheUnknown_Eng_v15.cs:27058
   - type: 'assign'
-    var: 'tempcreep'
+    var: 'junkPalaceOffer'
     # ../en-US.restext:2031 | "Pay $2. Gain 2 Creepy."
-    expr: '"restext://JunkPalaceMeet1_011"'
+    expr: '"restext://JunkPalaceOffer_PayTwoDollars"'
 # ../.source/FearoftheUnknown_Eng_v15.cs:27033
 - type: 'break'
   style: 'paragraph'
@@ -110,6 +110,6 @@ nodes:
   onclick:
   # ../.source/FearoftheUnknown_Eng_v15.cs:27065
   - type: 'assign'
-    var: 'tempcreep'
+    var: 'junkPalaceOffer'
     # ../en-US.restext:2033 | "Pay $3. Gain 3 Creepy."
-    expr: '"restext://JunkPalaceMeet1_013"'
+    expr: '"restext://JunkPalaceOffer_PayThreeDollars"'

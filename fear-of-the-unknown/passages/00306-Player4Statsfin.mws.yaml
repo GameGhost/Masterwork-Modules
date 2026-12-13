@@ -2,14 +2,14 @@
 ---
 format: 'mws/0.6'
 passage_id: 'Player4Statsfin'
-# ../en-US.restext:2484 | Player4Statsfin_001 | "{_rpl_Player4Statsfin_0} ..."
+# ../en-US.restext:2484 | Player4Statsfin_001 | "{_rpl_completedWarriorNameD} ..."
 # ../en-US.restext:328 | Title_Complete | "Complete"
-title: '{warriorD ? "restext://Player4Statsfin_001" : "restext://Title_Complete"}'
+title: '{warriorNameD ? "restext://Player4Statsfin_001" : "restext://Title_Complete"}'
 layout: 'narration'
 nodes:
 # ../.source/FearoftheUnknown_Eng_v15.cs:33085
 - type: 'conditional'
-  if: '!warriorD_submitted'
+  if: '!warriorNameD_submitted'
   then:
   - type: 'popup'
     layout: 'prompt'
@@ -19,38 +19,38 @@ nodes:
       value: 'restext://Directive_EnterWarriorName'
     - type: 'input'
       label: ''
-      var: 'warriorD'
+      var: 'warriorNameD'
     # ../en-US.restext:373 | "Continue"
     okay: 'restext://UIButton_Continue'
     onclose:
     - type: 'assign'
-      var: 'warriorD_submitted'
+      var: 'warriorNameD_submitted'
       expr: 'true'
     snapshot: true
     target: 'Player4Statsfin' # ./00306-Player4Statsfin.mws.yaml
 # ../.source/FearoftheUnknown_Eng_v15.cs:33101
 - type: 'conditional'
-  if: 'warriorD'
+  if: 'warriorNameD'
   then:
   # ../.source/FearoftheUnknown_Eng_v15.cs:33102
   - type: 'let'
-    var: '_rpl_Player4Statsfin_0'
-    expr: 'warriorD.replace("_4", "")'
+    var: '_rpl_completedWarriorNameD'
+    expr: 'warriorNameD.replace("_4", "")'
 # ../.source/FearoftheUnknown_Eng_v15.cs:33109
 - type: 'text'
-  # ../en-US.restext:2485 | "Agility: **{agiD}**"
+  # ../en-US.restext:2485 | "Agility: **{agilityD}**"
   value: 'restext://Player4Statsfin_002'
 # ../.source/FearoftheUnknown_Eng_v15.cs:33114
 - type: 'break'
 # ../.source/FearoftheUnknown_Eng_v15.cs:33115
 - type: 'text'
-  # ../en-US.restext:2486 | "Strength: **{strD}**"
+  # ../en-US.restext:2486 | "Strength: **{strengthD}**"
   value: 'restext://Player4Statsfin_003'
 # ../.source/FearoftheUnknown_Eng_v15.cs:33120
 - type: 'break'
 # ../.source/FearoftheUnknown_Eng_v15.cs:33121
 - type: 'text'
-  # ../en-US.restext:2487 | "Life: **{hitD}**"
+  # ../en-US.restext:2487 | "Life: **{lifeD}**"
   value: 'restext://Player4Statsfin_004'
 # ../.source/FearoftheUnknown_Eng_v15.cs:33126
 - type: 'break'
