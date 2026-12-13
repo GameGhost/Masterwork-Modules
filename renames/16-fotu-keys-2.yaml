@@ -1,0 +1,392 @@
+# Rename batch 16: Fear of the Unknown's passage keys for passages 00058 to 00132 (by passages/ file
+# number), and the scenario's own shared keys that first appear there and whose names mislead
+# (Masterwork-Modules#72). Applied with `ModulePacker rename` (docs/renames.md in the code repo). Word
+# choices follow renames/vocabulary.md.
+#
+# Not renamed here: the deprecated onboarding passages NameEntryA to NameEntryE (batch 02) and
+# IntroNameEntry, which joins them and suppresses the key checks; the authors' notes PrivateNOTES,
+# Variable List FnP, NOTEforthissection, 86NoteWrit, F8Note and FOTU-HUBexamples, which suppress the
+# key checks; and Caravancheck, FP10VP's sign-in links and the other passages with no keys of their own.
+# No passage in the range has a passages-override/ copy. Heading_Need appears only in authors' notes,
+# and the Score_* keys NOTEforthissection shows first appear in play in the next batch's range
+# (FPFateHub).
+keys:
+  # Shared keys named after a variable take its new name (batch 04): randomname is featuredPlayerName
+  # and menname menagerieName (batches 08 and 14). "(cont.)" is Continued (batch 15), and the one in
+  # lower case ends in _Lower (batch 11).
+  Heading_JournalOfRandomname_Cont: Heading_JournalOfFeaturedPlayer_Continued            # "**Journal of {featuredPlayerName} -** _(Cont.)_"
+  Heading_LetterFromRandomname_cont_Lower: Heading_LetterFromFeaturedPlayer_Continued_Lower  # "**Letter from {featuredPlayerName} -** _(cont.)_", beside Heading_LetterFromFeaturedPlayer_Continued "_(Cont.)_"
+  Title_MennameProgram: Title_TheMenagerieNameProgram                                    # "The {menagerieName} Program", beside Heading_TheMenagerieNameProgram
+  # A player letter after a description follows its own _ (batch 02's Storybook_HandDeviceToPlayer_A).
+  Storybook_PickUpDeviceHandToNameA: Storybook_PickUpDeviceHandToPlayer_A                # "**Carefully pick up this Storybook device and hand it to {playerNameA}.**"
+  Storybook_PickUpDeviceHandToNameB: Storybook_PickUpDeviceHandToPlayer_B
+  Storybook_PickUpDeviceHandToNameC: Storybook_PickUpDeviceHandToPlayer_C
+  Storybook_PickUpDeviceHandToNameD: Storybook_PickUpDeviceHandToPlayer_D
+  Storybook_PickUpDeviceHandToNameE: Storybook_PickUpDeviceHandToPlayer_E
+  # A line that introduces links is a Prompt, and a shared link label that answers it a Choice (batch 13).
+  Heading_IWouldLikeToHex: Prompt_IWouldLikeToHex                                        # "I would like to hex:", before the Location links
+  Heading_IDecidedToInvestigate: Prompt_IDecidedToInvestigate                            # "**I decided to investigate:**", before the player links
+  Heading_ChooseNameBeginDestiny: Prompt_ChooseNameBeginDestiny                          # "**Choose your name and begin your destiny:**", before the player links
+  Title_TheChurch: Choice_TheChurch                                                      # "The Church", a link answering Prompt_IWouldLikeToHex, used nowhere else
+  Title_TheTravelingCaravan: Choice_TheTravelingCaravan                                  # "The Traveling Caravan"
+  Title_TheLaborersUnion: Choice_TheLaborersUnion                                        # "The Laborer's Union"
+  Title_ThePark: Choice_ThePark                                                          # "The Park"
+  Title_TheBuildersOffice: Choice_TheBuildersOffice                                      # "The Builder's Office"
+  Title_TheCemetery: Choice_TheCemetery                                                  # "The Cemetery"
+  # A suffix run into the description gets its own _ (batch 15), and an all-caps string ends in _Caps
+  # (batch 13).
+  Heading_SpecialRuleCaps: Heading_SpecialRule_Caps                                      # "**SPECIAL RULE**", beside Heading_SpecialRule "**Special Rule**"
+
+  # Witchwolf1Hex, Witchwolf2Hex: the Witch's Hex is placed on the witch's chosen Location
+  Witchwolf1Hex_001: Witchwolf1Hex_Directive_01
+  Witchwolf1Hex_002: Witchwolf1Hex_Directive_02
+  Witchwolf2Hex_001: Witchwolf2Hex_Directive
+
+  # Witchwolfresolution and WallEvent: letters
+  Witchwolfresolution_001: Witchwolfresolution_Title
+  Witchwolfresolution_002: Witchwolfresolution_Narrative_01
+  Witchwolfresolution_003: Witchwolfresolution_Narrative_02
+  Witchwolfresolution_004: Witchwolfresolution_Narrative_03
+  WallEvent_001: WallEvent_Title
+  WallEvent_002: WallEvent_Narrative_01
+  WallEvent_003: WallEvent_Narrative_02
+  WallEvent_004: WallEvent_Narrative_03
+
+  # Witchres1: the accusation
+  Witchres1_001: Witchres1_Title
+  Witchres1_002: Witchres1_Directive_01                      # "Each player with a finger pointed at **{witchName} gains 3VP**. …"
+  Witchres1_003: Witchres1_Narrative                         # "The {apprenticeSuspect} points at **{apprenticeAccusedPlayerName}**!"
+  Witchres1_004: Witchres1_ApprenticeAccusation_1            # drawn into _rnd_apprenticeAccusation
+  Witchres1_005: Witchres1_ApprenticeAccusation_2
+  Witchres1_006: Witchres1_Directive_02                      # "{_rnd_apprenticeAccusation} Include this accusation when tabulating …"
+  Witchres1_007: Witchres1_Prompt                            # "Click on the player below with the most fingers pointed at them …"
+
+  # CheckWitches1 and CheckWitches2: the rumor names who hexed which Location; each piece completes
+  # Narrative_PhysicalCharmsFinancialPersuasion_Fragment ("… who stated that they personally witnessed ")
+  CheckWitches1_006: CheckWitches1_Narrative_PlayerHexing_Fragment_A      # "**{playerNameA} hexing the {firstHexLocationA}**"
+  CheckWitches1_007: CheckWitches1_Narrative_PlayerHexing_Fragment_B
+  CheckWitches1_008: CheckWitches1_Narrative_PlayerHexing_Fragment_C
+  CheckWitches1_009: CheckWitches1_Narrative_PlayerHexing_Fragment_D
+  CheckWitches1_010: CheckWitches1_Narrative_PlayerHexing_Fragment_E
+  CheckWitches1_005: CheckWitches1_Narrative_ApprenticeHexing_Fragment    # "**{apprenticeSuspect} hexing the {apprenticeFirstHexLocation}**", the default
+  CheckWitches2_002: CheckWitches2_Narrative_PlayerHexing_Fragment_A      # "**{playerNameA} hexing the {secondHexLocationA}**"
+  CheckWitches2_003: CheckWitches2_Narrative_PlayerHexing_Fragment_B
+  CheckWitches2_004: CheckWitches2_Narrative_PlayerHexing_Fragment_C
+  CheckWitches2_005: CheckWitches2_Narrative_PlayerHexing_Fragment_D
+  CheckWitches2_006: CheckWitches2_Narrative_PlayerHexing_Fragment_E
+  CheckWitches2_001: CheckWitches2_Narrative_ApprenticeHexing_Fragment    # the default
+
+  # Witchres2 and Witchres3: the witch hunt's two outcomes. Each letter's branches (the featured player,
+  # the apprentice or another player chosen) are one run; the popups' alternatives name whether the one
+  # chosen was the apprentice or a player.
+  Witchres2_001: Witchres2_Title                             # "Cursed Removal", witchHuntOutcome 1
+  Witchres2_005: Witchres2_Narrative_01                      # the featured player was the witch
+  Witchres2_006: Witchres2_Narrative_02
+  Witchres2_007: Witchres2_Narrative_03                      # the apprentice was
+  Witchres2_008: Witchres2_Narrative_04
+  Witchres2_003: Witchres2_Narrative_05                      # another player was
+  Witchres2_004: Witchres2_Narrative_06
+  Witchres2_011: Witchres2_Narrative_ApprenticeWitch         # "The vile {apprenticeSuspect} performs one last bit of witchcraft …"
+  Witchres2_012: Witchres2_Directive_ApprenticeWitch_PlaceHex  # "Place the Witch's Hex … on the **{apprenticeLastHexLocation}.**"
+  Witchres2_009: Witchres2_Directive_PlayerWitch_SelfToLost  # "**{witchName}** must place their Self token into Lost. …"
+  Witchres2_010: Witchres2_Directive_PlayerWitch_PlaceHex    # "Then, {witchName} places the Witch's Hex … _This cannot be the Church._"
+  Witchres3_001: Witchres3_Title                             # "The Curse Continues", witchHuntOutcome 2
+  Witchres3_004: Witchres3_Narrative_01                      # the featured player was accused
+  Witchres3_005: Witchres3_Narrative_02
+  Witchres3_006: Witchres3_Narrative_03
+  Witchres3_007: Witchres3_Narrative_04                      # the apprentice was
+  Witchres3_003: Witchres3_Narrative_05                      # in both of the other branches
+  Witchres3_002: Witchres3_Narrative_06                      # another player was
+  Witchres3_010: Witchres3_Narrative_ApprenticeAccused       # "The innocent {apprenticeSuspect} curses us with their dying breath. …"
+  Witchres3_011: Witchres3_Directive_ApprenticeAccused_MoveAngryMob  # "Move the {icon:angrymob_icon} marker one space to the left."
+  Witchres3_008: Witchres3_Directive_PlayerAccused_EstateAction  # "**{innocentAccusedName}** may **perform one Estate action** …"
+  Witchres3_009: Witchres3_Directive_PlayerAccused_SelfToLost    # "**{innocentAccusedName}** must then place their Self piece into Lost. …"
+
+  # HuntExplanation: the Hunt's rules
+  HuntExplanation_001: HuntExplanation_Directive_01
+  HuntExplanation_002: HuntExplanation_Directive_02
+  HuntExplanation_003: HuntExplanation_Directive_03
+  HuntExplanation_004: HuntExplanation_Directive_04
+
+  # CheckW1 and CheckW2: the Rumor Mill's newsprint; the heading's year is drawn early or late, after
+  # the lets _rnd_firstReportYearEarly and _rnd_firstReportYearLate
+  CheckW1_014: CheckW1_Heading_Opening_Fragment              # "**Newsprint - {newspaperName} -** _{_rnd_firstReportMonth} {_rnd_firstReportDay}, 1_"
+  CheckW1_016: CheckW1_Heading_YearEarly_Fragment            # "_{_rnd_firstReportYearEarly}_", round 4
+  CheckW1_015: CheckW1_Heading_YearLate_Fragment             # "_{_rnd_firstReportYearLate}_"
+  CheckW1_017: CheckW1_Narrative
+  CheckW2_001: CheckW2_Heading_Opening_Fragment
+  CheckW2_003: CheckW2_Heading_YearEarly_Fragment
+  CheckW2_002: CheckW2_Heading_YearLate_Fragment
+  CheckW2_004: CheckW2_CollapsedPasserby_1                   # "gentleman", drawn into _rnd_collapsedPasserby
+  CheckW2_005: CheckW2_CollapsedPasserby_2                   # "gentlewoman"
+  CheckW2_006: CheckW2_Narrative_01
+  CheckW2_007: CheckW2_Narrative_02
+
+  # S4Foreign3: Generation II ends; the newsprint's two branches (the witch caught or not) are one run
+  S4Foreign3_001: S4Foreign3_Title
+  S4Foreign3_004: S4Foreign3_Narrative_01                    # witchHuntOutcome 1
+  S4Foreign3_005: S4Foreign3_Narrative_02
+  S4Foreign3_002: S4Foreign3_Narrative_03                    # otherwise
+  S4Foreign3_003: S4Foreign3_Narrative_04
+
+  # WitchIntro and WitchIntro2: the Witch Hunt's opening journal
+  WitchIntro_001: WitchIntro_Title
+  WitchIntro_002: WitchIntro_Heading                         # "**{featuredPlayerName}'s Journal -** _2 December, 1862._"
+  WitchIntro_003: WitchIntro_Narrative_01
+  WitchIntro_004: WitchIntro_Narrative_02                    # 2 or 3 players
+  WitchIntro_005: WitchIntro_Narrative_03
+  WitchIntro2_001: WitchIntro2_Title
+  WitchIntro2_002: WitchIntro2_Narrative_TwoOrThreePlayers   # "**One of the players may be cursed.**"
+  WitchIntro2_003: WitchIntro2_Narrative_FourOrMorePlayers   # "**One of the players has become cursed.**"
+  WitchIntro2_004: WitchIntro2_Narrative_HexTest             # "To test the theory … my cousins and I have decided to **hex** a building in town. …"
+  WitchIntro2_005: WitchIntro2_Narrative_ApprenticeParanoia_Fragment  # "or if the {apprenticeSuspect} is simply attempting to deepen the paranoia …", 2 or 3 players
+  WitchIntro2_006: WitchIntro2_Narrative_HowDroll            # "How droll!"
+  WitchIntro2_008: WitchIntro2_Directive_TurnToPageTwelve    # when the Butcher was killed
+  WitchIntro2_007: WitchIntro2_Directive_TurnToPageThirteen  # otherwise
+
+  # Mobbed2: Generation I ends
+  Mobbed2_001: Mobbed2_Title
+  Mobbed2_002: Mobbed2_Heading                               # "**{featuredPlayerName}'s Journal -** _June 1862._"
+  Mobbed2_003: Mobbed2_Narrative
+  Mobbed2_004: Mobbed2_Button                                # "Click here to determine the Fate of the Town.", a popup's trigger label
+  Mobbed2_005: Mobbed2_Directive_GainFamilyPlot_A            # "{playerNameA} gains a **Family Plot** Estate Upgrade …"
+  Mobbed2_006: Mobbed2_Directive_GainFamilyPlot_B
+  Mobbed2_007: Mobbed2_Directive_GainFamilyPlot_C
+  Mobbed2_008: Mobbed2_Directive_GainFamilyPlot_D
+  Mobbed2_009: Mobbed2_Directive_GainFamilyPlot_E
+
+  # ConsequencesTense: the town weighs three of our family's choices
+  ConsequencesTense_001: ConsequencesTense_Title
+  ConsequencesTense_002: ConsequencesTense_Narrative_01
+  ConsequencesTense_003: ConsequencesTense_Narrative_02
+  ConsequencesTense_004: ConsequencesTense_Narrative_03      # "They were thorough in their assessment. "
+  ConsequencesTense_006: ConsequencesTense_Narrative_ButcherKilled    # "… the senseless killing of an obviously **innocent individual** …"
+  ConsequencesTense_005: ConsequencesTense_Narrative_BlacksmithKilled # "… our grandparents' choice to hang the **guilty party** …"
+  ConsequencesTense_008: ConsequencesTense_Narrative_WitchNotCaught   # witchHuntOutcome 2
+  ConsequencesTense_007: ConsequencesTense_Narrative_WitchCaught
+  ConsequencesTense_010: ConsequencesTense_Narrative_WallBuilt        # "The Romani remember our misguided decision to **provide Strength** …"
+  ConsequencesTense_009: ConsequencesTense_Narrative_WallNotBuilt
+  ConsequencesTense_011: ConsequencesTense_Narrative_04      # "The town weighed these options …"
+
+  # LiberalEvent2, LiberalEventA, LiberalEventB: the bribe and the vote's outcomes
+  LiberalEvent2_001: LiberalEvent2_Title
+  LiberalEvent2_002: LiberalEvent2_Narrative_01
+  LiberalEvent2_003: LiberalEvent2_Narrative_02
+  LiberalEvent2_004: LiberalEvent2_Narrative_03              # "A bribe of **${bribeAmount}** will be sufficient. …"
+  LiberalEventA_001: LiberalEventA_Title
+  LiberalEventA_004: LiberalEventA_Narrative
+  LiberalEventA_005: LiberalEventA_Directive
+  LiberalEventB_001: LiberalEventB_Title
+  LiberalEventB_002: LiberalEventB_Narrative
+  LiberalEventB_003: LiberalEventB_Directive
+
+  # SmugEvent and SmugEventA: the Collaborative Experiment, by the field the player with the least VP
+  # chooses (smugglingExperimentField)
+  SmugEvent_001: SmugEvent_Directive_01                      # "**Carefully pick up the Storybook device and hand it to the player with the least VP.** …"
+  SmugEvent_002: SmugEvent_Heading_ControlledRelease         # "**A Controlled Release**"
+  SmugEvent_003: SmugEvent_Narrative_01
+  SmugEvent_004: SmugEvent_Narrative_02
+  SmugEvent_005: SmugEvent_Narrative_03
+  SmugEvent_006: SmugEvent_Heading_Choose                    # "**Choose!**"
+  SmugEvent_007: SmugEvent_Directive_02
+  SmugEvent_008: SmugEvent_Prompt                            # "The player with the **least VP** now chooses the **type** of Collaborative Experiment …"
+  SmugEvent_009: SmugEvent_Choice_Biology                    # "Complete a Biology Experiment."
+  SmugEvent_011: SmugEvent_Choice_Chemistry
+  SmugEvent_013: SmugEvent_Choice_Engineering
+  SmugEventA_002: SmugEventA_Directive_TokensNeeded_Opening_Fragment      # "… **{collaborationTokenCount}** Collaboration … tokens must be gained by completing "
+  SmugEventA_004: SmugEventA_Directive_TokensNeeded_Biology_Fragment      # "a Biology"
+  SmugEventA_005: SmugEventA_Directive_TokensNeeded_Chemistry_Fragment
+  SmugEventA_003: SmugEventA_Directive_TokensNeeded_Engineering_Fragment  # "an Engineering", the default
+  SmugEventA_006: SmugEventA_Directive_TokensNeeded_Closing_Fragment      # " Experiment. "
+  SmugEventA_007: SmugEventA_Directive_ThreeOrMorePlayers    # "Each player can only gain **1** Collaboration token …"
+  SmugEventA_008: SmugEventA_Directive_TwoPlayers            # "The player who gains the most … tokens will gain an additional **4VP.**"
+  SmugEventA_009: SmugEventA_Directive_PlaceExperiment_Opening_Fragment   # "Place the "
+  SmugEventA_011: SmugEventA_Directive_PlaceExperiment_Biology_Fragment   # "**Injecting an Agitated Gorilla with Hormones and Radium**"
+  SmugEventA_012: SmugEventA_Directive_PlaceExperiment_Chemistry_Fragment # "**A Fabric That Cannot Become Stained**"
+  SmugEventA_010: SmugEventA_Directive_PlaceExperiment_Engineering_Fragment  # "**A Robot Servant That Prepares Meals with Lasers**", the default
+  SmugEventA_013: SmugEventA_Directive_PlaceExperiment_Closing_Fragment   # " Experiment face-up on the table. …"
+  SmugEventA_014: SmugEventA_Directive_PlaceTokens           # "Then, retrieve **{collaborationTokenCount}** … tokens and place them …"
+  SmugEventA_015: SmugEventA_Directive_Warning               # "**WARNING: COMPLETING THIS EXPERIMENT WILL DEFINITELY DESTROY CITY HALL. …**"
+
+  # SmugConsequence and S4Con2A: the smuggling ledger and the trial
+  SmugConsequence_001: SmugConsequence_Title
+  SmugConsequence_LetterHeading: SmugConsequence_Heading_Lead  # "**Letter from** _name illegible_ **-** ", before the date passage date1a shows (overrides)
+  SmugConsequence_002: SmugConsequence_SmugglingConfession_1   # drawn into _rnd_smugglingConfession
+  SmugConsequence_003: SmugConsequence_SmugglingConfession_2
+  SmugConsequence_004: SmugConsequence_SmugglingConfession_3
+  SmugConsequence_005: SmugConsequence_Prompt                # "**Please choose your name and add it to the ledger:**"
+  S4Con2A_001: S4Con2A_Title_Success                         # "Success": the bribe paid, or trialOutcome 0
+  S4Con2A_002: S4Con2A_Title_Failure                         # "Shameful Display": trialOutcome 1 or 2
+  S4Con2A_011: S4Con2A_Heading                               # "**Letter from {letterWriterName} -** _(Cont.)_", the bribe paid
+  S4Con2A_003: S4Con2A_Heading_Unspaced                      # ? "**Letter from {letterWriterName}-** _(Cont.)_", no space before the dash; otherwise
+  S4Con2A_007: S4Con2A_Narrative_01                          # acquitted: the bribe paid, or trialOutcome 0
+  S4Con2A_008: S4Con2A_Narrative_02                          # convicted: trialOutcome 1
+  S4Con2A_009: S4Con2A_Narrative_03
+  S4Con2A_004: S4Con2A_Narrative_04                          # the case dropped after months: trialOutcome 2
+  S4Con2A_005: S4Con2A_Narrative_05
+  S4Con2A_010: S4Con2A_Directive_Convicted                   # "You **lose 1VP** and **gain 1** {icon:creepy_icon}."
+  S4Con2A_006: S4Con2A_Directive_CaseDropped                 # "You **lose {_rnd_trialVPLoss}VP**."
+
+  # TensionBonus and LiberalBonus: the end-of-game awards
+  TensionBonus_001: TensionBonus_Title
+  TensionBonus_002: TensionBonus_Directive_MostOccultExperiments  # "Award the player(s) with the most completed **Occult** Experiments the **Cabinet of Curiosities** …"
+  TensionBonus_003: TensionBonus_Directive_TieBreak_Fragment      # " _Ties are broken by the one with the lowest VP. …_", after Reward_SecondMostExperiments_With
+  TensionBonus_004: TensionBonus_Directive_OccultJournalTrack     # "**Also,** any player who has completed their **Occult Journal Track** **gains 3VP**."
+  LiberalBonus_002: LiberalBonus_Directive_MostMenagerieFieldExperiments  # "The **Menagerie** Estate Upgrade is now awarded to the player with the most completed {menagerieField} Experiments. …"
+  LiberalBonus_003: LiberalBonus_Directive_SecondMostExperiments  # Reward_SecondMostExperiments_WhoHas, worded "also gains this Upgrade"
+
+  # SmugEvent2, SmugEvent2A, SmugEvent2B: whether the Collaborative Experiment was completed
+  SmugEvent2_001: SmugEvent2_Title
+  SmugEvent2_002: SmugEvent2_Prompt_ThreeOrMorePlayers       # "Did {collaborationTokenCount} Players collect **Collaboration tokens**…?"
+  SmugEvent2_003: SmugEvent2_Prompt_TwoPlayers               # "Were all the **Collaboration tokens**… collected?"
+  SmugEvent2A_001: SmugEvent2A_Title
+  SmugEvent2A_002: SmugEvent2A_Heading                       # "**Newsprint - {newspaperName} -** _15 March, 1912._"
+  SmugEvent2A_003: SmugEvent2A_Narrative
+  SmugEvent2A_004: SmugEvent2A_Directive_MostCollaborationTokens  # "The player with the most Collaboration tokens … **gains 4VP**. ", 2 players
+  SmugEvent2A_006: SmugEvent2A_Directive_TownHallVisitorsBonus    # "Players that have already visited the Town Hall gain a small bonus:"
+  SmugEvent2A_005: SmugEvent2A_Directive_LoseCreepy_A        # "{playerNameA} loses **{junkPalaceOffer}**{icon:creepy_icon}."
+  SmugEvent2A_007: SmugEvent2A_Directive_LoseCreepy_B
+  SmugEvent2A_008: SmugEvent2A_Directive_LoseCreepy_C
+  SmugEvent2A_009: SmugEvent2A_Directive_LoseCreepy_D
+  SmugEvent2A_010: SmugEvent2A_Directive_LoseCreepy_E
+  SmugEvent2B_001: SmugEvent2B_Title
+  SmugEvent2B_002: SmugEvent2B_Narrative_01
+  SmugEvent2B_003: SmugEvent2B_Narrative_02
+  SmugEvent2B_004: SmugEvent2B_Directive_GainKnowledge_Fragment   # "Any player who gained a Collaboration token … gains **1 Knowledge of their choice**"
+  SmugEvent2B_005: SmugEvent2B_Directive_ForEachToken_Fragment    # " for each", 2 players
+  SmugEvent2B_006: SmugEvent2B_Directive_ReturnToken_Fragment     # " and then returns the token to the box."
+  SmugEvent2B_007: SmugEvent2B_Directive_NoTokenLoseVP            # "Any player who does not have a Collaboration token … **loses 2VP**."
+  SmugEvent2B_008: SmugEvent2B_Directive_MostCollaborationTokens  # "The player with the most Collaboration tokens … **gains 4VP**. …", 2 players
+
+  # SmugEvent2Aa, SmugEvent2aa, SmugEventEnd: the Experiment's rampage
+  SmugEvent2Aa_003: SmugEvent2Aa_Narrative
+  SmugEvent2Aa_004: SmugEvent2Aa_Directive                   # "Move the {icon:angrymob_icon} Marker **3 spaces** to the left."
+  SmugEvent2aa_001: SmugEvent2aa_Narrative_01
+  SmugEvent2aa_002: SmugEvent2aa_Narrative_02
+  SmugEvent2aa_003: SmugEvent2aa_Narrative_03
+  SmugEvent2aa_004: SmugEvent2aa_Directive
+  SmugEventEnd_001: SmugEventEnd_Title
+  SmugEventEnd_002: SmugEventEnd_Narrative_01                # "Disappointingly, the action ceased just as quickly as it had begun. "
+  SmugEventEnd_004: SmugEventEnd_Narrative_Biology           # "Our Gorilla, …"
+  SmugEventEnd_005: SmugEventEnd_Narrative_Chemistry         # "The Fabric swirled one last time …"
+  SmugEventEnd_003: SmugEventEnd_Narrative_Engineering       # "Our Robot expeled a burst of steam …", the default
+  SmugEventEnd_006: SmugEventEnd_Narrative_02
+  SmugEventEnd_007: SmugEventEnd_Narrative_03
+  SmugEventEnd_008: SmugEventEnd_RampageSpaces_1             # "1 space", drawn into _rnd_rampageSpaces
+  SmugEventEnd_009: SmugEventEnd_RampageSpaces_2             # "2 spaces"
+  SmugEventEnd_010: SmugEventEnd_Directive                   # "Move the {icon:angrymob_icon} Marker **{_rnd_rampageSpaces}** to the left."
+
+  # S4Kill2: the vote on whom to burn
+  S4Kill2_001: S4Kill2_Title
+  S4Kill2_004: S4Kill2_Directive_01                          # "YAY: Vote to kill the **Blacksmith.**"
+  S4Kill2_005: S4Kill2_Directive_02                          # "NAY: Vote to kill the **Butcher.**"
+  S4Kill2_006: S4Kill2_Directive_03                          # "Tally the vote count …"
+  S4Kill2_007: S4Kill2_Button                                # "Click to start the vote...", a popup's trigger label
+
+  # LiberalTaxes and LiberalTaxes2: the estate tax
+  LiberalTaxes_001: LiberalTaxes_Title
+  LiberalTaxes_002: LiberalTaxes_Narrative_01
+  LiberalTaxes_003: LiberalTaxes_Narrative_02
+  LiberalTaxes_004: LiberalTaxes_Narrative_03
+  LiberalTaxes_005: LiberalTaxes_Narrative_04
+  LiberalTaxes2_001: LiberalTaxes2_Title
+  LiberalTaxes2_002: LiberalTaxes2_Narrative
+  LiberalTaxes2_003: LiberalTaxes2_Directive_TaxesPaid       # "Any player who **paid their taxes** in full, gains **{_rnd_taxesPaidVP}VP** …"
+  LiberalTaxes2_004: LiberalTaxes2_Directive_TaxesRefused    # "Any player who **refused** to pay taxes may immediately make up the difference …"
+
+  # WallEvent2: the brick vote's aftermath, by whether the wall was built (wallBuilt)
+  WallEvent2_001: WallEvent2_Title
+  WallEvent2_002: WallEvent2_Narrative_TownspeopleGrateful   # "… the townspeople were grateful for support from the aristocracy."
+  WallEvent2_009: WallEvent2_Narrative_WallBuilt
+  WallEvent2_003: WallEvent2_Narrative_WallNotBuilt
+  WallEvent2_004: WallEvent2_Button                          # "Click to continue…", a popup's trigger label in both branches
+  WallEvent2_010: WallEvent2_Directive_WallBuilt_BuyBrick    # "… gain a **Memorial Brick**. They immediately gain **2VP** and **lose 1** …"
+  WallEvent2_005: WallEvent2_Directive_WallNotBuilt_BuyBrick # "… **lose 2** …"
+  WallEvent2_006: WallEvent2_Directive_RetrieveMarketTokens  # in both branches
+  WallEvent2_011: WallEvent2_Directive_WallBuilt_NoBrick     # "Any player who did **not** spend $1 for a brick, gains **1 Occult Knowledge** and a **Market token** …"
+  WallEvent2_007: WallEvent2_Directive_WallNotBuilt_NoBrick  # "Any player who did **not** build a piece of the wall gains a **Market token**…"
+  WallEvent2_012: WallEvent2_Directive_WallBuilt_RomaniVisits     # "**For the remainder of the game, at the end of each round there is a chance …**"
+  WallEvent2_008: WallEvent2_Directive_WallNotBuilt_RomaniVisits  # the same with a comma after "round"
+
+  # Caravansery: the Romani caravan's visit
+  Caravansery_001: Caravansery_Title
+  Caravansery_002: Caravansery_Narrative_01
+  Caravansery_004: Caravansery_Directive_01                  # "In turn order, any player with a **Market token** … may choose to purchase …:"
+  Caravansery_005: Caravansery_Directive_02                  # "**Pay $1: Gain 1 Ingredient or 1 Knowledge of your choice.**"
+  Caravansery_006: Caravansery_Narrative_02                  # "_We note that the caravan is always wandering …_"
+
+  # EssentialSalts, EssentialCons, EssentialSaltsRes: the resurrection
+  EssentialSalts_001: EssentialSalts_Title
+  EssentialSalts_002: EssentialSalts_Narrative_01
+  EssentialSalts_003: EssentialSalts_Narrative_02
+  EssentialSalts_004: EssentialSalts_Narrative_03
+  EssentialCons_003: EssentialCons_Narrative_01
+  EssentialCons_007: EssentialCons_Narrative_02              # essentialSaltsOutcome 1
+  EssentialCons_008: EssentialCons_Narrative_03
+  EssentialCons_004: EssentialCons_Narrative_04              # otherwise
+  EssentialCons_005: EssentialCons_Narrative_05
+  EssentialCons_006: EssentialCons_Narrative_06
+  EssentialCons_009: EssentialCons_Directive_01              # "Any player who chose to perform the resurrection **regains their Spouse** …"
+  EssentialCons_010: EssentialCons_Directive_02              # "They also **gain 1** {icon:creepy_icon} and **1** …", essentialSaltsOutcome 2
+  EssentialSaltsRes_001: EssentialSaltsRes_Narrative_01
+  EssentialSaltsRes_002: EssentialSaltsRes_Narrative_02
+  EssentialSaltsRes_003: EssentialSaltsRes_Narrative_03
+  EssentialSaltsRes_004: EssentialSaltsRes_Directive_01
+  EssentialSaltsRes_005: EssentialSaltsRes_Directive_02
+
+  # WitchIsolationResolution and WitchTensionResolution: the witch's journal, Generation III
+  WitchIsolationResolution_001: WitchIsolationResolution_Title
+  WitchIsolationResolution_003: WitchIsolationResolution_Narrative_01
+  WitchIsolationResolution_004: WitchIsolationResolution_Narrative_02
+  WitchIsolationResolution_005: WitchIsolationResolution_Directive
+  WitchTensionResolution_001: WitchTensionResolution_Title
+  WitchTensionResolution_002: WitchTensionResolution_Narrative_01
+  WitchTensionResolution_003: WitchTensionResolution_Narrative_02   # when the witch gained a Family Plot
+  WitchTensionResolution_004: WitchTensionResolution_Narrative_03
+  WitchTensionResolution_005: WitchTensionResolution_Directive
+
+  # TenseEventBad2, Guilt: journals
+  TenseEventBad2_001: TenseEventBad2_Title
+  TenseEventBad2_002: TenseEventBad2_Narrative_01
+  TenseEventBad2_003: TenseEventBad2_Narrative_02
+  TenseEventBad2_004: TenseEventBad2_Narrative_03
+  Guilt_001: Guilt_Title
+  Guilt_002: Guilt_GuiltLament_1                             # drawn into _rnd_guiltLament
+  Guilt_003: Guilt_GuiltLament_2
+  Guilt_004: Guilt_Narrative
+  Guilt_005: Guilt_Directive_01                              # "**Move backwards 1 space on a Journal Track of your choice.** …"
+  Guilt_006: Guilt_Directive_02
+
+  # CommemorativeIntro and WallEvent1: the Memorial's bricks
+  CommemorativeIntro_001: CommemorativeIntro_Title
+  CommemorativeIntro_002: CommemorativeIntro_Heading         # "**Letter from** **{featuredPlayerName} -** _27 August, 1862._"
+  CommemorativeIntro_003: CommemorativeIntro_Narrative_01
+  CommemorativeIntro_004: CommemorativeIntro_Narrative_02
+  CommemorativeIntro_005: CommemorativeIntro_Directive_01
+  CommemorativeIntro_006: CommemorativeIntro_Directive_02
+  WallEvent1_001: WallEvent1_Title
+  WallEvent1_002: WallEvent1_Narrative_01                    # "Each player is given an opportunity to purchase a **Memorial Brick** … _(we will gain_ **2VP** …"
+  WallEvent1_003: WallEvent1_Narrative_02
+  WallEvent1_004: WallEvent1_Heading                         # "**Monetary VOTE**"
+  WallEvent1_005: WallEvent1_Directive_01
+  WallEvent1_006: WallEvent1_Directive_02
+  WallEvent1_007: WallEvent1_Directive_03
+
+  # Tension3: the Tensions Increase hub, Generation III
+  Tension3_001: Tension3_Heading_Crossroads                  # "{icon:storybooktoken} **A Crossroads**"
+  Tension3_002: Tension3_Heading_ObsessionPenalty            # "**Obsession Penalty**"
+  Tension3_003: Tension3_Directive_ObsessionPenalty          # "Any player who does not Deepen their Obsession … will **lose {obsessionPenaltyVP}VP.**"
+
+  # TenseConfirm: the calm before the tension's end, by whether the hub was visited
+  TenseConfirm_001: TenseConfirm_Title
+  TenseConfirm_002: TenseConfirm_Narrative
+  TenseConfirm_004: TenseConfirm_Directive_RemoveRomaniToken      # "Remove the Romani token … from the {icon:creepy_icon} Track."
+  TenseConfirm_006: TenseConfirm_Directive_AngryMobStays               # "The {icon:angrymob_icon} Marker will remain where it is until the end of the round. …"
+  TenseConfirm_003: TenseConfirm_Directive_MoveAngryMobToRomaniToken   # "Move the {icon:angrymob_icon} Marker to the same space as the Romani token …"
+
+  # FP10VP, FPResearch2, FPSanity3, FPCreepy3: the Storybook tokens' sign-in
+  FP10VP_001: FP10VP_Title
+  FP10VP_002: FP10VP_Prompt                                  # "**Choose your player name and begin your destiny:**", Prompt_ChooseNameBeginDestiny with "player"
+  FPResearch2_001: FPResearch2_Title
+  FPSanity3_001: FPSanity3_Title
+  FPCreepy3_001: FPCreepy3_Title
