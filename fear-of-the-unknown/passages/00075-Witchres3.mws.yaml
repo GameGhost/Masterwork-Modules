@@ -8,7 +8,7 @@ layout: 'narration'
 nodes:
 # ../.source/FearoftheUnknown_Eng_v15.cs:10253
 - type: 'assign'
-  var: 'cursed'
+  var: 'witchHuntOutcome'
   expr: '2'
 # ../.source/FearoftheUnknown_Eng_v15.cs:10257
 - type: 'text'
@@ -20,7 +20,7 @@ nodes:
 # ../.source/FearoftheUnknown_Eng_v15.cs:10268
 - type: 'conditional'
   conditions:
-  - if: 'featuredPlayerName == falsewitch'
+  - if: 'featuredPlayerName == innocentAccusedName'
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:10270
     - type: 'text'
@@ -40,7 +40,7 @@ nodes:
     - type: 'text'
       # ../en-US.restext:870 | "Death is only the beginning!"
       value: 'restext://Witchres3_006'
-  - if: 'wsuspect == falsewitch'
+  - if: 'apprenticeSuspect == innocentAccusedName'
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:10284
     - type: 'text'
@@ -85,11 +85,11 @@ nodes:
   content:
   # ../.source/FearoftheUnknown_Eng_v15.cs:10325
   - type: 'conditional'
-    if: 'falsewitch == wsuspect'
+    if: 'innocentAccusedName == apprenticeSuspect'
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:10327
     - type: 'text'
-      # ../en-US.restext:874 | "The innocent {wsuspect} c..."
+      # ../en-US.restext:874 | "The innocent {apprenticeSuspect} c..."
       value: 'restext://Witchres3_010'
     # ../.source/FearoftheUnknown_Eng_v15.cs:10330
     - type: 'break'
@@ -101,12 +101,12 @@ nodes:
     else:
     # ../.source/FearoftheUnknown_Eng_v15.cs:10340
     - type: 'text'
-      # ../en-US.restext:872 | "**{falsewitch}** may **pe..."
+      # ../en-US.restext:872 | "**{innocentAccusedName}** may **pe..."
       value: 'restext://Witchres3_008'
     # ../.source/FearoftheUnknown_Eng_v15.cs:10350
     - type: 'break'
       style: 'paragraph'
     # ../.source/FearoftheUnknown_Eng_v15.cs:10354
     - type: 'text'
-      # ../en-US.restext:873 | "**{falsewitch}** must the..."
+      # ../en-US.restext:873 | "**{innocentAccusedName}** must the..."
       value: 'restext://Witchres3_009'

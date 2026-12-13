@@ -19,11 +19,11 @@ nodes:
   then:
   # ../.source/FearoftheUnknown_Eng_v15.cs:9860
   - type: 'text'
-    # ../en-US.restext:837 | "The {wsuspect} points at ..."
+    # ../en-US.restext:837 | "The {apprenticeSuspect} points at ..."
     value: 'restext://Witchres1_003'
   # ../.source/FearoftheUnknown_Eng_v15.cs:9869
   - type: 'let'
-    var: '_rnd_Witchres1_0'
+    var: '_rnd_apprenticeAccusation'
     # ../en-US.restext:838 | Witchres1_004 | "They claim to have seen t..."
     # ../en-US.restext:839 | Witchres1_005 | "They state that they hope..."
     expr: '["restext://Witchres1_004", "restext://Witchres1_005"].shuffled("Witchres1_0")[0]'
@@ -31,10 +31,10 @@ nodes:
   - type: 'break'
   # ../.source/FearoftheUnknown_Eng_v15.cs:9869
   - type: 'text'
-    # ../en-US.restext:840 | "{_rnd_Witchres1_0} Includ..."
+    # ../en-US.restext:840 | "{_rnd_apprenticeAccusation} Includ..."
     value: 'restext://Witchres1_006'
     lets:
-    - '_rnd_Witchres1_0'
+    - '_rnd_apprenticeAccusation'
 # ../.source/FearoftheUnknown_Eng_v15.cs:9874
 - type: 'break'
   style: 'paragraph'
@@ -52,7 +52,7 @@ nodes:
   onclick:
   # ../.source/FearoftheUnknown_Eng_v15.cs:9926
   - type: 'conditional'
-    if: 'witch == playerNameA'
+    if: 'witchName == playerNameA'
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:9928
     - type: 'goto'
@@ -60,7 +60,7 @@ nodes:
     else:
     # ../.source/FearoftheUnknown_Eng_v15.cs:9932
     - type: 'assign'
-      var: 'falsewitch'
+      var: 'innocentAccusedName'
       expr: 'playerNameA'
     # ../.source/FearoftheUnknown_Eng_v15.cs:9933
     - type: 'goto'
@@ -75,7 +75,7 @@ nodes:
   onclick:
   # ../.source/FearoftheUnknown_Eng_v15.cs:9940
   - type: 'conditional'
-    if: 'witch == playerNameB'
+    if: 'witchName == playerNameB'
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:9942
     - type: 'goto'
@@ -83,7 +83,7 @@ nodes:
     else:
     # ../.source/FearoftheUnknown_Eng_v15.cs:9946
     - type: 'assign'
-      var: 'falsewitch'
+      var: 'innocentAccusedName'
       expr: 'playerNameB'
     # ../.source/FearoftheUnknown_Eng_v15.cs:9947
     - type: 'goto'
@@ -102,7 +102,7 @@ nodes:
     onclick:
     # ../.source/FearoftheUnknown_Eng_v15.cs:9954
     - type: 'conditional'
-      if: 'witch == playerNameC'
+      if: 'witchName == playerNameC'
       then:
       # ../.source/FearoftheUnknown_Eng_v15.cs:9956
       - type: 'goto'
@@ -110,7 +110,7 @@ nodes:
       else:
       # ../.source/FearoftheUnknown_Eng_v15.cs:9960
       - type: 'assign'
-        var: 'falsewitch'
+        var: 'innocentAccusedName'
         expr: 'playerNameC'
       # ../.source/FearoftheUnknown_Eng_v15.cs:9961
       - type: 'goto'
@@ -129,7 +129,7 @@ nodes:
     onclick:
     # ../.source/FearoftheUnknown_Eng_v15.cs:9968
     - type: 'conditional'
-      if: 'witch == playerNameD'
+      if: 'witchName == playerNameD'
       then:
       # ../.source/FearoftheUnknown_Eng_v15.cs:9970
       - type: 'goto'
@@ -137,7 +137,7 @@ nodes:
       else:
       # ../.source/FearoftheUnknown_Eng_v15.cs:9974
       - type: 'assign'
-        var: 'falsewitch'
+        var: 'innocentAccusedName'
         expr: 'playerNameD'
       # ../.source/FearoftheUnknown_Eng_v15.cs:9975
       - type: 'goto'
@@ -156,7 +156,7 @@ nodes:
     onclick:
     # ../.source/FearoftheUnknown_Eng_v15.cs:9982
     - type: 'conditional'
-      if: 'witch == playerNameE'
+      if: 'witchName == playerNameE'
       then:
       # ../.source/FearoftheUnknown_Eng_v15.cs:9984
       - type: 'goto'
@@ -164,7 +164,7 @@ nodes:
       else:
       # ../.source/FearoftheUnknown_Eng_v15.cs:9988
       - type: 'assign'
-        var: 'falsewitch'
+        var: 'innocentAccusedName'
         expr: 'playerNameE'
       # ../.source/FearoftheUnknown_Eng_v15.cs:9989
       - type: 'goto'
@@ -178,12 +178,12 @@ nodes:
   then:
   # ../.source/FearoftheUnknown_Eng_v15.cs:9917
   - type: 'link'
-    label: '{wsuspect}'
+    label: '{apprenticeSuspect}'
     snapshot: true
     onclick:
     # ../.source/FearoftheUnknown_Eng_v15.cs:9996
     - type: 'conditional'
-      if: 'witch == wsuspect'
+      if: 'witchName == apprenticeSuspect'
       then:
       # ../.source/FearoftheUnknown_Eng_v15.cs:9998
       - type: 'goto'
@@ -191,8 +191,8 @@ nodes:
       else:
       # ../.source/FearoftheUnknown_Eng_v15.cs:10002
       - type: 'assign'
-        var: 'falsewitch'
-        expr: 'wsuspect'
+        var: 'innocentAccusedName'
+        expr: 'apprenticeSuspect'
       # ../.source/FearoftheUnknown_Eng_v15.cs:10003
       - type: 'goto'
         target: 'Witchres3' # ./00075-Witchres3.mws.yaml

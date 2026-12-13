@@ -31,7 +31,7 @@ nodes:
     content:
     # ../.source/FearoftheUnknown_Eng_v15.cs:4388
     - type: 'conditional'
-      if: 'creature == 1'
+      if: 'creatureRequestOutcome == 1'
       then:
       # ../.source/FearoftheUnknown_Eng_v15.cs:4390
       - type: 'text'
@@ -53,11 +53,11 @@ nodes:
       value: 'restext://Directive_PlaceSuspicionMarker_Lead'
     # ../.source/FearoftheUnknown_Eng_v15.cs:4404
     - type: 'conditional'
-      if: '!Privatized'
+      if: '!privatizedStarted'
       then:
       # ../.source/FearoftheUnknown_Eng_v15.cs:4406
       - type: 'assign'
-        var: 'Privatized'
+        var: 'privatizedStarted'
         expr: '1'
       # ../.source/FearoftheUnknown_Eng_v15.cs:4407
       - type: 'assign'
@@ -115,7 +115,7 @@ nodes:
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:4477
 - type: 'conditional'
-  if: 'creature == 1'
+  if: 'creatureRequestOutcome == 1'
   then:
   # ../.source/FearoftheUnknown_Eng_v15.cs:4482
   - type: 'section'
@@ -151,7 +151,7 @@ nodes:
     layout: 'end_of_round'
     # ../en-US.restext:34 | "Click here at the end of ..."
     label: 'restext://Click_EndRound_MoveNextRound'
-    target: '${creature == 1 && exped == 0 ? "Expedition1" : "JailEventA"}' # ./00049-Expedition1.mws.yaml, ./00290-JailEventA.mws.yaml
+    target: '${creatureRequestOutcome == 1 && creatureKilled == 0 ? "Expedition1" : "JailEventA"}' # ./00049-Expedition1.mws.yaml, ./00290-JailEventA.mws.yaml
     # ../en-US.restext:375 | "End of Round"
     okay: 'restext://UIButton_EndOfRound'
     onclose:

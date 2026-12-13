@@ -5,14 +5,14 @@ passage_id: 'NoteonDracula'
 suppress: [passage-key-role, numbered-key, run-numbering]  # An authors' note, never reached in play; its keys keep their numbers
 # ../en-US.restext:2110 | NoteonDracula_001 | "The Count Gains a Foothold"
 # ../en-US.restext:2111 | NoteonDracula_002 | "The Count Vanishes"
-title: '{businesscount > asylumcount ? "restext://NoteonDracula_001" : "restext://NoteonDracula_002"}'
+title: '{businessmanDonationTotal > asylumDonationTotal ? "restext://NoteonDracula_001" : "restext://NoteonDracula_002"}'
 tags:
 - 'NOTE'
 layout: 'narration'
 nodes:
 # ../.source/FearoftheUnknown_Eng_v15.cs:28158
 - type: 'conditional'
-  if: 'businesscount > asylumcount'
+  if: 'businessmanDonationTotal > asylumDonationTotal'
   then:
   # ../.source/FearoftheUnknown_Eng_v15.cs:28166
   - type: 'text'
@@ -41,7 +41,7 @@ nodes:
 - type: 'break'
 # ../.source/FearoftheUnknown_Eng_v15.cs:28190
 - type: 'conditional'
-  if: 'businesscount > asylumcount'
+  if: 'businessmanDonationTotal > asylumDonationTotal'
   then:
   # ../.source/FearoftheUnknown_Eng_v15.cs:28192
   - type: 'text'
@@ -57,13 +57,13 @@ nodes:
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:28206
 - type: 'text'
-  value: '{cureplayer}'
+  value: '{businessmanCurePlayerName}'
 # ../.source/FearoftheUnknown_Eng_v15.cs:28207
 - type: 'break'
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:28209
 - type: 'conditional'
-  if: '!cureplayer'
+  if: '!businessmanCurePlayerName'
   then:
   # ../.source/FearoftheUnknown_Eng_v15.cs:28211
   - type: 'goto'
@@ -71,16 +71,16 @@ nodes:
   else:
   # ../.source/FearoftheUnknown_Eng_v15.cs:28215
   - type: 'conditional'
-    if: 'curecount == "no"'
+    if: 'businessmanCureAccepted == "no"'
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:28217
     - type: 'text'
-      # ../en-US.restext:2119 | "penalty to the {cureplayer}"
+      # ../en-US.restext:2119 | "penalty to the {businessmanCurePlayerName}"
       value: 'restext://NoteonDracula_010'
     else:
     # ../.source/FearoftheUnknown_Eng_v15.cs:28224
     - type: 'text'
-      # ../en-US.restext:2118 | "thanks to the {cureplayer}"
+      # ../en-US.restext:2118 | "thanks to the {businessmanCurePlayerName}"
       value: 'restext://NoteonDracula_009'
 # ../.source/FearoftheUnknown_Eng_v15.cs:28228
 - type: 'break'
@@ -93,7 +93,7 @@ nodes:
 - type: 'break'
 # ../.source/FearoftheUnknown_Eng_v15.cs:28233
 - type: 'text'
-  # ../en-US.restext:2121 | "{bhome} gains **The House..."
+  # ../en-US.restext:2121 | "{houseOnTheHillOwnerName} gains **The House..."
   value: 'restext://NoteonDracula_012'
 # ../.source/FearoftheUnknown_Eng_v15.cs:28242
 - type: 'break'

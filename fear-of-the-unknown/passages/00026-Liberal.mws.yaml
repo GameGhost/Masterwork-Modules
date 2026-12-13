@@ -21,7 +21,7 @@ nodes:
     okay: 'restext://UIButton_Accept'
     header:
     - type: 'switch'
-      on: 'creature'
+      on: 'creatureRequestOutcome'
       cases:
       - match: 2
         nodes:
@@ -37,7 +37,7 @@ nodes:
           style: 'setup-image'
     content:
     - type: 'switch'
-      on: 'creature'
+      on: 'creatureRequestOutcome'
       cases:
       - match: 2
         nodes:
@@ -126,7 +126,7 @@ nodes:
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:4679
 - type: 'conditional'
-  if: 'creature == 1'
+  if: 'creatureRequestOutcome == 1'
   then:
   # ../.source/FearoftheUnknown_Eng_v15.cs:4683
   - type: 'section'
@@ -163,7 +163,7 @@ nodes:
     layout: 'end_of_round'
     # ../en-US.restext:30 | "Click here to continue to..."
     label: 'restext://Click_ContinueNextRound'
-    target: '${creature == 1 && exped == 0 ? "Expedition1" : "LiberalEvent3"}' # ./00049-Expedition1.mws.yaml, ./00258-LiberalEvent3.mws.yaml
+    target: '${creatureRequestOutcome == 1 && creatureKilled == 0 ? "Expedition1" : "LiberalEvent3"}' # ./00049-Expedition1.mws.yaml, ./00258-LiberalEvent3.mws.yaml
     # ../en-US.restext:375 | "End of Round"
     okay: 'restext://UIButton_EndOfRound'
     onclose:

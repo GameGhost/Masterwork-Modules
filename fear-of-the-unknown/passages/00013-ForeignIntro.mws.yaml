@@ -89,7 +89,7 @@ nodes:
   value: 'restext://ForeignIntro_008'
 # ../.source/FearoftheUnknown_Eng_v15.cs:3207
 - type: 'assign'
-  var: 'path4'
+  var: 'generationPath'
   expr: '"PEForeign"'
 # ../.source/FearoftheUnknown_Eng_v15.cs:3206
 - type: 'break'
@@ -102,25 +102,25 @@ nodes:
   snapshot: true
 # ../.source/FearoftheUnknown_Eng_v15.cs:3211
 - type: 'assign'
-  var: 'brickvalue'
+  var: 'memorialBrickVP'
   expr: 'rand_between(1, 2, "ForeignIntro_4")'
 # ../.source/FearoftheUnknown_Eng_v15.cs:3212
 - type: 'conditional'
   conditions:
-  - if: 'kill == "butcher"'
+  - if: 'killedTownsperson == "butcher"'
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:3214
     - type: 'assign'
-      var: 'wsuspect'
+      var: 'apprenticeSuspect'
       # ../en-US.restext:491 | "Butcher's Apprentice"
-      expr: '"restext://ForeignIntro_010"'
-  - if: 'kill == "blacksmith"'
+      expr: '"restext://Townsperson_ButchersApprentice"'
+  - if: 'killedTownsperson == "blacksmith"'
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:3218
     - type: 'assign'
-      var: 'wsuspect'
+      var: 'apprenticeSuspect'
       # ../en-US.restext:492 | "Blacksmith's Apprentice"
-      expr: '"restext://ForeignIntro_011"'
+      expr: '"restext://Townsperson_BlacksmithsApprentice"'
 # ../.source/FearoftheUnknown_Eng_v15.cs:3220
 - type: 'switch'
   on: 'playerCount'
@@ -129,40 +129,40 @@ nodes:
     nodes:
     # ../.source/FearoftheUnknown_Eng_v15.cs:3222
     - type: 'assign'
-      var: 'witch'
-      expr: '[playerNameA, playerNameB, playerNameA, playerNameB, wsuspect].shuffled("ForeignIntro_5")[0]'
+      var: 'witchName'
+      expr: '[playerNameA, playerNameB, playerNameA, playerNameB, apprenticeSuspect].shuffled("ForeignIntro_5")[0]'
   - match: 3
     nodes:
     # ../.source/FearoftheUnknown_Eng_v15.cs:3226
     - type: 'assign'
-      var: 'witch'
-      expr: '[playerNameA, playerNameB, playerNameC, playerNameA, playerNameB, playerNameC, wsuspect].shuffled("ForeignIntro_6")[0]'
+      var: 'witchName'
+      expr: '[playerNameA, playerNameB, playerNameC, playerNameA, playerNameB, playerNameC, apprenticeSuspect].shuffled("ForeignIntro_6")[0]'
   - match: 4
     nodes:
     # ../.source/FearoftheUnknown_Eng_v15.cs:3230
     - type: 'assign'
-      var: 'witch'
+      var: 'witchName'
       expr: '[playerNameA, playerNameB, playerNameC, playerNameD].shuffled("ForeignIntro_7")[0]'
   - match: 5
     nodes:
     # ../.source/FearoftheUnknown_Eng_v15.cs:3234
     - type: 'assign'
-      var: 'witch'
+      var: 'witchName'
       expr: '[playerNameA, playerNameB, playerNameC, playerNameD, playerNameE].shuffled("ForeignIntro_8")[0]'
 # ../.source/FearoftheUnknown_Eng_v15.cs:3236
 - type: 'assign'
-  var: 'witAI'
-  # ../en-US.restext:327 | Title_Church | "Church"
-  # ../en-US.restext:366 | Title_TravelingCaravan | "Traveling Caravan"
-  # ../en-US.restext:338 | Title_LaborersUnion | "Laborer's Union"
-  expr: '["restext://Title_Church", "restext://Title_TravelingCaravan", "restext://Title_LaborersUnion"].shuffled("ForeignIntro_9")[0]'
+  var: 'apprenticeFirstHexLocation'
+  # ../en-US.restext:327 | Location_Church | "Church"
+  # ../en-US.restext:366 | Location_TravelingCaravan | "Traveling Caravan"
+  # ../en-US.restext:338 | Location_LaborersUnion | "Laborer's Union"
+  expr: '["restext://Location_Church", "restext://Location_TravelingCaravan", "restext://Location_LaborersUnion"].shuffled("ForeignIntro_9")[0]'
 # ../.source/FearoftheUnknown_Eng_v15.cs:3237
 - type: 'assign'
-  var: 'witAI2'
-  # ../en-US.restext:346 | Title_Park | "Park"
-  # ../en-US.restext:325 | Title_BuildersOffice | "Builder's Office"
-  # ../en-US.restext:326 | Title_Cemetery | "Cemetery"
-  expr: '["restext://Title_Park", "restext://Title_BuildersOffice", "restext://Title_Cemetery"].shuffled("ForeignIntro_10")[0]'
+  var: 'apprenticeSecondHexLocation'
+  # ../en-US.restext:346 | Location_Park | "Park"
+  # ../en-US.restext:325 | Location_BuildersOffice | "Builder's Office"
+  # ../en-US.restext:326 | Location_Cemetery | "Cemetery"
+  expr: '["restext://Location_Park", "restext://Location_BuildersOffice", "restext://Location_Cemetery"].shuffled("ForeignIntro_10")[0]'
 # ../.source/FearoftheUnknown_Eng_v15.cs:3238
 - type: 'conditional'
   conditions:
@@ -170,83 +170,83 @@ nodes:
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:3240
     - type: 'assign'
-      var: 'pointAI'
+      var: 'apprenticeAccusedPlayerName'
       expr: '[playerNameA, playerNameB].shuffled("ForeignIntro_11")[0]'
     # ../.source/FearoftheUnknown_Eng_v15.cs:3241
     - type: 'switch'
-      on: 'wsuspect'
+      on: 'apprenticeSuspect'
       cases:
-      - match: 'restext://ForeignIntro_010'
+      - match: 'restext://Townsperson_ButchersApprentice'
         nodes:
         # ../.source/FearoftheUnknown_Eng_v15.cs:3243
         - type: 'assign'
-          var: 'hexAI'
-          # ../en-US.restext:493 | ForeignIntro_018 | "Farmer's Apprentice"
-          # ../en-US.restext:338 | Title_LaborersUnion | "Laborer's Union"
-          expr: '["restext://ForeignIntro_018", "restext://Title_LaborersUnion"].shuffled("ForeignIntro_12")[0]'
-      - match: 'restext://ForeignIntro_011'
+          var: 'apprenticeLastHexLocation'
+          # ../en-US.restext:493 | Townsperson_FarmersApprentice | "Farmer's Apprentice"
+          # ../en-US.restext:338 | Location_LaborersUnion | "Laborer's Union"
+          expr: '["restext://Townsperson_FarmersApprentice", "restext://Location_LaborersUnion"].shuffled("ForeignIntro_12")[0]'
+      - match: 'restext://Townsperson_BlacksmithsApprentice'
         nodes:
         # ../.source/FearoftheUnknown_Eng_v15.cs:3247
         - type: 'assign'
-          var: 'hexAI'
-          # ../en-US.restext:492 | ForeignIntro_011 | "Blacksmith's Apprentice"
-          # ../en-US.restext:338 | Title_LaborersUnion | "Laborer's Union"
-          expr: '["restext://ForeignIntro_011", "restext://Title_LaborersUnion"].shuffled("ForeignIntro_13")[0]'
+          var: 'apprenticeLastHexLocation'
+          # ../en-US.restext:492 | Townsperson_BlacksmithsApprentice | "Blacksmith's Apprentice"
+          # ../en-US.restext:338 | Location_LaborersUnion | "Laborer's Union"
+          expr: '["restext://Townsperson_BlacksmithsApprentice", "restext://Location_LaborersUnion"].shuffled("ForeignIntro_13")[0]'
   - if: 'playerCount == 3'
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:3252
     - type: 'assign'
-      var: 'pointAI'
+      var: 'apprenticeAccusedPlayerName'
       expr: '[playerNameA, playerNameB, playerNameC].shuffled("ForeignIntro_14")[0]'
     # ../.source/FearoftheUnknown_Eng_v15.cs:3253
     - type: 'switch'
-      on: 'wsuspect'
+      on: 'apprenticeSuspect'
       cases:
-      - match: 'restext://ForeignIntro_010'
+      - match: 'restext://Townsperson_ButchersApprentice'
         nodes:
         # ../.source/FearoftheUnknown_Eng_v15.cs:3255
         - type: 'assign'
-          var: 'hexAI'
-          # ../en-US.restext:493 | ForeignIntro_018 | "Farmer's Apprentice"
-          # ../en-US.restext:338 | Title_LaborersUnion | "Laborer's Union"
-          expr: '["restext://ForeignIntro_018", "restext://Title_LaborersUnion"].shuffled("ForeignIntro_15")[0]'
-      - match: 'restext://ForeignIntro_011'
+          var: 'apprenticeLastHexLocation'
+          # ../en-US.restext:493 | Townsperson_FarmersApprentice | "Farmer's Apprentice"
+          # ../en-US.restext:338 | Location_LaborersUnion | "Laborer's Union"
+          expr: '["restext://Townsperson_FarmersApprentice", "restext://Location_LaborersUnion"].shuffled("ForeignIntro_15")[0]'
+      - match: 'restext://Townsperson_BlacksmithsApprentice'
         nodes:
         # ../.source/FearoftheUnknown_Eng_v15.cs:3259
         - type: 'assign'
-          var: 'hexAI'
-          # ../en-US.restext:492 | ForeignIntro_011 | "Blacksmith's Apprentice"
-          # ../en-US.restext:338 | Title_LaborersUnion | "Laborer's Union"
-          expr: '["restext://ForeignIntro_011", "restext://Title_LaborersUnion"].shuffled("ForeignIntro_16")[0]'
+          var: 'apprenticeLastHexLocation'
+          # ../en-US.restext:492 | Townsperson_BlacksmithsApprentice | "Blacksmith's Apprentice"
+          # ../en-US.restext:338 | Location_LaborersUnion | "Laborer's Union"
+          expr: '["restext://Townsperson_BlacksmithsApprentice", "restext://Location_LaborersUnion"].shuffled("ForeignIntro_16")[0]'
 # ../.source/FearoftheUnknown_Eng_v15.cs:3262
 - type: 'assign'
-  var: 'visit'
+  var: 'caravanPath'
   expr: '0'
 # ../.source/FearoftheUnknown_Eng_v15.cs:3263
 - type: 'assign'
-  var: 'carcount'
+  var: 'caravanVisitCount'
   expr: '0'
 # ../.source/FearoftheUnknown_Eng_v15.cs:3264
 - type: 'assign'
-  var: 'id'
+  var: 'identifiedPlayerCount'
   expr: '0'
 # ../.source/FearoftheUnknown_Eng_v15.cs:3265
 - type: 'assign'
-  var: 'idA'
+  var: 'identifiedA'
   expr: '0'
 # ../.source/FearoftheUnknown_Eng_v15.cs:3266
 - type: 'assign'
-  var: 'idB'
+  var: 'identifiedB'
   expr: '0'
 # ../.source/FearoftheUnknown_Eng_v15.cs:3267
 - type: 'assign'
-  var: 'idC'
+  var: 'identifiedC'
   expr: '0'
 # ../.source/FearoftheUnknown_Eng_v15.cs:3268
 - type: 'assign'
-  var: 'idD'
+  var: 'identifiedD'
   expr: '0'
 # ../.source/FearoftheUnknown_Eng_v15.cs:3269
 - type: 'assign'
-  var: 'idE'
+  var: 'identifiedE'
   expr: '0'

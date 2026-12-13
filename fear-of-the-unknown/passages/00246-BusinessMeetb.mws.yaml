@@ -8,14 +8,14 @@ layout: 'narration'
 nodes:
 # ../.source/FearoftheUnknown_Eng_v15.cs:28091
 - type: 'text'
-  # ../en-US.restext:2103 | "**Journal Entry of {busm} -** "
+  # ../en-US.restext:2103 | "**Journal Entry of {businessmanMeetingPlayerName} -** "
   value: 'restext://BusinessMeetb_002'
 # ../.source/FearoftheUnknown_Eng_v15.cs:28097
 - type: 'include_passage'
   target: 'date1a' # ./00207-date1a.mws.yaml
 # ../.source/FearoftheUnknown_Eng_v15.cs:28102
 - type: 'let'
-  var: '_rnd_BusinessMeetb_0'
+  var: '_rnd_businessmanStudyScene'
   # ../en-US.restext:2104 | BusinessMeetb_003 | "The Count and what appear..."
   # ../en-US.restext:2105 | BusinessMeetb_004 | "The Count's attendant ush..."
   expr: '["restext://BusinessMeetb_003", "restext://BusinessMeetb_004"].shuffled("BusinessMeetb_0")[0]'
@@ -24,9 +24,9 @@ nodes:
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:28102
 - type: 'text'
-  value: '{_rnd_BusinessMeetb_0}'
+  value: '{_rnd_businessmanStudyScene}'
   lets:
-  - '_rnd_BusinessMeetb_0'
+  - '_rnd_businessmanStudyScene'
 # ../.source/FearoftheUnknown_Eng_v15.cs:28103
 - type: 'break'
   style: 'paragraph'
@@ -47,35 +47,35 @@ nodes:
 # ../.source/FearoftheUnknown_Eng_v15.cs:28112
 - type: 'conditional'
   conditions:
-  - if: 'busm == playerNameA'
+  - if: 'businessmanMeetingPlayerName == playerNameA'
     then:
     - type: 'link'
       # ../en-US.restext:29 | "Click to continue..."
       label: 'restext://Click_ToContinue'
       target: 'BusMeetA' # ./00149-BusMeetA.mws.yaml
       snapshot: true
-  - if: 'busm == playerNameB'
+  - if: 'businessmanMeetingPlayerName == playerNameB'
     then:
     - type: 'link'
       # ../en-US.restext:29 | "Click to continue..."
       label: 'restext://Click_ToContinue'
       target: 'BusMeetB' # ./00148-BusMeetB.mws.yaml
       snapshot: true
-  - if: 'busm == playerNameC'
+  - if: 'businessmanMeetingPlayerName == playerNameC'
     then:
     - type: 'link'
       # ../en-US.restext:29 | "Click to continue..."
       label: 'restext://Click_ToContinue'
       target: 'BusMeetC' # ./00147-BusMeetC.mws.yaml
       snapshot: true
-  - if: 'busm == playerNameD'
+  - if: 'businessmanMeetingPlayerName == playerNameD'
     then:
     - type: 'link'
       # ../en-US.restext:29 | "Click to continue..."
       label: 'restext://Click_ToContinue'
       target: 'BusMeetD' # ./00150-BusMeetD.mws.yaml
       snapshot: true
-  - if: 'busm == playerNameE'
+  - if: 'businessmanMeetingPlayerName == playerNameE'
     then:
     - type: 'link'
       # ../en-US.restext:29 | "Click to continue..."

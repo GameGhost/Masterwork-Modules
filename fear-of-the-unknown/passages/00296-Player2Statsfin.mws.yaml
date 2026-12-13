@@ -4,12 +4,12 @@ format: 'mws/0.6'
 passage_id: 'Player2Statsfin'
 # ../en-US.restext:2444 | Player2Statsfin_001 | "{_rpl_completedWarriorNameB} ..."
 # ../en-US.restext:328 | Title_Complete | "Complete"
-title: '{warriorB ? "restext://Player2Statsfin_001" : "restext://Title_Complete"}'
+title: '{warriorNameB ? "restext://Player2Statsfin_001" : "restext://Title_Complete"}'
 layout: 'narration'
 nodes:
 # ../.source/FearoftheUnknown_Eng_v15.cs:32583
 - type: 'conditional'
-  if: '!warriorB_submitted'
+  if: '!warriorNameB_submitted'
   then:
   - type: 'popup'
     layout: 'prompt'
@@ -19,38 +19,38 @@ nodes:
       value: 'restext://Directive_EnterWarriorName'
     - type: 'input'
       label: ''
-      var: 'warriorB'
+      var: 'warriorNameB'
     # ../en-US.restext:373 | "Continue"
     okay: 'restext://UIButton_Continue'
     onclose:
     - type: 'assign'
-      var: 'warriorB_submitted'
+      var: 'warriorNameB_submitted'
       expr: 'true'
     snapshot: true
     target: 'Player2Statsfin' # ./00296-Player2Statsfin.mws.yaml
 # ../.source/FearoftheUnknown_Eng_v15.cs:32599
 - type: 'conditional'
-  if: 'warriorB'
+  if: 'warriorNameB'
   then:
   # ../.source/FearoftheUnknown_Eng_v15.cs:32600
   - type: 'let'
-    var: '_rpl_Player2Statsfin_0'
-    expr: 'warriorB.replace("_2", "")'
+    var: '_rpl_completedWarriorNameB'
+    expr: 'warriorNameB.replace("_2", "")'
 # ../.source/FearoftheUnknown_Eng_v15.cs:32607
 - type: 'text'
-  # ../en-US.restext:2445 | "Agility: **{agiB}**"
+  # ../en-US.restext:2445 | "Agility: **{agilityB}**"
   value: 'restext://Player2Statsfin_002'
 # ../.source/FearoftheUnknown_Eng_v15.cs:32612
 - type: 'break'
 # ../.source/FearoftheUnknown_Eng_v15.cs:32613
 - type: 'text'
-  # ../en-US.restext:2446 | "Strength: **{strB}**"
+  # ../en-US.restext:2446 | "Strength: **{strengthB}**"
   value: 'restext://Player2Statsfin_003'
 # ../.source/FearoftheUnknown_Eng_v15.cs:32618
 - type: 'break'
 # ../.source/FearoftheUnknown_Eng_v15.cs:32619
 - type: 'text'
-  # ../en-US.restext:2447 | "Life: **{hitB}**"
+  # ../en-US.restext:2447 | "Life: **{lifeB}**"
   value: 'restext://Player2Statsfin_004'
 # ../.source/FearoftheUnknown_Eng_v15.cs:32624
 - type: 'break'

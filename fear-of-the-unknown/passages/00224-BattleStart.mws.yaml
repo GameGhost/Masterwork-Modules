@@ -8,11 +8,11 @@ layout: 'narration'
 nodes:
 # ../.source/FearoftheUnknown_Eng_v15.cs:25799
 - type: 'let'
-  var: '_rpl_BattleStart_0'
-  expr: 'active.replace("_1", "").replace("_2", "").replace("_3", "").replace("_4", "").replace("_5", "")'
+  var: '_rpl_attackerName'
+  expr: 'attackingWarrior.replace("_1", "").replace("_2", "").replace("_3", "").replace("_4", "").replace("_5", "")'
 # ../.source/FearoftheUnknown_Eng_v15.cs:25801
 - type: 'let'
-  var: '_rnd_BattleStart_1'
+  var: '_rnd_attackMove'
   # ../en-US.restext:1903 | BattleStart_002 | "attacks"
   # ../en-US.restext:1904 | BattleStart_003 | "swings wildly at"
   # ../en-US.restext:1905 | BattleStart_004 | "rams into"
@@ -29,99 +29,99 @@ nodes:
   expr: '["restext://BattleStart_002", "restext://BattleStart_003", "restext://BattleStart_004", "restext://BattleStart_005", "restext://BattleStart_006", "restext://BattleStart_007", "restext://BattleStart_008", "restext://BattleStart_009", "restext://BattleStart_010", "restext://BattleStart_011", "restext://BattleStart_012", "restext://BattleStart_013", "restext://BattleStart_014"].shuffled("BattleStart_0")[0]'
 # ../.source/FearoftheUnknown_Eng_v15.cs:25804
 - type: 'let'
-  var: '_rpl_BattleStart_2'
-  expr: 'target.replace("_1", "").replace("_2", "").replace("_3", "").replace("_4", "").replace("_5", "")'
+  var: '_rpl_defenderNameAttacked'
+  expr: 'defendingWarrior.replace("_1", "").replace("_2", "").replace("_3", "").replace("_4", "").replace("_5", "")'
 # ../.source/FearoftheUnknown_Eng_v15.cs:25799
 - type: 'text'
-  # ../en-US.restext:1916 | "{_rpl_BattleStart_0} {_rn..."
+  # ../en-US.restext:1916 | "{_rpl_attackerName} {_rn..."
   value: 'restext://BattleStart_015'
   lets:
-  - '_rpl_BattleStart_0'
-  - '_rnd_BattleStart_1'
-  - '_rpl_BattleStart_2'
+  - '_rpl_attackerName'
+  - '_rnd_attackMove'
+  - '_rpl_defenderNameAttacked'
 # ../.source/FearoftheUnknown_Eng_v15.cs:25807
 - type: 'conditional'
   conditions:
-  - if: 'active == warriorA'
+  - if: 'attackingWarrior == warriorNameA'
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:25809
     - type: 'assign'
-      var: 'tempstr'
-      expr: 'strA'
-  - if: 'active == warriorB'
+      var: 'attackerStrength'
+      expr: 'strengthA'
+  - if: 'attackingWarrior == warriorNameB'
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:25813
     - type: 'assign'
-      var: 'tempstr'
-      expr: 'strB'
-  - if: 'active == warriorC'
+      var: 'attackerStrength'
+      expr: 'strengthB'
+  - if: 'attackingWarrior == warriorNameC'
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:25817
     - type: 'assign'
-      var: 'tempstr'
-      expr: 'strC'
-  - if: 'active == warriorD'
+      var: 'attackerStrength'
+      expr: 'strengthC'
+  - if: 'attackingWarrior == warriorNameD'
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:25821
     - type: 'assign'
-      var: 'tempstr'
-      expr: 'strD'
-  - if: 'active == warriorE'
+      var: 'attackerStrength'
+      expr: 'strengthD'
+  - if: 'attackingWarrior == warriorNameE'
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:25825
     - type: 'assign'
-      var: 'tempstr'
-      expr: 'strE'
+      var: 'attackerStrength'
+      expr: 'strengthE'
 # ../.source/FearoftheUnknown_Eng_v15.cs:25828
 - type: 'conditional'
   conditions:
-  - if: 'target == warriorA'
+  - if: 'defendingWarrior == warriorNameA'
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:25830
     - type: 'assign'
-      var: 'tempagi'
-      expr: 'agiA'
-  - if: 'target == warriorB'
+      var: 'defenderAgility'
+      expr: 'agilityA'
+  - if: 'defendingWarrior == warriorNameB'
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:25834
     - type: 'assign'
-      var: 'tempagi'
-      expr: 'agiB'
-  - if: 'target == warriorC'
+      var: 'defenderAgility'
+      expr: 'agilityB'
+  - if: 'defendingWarrior == warriorNameC'
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:25838
     - type: 'assign'
-      var: 'tempagi'
-      expr: 'agiC'
-  - if: 'target == warriorD'
+      var: 'defenderAgility'
+      expr: 'agilityC'
+  - if: 'defendingWarrior == warriorNameD'
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:25842
     - type: 'assign'
-      var: 'tempagi'
-      expr: 'agiD'
-  - if: 'target == warriorE'
+      var: 'defenderAgility'
+      expr: 'agilityD'
+  - if: 'defendingWarrior == warriorNameE'
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:25846
     - type: 'assign'
-      var: 'tempagi'
-      expr: 'agiE'
+      var: 'defenderAgility'
+      expr: 'agilityE'
 # ../.source/FearoftheUnknown_Eng_v15.cs:25848
 - type: 'let'
-  var: '_rnd_BattleStart_3'
+  var: '_rnd_dodgeRoll'
   expr: 'rand_between(1, 40, "BattleStart_1")'
 # ../.source/FearoftheUnknown_Eng_v15.cs:25806
 - type: 'break'
 # ../.source/FearoftheUnknown_Eng_v15.cs:25848
 - type: 'conditional'
-  if: '_rnd_BattleStart_3 > tempagi'
+  if: '_rnd_dodgeRoll > defenderAgility'
   then:
   # ../.source/FearoftheUnknown_Eng_v15.cs:25850
   - type: 'let'
-    var: '_rpl_BattleStart_4'
-    expr: 'target.replace("_1", "").replace("_2", "").replace("_3", "").replace("_4", "").replace("_5", "")'
+    var: '_rpl_defenderNameHit'
+    expr: 'defendingWarrior.replace("_1", "").replace("_2", "").replace("_3", "").replace("_4", "").replace("_5", "")'
   # ../.source/FearoftheUnknown_Eng_v15.cs:25853
   - type: 'let'
-    var: '_rnd_BattleStart_5'
+    var: '_rnd_hitReaction'
     # ../en-US.restext:1924 | BattleStart_023 | "is unable to avoid the at..."
     # ../en-US.restext:1925 | BattleStart_024 | "absorbs the crushing impa..."
     # ../en-US.restext:1926 | BattleStart_025 | "spins wildly in the air b..."
@@ -135,86 +135,86 @@ nodes:
     expr: '["restext://BattleStart_023", "restext://BattleStart_024", "restext://BattleStart_025", "restext://BattleStart_026", "restext://BattleStart_027", "restext://BattleStart_028", "restext://BattleStart_029", "restext://BattleStart_030", "restext://BattleStart_031", "restext://BattleStart_032"].shuffled("BattleStart_2")[0]'
   # ../.source/FearoftheUnknown_Eng_v15.cs:25850
   - type: 'text'
-    # ../en-US.restext:1934 | "{_rpl_BattleStart_4} {_rn..."
+    # ../en-US.restext:1934 | "{_rpl_defenderNameHit} {_rn..."
     value: 'restext://BattleStart_033'
     lets:
-    - '_rpl_BattleStart_4'
-    - '_rnd_BattleStart_5'
+    - '_rpl_defenderNameHit'
+    - '_rnd_hitReaction'
   # ../.source/FearoftheUnknown_Eng_v15.cs:25865
   - type: 'conditional'
-    if: 'target == warriorA'
+    if: 'defendingWarrior == warriorNameA'
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:25867
     - type: 'assign'
-      var: 'hitA'
-      expr: 'hitA - tempstr'
+      var: 'lifeA'
+      expr: 'lifeA - attackerStrength'
     # ../.source/FearoftheUnknown_Eng_v15.cs:25868
     - type: 'assign'
-      var: 'temphit'
-      expr: 'hitA'
+      var: 'defenderLife'
+      expr: 'lifeA'
   # ../.source/FearoftheUnknown_Eng_v15.cs:25870
   - type: 'conditional'
-    if: 'target == warriorB'
+    if: 'defendingWarrior == warriorNameB'
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:25872
     - type: 'assign'
-      var: 'hitB'
-      expr: 'hitB - tempstr'
+      var: 'lifeB'
+      expr: 'lifeB - attackerStrength'
     # ../.source/FearoftheUnknown_Eng_v15.cs:25873
     - type: 'assign'
-      var: 'temphit'
-      expr: 'hitB'
+      var: 'defenderLife'
+      expr: 'lifeB'
   # ../.source/FearoftheUnknown_Eng_v15.cs:25875
   - type: 'conditional'
-    if: 'target == warriorC'
+    if: 'defendingWarrior == warriorNameC'
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:25877
     - type: 'assign'
-      var: 'hitC'
-      expr: 'hitC - tempstr'
+      var: 'lifeC'
+      expr: 'lifeC - attackerStrength'
     # ../.source/FearoftheUnknown_Eng_v15.cs:25878
     - type: 'assign'
-      var: 'temphit'
-      expr: 'hitC'
+      var: 'defenderLife'
+      expr: 'lifeC'
   # ../.source/FearoftheUnknown_Eng_v15.cs:25880
   - type: 'conditional'
-    if: 'target == warriorD'
+    if: 'defendingWarrior == warriorNameD'
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:25882
     - type: 'assign'
-      var: 'hitD'
-      expr: 'hitD - tempstr'
+      var: 'lifeD'
+      expr: 'lifeD - attackerStrength'
     # ../.source/FearoftheUnknown_Eng_v15.cs:25883
     - type: 'assign'
-      var: 'temphit'
-      expr: 'hitD'
+      var: 'defenderLife'
+      expr: 'lifeD'
   # ../.source/FearoftheUnknown_Eng_v15.cs:25885
   - type: 'conditional'
-    if: 'target == warriorE'
+    if: 'defendingWarrior == warriorNameE'
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:25887
     - type: 'assign'
-      var: 'hitE'
-      expr: 'hitE - tempstr'
+      var: 'lifeE'
+      expr: 'lifeE - attackerStrength'
     # ../.source/FearoftheUnknown_Eng_v15.cs:25888
     - type: 'assign'
-      var: 'temphit'
-      expr: 'hitE'
+      var: 'defenderLife'
+      expr: 'lifeE'
   # ../.source/FearoftheUnknown_Eng_v15.cs:25863
   - type: 'break'
     style: 'paragraph'
   else:
   # ../.source/FearoftheUnknown_Eng_v15.cs:25894
   - type: 'assign'
-    var: 'temphit'
+    var: 'defenderLife'
     expr: '100'
   # ../.source/FearoftheUnknown_Eng_v15.cs:25895
   - type: 'let'
-    var: '_rpl_BattleStart_6'
-    expr: 'target.replace("_1", "").replace("_2", "").replace("_3", "").replace("_4", "").replace("_5", "")'
+    var: '_rpl_defenderNameDodged'
+    expr: 'defendingWarrior.replace("_1", "").replace("_2", "").replace("_3", "").replace("_4", "").replace("_5", "")'
   # ../.source/FearoftheUnknown_Eng_v15.cs:25898
   - type: 'let'
-    var: '_rnd_BattleStart_7'
+    var: '_rnd_dodgeMove'
     # ../en-US.restext:1917 | BattleStart_016 | "dodges the attack!"
     # ../en-US.restext:1918 | BattleStart_017 | "easily avoids the assault..."
     # ../en-US.restext:1919 | BattleStart_018 | "slides underneath the attack!"
@@ -224,28 +224,28 @@ nodes:
     expr: '["restext://BattleStart_016", "restext://BattleStart_017", "restext://BattleStart_018", "restext://BattleStart_019", "restext://BattleStart_020", "restext://BattleStart_021"].shuffled("BattleStart_3")[0]'
   # ../.source/FearoftheUnknown_Eng_v15.cs:25895
   - type: 'text'
-    # ../en-US.restext:1923 | "{_rpl_BattleStart_6} {_rn..."
+    # ../en-US.restext:1923 | "{_rpl_defenderNameDodged} {_rn..."
     value: 'restext://BattleStart_022'
     lets:
-    - '_rpl_BattleStart_6'
-    - '_rnd_BattleStart_7'
+    - '_rpl_defenderNameDodged'
+    - '_rnd_dodgeMove'
   # ../.source/FearoftheUnknown_Eng_v15.cs:25899
   - type: 'break'
 # ../.source/FearoftheUnknown_Eng_v15.cs:25901
 - type: 'conditional'
-  if: 'temphit <= 0'
+  if: 'defenderLife <= 0'
   then:
   # ../.source/FearoftheUnknown_Eng_v15.cs:25903
   - type: 'assign'
-    var: 'elimcount'
-    expr: 'elimcount + 1'
+    var: 'eliminatedWarriorCount'
+    expr: 'eliminatedWarriorCount + 1'
   # ../.source/FearoftheUnknown_Eng_v15.cs:25904
   - type: 'let'
-    var: '_rpl_BattleStart_8'
-    expr: 'target.replace("_1", "").replace("_2", "").replace("_3", "").replace("_4", "").replace("_5", "")'
+    var: '_rpl_defenderNameEliminated'
+    expr: 'defendingWarrior.replace("_1", "").replace("_2", "").replace("_3", "").replace("_4", "").replace("_5", "")'
   # ../.source/FearoftheUnknown_Eng_v15.cs:25907
   - type: 'let'
-    var: '_rnd_BattleStart_9'
+    var: '_rnd_eliminationCollapse'
     # ../en-US.restext:1935 | BattleStart_034 | "falls to the floor in a h..."
     # ../en-US.restext:1936 | BattleStart_035 | "explodes, sending shrapne..."
     # ../en-US.restext:1937 | BattleStart_036 | "falls over with a loud thud"
@@ -255,25 +255,25 @@ nodes:
     expr: '["restext://BattleStart_034", "restext://BattleStart_035", "restext://BattleStart_036", "restext://BattleStart_037", "restext://BattleStart_038", "restext://BattleStart_039"].shuffled("BattleStart_4")[0]'
   # ../.source/FearoftheUnknown_Eng_v15.cs:25909
   - type: 'let'
-    var: '_rnd_BattleStart_10'
+    var: '_rnd_eliminationWord'
     # ../en-US.restext:1941 | BattleStart_040 | "eliminated!"
     # ../en-US.restext:1942 | BattleStart_041 | "defeated!"
     # ../en-US.restext:1943 | BattleStart_042 | "out of commission!"
     expr: '["restext://BattleStart_040", "restext://BattleStart_041", "restext://BattleStart_042"].shuffled("BattleStart_5")[0]'
   # ../.source/FearoftheUnknown_Eng_v15.cs:25904
   - type: 'text'
-    # ../en-US.restext:1944 | "{_rpl_BattleStart_8} {_rn..."
+    # ../en-US.restext:1944 | "{_rpl_defenderNameEliminated} {_rn..."
     value: 'restext://BattleStart_043'
     lets:
-    - '_rpl_BattleStart_8'
-    - '_rnd_BattleStart_9'
-    - '_rnd_BattleStart_10'
+    - '_rpl_defenderNameEliminated'
+    - '_rnd_eliminationCollapse'
+    - '_rnd_eliminationWord'
 # ../.source/FearoftheUnknown_Eng_v15.cs:25911
 - type: 'break'
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:25914
 - type: 'conditional'
-  if: 'elimcount >= battlecount'
+  if: 'eliminatedWarriorCount >= battleWarriorLimit'
   then:
   - type: 'link'
     # ../en-US.restext:1945 | "Click to continue the bat..."

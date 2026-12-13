@@ -2,13 +2,13 @@
 ---
 format: 'mws/0.6'
 passage_id: 'LiberalEvent3Resa'
-# ../en-US.restext:342 | "The {menname} Program"
+# ../en-US.restext:342 | "The {menagerieName} Program"
 title: 'restext://Title_MennameProgram'
 layout: 'narration'
 nodes:
 # ../.source/FearoftheUnknown_Eng_v15.cs:29426
 - type: 'conditional'
-  if: '!menname_submitted'
+  if: '!menagerieName_submitted'
   then:
   - type: 'popup'
     layout: 'prompt'
@@ -18,18 +18,18 @@ nodes:
       value: 'restext://LiberalEvent3Resa_001'
     - type: 'input'
       label: ''
-      var: 'menname'
+      var: 'menagerieName'
     # ../en-US.restext:373 | "Continue"
     okay: 'restext://UIButton_Continue'
     onclose:
     - type: 'assign'
-      var: 'menname_submitted'
+      var: 'menagerieName_submitted'
       expr: 'true'
     snapshot: true
     target: 'LiberalEvent3Resa' # ./00261-LiberalEvent3Resa.mws.yaml
 # ../.source/FearoftheUnknown_Eng_v15.cs:29450
 - type: 'text'
-  # ../en-US.restext:2204 | "**Newsprint - {newspaper}..."
+  # ../en-US.restext:2204 | "**Newsprint - {newspaperName}..."
   value: 'restext://LiberalEvent3Resa_002'
 # ../.source/FearoftheUnknown_Eng_v15.cs:29459
 - type: 'break'
@@ -40,7 +40,7 @@ nodes:
   value: 'restext://LiberalEvent3Resa_003'
 # ../.source/FearoftheUnknown_Eng_v15.cs:29463
 - type: 'switch'
-  on: 'mentype'
+  on: 'menagerieField'
   cases:
   # ../en-US.restext:144 | "Engineering"
   - match: 'restext://Focus_Engineering'

@@ -32,12 +32,12 @@ nodes:
   value: 'restext://ConsequencesTense_004'
 # ../.source/FearoftheUnknown_Eng_v15.cs:11243
 - type: 'conditional'
-  if: 'kill == "butcher"'
+  if: 'killedTownsperson == "butcher"'
   then:
   # ../.source/FearoftheUnknown_Eng_v15.cs:11245
   - type: 'assign'
-    var: 'tensebad'
-    expr: 'tensebad + 1'
+    var: 'tensionBadOutcomeCount'
+    expr: 'tensionBadOutcomeCount + 1'
   # ../.source/FearoftheUnknown_Eng_v15.cs:11246
   - type: 'text'
     # ../en-US.restext:959 | "The town's dark history a..."
@@ -45,8 +45,8 @@ nodes:
   else:
   # ../.source/FearoftheUnknown_Eng_v15.cs:11256
   - type: 'assign'
-    var: 'tensegood'
-    expr: 'tensegood + 1'
+    var: 'tensionGoodOutcomeCount'
+    expr: 'tensionGoodOutcomeCount + 1'
   # ../.source/FearoftheUnknown_Eng_v15.cs:11257
   - type: 'text'
     # ../en-US.restext:958 | "While frontier justice in..."
@@ -56,12 +56,12 @@ nodes:
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:11267
 - type: 'conditional'
-  if: 'cursed == 2'
+  if: 'witchHuntOutcome == 2'
   then:
   # ../.source/FearoftheUnknown_Eng_v15.cs:11269
   - type: 'assign'
-    var: 'tensebad'
-    expr: 'tensebad + 1'
+    var: 'tensionBadOutcomeCount'
+    expr: 'tensionBadOutcomeCount + 1'
   # ../.source/FearoftheUnknown_Eng_v15.cs:11270
   - type: 'text'
     # ../en-US.restext:961 | "Our parents' **inability ..."
@@ -69,8 +69,8 @@ nodes:
   else:
   # ../.source/FearoftheUnknown_Eng_v15.cs:11279
   - type: 'assign'
-    var: 'tensegood'
-    expr: 'tensegood + 1'
+    var: 'tensionGoodOutcomeCount'
+    expr: 'tensionGoodOutcomeCount + 1'
   # ../.source/FearoftheUnknown_Eng_v15.cs:11280
   - type: 'text'
     # ../en-US.restext:960 | "Successfully **unmasking ..."
@@ -80,12 +80,12 @@ nodes:
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:11289
 - type: 'conditional'
-  if: 'walls == "yes"'
+  if: 'wallBuilt == "yes"'
   then:
   # ../.source/FearoftheUnknown_Eng_v15.cs:11291
   - type: 'assign'
-    var: 'tensebad'
-    expr: 'tensebad + 1'
+    var: 'tensionBadOutcomeCount'
+    expr: 'tensionBadOutcomeCount + 1'
   # ../.source/FearoftheUnknown_Eng_v15.cs:11292
   - type: 'text'
     # ../en-US.restext:963 | "The Romani remember our m..."
@@ -93,8 +93,8 @@ nodes:
   else:
   # ../.source/FearoftheUnknown_Eng_v15.cs:11301
   - type: 'assign'
-    var: 'tensegood'
-    expr: 'tensegood + 1'
+    var: 'tensionGoodOutcomeCount'
+    expr: 'tensionGoodOutcomeCount + 1'
   # ../.source/FearoftheUnknown_Eng_v15.cs:11302
   - type: 'text'
     # ../en-US.restext:962 | "The Romani remember that ..."
@@ -111,11 +111,11 @@ nodes:
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:11314
 - type: 'conditional'
-  if: 'tensebad > tensegood'
+  if: 'tensionBadOutcomeCount > tensionGoodOutcomeCount'
   then:
   # ../.source/FearoftheUnknown_Eng_v15.cs:11316
   - type: 'assign'
-    var: 'tension'
+    var: 'tensionResult'
     expr: '"bad"'
   # ../.source/FearoftheUnknown_Eng_v15.cs:11317
   - type: 'link'
@@ -126,7 +126,7 @@ nodes:
   else:
   # ../.source/FearoftheUnknown_Eng_v15.cs:11321
   - type: 'assign'
-    var: 'tension'
+    var: 'tensionResult'
     expr: '"good"'
   # ../.source/FearoftheUnknown_Eng_v15.cs:11322
   - type: 'link'

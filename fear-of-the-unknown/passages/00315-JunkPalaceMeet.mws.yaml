@@ -24,7 +24,7 @@ nodes:
   content:
   # ../.source/FearoftheUnknown_Eng_v15.cs:33650
   - type: 'conditional'
-    if: 'exped == 1'
+    if: 'creatureKilled == 1'
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:33652
     - type: 'text'
@@ -32,7 +32,7 @@ nodes:
       value: 'restext://JunkPalaceMeet_003'
     # ../.source/FearoftheUnknown_Eng_v15.cs:33660
     - type: 'let'
-      var: '_rnd_JunkPalaceMeet_0'
+      var: '_rnd_feastScene'
       # ../en-US.restext:2524 | JunkPalaceMeet_004 | "The misfit wasteland foll..."
       # ../en-US.restext:2525 | JunkPalaceMeet_005 | "The table creaked as the ..."
       expr: '["restext://JunkPalaceMeet_004", "restext://JunkPalaceMeet_005"].shuffled("JunkPalaceMeet_0")[0]'
@@ -44,7 +44,7 @@ nodes:
       # ../en-US.restext:2528 | "\"It is good that you din..."
       value: 'restext://JunkPalaceMeet_008'
       lets:
-      - '_rnd_JunkPalaceMeet_0'
+      - '_rnd_feastScene'
     # ../.source/FearoftheUnknown_Eng_v15.cs:33664
     - type: 'break'
       style: 'paragraph'
@@ -57,7 +57,7 @@ nodes:
       style: 'paragraph'
     # ../.source/FearoftheUnknown_Eng_v15.cs:33674
     - type: 'text'
-      value: '{junkpenalty}'
+      value: '{junkPalacePenalty}'
     # ../.source/FearoftheUnknown_Eng_v15.cs:33675
     - type: 'break'
       style: 'paragraph'
@@ -70,7 +70,7 @@ nodes:
     else:
     # ../.source/FearoftheUnknown_Eng_v15.cs:33681
     - type: 'conditional'
-      if: 'creature == 1'
+      if: 'creatureRequestOutcome == 1'
       then:
       # ../.source/FearoftheUnknown_Eng_v15.cs:33683
       - type: 'goto'
@@ -82,7 +82,7 @@ nodes:
         value: 'restext://JunkPalaceMeet_003'
       # ../.source/FearoftheUnknown_Eng_v15.cs:33695
       - type: 'let'
-        var: '_rnd_JunkPalaceMeet_1'
+        var: '_rnd_feastSceneAfterWarning'
         # ../en-US.restext:2524 | JunkPalaceMeet_004 | "The misfit wasteland foll..."
         # ../en-US.restext:2525 | JunkPalaceMeet_005 | "The table creaked as the ..."
         expr: '["restext://JunkPalaceMeet_004", "restext://JunkPalaceMeet_005"].shuffled("JunkPalaceMeet_1")[0]'
@@ -94,7 +94,7 @@ nodes:
         # ../en-US.restext:2526 | "\"It is good that you din..."
         value: 'restext://JunkPalaceMeet_006'
         lets:
-        - '_rnd_JunkPalaceMeet_1'
+        - '_rnd_feastSceneAfterWarning'
       # ../.source/FearoftheUnknown_Eng_v15.cs:33699
       - type: 'break'
         style: 'paragraph'
@@ -107,7 +107,7 @@ nodes:
         style: 'paragraph'
       # ../.source/FearoftheUnknown_Eng_v15.cs:33709
       - type: 'text'
-        value: '{junkpenalty}'
+        value: '{junkPalacePenalty}'
       # ../.source/FearoftheUnknown_Eng_v15.cs:33710
       - type: 'break'
         style: 'paragraph'

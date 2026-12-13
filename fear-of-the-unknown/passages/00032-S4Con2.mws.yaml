@@ -8,7 +8,7 @@ layout: 'narration'
 nodes:
 # ../.source/FearoftheUnknown_Eng_v15.cs:5194
 - type: 'text'
-  # ../en-US.restext:178 | "**Letter from {tempid} -** "
+  # ../en-US.restext:178 | "**Letter from {letterWriterName} -** "
   value: 'restext://Heading_LetterFromTempid_Trailing'
 # ../.source/FearoftheUnknown_Eng_v15.cs:5200
 - type: 'include_passage'
@@ -29,7 +29,7 @@ nodes:
   value: 'restext://Heading_ChooseColon'
 # ../.source/FearoftheUnknown_Eng_v15.cs:5217
 - type: 'let'
-  var: '_rnd_S4Con2_0'
+  var: '_rnd_trialBribeCost'
   expr: 'rand_between(1, 2, "S4Con2_0")'
 # ../.source/FearoftheUnknown_Eng_v15.cs:5212
 - type: 'break'
@@ -38,7 +38,7 @@ nodes:
   # ../en-US.restext:642 | "You may pay **${_rnd_S4Co..."
   value: 'restext://S4Con2_004'
   lets:
-  - '_rnd_S4Con2_0'
+  - '_rnd_trialBribeCost'
 # ../.source/FearoftheUnknown_Eng_v15.cs:5222
 - type: 'break'
   style: 'paragraph'
@@ -51,7 +51,7 @@ nodes:
   onclick:
   # ../.source/FearoftheUnknown_Eng_v15.cs:5236
   - type: 'assign'
-    var: 'pay'
+    var: 'trialBribePaid'
     expr: '1'
 # ../.source/FearoftheUnknown_Eng_v15.cs:5226
 - type: 'break'
@@ -65,9 +65,9 @@ nodes:
   onclick:
   # ../.source/FearoftheUnknown_Eng_v15.cs:5243
   - type: 'assign'
-    var: 'pay'
+    var: 'trialBribePaid'
     expr: '0'
   # ../.source/FearoftheUnknown_Eng_v15.cs:5244
   - type: 'assign'
-    var: 'trial'
+    var: 'trialOutcome'
     expr: 'rand_between(0, 2, "S4Con2_1")'

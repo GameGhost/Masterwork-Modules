@@ -8,11 +8,11 @@ layout: 'narration'
 nodes:
 # ../.source/FearoftheUnknown_Eng_v15.cs:15684
 - type: 'conditional'
-  if: 'onecount >= playerCount'
+  if: 'obsessionTokenClaimCount >= playerCount'
   then:
   # ../.source/FearoftheUnknown_Eng_v15.cs:15686
   - type: 'assign'
-    var: 'fpresearch2'
+    var: 'researchLevelTwoTokenClaimed'
     expr: '1'
   # ../.source/FearoftheUnknown_Eng_v15.cs:15687
   - type: 'goto'
@@ -26,7 +26,7 @@ nodes:
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:15696
 - type: 'switch'
-  on: 'Aconfirm'
+  on: 'obsessionChosenA'
   cases:
   - match: 0
     nodes:
@@ -38,15 +38,15 @@ nodes:
       onclick:
       # ../.source/FearoftheUnknown_Eng_v15.cs:15769
       - type: 'assign'
-        var: 'fpresearch2'
+        var: 'researchLevelTwoTokenClaimed'
         expr: '1'
       # ../.source/FearoftheUnknown_Eng_v15.cs:15770
       - type: 'assign'
-        var: 'Aconfirm'
+        var: 'obsessionChosenA'
         expr: '1'
       # ../.source/FearoftheUnknown_Eng_v15.cs:15771
       - type: 'assign'
-        var: 'plA'
+        var: 'obsessionNumberA'
         expr: '2'
   - match: 1
     nodes:
@@ -58,14 +58,14 @@ nodes:
       onclick:
       # ../.source/FearoftheUnknown_Eng_v15.cs:15778
       - type: 'assign'
-        var: 'tempname'
+        var: 'signedInPlayerName'
         expr: 'playerNameA'
 # ../.source/FearoftheUnknown_Eng_v15.cs:15706
 - type: 'break'
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:15708
 - type: 'switch'
-  on: 'Bconfirm'
+  on: 'obsessionChosenB'
   cases:
   - match: 0
     nodes:
@@ -77,15 +77,15 @@ nodes:
       onclick:
       # ../.source/FearoftheUnknown_Eng_v15.cs:15785
       - type: 'assign'
-        var: 'fpresearch2'
+        var: 'researchLevelTwoTokenClaimed'
         expr: '1'
       # ../.source/FearoftheUnknown_Eng_v15.cs:15786
       - type: 'assign'
-        var: 'Bconfirm'
+        var: 'obsessionChosenB'
         expr: '1'
       # ../.source/FearoftheUnknown_Eng_v15.cs:15787
       - type: 'assign'
-        var: 'plB'
+        var: 'obsessionNumberB'
         expr: '2'
   - match: 1
     nodes:
@@ -97,7 +97,7 @@ nodes:
       onclick:
       # ../.source/FearoftheUnknown_Eng_v15.cs:15794
       - type: 'assign'
-        var: 'tempname'
+        var: 'signedInPlayerName'
         expr: 'playerNameB'
 # ../.source/FearoftheUnknown_Eng_v15.cs:15718
 - type: 'break'
@@ -108,7 +108,7 @@ nodes:
   then:
   # ../.source/FearoftheUnknown_Eng_v15.cs:15722
   - type: 'switch'
-    on: 'Cconfirm'
+    on: 'obsessionChosenC'
     cases:
     - match: 0
       nodes:
@@ -120,15 +120,15 @@ nodes:
         onclick:
         # ../.source/FearoftheUnknown_Eng_v15.cs:15801
         - type: 'assign'
-          var: 'fpresearch2'
+          var: 'researchLevelTwoTokenClaimed'
           expr: '1'
         # ../.source/FearoftheUnknown_Eng_v15.cs:15802
         - type: 'assign'
-          var: 'Cconfirm'
+          var: 'obsessionChosenC'
           expr: '1'
         # ../.source/FearoftheUnknown_Eng_v15.cs:15803
         - type: 'assign'
-          var: 'plC'
+          var: 'obsessionNumberC'
           expr: '2'
     - match: 1
       nodes:
@@ -140,7 +140,7 @@ nodes:
         onclick:
         # ../.source/FearoftheUnknown_Eng_v15.cs:15810
         - type: 'assign'
-          var: 'tempname'
+          var: 'signedInPlayerName'
           expr: 'playerNameC'
   # ../.source/FearoftheUnknown_Eng_v15.cs:15732
   - type: 'break'
@@ -152,7 +152,7 @@ nodes:
   then:
   # ../.source/FearoftheUnknown_Eng_v15.cs:15737
   - type: 'switch'
-    on: 'Dconfirm'
+    on: 'obsessionChosenD'
     cases:
     - match: 0
       nodes:
@@ -164,15 +164,15 @@ nodes:
         onclick:
         # ../.source/FearoftheUnknown_Eng_v15.cs:15817
         - type: 'assign'
-          var: 'fpresearch2'
+          var: 'researchLevelTwoTokenClaimed'
           expr: '1'
         # ../.source/FearoftheUnknown_Eng_v15.cs:15818
         - type: 'assign'
-          var: 'Dconfirm'
+          var: 'obsessionChosenD'
           expr: '1'
         # ../.source/FearoftheUnknown_Eng_v15.cs:15819
         - type: 'assign'
-          var: 'plD'
+          var: 'obsessionNumberD'
           expr: '2'
     - match: 1
       nodes:
@@ -184,7 +184,7 @@ nodes:
         onclick:
         # ../.source/FearoftheUnknown_Eng_v15.cs:15826
         - type: 'assign'
-          var: 'tempname'
+          var: 'signedInPlayerName'
           expr: 'playerNameD'
   # ../.source/FearoftheUnknown_Eng_v15.cs:15747
   - type: 'break'
@@ -196,7 +196,7 @@ nodes:
   then:
   # ../.source/FearoftheUnknown_Eng_v15.cs:15752
   - type: 'switch'
-    on: 'Econfirm'
+    on: 'obsessionChosenE'
     cases:
     - match: 0
       nodes:
@@ -208,15 +208,15 @@ nodes:
         onclick:
         # ../.source/FearoftheUnknown_Eng_v15.cs:15833
         - type: 'assign'
-          var: 'fpresearch2'
+          var: 'researchLevelTwoTokenClaimed'
           expr: '1'
         # ../.source/FearoftheUnknown_Eng_v15.cs:15834
         - type: 'assign'
-          var: 'Econfirm'
+          var: 'obsessionChosenE'
           expr: '1'
         # ../.source/FearoftheUnknown_Eng_v15.cs:15835
         - type: 'assign'
-          var: 'plE'
+          var: 'obsessionNumberE'
           expr: '2'
     - match: 1
       nodes:
@@ -228,5 +228,5 @@ nodes:
         onclick:
         # ../.source/FearoftheUnknown_Eng_v15.cs:15842
         - type: 'assign'
-          var: 'tempname'
+          var: 'signedInPlayerName'
           expr: 'playerNameE'

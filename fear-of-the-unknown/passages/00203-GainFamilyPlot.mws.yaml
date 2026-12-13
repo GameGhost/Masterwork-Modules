@@ -8,7 +8,7 @@ layout: 'narration'
 nodes:
 # ../.source/FearoftheUnknown_Eng_v15.cs:23051
 - type: 'text'
-  # ../en-US.restext:1747 | "**Letter from {tempplot} -** "
+  # ../en-US.restext:1747 | "**Letter from {familyPlotPlayerName} -** "
   value: 'restext://GainFamilyPlot_002'
 # ../.source/FearoftheUnknown_Eng_v15.cs:23057
 - type: 'include_passage'
@@ -22,7 +22,7 @@ nodes:
   value: 'restext://GainFamilyPlot_003'
 # ../.source/FearoftheUnknown_Eng_v15.cs:23067
 - type: 'let'
-  var: '_rnd_GainFamilyPlot_0'
+  var: '_rnd_familyPlotResolve'
   # ../en-US.restext:1749 | GainFamilyPlot_004 | "I have planned for a grav..."
   # ../en-US.restext:1750 | GainFamilyPlot_005 | "I refuse to mend bridges ..."
   expr: '["restext://GainFamilyPlot_004", "restext://GainFamilyPlot_005"].shuffled("GainFamilyPlot_0")[0]'
@@ -31,9 +31,9 @@ nodes:
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:23067
 - type: 'text'
-  value: '{_rnd_GainFamilyPlot_0}'
+  value: '{_rnd_familyPlotResolve}'
   lets:
-  - '_rnd_GainFamilyPlot_0'
+  - '_rnd_familyPlotResolve'
 # ../.source/FearoftheUnknown_Eng_v15.cs:23068
 - type: 'break'
   style: 'paragraph'
@@ -52,47 +52,47 @@ nodes:
   onclick:
   # ../.source/FearoftheUnknown_Eng_v15.cs:23084
   - type: 'assign'
-    var: 'mobbed'
+    var: 'mobOvertookPlayer'
     expr: '"yes"'
   # ../.source/FearoftheUnknown_Eng_v15.cs:23085
   - type: 'conditional'
-    if: 'tempplot == playerNameA'
+    if: 'familyPlotPlayerName == playerNameA'
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:23087
     - type: 'assign'
-      var: 'plotA'
+      var: 'familyPlotGainedA'
       expr: '"yes"'
   # ../.source/FearoftheUnknown_Eng_v15.cs:23089
   - type: 'conditional'
-    if: 'tempplot == playerNameB'
+    if: 'familyPlotPlayerName == playerNameB'
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:23091
     - type: 'assign'
-      var: 'plotB'
+      var: 'familyPlotGainedB'
       expr: '"yes"'
   # ../.source/FearoftheUnknown_Eng_v15.cs:23093
   - type: 'conditional'
-    if: 'tempplot == playerNameC'
+    if: 'familyPlotPlayerName == playerNameC'
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:23095
     - type: 'assign'
-      var: 'plotC'
+      var: 'familyPlotGainedC'
       expr: '"yes"'
   # ../.source/FearoftheUnknown_Eng_v15.cs:23097
   - type: 'conditional'
-    if: 'tempplot == playerNameD'
+    if: 'familyPlotPlayerName == playerNameD'
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:23099
     - type: 'assign'
-      var: 'plotD'
+      var: 'familyPlotGainedD'
       expr: '"yes"'
   # ../.source/FearoftheUnknown_Eng_v15.cs:23101
   - type: 'conditional'
-    if: 'tempplot == playerNameE'
+    if: 'familyPlotPlayerName == playerNameE'
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:23103
     - type: 'assign'
-      var: 'plotE'
+      var: 'familyPlotGainedE'
       expr: '"yes"'
   # ../.source/FearoftheUnknown_Eng_v15.cs:23105
   - type: 'switch'

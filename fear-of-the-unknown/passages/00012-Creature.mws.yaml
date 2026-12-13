@@ -16,7 +16,7 @@ nodes:
   expr: '7'
 # ../.source/FearoftheUnknown_Eng_v15.cs:2965
 - type: 'conditional'
-  if: '!crpg'
+  if: '!creatureSetupShown'
   then:
   # ../.source/FearoftheUnknown_Eng_v15.cs:2969
   - type: 'popup'
@@ -31,7 +31,7 @@ nodes:
     content:
     # ../.source/FearoftheUnknown_Eng_v15.cs:2975
     - type: 'conditional'
-      if: 'kill == "butcher"'
+      if: 'killedTownsperson == "butcher"'
       then:
       # ../.source/FearoftheUnknown_Eng_v15.cs:2977
       - type: 'text'
@@ -48,11 +48,11 @@ nodes:
       value: 'restext://Creature_004'
     # ../.source/FearoftheUnknown_Eng_v15.cs:3013
     - type: 'conditional'
-      if: '!Creature'
+      if: '!creatureStarted'
       then:
       # ../.source/FearoftheUnknown_Eng_v15.cs:3015
       - type: 'assign'
-        var: 'Creature'
+        var: 'creatureStarted'
         expr: '1'
       # ../.source/FearoftheUnknown_Eng_v15.cs:3016
       - type: 'assign'

@@ -8,11 +8,11 @@ layout: 'narration'
 nodes:
 # ../.source/FearoftheUnknown_Eng_v15.cs:27085
 - type: 'assign'
-  var: 'pripg'
+  var: 'privatizedSetupShown'
   expr: '1'
 # ../.source/FearoftheUnknown_Eng_v15.cs:27089
 - type: 'text'
-  # ../en-US.restext:179 | "**Letter from {tempname} -** "
+  # ../en-US.restext:179 | "**Letter from {signedInPlayerName} -** "
   value: 'restext://Heading_LetterFromTempname_Trailing'
 # ../.source/FearoftheUnknown_Eng_v15.cs:27095
 - type: 'include_passage'
@@ -29,15 +29,15 @@ nodes:
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:27107
 - type: 'conditional'
-  if: 'exped == 0'
+  if: 'creatureKilled == 0'
   then:
   # ../.source/FearoftheUnknown_Eng_v15.cs:27109
   - type: 'conditional'
-    if: 'creature == 1'
+    if: 'creatureRequestOutcome == 1'
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:27111
     - type: 'text'
-      # ../en-US.restext:2038 | "As I walked, {warden} poi..."
+      # ../en-US.restext:2038 | "As I walked, {wardenName} poi..."
       value: 'restext://JunkPalaceMeetb_003'
     # ../.source/FearoftheUnknown_Eng_v15.cs:27127
     - type: 'break'
@@ -47,7 +47,7 @@ nodes:
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:27133
 - type: 'text'
-  # ../en-US.restext:2039 | "{warden} honored their wo..."
+  # ../en-US.restext:2039 | "{wardenName} honored their wo..."
   value: 'restext://JunkPalaceMeetb_004'
 # ../.source/FearoftheUnknown_Eng_v15.cs:27136
 - type: 'break'
@@ -69,4 +69,4 @@ nodes:
   content:
   # ../.source/FearoftheUnknown_Eng_v15.cs:27159
   - type: 'text'
-    value: '{tempcreep}'
+    value: '{junkPalaceOffer}'

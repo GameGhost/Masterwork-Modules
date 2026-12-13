@@ -22,21 +22,21 @@ nodes:
 # ../.source/FearoftheUnknown_Eng_v15.cs:18758
 - type: 'conditional'
   conditions:
-  - if: 'asylumcount == businesscount'
+  - if: 'asylumDonationTotal == businessmanDonationTotal'
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:18760
     - type: 'assign'
-      var: 'asylumcount'
-      expr: 'asylumcount + 1'
+      var: 'asylumDonationTotal'
+      expr: 'asylumDonationTotal + 1'
     # ../.source/FearoftheUnknown_Eng_v15.cs:18761
     - type: 'text'
       # ../en-US.restext:1439 | "The funds offered were eq..."
       value: 'restext://S4CompareTotals_005'
-  - if: 'businesscount > asylumcount'
+  - if: 'businessmanDonationTotal > asylumDonationTotal'
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:18765
     - type: 'assign'
-      var: 'jail'
+      var: 'donationOutcome'
       expr: '2'
     # ../.source/FearoftheUnknown_Eng_v15.cs:18766
     - type: 'text'
@@ -45,7 +45,7 @@ nodes:
   else:
   # ../.source/FearoftheUnknown_Eng_v15.cs:18770
   - type: 'assign'
-    var: 'jail'
+    var: 'donationOutcome'
     expr: '1'
   # ../.source/FearoftheUnknown_Eng_v15.cs:18771
   - type: 'text'
