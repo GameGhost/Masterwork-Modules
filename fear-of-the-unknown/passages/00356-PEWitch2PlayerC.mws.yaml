@@ -2,16 +2,16 @@
 ---
 format: 'mws/0.6'
 passage_id: 'PEWitch2PlayerC'
-# ../en-US.restext:2725 | "{playerNameC}'s Obsession"
-title: 'restext://PEWitch2PlayerC_001'
+# ../en-US.restext:2722 | "{playerNameC}'s Obsession"
+title: 'restext://PEWitch2PlayerC_Title'
 tags:
 - 'revised'
 layout: 'narration'
 nodes:
 # ../.source/FearoftheUnknown_Eng_v15.cs:24469
 - type: 'text'
-  # ../en-US.restext:2726 | "**Journal of {playerNameC} -** "
-  value: 'restext://PEWitch2PlayerC_002'
+  # ../en-US.restext:2723 | "**Journal of {playerNameC} -** "
+  value: 'restext://PEWitch2PlayerC_Heading_Lead'
 # ../.source/FearoftheUnknown_Eng_v15.cs:24475
 - type: 'include_passage'
   target: 'date1a' # ./00207-date1a.mws.yaml
@@ -25,7 +25,7 @@ nodes:
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:24482
     - type: 'text'
-      # ../en-US.restext:252 | "My lust for fame knows no..."
+      # ../en-US.restext:251 | "My lust for fame knows no..."
       value: 'restext://Narrative_LustForFame'
     # ../.source/FearoftheUnknown_Eng_v15.cs:24483
     - type: 'break'
@@ -34,7 +34,7 @@ nodes:
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:24489
     - type: 'text'
-      # ../en-US.restext:267 | "My thirst for knowledge i..."
+      # ../en-US.restext:266 | "My thirst for knowledge i..."
       value: 'restext://Narrative_ThirstForKnowledge'
     # ../.source/FearoftheUnknown_Eng_v15.cs:24492
     - type: 'break'
@@ -43,7 +43,7 @@ nodes:
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:24498
     - type: 'text'
-      # ../en-US.restext:239 | "I have spent days upon da..."
+      # ../en-US.restext:238 | "I have spent days upon da..."
       value: 'restext://Narrative_DaysLockedAwayLaboratory'
     # ../.source/FearoftheUnknown_Eng_v15.cs:24499
     - type: 'break'
@@ -52,7 +52,7 @@ nodes:
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:24505
     - type: 'text'
-      # ../en-US.restext:265 | "I am surrounded by simple..."
+      # ../en-US.restext:264 | "I am surrounded by simple..."
       value: 'restext://Narrative_SurroundedBySimpleMindedFilth'
     # ../.source/FearoftheUnknown_Eng_v15.cs:24508
     - type: 'break'
@@ -61,7 +61,7 @@ nodes:
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:24514
     - type: 'text'
-      # ../en-US.restext:270 | "I will not suffer fools. ..."
+      # ../en-US.restext:269 | "I will not suffer fools. ..."
       value: 'restext://Narrative_WillNotSufferFools'
     # ../.source/FearoftheUnknown_Eng_v15.cs:24522
     - type: 'break'
@@ -69,7 +69,7 @@ nodes:
   else:
   # ../.source/FearoftheUnknown_Eng_v15.cs:24528
   - type: 'text'
-    # ../en-US.restext:261 | "I find pleasure in the si..."
+    # ../en-US.restext:260 | "I find pleasure in the si..."
     value: 'restext://Narrative_PleasureInExperimentation'
   # ../.source/FearoftheUnknown_Eng_v15.cs:24529
   - type: 'break'
@@ -80,7 +80,7 @@ nodes:
   # ../en-US.restext:29 | "Click to continue..."
   label: 'restext://Click_ToContinue'
   target: '${playerCount > 3 ? "PEWitch2PlayerD" : "PEExplanation1"}' # ./00357-PEWitch2PlayerD.mws.yaml, ./00229-PEExplanation1.mws.yaml
-  # ../en-US.restext:371 | "Close"
+  # ../en-US.restext:370 | "Close"
   okay: 'restext://UIButton_Close'
   snapshot: true
   header:
@@ -128,34 +128,34 @@ nodes:
       then:
       # ../.source/FearoftheUnknown_Eng_v15.cs:24562
       - type: 'text'
-        # ../en-US.restext:276 | "**{fameObsessionPlayerName} receives the FO..."
-        value: 'restext://Obsession_Fate1Fame'
+        # ../en-US.restext:275 | "**{fameObsessionPlayerName} receives the FO..."
+        value: 'restext://Directive_GainsForFameObsession'
     - if: 'playerNameC == knowledgeObsessionPlayerName'
       then:
       # ../.source/FearoftheUnknown_Eng_v15.cs:24579
       - type: 'text'
-        # ../en-US.restext:277 | "**{knowledgeObsessionPlayerName} gains the FOR K..."
-        value: 'restext://Obsession_Fate2Knowledge'
+        # ../en-US.restext:276 | "**{knowledgeObsessionPlayerName} gains the FOR K..."
+        value: 'restext://Directive_GainsForKnowledgeObsession'
     - if: 'playerNameC == scienceObsessionPlayerName'
       then:
       # ../.source/FearoftheUnknown_Eng_v15.cs:24596
       - type: 'text'
-        # ../en-US.restext:278 | "**{scienceObsessionPlayerName} gains the FOR S..."
-        value: 'restext://Obsession_Fate3Science'
+        # ../en-US.restext:277 | "**{scienceObsessionPlayerName} gains the FOR S..."
+        value: 'restext://Directive_GainsForScienceObsession'
     - if: 'playerNameC == revengeObsessionPlayerName'
       then:
       # ../.source/FearoftheUnknown_Eng_v15.cs:24613
       - type: 'text'
-        # ../en-US.restext:279 | "**{revengeObsessionPlayerName} gains the FOR R..."
-        value: 'restext://Obsession_Fate4Revenge'
+        # ../en-US.restext:278 | "**{revengeObsessionPlayerName} gains the FOR R..."
+        value: 'restext://Directive_GainsForRevengeObsession'
     - if: 'playerNameC == respectObsessionPlayerName'
       then:
       # ../.source/FearoftheUnknown_Eng_v15.cs:24630
       - type: 'text'
-        # ../en-US.restext:280 | "**{respectObsessionPlayerName} gains the FOR R..."
-        value: 'restext://Obsession_Fate5Respect'
+        # ../en-US.restext:279 | "**{respectObsessionPlayerName} gains the FOR R..."
+        value: 'restext://Directive_GainsForRespectObsession'
     else:
     # ../.source/FearoftheUnknown_Eng_v15.cs:24647
     - type: 'text'
-      # ../en-US.restext:2727 | "**{playerNameC} gains the FOR E..."
-      value: 'restext://PEWitch2PlayerC_003'
+      # ../en-US.restext:2724 | "**{playerNameC} gains the FOR E..."
+      value: 'restext://PEWitch2PlayerC_Directive_GainsForEntertainmentObsession'
