@@ -1,0 +1,412 @@
+# Rename batch 14: Fear of the Unknown's variables, generated lets and logic-value keys
+# (Masterwork-Modules#70). Applied with `ModulePacker rename` (docs/renames.md in the code repo). Word
+# choices follow renames/vocabulary.md.
+#
+# Not renamed here: `round` and the reserved `_ProgressRound`; the `_pick_FPFateHub_*` lets, whose `_`
+# prefix isn't a generated let's (`_rnd_`, `_rpl_`), so the tool never renames them; the names batches
+# 01, 03 and 08 already gave (`playerNameA`, `townName`, `suspicionMarkerSpace`, `generationThreeSetupShown`,
+# `bribeSucceeded`, `blameVoteTurn`, `blameVoteCountA`, `smugglingConfessionOutcome`, `drawnPlayerName`,
+# `featuredPlayerName`, the scoring variables); the lets that already say what they hold (`generation`,
+# `nameGreeting`); `ending_text`, a let the ending popups share, which no batch has renamed; logic values
+# whose keys already name what they're a value of (`Focus_*`, `Number_*_Lower`, `Player_Label_*`,
+# `FinalScoring_Winner_TheFamily`); string literals (`"butcher"`, `"yes"`, `"fortune"`, `"PECreature"`);
+# and the strings random draws pick and only show, which are random pools, left to the key batches
+# (`did1`'s Puppy and Bride, `junkpenalty`'s penalties, the newspaper titles).
+#
+# `journal1a`, `letter1a`, `journal1b` and the rest are variables only the authors' code
+# ProperLetterHeading shows; they share their names with the passages journal1a and letter1a, which
+# keep their IDs (the tool never renames a passage ID).
+keys:
+  # Logic values: strings assigned to a variable or compared, named after what they're a value of.
+  ForeignIntro_010: Townsperson_ButchersApprentice        # apprenticeSuspect, when the Butcher was killed
+  ForeignIntro_011: Townsperson_BlacksmithsApprentice     # apprenticeSuspect; also apprenticeLastHexLocation
+  ForeignIntro_018: Townsperson_FarmersApprentice         # apprenticeLastHexLocation
+  Title_Church: Location_Church                           # firstHexLocationA to E, apprenticeFirstHexLocation, firstHexedLocation
+  Title_TravelingCaravan: Location_TravelingCaravan
+  Title_LaborersUnion: Location_LaborersUnion             # also apprenticeLastHexLocation
+  Title_Park: Location_Park                               # secondHexLocationA to E, apprenticeSecondHexLocation, secondHexedLocation
+  Title_BuildersOffice: Location_BuildersOffice
+  Title_Cemetery: Location_Cemetery
+  Title_AsylumLaborUnion: AsylumProgram_AsylumLaborUnion  # asylumProgram, drawn and compared
+  Title_KeyToTheAsylum: AsylumProgram_KeyToTheAsylum
+  CreatureIntro_012: AsylumProgram_AsylumShare
+  Title_TheButcher: Warden_TheButcher                     # wardenName, compared in JunkPalaceMeet1 and PrivateReward1
+  PrivatizedIntro_009: Warden_TheBloodsmith
+  LiberalEvent3Res_012: Focus_Occult                      # menagerieField, beside Focus_Biology, _Chemistry, _Engineering
+  JunkPalaceMeet1_009: JunkPalaceOffer_PayOneDollar  # ? junkPalaceOffer: "Pay $1. Gain 1 Creepy.", shown in JunkPalaceMeetb
+  JunkPalaceMeet1_011: JunkPalaceOffer_PayTwoDollars      # "Pay $2. Gain 2 Creepy."
+  JunkPalaceMeet1_013: JunkPalaceOffer_PayThreeDollars    # "Pay $3. Gain 3 Creepy."
+  FearoftheUnknownStart_015: NewspaperName_TownAndTitle   # newspaperName: "The {townName} {_rnd_newspaperTitle}"
+  ProperLetterHeading_009: NewspaperName_TownAndTitleSample  # ? the same in the authors' code ProperLetterHeading, with its own let
+
+variables:
+  # Generation I: the Witch Hunt hubs, their Storybook tokens and the Obsessions they hand out.
+  whpg: witchHuntSetupShown                 # the Witch Hunt hub's setup popup has been shown
+  fp10vp: tenVPTokenClaimed                 # the 10VP Storybook token has been claimed, with it the For Fame Obsession (1)
+  fpresearch2: researchLevelTwoTokenClaimed # the Research Level 2 token has been claimed (For Knowledge, 2)
+  fpsanity3: insanityThreeTokenClaimed      # the Insanity of 3 token has been claimed (For Science, 3)
+  fpcreepy3: creepyTokenClaimed             # the Creepy token has been claimed (For Revenge, 4)
+  onecount: obsessionTokenClaimCount        # how many Storybook tokens players have claimed; at playerCount everyone has an Obsession
+  Aconfirm: obsessionChosenA                # player A has claimed a token and with it an Obsession
+  Bconfirm: obsessionChosenB                # player B has claimed a token
+  Cconfirm: obsessionChosenC                # player C has claimed a token
+  Dconfirm: obsessionChosenD                # player D has claimed a token
+  Econfirm: obsessionChosenE                # player E has claimed a token
+  plA: obsessionNumberA                     # player A's Obsession (1-6): 1 For Fame, 2 Knowledge, 3 Science, 4 Revenge, 5 Respect, 6 Entertainment
+  plB: obsessionNumberB                     # player B's Obsession
+  plC: obsessionNumberC                     # player C's Obsession
+  plD: obsessionNumberD                     # player D's Obsession
+  plE: obsessionNumberE                     # player E's Obsession
+  fpfate: unclaimedObsessions               # the Obsession numbers no player has claimed, from which FPFateHub deals the rest
+  fate1: fameObsessionPlayerName            # the name of the player with the For Fame Obsession
+  fate2: knowledgeObsessionPlayerName       # the name of the player with the For Knowledge Obsession
+  fate3: scienceObsessionPlayerName         # the name of the player with the For Science Obsession
+  fate4: revengeObsessionPlayerName         # the name of the player with the For Revenge Obsession
+  fate5: respectObsessionPlayerName         # the name of the player with the For Respect Obsession
+  fate6: entertainmentObsessionPlayerName   # the name of the player with the For Entertainment Obsession
+  tempname: signedInPlayerName              # the name of the player who signed in at a token or Junk Palace passage (FPNo, JunkPalaceSignIn, PrivateRewardSignIn)
+  FPFateAssignHubnextpsg: FPFateAssignHub_next  # the passage after FPFateAssignHub (S4Witch1 or S4Witch2), drawn once
+  Mobbed2nextpsg: Mobbed2_next              # the same after Mobbed2
+  mobbed: mobOvertookPlayer                 # a player was overtaken by the Angry Mob and gained a Family Plot ("yes"/"no")
+  tempplot: familyPlotPlayerName            # the name of the player the Angry Mob overtook, who signed in at PlotPlayerCheckin
+  plotA: familyPlotGainedA                  # player A has gained a Family Plot ("yes")
+  plotB: familyPlotGainedB                  # player B has gained a Family Plot
+  plotC: familyPlotGainedC                  # player C has gained a Family Plot
+  plotD: familyPlotGainedD                  # player D has gained a Family Plot
+  plotE: familyPlotGainedE                  # player E has gained a Family Plot
+  kill: killedTownsperson                   # the townsperson the village voted to kill: "butcher" or "blacksmith"
+  newspaper: newspaperName                  # the town newspaper's name ("The {townName} Gazette" and the like)
+  revplot: revengePlot                      # which Revenge Plot the 35VP player chose: "fortune" or "misfortune"
+  revresolve: revengePlotResolved           # the Revenge Plot has been resolved (35Fortune or 35Misfortune), so the hubs stop offering it
+
+  # Generation II: Hexes and Hysteria (the witch, the wall and the caravan).
+  Foreign: blameForeignersStarted           # Blame it on the Foreigners' one-time start effects have been applied
+  forpg: blameForeignersSetupShown          # the Blame it on the Foreigners hub's setup popup has been shown
+  forpg1: townHallExplanationShown1  # ? set to 1 by TownHallExplanation and BankLibExplain, never read
+  forpg2: townHallExplanationShown2  # ? the same
+  forpg3: townHallExplanationShown3  # ? the same
+  brickvalue: memorialBrickVP               # the VP each Memorial Brick is worth (1-2)
+  witch: witchName                          # the name of the witch: a player, or the apprentice suspect with 2 or 3 players
+  wsuspect: apprenticeSuspect               # the apprentice also suspected of witchcraft: Townsperson_ButchersApprentice or Townsperson_BlacksmithsApprentice
+  pointAI: apprenticeAccusedPlayerName      # the name of the player the apprentice suspect points at
+  witAI: apprenticeFirstHexLocation         # the Location the apprentice hexes in the first hex round, drawn (Location_*)
+  witAI2: apprenticeSecondHexLocation       # the Location the apprentice hexes in the second hex round, drawn
+  hexAI: apprenticeLastHexLocation          # where the burned apprentice places the Witch's Hex token, drawn (a Location or another apprentice)
+  witA: firstHexLocationA                   # the Location player A would hex in the first hex round (Church, Traveling Caravan or Laborer's Union)
+  witB: firstHexLocationB                   # the same for player B
+  witC: firstHexLocationC                   # the same for player C
+  witD: firstHexLocationD                   # the same for player D
+  witE: firstHexLocationE                   # the same for player E
+  witA2: secondHexLocationA                 # the Location player A would hex in the second hex round (Park, Builder's Office or Cemetery)
+  witB2: secondHexLocationB                 # the same for player B
+  witC2: secondHexLocationC                 # the same for player C
+  witD2: secondHexLocationD                 # the same for player D
+  witE2: secondHexLocationE                 # the same for player E
+  witch1: firstHexedLocation                # the Location the witch hexed in the first hex round
+  witch2: secondHexedLocation               # the Location the witch hexed in the second hex round
+  rum: investigatedSuspect                  # whom the investigating player chose (1-6: players A to E, 6 the apprentice)
+  falsewitch: innocentAccusedName           # the name of whoever the village burned who wasn't the witch (a player or the apprentice)
+  cursed: witchHuntOutcome                  # 1 the witch was burned (Witchres2), 2 an innocent was burned (Witchres3)
+  Gen2fate: generationTwoOutcome            # how Generation II ended: "wall", "money" or "creature" ("witch" is compared, never set)
+  Gen2End: generationTwoEnding              # the Asylum's fate at the end of Generation II: "asylum" (the Liberal path) or "jail" (Privatized)
+  path4: generationPath                     # the Generation II or III path: "PEForeign", "PECreature", "PEIsolation", "PETension", "PEPrivatized" or "PELiberal"
+  visit: caravanPath                        # which path the Traveling Caravan check follows: 0 Foreign, 1 Isolation, 2 Tension
+  carcount: caravanVisitCount               # how many times players have visited the Traveling Caravan
+  isooff: isolationSetupShown               # the Isolation hub's setup popup has been shown; SmugConsequence sets it, Caravancheck clears it
+  dev: isolationChroniclePage               # the Village Chronicle page Isolation3 turns to (16-18), 0 when there's none
+  wal: wallHeight                           # the wall's height, drawn (2-5) and raised each round (S4Foreign1, WallCheck)
+  walls: wallBuilt                          # the village voted to build the wall ("yes"/"no")
+  id: identifiedPlayerCount                 # how many players have identified themselves at the Town Hall
+  idA: identifiedA                          # player A has identified themselves at the Town Hall ("yes")
+  idB: identifiedB                          # player B has identified themselves
+  idC: identifiedC                          # player C has identified themselves
+  idD: identifiedD                          # player D has identified themselves
+  idE: identifiedE                          # player E has identified themselves
+  tempid: letterWriterName  # ? the name of the player whose letter or journal a sign-in shows (SmugConsequence, IsoIdentificationSignIn, Gen3Token2SignIn)
+  ex: smugglingExperimentField              # the field of the smuggled Experiment: "bio", "chem" or "eng"
+  collab: collaborationTokenCount           # how many Collaboration tokens the Collaborative Experiment needs (2-4)
+  control: collaborationSucceeded  # ? SmugEvent2: 1 when players collected the Collaboration tokens, 0 when not; never read
+  pay: trialBribePaid                       # the confessing player paid to guarantee their case (S4Con2)
+  trial: trialOutcome                       # S4Con2's draw (0-2): 0 the case succeeds, 1 or 2 it fails
+  smugA: smugglingConfessionCountA  # ? how many times player A confessed in SmugConsequence; never read
+  smugB: smugglingConfessionCountB  # ? the same for player B
+  smugC: smugglingConfessionCountC  # ? the same for player C
+  smugD: smugglingConfessionCountD  # ? the same for player D
+  smugE: smugglingConfessionCountE  # ? the same for player E
+  S4IsoBricknextpsg: S4IsoBrick_next        # the passage after S4IsoBrick (S4Foreign1 or S4Foreign3), drawn once
+  SmugConsequencenextpsg: SmugConsequence_next      # the passage after SmugConsequence (S4Con1 to S4Con3), drawn once
+  SmugEvent2Aanextpsg: SmugEvent2Aa_next            # the same after SmugEvent2Aa (SmugEvent2aa or SmugEventEnd)
+  SmugEvent2AContnextpsg: SmugEvent2ACont_next      # the same after SmugEvent2ACont (SmugEvent2Aa or SmugEventEnd)
+  ten: tensionConfirmed  # ? TenseConfirm has run, so the Tension hub's round ends in ConsequencesTense
+  eor: tensionHubVisited  # ? set when the Tension hub renders; TenseConfirm returns there while it's 0
+  tension: tensionResult                    # whether the families' tension went "bad" or "good" (ConsequencesTense)
+  tensebad: tensionBadOutcomeCount          # how many of ConsequencesTense's outcomes went badly
+  tensegood: tensionGoodOutcomeCount        # how many went well
+  crossroads: crossroadsCreepySpace         # the Creepy Track space (7-9) the crossroads Storybook token goes on
+  obsvp: obsessionPenaltyVP                 # the VP a player loses for not deepening their Obsession (4-6)
+
+  # Generation II: Towards Civility (the Creature, the Asylum and the Businessman).
+  Creature: creatureStarted                 # the Creature hub's one-time start effects have been applied
+  crpg: creatureSetupShown                  # the Creature hub's setup popup has been shown
+  creature: creatureRequestOutcome          # S4Creature1: 1 the family didn't make what the Creature requested, so it roams; 2 it did
+  creaturecard: creatureCardKept            # the players kept The Creature card ("yes"/"no"), so final scoring adds its rule
+  creaturehelp: creatureGuiltCount          # how many times Guilt has been shown; RareCreatureBonus checks for 1
+  revenge: creatureRevengeTaken  # ? 1 when the Creature took its revenge (S4BadCreature), 0 when appeased; never read
+  asupg: asylumUpgradeCost                  # what the Asylum's Upgrade costs each player who buys it ($1-2)
+  asylumup: asylumProgram                   # the program the Asylum offers: AsylumProgram_AsylumLaborUnion, _KeyToTheAsylum or _AsylumShare
+  asylumcount: asylumDonationTotal          # the dollars the Asylum received in donations
+  businesscount: businessmanDonationTotal   # the dollars the Businessman (the Count) received: every player's debt added up
+  jail: donationOutcome                     # S4CompareTotals: 1 the Asylum received more, 2 the Businessman did
+  busm: businessmanMeetingPlayerName        # the name of the player meeting the Businessman
+  Acont: businessmanDebtA                   # the dollars player A pledged the Businessman and still owes
+  Bcont: businessmanDebtB                   # the same for player B
+  Ccont: businessmanDebtC                   # the same for player C
+  Dcont: businessmanDebtD                   # the same for player D
+  Econt: businessmanDebtE                   # the same for player E
+  bnc: ballAndChainSoldCount                # how many Ball & Chain Upgrades the Businessman has sold ($2 each, at most 2)
+  btemp: ballAndChainBought                 # the player meeting the Businessman just bought a Ball & Chain
+  bhome: houseOnTheHillOwnerName            # the name of the player who bought the Businessman's home, the House on the Hill
+  busvp: businessmanBargained               # the player turned down the first offer and the Businessman bargained (BusBargain)
+  BusMeetAnextpsg: BusMeetA_next            # the passage after turning down the Businessman in BusMeetA (BusBargain or BusNo), drawn once
+  BusMeetBnextpsg: BusMeetB_next            # the same in BusMeetB
+  BusMeetCnextpsg: BusMeetC_next            # the same in BusMeetC
+  BusMeetDnextpsg: BusMeetD_next            # the same in BusMeetD
+  BusMeetEnextpsg: BusMeetE_next            # the same in BusMeetE
+  Payment1Hubnextpsg: Payment1Hub_next      # the passage after Payment1Hub (S4Jail1 or S4Jail2), drawn once
+  curecount: businessmanCureAccepted        # the player accepted the cure the Businessman (the Count) offered ("yes"/"no")
+  cureplayer: businessmanCurePlayerName     # the name of the player the Businessman offered the cure
+  tempas: asylumVisitorName                 # the name of the player who signed in at the Asylum
+  Av: asylumVisitCountA                     # how many times player A has visited the Asylum
+  Bv: asylumVisitCountB                     # the same for player B
+  Cv: asylumVisitCountC                     # the same for player C
+  Dv: asylumVisitCountD                     # the same for player D
+  Ev: asylumVisitCountE                     # the same for player E
+
+  # Generation III: the Liberal path (the Asylum's patients and the Menagerie).
+  Privatized: privatizedStarted             # the Privatized hub's one-time start effects have been applied
+  pripg: privatizedSetupShown               # the Privatized hub's later setup popup has been shown
+  exped: creatureKilled                     # an expedition killed the Creature (ExpYes)
+  hunt: huntCount  # ? set to 0 in PrivatizedIntro, never read
+  bribed: bribeAmount                       # the dollars the bribe in the Liberal event needs (1-4)
+  lib: liberalEventChoice                   # which Liberal event the village faces: "taxes" or "nationalist"
+  LiberalEvent2abnextpsg: LiberalEvent2ab_next      # the passage after LiberalEvent2ab (LiberalEventA or LiberalEventB), drawn once
+  Liberal2nextpsg: Liberal2_next            # the passage after Liberal2 (LiberalEvent or LiberalTaxes), drawn once
+  EssentialConsnextpsg: EssentialCons_next  # the same after EssentialCons
+  EssentialSaltsNonextpsg: EssentialSaltsNo_next    # the same after EssentialSaltsNo
+  EssentialSalts1nextpsg: EssentialSalts1_next      # the passage the experiment's results go to (EssentialSaltsRes or EssentialCons), drawn once
+  EssentialSalts1nextpsg2: EssentialSalts1_next2    # the passage after the second link (EssentialSaltsNo or Liberal3), drawn once
+  exponextpsg: ExpNo_next                   # the passage after ExpNo in round 20 (LiberalEvent or LiberalTaxes), drawn once
+  saltsp: essentialSaltsOutcome             # EssentialCons's draw (1-2): the resurrection works, or it doesn't
+  menname: menagerieName                    # the name the players gave the Menagerie's program
+  menname_submitted: menagerieName_submitted        # the program's name has been entered
+  mentype: menagerieField                   # the field whose Experiments win the Menagerie (Focus_*)
+  psych: assessmentQuestionNumbers          # the assessment question numbers, shuffled (8 for the Count's patients, 9 for others)
+  qu1: assessmentQuestionNumber1            # the number of the first question asked
+  qu2: assessmentQuestionNumber2            # the second
+  qu3: assessmentQuestionNumber3            # the third
+  qu4: assessmentQuestionNumber4            # the fourth
+  quest1: assessmentQuestionPassage1        # the passage of the first question (CountQuestion1 to 8, AsylumQuestion1 to 9)
+  quest2: assessmentQuestionPassage2        # the passage of the second
+  quest3: assessmentQuestionPassage3        # the passage of the third
+  quest4: assessmentQuestionPassage4        # the passage of the fourth
+  next: assessmentQuestionCurrent           # which of the four questions (1-4) the patient is answering, 5 when done
+  test: assessmentScore                     # how worrying the patient's answers were, raised or lowered by each answer
+  question: patientName                     # the name of the player being assessed as a patient
+  AsylumTestResultsnextpsg: assessmentReport  # which report (1-5) a patient who passes the assessment gets, drawn once
+  outcome: assessmentReportShown  # ? a copy of assessmentReport, which AsylumTestResults switches on
+
+  # Generation III: the Privatized path (the Junk Palace and the Battledome).
+  warden: wardenName                        # the Junk Palace's warden: Warden_TheButcher or Warden_TheBloodsmith
+  junkpenalty: junkPalacePenalty            # the penalty the warden imposes, drawn among two strings
+  tempcreep: junkPalaceOffer                # the warden's offer (JunkPalaceOffer_*), or the Creepy drawn in SmugEvent2A (2-3)
+  creepA: creepyRewardClaimedA              # player A has claimed the warden's Creepy reward ("yes")
+  creepB: creepyRewardClaimedB              # the same for player B
+  creepC: creepyRewardClaimedC              # the same for player C
+  creepD: creepyRewardClaimedD              # the same for player D
+  creepE: creepyRewardClaimedE              # the same for player E
+  creepcount: creepyRewardClaimCount        # how many players have claimed the warden's Creepy reward
+  token2: generationThreeTokenClaimed  # ? set in Gen3Token2a, never read
+  token2a: generationThreeTokenClaimedA     # player A claimed the Generation III Storybook token, so PEWitchEnding scores their Obsession
+  token2b: generationThreeTokenClaimedB     # the same for player B
+  token2c: generationThreeTokenClaimedC     # the same for player C
+  token2d: generationThreeTokenClaimedD     # the same for player D
+  token2e: generationThreeTokenClaimedE     # the same for player E
+  warriorA: warriorNameA                    # the name of player A's Battledome Warrior, with "_1" after it
+  warriorA_submitted: warriorNameA_submitted        # player A's Warrior name has been entered
+  warriorB: warriorNameB                    # player B's Warrior name, with "_2"
+  warriorB_submitted: warriorNameB_submitted
+  warriorC: warriorNameC                    # player C's Warrior name, with "_3"
+  warriorC_submitted: warriorNameC_submitted
+  warriorD: warriorNameD                    # player D's Warrior name, with "_4"
+  warriorD_submitted: warriorNameD_submitted
+  warriorE: warriorNameE                    # player E's Warrior name, with "_5"
+  warriorE_submitted: warriorNameE_submitted
+  agiA: agilityA                            # player A's Warrior Agility, how likely it dodges an attack
+  agiA_submitted: agilityA_submitted
+  agiB: agilityB
+  agiB_submitted: agilityB_submitted
+  agiC: agilityC
+  agiC_submitted: agilityC_submitted
+  agiD: agilityD
+  agiD_submitted: agilityD_submitted
+  agiE: agilityE
+  agiE_submitted: agilityE_submitted
+  strA: strengthA                           # player A's Warrior Strength, the damage it deals
+  strA_submitted: strengthA_submitted
+  strB: strengthB
+  strB_submitted: strengthB_submitted
+  strC: strengthC
+  strC_submitted: strengthC_submitted
+  strD: strengthD
+  strD_submitted: strengthD_submitted
+  strE: strengthE
+  strE_submitted: strengthE_submitted
+  hitA: lifeA                               # player A's Warrior Life, the damage it can take
+  hitA_submitted: lifeA_submitted
+  hitB: lifeB
+  hitB_submitted: lifeB_submitted
+  hitC: lifeC
+  hitC_submitted: lifeC_submitted
+  hitD: lifeD
+  hitD_submitted: lifeD_submitted
+  hitE: lifeE
+  hitE_submitted: lifeE_submitted
+  elim: battleOrder                         # the Warriors still fighting, shuffled; the first attacks the second
+  active: attackingWarrior                  # the Warrior attacking this turn
+  target: defendingWarrior                  # the Warrior attacked this turn
+  tempagi: defenderAgility                  # the defending Warrior's Agility
+  tempstr: attackerStrength                 # the attacking Warrior's Strength
+  temphit: defenderLife                     # the defending Warrior's Life after the attack
+  elimcount: eliminatedWarriorCount         # how many Warriors have been eliminated
+  battlecount: battleWarriorLimit           # the eliminations that end the battle: one fewer than the Warriors
+
+  # Declared and never used.
+  asylumquestion: asylumQuestion  # ? declared, never used
+  asymlump: asylumLump  # ? declared, never used
+  LiberalEvent2anextpsg: LiberalEvent2a_next  # ? declared, never used; LiberalEvent2a's links go straight to LiberalEvent2ab
+  conse: consequenceCount  # ? set to 0 in CreatureIntro, never read
+  liber: liberalEventSeen  # ? set to 0 in CreatureIntro, never read
+  goal2nd: secondGoal  # ? set to "whoknows" in the authors' note LowestJournalEvent, never read
+  mog: blameVoteStarted  # ? set to 0 in Foreign and CreatureIntro; only the authors' code Extracodes reads it
+  them: blamedPlayerLabel  # ? only the authors' code Extracodes draws it among the Player_Label_* keys
+  xxxx: placeholderSignedIn  # ? only the authors' code StandardSign-inPageCode sets it
+  journal1a: journalHeading1a  # ? shown only by the authors' code ProperLetterHeading
+  journal1b: journalHeading1b  # ? the same
+  journal1c: journalHeading1c  # ? the same
+  journal2: journalHeading2  # ? the same
+  journal3: journalHeading3  # ? the same
+  letter1a: letterHeading1a  # ? the same
+  letter1b: letterHeading1b  # ? the same
+  letter1c: letterHeading1c  # ? the same
+  letter2: letterHeading2  # ? the same
+  letter3: letterHeading3  # ? the same
+
+  # Generated lets: the prefix stays, the passage-and-index tail becomes what it holds.
+  _rnd_FearoftheUnknownStart_0: _rnd_newspaperTitle         # the word after the town in the newspaper's name ("Gazette", "Ledger" …)
+  _rnd_ProperLetterHeading_0: _rnd_newspaperTitleSample  # ? the same in the authors' code ProperLetterHeading
+  _rnd_ProperLetterHeading_1: _rnd_journalHeadingSample  # ? "Journal Entry -" or "Journal of", in the same authors' code
+  _rnd_letter1a_0: _rnd_letterHeadingLead   # the words before a letter's writer ("Letter from ", "Correspondence - " …), drawn
+  _rnd_letter1a_1: _rnd_letterDay           # the letter's day (1-29)
+  _rnd_letter1a_2: _rnd_letterMonth         # the letter's month
+  _rnd_letter1a_3: _rnd_letterYear          # the letter's year after its "1" (831-841)
+  _rnd_letter1a_24: _rnd_letterPlace        # where the letter was written: "Romania." or nothing
+  _rnd_journal1a_0: _rnd_journalHeadingLead # the words before a journal's writer ("Journal Entry - ", "Diary Entry - " …), drawn
+  _rnd_journal1a_1: _rnd_journalDay         # the journal entry's day (1-29)
+  _rnd_journal1a_2: _rnd_journalMonth       # its month
+  _rnd_journal1a_3: _rnd_journalYear        # its year after the "1" (831-841)
+  _rnd_date1a_0: _rnd_dateDay               # a date's day (1-29), shown by date1a
+  _rnd_date1a_1: _rnd_dateMonth             # its month
+  _rnd_date1a_2: _rnd_dateYear              # its year after the "1" (831-841)
+  _rnd_FP1OverBonus_0: _rnd_overachieverBoast       # the boast that opens the Over-Achievement journal, drawn
+  _rnd_PlotPlayerCheckin_0: _rnd_mobNightRemark     # how the player the Angry Mob overtook begins their journal, drawn
+  _rnd_GainFamilyPlot_0: _rnd_familyPlotResolve     # the player's resolve about the Family Plot, drawn
+  _rnd_Witchres1_0: _rnd_apprenticeAccusation       # what the townsfolk claim of the apprentice suspect, drawn
+  _rnd_CheckW1_0: _rnd_firstReportMonth     # the month of the first witch report's newsprint
+  _rnd_CheckW1_1: _rnd_firstReportDay       # its day (1-29)
+  _rnd_CheckW1_2: _rnd_firstReportYearEarly # its year after the "1" in round 4 (863-871)
+  _rnd_CheckW1_3: _rnd_firstReportYearLate  # its year in a later round (872-880)
+  _rnd_CheckW2_0: _rnd_secondReportMonth    # the same in the second witch report
+  _rnd_CheckW2_1: _rnd_secondReportDay
+  _rnd_CheckW2_2: _rnd_secondReportYearEarly
+  _rnd_CheckW2_3: _rnd_secondReportYearLate
+  _rnd_CheckW2_4: _rnd_collapsedPasserby    # who collapsed outside the hexed Location: "gentleman" or "gentlewoman"
+  _rnd_Caravancheck_0: _rnd_caravanOrForeign3       # Caravancheck's next passage: Foreign3 or Caravansery, drawn
+  _rnd_Caravancheck_1: _rnd_caravanOrIsolation      # the same between Isolation and Caravansery
+  _rnd_Caravancheck_2: _rnd_caravanOrS4Smug         # between S4Smug and Caravansery
+  _rnd_Caravancheck_3: _rnd_caravanOrIsolation3     # between Isolation3 and Caravansery
+  _rnd_Caravancheck_4: _rnd_caravanOrTension        # between Tension and Caravansery
+  _rnd_Caravancheck_5: _rnd_caravanOrTension2       # between Tension2 and Caravansery
+  _rnd_Caravancheck_6: _rnd_caravanOrTension3       # between Tension3 and Caravansery
+  _rnd_S4IsoBrick_0: _rnd_mostBricksVP      # the VP the player with the most Brick tokens gains (2-5)
+  _rnd_IsoIdentificationSignIn_0: _rnd_inspectionDayNote    # the journal's opening note on inspection day, drawn
+  _rnd_IsoIdentification_0: _rnd_townHallImpression         # how the identifying player found the Town Hall, drawn
+  _rnd_IsoIdentification_1: _rnd_identificationTreatment    # how the officer treated them, drawn
+  _rnd_SmugConsequence_0: _rnd_smugglingConfession  # what the confessing player admits to, drawn
+  _rnd_S4Con2_0: _rnd_trialBribeCost        # the dollars that guarantee the confessing player's case (1-2)
+  _rnd_S4Con2A_0: _rnd_trialVPLoss          # the VP the player loses when the case fails (1-2)
+  _rnd_SmugEventEnd_0: _rnd_rampageSpaces   # how far the rampaging Experiment moves: "1 space" or "2 spaces"
+  _rnd_Guilt_0: _rnd_guiltLament            # the Creature's maker's lament, drawn
+  _rnd_Expedition1_0: _rnd_expeditionHardship       # the expedition's hardship, drawn
+  _rnd_Expedition3_0: _rnd_expeditionClueThreshold  # the Clue symbols the expedition needs to find the Creature (3-6)
+  _rnd_BusinessMeet_0: _rnd_businessmanHomeDescription      # how the Businessman's home looked, drawn
+  _rnd_BusinessMeetb_0: _rnd_businessmanStudyScene  # how the player was received in the Count's study, drawn
+  _rnd_BusMeetA_0: _rnd_businessmanMannerA  # the Businessman's manner as he talks to player A, drawn
+  _rnd_BusMeetB_0: _rnd_businessmanMannerB  # the same with player B
+  _rnd_BusMeetC_0: _rnd_businessmanMannerC  # the same with player C
+  _rnd_BusMeetD_0: _rnd_businessmanMannerD  # the same with player D
+  _rnd_BusMeetE_0: _rnd_businessmanMannerE  # the same with player E
+  _rnd_BusBargain_0: _rnd_businessmanBargainLine    # what the Businessman says as he bargains, drawn
+  _rnd_BusNo_0: _rnd_businessmanRefusalLine # what he says when no deal is made, drawn
+  _rnd_BusThanks_0: _rnd_investmentVP       # the VP an investing player gains (2-3)
+  _rnd_EndtotheCount_0: _rnd_businessmanDepartureEffect  # what the Count leaving means for the players, drawn
+  _rnd_AsylumMeet_0: _rnd_asylumTreatmentAdvice     # the doctor's advice in the Asylum journal, drawn
+  _rnd_AsylumTreatment_0: _rnd_admittanceLogNumber  # the number in the Asylum Admittance Log's title (151-3000)
+  _rnd_AsylumTreatment_1: _rnd_admittanceLogLetter  # the letter after it (A to D)
+  _rnd_AsylumTreatmentB_0: _rnd_patientCaseNumber   # the patient's Case Number (151-3000)
+  _rnd_AsylumTreatmentB_1: _rnd_patientCaseLetter   # the letter after it (A to C, or illegible)
+  _rnd_AsylumTreatmentB_2: _rnd_patientDiagnosis    # the patient's diagnosis, drawn
+  _rnd_AsylumTreatmentB_3: _rnd_patientIncident     # an incident during treatment, drawn
+  _rnd_AsylumTreatmentB_4: _rnd_patientComplaint    # the patient's complaint, drawn
+  _rnd_AsylumTreatmentB_5: _rnd_patientEvaluation   # the evaluation's conclusion, drawn
+  _rnd_AsylumTestResults_0: _rnd_metabolismTestResult  # the basal metabolism test's result, drawn
+  _rnd_AsylumTestResults_1: _rnd_physicalExamResult    # the physical examination's result, drawn
+  _rnd_LiberalTaxes2_0: _rnd_taxesPaidVP    # the VP a player who paid their taxes in full gains (1-3)
+  _rnd_LiberalTaxes2_1: _rnd_taxesRefusedDraw  # ? drawn (1-2) beside the refused-taxes rule, never shown
+  _rnd_JunkPalaceSignIn_0: _rnd_junkPalaceArrival   # how the player's visit to the warden began, drawn
+  _rnd_JunkPalaceMeet_0: _rnd_feastScene    # the feast's scene before the warden speaks, drawn
+  _rnd_JunkPalaceMeet_1: _rnd_feastSceneAfterWarning  # ? the same pool, shown after the warden's warning
+  _rnd_Gen3Token2SignIn_0: _rnd_achievementDayWeather  # the weather on the day the Generation III token was claimed, drawn
+  _rnd_Gen3Token2_0: _rnd_achievementDayReflection     # the player's reflection on that day, drawn
+  _rnd_Gen3Token2b_0: _rnd_geniusMetaphor   # how the player means to let their genius grow, drawn
+  _rnd_BattleStart_1: _rnd_attackMove       # how the attacking Warrior attacks, drawn
+  _rnd_BattleStart_3: _rnd_dodgeRoll        # the roll (1-40) the defender's Agility must beat to dodge
+  _rnd_BattleStart_5: _rnd_hitReaction      # how the defender takes the hit, drawn
+  _rnd_BattleStart_7: _rnd_dodgeMove        # how the defender dodges, drawn
+  _rnd_BattleStart_9: _rnd_eliminationCollapse      # how the eliminated Warrior falls, drawn
+  _rnd_BattleStart_10: _rnd_eliminationWord # "eliminated!", "defeated!" or "out of commission!"
+  _rpl_BattleStart_0: _rpl_attackerName     # the attacking Warrior's name, without its "_N"
+  _rpl_BattleStart_2: _rpl_defenderNameAttacked     # the defending Warrior's name, in the attack line
+  _rpl_BattleStart_4: _rpl_defenderNameHit  # the same, in the hit line
+  _rpl_BattleStart_6: _rpl_defenderNameDodged       # the same, in the dodge line
+  _rpl_BattleStart_8: _rpl_defenderNameEliminated   # the same, in the elimination line
+  _rpl_BattleIntro_0: _rpl_introWarriorNameA        # player A's Warrior name, without its "_1", in BattleIntro
+  _rpl_BattleIntro_1: _rpl_introWarriorNameB
+  _rpl_BattleIntro_2: _rpl_introWarriorNameC
+  _rpl_BattleIntro_3: _rpl_introWarriorNameD
+  _rpl_BattleIntro_4: _rpl_introWarriorNameE
+  _rpl_BattleEnd_0: _rpl_survivingWarriorNameA      # player A's Warrior name, in BattleEnd when it's the last one standing
+  _rpl_BattleEnd_1: _rpl_survivingWarriorNameB
+  _rpl_BattleEnd_2: _rpl_survivingWarriorNameC
+  _rpl_BattleEnd_3: _rpl_survivingWarriorNameD
+  _rpl_BattleEnd_4: _rpl_survivingWarriorNameE
+  _rpl_Player1Statsfin_0: _rpl_completedWarriorNameA  # player A's Warrior name, in the title once its stats are complete
+  _rpl_Player2Statsfin_0: _rpl_completedWarriorNameB
+  _rpl_Player3Statsfin_0: _rpl_completedWarriorNameC
+  _rpl_Player4Statsfin_0: _rpl_completedWarriorNameD
+  _rpl_Player5Statsfin_0: _rpl_completedWarriorNameE
+  _rpl_FOTU_End5_0: _rpl_endingWarriorNameA # player A's Warrior name, in the ending FOTU-End5
+  _rpl_FOTU_End5_1: _rpl_endingWarriorNameB
+  _rpl_FOTU_End5_2: _rpl_endingWarriorNameC
+  _rpl_FOTU_End5_3: _rpl_endingWarriorNameD
+  _rpl_FOTU_End5_4: _rpl_endingWarriorNameE
+  _rpl_FOTU_End5_5: _rpl_endingWarriorNameFallback  # ? player A's Warrior name again, in FOTU-End5's else branch

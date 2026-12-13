@@ -32,8 +32,10 @@ titles and headings. Add a noun when a batch names one that isn't here.
 | Angry Mob | `AngryMob` | shared |
 | Animal (a resource a Masterwork costs) | `Animal` | none (batch 10) |
 | animal token | `AnimalToken` | ATOW |
+| assessment (the Asylum's questions to a patient) | `Assessment` | none (batch 14) |
 | Assistant | `Assistant` | shared |
 | Asylum | `Asylum` | shared, FotU |
+| Asylum Labor Union | `AsylumLaborUnion` | none (batch 14) |
 | Asylum Program | `AsylumProgram` | FotU |
 | Asylum Share | `AsylumShare` | FotU |
 | B or C-Level Experiment | `BOrCLevelExperiment` | CoD |
@@ -59,6 +61,7 @@ titles and headings. Add a noun when a batch names one that isn't here.
 | Biology award | `BiologyAward` | CoD |
 | Biology Experiment | `BiologyExperiment` | FotU |
 | Blacksmith | `Blacksmith` | ATOW, CoD, FotU |
+| Blacksmith's Apprentice | `BlacksmithsApprentice` | none (batch 14) |
 | Blessing of the Strigoi | `BlessingOfTheStrigoi` | FotU |
 | Book Store | `BookStore` | CoD |
 | Bottle | `Bottle` | CoD |
@@ -71,6 +74,7 @@ titles and headings. Add a noun when a batch names one that isn't here.
 | Bunker | `Bunker` | ATOW |
 | Businessman | `Businessman` | FotU |
 | Butcher | `Butcher` | FotU |
+| Butcher's Apprentice | `ButchersApprentice` | none (batch 14) |
 | C-level Experiment | `CLevelExperiment` | ATOW |
 | C-Level Occult Experiment | `CLevelOccultExperiment` | FotU |
 | Cabinet of Curiosities | `CabinetOfCuriosities` | FotU |
@@ -103,6 +107,7 @@ titles and headings. Add a noun when a batch names one that isn't here.
 | Creature | `Creature` | FotU |
 | Creepy | `Creepy` | shared |
 | crest | `Crest` | none (batch 03) |
+| crossroads (a Creepy Track space) | `Crossroads` | none (batch 14) |
 | crown | `Crown` | ATOW |
 | Crown token | `CrownToken` | ATOW |
 | Curious Supply Room | `CuriousSupplyRoom` | CoD |
@@ -214,6 +219,7 @@ titles and headings. Add a noun when a batch names one that isn't here.
 | Journal Track | `JournalTrack` | shared |
 | Jr. | `Jr` | CoD |
 | Junk Palace | `JunkPalace` | FotU |
+| Key to the Asylum | `KeyToTheAsylum` | none (batch 14) |
 | Knowledge | `Knowledge` | shared |
 | Knowledge Bonus | `KnowledgeBonus` | none (batch 05) |
 | Laborer's Union | `LaborersUnion` | ATOW, CoD, FotU |
@@ -261,6 +267,7 @@ titles and headings. Add a noun when a batch names one that isn't here.
 | Nationalist | `Nationalist` | FotU |
 | Nefarious | `Nefarious` | CoD |
 | New Meat | `NewMeat` | ATOW |
+| newspaper | `Newspaper` | none (batch 14) |
 | Newsprint | `Newsprint` | FotU |
 | Night of the Hunt | `NightOfTheHunt` | CoD |
 | Obsession | `Obsession` | FotU |
@@ -274,6 +281,7 @@ titles and headings. Add a noun when a batch names one that isn't here.
 | Panacea: Cure for all Ailments | `PanaceaCureForAllAilments` | CoD |
 | Paradox | `Paradox` | shared |
 | Park | `Park` | ATOW, FotU |
+| patient | `Patient` | none (batch 14) |
 | Penalty | `Penalty` | FotU |
 | Personal Library | `PersonalLibrary` | CoD |
 | Pet Store | `PetStore` | CoD |
@@ -306,6 +314,7 @@ titles and headings. Add a noun when a batch names one that isn't here.
 | Resistance | `Resistance` | ATOW |
 | Resource | `Resource` | shared |
 | REVEAL | `REVEAL` | shared |
+| Revenge Plot | `RevengePlot` | none (batch 14) |
 | Ritual (a Masterwork type) | `Ritual` | none (batch 11) |
 | Robot (a Masterwork type) | `Robot` | none (batch 11) |
 | Romani | `Romani` | FotU |
@@ -353,6 +362,7 @@ titles and headings. Add a noun when a batch names one that isn't here.
 | Stored Experiments | `StoredExperiments` | ATOW, CoD |
 | Storybook | `Storybook` | shared |
 | Storybook App | `StorybookApp` | ATOW |
+| Storybook token | `StorybookToken` | none (batch 14) |
 | Strength | `Strength` | FotU |
 | Stricter Citizenship and Funding Cuts | `StricterCitizenshipAndFundingCuts` | FotU |
 | Strigoi | `Strigoi` | CoD |
@@ -392,6 +402,7 @@ titles and headings. Add a noun when a batch names one that isn't here.
 | Town | `Town` | shared |
 | Town Hall | `TownHall` | ATOW, CoD, FotU |
 | Town Location | `TownLocation` | ATOW |
+| townsperson (an apprentice, as a suspect or where a hex goes) | `Townsperson` | none (batch 14) |
 | Transcendent | `Transcendent` | CoD |
 | Transylvania | `Transylvania` | FotU |
 | Trauma | `Trauma` | shared |
@@ -414,6 +425,7 @@ titles and headings. Add a noun when a batch names one that isn't here.
 | Vote token | `VoteToken` | shared |
 | VP / Victory Points | `VP` | shared |
 | war effort | `WarEffort` | ATOW |
+| warden (of the Junk Palace) | `Warden` | none (batch 14) |
 | Warehouse | `Warehouse` | CoD |
 | Warrior | `Warrior` | FotU |
 | Wealth Bonus | `WealthBonus` | none (batch 05) |
@@ -562,3 +574,14 @@ row names the batch that made it.
 | Directives that differ by the Estate Upgrade a branch builds are named for the upgrade, not the branch. | `Gen1Creepy_RefusalBuild_Directive_BuildReadingRoom`, `_ReadingRoomAction`, `_BuildShrine`, `_ShrineAction` | What a translator sees is the upgrade. | 13 |
 | A copy of a passage string that differs only in punctuation is named for what differs and marked `# ?` in the map. | `Gen1Creepy_ConcealExpose_Narrative_DebtForgiven_Unquoted`, beside `_DebtForgiven` | Shown only for player B, as the source has it; the module logic review (Masterwork-Modules#35) decides whether to merge them. | 13 |
 | Cost of Disease's `AltStartPreviews` and `NoLink` belong to the deprecated title flow: their keys keep their names, and they suppress the key checks. Its Cradle score entry, `ScoreEntryP1` to `ScoreEntryP5`, is renamed like any passage. | `AltStartPreviews_001`, `ScoreEntryP1_Prompt` | Nothing links to AltStartPreviews, and only Start2 to NoLink. ScoreEntryP1 to P5 aren't reached either, but their strings are plain and mean the same in any scenario. | 13 |
+| A flag that a Storybook token has been claimed names the milestone the token marks, then `TokenClaimed`. | `tenVPTokenClaimed` (was `fp10vp`), `researchLevelTwoTokenClaimed`, `creepyTokenClaimed` | The hub card shows the milestone. The Obsession that comes with the token goes in the map comment. | 14 |
+| What belongs to one Obsession is named for it, as its card names it; a player's Obsession as a number keeps the authors' order. | `fameObsessionPlayerName` (was `fate1`) to `entertainmentObsessionPlayerName` (was `fate6`), `obsessionNumberA` (1 For Fame … 6 For Entertainment) | `fate1` to `fate6` meant nothing without the authors' list. | 14 |
+| Values of an event that happens twice name which time: `first` or `second` first, then what it is, then the player letter. | `firstHexLocationA` (was `witA`), `secondHexLocationA` (was `witA2`), `firstHexedLocation` (was `witch1`) | Matches batch 08's `firstHuntPlayerName1`. | 14 |
+| What belongs to the apprentice who is suspected beside the players starts with `apprentice`. | `apprenticeSuspect` (was `wsuspect`), `apprenticeFirstHexLocation` (was `witAI`), `apprenticeAccusedPlayerName` (was `pointAI`) | The `AI` in the old names was the apprentice, a suspect the app plays. | 14 |
+| A town Location as a logic value is `Location_` and its name; an apprentice is `Townsperson_` and theirs. | `Location_Church` (was `Title_Church`), `Townsperson_BlacksmithsApprentice` (was `ForeignIntro_011`) | Matches Cost of Disease's `Location_*`. One variable, `apprenticeLastHexLocation`, holds either. | 14 |
+| The Count is the `businessman` in variable names. | `businessmanDebtA` (was `Acont`), `businessmanDonationTotal`, `businessmanCureAccepted` | `count` in a variable reads as a number, as in `asylumVisitCountA`. | 14 |
+| A Battledome Warrior's stats take the stat card's words. | `agilityA`, `strengthA`, `lifeA` (was `hitA`), `warriorNameA` | | 14 |
+| Lets that hold the same value in different lines of a passage, or in different passages, are named for where each is shown. | `_rpl_defenderNameHit`, `_rpl_defenderNameDodged`, `_rpl_introWarriorNameA`, `_rpl_survivingWarriorNameA` | A module has one name space, so they can't share a name. Extends batch 03's lets in different passages. | 14 |
+| A date drawn in pieces names each piece after what it dates. | `_rnd_letterDay`, `_rnd_letterMonth`, `_rnd_letterYear`, `_rnd_firstReportYearEarly` | Matches batch 08's `_rnd_wolvesLetterMonth1`. | 14 |
+| A variable several sign-in passages share is named for what all of them show. | `signedInPlayerName` (was `tempname`), `letterWriterName` (was `tempid`) | The old `temp` said only that the value doesn't last. | 14 |
+| A variable the extractor named `<PassageId>nextpsg` that holds a drawn number, not a passage, is named for what the number picks. | `assessmentReport` (was `AsylumTestResultsnextpsg`, 1-5) | `_next` names a variable holding a passage ID. | 14 |
