@@ -1,0 +1,439 @@
+# Rename batch 19: Fear of the Unknown's passage keys for passages 00281 onward (by passages/ file number),
+# and the scenario's own shared keys that first appear there and whose names mislead
+# (Masterwork-Modules#75). The scenario's last key batch: after it, no key or variable has a naming finding.
+# Applied with `ModulePacker rename` (docs/renames.md in the code repo). Word choices follow
+# renames/vocabulary.md.
+#
+# Not renamed here: the authors' notes NoteonCreature and S42PCommonCode, and the unfinished draft
+# IsolationFalseRev, which suppress the key checks; and Payment2Hub, BattleStringConvert, Payment2NoB to
+# Payment2NoE, VarEndingsPassage and the other passages with no keys of their own. No passages-override/
+# file holds a passage in this range.
+keys:
+  # Heading_LetterFromLetterWriter_Lead but for an italic marker the extractor left open: Gen3Token2 and
+  # Gen3Token2b wrote the date's italics as raw <i>…</i> tags around date1a, and the closing tag was lost,
+  # so the app shows a stray "_". The suffix names what differs (batch 02), the name takes the variable's
+  # new name (batch 04, tempid is letterWriterName), and it's folded into Heading_LetterFromLetterWriter_Lead
+  # after apply, as batch 17 folds a typo'd copy into a shared key.
+  Heading_LetterFromTempid_Open: Heading_LetterFromLetterWriter_OpenItalic_Lead  # "**Letter from {letterWriterName} - _**", before the date passage date1a shows
+  # "(cont.)" is Continued (batch 15), and cureplayer is businessmanCurePlayerName (batch 04).
+  Heading_JournalOfCureplayer_Cont: Heading_JournalOfBusinessmanCurePlayer_Continued  # "**Journal of {businessmanCurePlayerName} -** _(Cont.)_"
+  # bhome is houseOnTheHillOwnerName (batch 04).
+  Directive_BhomeGainsHouseOnHill: Directive_HouseOnTheHillOwnerGainsTile              # "{houseOnTheHillOwnerName} gains the **House on the Hill** tile and places it face-up near their Estate."
+  Directive_BhomeVisitsAsTownLocation: Directive_HouseOnTheHillOwnerVisitsAsTownLocation  # "{houseOnTheHillOwnerName} may visit this Location as if it were a TOWN Location …"
+  # _Fragment follows its own _ (batch 15).
+  Directive_CannotPay_ReturnSelfFragment: Directive_CannotPayReturnSelf_Fragment       # " (You must choose this option if you cannot pay. Your Self will be returned to the box.)", after Choice_NoWillNotPay
+  # The Obsession a player is dealt, named for its card (batch 14); fate1 to fate5 were old variable names,
+  # and the strings are directives, not values of an Obsession.
+  Obsession_Fate1Fame: Directive_GainsForFameObsession                                 # "**{fameObsessionPlayerName} receives the FOR FAME Obsession.**"
+  Obsession_Fate2Knowledge: Directive_GainsForKnowledgeObsession                       # "**{knowledgeObsessionPlayerName} gains the FOR KNOWLEDGE Obsession.**"
+  Obsession_Fate3Science: Directive_GainsForScienceObsession
+  Obsession_Fate4Revenge: Directive_GainsForRevengeObsession
+  Obsession_Fate5Respect: Directive_GainsForRespectObsession
+  # A shared key's role is what the string does: these are only ever a passage's title or subtitle.
+  Heading_BidComplete: Title_BidComplete                                               # "Bid Complete", the title of 2PS4Kill2b, 2PTenseEvent2 and 2PLiberalEvent1
+  Heading_AssessmentResults: Subtitle_AssessmentResults                                # "Assessment Results", the subtitle of CountTestResults and AsylumTestResults
+  # The shared line that introduces links answering it is a Prompt (batch 16).
+  Heading_WinnerChooseBidOutcome: Prompt_WinnerChooseBidOutcome                        # "**The player who won the bid, choose the outcome of your bid:**"
+  # A shared key the extractor named Common_ takes its role (batch 12): it only ever labels an answer.
+  Common_Frequently: Choice_Frequently                                                 # "Frequently.", beside Choice_Never
+
+  # IsoBricksRes, IsoVerify and WallCheck: the Memorial Wall's bricks and the citizenship inspection
+  IsoBricksRes_001: IsoBricksRes_Title
+  IsoBricksRes_002: IsoBricksRes_Narrative
+  IsoBricksRes_003: IsoBricksRes_Directive_01                # "Confirm that the Suspicion Marker is on space _{suspicionMarkerSpace}_."
+  IsoBricksRes_004: IsoBricksRes_Directive_02
+  IsoVerify_001: IsoVerify_Title
+  IsoVerify_002: IsoVerify_Directive_Unverified_A            # "{playerNameA} loses **4VP** and must discard an Estate Upgrade to the box."
+  IsoVerify_003: IsoVerify_Directive_Unverified_B
+  IsoVerify_004: IsoVerify_Directive_Unverified_C
+  IsoVerify_005: IsoVerify_Directive_Unverified_D
+  IsoVerify_006: IsoVerify_Directive_Unverified_E
+  IsoVerify_007: IsoVerify_Directive_AllVerified             # "All other players have completed their required verification and no penalty is assessed."
+  WallCheck_001: WallCheck_Title
+  WallCheck_002: WallCheck_Narrative
+  WallCheck_003: WallCheck_Heading                           # "**Brick Count**"
+  WallCheck_004: WallCheck_Directive_CountBricks             # "Count up all Memorial bricks that have been collected by all players."
+  WallCheck_005: WallCheck_Directive_WallBuilt_Fragment      # " or more pieces have been purchased, ", after Directive_If_Fragment and the wall's height
+  WallCheck_006: WallCheck_Directive_WallNotBuilt_Fragment   # "If fewer bricks have been purchased, "
+
+  # Gen3Token2SignIn, Gen3Token2, Gen3Token2a and Gen3Token2b: the Generation III token, a player's crossroads
+  Gen3Token2SignIn_001: Gen3Token2SignIn_Title
+  Gen3Token2SignIn_002: Gen3Token2SignIn_Heading_Lead        # "**Journal of** _name illegible -_ ", before the date passage date1a shows
+  Gen3Token2SignIn_003: Gen3Token2SignIn_AchievementDayWeather_1  # feeds _rnd_achievementDayWeather
+  Gen3Token2SignIn_004: Gen3Token2SignIn_AchievementDayWeather_2
+  Gen3Token2SignIn_005: Gen3Token2SignIn_Narrative
+  Gen3Token2SignIn_006: Gen3Token2SignIn_Prompt              # "**Please choose your name:**"
+  Gen3Token2_001: Gen3Token2_Title
+  Gen3Token2_003: Gen3Token2_AchievementDayReflection_1      # feeds _rnd_achievementDayReflection
+  Gen3Token2_004: Gen3Token2_AchievementDayReflection_2
+  Gen3Token2_005: Gen3Token2_Narrative
+  Gen3Token2_006: Gen3Token2_Prompt                          # "**I chose:**"
+  Gen3Token2_007: Gen3Token2_Choice_KeepObsession            # "To keep my Obsession."
+  Gen3Token2_008: Gen3Token2_Directive_KeepObsessionResult_Fragment     # " _(This option will award you_ **4VP** _for completing your Obsession …)_"
+  Gen3Token2_009: Gen3Token2_Choice_ClaimNewPath             # "To claim a new path."
+  Gen3Token2_010: Gen3Token2_Directive_ClaimNewPathResult_Fragment      # " _(This option will award you_ **4 Compulsions**_. …)_"
+  Gen3Token2a_001: Gen3Token2a_Title
+  Gen3Token2a_002: Gen3Token2a_Narrative_01
+  Gen3Token2a_003: Gen3Token2a_Narrative_02
+  Gen3Token2a_004: Gen3Token2a_Directive                     # "**At the End of the Generation, if you have Deepened your Obsession, you will gain 4VP. …**"
+  Gen3Token2b_001: Gen3Token2b_Title
+  Gen3Token2b_002: Gen3Token2b_Narrative_01
+  Gen3Token2b_003: Gen3Token2b_GeniusMetaphor_1              # feeds _rnd_geniusMetaphor
+  Gen3Token2b_004: Gen3Token2b_GeniusMetaphor_2
+  Gen3Token2b_005: Gen3Token2b_Narrative_02                  # "My mind is made up. {_rnd_geniusMetaphor} I will not be tethered to the past!"
+  Gen3Token2b_006: Gen3Token2b_Directive_01
+  Gen3Token2b_007: Gen3Token2b_Directive_02
+
+  # TenseBricksRes and JailEventA
+  TenseBricksRes_001: TenseBricksRes_Title
+  TenseBricksRes_002: TenseBricksRes_Narrative
+  TenseBricksRes_003: TenseBricksRes_Directive_01
+  TenseBricksRes_004: TenseBricksRes_Directive_02
+  JailEventA_001: JailEventA_Title
+  JailEventA_002: JailEventA_Narrative_01
+  JailEventA_003: JailEventA_Narrative_02
+  JailEventA_004: JailEventA_Narrative_03
+  JailEventA_005: JailEventA_Directive
+
+  # PrivateReward1: the warden's reward for reaching the end of the Creepy Track. The sentence is split
+  # around the warden's weapon, after wardenName.
+  PrivateReward1_001: PrivateReward1_Title
+  PrivateReward1_002: PrivateReward1_Heading_Lead            # "**Journal Entry: {signedInPlayerName} -** ", before the date passage date1a shows
+  PrivateReward1_003: PrivateReward1_Narrative_01
+  PrivateReward1_004: PrivateReward1_Narrative_Opening_Fragment        # "I was stunned by the insinuation, but as {wardenName} raised "
+  PrivateReward1_006: PrivateReward1_Narrative_TheButcher_Fragment     # "her cleaver into the air …"
+  PrivateReward1_005: PrivateReward1_Narrative_TheBloodsmith_Fragment  # "his hammer and pounded it into his open palm …"
+  PrivateReward1_007: PrivateReward1_Narrative_Closing_Fragment        # ' "Your fate is sealed and you are not to be forgiven, …"'
+  PrivateReward1_008: PrivateReward1_Narrative_02
+  PrivateReward1_009: PrivateReward1_Narrative_03
+  PrivateReward1_010: PrivateReward1_Directive_01
+  PrivateReward1_011: PrivateReward1_Directive_02
+
+  # Player1StatEntry to Player5Statsfin: each player's Battledome Warrior, as batch 18 named Player1Stats
+  # to Player1Statsfin
+  Player1StatEntry_001: Player1StatEntry_Title               # "{playerNameA}'s Warrior"
+  Player1StatEntry_002: Player1StatEntry_Directive           # "**Carefully hand this Storybook device to {playerNameA}.**"
+  Player2StatEntry_001: Player2StatEntry_Title
+  Player2StatEntry_002: Player2StatEntry_Directive
+  Player2Statsb_001: Player2Statsb_Directive                 # "**{strengthB}** is locked in as how much damage you will deal."
+  Player2Statsc_001: Player2Statsc_Directive_01
+  Player2Statsc_002: Player2Statsc_Directive_02              # "{playerNameB}'s Warrior is built and prepared for a battle to the death. …"
+  Player2Statsfin_001: Player2Statsfin_Title_Complete        # "{_rpl_completedWarriorNameB} Complete", beside the shared Title_Complete
+  Player2Statsfin_002: Player2Statsfin_Directive_01          # "Agility: **{agilityB}**"
+  Player2Statsfin_003: Player2Statsfin_Directive_02
+  Player2Statsfin_004: Player2Statsfin_Directive_03
+  Player3StatEntry_001: Player3StatEntry_Title
+  Player3StatEntry_002: Player3StatEntry_Directive
+  Player3Stats_001: Player3Stats_Directive                   # "**{agilityC}** is locked in as how likely you are to dodge an attack."
+  Player3Statsb_001: Player3Statsb_Directive
+  Player3Statsc_001: Player3Statsc_Directive_01
+  Player3Statsc_002: Player3Statsc_Directive_02
+  Player3Statsfin_001: Player3Statsfin_Title_Complete
+  Player3Statsfin_002: Player3Statsfin_Directive_01
+  Player3Statsfin_003: Player3Statsfin_Directive_02
+  Player3Statsfin_004: Player3Statsfin_Directive_03
+  Player4StatEntry_001: Player4StatEntry_Title
+  Player4StatEntry_002: Player4StatEntry_Directive
+  Player4Stats_001: Player4Stats_Directive
+  Player4Statsb_001: Player4Statsb_Directive
+  Player4Statsc_001: Player4Statsc_Directive_01
+  Player4Statsc_002: Player4Statsc_Directive_02
+  Player4Statsfin_001: Player4Statsfin_Title_Complete
+  Player4Statsfin_002: Player4Statsfin_Directive_01
+  Player4Statsfin_003: Player4Statsfin_Directive_02
+  Player4Statsfin_004: Player4Statsfin_Directive_03
+  Player5StatEntry_001: Player5StatEntry_Title
+  Player5StatEntry_002: Player5StatEntry_Directive
+  Player5Stats_001: Player5Stats_Directive
+  Player5Statsb_001: Player5Statsb_Directive
+  Player5Statsc_001: Player5Statsc_Directive_01
+  Player5Statsc_002: Player5Statsc_Directive_02
+  Player5Statsfin_001: Player5Statsfin_Title_Complete
+  Player5Statsfin_002: Player5Statsfin_Directive_01
+  Player5Statsfin_003: Player5Statsfin_Directive_02
+  Player5Statsfin_004: Player5Statsfin_Directive_03
+
+  # TenseGoodEvent1, TenseEventBad2b, TenseEventBad2Res, TenseEventBad2Yes and TenseEventBad2No: the vote
+  # to steal Resources. Lines shown only at some player counts, with nothing in their place otherwise, stay
+  # in the run (batch 07).
+  TenseGoodEvent1_001: TenseGoodEvent1_Narrative_01
+  TenseGoodEvent1_002: TenseGoodEvent1_Narrative_02
+  TenseGoodEvent1_003: TenseGoodEvent1_Directive             # "Put a {icon:storybooktoken} **token** on space {crossroadsCreepySpace} of the {icon:creepy_icon} Track."
+  TenseEventBad2b_001: TenseEventBad2b_Title
+  TenseEventBad2b_002: TenseEventBad2b_Directive_01          # "**YAY:** Vote to steal **2 Resources** from the village. …"
+  TenseEventBad2b_003: TenseEventBad2b_Directive_02          # "**NAY:** Vote to acquire nothing and retain ethical distance."
+  TenseEventBad2b_004: TenseEventBad2b_Directive_03          # "Then, tally the vote count …"
+  TenseEventBad2Res_001: TenseEventBad2Res_Title
+  TenseEventBad2Res_002: TenseEventBad2Res_Directive         # "Count up all votes by all players. …"
+  TenseEventBad2Res_003: TenseEventBad2Res_Prompt            # "**Choose the result of the vote:**"
+  TenseEventBad2Res_004: TenseEventBad2Res_Choice_VotedToSteal   # "We voted to steal. (YAY)"
+  TenseEventBad2Res_005: TenseEventBad2Res_Choice_VotedAgainst   # "We voted against. (NAY)"
+  TenseEventBad2Yes_001: TenseEventBad2Yes_Title
+  TenseEventBad2Yes_002: TenseEventBad2Yes_Narrative_01
+  TenseEventBad2Yes_003: TenseEventBad2Yes_Narrative_02
+  TenseEventBad2Yes_004: TenseEventBad2Yes_Directive_01      # "All players may now **gain 2 Resources of their choice** from the supply. "
+  TenseEventBad2Yes_005: TenseEventBad2Yes_Directive_02      # "The player who won the bid gains 1 additional Resource.", only with two players
+  TenseEventBad2Yes_006: TenseEventBad2Yes_Directive_03      # "Any player who voted **NAY** loses **2** …", only with three or more
+  TenseEventBad2No_001: TenseEventBad2No_Title
+  TenseEventBad2No_002: TenseEventBad2No_Narrative_01
+  TenseEventBad2No_003: TenseEventBad2No_Narrative_02
+  TenseEventBad2No_004: TenseEventBad2No_Directive_01        # "Move the **Angry Mob** token … {playerCount+1} spaces to the right."
+  TenseEventBad2No_005: TenseEventBad2No_Directive_02        # "Any player who voted **YAY** gains **1 Knowledge cube** …", only with three or more
+
+  # JunkPalaceMeet: the warden's feast. Its warning differs by whether the Creature was killed
+  # (creatureKilled) or the family made what it requested (creatureRequestOutcome 2). The two warnings
+  # differ only by the let their pool feeds; the logic review (#35) can merge them.
+  JunkPalaceMeet_001: JunkPalaceMeet_Title
+  JunkPalaceMeet_002: JunkPalaceMeet_Directive               # "**Carefully pick up the Storybook device and hand it to {signedInPlayerName}. …**"
+  JunkPalaceMeet_003: JunkPalaceMeet_Narrative_Feast         # "I was ushered into a large concrete area …", in both branches
+  JunkPalaceMeet_004: JunkPalaceMeet_FeastScene_1            # feeds _rnd_feastScene and _rnd_feastSceneAfterWarning
+  JunkPalaceMeet_005: JunkPalaceMeet_FeastScene_2
+  JunkPalaceMeet_008: JunkPalaceMeet_Narrative_CreatureKilled          # '"It is good that you dine with me today, …" {_rnd_feastScene}'
+  JunkPalaceMeet_006: JunkPalaceMeet_Narrative_CreatureRequestMet      # the same, with {_rnd_feastSceneAfterWarning}
+  JunkPalaceMeet_009: JunkPalaceMeet_Heading                 # "**The penalty for not reaching the end of the {icon:creepy_icon} Track:**"
+  JunkPalaceMeet_007: JunkPalaceMeet_Heading_LowercaseTrack  # the same with "track", a Cradle typo, folded into JunkPalaceMeet_Heading after apply
+
+  # PaymentOrDeathB to PaymentOrDeathE and Payment2ThanksB to Payment2ThanksE: the Count's men return for
+  # each player's debt, as batch 18 named player A's
+  PaymentOrDeathB_002: PaymentOrDeathB_Narrative             # "They have just announced their intentions. The price has increased! …"
+  PaymentOrDeathC_002: PaymentOrDeathC_Narrative
+  PaymentOrDeathD_002: PaymentOrDeathD_Narrative
+  PaymentOrDeathE_002: PaymentOrDeathE_Narrative
+  Payment2ThanksB_001: Payment2ThanksB_Heading               # "**Journal Entry - {playerNameB} -** _1911._"
+  Payment2ThanksB_002: Payment2ThanksB_Narrative_DarkCloakedFiendsPayment_Unhyphenated  # Narrative_DarkCloakedFiendsPayment with "dark cloaked", a Cradle typo, folded into it after apply
+  Payment2ThanksC_001: Payment2ThanksC_Heading
+  Payment2ThanksD_001: Payment2ThanksD_Heading
+  Payment2ThanksE_001: Payment2ThanksE_Heading
+
+  # CureCountYes and CureCountNo: the Count's answer to the cure
+  CureCountYes_001: CureCountYes_Title
+  CureCountYes_003: CureCountYes_Narrative_01
+  CureCountYes_004: CureCountYes_Narrative_02
+  CureCountYes_005: CureCountYes_Narrative_03
+  CureCountYes_006: CureCountYes_Directive_01                # "Gain **2VP.**"
+  CureCountYes_007: CureCountYes_Directive_02
+  CureCountNo_001: CureCountNo_Title
+  CureCountNo_002: CureCountNo_Narrative_01
+  CureCountNo_003: CureCountNo_Narrative_02
+
+  # PrivateHomeTile and LiberalHomeTile: the House on the Hill
+  PrivateHomeTile_002: PrivateHomeTile_Heading_Lead          # "**Letter from {houseOnTheHillOwnerName}-** ", before the date passage date1a shows
+  PrivateHomeTile_003: PrivateHomeTile_Narrative
+  LiberalHomeTile_001: LiberalHomeTile_Heading_Lead          # "**Letter from {houseOnTheHillOwnerName} -** "
+  LiberalHomeTile_002: LiberalHomeTile_Narrative
+
+  # LiberalTaxes1, LiberalEvent1, LiberalEvent1a, LiberalEvent2a and LiberalEvent2ab: the Liberal path's
+  # taxes, its vote and its bribe
+  LiberalTaxes1_001: LiberalTaxes1_Title                     # "Choose"
+  LiberalTaxes1_002: LiberalTaxes1_Directive_EstateTax       # "In turn order, **for every 2 Upgrades in their Estate, each player may pay $1** …"
+  LiberalTaxes1_003: LiberalTaxes1_Directive_OncePaidOrRefused_Fragment  # "Once all players have paid or refused, "
+  LiberalTaxes1_004: LiberalTaxes1_Click                     # "click here to continue..."
+  LiberalEvent1_001: LiberalEvent1_Title                     # "VOTE"
+  LiberalEvent1_002: LiberalEvent1_Directive_01              # "Each player retrieves their Voting token, …"
+  LiberalEvent1_003: LiberalEvent1_Directive_02              # "**YAY** - A vote for **YAY** is a vote to increase taxes. …"
+  LiberalEvent1_004: LiberalEvent1_Directive_03              # "**NAY** - A vote for **NAY** is a vote for stricter citizenship guidelines …"
+  LiberalEvent1a_001: LiberalEvent1a_Prompt                  # "**Choose which way the vote went:**"
+  LiberalEvent1a_002: LiberalEvent1a_Choice_IncreaseTaxes    # "Voted to Increase Taxes. (YAY)", liberalEventChoice "taxes"
+  LiberalEvent1a_004: LiberalEvent1a_Choice_Nationalist      # "Voted to be Nationalist. (NAY)", liberalEventChoice "nationalist"
+  LiberalEvent2a_001: LiberalEvent2a_Title                   # "BRIBE"
+  LiberalEvent2a_002: LiberalEvent2a_Directive_01
+  LiberalEvent2a_003: LiberalEvent2a_Directive_02
+  LiberalEvent2a_004: LiberalEvent2a_Button                  # "Click here to resolve the bribe...", a popup's trigger label
+  LiberalEvent2ab_001: LiberalEvent2ab_Title
+  LiberalEvent2ab_002: LiberalEvent2ab_Directive             # "Count up all coins offered. …"
+  LiberalEvent2ab_003: LiberalEvent2ab_Choice_BribeSucceeded # "Click here if the bribe succeeded."
+  LiberalEvent2ab_004: LiberalEvent2ab_Choice_BribeNotMade   # "Click here if the bribe could not be made."
+
+  # EssentialSalts1 and EssentialSaltsNo: the choice to resurrect a spouse
+  EssentialSalts1_001: EssentialSalts1_Title
+  EssentialSalts1_002: EssentialSalts1_Heading               # "**In turn order, all players may:**"
+  EssentialSalts1_003: EssentialSalts1_Directive_01          # "**Pay $1** or **Discard a** … **ingredient** to attempt to **regain their Spouse**."
+  EssentialSalts1_004: EssentialSalts1_Directive_02
+  EssentialSalts1_005: EssentialSalts1_Directive_03          # "After all players have had an opportunity, please choose the appropriate option below."
+  EssentialSalts1_006: EssentialSalts1_Prompt                # "**Your Choice:**"
+  EssentialSalts1_007: EssentialSalts1_Directive_Resurrect_Fragment   # "If at least one player chooses to resurrect their spouse, "
+  EssentialSalts1_008: EssentialSalts1_Choice_Resurrect      # "click here to witness the results...", to EssentialSaltsRes or EssentialCons
+  EssentialSalts1_009: EssentialSalts1_Directive_AllRefuse_Fragment   # "If all players refuse, ", before Click_ToContinue_Lower
+  EssentialSaltsNo_001: EssentialSaltsNo_Title
+  EssentialSaltsNo_002: EssentialSaltsNo_Narrative_01
+  EssentialSaltsNo_003: EssentialSaltsNo_Narrative_02
+  EssentialSaltsNo_004: EssentialSaltsNo_Narrative_03
+  EssentialSaltsNo_005: EssentialSaltsNo_Directive
+
+  # PrivateCreepPenalty: the warden's penalty for each player who didn't reach the end of the Creepy Track
+  PrivateCreepPenalty_001: PrivateCreepPenalty_Title
+  PrivateCreepPenalty_002: PrivateCreepPenalty_Directive_PenaltyEnacted  # "{wardenName} has enacted a penalty for all players who did not reach the end of the … Track."
+  PrivateCreepPenalty_003: PrivateCreepPenalty_Directive_SuffersPenalty_A  # "**{playerNameA}** must suffer the penalty below."
+  PrivateCreepPenalty_004: PrivateCreepPenalty_Directive_SuffersPenalty_B
+  PrivateCreepPenalty_005: PrivateCreepPenalty_Directive_SuffersPenalty_C
+  PrivateCreepPenalty_006: PrivateCreepPenalty_Directive_SuffersPenalty_D
+  PrivateCreepPenalty_007: PrivateCreepPenalty_Directive_SuffersPenalty_E
+  PrivateCreepPenalty_008: PrivateCreepPenalty_Heading       # "**Any player who did NOT reach the end of the … Track**", before {junkPalacePenalty}
+
+  # 2PS4Kill2b, 2PTenseEvent1, 2PTenseEvent2, 2PLiberalEvent and 2PLiberalEvent1: the two-player bids that
+  # replace a vote, as batch 18 named 2PS4Kill2
+  _2PS4Kill2b_002: _2PS4Kill2b_Directive                     # "The player who won the bid gains **3VP** and pays their money to the supply."
+  _2PS4Kill2b_004: _2PS4Kill2b_Choice_KillBlacksmith         # "I choose to kill the Blacksmith."
+  _2PS4Kill2b_005: _2PS4Kill2b_Choice_KillButcher
+  _2PTenseEvent1_002: _2PTenseEvent1_Directive_01            # "The players are bidding for the right to choose whether to steal Resources or to abstain. …"
+  _2PTenseEvent1_003: _2PTenseEvent1_Directive_02            # "**Choose to Steal Resources** - …"
+  _2PTenseEvent1_004: _2PTenseEvent1_Directive_03            # "**Vote to acquire nothing and retain ethical distance.**"
+  _2PTenseEvent2_002: _2PTenseEvent2_Choice_StealResources   # "I choose to steal resources."
+  _2PTenseEvent2_003: _2PTenseEvent2_Choice_RemainEthical    # "I choose to remain ethical and do nothing."
+  _2PLiberalEvent_001: _2PLiberalEvent_Directive_01          # "Players are bidding for the right to choose the abysmal new direction of the town. …"
+  _2PLiberalEvent_002: _2PLiberalEvent_Directive_02          # "**Increased Taxes** - …"
+  _2PLiberalEvent_003: _2PLiberalEvent_Directive_03          # "**Stricter Citizenship and Funding Cuts** - …"
+  _2PLiberalEvent1_001: _2PLiberalEvent1_Choice_RaiseTaxes   # "I choose to raise taxes.", liberalEventChoice "taxes"
+  _2PLiberalEvent1_002: _2PLiberalEvent1_Choice_CutFunding   # "I choose to cut funding and increase citizenship requirements.", liberalEventChoice "nationalist"
+
+  # TensionFalseRev, Witchres and FOTU-Church. TensionFalseRev is a revision nothing links to, but its
+  # strings are plain, so it's renamed like any passage (batch 13's ScoreEntryP1).
+  TensionFalseRev_001: TensionFalseRev_Narrative             # "{innocentAccusedName} is given sympathy and reluctantly forgives their kin."
+  TensionFalseRev_002: TensionFalseRev_Directive             # "Pass the … token to {innocentAccusedName}. They are the starting player this round."
+  Witchres_001: Witchres_Title                               # "ACCUSE!"
+  Witchres_002: Witchres_Directive_01
+  Witchres_003: Witchres_Directive_02                        # "The {apprenticeSuspect} can also be chosen …", only with three players or fewer
+  Witchres_004: Witchres_Directive_03
+  Witchres_005: Witchres_Directive_KeepPointing_Fragment     # "Keep those fingers pointed and ", before Click_HereEllipsis_Lower
+  FOTU_Church_001: FOTU_Church_Title
+  FOTU_Church_002: FOTU_Church_Directive_01
+  FOTU_Church_003: FOTU_Church_Directive_02
+
+  # PEWitch2PlayerA to PEWitch2PlayerE: the Obsession each player is dealt. The For Entertainment line is
+  # the alternative to the shared Directive_GainsFor…Obsession keys, so it takes their description (batch 10).
+  PEWitch2PlayerA_001: PEWitch2PlayerA_Title                 # "{playerNameA}'s Obsession"
+  PEWitch2PlayerA_002: PEWitch2PlayerA_Heading_Lead          # "**Journal of {playerNameA} -** ", before the date passage date1a shows
+  PEWitch2PlayerA_009: PEWitch2PlayerA_Directive_GainsForEntertainmentObsession  # "**{playerNameA} gains the FOR ENTERTAINMENT Obsession.**"
+  PEWitch2PlayerB_001: PEWitch2PlayerB_Title
+  PEWitch2PlayerB_002: PEWitch2PlayerB_Heading_Lead
+  PEWitch2PlayerB_003: PEWitch2PlayerB_Directive_GainsForEntertainmentObsession
+  PEWitch2PlayerC_001: PEWitch2PlayerC_Title
+  PEWitch2PlayerC_002: PEWitch2PlayerC_Heading_Lead
+  PEWitch2PlayerC_003: PEWitch2PlayerC_Directive_GainsForEntertainmentObsession
+  PEWitch2PlayerD_001: PEWitch2PlayerD_Title
+  PEWitch2PlayerD_002: PEWitch2PlayerD_Heading_Lead
+  PEWitch2PlayerD_003: PEWitch2PlayerD_Directive_GainsForEntertainmentObsession
+  PEWitch2PlayerE_001: PEWitch2PlayerE_Title
+  PEWitch2PlayerE_002: PEWitch2PlayerE_Heading_Lead
+  PEWitch2PlayerE_003: PEWitch2PlayerE_Directive_GainsForEntertainmentObsession
+
+  # AsylumInterviewBegin and AsylumTest1: the assessment begins, and each question's heading. The clause
+  # shown only when the Count's cure was accepted splits the sentence (batch 06).
+  AsylumInterviewBegin_001: AsylumInterviewBegin_Title
+  AsylumInterviewBegin_002: AsylumInterviewBegin_Narrative_Opening_Fragment  # "An informal interview has been completed. … This test has been developed"
+  AsylumInterviewBegin_003: AsylumInterviewBegin_Narrative_DirectorVladIII_Fragment  # "under the supervision of Director Vlad III", when businessmanCureAccepted is "yes"
+  AsylumInterviewBegin_004: AsylumInterviewBegin_Narrative_Closing_Fragment  # " to act as a general, psychoanalytical assessment, …"
+  AsylumInterviewBegin_005: AsylumInterviewBegin_Narrative_TestPurpose  # "This test will determine if the patient can be discharged, …"
+  AsylumTest1_001: AsylumTest1_Heading_QuestionOne           # "**Assessment Question No. 1**"
+  AsylumTest1_002: AsylumTest1_Heading_QuestionTwo
+  AsylumTest1_003: AsylumTest1_Heading_QuestionThree
+  AsylumTest1_004: AsylumTest1_Heading_QuestionFour
+
+  # AsylumQuestion1 to AsylumQuestion9 and CountQuestion1 to CountQuestion8: the assessment's questions.
+  # Each answer is a Choice named for what it says.
+  AsylumQuestion1_001: AsylumQuestion1_Prompt                # "**Do any of your close relatives have a history of blood diseases? …**"
+  AsylumQuestion1_002: AsylumQuestion1_Choice_AllOfTheAbove
+  AsylumQuestion1_003: AsylumQuestion1_Choice_NotThatIAmAware
+  AsylumQuestion1_004: AsylumQuestion1_Choice_PreferNotToAnswer
+  AsylumQuestion2_001: AsylumQuestion2_Prompt                # "**What is your worst fear?**"
+  AsylumQuestion2_002: AsylumQuestion2_Choice_Failure
+  AsylumQuestion2_003: AsylumQuestion2_Choice_People
+  AsylumQuestion2_004: AsylumQuestion2_Choice_NoFears
+  AsylumQuestion2_005: AsylumQuestion2_Choice_Spiders
+  AsylumQuestion3_001: AsylumQuestion3_Prompt                # "**Do you have pains that appear and disappear without a physical source?**"
+  AsylumQuestion3_002: AsylumQuestion3_Choice_LifeIsPain     # "Life... is... pain."
+  AsylumQuestion4_001: AsylumQuestion4_Prompt                # "**Do you have difficulty relaying the brilliance of your own ideas to others?**"
+  AsylumQuestion4_002: AsylumQuestion4_Choice_AllImbeciles   # "They are all imbeciles!"
+  AsylumQuestion4_003: AsylumQuestion4_Choice_Occasionally
+  AsylumQuestion4_004: AsylumQuestion4_Choice_NoOneWouldDare # "No one would dare question my authority in these matters."
+  AsylumQuestion5_001: AsylumQuestion5_Prompt                # "**It is opening night … you are completely nude. What is your reaction?**"
+  AsylumQuestion5_002: AsylumQuestion5_Choice_ShowMustGoOn
+  AsylumQuestion5_003: AsylumQuestion5_Choice_ShameOrEmbarrassment  # "Shame or Embarassment."
+  AsylumQuestion5_004: AsylumQuestion5_Choice_FeelNothing    # "I feel nothing."
+  AsylumQuestion6_001: AsylumQuestion6_Prompt                # "**Are you prone to bouts of sadness …?**"
+  AsylumQuestion6_002: AsylumQuestion6_Choice_Disgust        # "I wouldn't call it 'sadness.' I would call it disgust... at the world."
+  AsylumQuestion6_003: AsylumQuestion6_Choice_HeartForeverHeavy
+  AsylumQuestion6_004: AsylumQuestion6_Choice_VeryInfrequently
+  AsylumQuestion6_005: AsylumQuestion6_Choice_NeverSad       # "I am never sad."
+  AsylumQuestion7_001: AsylumQuestion7_Prompt                # "**You are preparing yourself for an upcoming engagement. … What is your temperament?** "
+  AsylumQuestion7_002: AsylumQuestion7_Choice_WellPrepared   # "I am well-prepared and excited."
+  AsylumQuestion7_003: AsylumQuestion7_Choice_Nervous        # "I am nervous or ill-prepared."
+  AsylumQuestion7_004: AsylumQuestion7_Choice_FeelNothing    # "I feel nothing. Human beings are merely tools to an end."
+  AsylumQuestion8_001: AsylumQuestion8_Prompt                # "**You are selected to receive an award … How do you react to this praise?**"
+  AsylumQuestion8_002: AsylumQuestion8_Choice_DemandInWriting  # "I would demand to see this praise in writing!"
+  AsylumQuestion8_003: AsylumQuestion8_Choice_SilentlyAccept
+  AsylumQuestion8_004: AsylumQuestion8_Choice_DoNotAcceptPraise  # "I do not easily accept praise."
+  AsylumQuestion8_005: AsylumQuestion8_Choice_PraiseIrrelevant   # "Their praise is irrelevant."
+  AsylumQuestion9_001: AsylumQuestion9_Prompt                # "**You are presenting your findings … How do you respond to their criticism?**"
+  AsylumQuestion9_002: AsylumQuestion9_Choice_HowDareYou     # "What is this question? How dare you criticize my genius! …"
+  AsylumQuestion9_003: AsylumQuestion9_Choice_ConsiderFeedback   # "I thoughtfully consider their feedback."
+  AsylumQuestion9_004: AsylumQuestion9_Choice_NeverHappen    # "This will never happen."
+  AsylumQuestion9_005: AsylumQuestion9_Choice_CloneThem      # "Kill them and replace them with a clone."
+  CountQuestion1_001: CountQuestion1_Prompt                  # "**What is your blood type?**"
+  CountQuestion1_002: CountQuestion1_Choice_One              # "I"
+  CountQuestion1_003: CountQuestion1_Choice_Two              # "II"
+  CountQuestion1_004: CountQuestion1_Choice_Three            # "III"
+  CountQuestion1_005: CountQuestion1_Choice_Four             # "IV"
+  CountQuestion2_001: CountQuestion2_Prompt                  # "**How would you describe your diet?**"
+  CountQuestion2_002: CountQuestion2_Choice_FrugalAndLean
+  CountQuestion2_003: CountQuestion2_Choice_Sensible
+  CountQuestion2_004: CountQuestion2_Choice_RecklessAndSelfIndulgent
+  CountQuestion3_001: CountQuestion3_Prompt                  # "**What is your favorite color to wear to a moonlit masquerade?**"
+  CountQuestion3_002: CountQuestion3_Choice_Crimson
+  CountQuestion3_003: CountQuestion3_Choice_Tan
+  CountQuestion3_004: CountQuestion3_Choice_Blue
+  CountQuestion3_005: CountQuestion3_Choice_Black            # "Black as the Blackest Night."
+  CountQuestion4_001: CountQuestion4_Prompt                  # "**Are you mentally ill?**"
+  CountQuestion4_002: CountQuestion4_Choice_Perhaps          # beside Choice_Yes_Period and Choice_No_Period
+  CountQuestion5_001: CountQuestion5_Prompt                  # "**How would you describe your physical appearance?**"
+  CountQuestion5_002: CountQuestion5_Choice_Gaunt            # "Gaunt, wiry, insubstantial."
+  CountQuestion5_003: CountQuestion5_Choice_SoftAndSupple
+  CountQuestion5_004: CountQuestion5_Choice_Plump            # "Luscious, plump, and delectable."
+  CountQuestion5_005: CountQuestion5_Choice_StoutAverage     # "Stout, Average."
+  CountQuestion6_001: CountQuestion6_Prompt                  # "**Do you ever see, hear, or speak to demons …?**"
+  CountQuestion6_002: CountQuestion6_Choice_Sometimes        # beside Choice_Frequently and Choice_Never
+  CountQuestion6_003: CountQuestion6_Choice_Infrequently
+  CountQuestion7_001: CountQuestion7_Prompt                  # "**Do you ever imagine submitting your mind, body, and soul to a demon …?**"
+  CountQuestion7_002: CountQuestion7_Choice_DesireMost       # "It is what I desire most."
+  CountQuestion7_003: CountQuestion7_Choice_LikeToTry        # "No, but I would like to try it."
+  CountQuestion8_001: CountQuestion8_Prompt                  # "**Do you sometimes feel heavy, as if weighted down by the amount of blood in your body?**"
+  CountQuestion8_002: CountQuestion8_Choice_AllTheTime       # beside Choice_Never
+
+  # CountTestResults: the Count's assessment of a patient. Its outcomes are the Count's thrall (the patient
+  # is businessmanCurePlayerName), a desirable patient (assessmentScore 3 or more) and an undesirable one
+  # (the rest), named as the Count judges them. The undesirable outcome's story is two paragraphs, so it's
+  # the run (batch 10).
+  CountTestResults_004: CountTestResults_Narrative_Thrall    # "The patient is perfectly physically and mentally fit. …"
+  CountTestResults_005: CountTestResults_Narrative_Desirable # "Alas, despite such a **healthy**candidate for mental reformation, …" # ?
+  CountTestResults_002: CountTestResults_Narrative_01        # "Uggh. "
+  CountTestResults_003: CountTestResults_Narrative_02        # "Perhaps it is unprofessional to pen my disgust upon the page, but this patient is completely undesirable …"
+  CountTestResults_008: CountTestResults_Directive_Thrall    # "You suffer no penalty. _The count would never harm a thrall._ …"
+  CountTestResults_009: CountTestResults_Directive_Desirable # "Immediately place one of your Caretaker or Servant pieces into Lost. …" # ?
+  CountTestResults_006: CountTestResults_Directive_Undesirable  # "**Lose 1VP.** Then, immediately place one of your Caretaker or Servant pieces into Lost. …" # ?
+
+  # AsylumTestResults: the Asylum's assessment of a patient. The report a patient who passes gets is a
+  # switch on a number drawn into assessmentReport, so it's a pool named after it (batch 06); the
+  # directives that go with the reports are named for what each does.
+  AsylumTestResults_001: AsylumTestResults_MetabolismTestResult_1  # feeds _rnd_metabolismTestResult
+  AsylumTestResults_002: AsylumTestResults_MetabolismTestResult_2
+  AsylumTestResults_003: AsylumTestResults_MetabolismTestResult_3
+  AsylumTestResults_004: AsylumTestResults_MetabolismTestResult_4
+  AsylumTestResults_005: AsylumTestResults_MetabolismTestResult_5
+  AsylumTestResults_006: AsylumTestResults_PhysicalExamResult_1    # feeds _rnd_physicalExamResult
+  AsylumTestResults_007: AsylumTestResults_PhysicalExamResult_2
+  AsylumTestResults_008: AsylumTestResults_PhysicalExamResult_3
+  AsylumTestResults_009: AsylumTestResults_PhysicalExamResult_4
+  AsylumTestResults_010: AsylumTestResults_Narrative_Evaluation    # "After completion of a full mental evaluation, a basal metabolism test was conducted, …"
+  AsylumTestResults_012: AsylumTestResults_AssessmentReport_1      # "… should receive continued evaluation …"
+  AsylumTestResults_013: AsylumTestResults_AssessmentReport_2
+  AsylumTestResults_014: AsylumTestResults_AssessmentReport_3
+  AsylumTestResults_015: AsylumTestResults_AssessmentReport_4
+  AsylumTestResults_016: AsylumTestResults_AssessmentReport_5
+  AsylumTestResults_011: AsylumTestResults_Narrative_PermanentResidency  # "Patient {patientName} has been admitted to the Asylum for permanent residency. …", when assessmentScore is over 3
+  AsylumTestResults_020: AsylumTestResults_Directive_PayOrLoseVP        # "Pay **$1 to the supply** or lose 3VP.", report 1
+  AsylumTestResults_021: AsylumTestResults_Directive_GainMaladjustment  # reports 2 and 4
+  AsylumTestResults_022: AsylumTestResults_Directive_CaretakerToLost    # report 3
+  AsylumTestResults_023: AsylumTestResults_Directive_GainInsanity       # "Gain 2 {icon:insanity_icon}.", report 5
+  AsylumTestResults_018: AsylumTestResults_Directive_LoseFourVP         # "Lose 4 VP.", permanent residency in round 0
+  AsylumTestResults_017: AsylumTestResults_Directive_SelfToLost         # "If you have not placed your Self piece this round, …", permanent residency otherwise
+  AsylumTestResults_019: AsylumTestResults_Directive_RemoveCreepyMarker # "Then, **remove your** … **marker** from the Angry Mob track. …"
