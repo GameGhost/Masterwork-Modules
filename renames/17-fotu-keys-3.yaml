@@ -1,0 +1,352 @@
+# Rename batch 17: Fear of the Unknown's passage keys for passages 00133 to 00206 (by passages/ file
+# number), and the scenario's own shared keys that first appear there and whose names mislead
+# (Masterwork-Modules#73). Applied with `ModulePacker rename` (docs/renames.md in the code repo). Word
+# choices follow renames/vocabulary.md.
+#
+# Not renamed here: NameEntryTown, which only the deprecated NameEntryB to NameEntryE reach, so it joins
+# the deprecated onboarding beside NameEntryTownConfirm and suppresses the key checks; the authors' notes
+# ProperLetterHeading, StandardSign-inPageCode, EasyNamePlayerCode, NoteSpecialBonusName, RehabNotes,
+# LowestJournalEvent, WhatifWampyre and HELPING, which suppress the key checks; and FPFateHub,
+# FPFateAssignHub, Payment1Hub and the other passages with no keys of their own. ScenarioBox-FOTU's keys,
+# in its base file and its passages-override/ copy, already follow the convention (batch 02).
+# NewspaperName_TownAndTitleSample appears only in an authors' note.
+keys:
+  # A shared key named after a variable takes its new name (batch 04): busm is businessmanMeetingPlayerName
+  # and Acont to Econt businessmanDebtA to businessmanDebtE (batch 14). "(cont.)" is Continued (batch 15).
+  Heading_JournalEntryOfBusm_Cont: Heading_JournalEntryOfBusinessmanMeetingPlayer_Continued  # "**Journal Entry of {businessmanMeetingPlayerName} -** _(cont.)_"
+  Directive_PayContToSupply_A: Directive_PayBusinessmanDebtToSupply_A                    # "**Immediately pay ${businessmanDebtA} to the supply.**"
+  Directive_PayContToSupply_B: Directive_PayBusinessmanDebtToSupply_B
+  Directive_PayContToSupply_C: Directive_PayBusinessmanDebtToSupply_C
+  Directive_PayContToSupply_D: Directive_PayBusinessmanDebtToSupply_D
+  Directive_PayContToSupply_E: Directive_PayBusinessmanDebtToSupply_E
+  # A date in a shared heading keeps its digits and goes before who wrote it (batch 15); a player letter
+  # after a description follows its own _ (batch 02).
+  Heading_JournalOfNameA_1892Romania: Heading_Journal_1892_OfPlayer_A                    # "**Journal of {playerNameA} -** _1892. Romania._"
+  Heading_JournalOfNameB_1892Romania: Heading_Journal_1892_OfPlayer_B
+  Heading_JournalOfNameC_1892Romania: Heading_Journal_1892_OfPlayer_C
+  Heading_JournalOfNameD_1892Romania: Heading_Journal_1892_OfPlayer_D
+  Heading_JournalOfNameE_1892Romania: Heading_Journal_1892_OfPlayer_E
+  Heading_Newsprint_11Oct1861: Heading_Newsprint_11Oct1861_FromNewspaper                 # "**Newsprint - {newspaperName} -** _11 October, 1861._"
+  Heading_CollectedNotes_Oct1862: Heading_CollectedNotes_10Oct1862_Continued             # "**Collected Notes (cont.) -** _10 October, 1862._"
+  # A shared link label that answers a prompt is a Choice, and the line before such links a Prompt (batch 16).
+  Heading_HowMuchInvest: Prompt_HowMuchInvest                                            # "**How much would you like to invest?**", before the dollar links
+  Dollar_One: Choice_OneDollar                                                           # "$1.", a link answering Prompt_HowMuchInvest
+  Dollar_Two: Choice_TwoDollars                                                          # "$2."
+  Dollar_Three: Choice_ThreeDollars                                                      # "$3."
+  # A shared key's role is what the string does: this one is only ever a passage title.
+  Heading_PatientQuestion: Title_Patient                                                 # "Patient {patientName}", the title of AsylumTreatmentB, CountTestResults and AsylumTestResults
+  # A bare capital letter at the end of a key is a player's: these are letters drawn to end an admittance
+  # log or case number, beside each passage's own fourth member.
+  Letter_A: CaseNumber_LetterA                                                           # "A" # ?
+  Letter_B: CaseNumber_LetterB
+  Letter_C: CaseNumber_LetterC
+  # A shared key that isn't a score doesn't start with Score_ (batch 04), and its number is written in
+  # words. The authors' list of the six Obsessions, by number and card name, after FPFateHub's and
+  # FPFateAssignHub's gotos, so never shown.
+  Score_FamePoint1: Obsession_OneForFame                                                 # "{tenVPTokenClaimed} fame 1"
+  Score_KnowledgePoint2: Obsession_TwoForKnowledge                                       # "{researchLevelTwoTokenClaimed} knowledge 2"
+  Score_SciencePoint3: Obsession_ThreeForScience                                         # "{insanityThreeTokenClaimed} science 3"
+  Score_RevengePoint4: Obsession_FourForRevenge                                          # "{creepyTokenClaimed} revenge 4"
+  Score_Respect5: Obsession_FiveForRespect                                               # "respect 5"
+  Score_Entertainment6: Obsession_SixForEntertainment                                    # "entertainment 6"
+
+  # FPYesHub and the Storybook token sign-ins: newsprint and journals when a player claims a token
+  FPYesHub_001: FPYesHub_Title
+  FPYesHub_002: FPYesHub_Narrative
+  FPYesHub_003: FPYesHub_Directive                           # "**Immediately Gain 1VP.**"
+  FPResearch2signin_001: FPResearch2signin_Title
+  FPResearch2signin_002: FPResearch2signin_Heading           # "**Newsprint - {newspaperName} -** _2 April, 1861._"
+  FPResearch2signin_003: FPResearch2signin_Narrative_01
+  FPResearch2signin_004: FPResearch2signin_Narrative_02
+  FPResearch2signin_005: FPResearch2signin_Directive
+  FPSanity3signin_001: FPSanity3signin_Title
+  FPSanity3signin_002: FPSanity3signin_Heading
+  FPSanity3signin_003: FPSanity3signin_Narrative_01
+  FPSanity3signin_004: FPSanity3signin_Narrative_02
+  FPSanity3signin_005: FPSanity3signin_Narrative_03
+  FPCreepy3signin_001: FPCreepy3signin_Title
+  FPCreepy3signin_002: FPCreepy3signin_Subtitle              # "An Interview"
+  FPCreepy3signin_003: FPCreepy3signin_Heading
+  FPCreepy3signin_004: FPCreepy3signin_Narrative_01
+  FPCreepy3signin_005: FPCreepy3signin_Narrative_02
+  FPNo_001: FPNo_Title
+  FPNo_002: FPNo_Heading
+  FPNo_003: FPNo_Narrative_01
+  FPNo_004: FPNo_Narrative_02
+  FPNo_005: FPNo_Directive
+  FP1OverBonus_001: FP1OverBonus_Title
+  FP1OverBonus_002: FP1OverBonus_Heading
+  FP1OverBonus_003: FP1OverBonus_OverachieverBoast_1        # "I am nothing if not thorough.", drawn into _rnd_overachieverBoast
+  FP1OverBonus_004: FP1OverBonus_OverachieverBoast_2
+  FP1OverBonus_005: FP1OverBonus_Narrative
+  FP1OverBonus_006: FP1OverBonus_Directive
+  FP10VPsignin_001: FP10VPsignin_Title
+  FP10VPsignin_003: FP10VPsignin_Narrative_01
+  FP10VPsignin_004: FP10VPsignin_Narrative_02
+
+  # ManiaSpecial: the Storybook tokens are placed; the popup's sentences are split around the track spaces
+  ManiaSpecial_001: ManiaSpecial_Title
+  ManiaSpecial_002: ManiaSpecial_Heading
+  ManiaSpecial_003: ManiaSpecial_Narrative_01
+  ManiaSpecial_004: ManiaSpecial_Narrative_02
+  ManiaSpecial_005: ManiaSpecial_Narrative_03
+  ManiaSpecial_006: ManiaSpecial_Directive_RetrieveTokens    # "**Retrieve the {icon:storybooktoken} tokens.**"
+  ManiaSpecial_007: ManiaSpecial_Directive_PlaceToken_Fragment  # "Place a{icon:storybooktoken}token on ", before each of the next three
+  ManiaSpecial_008: ManiaSpecial_Directive_VPTrackSpaceTen_Fragment  # "**space 10** of the Victory Point Track."
+  ManiaSpecial_009: ManiaSpecial_Directive_InsanityTrackSpaceThree_Fragment
+  ManiaSpecial_010: ManiaSpecial_Directive_CreepyTrackSpaceThree_Fragment
+  ManiaSpecial_011: ManiaSpecial_Directive_AllPlayersPlaceToken_Fragment  # "All players place a{icon:storybooktoken}token on the top of their "
+  ManiaSpecial_012: ManiaSpecial_Directive_SecondLevelJournal_Fragment    # "**2nd Level Journal** column."
+  ManiaSpecial_013: ManiaSpecial_Directive_TokenReached      # "When a player's piece reaches one of these tokens, they will click …"
+
+  # TheCreatureCard and TheCreatureCard2: who has The Creature Masterwork Experiment
+  TheCreatureCard_001: TheCreatureCard_Title
+  TheCreatureCard_002: TheCreatureCard_Heading
+  TheCreatureCard_003: TheCreatureCard_Narrative
+  TheCreatureCard_004: TheCreatureCard_Prompt                # "Does any player have **The Creature Masterwork Experiment**?", answered by Choice_Yes_Period and Choice_No_Period
+  TheCreatureCard2_001: TheCreatureCard2_Title
+  TheCreatureCard2_002: TheCreatureCard2_Heading
+  TheCreatureCard2_003: TheCreatureCard2_Narrative
+  TheCreatureCard2_005: TheCreatureCard2_Directive
+
+  # AsylumOpps, AsylumOpp2 and AsylumMeet: the Asylum opens, the Count's invitation, a servant retrieved
+  AsylumOpps_001: AsylumOpps_Title
+  AsylumOpps_002: AsylumOpps_Narrative_01
+  AsylumOpps_003: AsylumOpps_Narrative_02
+  AsylumOpps_004: AsylumOpps_Narrative_03
+  AsylumOpps_005: AsylumOpps_Directive
+  AsylumOpp2_001: AsylumOpp2_Title
+  AsylumOpp2_002: AsylumOpp2_Narrative_01
+  AsylumOpp2_003: AsylumOpp2_Narrative_02
+  AsylumOpp2_004: AsylumOpp2_Narrative_03
+  AsylumOpp2_005: AsylumOpp2_Narrative_04
+  AsylumOpp2_006: AsylumOpp2_Directive_01
+  AsylumOpp2_007: AsylumOpp2_Directive_02
+  AsylumMeet_001: AsylumMeet_Title
+  AsylumMeet_002: AsylumMeet_Heading_Lead                    # "**{asylumVisitorName}'s Journal -** ", before the date passage date1a shows
+  AsylumMeet_003: AsylumMeet_Narrative_01
+  AsylumMeet_004: AsylumMeet_Narrative_02
+  AsylumMeet_005: AsylumMeet_AsylumTreatmentAdvice_1         # drawn into _rnd_asylumTreatmentAdvice
+  AsylumMeet_006: AsylumMeet_AsylumTreatmentAdvice_2
+  AsylumMeet_007: AsylumMeet_Narrative_03
+  AsylumMeet_008: AsylumMeet_Directive_ChooseOne             # "Choose one of the options below:"
+  AsylumMeet_009: AsylumMeet_Directive_PayForCaretaker       # "**Pay $1 to gain a Caretaker from Lost.**"
+  AsylumMeet_011: AsylumMeet_Directive_GainServant           # "**Gain a Servant from Lost.**"
+
+  # BusinessMeet and BusMeetA to BusMeetE: the meeting with the Count, one secret conversation per player
+  BusinessMeet_001: BusinessMeet_Title
+  BusinessMeet_002: BusinessMeet_BusinessmanHomeDescription_1  # drawn into _rnd_businessmanHomeDescription
+  BusinessMeet_003: BusinessMeet_BusinessmanHomeDescription_2
+  BusinessMeet_004: BusinessMeet_Narrative
+  BusinessMeet_005: BusinessMeet_Prompt                      # "Above the door, … **I entered and gave my name to the butler:**", before the player links # ?
+  BusMeetA_001: BusMeetA_Narrative                           # "{_rnd_businessmanMannerA} "Donate and let's forget this rehabilitation business. …"
+  BusMeetB_001: BusMeetB_Narrative
+  BusMeetC_005: BusMeetC_Narrative
+  BusMeetD_001: BusMeetD_Narrative
+  BusMeetE_001: BusMeetE_Narrative
+  # Copies of Narrative_ForTwoDollarsBallChain and Narrative_ForThreeDollarsDeed that differ only by where
+  # the Cradle script put a quote mark; folded into the shared keys after apply (batch 16).
+  BusMeetA_002: BusMeetA_Narrative_ForTwoDollarsBallChain_QuoteInItalics  # "… Estate Upgrade)."_", beside "… Upgrade)_.""
+  BusMeetA_003: BusMeetA_Narrative_ForThreeDollarsDeed_QuoteOutsideBold   # ""**For $3**, …", beside "**"For $3**, …"
+
+  # S4CompareTotals: whose donations were larger, after asylumDonationTotal and businessmanDonationTotal
+  S4CompareTotals_001: S4CompareTotals_Title
+  S4CompareTotals_002: S4CompareTotals_Narrative_AsylumTotal  # "The Asylum received a total of **${asylumDonationTotal}** in donations."
+  S4CompareTotals_003: S4CompareTotals_Narrative_CountTotal   # "The Count received a total of …"
+  S4CompareTotals_005: S4CompareTotals_Narrative_DonationsEqual     # "The funds offered were equal. …"
+  S4CompareTotals_006: S4CompareTotals_Narrative_CountReceivedMore  # "The Count will be pleased."
+  S4CompareTotals_004: S4CompareTotals_Narrative_AsylumReceivedMore # "Hopefully this support will strengthen our relationship with the Asylum."
+
+  # BusThanks, BusNo and BusBargain: the Count's answers. BusThanks's farewell depends on whether the cure
+  # was declined (businessmanCureAccepted "no"); otherwise he raises it.
+  BusThanks_001: BusThanks_Title
+  BusThanks_002: BusThanks_Narrative_Handshake               # "The old man stood abruptly and shook my hand. …"
+  BusThanks_003: BusThanks_Narrative_Opening_Fragment        # ""Thank you for your contribution. "
+  BusThanks_006: BusThanks_Narrative_CureDeclined_Fragment   # "Now, if you'll excuse me, I am expected elsewhere …""
+  BusThanks_007: BusThanks_Narrative_CureDeclined            # "I was offered a pastry and coffee on my way out, …"
+  BusThanks_004: BusThanks_Narrative_CureNotDeclined_Fragment  # "But, if you'll indulge me, I have one more topic of conversation to address.""
+  BusThanks_005: BusThanks_Narrative_CureNotDeclined         # "The old man then smiled in my direction and I saw the tips of his fangs …"
+  BusThanks_008: BusThanks_Directive_GainBallAndChain        # "Immediately gain the **Ball & Chain** Estate Upgrade."
+  BusThanks_009: BusThanks_Directive_GainInvestmentVP        # "**Immediately gain {_rnd_investmentVP}VP.**"
+  BusNo_001: BusNo_Title
+  BusNo_002: BusNo_BusinessmanRefusalLine_1                  # drawn into _rnd_businessmanRefusalLine
+  BusNo_003: BusNo_BusinessmanRefusalLine_2
+  BusNo_004: BusNo_Narrative_01
+  BusNo_005: BusNo_Narrative_02
+  BusBargain_001: BusBargain_Title
+  BusBargain_002: BusBargain_BusinessmanBargainLine_1        # drawn into _rnd_businessmanBargainLine
+  BusBargain_003: BusBargain_BusinessmanBargainLine_2
+  BusBargain_004: BusBargain_Narrative_01
+  BusBargain_005: BusBargain_Narrative_02                    # "_If I decide to accept the offer, I will now receive a_ **few VPs** …", the narrator's voice
+
+  # Creature2: the Middle Years hub's setup sends the players to the Village Chronicle page for the
+  # townsperson killed (killedTownsperson)
+  Creature2_001: Creature2_Directive_TurnToPageSix           # "Turn to page 6 of the Village Chronicle.", butcher
+  Creature2_002: Creature2_Directive_TurnToPageSeven         # blacksmith
+
+  # S4Asylum3: how many players bought an Asylum Estate Upgrade
+  S4Asylum3_001: S4Asylum3_Title
+  S4Asylum3_002: S4Asylum3_Narrative
+  S4Asylum3_003: S4Asylum3_Prompt                            # "**How many players chose to buy an Asylum Estate Upgrade?**"
+  S4Asylum3_004: S4Asylum3_Choice_None
+  S4Asylum3_005: S4Asylum3_Choice_One                        # "1."
+  S4Asylum3_006: S4Asylum3_Choice_Two
+  S4Asylum3_007: S4Asylum3_Choice_Three
+  S4Asylum3_008: S4Asylum3_Choice_Four
+  S4Asylum3_009: S4Asylum3_Choice_Five
+
+  # Payment1A to Payment1E: the Count's men collect each player's debt
+  Payment1A_005: Payment1A_Narrative                         # "One of them began to speak … the ${businessmanDebtA} you owe him."
+  Payment1B_003: Payment1B_Narrative
+  Payment1C_003: Payment1C_Narrative
+  Payment1D_003: Payment1D_Narrative
+  Payment1E_003: Payment1E_Narrative
+
+  # JailEvent1, JailEvent1A and ENTERTHEBATTLEDOME: the warden of the Junk Palace and the Battledome. The
+  # warden is the killed townsperson's kin (killedTownsperson).
+  JailEvent1_001: JailEvent1_Title
+  JailEvent1_002: JailEvent1_Narrative_01
+  JailEvent1_004: JailEvent1_Narrative_BlacksmithKilled      # "A man stepped forward … he held a hammer …"
+  JailEvent1_003: JailEvent1_Narrative_ButcherKilled         # "A woman stepped forward … she held a metal cleaver …"
+  JailEvent1_005: JailEvent1_Narrative_02
+  JailEvent1_006: JailEvent1_Narrative_03
+  JailEvent1_007: JailEvent1_Narrative_04                    # only while the Creature lives, after the Creature's request
+  JailEvent1_008: JailEvent1_Narrative_05
+  JailEvent1A_001: JailEvent1A_Title
+  JailEvent1A_002: JailEvent1A_Narrative_01
+  JailEvent1A_003: JailEvent1A_Narrative_02
+  JailEvent1A_004: JailEvent1A_Directive_01
+  JailEvent1A_005: JailEvent1A_Directive_02
+  ENTERTHEBATTLEDOME_001: ENTERTHEBATTLEDOME_Title
+  ENTERTHEBATTLEDOME_002: ENTERTHEBATTLEDOME_Narrative_01
+  ENTERTHEBATTLEDOME_003: ENTERTHEBATTLEDOME_Narrative_02
+  ENTERTHEBATTLEDOME_004: ENTERTHEBATTLEDOME_Narrative_03
+
+  # LiberalIdeaInsert: an idea for a rule, which no passage links to
+  LiberalIdeaInsert_001: LiberalIdeaInsert_Directive_01      # "Last place gains points based on notes."
+  LiberalIdeaInsert_002: LiberalIdeaInsert_Directive_02
+
+  # AsylumTreatment, AsylumTreatmentB and AsylumTreatmentBPay: a patient's admittance. Each letter draw's
+  # fourth member follows the shared CaseNumber_LetterA to _LetterC.
+  AsylumTreatment_001: AsylumTreatment_Title                 # "Asylum Admittance Log {_rnd_admittanceLogNumber} {_rnd_admittanceLogLetter}"
+  AsylumTreatment_005: AsylumTreatment_AdmittanceLogLetter_4  # "D", drawn into _rnd_admittanceLogLetter
+  AsylumTreatment_006: AsylumTreatment_Narrative
+  AsylumTreatment_007: AsylumTreatment_Prompt                # "**The admittance log for this date shows the name:**", before the player links
+  AsylumTreatmentB_002: AsylumTreatmentB_Subtitle            # "Entry Report"
+  AsylumTreatmentB_003: AsylumTreatmentB_PatientCaseLetter_4  # "_illegible_", drawn into _rnd_patientCaseLetter
+  AsylumTreatmentB_004: AsylumTreatmentB_Heading             # "**Case Number: {_rnd_patientCaseNumber}-{_rnd_patientCaseLetter} -** _{patientName}._"
+  AsylumTreatmentB_005: AsylumTreatmentB_PatientDiagnosis_1  # drawn into _rnd_patientDiagnosis
+  AsylumTreatmentB_006: AsylumTreatmentB_PatientDiagnosis_2
+  AsylumTreatmentB_007: AsylumTreatmentB_PatientDiagnosis_3
+  AsylumTreatmentB_008: AsylumTreatmentB_PatientDiagnosis_4
+  AsylumTreatmentB_009: AsylumTreatmentB_PatientIncident_1   # drawn into _rnd_patientIncident
+  AsylumTreatmentB_010: AsylumTreatmentB_PatientIncident_2
+  AsylumTreatmentB_011: AsylumTreatmentB_PatientIncident_3
+  AsylumTreatmentB_012: AsylumTreatmentB_PatientIncident_4
+  AsylumTreatmentB_013: AsylumTreatmentB_Narrative_01        # "{_rnd_patientDiagnosis} {_rnd_patientIncident}"
+  AsylumTreatmentB_014: AsylumTreatmentB_PatientComplaint_1  # drawn into _rnd_patientComplaint
+  AsylumTreatmentB_015: AsylumTreatmentB_PatientComplaint_2
+  AsylumTreatmentB_016: AsylumTreatmentB_PatientComplaint_3
+  AsylumTreatmentB_017: AsylumTreatmentB_PatientEvaluation_1  # drawn into _rnd_patientEvaluation
+  AsylumTreatmentB_018: AsylumTreatmentB_PatientEvaluation_2
+  AsylumTreatmentB_019: AsylumTreatmentB_PatientEvaluation_3
+  AsylumTreatmentB_020: AsylumTreatmentB_PatientEvaluation_4
+  AsylumTreatmentB_021: AsylumTreatmentB_Narrative_Director_Fragment    # "Director "
+  AsylumTreatmentB_022: AsylumTreatmentB_Narrative_Vlad_Fragment        # "Vlad ", only once the Count's cure was accepted
+  AsylumTreatmentB_023: AsylumTreatmentB_Narrative_Intervened_Fragment  # "intervened."
+  AsylumTreatmentB_024: AsylumTreatmentB_Narrative_02
+  AsylumTreatmentB_025: AsylumTreatmentB_Prompt              # "**Choose an offer:**"
+  AsylumTreatmentB_026: AsylumTreatmentB_Choice_Discharged   # "Patient paid $2 and was discharged."
+  AsylumTreatmentB_027: AsylumTreatmentB_Directive_DischargedResult_Fragment  # " _(Pay $2 to return home without consequences.)_"
+  AsylumTreatmentB_028: AsylumTreatmentB_Choice_AlienistEvaluation  # "Submit to an alienist evaluation."
+  AsylumTreatmentB_029: AsylumTreatmentB_Directive_AlienistEvaluationResult_Fragment
+  AsylumTreatmentBPay_001: AsylumTreatmentBPay_Title
+  AsylumTreatmentBPay_002: AsylumTreatmentBPay_Heading       # "**Patient {patientName} - Discharge Report**"
+  AsylumTreatmentBPay_003: AsylumTreatmentBPay_Narrative
+  AsylumTreatmentBPay_004: AsylumTreatmentBPay_Directive
+
+  # Prologue-FOTU: Roderick's letter to his sister
+  Prologue_FOTU_001: Prologue_FOTU_Title
+  Prologue_FOTU_002: Prologue_FOTU_Heading                   # "**Roderick Tenderson -** _1932._"
+  Prologue_FOTU_003: Prologue_FOTU_Narrative_01
+  Prologue_FOTU_004: Prologue_FOTU_Narrative_02
+  Prologue_FOTU_005: Prologue_FOTU_Narrative_03
+  Prologue_FOTU_006: Prologue_FOTU_Narrative_04
+  Prologue_FOTU_007: Prologue_FOTU_Narrative_05
+  Prologue_FOTU_008: Prologue_FOTU_Narrative_06              # "Roderick", the letter's signature
+
+  # RevengePlot35 and its outcomes: the player with the least VP picks Fortune or Misfortune for the first
+  # to reach 35VP
+  RevengePlot35_001: RevengePlot35_Title
+  RevengePlot35_002: RevengePlot35_Directive_01              # "**Carefully pick up this Storybook device and hand it to the player with the least VP.** …"
+  RevengePlot35_003: RevengePlot35_Heading                   # "**Collected Notes -** _10 October, 1862._"
+  RevengePlot35_004: RevengePlot35_Narrative
+  RevengePlot35_005: RevengePlot35_Prompt                    # "**MAKE A CHOICE:**"
+  RevengePlot35_006: RevengePlot35_Directive_02              # "A {icon:storybooktoken} token will be placed on the **35VP** space …"
+  RevengePlot35_007: RevengePlot35_Choice_Fortune            # "Click here to choose Fortune"
+  RevengePlot35_008: RevengePlot35_Directive_FortuneResult_Fragment    # " - The player will move forward one space for free on any Journal Track."
+  RevengePlot35_009: RevengePlot35_Choice_Misfortune
+  RevengePlot35_010: RevengePlot35_Directive_MisfortuneResult_Fragment
+  RevengePlotFortune_003: RevengePlotFortune_Narrative
+  RevengePlotMisfortune_001: RevengePlotMisfortune_Narrative
+  _35Fortune_001: _35Fortune_Title
+  _35Fortune_004: _35Fortune_Narrative_01
+  _35Fortune_005: _35Fortune_Narrative_02
+  _35Fortune_006: _35Fortune_Directive
+  _35Misfortune_001: _35Misfortune_Title
+  _35Misfortune_002: _35Misfortune_Narrative_01
+  _35Misfortune_003: _35Misfortune_Narrative_02
+  _35Misfortune_004: _35Misfortune_Directive
+
+  # Creepy1stPlayer and Creepy1stPlayerB: the player with the most VP is distrusted, or admired
+  Creepy1stPlayer_001: Creepy1stPlayer_Title
+  Creepy1stPlayer_002: Creepy1stPlayer_Heading
+  Creepy1stPlayer_003: Creepy1stPlayer_Narrative_01
+  Creepy1stPlayer_004: Creepy1stPlayer_Narrative_02
+  Creepy1stPlayer_005: Creepy1stPlayer_Directive
+  Creepy1stPlayerB_001: Creepy1stPlayerB_Title
+  Creepy1stPlayerB_002: Creepy1stPlayerB_Heading
+  Creepy1stPlayerB_003: Creepy1stPlayerB_Narrative_01
+  Creepy1stPlayerB_004: Creepy1stPlayerB_Narrative_02
+  Creepy1stPlayerB_005: Creepy1stPlayerB_Narrative_03
+  Creepy1stPlayerB_006: Creepy1stPlayerB_Directive
+
+  # PrivateCountYesNo and CreaturePleased: the Count's and the Creature's rewards
+  PrivateCountYesNo_001: PrivateCountYesNo_Title
+  PrivateCountYesNo_002: PrivateCountYesNo_Narrative
+  PrivateCountYesNo_003: PrivateCountYesNo_Directive
+  CreaturePleased_002: CreaturePleased_Narrative_01
+  CreaturePleased_003: CreaturePleased_Narrative_02
+  CreaturePleased_004: CreaturePleased_Narrative_03
+  CreaturePleased_005: CreaturePleased_Directive
+
+  # PlotPlayerCheckin and GainFamilyPlot: the mob overtakes a player, who gains the Family Plot
+  PlotPlayerCheckin_001: PlotPlayerCheckin_Title
+  PlotPlayerCheckin_002: PlotPlayerCheckin_Heading
+  PlotPlayerCheckin_003: PlotPlayerCheckin_MobNightRemark_1  # drawn into _rnd_mobNightRemark
+  PlotPlayerCheckin_004: PlotPlayerCheckin_MobNightRemark_2
+  PlotPlayerCheckin_005: PlotPlayerCheckin_Narrative
+  PlotPlayerCheckin_006: PlotPlayerCheckin_Prompt            # "**Please choose the name of the overtaken player:**"
+  GainFamilyPlot_001: GainFamilyPlot_Title
+  GainFamilyPlot_002: GainFamilyPlot_Heading_Lead            # "**Letter from {familyPlotPlayerName} -** ", before the date passage date1a shows
+  GainFamilyPlot_003: GainFamilyPlot_Narrative
+  GainFamilyPlot_004: GainFamilyPlot_FamilyPlotResolve_1     # drawn into _rnd_familyPlotResolve
+  GainFamilyPlot_005: GainFamilyPlot_FamilyPlotResolve_2
+  GainFamilyPlot_006: GainFamilyPlot_Directive
+
+  # letter1a and journal1a: a random letter's or journal's heading, included by other passages. The heading
+  # is split around its drawn lead words and date; the place is drawn with nothing.
+  letter1a_001: letter1a_LetterHeadingLead_1                 # "Letter from ", drawn into _rnd_letterHeadingLead
+  letter1a_002: letter1a_LetterHeadingLead_2
+  letter1a_003: letter1a_LetterHeadingLead_3
+  letter1a_004: letter1a_LetterHeadingLead_4
+  letter1a_005: letter1a_Heading_Opening_Fragment            # "**{_rnd_letterHeadingLead}**"
+  letter1a_006: letter1a_Heading_WriterAndDate_Fragment      # "**{featuredPlayerName} -** _{_rnd_letterDay} {_rnd_letterMonth}, 1_{_rnd_letterYear}"
+  letter1a_007: letter1a_Heading_Romania_Fragment            # "Romania.", drawn with " " into _rnd_letterPlace
+  letter1a_008: letter1a_Heading_Closing_Fragment            # "_. {_rnd_letterPlace}_"
+  journal1a_001: journal1a_JournalHeadingLead_1              # "Journal Entry - ", drawn into _rnd_journalHeadingLead
+  journal1a_002: journal1a_JournalHeadingLead_2
+  journal1a_003: journal1a_JournalHeadingLead_3
+  journal1a_004: journal1a_JournalHeadingLead_4
+  journal1a_005: journal1a_Heading_Opening_Fragment          # "**{_rnd_journalHeadingLead}**"
+  journal1a_006: journal1a_Heading_WriterAndDate_Fragment    # "**{featuredPlayerName} -** _{_rnd_journalDay} {_rnd_journalMonth}, 1_{_rnd_journalYear}_._"
