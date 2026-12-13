@@ -205,6 +205,7 @@ titles and headings. Add a noun when a batch names one that isn't here.
 | In Memoriam | `InMemoriam` | ATOW |
 | Incentive | `Incentive` | ATOW |
 | Infamous | `Infamous` | CoD |
+| Infamy (an Obsession card) | `Infamy` | FotU |
 | Ingredient | `Ingredient` | shared |
 | Ingredient Bonus | `IngredientBonus` | ATOW |
 | Injecting an Agitated Gorilla with Hormones and Radium | `InjectingAnAgitatedGorillaWithHormonesAndRadium` | FotU |
@@ -271,6 +272,7 @@ titles and headings. Add a noun when a batch names one that isn't here.
 | Newsprint | `Newsprint` | FotU |
 | Night of the Hunt | `NightOfTheHunt` | CoD |
 | Obsession | `Obsession` | FotU |
+| Obsession Deepens | `ObsessionDeepens` | FotU |
 | Obsession Penalty | `ObsessionPenalty` | FotU |
 | Occult | `Occult` | shared |
 | Office of Public Relations | `OfficeOfPublicRelations` | ATOW |
@@ -315,6 +317,7 @@ titles and headings. Add a noun when a batch names one that isn't here.
 | Resource | `Resource` | shared |
 | REVEAL | `REVEAL` | shared |
 | Revenge Plot | `RevengePlot` | none (batch 14) |
+| Rising Star (an Obsession card) | `RisingStar` | FotU |
 | Ritual (a Masterwork type) | `Ritual` | none (batch 11) |
 | Robot (a Masterwork type) | `Robot` | none (batch 11) |
 | Romani | `Romani` | FotU |
@@ -612,3 +615,11 @@ row names the batch that made it.
 | A paragraph that ends in the line introducing links is a `Prompt`, though narration comes first. | `BusinessMeet_Prompt` ("Above the door, … **I entered and gave my name to the butler:**") | Batch 04's line that introduces links. Marked `# ?` in the map. | 17 |
 | A passage key that copies a shared key but for a Cradle typo, such as a misplaced quote mark, is folded into the shared key after apply, as batch 16 folds a copy of a passage string. | `BusMeetA_Narrative_ForTwoDollarsBallChain_QuoteInItalics`, folded into `Narrative_ForTwoDollarsBallChain` | BusMeetB to BusMeetE already use the shared keys. | 17 |
 | Fear of the Unknown's `NameEntryTown` belongs to the deprecated onboarding: its keys keep their names, and it suppresses the key checks like the rest of that flow. | `NameEntryTown_001` | Only NameEntryB to NameEntryE, themselves never reached, link to it. Matches batch 16's `IntroNameEntry`. | 17 |
+| Alternatives by the generation's path are named for `generationPath`'s value without its `PE`: `Foreign`, `Creature`, `Isolation`, `Tension`, `Privatized` and `Liberal`. | `PEWitch2_Title_Creature` ("Progression"), `_Title_Foreign` ("Regression"), `PEWitch3_Narrative_Tension` | Batch 01's strings picked by game state, named after the variable's values. The prefix says nothing a translator needs. | 18 |
+| Alternatives by the Junk Palace's warden are named for `wardenName`'s value, `TheButcher` or `TheBloodsmith`. | `JunkPalaceMeet1_Narrative_TheButcher`, `_Narrative_TheBloodsmith` | Batch 01's strings picked by game state. The warden is a person, so the article stays, as the `Warden_` keys have it. | 18 |
+| Alternatives by `donationOutcome` take batch 17's `AsylumReceivedMore` and `CountReceivedMore`; by whether the Count's cure was accepted (`businessmanCureAccepted` "yes"), `CureAccepted` and `CureNotAccepted`. | `JailEvent1c_Title_AsylumReceivedMore`, `PrivatetoJail_Narrative_CountReceivedMore_Fragment`, `FOTU_End8_Heading_CureAccepted_Fragment` | `donationOutcome` is set from the totals `S4CompareTotals` compares. The cure's test here is "yes", where batch 17's is "no", so the names follow the test. | 18 |
+| What a player gains for completing an Obsession or not names the Obsession, then `Completed` or `NotCompleted`. | `PEWitch3b_Directive_Fame_Completed` ("… they gain the **INFAMY** card."), `_Fame_NotCompleted`, `PEWitch3_Directive_ObsessionCompleted` | Batch 14 names an Obsession for its card; batch 06's branch first, then the alternative. | 18 |
+| The date passage's string, which completes another passage's `Heading_Lead`, is `date1a_Heading_Date_Fragment`. | `date1a_Heading_Date_Fragment` ("{_rnd_dateDay} {_rnd_dateMonth}, 1{_rnd_dateYear}.") | A passage key belongs to the passage that holds it, though other passages show it (batch 07), and it is a piece of the heading it completes (batch 07's pieces split for any other reason). | 18 |
+| In a passage that explains rules section by section, each section's heading and the directive under it are named for the section, not numbered. | `ObsessionFAQ_Heading_Infamy`, `ObsessionFAQ_Directive_Infamy`, `BankLibExplain_Heading_Bank`, `_Directive_Bank` | A translator sees which heading each paragraph belongs to. Matches batch 09's hub cards. A passage with one heading keeps its directives as a run (`PEExplanation1_Directive_01`). | 18 |
+| A plain line that heads a paragraph, on its own line before it, is a `Heading`, though it isn't bold. | `SmugEvent2ACont_Heading_Chemistry` ("Experiment Notes - A Fabric That Cannot Become Stained: ") | It does what a bold heading does (batch 04). Marked `# ?` in the map. | 18 |
+| A shared string above an input whose own label is empty is a `Prompt`, whatever role its old name gave it. | `Prompt_EnterWarriorName` (was `Directive_EnterWarriorName`), `Prompt_EnterBiologyVP_Agility` | Batch 07's rule for passage keys, for shared keys as batch 16's `Prompt_IWouldLikeToHex`. | 18 |
