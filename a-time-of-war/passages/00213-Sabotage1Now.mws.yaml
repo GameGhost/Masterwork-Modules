@@ -62,15 +62,17 @@ nodes:
     content:
     # ../.source/ATimeofWar_Eng_v8.cs:22000
     - type: 'let'
-      var: '_rnd_sabotageDamage'
-      # ../en-US.restext:1826 | "and must **discard 1 Expe..."
-      expr: '["", "restext://Sabotage1Now_Directive_DiscardExperiment_Fragment"].shuffled("Sabotage1Now_1")[0]'
+      var: '_rnd_discardExperiment'
+      expr: '[false, true].shuffled("Sabotage1Now_1")[0]'
     # ../.source/ATimeofWar_Eng_v8.cs:21992
     - type: 'break'
       style: 'paragraph'
     # ../.source/ATimeofWar_Eng_v8.cs:21994
-    - type: 'text'
-      # ../en-US.restext:1827 | "{sabotagedPlayerName} **loses 3VP*..."
-      value: 'restext://Sabotage1Now_Directive'
-      lets:
-      - '_rnd_sabotageDamage'
+    - type: 'conditional'
+      if: '_rnd_discardExperiment'
+      then:
+      - type: 'text'
+        value: 'restext://Sabotage1Now_Directive_DiscardExperiment'
+      else:
+      - type: 'text'
+        value: 'restext://Sabotage1Now_Directive'
