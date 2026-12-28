@@ -1,0 +1,50 @@
+# Passage tests for the Demo Module, and the sample to copy for a scenario's own. The format is in
+# docs/passage-tests.md in the code repo; run them with `ModulePacker test`.
+format: 'mwtest/0.1'
+tests:
+- name: 'The square remembers a visit to the well'
+  start: Demo_Hub
+  vars:
+    townName: 'Ashford'
+  draws:
+    demo_well_flavor: ['restext://Demo_Well_Flavor_2', 'restext://Demo_Well_Flavor_1', 'restext://Demo_Well_Flavor_3']
+    demo_well_encounter: 3
+  steps:
+  - expect:
+      vars: { demoWellVisitCount: 0 }
+      shows: [Demo_Hub_Narrative_Welcome, Demo_Hub_Narrative_WellNoVisits]
+  - follow: Demo_Hub_Click_VisitWell
+  - expect:
+      passage: Demo_Well
+      shows: [Demo_Well_Flavor_2, Demo_Well_Encounter_3]
+      hides: [Demo_Well_Encounter_1, Demo_Well_Encounter_2]
+  - follow: Demo_BackToSquare
+  - expect:
+      passage: Demo_Hub
+      vars: { demoWellVisitCount: 1 }
+      shows: [Demo_Hub_Narrative_WellOneVisit]
+      hides: [Demo_Hub_Narrative_WellNoVisits, Demo_Hub_Click_Confront]
+
+- name: 'The third visit to the well opens the confrontation'
+  start: Demo_Well
+  vars:
+    demoWellVisitCount: 2
+  steps:
+  - follow: Demo_BackToSquare
+  - expect:
+      vars: { demoWellVisitCount: 3 }
+      offers: [Demo_Hub_Click_Confront]
+  - follow: Demo_Hub_Click_Confront
+  - expect: { passage: Demo_Ending }
+
+- name: 'The survey stores its answer, and the vote leads back to the square'
+  start: Demo_Survey
+  steps:
+  - input: { demoPeopleCount: 4 }
+  - accept: Demo_TakeSurvey
+  - expect:
+      passage: Demo_SurveyResult
+      vars: { demoPeopleCount: 4 }
+      shows: [Demo_SurveyResult_Narrative]
+  - accept: Demo_SurveyResult_Button_RevealVotes
+  - expect: { passage: Demo_Hub }

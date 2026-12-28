@@ -73,6 +73,7 @@ Each module directory (e.g. `cost-of-disease/`) follows the same shape:
 | `layouts/` | hand-authored | Layout-chrome files (`layouts/{layout_id}.mws.yaml`) rendered around passages/popups sharing that `layout` value — see `docs/mws-format-latest.md` §8 in the code repo. Normally **absent entirely** — every shared layout (`choice`, `note`, `prompt`, `ranking`, the score/setup popups, `narration`/`introduction`/`hub_early`/`hub_middle`/`hub_late` with roundNum already derived from `_ProgressRound`, ...) lives in `mwf-common-assets/layouts/` instead, reached via this module's own `dependencies:` entry. A file only appears here if this module's own `--progress-map` extraction assigns a *different* progress variable name than the shared default (see `scripts/apply-template.ps1 -ProgressVariable`) — none of the three official scenarios currently need this |
 | `variables/` | hand-authored | Zero or more `.yaml` files declaring session variables the module needs that aren't discovered by extraction (e.g. bookkeeping variables for hand-authored passages) — same `variables:` schema as `_variables.yaml`, loaded after it with the same add/override-by-key semantics as `passages-override/`. See `docs/mws-format-latest.md` §9 in the code repo |
 | `assets/` | hand-authored | This module's own scenario-specific content only — module-specific icons/images, `images/setup/`. No narration: an official scenario's VO is in its voice pack (see Bundling), and a file directly under `assets/audio/vo/` is never played. `style.css`, `fonts/`, shared icons/images, and `audio/sfx`/`audio/bgm` all moved to `mwf-common-assets/assets/` — the app only emits structural `layout-{value}`/`style-{value}` CSS class hooks, everything they actually look like lives in whichever of these two places actually has the file |
+| `tests/` | hand-authored | Passage tests (`*.mwtest.yaml`): scripted checks of the module's logic, run in every locale by `ModulePacker test <module-dir> mwf-common-assets`. A change to a module's logic adds or updates one in the same PR; a text-only change doesn't. The format is in `docs/passage-tests.md` in the code repo, and `my-fathers-work-template/tests/demo.mwtest.yaml` is a sample. Never packaged |
 | `_variables.yaml` | extracted, then hand-maintained | All session variables discovered during extraction, with inferred types/defaults |
 | `en-US.restext` | extracted | Extracted English strings (`Key=Value`). The official French was reconciled against it exactly as extracted (Masterwork-Modules#13). If it is edited later, a fresh English extraction no longer reproduces it, and a `reconcile` re-run's output has to be reviewed by hand against `fr.restext` |
 | `en-US.overrides.restext` | hand-maintained | English strings added or replaced by hand, on top of `en-US.restext` |
@@ -182,7 +183,7 @@ parameter/example reference) is the normal way to invoke it from this repo:
 - **module** (default) — `ModulePackage.WriteToBytes(moduleDir)` bundles a module folder's
   `passages/`, `passages-override/`, `layouts/`, `variables/`, `assets/`, `manifest.yaml`,
   `_variables.yaml`, and `{locale}.restext` files into a `.mwm` (excluding `.source/`, a root
-  `README.md` and the `.mwproj`, none of which belongs in a distributable bundle). It runs the
+  `README.md`, the `.mwproj` and the passage tests, none of which belongs in a distributable bundle). It runs the
   module's checks first (also in **standalone** mode): warnings print as one count per check, and an
   error stops the pack, naming the site and, for the logic lint, the `literals:` entry that would
   exempt it. `ModulePacker check <module-dir> mwf-common-assets` lists every finding without packing.
@@ -211,6 +212,11 @@ parameter/example reference) is the normal way to invoke it from this repo:
   `scripts/encode-voices.cs` (needs ffmpeg; `--help`) from the reference-archive clips and gains in
   `scripts/voice-sources.json`: to add or change a narration file, edit that map and re-run the
   script at `--quality 0`, rather than copying a clip into the pack.
+
+### Checks on pull requests
+
+`.github/workflows/modules.yml` runs `check` and `test` on every module for each pull request, with the
+tools from the code repo branch its `TOOLS_REF` names. `check` fails on errors, not warnings.
 
 ### Signing
 
@@ -253,6 +259,7 @@ make runs resumable. See its `README.md`; its tests are `tools/translate-verify/
 ## Documentation Cross-Reference
 
 - `<Masterwork>/docs/mws-format-latest.md` — current authoritative MWS format spec
+- `<Masterwork>/docs/passage-tests.md` — the passage test format and the `test` command
 - `<Masterwork>/docs/engine.md` — session/timeline model, seeded randomness, popup sandbox transactions
 - `<Masterwork>/docs/extractor.md` — extractor usage guide, including the full
   `--progress-map`/`--sprite-map`/`--common-restext` flag reference
