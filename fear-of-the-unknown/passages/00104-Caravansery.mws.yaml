@@ -25,11 +25,12 @@ nodes:
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:13346
 - type: 'popup'
+  layout: 'setup'
   # ../en-US.restext:29 | "Click to continue..."
   label: 'restext://Click_ToContinue'
-  layout: 'reveal'
+  target: '${caravanPath == 0 ? "Foreign3" : caravanPath == 1 ? (round == 6 ? "Isolation" : round == 10 ? "S4Smug" : "Isolation3") : (round == 6 ? "Tension" : round == 13 ? "Tension2" : "Tension3")}' # ./00040-Foreign3.mws.yaml, ./00019-Isolation.mws.yaml, ./00030-S4Smug.mws.yaml, ./00044-Isolation3.mws.yaml, ./00020-Tension.mws.yaml, ./00041-Tension2.mws.yaml, ./00127-Tension3.mws.yaml
   # ../en-US.restext:370 | "Close"
-  cancel: 'restext://UIButton_Close'
+  okay: 'restext://UIButton_Close'
   snapshot: true
   header:
   # ../.source/FearoftheUnknown_Eng_v15.cs:13402
@@ -37,102 +38,6 @@ nodes:
     asset: 'image://setup/S2_MarketToken'
     style: 'setup-image'
   content:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:13354
-  - type: 'switch'
-    on: 'caravanPath'
-    cases:
-    - match: 0
-      nodes:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:13356
-      - type: 'section'
-        style: 'panel'
-        content: []
-      - type: 'link'
-        # ../en-US.restext:372 | "Continue"
-        label: 'restext://UIButton_Continue'
-        target: 'Foreign3' # ./00040-Foreign3.mws.yaml
-        snapshot: true
-    - match: 1
-      nodes:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:13361
-      - type: 'switch'
-        on: 'round'
-        cases:
-        - match: 6
-          nodes:
-          # ../.source/FearoftheUnknown_Eng_v15.cs:13363
-          - type: 'section'
-            style: 'panel'
-            content: []
-          - type: 'link'
-            # ../en-US.restext:372 | "Continue"
-            label: 'restext://UIButton_Continue'
-            target: 'Isolation' # ./00019-Isolation.mws.yaml
-            snapshot: true
-        - match: 10
-          nodes:
-          # ../.source/FearoftheUnknown_Eng_v15.cs:13368
-          - type: 'section'
-            style: 'panel'
-            content: []
-          - type: 'link'
-            # ../en-US.restext:372 | "Continue"
-            label: 'restext://UIButton_Continue'
-            target: 'S4Smug' # ./00030-S4Smug.mws.yaml
-            snapshot: true
-        - match: 11
-          nodes:
-          # ../.source/FearoftheUnknown_Eng_v15.cs:13373
-          - type: 'section'
-            style: 'panel'
-            content: []
-          - type: 'link'
-            # ../en-US.restext:372 | "Continue"
-            label: 'restext://UIButton_Continue'
-            target: 'Isolation3' # ./00044-Isolation3.mws.yaml
-            snapshot: true
-    - match: 2
-      nodes:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:13379
-      - type: 'switch'
-        on: 'round'
-        cases:
-        - match: 6
-          nodes:
-          # ../.source/FearoftheUnknown_Eng_v15.cs:13381
-          - type: 'section'
-            style: 'panel'
-            content: []
-          - type: 'link'
-            # ../en-US.restext:372 | "Continue"
-            label: 'restext://UIButton_Continue'
-            target: 'Tension' # ./00020-Tension.mws.yaml
-            snapshot: true
-        - match: 13
-          nodes:
-          # ../.source/FearoftheUnknown_Eng_v15.cs:13386
-          - type: 'section'
-            style: 'panel'
-            content: []
-          - type: 'link'
-            # ../en-US.restext:372 | "Continue"
-            label: 'restext://UIButton_Continue'
-            target: 'Tension2' # ./00041-Tension2.mws.yaml
-            snapshot: true
-        - match: 14
-          nodes:
-          # ../.source/FearoftheUnknown_Eng_v15.cs:13391
-          - type: 'section'
-            style: 'panel'
-            content: []
-          - type: 'link'
-            # ../en-US.restext:372 | "Continue"
-            label: 'restext://UIButton_Continue'
-            target: 'Tension3' # ./00127-Tension3.mws.yaml
-            snapshot: true
-  # ../.source/FearoftheUnknown_Eng_v15.cs:13403
-  - type: 'break'
-    style: 'paragraph'
   # ../.source/FearoftheUnknown_Eng_v15.cs:13405
   - type: 'text'
     # ../en-US.restext:1125 | "In turn order, any player..."
