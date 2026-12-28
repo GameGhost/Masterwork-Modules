@@ -23,80 +23,92 @@ nodes:
 - type: 'text'
   # ../en-US.restext:1950 | "**Presenting your combata..."
   value: 'restext://BattleIntro_003'
-# ../.source/FearoftheUnknown_Eng_v15.cs:25964
-- type: 'let'
-  var: '_rpl_BattleIntro_0'
-  expr: 'warriorA.replace("_1", "")'
-# ../.source/FearoftheUnknown_Eng_v15.cs:25960
-- type: 'break'
-# ../.source/FearoftheUnknown_Eng_v15.cs:25961
-- type: 'text'
-  # ../en-US.restext:1951 | "{nameA}'s {_rpl_BattleInt..."
-  value: 'restext://BattleIntro_004'
-  lets:
-  - '_rpl_BattleIntro_0'
-# ../.source/FearoftheUnknown_Eng_v15.cs:25971
-- type: 'let'
-  var: '_rpl_BattleIntro_1'
-  expr: 'warriorB.replace("_2", "")'
-# ../.source/FearoftheUnknown_Eng_v15.cs:25967
-- type: 'break'
-# ../.source/FearoftheUnknown_Eng_v15.cs:25968
-- type: 'text'
-  # ../en-US.restext:1952 | "{nameB}'s {_rpl_BattleInt..."
-  value: 'restext://BattleIntro_005'
-  lets:
-  - '_rpl_BattleIntro_1'
-# ../.source/FearoftheUnknown_Eng_v15.cs:25974
-- type: 'break'
-# ../.source/FearoftheUnknown_Eng_v15.cs:25975
+# The warriors still standing, by player letter, so two with the same name stay apart. A warrior with
+# all three stats at 0 doesn't fight.
+- type: 'assign'
+  var: 'elim'
+  expr: '[]'
 - type: 'conditional'
-  if: 'players >= 3'
+  if: 'agiA > 0 || strA > 0 || hitA > 0'
   then:
+  - type: 'assign'
+    var: 'elim'
+    expr: '[..elim, "A"]'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:25964
+  - type: 'let'
+    var: '_rpl_BattleIntro_0'
+    expr: 'warriorA.replace("_1", "")'
+  - type: 'break'
+  - type: 'text'
+    # ../en-US.restext:1951 | "{nameA}'s {_rpl_BattleInt..."
+    value: 'restext://BattleIntro_004'
+    lets:
+    - '_rpl_BattleIntro_0'
+- type: 'conditional'
+  if: 'agiB > 0 || strB > 0 || hitB > 0'
+  then:
+  - type: 'assign'
+    var: 'elim'
+    expr: '[..elim, "B"]'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:25971
+  - type: 'let'
+    var: '_rpl_BattleIntro_1'
+    expr: 'warriorB.replace("_2", "")'
+  - type: 'break'
+  - type: 'text'
+    # ../en-US.restext:1952 | "{nameB}'s {_rpl_BattleInt..."
+    value: 'restext://BattleIntro_005'
+    lets:
+    - '_rpl_BattleIntro_1'
+- type: 'conditional'
+  if: 'players >= 3 && (agiC > 0 || strC > 0 || hitC > 0)'
+  then:
+  - type: 'assign'
+    var: 'elim'
+    expr: '[..elim, "C"]'
   # ../.source/FearoftheUnknown_Eng_v15.cs:25980
   - type: 'let'
     var: '_rpl_BattleIntro_2'
     expr: 'warriorC.replace("_3", "")'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:25977
+  - type: 'break'
   - type: 'text'
     # ../en-US.restext:1953 | "{nameC}'s {_rpl_BattleInt..."
     value: 'restext://BattleIntro_006'
     lets:
     - '_rpl_BattleIntro_2'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:25983
-  - type: 'break'
-# ../.source/FearoftheUnknown_Eng_v15.cs:25985
 - type: 'conditional'
-  if: 'players >= 4'
+  if: 'players >= 4 && (agiD > 0 || strD > 0 || hitD > 0)'
   then:
+  - type: 'assign'
+    var: 'elim'
+    expr: '[..elim, "D"]'
   # ../.source/FearoftheUnknown_Eng_v15.cs:25990
   - type: 'let'
     var: '_rpl_BattleIntro_3'
     expr: 'warriorD.replace("_4", "")'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:25987
+  - type: 'break'
   - type: 'text'
     # ../en-US.restext:1954 | "{nameD}'s {_rpl_BattleInt..."
     value: 'restext://BattleIntro_007'
     lets:
     - '_rpl_BattleIntro_3'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:25993
-  - type: 'break'
-# ../.source/FearoftheUnknown_Eng_v15.cs:25995
 - type: 'conditional'
-  if: 'players >= 5'
+  if: 'players >= 5 && (agiE > 0 || strE > 0 || hitE > 0)'
   then:
+  - type: 'assign'
+    var: 'elim'
+    expr: '[..elim, "E"]'
   # ../.source/FearoftheUnknown_Eng_v15.cs:26000
   - type: 'let'
     var: '_rpl_BattleIntro_4'
     expr: 'warriorE.replace("_5", "")'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:25997
+  - type: 'break'
   - type: 'text'
     # ../en-US.restext:1955 | "{nameE}'s {_rpl_BattleInt..."
     value: 'restext://BattleIntro_008'
     lets:
     - '_rpl_BattleIntro_4'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:26003
-  - type: 'break'
+- type: 'break'
 # ../.source/FearoftheUnknown_Eng_v15.cs:26005
 - type: 'break'
 # ../.source/FearoftheUnknown_Eng_v15.cs:26006
@@ -110,12 +122,9 @@ nodes:
 - type: 'link'
   # ../en-US.restext:29 | "Click to continue..."
   label: 'restext://Click_ContinueEllipsis_C'
-  target: 'BattleChecks' # ./00226-BattleChecks.mws.yaml
+  # One warrior able to fight wins without a battle, and with none there's no winner.
+  target: '${elim.count() > 1 ? "BattleChecks" : "BattleEnd"}' # ./00226-BattleChecks.mws.yaml, ./00227-BattleEnd.mws.yaml
   snapshot: true
-# ../.source/FearoftheUnknown_Eng_v15.cs:26011
-- type: 'assign'
-  var: 'battlecount'
-  expr: 'battlecount - 1'
 # ../.source/FearoftheUnknown_Eng_v15.cs:26012
 - type: 'conditional'
   if: 'players <= 3'
