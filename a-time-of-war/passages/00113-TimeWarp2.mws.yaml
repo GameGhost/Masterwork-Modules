@@ -22,11 +22,12 @@ nodes:
   style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:13418
 - type: 'popup'
+  layout: 'setup'
   # ../en-US.restext:28 | "Click to continue..."
   label: 'restext://Click_ContinueEllipsis_C'
-  layout: 'reveal'
+  target: '${rumor2 == "visited" ? "OldManToken" : stasis == "yes" ? "Warning3time" : "Warning3"}' # ./00099-OldManToken.mws.yaml, ./00060-Warning3time.mws.yaml, ./00059-Warning3.mws.yaml
   # ../en-US.restext:287 | "Close"
-  cancel: 'restext://UIButton_Close'
+  okay: 'restext://UIButton_Close'
   snapshot: true
   header:
   # ../.source/ATimeofWar_Eng_v8.cs:13500
@@ -86,48 +87,6 @@ nodes:
   - type: 'assign'
     var: 'cont'
     expr: 'twcode[0]'
-  # ../.source/ATimeofWar_Eng_v8.cs:13445
-  - type: 'break'
-  # ../.source/ATimeofWar_Eng_v8.cs:13474
-  - type: 'conditional'
-    if: 'rumor2 == "visited"'
-    then:
-    # ../.source/ATimeofWar_Eng_v8.cs:13476
-    - type: 'section'
-      style: 'panel'
-      content: []
-    - type: 'link'
-      # ../en-US.restext:289 | "Continue"
-      label: 'restext://UIButton_Continue'
-      target: 'OldManToken' # ./00099-OldManToken.mws.yaml
-      snapshot: true
-    else:
-    # ../.source/ATimeofWar_Eng_v8.cs:13481
-    - type: 'conditional'
-      if: 'stasis == "yes"'
-      then:
-      # ../.source/ATimeofWar_Eng_v8.cs:13483
-      - type: 'section'
-        style: 'panel'
-        content: []
-      - type: 'link'
-        # ../en-US.restext:289 | "Continue"
-        label: 'restext://UIButton_Continue'
-        target: 'Warning3time' # ./00060-Warning3time.mws.yaml
-        snapshot: true
-      else:
-      # ../.source/ATimeofWar_Eng_v8.cs:13489
-      - type: 'section'
-        style: 'panel'
-        content: []
-      - type: 'link'
-        # ../en-US.restext:289 | "Continue"
-        label: 'restext://UIButton_Continue'
-        target: 'Warning3' # ./00059-Warning3.mws.yaml
-        snapshot: true
-  # ../.source/ATimeofWar_Eng_v8.cs:13501
-  - type: 'break'
-    style: 'paragraph'
   # ../.source/ATimeofWar_Eng_v8.cs:13505
   - type: 'text'
     # ../en-US.restext:1024 | "**All players retrieve AL..."
