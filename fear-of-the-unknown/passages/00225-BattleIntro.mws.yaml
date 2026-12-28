@@ -23,81 +23,92 @@ nodes:
 - type: 'text'
   # ../en-US.restext:1946 | "**Presenting your combata..."
   value: 'restext://BattleIntro_Heading'
-# ../.source/FearoftheUnknown_Eng_v15.cs:25964
-- type: 'let'
-  var: '_rpl_introWarriorNameA'
-  expr: 'warriorNameA.replace("_1", "")'
-# ../.source/FearoftheUnknown_Eng_v15.cs:25960
-- type: 'break'
-# ../.source/FearoftheUnknown_Eng_v15.cs:25961
-- type: 'text'
-  # ../en-US.restext:1947 | "{playerNameA}'s {_rpl_BattleInt..."
-  value: 'restext://BattleIntro_Narrative_Combatant_A'
-  lets:
-  - '_rpl_introWarriorNameA'
-# ../.source/FearoftheUnknown_Eng_v15.cs:25971
-- type: 'let'
-  var: '_rpl_introWarriorNameB'
-  expr: 'warriorNameB.replace("_2", "")'
-# ../.source/FearoftheUnknown_Eng_v15.cs:25967
-- type: 'break'
-# ../.source/FearoftheUnknown_Eng_v15.cs:25968
-- type: 'text'
-  # ../en-US.restext:1948 | "{playerNameB}'s {_rpl_BattleInt..."
-  value: 'restext://BattleIntro_Narrative_Combatant_B'
-  lets:
-  - '_rpl_introWarriorNameB'
-# ../.source/FearoftheUnknown_Eng_v15.cs:25974
-- type: 'break'
-# ../.source/FearoftheUnknown_Eng_v15.cs:25975
+# The warriors still standing, by player letter, so two with the same name stay apart. A warrior with
+# all three stats at 0 doesn't fight.
+- type: 'assign'
+  var: 'standingWarriors'
+  expr: '[]'
 - type: 'conditional'
-  if: 'playerCount >= 3'
+  if: 'agilityA > 0 || strengthA > 0 || lifeA > 0'
   then:
+  - type: 'assign'
+    var: 'standingWarriors'
+    expr: '[..standingWarriors, "A"]'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:25964
+  - type: 'let'
+    var: '_rpl_introWarriorNameA'
+    expr: 'warriorNameA.replace("_1", "")'
+  - type: 'break'
+  - type: 'text'
+    # ../en-US.restext:1947 | "{playerNameA}'s {_rpl_BattleInt..."
+    value: 'restext://BattleIntro_Narrative_Combatant_A'
+    lets:
+    - '_rpl_introWarriorNameA'
+- type: 'conditional'
+  if: 'agilityB > 0 || strengthB > 0 || lifeB > 0'
+  then:
+  - type: 'assign'
+    var: 'standingWarriors'
+    expr: '[..standingWarriors, "B"]'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:25971
+  - type: 'let'
+    var: '_rpl_introWarriorNameB'
+    expr: 'warriorNameB.replace("_2", "")'
+  - type: 'break'
+  - type: 'text'
+    # ../en-US.restext:1948 | "{playerNameB}'s {_rpl_BattleInt..."
+    value: 'restext://BattleIntro_Narrative_Combatant_B'
+    lets:
+    - '_rpl_introWarriorNameB'
+- type: 'conditional'
+  if: 'playerCount >= 3 && (agilityC > 0 || strengthC > 0 || lifeC > 0)'
+  then:
+  - type: 'assign'
+    var: 'standingWarriors'
+    expr: '[..standingWarriors, "C"]'
   # ../.source/FearoftheUnknown_Eng_v15.cs:25980
   - type: 'let'
     var: '_rpl_introWarriorNameC'
     expr: 'warriorNameC.replace("_3", "")'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:25977
+  - type: 'break'
   - type: 'text'
     # ../en-US.restext:1949 | "{playerNameC}'s {_rpl_BattleInt..."
     value: 'restext://BattleIntro_Narrative_Combatant_C'
     lets:
     - '_rpl_introWarriorNameC'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:25983
-  - type: 'break'
-# ../.source/FearoftheUnknown_Eng_v15.cs:25985
 - type: 'conditional'
-  if: 'playerCount >= 4'
+  if: 'playerCount >= 4 && (agilityD > 0 || strengthD > 0 || lifeD > 0)'
   then:
+  - type: 'assign'
+    var: 'standingWarriors'
+    expr: '[..standingWarriors, "D"]'
   # ../.source/FearoftheUnknown_Eng_v15.cs:25990
   - type: 'let'
     var: '_rpl_introWarriorNameD'
     expr: 'warriorNameD.replace("_4", "")'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:25987
+  - type: 'break'
   - type: 'text'
     # ../en-US.restext:1950 | "{playerNameD}'s {_rpl_BattleInt..."
     value: 'restext://BattleIntro_Narrative_Combatant_D'
     lets:
     - '_rpl_introWarriorNameD'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:25993
-  - type: 'break'
-# ../.source/FearoftheUnknown_Eng_v15.cs:25995
 - type: 'conditional'
-  if: 'playerCount >= 5'
+  if: 'playerCount >= 5 && (agilityE > 0 || strengthE > 0 || lifeE > 0)'
   then:
+  - type: 'assign'
+    var: 'standingWarriors'
+    expr: '[..standingWarriors, "E"]'
   # ../.source/FearoftheUnknown_Eng_v15.cs:26000
   - type: 'let'
     var: '_rpl_introWarriorNameE'
     expr: 'warriorNameE.replace("_5", "")'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:25997
+  - type: 'break'
   - type: 'text'
     # ../en-US.restext:1951 | "{playerNameE}'s {_rpl_BattleInt..."
     value: 'restext://BattleIntro_Narrative_Combatant_E'
     lets:
     - '_rpl_introWarriorNameE'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:26003
-  - type: 'break'
-# ../.source/FearoftheUnknown_Eng_v15.cs:26005
+- type: 'break'
 - type: 'break'
 # ../.source/FearoftheUnknown_Eng_v15.cs:26006
 - type: 'text'
@@ -110,12 +121,9 @@ nodes:
 - type: 'link'
   # ../en-US.restext:29 | "Click to continue..."
   label: 'restext://Click_ToContinue'
-  target: 'BattleChecks' # ./00226-BattleChecks.mws.yaml
+  # One warrior able to fight wins without a battle, and with none there's no winner.
+  target: '${standingWarriors.count() > 1 ? "BattleChecks" : "BattleEnd"}' # ./00226-BattleChecks.mws.yaml, ./00227-BattleEnd.mws.yaml
   snapshot: true
-# ../.source/FearoftheUnknown_Eng_v15.cs:26011
-- type: 'assign'
-  var: 'battleWarriorLimit'
-  expr: 'battleWarriorLimit - 1'
 # ../.source/FearoftheUnknown_Eng_v15.cs:26012
 - type: 'conditional'
   if: 'playerCount <= 3'

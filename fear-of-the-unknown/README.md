@@ -21,3 +21,20 @@ what was kept as shipped and what is deferred.
 - **"Conducting Business"** (`PrivatizedIntro`) is dated 9 August, 1892, matching the letter's "it is
   August". The original's heading said 9 February.
 - **Naming the village "debug"** no longer prints a version number in the Gen III intros.
+- **The battle in the Battledome** (`BattleIntro` to `BattleEnd`) goes on until one warrior is left, as
+  the scenario tells the players. The original could end it with several standing, let destroyed
+  warriors fight on and win, and never end when nobody could do damage. Now:
+  - Only a warrior still standing attacks or is attacked. A roll of 40 always hits, and a warrior with
+    0 Strength does 1 damage on half of its hits.
+  - A warrior with 0 Life fights, and any hit destroys it. One with all three stats at 0 is left out.
+    If that leaves one, it wins at once. If it leaves none, nobody gains the 9VP.
+  - Two warriors can have the same name.
+- **Refusing the essential salts** (`EssentialSalts1`) always leads to `EssentialSaltsNo` and then the
+  round's event. The original jumped to the round-21 hub half the time, skipping up to a round.
+- **A failed expedition after round 21** (`ExpNo`), the last round, has the players return the Hunt
+  tokens. The original told them to place the tokens for another expedition.
+- **The Obsession penalty** (`Tension3`, `PEWitchEnding`) applies only if the family stole. The
+  original's final penalty applied when a family of 3 or 4 had *not* stolen, and always with 2 players.
+- **Reaching the end of round 13 with no overtake** (`TenseConfirm`) moves the Angry Mob to the Romani
+  token and goes on to the consequences. The original said the Mob stays where it is, and returned to
+  the hub for a second End of Round.

@@ -9,7 +9,7 @@ nodes:
 # ../.source/FearoftheUnknown_Eng_v15.cs:25799
 - type: 'let'
   var: '_rpl_attackerName'
-  expr: 'attackingWarrior.replace("_1", "").replace("_2", "").replace("_3", "").replace("_4", "").replace("_5", "")'
+  expr: 'attackingWarrior == "A" ? warriorNameA : attackingWarrior == "B" ? warriorNameB : attackingWarrior == "C" ? warriorNameC : attackingWarrior == "D" ? warriorNameD : warriorNameE'
 # ../.source/FearoftheUnknown_Eng_v15.cs:25801
 - type: 'let'
   var: '_rnd_attackMove'
@@ -30,7 +30,7 @@ nodes:
 # ../.source/FearoftheUnknown_Eng_v15.cs:25804
 - type: 'let'
   var: '_rpl_defenderNameAttacked'
-  expr: 'defendingWarrior.replace("_1", "").replace("_2", "").replace("_3", "").replace("_4", "").replace("_5", "")'
+  expr: 'defendingWarrior == "A" ? warriorNameA : defendingWarrior == "B" ? warriorNameB : defendingWarrior == "C" ? warriorNameC : defendingWarrior == "D" ? warriorNameD : warriorNameE'
 # ../.source/FearoftheUnknown_Eng_v15.cs:25799
 - type: 'text'
   # ../en-US.restext:1912 | "{_rpl_attackerName} {_rn..."
@@ -40,71 +40,13 @@ nodes:
   - '_rnd_attackMove'
   - '_rpl_defenderNameAttacked'
 # ../.source/FearoftheUnknown_Eng_v15.cs:25807
-- type: 'conditional'
-  conditions:
-  - if: 'attackingWarrior == warriorNameA'
-    then:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:25809
-    - type: 'assign'
-      var: 'attackerStrength'
-      expr: 'strengthA'
-  - if: 'attackingWarrior == warriorNameB'
-    then:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:25813
-    - type: 'assign'
-      var: 'attackerStrength'
-      expr: 'strengthB'
-  - if: 'attackingWarrior == warriorNameC'
-    then:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:25817
-    - type: 'assign'
-      var: 'attackerStrength'
-      expr: 'strengthC'
-  - if: 'attackingWarrior == warriorNameD'
-    then:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:25821
-    - type: 'assign'
-      var: 'attackerStrength'
-      expr: 'strengthD'
-  - if: 'attackingWarrior == warriorNameE'
-    then:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:25825
-    - type: 'assign'
-      var: 'attackerStrength'
-      expr: 'strengthE'
+- type: 'assign'
+  var: 'attackerStrength'
+  expr: 'attackingWarrior == "A" ? strengthA : attackingWarrior == "B" ? strengthB : attackingWarrior == "C" ? strengthC : attackingWarrior == "D" ? strengthD : strengthE'
 # ../.source/FearoftheUnknown_Eng_v15.cs:25828
-- type: 'conditional'
-  conditions:
-  - if: 'defendingWarrior == warriorNameA'
-    then:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:25830
-    - type: 'assign'
-      var: 'defenderAgility'
-      expr: 'agilityA'
-  - if: 'defendingWarrior == warriorNameB'
-    then:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:25834
-    - type: 'assign'
-      var: 'defenderAgility'
-      expr: 'agilityB'
-  - if: 'defendingWarrior == warriorNameC'
-    then:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:25838
-    - type: 'assign'
-      var: 'defenderAgility'
-      expr: 'agilityC'
-  - if: 'defendingWarrior == warriorNameD'
-    then:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:25842
-    - type: 'assign'
-      var: 'defenderAgility'
-      expr: 'agilityD'
-  - if: 'defendingWarrior == warriorNameE'
-    then:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:25846
-    - type: 'assign'
-      var: 'defenderAgility'
-      expr: 'agilityE'
+- type: 'assign'
+  var: 'defenderAgility'
+  expr: 'defendingWarrior == "A" ? agilityA : defendingWarrior == "B" ? agilityB : defendingWarrior == "C" ? agilityC : defendingWarrior == "D" ? agilityD : agilityE'
 # ../.source/FearoftheUnknown_Eng_v15.cs:25848
 - type: 'let'
   var: '_rnd_dodgeRoll'
@@ -113,12 +55,19 @@ nodes:
 - type: 'break'
 # ../.source/FearoftheUnknown_Eng_v15.cs:25848
 - type: 'conditional'
-  if: '_rnd_dodgeRoll > defenderAgility'
+  if: '_rnd_dodgeRoll > defenderAgility || _rnd_dodgeRoll == 40'
   then:
+  # From here on attackerStrength is the damage dealt. A warrior with no Strength does 1 on half of its hits.
+  - type: 'conditional'
+    if: 'attackerStrength <= 0'
+    then:
+    - type: 'assign'
+      var: 'attackerStrength'
+      expr: 'rand_between(0, 1, "BattleStart_6")'
   # ../.source/FearoftheUnknown_Eng_v15.cs:25850
   - type: 'let'
     var: '_rpl_defenderNameHit'
-    expr: 'defendingWarrior.replace("_1", "").replace("_2", "").replace("_3", "").replace("_4", "").replace("_5", "")'
+    expr: 'defendingWarrior == "A" ? warriorNameA : defendingWarrior == "B" ? warriorNameB : defendingWarrior == "C" ? warriorNameC : defendingWarrior == "D" ? warriorNameD : warriorNameE'
   # ../.source/FearoftheUnknown_Eng_v15.cs:25853
   - type: 'let'
     var: '_rnd_hitReaction'
@@ -141,65 +90,37 @@ nodes:
     - '_rpl_defenderNameHit'
     - '_rnd_hitReaction'
   # ../.source/FearoftheUnknown_Eng_v15.cs:25865
-  - type: 'conditional'
-    if: 'defendingWarrior == warriorNameA'
-    then:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:25867
-    - type: 'assign'
-      var: 'lifeA'
-      expr: 'lifeA - attackerStrength'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:25868
-    - type: 'assign'
-      var: 'defenderLife'
-      expr: 'lifeA'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:25870
-  - type: 'conditional'
-    if: 'defendingWarrior == warriorNameB'
-    then:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:25872
-    - type: 'assign'
-      var: 'lifeB'
-      expr: 'lifeB - attackerStrength'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:25873
-    - type: 'assign'
-      var: 'defenderLife'
-      expr: 'lifeB'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:25875
-  - type: 'conditional'
-    if: 'defendingWarrior == warriorNameC'
-    then:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:25877
-    - type: 'assign'
-      var: 'lifeC'
-      expr: 'lifeC - attackerStrength'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:25878
-    - type: 'assign'
-      var: 'defenderLife'
-      expr: 'lifeC'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:25880
-  - type: 'conditional'
-    if: 'defendingWarrior == warriorNameD'
-    then:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:25882
-    - type: 'assign'
-      var: 'lifeD'
-      expr: 'lifeD - attackerStrength'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:25883
-    - type: 'assign'
-      var: 'defenderLife'
-      expr: 'lifeD'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:25885
-  - type: 'conditional'
-    if: 'defendingWarrior == warriorNameE'
-    then:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:25887
-    - type: 'assign'
-      var: 'lifeE'
-      expr: 'lifeE - attackerStrength'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:25888
-    - type: 'assign'
-      var: 'defenderLife'
-      expr: 'lifeE'
+  - type: 'assign'
+    var: 'defenderLife'
+    expr: '(defendingWarrior == "A" ? lifeA : defendingWarrior == "B" ? lifeB : defendingWarrior == "C" ? lifeC : defendingWarrior == "D" ? lifeD : lifeE) - attackerStrength'
+  - type: 'switch'
+    on: 'defendingWarrior'
+    cases:
+    - match: 'A'
+      nodes:
+      - type: 'assign'
+        var: 'lifeA'
+        expr: 'defenderLife'
+    - match: 'B'
+      nodes:
+      - type: 'assign'
+        var: 'lifeB'
+        expr: 'defenderLife'
+    - match: 'C'
+      nodes:
+      - type: 'assign'
+        var: 'lifeC'
+        expr: 'defenderLife'
+    - match: 'D'
+      nodes:
+      - type: 'assign'
+        var: 'lifeD'
+        expr: 'defenderLife'
+    - match: 'E'
+      nodes:
+      - type: 'assign'
+        var: 'lifeE'
+        expr: 'defenderLife'
   # ../.source/FearoftheUnknown_Eng_v15.cs:25863
   - type: 'break'
     style: 'paragraph'
@@ -211,7 +132,7 @@ nodes:
   # ../.source/FearoftheUnknown_Eng_v15.cs:25895
   - type: 'let'
     var: '_rpl_defenderNameDodged'
-    expr: 'defendingWarrior.replace("_1", "").replace("_2", "").replace("_3", "").replace("_4", "").replace("_5", "")'
+    expr: 'defendingWarrior == "A" ? warriorNameA : defendingWarrior == "B" ? warriorNameB : defendingWarrior == "C" ? warriorNameC : defendingWarrior == "D" ? warriorNameD : warriorNameE'
   # ../.source/FearoftheUnknown_Eng_v15.cs:25898
   - type: 'let'
     var: '_rnd_dodgeMove'
@@ -237,12 +158,12 @@ nodes:
   then:
   # ../.source/FearoftheUnknown_Eng_v15.cs:25903
   - type: 'assign'
-    var: 'eliminatedWarriorCount'
-    expr: 'eliminatedWarriorCount + 1'
+    var: 'standingWarriors'
+    expr: 'standingWarriors.except(defendingWarrior)'
   # ../.source/FearoftheUnknown_Eng_v15.cs:25904
   - type: 'let'
     var: '_rpl_defenderNameEliminated'
-    expr: 'defendingWarrior.replace("_1", "").replace("_2", "").replace("_3", "").replace("_4", "").replace("_5", "")'
+    expr: 'defendingWarrior == "A" ? warriorNameA : defendingWarrior == "B" ? warriorNameB : defendingWarrior == "C" ? warriorNameC : defendingWarrior == "D" ? warriorNameD : warriorNameE'
   # ../.source/FearoftheUnknown_Eng_v15.cs:25907
   - type: 'let'
     var: '_rnd_eliminationCollapse'
@@ -273,7 +194,7 @@ nodes:
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:25914
 - type: 'conditional'
-  if: 'eliminatedWarriorCount >= battleWarriorLimit'
+  if: 'standingWarriors.count() < 2'
   then:
   - type: 'link'
     # ../en-US.restext:1941 | "Click to continue the bat..."
