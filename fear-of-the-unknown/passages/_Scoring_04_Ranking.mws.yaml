@@ -1,11 +1,10 @@
 # Masterwork-authored passage (not extractor output) — replaces the reference app's native
-# ViewRankingPage UI. Reached once Vars.winner is already set (by _ScoreEntry.mws.yaml,
-# _TieBreaker1.mws.yaml, or _TieBreaker2.mws.yaml). Builds a ranked player list the same way
-# passages-override/00327-WinnerHUB.mws.yaml already validated (array-of-record + toSorted), then
-# displays each player's rank position with a crown on whoever shares the top score — covers both
-# a single winner and a family win. Continue hands off to VarEndingsPassage, which navigates to
-# whichever ending was already decided by the story (Vars.ending) — Ranking itself never picks
-# an ending, only the winner display.
+# ViewRankingPage UI. Reached once winnerA-D and winnerCount are set (by ScoreEntry, TieBreaker1 or
+# TieBreaker2). Builds a ranked player list (array of records + toSorted), then displays each
+# player's rank position with a crown on whoever shares the top score — covers both a single winner
+# and a family win. Continue hands off to VarEndingsPassage, which navigates to whichever ending was
+# already decided by the story (VarEndingsPassage_next) — Ranking itself never picks an ending, only
+# the winner display.
 #
 # All four rows sit inside one outer `section style: 'rank-panel'` — the fixed-size element carrying
 # panel_ranking.png's own background (style.css's own comment on .style-rank-panel explains why this
@@ -27,6 +26,9 @@
 format: 'mws/0.6'
 passage_id: 'Ranking'
 title: 'restext://FinalScoring_Rank_Title'
+tags:
+- 'template'
+- 'scoring'
 layout: 'ranking'
 nodes:
 - type: 'let'
