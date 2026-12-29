@@ -1,0 +1,98 @@
+﻿# ../.source/ATimeofWar_Eng_v8.cs:21752
+---
+format: 'mws/0.6'
+passage_id: 'Gen2_Martial_R2_Sabotage_01_SecondOffer'
+layout: 'narration'
+nodes:
+# ../.source/ATimeofWar_Eng_v8.cs:21757
+- type: 'text'
+  # ../en-US.restext:236 | "**Carefully hand this Sto..."
+  value: 'restext://Storybook_HandDeviceToLosingFactionCrestHolder'
+# ../.source/ATimeofWar_Eng_v8.cs:21762
+- type: 'break'
+  style: 'paragraph'
+# ../.source/ATimeofWar_Eng_v8.cs:21767
+- type: 'popup'
+  # ../en-US.restext:40 | "Once you are ready, click..."
+  label: 'restext://Click_RevealSecretConversation'
+  layout: 'reveal'
+  # ../en-US.restext:282 | "Close"
+  cancel: 'restext://UIButton_Close'
+  snapshot: true
+  content:
+  # ../.source/ATimeofWar_Eng_v8.cs:21793
+  - type: 'text'
+    # ../en-US.restext:118 | "**A Time for Sabotage**"
+    value: 'restext://Heading_ATimeForSabotage'
+  # ../.source/ATimeofWar_Eng_v8.cs:21795
+  - type: 'break'
+  # ../.source/ATimeofWar_Eng_v8.cs:21796
+  - type: 'text'
+    # ../en-US.restext:1508 | "While I had seen what dev..."
+    value: 'restext://Gen2_Martial_R2_Sabotage_01_SecondOffer_Narrative_01'
+  # ../.source/ATimeofWar_Eng_v8.cs:21798
+  - type: 'break'
+    style: 'paragraph'
+  # ../.source/ATimeofWar_Eng_v8.cs:21800
+  - type: 'text'
+    # ../en-US.restext:1509 | "It was the time to strike..."
+    value: 'restext://Gen2_Martial_R2_Sabotage_01_SecondOffer_Narrative_02'
+  # ../.source/ATimeofWar_Eng_v8.cs:21805
+  - type: 'break'
+    style: 'paragraph'
+  # ../.source/ATimeofWar_Eng_v8.cs:21809
+  - type: 'text'
+    # ../en-US.restext:134 | "**The decision was clear ..."
+    value: 'restext://Heading_DecisionWasClear'
+  # ../.source/ATimeofWar_Eng_v8.cs:21811
+  - type: 'break'
+    style: 'paragraph'
+  # ../.source/ATimeofWar_Eng_v8.cs:21814
+  - type: 'link'
+    # ../en-US.restext:1510 | "I chose to sabotage the '..."
+    label: 'restext://Gen2_Martial_R2_Sabotage_01_SecondOffer_Choice_SabotageOutpost'
+    snapshot: true
+    onclick:
+    # ../.source/ATimeofWar_Eng_v8.cs:21775
+    - type: 'assign'
+      var: 'sabotagedBuilding2'
+      # ../en-US.restext:263 | "Outpost"
+      expr: '"restext://Building_Outpost"'
+    # ../.source/ATimeofWar_Eng_v8.cs:21776
+    - type: 'conditional'
+      # ../en-US.restext:243 | "Barracks"
+      if: 'sabotagedBuilding1 == "restext://Building_Barracks"'
+      then:
+      # ../.source/ATimeofWar_Eng_v8.cs:21778
+      - type: 'assign'
+        var: 'sabotagePage'
+        expr: '8'
+      # ../.source/ATimeofWar_Eng_v8.cs:21779
+      - type: 'goto'
+        target: 'Gen2_Martial_R2_Sabotage_02_SecondBuildingChosen' # ./Gen2_Martial_R2_Sabotage_02_SecondBuildingChosen.mws.yaml
+      else:
+      # ../.source/ATimeofWar_Eng_v8.cs:21783
+      - type: 'assign'
+        var: 'sabotagePage'
+        expr: '7'
+      # ../.source/ATimeofWar_Eng_v8.cs:21784
+      - type: 'goto'
+        target: 'Gen2_Martial_R2_Sabotage_02_SecondBuildingChosen' # ./Gen2_Martial_R2_Sabotage_02_SecondBuildingChosen.mws.yaml
+  # ../.source/ATimeofWar_Eng_v8.cs:21815
+  - type: 'break'
+    style: 'paragraph'
+  # ../.source/ATimeofWar_Eng_v8.cs:21817
+  - type: 'link'
+    # ../en-US.restext:18 | "I chose to sabotage anoth..."
+    label: 'restext://Choice_SabotageAnotherPlayer'
+    target: 'Gen2_Martial_Sabotage_02_SignIn' # ./Gen2_Martial_Sabotage_02_SignIn.mws.yaml
+    snapshot: true
+  # ../.source/ATimeofWar_Eng_v8.cs:21818
+  - type: 'break'
+    style: 'paragraph'
+  # ../.source/ATimeofWar_Eng_v8.cs:21820
+  - type: 'link'
+    # ../en-US.restext:8 | "Instead, I chose to absta..."
+    label: 'restext://Choice_AbstainFocusStudies'
+    target: 'Gen2_Martial_Sabotage_04_Abstain' # ./Gen2_Martial_Sabotage_04_Abstain.mws.yaml
+    snapshot: true

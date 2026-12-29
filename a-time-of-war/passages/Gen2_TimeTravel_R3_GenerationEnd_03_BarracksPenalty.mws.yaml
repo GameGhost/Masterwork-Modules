@@ -1,0 +1,46 @@
+﻿# ../.source/ATimeofWar_Eng_v8.cs:20001
+---
+format: 'mws/0.6'
+passage_id: 'Gen2_TimeTravel_R3_GenerationEnd_03_BarracksPenalty'
+# ../en-US.restext:1372 | "Barracks Penalty"
+title: 'restext://Gen2_TimeTravel_R3_GenerationEnd_03_BarracksPenalty_Title'
+layout: 'narration'
+nodes:
+# ../.source/ATimeofWar_Eng_v8.cs:20003
+- type: 'conditional'
+  if: 'barracksBuilt == "no"'
+  then:
+  # ../.source/ATimeofWar_Eng_v8.cs:20010
+  - type: 'text'
+    # ../en-US.restext:1373 | "Any player that does **no..."
+    value: 'restext://Gen2_TimeTravel_R3_GenerationEnd_03_BarracksPenalty_Directive'
+  # ../.source/ATimeofWar_Eng_v8.cs:20021
+  - type: 'break'
+    style: 'paragraph'
+  # ../.source/ATimeofWar_Eng_v8.cs:20024
+  - type: 'link'
+    # ../en-US.restext:28 | "Click to continue..."
+    label: 'restext://Click_ToContinue'
+    target: '${Gen2_TimeTravel_R3_GenerationEnd_03_BarracksPenalty_next}'
+    snapshot: true
+    onclick:
+    # ../.source/ATimeofWar_Eng_v8.cs:20041
+    - type: 'conditional'
+      if: 'Gen2_TimeTravel_R3_GenerationEnd_03_BarracksPenalty_next == "" || Gen2_TimeTravel_R3_GenerationEnd_03_BarracksPenalty_next == 0'
+      then:
+      # ../.source/ATimeofWar_Eng_v8.cs:20043
+      - type: 'assign'
+        var: 'Gen2_TimeTravel_R3_GenerationEnd_03_BarracksPenalty_next'
+        expr: '["Gen2_TimeTravel_R3_GenerationEnd_04_ParadoxCount", "Gen2_TimeTravel_R3_GenerationEnd_04_TimeMachineCheck"].shuffled("TTBarracksPenalty_0")[0]'
+  else:
+  # ../.source/ATimeofWar_Eng_v8.cs:20028
+  - type: 'conditional'
+    if: 'Gen2_TimeTravel_R3_GenerationEnd_03_BarracksPenalty_next == "" || Gen2_TimeTravel_R3_GenerationEnd_03_BarracksPenalty_next == 0'
+    then:
+    # ../.source/ATimeofWar_Eng_v8.cs:20030
+    - type: 'assign'
+      var: 'Gen2_TimeTravel_R3_GenerationEnd_03_BarracksPenalty_next'
+      expr: '["Gen2_TimeTravel_R3_GenerationEnd_04_ParadoxCount", "Gen2_TimeTravel_R3_GenerationEnd_04_TimeMachineCheck"].shuffled("TTBarracksPenalty_1")[0]'
+  # ../.source/ATimeofWar_Eng_v8.cs:20032
+  - type: 'goto'
+    target: '${Gen2_TimeTravel_R3_GenerationEnd_03_BarracksPenalty_next}'

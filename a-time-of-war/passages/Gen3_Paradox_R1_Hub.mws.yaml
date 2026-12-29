@@ -1,0 +1,142 @@
+﻿# ../.source/ATimeofWar_Eng_v8.cs:4309
+---
+format: 'mws/0.6'
+passage_id: 'Gen3_Paradox_R1_Hub'
+# ../en-US.restext:249 | "Forward to Progress"
+title: 'restext://Title_ForwardToProgress'
+# ../en-US.restext:246 | "Early Years"
+subtitle: 'restext://Title_EarlyYears'
+tags:
+- 'HUB'
+layout: 'hub_early'
+nodes:
+# ../.source/ATimeofWar_Eng_v8.cs:4316
+- type: 'assign'
+  var: 'round'
+  expr: '10'
+# ../.source/ATimeofWar_Eng_v8.cs:4318
+- type: 'conditional'
+  if: '!timeTravelGenerationThreeSetupShown'
+  then:
+  # ../.source/ATimeofWar_Eng_v8.cs:4322
+  - type: 'popup'
+    layout: 'setup'
+    # ../en-US.restext:281 | "Accept"
+    okay: 'restext://UIButton_Accept'
+    header:
+    # ../.source/ATimeofWar_Eng_v8.cs:4326
+    - type: 'image'
+      asset: 'image://setup/VillageChronicleCover'
+      style: 'setup-image'
+    content:
+    # ../.source/ATimeofWar_Eng_v8.cs:4328
+    - type: 'text'
+      # ../en-US.restext:490 | "Turn to page **15** of th..."
+      value: 'restext://Gen3_Paradox_R1_Hub_Directive'
+    # ../.source/ATimeofWar_Eng_v8.cs:4334
+    - type: 'conditional'
+      if: 'playerCount == 3'
+      then:
+      # ../.source/ATimeofWar_Eng_v8.cs:4336
+      - type: 'break'
+      # ../.source/ATimeofWar_Eng_v8.cs:4337
+      - type: 'text'
+        # ../en-US.restext:53 | "Then, since this is a 3 p..."
+        value: 'restext://Directive_3Player_PassMarker'
+# ../.source/ATimeofWar_Eng_v8.cs:4345
+- type: 'section'
+  # ../en-US.restext:156 | "**Science At any Cost**"
+  title: 'restext://Heading_ScienceAtAnyCost'
+  style: 'hub-card'
+  content:
+  # ../.source/ATimeofWar_Eng_v8.cs:4353
+  - type: 'text'
+    # ../en-US.restext:78 | "Ignore any {icon:angrymob..."
+    value: 'restext://Directive_IgnoreMobIconsLosingFactionCrestStays_Fragment'
+  # ../.source/ATimeofWar_Eng_v8.cs:4369
+  - type: 'conditional'
+    # ../en-US.restext:278 | "Unified Monarchists"
+    if: 'winningFaction == "restext://Faction_UnifiedMonarchists"'
+    then:
+    # ../.source/ATimeofWar_Eng_v8.cs:4371
+    - type: 'text'
+      # ../en-US.restext:223 | "**they may immediately bu..."
+      value: 'restext://Reward_MayBuildVanityEstateUpgrade'
+    else:
+    # ../.source/ATimeofWar_Eng_v8.cs:4376
+    - type: 'text'
+      # ../en-US.restext:224 | "**they may immediately ta..."
+      value: 'restext://Reward_MayTakePerformExperimentAction'
+  # ../.source/ATimeofWar_Eng_v8.cs:4379
+  - type: 'text'
+    value: '.'
+# ../.source/ATimeofWar_Eng_v8.cs:4381
+- type: 'break'
+  style: 'paragraph'
+# ../.source/ATimeofWar_Eng_v8.cs:4385
+- type: 'section'
+  # ../en-US.restext:175 | "**Technician**"
+  title: 'restext://Heading_Technician'
+  style: 'hub-card'
+  content:
+  # ../.source/ATimeofWar_Eng_v8.cs:4393
+  - type: 'text'
+    # ../en-US.restext:110 | "When visiting the **Techn..."
+    value: 'restext://Directive_VisitTechnicianTradeIngredient'
+# ../.source/ATimeofWar_Eng_v8.cs:4406
+- type: 'break'
+  style: 'paragraph'
+# ../.source/ATimeofWar_Eng_v8.cs:4410
+- type: 'section'
+  # ../en-US.restext:180 | "**Utopian Experiments**"
+  title: 'restext://Heading_UtopianExperiments'
+  style: 'hub-card'
+  content:
+  # ../.source/ATimeofWar_Eng_v8.cs:4418
+  - type: 'text'
+    # ../en-US.restext:83 | "A new set of Experiments ..."
+    value: 'restext://Directive_NewExperimentsAvailable_Any'
+# ../.source/ATimeofWar_Eng_v8.cs:4421
+- type: 'break'
+  style: 'paragraph'
+# ../.source/ATimeofWar_Eng_v8.cs:4425
+- type: 'section'
+  # ../en-US.restext:166 | "{icon:storybooktoken} **U..."
+  title: 'restext://Heading_StorybookToken_University'
+  style: 'hub-card'
+  content:
+  # ../.source/ATimeofWar_Eng_v8.cs:4435
+  - type: 'text'
+    # ../en-US.restext:109 | "When you visit this locat..."
+    value: 'restext://Directive_VisitPay1GainCaretaker_Fragment'
+  # ../.source/ATimeofWar_Eng_v8.cs:4436
+  - type: 'link'
+    # ../en-US.restext:34 | "Click here for a detailed..."
+    label: 'restext://Click_HereForDetailedExplanation'
+    target: 'Gen3_Shared_UniversityRules' # ./Gen3_Shared_UniversityRules.mws.yaml
+    snapshot: true
+  # ../.source/ATimeofWar_Eng_v8.cs:4437
+  - type: 'break'
+    style: 'paragraph'
+  # ../.source/ATimeofWar_Eng_v8.cs:4442
+  - type: 'popup'
+    layout: 'end_of_round'
+    # ../en-US.restext:31 | "Click here at the end of ..."
+    label: 'restext://Click_EndRound_NextRound'
+    target: 'Gen3_Paradox_R1_GiantMasterwork' # ./Gen3_Paradox_R1_GiantMasterwork.mws.yaml
+    # ../en-US.restext:285 | "End of Round"
+    okay: 'restext://UIButton_EndOfRound'
+    onclose:
+    - type: 'assign'
+      var: '_ProgressRound'
+      expr: '7'
+    snapshot: true
+    content:
+    - type: 'text'
+      # ../en-US.restext:226 | "The Early Years of the Th..."
+      value: 'restext://Round_GenerationIII_EarlyEnded'
+    - type: 'break'
+      style: 'paragraph'
+    - type: 'text'
+      # ../en-US.restext:231 | "Then, perform all Start o..."
+      value: 'restext://Round_StartMiddleYears_Rule'

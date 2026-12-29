@@ -1,0 +1,34 @@
+﻿# ../.source/ATimeofWar_Eng_v8.cs:11234
+---
+format: 'mws/0.6'
+passage_id: 'Gen1_TakeSides_TownHall_04_CreepyReward'
+# ../en-US.restext:791 | "Curious Individual"
+title: 'restext://Gen1_TakeSides_TownHall_04_CreepyReward_Title'
+layout: 'narration'
+nodes:
+# ../.source/ATimeofWar_Eng_v8.cs:11241
+- type: 'text'
+  # ../en-US.restext:792 | "My intense curiosity was ..."
+  value: 'restext://Gen1_TakeSides_TownHall_04_CreepyReward_Narrative'
+# ../.source/ATimeofWar_Eng_v8.cs:11244
+- type: 'break'
+  style: 'paragraph'
+# ../.source/ATimeofWar_Eng_v8.cs:11249
+- type: 'popup'
+  layout: 'setup'
+  # ../en-US.restext:28 | "Click to continue..."
+  label: 'restext://Click_ToContinue'
+  target: '${townHallEventActive == 1 ? townHallEventTurnCount < playerCount ? "Gen1_TakeSides_R1_VillageMeeting_02_Conversation" : "Gen1_TakeSides_R2_Hub" : round == 1 ? "Gen1_TakeSides_R1_Hub" : "Gen1_TakeSides_R2_Hub"}' # ./Gen1_TakeSides_R1_VillageMeeting_02_Conversation.mws.yaml, ./Gen1_TakeSides_R2_Hub.mws.yaml, ./Gen1_TakeSides_R1_Hub.mws.yaml
+  # ../en-US.restext:282 | "Close"
+  okay: 'restext://UIButton_Close'
+  snapshot: true
+  header:
+  # ../.source/ATimeofWar_Eng_v8.cs:11316
+  - type: 'image'
+    asset: 'image://setup/Creepy_Icon'
+    style: 'setup-image'
+  content:
+  # ../.source/ATimeofWar_Eng_v8.cs:11321
+  - type: 'text'
+    # ../en-US.restext:793 | "**Gain 1VP** and **gain 1..."
+    value: 'restext://Gen1_TakeSides_TownHall_04_CreepyReward_Directive'

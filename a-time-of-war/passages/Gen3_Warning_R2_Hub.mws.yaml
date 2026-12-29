@@ -1,0 +1,382 @@
+﻿# ../.source/ATimeofWar_Eng_v8.cs:7127
+---
+format: 'mws/0.6'
+passage_id: 'Gen3_Warning_R2_Hub'
+# ../en-US.restext:262 | "Not Again"
+title: 'restext://Title_NotAgain'
+# ../en-US.restext:258 | "Middle Years"
+subtitle: 'restext://Title_MiddleYears'
+tags:
+- 'HUB'
+layout: 'hub_middle'
+nodes:
+# ../.source/ATimeofWar_Eng_v8.cs:7134
+- type: 'assign'
+  var: 'round'
+  expr: '14'
+# ../.source/ATimeofWar_Eng_v8.cs:7139
+- type: 'popup'
+  layout: 'setup'
+  # ../en-US.restext:281 | "Accept"
+  okay: 'restext://UIButton_Accept'
+  header:
+  # ../.source/ATimeofWar_Eng_v8.cs:7143
+  - type: 'image'
+    asset: 'image://setup/VillageChronicleCover'
+    style: 'setup-image'
+  content:
+  # ../.source/ATimeofWar_Eng_v8.cs:7145
+  - type: 'text'
+    # ../en-US.restext:641 | "Turn to page **{timeShift..."
+    value: 'restext://Gen3_Warning_R2_Hub_Directive_01'
+# ../.source/ATimeofWar_Eng_v8.cs:7155
+- type: 'switch'
+  on: 'timeShiftPage'
+  cases:
+  - match: 17
+    nodes:
+    # ../.source/ATimeofWar_Eng_v8.cs:7160
+    - type: 'section'
+      # ../en-US.restext:151 | "**Peaceful Green**"
+      title: 'restext://Heading_PeacefulGreen'
+      style: 'hub-card'
+      content:
+      # ../.source/ATimeofWar_Eng_v8.cs:7168
+      - type: 'text'
+        # ../en-US.restext:213 | "While some of the village..."
+        value: 'restext://Narrative_VillageRuinMossyFloor'
+    # ../.source/ATimeofWar_Eng_v8.cs:7175
+    - type: 'break'
+      style: 'paragraph'
+    # ../.source/ATimeofWar_Eng_v8.cs:7179
+    - type: 'section'
+      # ../en-US.restext:171 | "{icon:storybooktoken} **V..."
+      title: 'restext://Heading_StorybookToken_VisitThePark'
+      style: 'hub-card'
+      content:
+      # ../.source/ATimeofWar_Eng_v8.cs:7188
+      - type: 'text'
+        # ../en-US.restext:123 | "When a player completes a..."
+        value: 'restext://Heading_ActionAtParkLocation'
+      # ../.source/ATimeofWar_Eng_v8.cs:7194
+      - type: 'break'
+        style: 'paragraph'
+      # ../.source/ATimeofWar_Eng_v8.cs:7197
+      - type: 'link'
+        # ../en-US.restext:43 | "Click here to change the ..."
+        label: 'restext://Click_ToChangeTheWorld'
+        target: 'Gen3_Warning_TimeShift_01_Shift' # ./Gen3_Warning_TimeShift_01_Shift.mws.yaml
+        snapshot: true
+        onclick:
+        # ../.source/ATimeofWar_Eng_v8.cs:7465
+        - type: 'assign'
+          var: 'timeShiftCount'
+          expr: 'timeShiftCount + 1'
+    # Not in the source: the printed pages 17 and 20 carry the Church's variable action, so the
+    # hub links its explanation as Monarch Reign 3 does.
+    - type: 'break'
+      style: 'paragraph'
+    - type: 'section'
+      # ../en-US.restext:710 | "**Church**"
+      title: 'restext://Gen3_MonarchReign_R3_Hub_Heading_Church'
+      style: 'hub-card'
+      content:
+      - type: 'link'
+        # ../en-US.restext:711 | "Click here"
+        label: 'restext://Gen3_MonarchReign_R3_Hub_Click_Church'
+        target: 'Gen3_Shared_ChurchRules' # ./Gen3_Shared_ChurchRules.mws.yaml
+        snapshot: true
+      - type: 'text'
+        # ../en-US.restext:712 | "for an explanation of the..."
+        value: 'restext://Gen3_MonarchReign_R3_Hub_Directive_Church_Fragment'
+  - match: 18
+    nodes:
+    # ../.source/ATimeofWar_Eng_v8.cs:7204
+    - type: 'section'
+      # ../en-US.restext:129 | "**Breaking the 4th Wall**"
+      title: 'restext://Heading_BreakingThe4thWall'
+      style: 'hub-card'
+      content:
+      # ../.source/ATimeofWar_Eng_v8.cs:7212
+      - type: 'text'
+        # ../en-US.restext:214 | "The world has changed aga..."
+        value: 'restext://Narrative_WorldChangedUnfinishedPage'
+      # ../.source/ATimeofWar_Eng_v8.cs:7215
+      - type: 'let'
+        var: '_rnd_unfinishedPageMiddle'
+        # ../en-US.restext:212 | Narrative_UnfinishedPage_GameDesignerWeight | "We feel the emotional wei..."
+        # ../en-US.restext:211 | Narrative_UnfinishedPage_EmptyPageVoid | "I think an empty page is ..."
+        expr: '["restext://Narrative_UnfinishedPage_GameDesignerWeight", "restext://Narrative_UnfinishedPage_EmptyPageVoid"].shuffled("Warning2_0")[0]'
+      # ../.source/ATimeofWar_Eng_v8.cs:7213
+      - type: 'break'
+        style: 'paragraph'
+      # ../.source/ATimeofWar_Eng_v8.cs:7215
+      - type: 'text'
+        value: '{_rnd_unfinishedPageMiddle}'
+        lets:
+        - '_rnd_unfinishedPageMiddle'
+    # ../.source/ATimeofWar_Eng_v8.cs:7219
+    - type: 'break'
+      style: 'paragraph'
+    # ../.source/ATimeofWar_Eng_v8.cs:7223
+    - type: 'section'
+      # ../en-US.restext:167 | "{icon:storybooktoken} **V..."
+      title: 'restext://Heading_StorybookToken_VisitTheBank'
+      style: 'hub-card'
+      content:
+      # ../.source/ATimeofWar_Eng_v8.cs:7232
+      - type: 'text'
+        # ../en-US.restext:119 | "When a player completes a..."
+        value: 'restext://Heading_ActionAtBank'
+      # ../.source/ATimeofWar_Eng_v8.cs:7238
+      - type: 'break'
+        style: 'paragraph'
+      # ../.source/ATimeofWar_Eng_v8.cs:7241
+      - type: 'link'
+        # ../en-US.restext:43 | "Click here to change the ..."
+        label: 'restext://Click_ToChangeTheWorld'
+        target: 'Gen3_Warning_TimeShift_01_Shift' # ./Gen3_Warning_TimeShift_01_Shift.mws.yaml
+        snapshot: true
+        onclick:
+        # ../.source/ATimeofWar_Eng_v8.cs:7465
+        - type: 'assign'
+          var: 'timeShiftCount'
+          expr: 'timeShiftCount + 1'
+  - match: 19
+    nodes:
+    # ../.source/ATimeofWar_Eng_v8.cs:7249
+    - type: 'section'
+      # ../en-US.restext:178 | "**Too Perfect**"
+      title: 'restext://Heading_TooPerfect'
+      style: 'hub-card'
+      content:
+      # ../.source/ATimeofWar_Eng_v8.cs:7258
+      - type: 'text'
+        # ../en-US.restext:642 | "There was an eerily seren..."
+        value: 'restext://Gen3_Warning_R2_Hub_Narrative_01'
+    # ../.source/ATimeofWar_Eng_v8.cs:7260
+    - type: 'break'
+      style: 'paragraph'
+    # ../.source/ATimeofWar_Eng_v8.cs:7264
+    - type: 'section'
+      # ../en-US.restext:157 | "**Science is Stressful**"
+      title: 'restext://Heading_ScienceIsStressful'
+      style: 'hub-card'
+      content:
+      # ../.source/ATimeofWar_Eng_v8.cs:7272
+      - type: 'text'
+        # ../en-US.restext:643 | "We felt a deep lethargy o..."
+        value: 'restext://Gen3_Warning_R2_Hub_Directive_02'
+    # ../.source/ATimeofWar_Eng_v8.cs:7285
+    - type: 'break'
+      style: 'paragraph'
+    # ../.source/ATimeofWar_Eng_v8.cs:7290
+    - type: 'section'
+      # ../en-US.restext:170 | "{icon:storybooktoken} **V..."
+      title: 'restext://Heading_StorybookToken_VisitTheChurch'
+      style: 'hub-card'
+      content:
+      # ../.source/ATimeofWar_Eng_v8.cs:7299
+      - type: 'text'
+        # ../en-US.restext:122 | "When a player completes a..."
+        value: 'restext://Heading_ActionAtChurchLocation'
+      # ../.source/ATimeofWar_Eng_v8.cs:7305
+      - type: 'break'
+        style: 'paragraph'
+      # ../.source/ATimeofWar_Eng_v8.cs:7308
+      - type: 'link'
+        # ../en-US.restext:43 | "Click here to change the ..."
+        label: 'restext://Click_ToChangeTheWorld'
+        target: 'Gen3_Warning_TimeShift_01_Shift' # ./Gen3_Warning_TimeShift_01_Shift.mws.yaml
+        snapshot: true
+        onclick:
+        # ../.source/ATimeofWar_Eng_v8.cs:7465
+        - type: 'assign'
+          var: 'timeShiftCount'
+          expr: 'timeShiftCount + 1'
+  - match: 20
+    nodes:
+    # ../.source/ATimeofWar_Eng_v8.cs:7316
+    - type: 'section'
+      # ../en-US.restext:128 | "**Big Brother**"
+      title: 'restext://Heading_BigBrother'
+      style: 'hub-card'
+      content:
+      # ../.source/ATimeofWar_Eng_v8.cs:7325
+      - type: 'text'
+        # ../en-US.restext:209 | "Everyone in the town was ..."
+        value: 'restext://Narrative_TownJovialModernSociety'
+    # ../.source/ATimeofWar_Eng_v8.cs:7327
+    - type: 'break'
+      style: 'paragraph'
+    # ../.source/ATimeofWar_Eng_v8.cs:7332
+    - type: 'section'
+      # ../en-US.restext:172 | "{icon:storybooktoken} **V..."
+      title: 'restext://Heading_StorybookToken_VisitTheTownHall'
+      style: 'hub-card'
+      content:
+      # ../.source/ATimeofWar_Eng_v8.cs:7341
+      - type: 'text'
+        # ../en-US.restext:124 | "When a player completes a..."
+        value: 'restext://Heading_ActionAtTownHallLocation'
+      # ../.source/ATimeofWar_Eng_v8.cs:7347
+      - type: 'break'
+        style: 'paragraph'
+      # ../.source/ATimeofWar_Eng_v8.cs:7350
+      - type: 'link'
+        # ../en-US.restext:43 | "Click here to change the ..."
+        label: 'restext://Click_ToChangeTheWorld'
+        target: 'Gen3_Warning_TimeShift_01_Shift' # ./Gen3_Warning_TimeShift_01_Shift.mws.yaml
+        snapshot: true
+        onclick:
+        # ../.source/ATimeofWar_Eng_v8.cs:7465
+        - type: 'assign'
+          var: 'timeShiftCount'
+          expr: 'timeShiftCount + 1'
+    # Not in the source: the printed pages 17 and 20 carry the Church's variable action, so the
+    # hub links its explanation as Monarch Reign 3 does.
+    - type: 'break'
+      style: 'paragraph'
+    - type: 'section'
+      # ../en-US.restext:710 | "**Church**"
+      title: 'restext://Gen3_MonarchReign_R3_Hub_Heading_Church'
+      style: 'hub-card'
+      content:
+      - type: 'link'
+        # ../en-US.restext:711 | "Click here"
+        label: 'restext://Gen3_MonarchReign_R3_Hub_Click_Church'
+        target: 'Gen3_Shared_ChurchRules' # ./Gen3_Shared_ChurchRules.mws.yaml
+        snapshot: true
+      - type: 'text'
+        # ../en-US.restext:712 | "for an explanation of the..."
+        value: 'restext://Gen3_MonarchReign_R3_Hub_Directive_Church_Fragment'
+  - match: 21
+    nodes:
+    # ../.source/ATimeofWar_Eng_v8.cs:7357
+    - type: 'section'
+      # ../en-US.restext:126 | "**Amphibious**"
+      title: 'restext://Heading_Amphibious'
+      style: 'hub-card'
+      content:
+      # ../.source/ATimeofWar_Eng_v8.cs:7365
+      - type: 'text'
+        # ../en-US.restext:210 | "We arrived at an astonish..."
+        value: 'restext://Narrative_UnderwaterVillageInsects'
+    # ../.source/ATimeofWar_Eng_v8.cs:7367
+    - type: 'break'
+      style: 'paragraph'
+    # ../.source/ATimeofWar_Eng_v8.cs:7371
+    - type: 'section'
+      # ../en-US.restext:168 | "{icon:storybooktoken} **V..."
+      title: 'restext://Heading_StorybookToken_VisitTheBlacksmith'
+      style: 'hub-card'
+      content:
+      # ../.source/ATimeofWar_Eng_v8.cs:7381
+      - type: 'text'
+        # ../en-US.restext:120 | "When a player completes a..."
+        value: 'restext://Heading_ActionAtBlacksmith'
+      # ../.source/ATimeofWar_Eng_v8.cs:7387
+      - type: 'break'
+        style: 'paragraph'
+      # ../.source/ATimeofWar_Eng_v8.cs:7390
+      - type: 'link'
+        # ../en-US.restext:43 | "Click here to change the ..."
+        label: 'restext://Click_ToChangeTheWorld'
+        target: 'Gen3_Warning_TimeShift_01_Shift' # ./Gen3_Warning_TimeShift_01_Shift.mws.yaml
+        snapshot: true
+        onclick:
+        # ../.source/ATimeofWar_Eng_v8.cs:7465
+        - type: 'assign'
+          var: 'timeShiftCount'
+          expr: 'timeShiftCount + 1'
+  - match: 22
+    nodes:
+    # ../.source/ATimeofWar_Eng_v8.cs:7398
+    - type: 'section'
+      # ../en-US.restext:125 | "**Age of the Dinosaurs**"
+      title: 'restext://Heading_AgeOfTheDinosaurs'
+      style: 'hub-card'
+      content:
+      # ../.source/ATimeofWar_Eng_v8.cs:7406
+      - type: 'text'
+        # ../en-US.restext:201 | "We were immediately accos..."
+        value: 'restext://Narrative_MoldyLeatheryStenchTown'
+      # ../.source/ATimeofWar_Eng_v8.cs:7407
+      - type: 'break'
+        style: 'paragraph'
+      # ../.source/ATimeofWar_Eng_v8.cs:7409
+      - type: 'text'
+        # ../en-US.restext:644 | "Suddenly, a thunderous no..."
+        value: 'restext://Gen3_Warning_R2_Hub_Narrative_02'
+    # ../.source/ATimeofWar_Eng_v8.cs:7414
+    - type: 'break'
+      style: 'paragraph'
+    # ../.source/ATimeofWar_Eng_v8.cs:7418
+    - type: 'section'
+      # ../en-US.restext:169 | "{icon:storybooktoken} **V..."
+      title: 'restext://Heading_StorybookToken_VisitTheBunker'
+      style: 'hub-card'
+      content:
+      # ../.source/ATimeofWar_Eng_v8.cs:7427
+      - type: 'text'
+        # ../en-US.restext:121 | "When a player completes a..."
+        value: 'restext://Heading_ActionAtBunker'
+      # ../.source/ATimeofWar_Eng_v8.cs:7433
+      - type: 'break'
+        style: 'paragraph'
+      # ../.source/ATimeofWar_Eng_v8.cs:7436
+      - type: 'link'
+        # ../en-US.restext:43 | "Click here to change the ..."
+        label: 'restext://Click_ToChangeTheWorld'
+        target: 'Gen3_Warning_TimeShift_01_Shift' # ./Gen3_Warning_TimeShift_01_Shift.mws.yaml
+        snapshot: true
+        onclick:
+        # ../.source/ATimeofWar_Eng_v8.cs:7465
+        - type: 'assign'
+          var: 'timeShiftCount'
+          expr: 'timeShiftCount + 1'
+# ../.source/ATimeofWar_Eng_v8.cs:7439
+- type: 'break'
+# ../.source/ATimeofWar_Eng_v8.cs:7443
+- type: 'section'
+  # ../en-US.restext:180 | "**Utopian Experiments**"
+  title: 'restext://Heading_UtopianExperiments'
+  style: 'hub-card'
+  content:
+  # ../.source/ATimeofWar_Eng_v8.cs:7451
+  - type: 'text'
+    # ../en-US.restext:82 | "A new set of Experiments ..."
+    value: 'restext://Directive_NewExperimentsAvailable_An'
+  # ../.source/ATimeofWar_Eng_v8.cs:7453
+  - type: 'break'
+    style: 'paragraph'
+  # ../.source/ATimeofWar_Eng_v8.cs:7455
+  - type: 'text'
+    # ../en-US.restext:645 | "When the round is complete, "
+    value: 'restext://Gen3_Warning_R2_Hub_Directive_03'
+  # ../.source/ATimeofWar_Eng_v8.cs:7457
+  - type: 'popup'
+    layout: 'end_of_round'
+    # ../en-US.restext:646 | "click here to move to the..."
+    label: 'restext://Gen3_Warning_R2_Hub_Button'
+    target: 'Gen3_Warning_R2_NaturalTimeShift' # ./Gen3_Warning_R2_NaturalTimeShift.mws.yaml
+    # ../en-US.restext:285 | "End of Round"
+    okay: 'restext://UIButton_EndOfRound'
+    onclose:
+    # ../.source/ATimeofWar_Eng_v8.cs:7472
+    - type: 'assign'
+      var: 'timeShiftCount'
+      expr: 'timeShiftCount + 1'
+    - type: 'assign'
+      var: '_ProgressRound'
+      expr: '8'
+    snapshot: true
+    content:
+    - type: 'text'
+      # ../en-US.restext:228 | "The Middle Years of the T..."
+      value: 'restext://Round_GenerationIII_MiddleEnded'
+    - type: 'break'
+      style: 'paragraph'
+    - type: 'text'
+      # ../en-US.restext:230 | "Then, perform all Start o..."
+      value: 'restext://Round_StartLateYears_Rule'

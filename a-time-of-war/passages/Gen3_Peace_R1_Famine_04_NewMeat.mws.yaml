@@ -1,0 +1,61 @@
+﻿# ../.source/ATimeofWar_Eng_v8.cs:23828
+---
+format: 'mws/0.6'
+passage_id: 'Gen3_Peace_R1_Famine_04_NewMeat'
+# ../en-US.restext:1627 | "A Modest Proposal"
+title: 'restext://Gen3_Peace_R1_Famine_04_NewMeat_Title'
+layout: 'narration'
+nodes:
+# ../.source/ATimeofWar_Eng_v8.cs:23830
+- type: 'conditional'
+  if: '!newMeatName_submitted'
+  then:
+  - type: 'popup'
+    layout: 'prompt'
+    content:
+    - type: 'text'
+      # ../en-US.restext:1628 | "Carefully pass the Storyb..."
+      value: 'restext://Gen3_Peace_R1_Famine_04_NewMeat_Prompt'
+    - type: 'input'
+      label: ''
+      var: 'newMeatName'
+    # ../en-US.restext:284 | "Continue"
+    okay: 'restext://UIButton_Continue'
+    onclose:
+    - type: 'assign'
+      var: 'newMeatName_submitted'
+      expr: 'true'
+    snapshot: true
+    target: 'Gen3_Peace_R1_Famine_04_NewMeat' # ./Gen3_Peace_R1_Famine_04_NewMeat.mws.yaml
+# ../.source/ATimeofWar_Eng_v8.cs:23850
+- type: 'text'
+  # ../en-US.restext:1629 | "The riots ceased and a ca..."
+  value: 'restext://Gen3_Peace_R1_Famine_04_NewMeat_Narrative'
+# ../.source/ATimeofWar_Eng_v8.cs:23866
+- type: 'break'
+  style: 'paragraph'
+# ../.source/ATimeofWar_Eng_v8.cs:23870
+- type: 'popup'
+  layout: 'setup'
+  # ../en-US.restext:28 | "Click to continue..."
+  label: 'restext://Click_ToContinue'
+  target: 'Gen3_Peace_R1_WoodenFigure' # ./Gen3_Peace_R1_WoodenFigure.mws.yaml
+  # ../en-US.restext:282 | "Close"
+  okay: 'restext://UIButton_Close'
+  snapshot: true
+  header:
+  # ../.source/ATimeofWar_Eng_v8.cs:23893
+  - type: 'image'
+    asset: 'image://setup/Insanity_Icon'
+    style: 'setup-image'
+  content:
+  # ../.source/ATimeofWar_Eng_v8.cs:23885
+  - type: 'assign'
+    var: 'peaceEventYesCount'
+    expr: 'peaceEventYesCount + 1'
+  # ../.source/ATimeofWar_Eng_v8.cs:23894
+  - type: 'break'
+  # ../.source/ATimeofWar_Eng_v8.cs:23895
+  - type: 'text'
+    # ../en-US.restext:1630 | "All players **gain 2** {i..."
+    value: 'restext://Gen3_Peace_R1_Famine_04_NewMeat_Directive'

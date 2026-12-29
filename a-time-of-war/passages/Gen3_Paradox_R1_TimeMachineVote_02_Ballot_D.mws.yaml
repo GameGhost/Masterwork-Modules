@@ -1,0 +1,89 @@
+﻿# ../.source/ATimeofWar_Eng_v8.cs:23371
+---
+format: 'mws/0.6'
+passage_id: 'Gen3_Paradox_R1_TimeMachineVote_02_Ballot_D'
+layout: 'narration'
+nodes:
+# ../.source/ATimeofWar_Eng_v8.cs:23376
+- type: 'text'
+  # ../en-US.restext:240 | "**Carefully hand this Sto..."
+  value: 'restext://Storybook_HandDeviceToPlayer_D'
+# ../.source/ATimeofWar_Eng_v8.cs:23381
+- type: 'break'
+  style: 'paragraph'
+# ../.source/ATimeofWar_Eng_v8.cs:23386
+- type: 'popup'
+  # ../en-US.restext:40 | "Once you are ready, click..."
+  label: 'restext://Click_RevealSecretConversation'
+  layout: 'reveal'
+  # ../en-US.restext:282 | "Close"
+  cancel: 'restext://UIButton_Close'
+  snapshot: true
+  content:
+  # ../.source/ATimeofWar_Eng_v8.cs:23423
+  - type: 'text'
+    # ../en-US.restext:138 | "**Fate of Time**"
+    value: 'restext://Heading_FateOfTime'
+  # ../.source/ATimeofWar_Eng_v8.cs:23425
+  - type: 'break'
+  # ../.source/ATimeofWar_Eng_v8.cs:23426
+  - type: 'text'
+    # ../en-US.restext:188 | "I was called upon to make..."
+    value: 'restext://Narrative_ChoiceBetweenSecrecyUnknown'
+  # ../.source/ATimeofWar_Eng_v8.cs:23427
+  - type: 'break'
+    style: 'paragraph'
+  # ../.source/ATimeofWar_Eng_v8.cs:23429
+  - type: 'text'
+    # ../en-US.restext:11 | "If I chose to focus on Ut..."
+    value: 'restext://Choice_FocusUtopianConcealTimeMachine'
+  # ../.source/ATimeofWar_Eng_v8.cs:23432
+  - type: 'break'
+    style: 'paragraph'
+  # ../.source/ATimeofWar_Eng_v8.cs:23434
+  - type: 'text'
+    # ../en-US.restext:202 | "However, if I were the **..."
+    value: 'restext://Narrative_OnlyOneReleaseSchematicsGlory'
+  # ../.source/ATimeofWar_Eng_v8.cs:23443
+  - type: 'break'
+    style: 'paragraph'
+  # ../.source/ATimeofWar_Eng_v8.cs:23447
+  - type: 'text'
+    # ../en-US.restext:135 | "**The decision was easy. ..."
+    value: 'restext://Heading_DecisionWasEasy_WeShould'
+  # ../.source/ATimeofWar_Eng_v8.cs:23449
+  - type: 'break'
+    style: 'paragraph'
+  # ../.source/ATimeofWar_Eng_v8.cs:23452
+  - type: 'link'
+    # ../en-US.restext:12 | "Focus on Utopian Experime..."
+    label: 'restext://Choice_FocusUtopianKeepHidden'
+    snapshot: true
+    onclick:
+    # ../.source/ATimeofWar_Eng_v8.cs:23392
+    - type: 'assign'
+      var: 'releasedSchematicsD'
+      expr: '"no"'
+    # ../.source/ATimeofWar_Eng_v8.cs:23399
+    - type: 'goto'
+      target: 'Gen3_Paradox_R1_TimeMachineVote_03_Result' # ./Gen3_Paradox_R1_TimeMachineVote_03_Result.mws.yaml
+  # ../.source/ATimeofWar_Eng_v8.cs:23453
+  - type: 'break'
+    style: 'paragraph'
+  # ../.source/ATimeofWar_Eng_v8.cs:23456
+  - type: 'link'
+    # ../en-US.restext:17 | "Release the Time Machine ..."
+    label: 'restext://Choice_ReleaseTimeMachineSchematics'
+    snapshot: true
+    onclick:
+    # ../.source/ATimeofWar_Eng_v8.cs:23406
+    - type: 'assign'
+      var: 'releasedSchematicsD'
+      expr: '"yes"'
+    # ../.source/ATimeofWar_Eng_v8.cs:23407
+    - type: 'assign'
+      var: 'schematicsReleaseCount'
+      expr: 'schematicsReleaseCount + 1'
+    # ../.source/ATimeofWar_Eng_v8.cs:23414
+    - type: 'goto'
+      target: 'Gen3_Paradox_R1_TimeMachineVote_03_Result' # ./Gen3_Paradox_R1_TimeMachineVote_03_Result.mws.yaml

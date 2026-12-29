@@ -1,0 +1,273 @@
+﻿# ../.source/ATimeofWar_Eng_v8.cs:11005
+---
+format: 'mws/0.6'
+passage_id: 'Gen2_TimeTravel_R2_BlameGame_06_Reveal'
+# ../en-US.restext:785 | "Determined Resolution"
+title: 'restext://Gen2_TimeTravel_R2_BlameGame_06_Reveal_Title'
+layout: 'narration'
+nodes:
+# ../.source/ATimeofWar_Eng_v8.cs:11014
+- type: 'text'
+  # ../en-US.restext:54 | "**All players may again v..."
+  value: 'restext://Directive_AllPlayersMayViewStorybookAgain'
+# ../.source/ATimeofWar_Eng_v8.cs:11016
+- type: 'break'
+  style: 'paragraph'
+# ../.source/ATimeofWar_Eng_v8.cs:11018
+- type: 'text'
+  # ../en-US.restext:786 | "Weeks hence, we shared th..."
+  value: 'restext://Gen2_TimeTravel_R2_BlameGame_06_Reveal_Narrative'
+# ../.source/ATimeofWar_Eng_v8.cs:11019
+- type: 'break'
+  style: 'paragraph'
+# ../.source/ATimeofWar_Eng_v8.cs:11021
+- type: 'conditional'
+  conditions:
+  - if: 'flagPurchaseCount == 1'
+    then:
+    # ../.source/ATimeofWar_Eng_v8.cs:11026
+    - type: 'popup'
+      layout: 'setup'
+      # ../en-US.restext:28 | "Click to continue..."
+      label: 'restext://Click_ToContinue'
+      target: '${blameVoteCountA > blameVoteCountB && blameVoteCountA > blameVoteCountC && blameVoteCountA > blameVoteCountD ? "Gen2_TimeTravel_R2_BlameGame_07_OneBlamed" : blameVoteCountB > blameVoteCountA && blameVoteCountB > blameVoteCountC && blameVoteCountB > blameVoteCountD ? "Gen2_TimeTravel_R2_BlameGame_07_OneBlamed" : blameVoteCountC > blameVoteCountA && blameVoteCountC > blameVoteCountB && blameVoteCountC > blameVoteCountD ? "Gen2_TimeTravel_R2_BlameGame_07_OneBlamed" : blameVoteCountD > blameVoteCountA && blameVoteCountD > blameVoteCountB && blameVoteCountD > blameVoteCountC ? "Gen2_TimeTravel_R2_BlameGame_07_OneBlamed" : blameVoteCountA + blameVoteCountB + blameVoteCountC + blameVoteCountD == 0 ? "Gen2_TimeTravel_R3_Hub" : "Gen2_TimeTravel_R2_BlameGame_07_NoneSingledOut"}' # ./Gen2_TimeTravel_R2_BlameGame_07_OneBlamed.mws.yaml, ./Gen2_TimeTravel_R3_Hub.mws.yaml, ./Gen2_TimeTravel_R2_BlameGame_07_NoneSingledOut.mws.yaml
+      # ../en-US.restext:282 | "Close"
+      okay: 'restext://UIButton_Close'
+      snapshot: true
+      header:
+      # ../.source/ATimeofWar_Eng_v8.cs:11137
+      - type: 'image'
+        asset: 'image://setup/S3_SeparatistToken'
+        style: 'setup-image'
+      content:
+      # ../.source/ATimeofWar_Eng_v8.cs:11084
+      - type: 'conditional'
+        conditions:
+        - if: 'blameVoteCountA > blameVoteCountB && blameVoteCountA > blameVoteCountC && blameVoteCountA > blameVoteCountD'
+          then:
+          # ../.source/ATimeofWar_Eng_v8.cs:11086
+          - type: 'assign'
+            var: 'blamedPlayerName'
+            expr: 'playerNameA'
+          # ../.source/ATimeofWar_Eng_v8.cs:11087
+          - type: 'assign'
+            var: 'blameOutcome'
+            expr: '1'
+        - if: 'blameVoteCountB > blameVoteCountA && blameVoteCountB > blameVoteCountC && blameVoteCountB > blameVoteCountD'
+          then:
+          # ../.source/ATimeofWar_Eng_v8.cs:11093
+          - type: 'assign'
+            var: 'blamedPlayerName'
+            expr: 'playerNameB'
+          # ../.source/ATimeofWar_Eng_v8.cs:11094
+          - type: 'assign'
+            var: 'blameOutcome'
+            expr: '1'
+        - if: 'blameVoteCountC > blameVoteCountA && blameVoteCountC > blameVoteCountB && blameVoteCountC > blameVoteCountD'
+          then:
+          # ../.source/ATimeofWar_Eng_v8.cs:11100
+          - type: 'assign'
+            var: 'blamedPlayerName'
+            expr: 'playerNameC'
+          # ../.source/ATimeofWar_Eng_v8.cs:11101
+          - type: 'assign'
+            var: 'blameOutcome'
+            expr: '1'
+        - if: 'blameVoteCountD > blameVoteCountA && blameVoteCountD > blameVoteCountB && blameVoteCountD > blameVoteCountC'
+          then:
+          # ../.source/ATimeofWar_Eng_v8.cs:11107
+          - type: 'assign'
+            var: 'blamedPlayerName'
+            expr: 'playerNameD'
+          # ../.source/ATimeofWar_Eng_v8.cs:11108
+          - type: 'assign'
+            var: 'blameOutcome'
+            expr: '1'
+        - if: 'blameVoteCountA + blameVoteCountB + blameVoteCountC + blameVoteCountD == 0'
+          then:
+          # ../.source/ATimeofWar_Eng_v8.cs:11121
+          - type: 'assign'
+            var: 'blamedPlayerName'
+            # ../en-US.restext:16 | "none"
+            expr: '"restext://Player_None"'
+          # ../.source/ATimeofWar_Eng_v8.cs:11122
+          - type: 'assign'
+            var: 'blameOutcome'
+            expr: '2'
+        else: []
+      # ../.source/ATimeofWar_Eng_v8.cs:11138
+      - type: 'break'
+      # ../.source/ATimeofWar_Eng_v8.cs:11139
+      - type: 'text'
+        # ../en-US.restext:787 | "The player who chose to p..."
+        value: 'restext://Gen2_TimeTravel_R2_BlameGame_06_Reveal_Directive_OneFlagBuyer'
+  - if: 'flagPurchaseCount > 1'
+    then:
+    # ../.source/ATimeofWar_Eng_v8.cs:11033
+    - type: 'popup'
+      layout: 'setup'
+      # ../en-US.restext:28 | "Click to continue..."
+      label: 'restext://Click_ToContinue'
+      target: '${blameVoteCountA > blameVoteCountB && blameVoteCountA > blameVoteCountC && blameVoteCountA > blameVoteCountD ? "Gen2_TimeTravel_R2_BlameGame_07_OneBlamed" : blameVoteCountB > blameVoteCountA && blameVoteCountB > blameVoteCountC && blameVoteCountB > blameVoteCountD ? "Gen2_TimeTravel_R2_BlameGame_07_OneBlamed" : blameVoteCountC > blameVoteCountA && blameVoteCountC > blameVoteCountB && blameVoteCountC > blameVoteCountD ? "Gen2_TimeTravel_R2_BlameGame_07_OneBlamed" : blameVoteCountD > blameVoteCountA && blameVoteCountD > blameVoteCountB && blameVoteCountD > blameVoteCountC ? "Gen2_TimeTravel_R2_BlameGame_07_OneBlamed" : blameVoteCountA + blameVoteCountB + blameVoteCountC + blameVoteCountD == 0 ? "Gen2_TimeTravel_R3_Hub" : "Gen2_TimeTravel_R2_BlameGame_07_NoneSingledOut"}' # ./Gen2_TimeTravel_R2_BlameGame_07_OneBlamed.mws.yaml, ./Gen2_TimeTravel_R3_Hub.mws.yaml, ./Gen2_TimeTravel_R2_BlameGame_07_NoneSingledOut.mws.yaml
+      # ../en-US.restext:282 | "Close"
+      okay: 'restext://UIButton_Close'
+      snapshot: true
+      header:
+      # ../.source/ATimeofWar_Eng_v8.cs:11209
+      - type: 'image'
+        asset: 'image://setup/S3_SeparatistToken'
+        style: 'setup-image'
+      content:
+      # ../.source/ATimeofWar_Eng_v8.cs:11156
+      - type: 'conditional'
+        conditions:
+        - if: 'blameVoteCountA > blameVoteCountB && blameVoteCountA > blameVoteCountC && blameVoteCountA > blameVoteCountD'
+          then:
+          # ../.source/ATimeofWar_Eng_v8.cs:11158
+          - type: 'assign'
+            var: 'blamedPlayerName'
+            expr: 'playerNameA'
+          # ../.source/ATimeofWar_Eng_v8.cs:11159
+          - type: 'assign'
+            var: 'blameOutcome'
+            expr: '1'
+        - if: 'blameVoteCountB > blameVoteCountA && blameVoteCountB > blameVoteCountC && blameVoteCountB > blameVoteCountD'
+          then:
+          # ../.source/ATimeofWar_Eng_v8.cs:11165
+          - type: 'assign'
+            var: 'blamedPlayerName'
+            expr: 'playerNameB'
+          # ../.source/ATimeofWar_Eng_v8.cs:11166
+          - type: 'assign'
+            var: 'blameOutcome'
+            expr: '1'
+        - if: 'blameVoteCountC > blameVoteCountA && blameVoteCountC > blameVoteCountB && blameVoteCountC > blameVoteCountD'
+          then:
+          # ../.source/ATimeofWar_Eng_v8.cs:11172
+          - type: 'assign'
+            var: 'blamedPlayerName'
+            expr: 'playerNameC'
+          # ../.source/ATimeofWar_Eng_v8.cs:11173
+          - type: 'assign'
+            var: 'blameOutcome'
+            expr: '1'
+        - if: 'blameVoteCountD > blameVoteCountA && blameVoteCountD > blameVoteCountB && blameVoteCountD > blameVoteCountC'
+          then:
+          # ../.source/ATimeofWar_Eng_v8.cs:11179
+          - type: 'assign'
+            var: 'blamedPlayerName'
+            expr: 'playerNameD'
+          # ../.source/ATimeofWar_Eng_v8.cs:11180
+          - type: 'assign'
+            var: 'blameOutcome'
+            expr: '1'
+        - if: 'blameVoteCountA + blameVoteCountB + blameVoteCountC + blameVoteCountD == 0'
+          then:
+          # ../.source/ATimeofWar_Eng_v8.cs:11193
+          - type: 'assign'
+            var: 'blamedPlayerName'
+            # ../en-US.restext:16 | "none"
+            expr: '"restext://Player_None"'
+          # ../.source/ATimeofWar_Eng_v8.cs:11194
+          - type: 'assign'
+            var: 'blameOutcome'
+            expr: '2'
+        else: []
+      # ../.source/ATimeofWar_Eng_v8.cs:11210
+      - type: 'break'
+      # ../.source/ATimeofWar_Eng_v8.cs:11211
+      - type: 'text'
+        # ../en-US.restext:788 | "Any player who chose to p..."
+        value: 'restext://Gen2_TimeTravel_R2_BlameGame_06_Reveal_Directive_SeveralFlagBuyers'
+  else:
+  # ../.source/ATimeofWar_Eng_v8.cs:11038
+  - type: 'conditional'
+    conditions:
+    - if: 'blameVoteCountA > blameVoteCountB && blameVoteCountA > blameVoteCountC && blameVoteCountA > blameVoteCountD'
+      then:
+      # ../.source/ATimeofWar_Eng_v8.cs:11040
+      - type: 'assign'
+        var: 'blamedPlayerName'
+        expr: 'playerNameA'
+      # ../.source/ATimeofWar_Eng_v8.cs:11041
+      - type: 'assign'
+        var: 'blameOutcome'
+        expr: '1'
+      # ../.source/ATimeofWar_Eng_v8.cs:11042
+      - type: 'link'
+        # ../en-US.restext:28 | "Click to continue..."
+        label: 'restext://Click_ToContinue'
+        target: 'Gen2_TimeTravel_R2_BlameGame_07_OneBlamed' # ./Gen2_TimeTravel_R2_BlameGame_07_OneBlamed.mws.yaml
+        snapshot: true
+    - if: 'blameVoteCountB > blameVoteCountA && blameVoteCountB > blameVoteCountC && blameVoteCountB > blameVoteCountD'
+      then:
+      # ../.source/ATimeofWar_Eng_v8.cs:11046
+      - type: 'assign'
+        var: 'blamedPlayerName'
+        expr: 'playerNameB'
+      # ../.source/ATimeofWar_Eng_v8.cs:11047
+      - type: 'assign'
+        var: 'blameOutcome'
+        expr: '1'
+      # ../.source/ATimeofWar_Eng_v8.cs:11048
+      - type: 'link'
+        # ../en-US.restext:28 | "Click to continue..."
+        label: 'restext://Click_ToContinue'
+        target: 'Gen2_TimeTravel_R2_BlameGame_07_OneBlamed' # ./Gen2_TimeTravel_R2_BlameGame_07_OneBlamed.mws.yaml
+        snapshot: true
+    - if: 'blameVoteCountC > blameVoteCountA && blameVoteCountC > blameVoteCountB && blameVoteCountC > blameVoteCountD'
+      then:
+      # ../.source/ATimeofWar_Eng_v8.cs:11052
+      - type: 'assign'
+        var: 'blamedPlayerName'
+        expr: 'playerNameC'
+      # ../.source/ATimeofWar_Eng_v8.cs:11053
+      - type: 'assign'
+        var: 'blameOutcome'
+        expr: '1'
+      # ../.source/ATimeofWar_Eng_v8.cs:11054
+      - type: 'link'
+        # ../en-US.restext:28 | "Click to continue..."
+        label: 'restext://Click_ToContinue'
+        target: 'Gen2_TimeTravel_R2_BlameGame_07_OneBlamed' # ./Gen2_TimeTravel_R2_BlameGame_07_OneBlamed.mws.yaml
+        snapshot: true
+    - if: 'blameVoteCountD > blameVoteCountA && blameVoteCountD > blameVoteCountB && blameVoteCountD > blameVoteCountC'
+      then:
+      # ../.source/ATimeofWar_Eng_v8.cs:11058
+      - type: 'assign'
+        var: 'blamedPlayerName'
+        expr: 'playerNameD'
+      # ../.source/ATimeofWar_Eng_v8.cs:11059
+      - type: 'assign'
+        var: 'blameOutcome'
+        expr: '1'
+      # ../.source/ATimeofWar_Eng_v8.cs:11060
+      - type: 'link'
+        # ../en-US.restext:28 | "Click to continue..."
+        label: 'restext://Click_ToContinue'
+        target: 'Gen2_TimeTravel_R2_BlameGame_07_OneBlamed' # ./Gen2_TimeTravel_R2_BlameGame_07_OneBlamed.mws.yaml
+        snapshot: true
+    - if: 'blameVoteCountA + blameVoteCountB + blameVoteCountC + blameVoteCountD == 0'
+      then:
+      # ../.source/ATimeofWar_Eng_v8.cs:11070
+      - type: 'assign'
+        var: 'blamedPlayerName'
+        # ../en-US.restext:16 | "none"
+        expr: '"restext://Player_None"'
+      # ../.source/ATimeofWar_Eng_v8.cs:11071
+      - type: 'assign'
+        var: 'blameOutcome'
+        expr: '2'
+      # ../.source/ATimeofWar_Eng_v8.cs:11072
+      - type: 'link'
+        # ../en-US.restext:28 | "Click to continue..."
+        label: 'restext://Click_ToContinue'
+        target: 'Gen2_TimeTravel_R3_Hub' # ./Gen2_TimeTravel_R3_Hub.mws.yaml
+        snapshot: true
+    else:
+    # ../.source/ATimeofWar_Eng_v8.cs:11076
+    - type: 'link'
+      # ../en-US.restext:28 | "Click to continue..."
+      label: 'restext://Click_ToContinue'
+      target: 'Gen2_TimeTravel_R2_BlameGame_07_NoneSingledOut' # ./Gen2_TimeTravel_R2_BlameGame_07_NoneSingledOut.mws.yaml
+      snapshot: true

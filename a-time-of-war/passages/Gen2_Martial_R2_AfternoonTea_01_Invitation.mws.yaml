@@ -1,0 +1,68 @@
+﻿# ../.source/ATimeofWar_Eng_v8.cs:14917
+---
+format: 'mws/0.6'
+passage_id: 'Gen2_Martial_R2_AfternoonTea_01_Invitation'
+# ../en-US.restext:1003 | "Afternoon Tea"
+title: 'restext://Gen2_Martial_R2_AfternoonTea_01_Invitation_Title'
+layout: 'narration'
+nodes:
+# ../.source/ATimeofWar_Eng_v8.cs:14924
+- type: 'conditional'
+  if: '!sabotagedBuilding1'
+  then:
+  # ../.source/ATimeofWar_Eng_v8.cs:14926
+  - type: 'assign'
+    var: 'afternoonTeaTarget'
+    # ../en-US.restext:243 | "Barracks"
+    expr: '"restext://Building_Barracks"'
+  else:
+  # ../.source/ATimeofWar_Eng_v8.cs:14930
+  - type: 'assign'
+    var: 'afternoonTeaTarget'
+    # ../en-US.restext:263 | "Outpost"
+    expr: '"restext://Building_Outpost"'
+# ../.source/ATimeofWar_Eng_v8.cs:14935
+- type: 'text'
+  # ../en-US.restext:54 | "**All players may again v..."
+  value: 'restext://Directive_AllPlayersMayViewStorybookAgain'
+# ../.source/ATimeofWar_Eng_v8.cs:14937
+- type: 'break'
+  style: 'paragraph'
+# ../.source/ATimeofWar_Eng_v8.cs:14940
+- type: 'text'
+  # ../en-US.restext:1004 | "It was absolutely dreadfu..."
+  value: 'restext://Gen2_Martial_R2_AfternoonTea_01_Invitation_Narrative_01'
+# ../.source/ATimeofWar_Eng_v8.cs:14941
+- type: 'break'
+  style: 'paragraph'
+# ../.source/ATimeofWar_Eng_v8.cs:14943
+- type: 'text'
+  # ../en-US.restext:1005 | "What kind of aristocracy ..."
+  value: 'restext://Gen2_Martial_R2_AfternoonTea_01_Invitation_Narrative_02'
+# ../.source/ATimeofWar_Eng_v8.cs:14948
+- type: 'break'
+  style: 'paragraph'
+# ../.source/ATimeofWar_Eng_v8.cs:14950
+- type: 'text'
+  # ../en-US.restext:1006 | "However, a plan as critic..."
+  value: 'restext://Gen2_Martial_R2_AfternoonTea_01_Invitation_Narrative_03'
+# ../.source/ATimeofWar_Eng_v8.cs:14953
+- type: 'break'
+  style: 'paragraph'
+# ../.source/ATimeofWar_Eng_v8.cs:14955
+- type: 'conditional'
+  if: 'playerCount == 2'
+  then:
+  # ../.source/ATimeofWar_Eng_v8.cs:14957
+  - type: 'link'
+    # ../en-US.restext:28 | "Click to continue..."
+    label: 'restext://Click_ToContinue'
+    target: 'Gen2_Martial_R2_AfternoonTea_02_Bid' # ./Gen2_Martial_R2_AfternoonTea_02_Bid.mws.yaml
+    snapshot: true
+  else:
+  # ../.source/ATimeofWar_Eng_v8.cs:14961
+  - type: 'link'
+    # ../en-US.restext:28 | "Click to continue..."
+    label: 'restext://Click_ToContinue'
+    target: 'Gen2_Martial_R2_AfternoonTea_02_Vote' # ./Gen2_Martial_R2_AfternoonTea_02_Vote.mws.yaml
+    snapshot: true

@@ -1,0 +1,91 @@
+﻿# ../.source/ATimeofWar_Eng_v8.cs:2440
+---
+format: 'mws/0.6'
+passage_id: 'Gen1_TakeSides_TownHall_02_Protesters'
+layout: 'narration'
+nodes:
+# ../.source/ATimeofWar_Eng_v8.cs:2445
+- type: 'text'
+  # ../en-US.restext:242 | "**Carefully pick up this ..."
+  value: 'restext://Storybook_PickUpDevicePrivate'
+# ../.source/ATimeofWar_Eng_v8.cs:2448
+- type: 'break'
+  style: 'paragraph'
+# ../.source/ATimeofWar_Eng_v8.cs:2453
+- type: 'popup'
+  # ../en-US.restext:40 | "Once you are ready, click..."
+  label: 'restext://Click_RevealSecretConversation'
+  layout: 'reveal'
+  # ../en-US.restext:282 | "Close"
+  cancel: 'restext://UIButton_Close'
+  snapshot: true
+  content:
+  # ../.source/ATimeofWar_Eng_v8.cs:2469
+  - type: 'text'
+    # ../en-US.restext:369 | "\"Down with the Monarchy!..."
+    value: 'restext://Gen1_TakeSides_TownHall_02_Protesters_Narrative_01'
+  # ../.source/ATimeofWar_Eng_v8.cs:2472
+  - type: 'let'
+    var: '_rnd_protestersWelcome'
+    # ../en-US.restext:370 | Gen1_TakeSides_TownHall_02_Protesters_ProtestersWelcome_1 | "My intrusion was met with..."
+    # ../en-US.restext:371 | Gen1_TakeSides_TownHall_02_Protesters_ProtestersWelcome_2 | "I was quick to explain to..."
+    expr: '["restext://Gen1_TakeSides_TownHall_02_Protesters_ProtestersWelcome_1", "restext://Gen1_TakeSides_TownHall_02_Protesters_ProtestersWelcome_2"].shuffled("RumorD4_0")[0]'
+  # ../.source/ATimeofWar_Eng_v8.cs:2478
+  - type: 'let'
+    var: '_rnd_protestersReaction'
+    # ../en-US.restext:372 | Gen1_TakeSides_TownHall_02_Protesters_ProtestersReaction_1 | "They became especially ex..."
+    # ../en-US.restext:373 | Gen1_TakeSides_TownHall_02_Protesters_ProtestersReaction_2 | "After a moment of stunned..."
+    expr: '["restext://Gen1_TakeSides_TownHall_02_Protesters_ProtestersReaction_1", "restext://Gen1_TakeSides_TownHall_02_Protesters_ProtestersReaction_2"].shuffled("RumorD4_1")[0]'
+  # ../.source/ATimeofWar_Eng_v8.cs:2470
+  - type: 'break'
+    style: 'paragraph'
+  # ../.source/ATimeofWar_Eng_v8.cs:2472
+  - type: 'text'
+    # ../en-US.restext:374 | "{_rnd_protestersWelcome} ..."
+    value: 'restext://Gen1_TakeSides_TownHall_02_Protesters_Narrative_02'
+    lets:
+    - '_rnd_protestersWelcome'
+    - '_rnd_protestersReaction'
+  # ../.source/ATimeofWar_Eng_v8.cs:2483
+  - type: 'break'
+    style: 'paragraph'
+  # ../.source/ATimeofWar_Eng_v8.cs:2485
+  - type: 'text'
+    # ../en-US.restext:375 | "I was able to discern one..."
+    value: 'restext://Gen1_TakeSides_TownHall_02_Protesters_Narrative_03'
+  # ../.source/ATimeofWar_Eng_v8.cs:2490
+  - type: 'break'
+    style: 'paragraph'
+  # ../.source/ATimeofWar_Eng_v8.cs:2493
+  - type: 'link'
+    # ../en-US.restext:33 | "When you have finished re..."
+    label: 'restext://Click_FinishedReadingContinue'
+    target: '${Gen1_TakeSides_TownHall_02_Protesters_next}'
+    snapshot: true
+    onclick:
+    # ../.source/ATimeofWar_Eng_v8.cs:2507
+    - type: 'conditional'
+      if: 'Gen1_TakeSides_TownHall_02_Protesters_next == "" || Gen1_TakeSides_TownHall_02_Protesters_next == 0'
+      then:
+      # ../.source/ATimeofWar_Eng_v8.cs:2509
+      - type: 'assign'
+        var: 'Gen1_TakeSides_TownHall_02_Protesters_next'
+        expr: '["Gen1_TakeSides_TownHall_04_IngredientReward", "Gen1_TakeSides_TownHall_04_KnowledgeReward", "Gen1_TakeSides_TownHall_04_PublicSpeakingReward"].shuffled("RumorD4_2")[0]'
+# ../.source/ATimeofWar_Eng_v8.cs:2454
+- type: 'switch'
+  on: 'winningFaction'
+  cases:
+  # ../en-US.restext:266 | "Separatists"
+  - match: 'restext://Faction_Separatists'
+    nodes:
+    # ../.source/ATimeofWar_Eng_v8.cs:2456
+    - type: 'assign'
+      var: 'separatistBonusSide'
+      expr: '"win"'
+  # ../en-US.restext:278 | "Unified Monarchists"
+  - match: 'restext://Faction_UnifiedMonarchists'
+    nodes:
+    # ../.source/ATimeofWar_Eng_v8.cs:2460
+    - type: 'assign'
+      var: 'separatistBonusSide'
+      expr: '"lose"'

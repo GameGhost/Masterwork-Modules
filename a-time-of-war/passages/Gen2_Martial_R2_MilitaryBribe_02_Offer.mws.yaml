@@ -1,0 +1,70 @@
+﻿# ../.source/ATimeofWar_Eng_v8.cs:27061
+---
+format: 'mws/0.6'
+passage_id: 'Gen2_Martial_R2_MilitaryBribe_02_Offer'
+# ../en-US.restext:1921 | "BRIBE"
+title: 'restext://Gen2_Martial_R2_MilitaryBribe_02_Offer_Title'
+layout: 'narration'
+nodes:
+# ../.source/ATimeofWar_Eng_v8.cs:27071
+- type: 'text'
+  # ../en-US.restext:1922 | "**The Region Needs Convin..."
+  value: 'restext://Gen2_Martial_R2_MilitaryBribe_02_Offer_Heading'
+# ../.source/ATimeofWar_Eng_v8.cs:27073
+- type: 'break'
+# ../.source/ATimeofWar_Eng_v8.cs:27074
+- type: 'text'
+  # ../en-US.restext:1923 | "All players take their mo..."
+  value: 'restext://Gen2_Martial_R2_MilitaryBribe_02_Offer_Directive_01'
+# ../.source/ATimeofWar_Eng_v8.cs:27076
+- type: 'break'
+  style: 'paragraph'
+# ../.source/ATimeofWar_Eng_v8.cs:27078
+- type: 'text'
+  # ../en-US.restext:1924 | "Once all players are read..."
+  value: 'restext://Gen2_Martial_R2_MilitaryBribe_02_Offer_Directive_02'
+# ../.source/ATimeofWar_Eng_v8.cs:27085
+- type: 'switch'
+  on: 'playerCount'
+  cases:
+  - match: 2
+    nodes:
+    # ../.source/ATimeofWar_Eng_v8.cs:27087
+    - type: 'assign'
+      var: 'militaryBribeCost'
+      expr: 'rand_between(0, 2, "MartialSepEventa_0") + 1'
+  - match: 3
+    nodes:
+    # ../.source/ATimeofWar_Eng_v8.cs:27091
+    - type: 'assign'
+      var: 'militaryBribeCost'
+      expr: 'rand_between(0, 4, "MartialSepEventa_1") + 2'
+  - match: 4
+    nodes:
+    # ../.source/ATimeofWar_Eng_v8.cs:27095
+    - type: 'assign'
+      var: 'militaryBribeCost'
+      expr: 'rand_between(1, 4, "MartialSepEventa_2") + 2'
+# ../.source/ATimeofWar_Eng_v8.cs:27079
+- type: 'break'
+  style: 'paragraph'
+# ../.source/ATimeofWar_Eng_v8.cs:27081
+- type: 'text'
+  # ../en-US.restext:1925 | "The Military requires **$..."
+  value: 'restext://Gen2_Martial_R2_MilitaryBribe_02_Offer_Directive_03'
+# ../.source/ATimeofWar_Eng_v8.cs:27120
+- type: 'break'
+  style: 'paragraph'
+# ../.source/ATimeofWar_Eng_v8.cs:27124
+- type: 'text'
+  # ../en-US.restext:1926 | "_If successful,_ **all** ..."
+  value: 'restext://Gen2_Martial_R2_MilitaryBribe_02_Offer_Directive_04'
+# ../.source/ATimeofWar_Eng_v8.cs:27133
+- type: 'break'
+  style: 'paragraph'
+# ../.source/ATimeofWar_Eng_v8.cs:27135
+- type: 'link'
+  # ../en-US.restext:1927 | "Click here to start the b..."
+  label: 'restext://Gen2_Martial_R2_MilitaryBribe_02_Offer_Click'
+  target: 'Gen2_Martial_R2_MilitaryBribe_03_Total' # ./Gen2_Martial_R2_MilitaryBribe_03_Total.mws.yaml
+  snapshot: true

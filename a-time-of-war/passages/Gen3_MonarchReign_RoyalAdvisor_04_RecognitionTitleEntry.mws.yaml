@@ -1,0 +1,100 @@
+﻿# ../.source/ATimeofWar_Eng_v8.cs:28775
+---
+format: 'mws/0.6'
+passage_id: 'Gen3_MonarchReign_RoyalAdvisor_04_RecognitionTitleEntry'
+tags:
+- 'revised'
+layout: 'narration'
+nodes:
+# ../.source/ATimeofWar_Eng_v8.cs:28778
+- type: 'conditional'
+  if: '!regalTitle_submitted'
+  then:
+  - type: 'popup'
+    layout: 'prompt'
+    content:
+    - type: 'text'
+      # ../en-US.restext:2056 | "Please enter your brand n..."
+      value: 'restext://Gen3_MonarchReign_RoyalAdvisor_04_RecognitionTitleEntry_Prompt'
+    - type: 'input'
+      label: ''
+      var: 'regalTitle'
+    # ../en-US.restext:284 | "Continue"
+    okay: 'restext://UIButton_Continue'
+    onclose:
+    - type: 'assign'
+      var: 'regalTitle_submitted'
+      expr: 'true'
+    snapshot: true
+    target: 'Gen3_MonarchReign_RoyalAdvisor_04_RecognitionTitleEntry' # ./Gen3_MonarchReign_RoyalAdvisor_04_RecognitionTitleEntry.mws.yaml
+# ../.source/ATimeofWar_Eng_v8.cs:28794
+- type: 'conditional'
+  if: 'reigningPlayerName == playerNameA'
+  then:
+  # ../.source/ATimeofWar_Eng_v8.cs:28796
+  - type: 'conditional'
+    if: 'regalTitle != 0 && regalTitle != ""'
+    then:
+    # ../.source/ATimeofWar_Eng_v8.cs:28797
+    - type: 'assign'
+      var: 'playerNameA'
+      # ../en-US.restext:2057 | "{regalTitle} {playerNameA}"
+      expr: '"restext://PlayerName_WithRegalTitle_A"'
+  # ../.source/ATimeofWar_Eng_v8.cs:28798
+  - type: 'assign'
+    var: 'reigningPlayerName'
+    expr: 'playerNameA'
+# ../.source/ATimeofWar_Eng_v8.cs:28801
+- type: 'conditional'
+  if: 'reigningPlayerName == playerNameB'
+  then:
+  # ../.source/ATimeofWar_Eng_v8.cs:28803
+  - type: 'conditional'
+    if: 'regalTitle != 0 && regalTitle != ""'
+    then:
+    # ../.source/ATimeofWar_Eng_v8.cs:28804
+    - type: 'assign'
+      var: 'playerNameB'
+      # ../en-US.restext:2058 | "{regalTitle} {playerNameB}"
+      expr: '"restext://PlayerName_WithRegalTitle_B"'
+  # ../.source/ATimeofWar_Eng_v8.cs:28805
+  - type: 'assign'
+    var: 'reigningPlayerName'
+    expr: 'playerNameB'
+# ../.source/ATimeofWar_Eng_v8.cs:28808
+- type: 'conditional'
+  if: 'reigningPlayerName == playerNameC'
+  then:
+  # ../.source/ATimeofWar_Eng_v8.cs:28810
+  - type: 'conditional'
+    if: 'regalTitle != 0 && regalTitle != ""'
+    then:
+    # ../.source/ATimeofWar_Eng_v8.cs:28811
+    - type: 'assign'
+      var: 'playerNameC'
+      # ../en-US.restext:2059 | "{regalTitle} {playerNameC}"
+      expr: '"restext://PlayerName_WithRegalTitle_C"'
+  # ../.source/ATimeofWar_Eng_v8.cs:28812
+  - type: 'assign'
+    var: 'reigningPlayerName'
+    expr: 'playerNameC'
+# ../.source/ATimeofWar_Eng_v8.cs:28815
+- type: 'conditional'
+  if: 'reigningPlayerName == playerNameD'
+  then:
+  # ../.source/ATimeofWar_Eng_v8.cs:28817
+  - type: 'conditional'
+    if: 'regalTitle != 0 && regalTitle != ""'
+    then:
+    # ../.source/ATimeofWar_Eng_v8.cs:28818
+    - type: 'assign'
+      var: 'playerNameD'
+      # ../en-US.restext:2060 | "{regalTitle} {playerNameD}"
+      expr: '"restext://PlayerName_WithRegalTitle_D"'
+  # ../.source/ATimeofWar_Eng_v8.cs:28819
+  - type: 'assign'
+    var: 'reigningPlayerName'
+    expr: 'playerNameD'
+# ../.source/ATimeofWar_Eng_v8.cs:28830
+- type: 'goto'
+  target: 'Gen3_MonarchReign_RoyalAdvisor_05_RecognitionTitle' # ./Gen3_MonarchReign_RoyalAdvisor_05_RecognitionTitle.mws.yaml

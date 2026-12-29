@@ -1,0 +1,80 @@
+﻿# ../.source/ATimeofWar_Eng_v8.cs:9762
+---
+format: 'mws/0.6'
+passage_id: 'Gen3_Peace_Battle_01_Fight'
+# ../en-US.restext:734 | "Glory and Recognition"
+title: 'restext://Gen3_Peace_Battle_01_Fight_Title'
+layout: 'narration'
+nodes:
+# ../.source/ATimeofWar_Eng_v8.cs:9769
+- type: 'conditional'
+  conditions:
+  - if: 'playerCount > 3'
+    then:
+    - type: 'let'
+      var: '_rnd_battlePlayerName'
+      expr: '[playerNameA, playerNameB, playerNameC, playerNameD].shuffled("BattleTime_1")[0]'
+  - if: 'playerCount > 2'
+    then:
+    - type: 'let'
+      var: '_rnd_battlePlayerName'
+      expr: '[playerNameA, playerNameB, playerNameC].shuffled("BattleTime_2")[0]'
+  else:
+  - type: 'let'
+    var: '_rnd_battlePlayerName'
+    expr: '[playerNameA, playerNameB].shuffled("BattleTime_3")[0]'
+# ../.source/ATimeofWar_Eng_v8.cs:9772
+- type: 'let'
+  var: '_rnd_battleBoast'
+  # ../en-US.restext:735 | Gen3_Peace_Battle_01_Fight_BattleBoast_1 | "I alone deserved recognit..."
+  # ../en-US.restext:736 | Gen3_Peace_Battle_01_Fight_BattleBoast_2 | "The fate of the world res..."
+  # ../en-US.restext:737 | Gen3_Peace_Battle_01_Fight_BattleBoast_3 | "Fame meant little to me i..."
+  expr: '["restext://Gen3_Peace_Battle_01_Fight_BattleBoast_1", "restext://Gen3_Peace_Battle_01_Fight_BattleBoast_2", "restext://Gen3_Peace_Battle_01_Fight_BattleBoast_3"].shuffled("BattleTime_4")[0]'
+# ../.source/ATimeofWar_Eng_v8.cs:9772
+- type: 'text'
+  value: '{_rnd_battleBoast}'
+  lets:
+  - '_rnd_battleBoast'
+# ../.source/ATimeofWar_Eng_v8.cs:9773
+- type: 'break'
+  style: 'paragraph'
+# ../.source/ATimeofWar_Eng_v8.cs:9777
+- type: 'text'
+  # ../en-US.restext:177 | "**To Battle**"
+  value: 'restext://Heading_ToBattle'
+# ../.source/ATimeofWar_Eng_v8.cs:9779
+- type: 'break'
+# ../.source/ATimeofWar_Eng_v8.cs:9780
+- type: 'text'
+  # ../en-US.restext:738 | "All players take all thei..."
+  value: 'restext://Gen3_Peace_Battle_01_Fight_Directive_01'
+# ../.source/ATimeofWar_Eng_v8.cs:9784
+- type: 'break'
+  style: 'paragraph'
+# ../.source/ATimeofWar_Eng_v8.cs:9786
+- type: 'text'
+  # ../en-US.restext:739 | "The player(s) who reveale..."
+  value: 'restext://Gen3_Peace_Battle_01_Fight_Directive_02'
+# ../.source/ATimeofWar_Eng_v8.cs:9796
+- type: 'break'
+  style: 'paragraph'
+# ../.source/ATimeofWar_Eng_v8.cs:9798
+- type: 'text'
+  # ../en-US.restext:98 | "This process is then repe..."
+  value: 'restext://Directive_RepeatOccultCubeNextSquare'
+# ../.source/ATimeofWar_Eng_v8.cs:9800
+- type: 'break'
+  style: 'paragraph'
+# ../.source/ATimeofWar_Eng_v8.cs:9804
+- type: 'text'
+  # ../en-US.restext:102 | "_You must reveal at least..."
+  value: 'restext://Directive_RevealAtLeast1TokenForPoints'
+# ../.source/ATimeofWar_Eng_v8.cs:9807
+- type: 'break'
+  style: 'paragraph'
+# ../.source/ATimeofWar_Eng_v8.cs:9809
+- type: 'link'
+  # ../en-US.restext:740 | "Click to begin the battle..."
+  label: 'restext://Gen3_Peace_Battle_01_Fight_Click'
+  target: 'Gen3_Peace_Battle_02_Complete' # ./Gen3_Peace_Battle_02_Complete.mws.yaml
+  snapshot: true
