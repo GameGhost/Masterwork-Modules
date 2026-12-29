@@ -13,68 +13,73 @@ nodes:
 # ../.source/FearoftheUnknown_Eng_v15.cs:33639
 - type: 'break'
   style: 'paragraph'
-# ../.source/FearoftheUnknown_Eng_v15.cs:33644
-- type: 'popup'
-  # ../en-US.restext:53 | "Once you are ready, click..."
-  label: 'restext://Click_RevealSecretConversation'
-  layout: 'reveal'
-  # ../en-US.restext:370 | "Close"
-  cancel: 'restext://UIButton_Close'
-  snapshot: true
-  content:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:33650
-  - type: 'conditional'
-    if: 'creatureKilled == 1'
-    then:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:33652
-    - type: 'text'
-      # ../en-US.restext:2519 | "I was ushered into a larg..."
-      value: 'restext://JunkPalaceMeet_Narrative_Feast'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:33660
-    - type: 'let'
-      var: '_rnd_feastScene'
-      # ../en-US.restext:2520 | JunkPalaceMeet_FeastScene_1 | "The misfit wasteland foll..."
-      # ../en-US.restext:2521 | JunkPalaceMeet_FeastScene_2 | "The table creaked as the ..."
-      expr: '["restext://JunkPalaceMeet_FeastScene_1", "restext://JunkPalaceMeet_FeastScene_2"].shuffled("JunkPalaceMeet_0")[0]'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:33656
-    - type: 'break'
-      style: 'paragraph'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:33658
-    - type: 'text'
-      # ../en-US.restext:2523 | "\"It is good that you din..."
-      value: 'restext://JunkPalaceMeet_Narrative_CreatureKilled'
-      lets:
-      - '_rnd_feastScene'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:33664
-    - type: 'break'
-      style: 'paragraph'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:33668
-    - type: 'text'
-      # ../en-US.restext:2524 | "**The penalty for not rea..."
-      value: 'restext://JunkPalaceMeet_Heading'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:33672
-    - type: 'break'
-      style: 'paragraph'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:33674
-    - type: 'text'
-      value: '{junkPalacePenalty}'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:33675
-    - type: 'break'
-      style: 'paragraph'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:33677
-    - type: 'link'
-      # ../en-US.restext:29 | "Click to continue..."
-      label: 'restext://Click_ToContinue'
-      target: 'JunkPalaceMeet1' # ./00235-JunkPalaceMeet1.mws.yaml
-      snapshot: true
-    else:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:33681
+# ../.source/FearoftheUnknown_Eng_v15.cs:33681
+# The source's reveal link goes straight on in this case. A goto in a popup's content does nothing,
+# so this is a link in place of the popup.
+- type: 'conditional'
+  if: 'creatureKilled != 1 && creatureRequestOutcome == 1'
+  then:
+  # ../.source/FearoftheUnknown_Eng_v15.cs:33644
+  - type: 'link'
+    # ../en-US.restext:53 | "Once you are ready, click..."
+    label: 'restext://Click_RevealSecretConversation'
+    target: 'JunkPalaceMeet1' # ./00235-JunkPalaceMeet1.mws.yaml
+    snapshot: true
+  else:
+  # ../.source/FearoftheUnknown_Eng_v15.cs:33644
+  - type: 'popup'
+    # ../en-US.restext:53 | "Once you are ready, click..."
+    label: 'restext://Click_RevealSecretConversation'
+    layout: 'reveal'
+    # ../en-US.restext:370 | "Close"
+    cancel: 'restext://UIButton_Close'
+    snapshot: true
+    content:
+    # ../.source/FearoftheUnknown_Eng_v15.cs:33650
     - type: 'conditional'
-      if: 'creatureRequestOutcome == 1'
+      if: 'creatureKilled == 1'
       then:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:33683
-      - type: 'goto'
+      # ../.source/FearoftheUnknown_Eng_v15.cs:33652
+      - type: 'text'
+        # ../en-US.restext:2519 | "I was ushered into a larg..."
+        value: 'restext://JunkPalaceMeet_Narrative_Feast'
+      # ../.source/FearoftheUnknown_Eng_v15.cs:33660
+      - type: 'let'
+        var: '_rnd_feastScene'
+        # ../en-US.restext:2520 | JunkPalaceMeet_FeastScene_1 | "The misfit wasteland foll..."
+        # ../en-US.restext:2521 | JunkPalaceMeet_FeastScene_2 | "The table creaked as the ..."
+        expr: '["restext://JunkPalaceMeet_FeastScene_1", "restext://JunkPalaceMeet_FeastScene_2"].shuffled("JunkPalaceMeet_0")[0]'
+      # ../.source/FearoftheUnknown_Eng_v15.cs:33656
+      - type: 'break'
+        style: 'paragraph'
+      # ../.source/FearoftheUnknown_Eng_v15.cs:33658
+      - type: 'text'
+        # ../en-US.restext:2523 | "\"It is good that you din..."
+        value: 'restext://JunkPalaceMeet_Narrative_CreatureKilled'
+        lets:
+        - '_rnd_feastScene'
+      # ../.source/FearoftheUnknown_Eng_v15.cs:33664
+      - type: 'break'
+        style: 'paragraph'
+      # ../.source/FearoftheUnknown_Eng_v15.cs:33668
+      - type: 'text'
+        # ../en-US.restext:2524 | "**The penalty for not rea..."
+        value: 'restext://JunkPalaceMeet_Heading'
+      # ../.source/FearoftheUnknown_Eng_v15.cs:33672
+      - type: 'break'
+        style: 'paragraph'
+      # ../.source/FearoftheUnknown_Eng_v15.cs:33674
+      - type: 'text'
+        value: '{junkPalacePenalty}'
+      # ../.source/FearoftheUnknown_Eng_v15.cs:33675
+      - type: 'break'
+        style: 'paragraph'
+      # ../.source/FearoftheUnknown_Eng_v15.cs:33677
+      - type: 'link'
+        # ../en-US.restext:29 | "Click to continue..."
+        label: 'restext://Click_ToContinue'
         target: 'JunkPalaceMeet1' # ./00235-JunkPalaceMeet1.mws.yaml
+        snapshot: true
       else:
       # ../.source/FearoftheUnknown_Eng_v15.cs:33687
       - type: 'text'

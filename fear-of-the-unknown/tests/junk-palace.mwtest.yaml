@@ -1,0 +1,35 @@
+# The secret conversation at the Junk Palace always leads on to the meeting (#161).
+# creatureKilled is 1 once the creature has been killed. creatureRequestOutcome is 1 when its request
+# wasn't met, and 2 when it was.
+format: 'mwtest/0.1'
+tests:
+- name: 'Creature killed: the conversation opens, then leads to the meeting'
+  start: JunkPalaceMeet
+  vars: { creatureKilled: 1, creatureRequestOutcome: 1 }
+  draws:
+    JunkPalaceMeet_0: ['restext://JunkPalaceMeet_FeastScene_2', 'restext://JunkPalaceMeet_FeastScene_1']
+  steps:
+  - expect:
+      shows: [JunkPalaceMeet_Narrative_Feast, JunkPalaceMeet_FeastScene_2]
+  - follow: Click_ToContinue
+  - expect: { passage: JunkPalaceMeet1 }
+
+- name: 'Request not met, creature alive: no conversation, straight to the meeting'
+  start: JunkPalaceMeet
+  vars: { creatureKilled: 0, creatureRequestOutcome: 1 }
+  steps:
+  - expect:
+      hides: [JunkPalaceMeet_Narrative_Feast]
+  - follow: Click_RevealSecretConversation
+  - expect: { passage: JunkPalaceMeet1 }
+
+- name: 'Any other outcome: the conversation opens, then leads to the meeting'
+  start: JunkPalaceMeet
+  vars: { creatureKilled: 0, creatureRequestOutcome: 2 }
+  draws:
+    JunkPalaceMeet_1: ['restext://JunkPalaceMeet_FeastScene_2', 'restext://JunkPalaceMeet_FeastScene_1']
+  steps:
+  - expect:
+      shows: [JunkPalaceMeet_Narrative_Feast, JunkPalaceMeet_FeastScene_2]
+  - follow: Click_ToContinue
+  - expect: { passage: JunkPalaceMeet1 }
