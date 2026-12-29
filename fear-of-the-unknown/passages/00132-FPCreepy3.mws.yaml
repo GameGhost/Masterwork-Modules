@@ -2,7 +2,7 @@
 ---
 format: 'mws/0.6'
 passage_id: 'FPCreepy3'
-# ../en-US.restext:1314 | "Feared and Misunderstood"
+# ../en-US.restext:1123 | "Feared and Misunderstood"
 title: 'restext://FPCreepy3_Title'
 layout: 'narration'
 nodes:
@@ -19,7 +19,7 @@ nodes:
     target: 'FP1OverBonus' # ./00140-FP1OverBonus.mws.yaml
 # ../.source/FearoftheUnknown_Eng_v15.cs:16049
 - type: 'text'
-  # ../en-US.restext:152 | "**Choose your name and be..."
+  # ../en-US.restext:150 | "**Choose your name and be..."
   value: 'restext://Prompt_ChooseNameBeginDestiny'
 # ../.source/FearoftheUnknown_Eng_v15.cs:16051
 - type: 'break'
@@ -190,43 +190,3 @@ nodes:
   - type: 'break'
 # ../.source/FearoftheUnknown_Eng_v15.cs:16107
 - type: 'break'
-# ../.source/FearoftheUnknown_Eng_v15.cs:16108
-- type: 'conditional'
-  if: 'playerCount > 4'
-  then:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:16110
-  - type: 'switch'
-    on: 'obsessionChosenE'
-    cases:
-    - match: 0
-      nodes:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:16113
-      - type: 'link'
-        label: '{playerNameE}'
-        target: 'FPCreepy3signin' # ./00136-FPCreepy3signin.mws.yaml
-        snapshot: true
-        onclick:
-        # ../.source/FearoftheUnknown_Eng_v15.cs:16192
-        - type: 'assign'
-          var: 'creepyTokenClaimed'
-          expr: '1'
-        # ../.source/FearoftheUnknown_Eng_v15.cs:16193
-        - type: 'assign'
-          var: 'obsessionChosenE'
-          expr: '1'
-        # ../.source/FearoftheUnknown_Eng_v15.cs:16194
-        - type: 'assign'
-          var: 'obsessionNumberE'
-          expr: '4'
-    - match: 1
-      nodes:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:16118
-      - type: 'link'
-        label: '{playerNameE}'
-        target: 'FPNo' # ./00137-FPNo.mws.yaml
-        snapshot: true
-        onclick:
-        # ../.source/FearoftheUnknown_Eng_v15.cs:16201
-        - type: 'assign'
-          var: 'signedInPlayerName'
-          expr: 'playerNameE'

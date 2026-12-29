@@ -2,7 +2,7 @@
 ---
 format: 'mws/0.6'
 passage_id: 'FP10VP'
-# ../en-US.restext:1304 | "Ceaseless Ambition"
+# ../en-US.restext:1113 | "Ceaseless Ambition"
 title: 'restext://FP10VP_Title'
 layout: 'narration'
 nodes:
@@ -19,7 +19,7 @@ nodes:
     target: 'FP1OverBonus' # ./00140-FP1OverBonus.mws.yaml
 # ../.source/FearoftheUnknown_Eng_v15.cs:15513
 - type: 'text'
-  # ../en-US.restext:1305 | "**Choose your player name..."
+  # ../en-US.restext:1114 | "**Choose your player name..."
   value: 'restext://FP10VP_Prompt'
 # ../.source/FearoftheUnknown_Eng_v15.cs:15515
 - type: 'break'
@@ -190,43 +190,3 @@ nodes:
   - type: 'break'
 # ../.source/FearoftheUnknown_Eng_v15.cs:15570
 - type: 'break'
-# ../.source/FearoftheUnknown_Eng_v15.cs:15571
-- type: 'conditional'
-  if: 'playerCount > 4'
-  then:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:15573
-  - type: 'switch'
-    on: 'obsessionChosenE'
-    cases:
-    - match: 0
-      nodes:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:15576
-      - type: 'link'
-        label: '{playerNameE}'
-        target: 'FP10VPsignin' # ./00142-FP10VPsignin.mws.yaml
-        snapshot: true
-        onclick:
-        # ../.source/FearoftheUnknown_Eng_v15.cs:15655
-        - type: 'assign'
-          var: 'tenVPTokenClaimed'
-          expr: '1'
-        # ../.source/FearoftheUnknown_Eng_v15.cs:15656
-        - type: 'assign'
-          var: 'obsessionChosenE'
-          expr: '1'
-        # ../.source/FearoftheUnknown_Eng_v15.cs:15657
-        - type: 'assign'
-          var: 'obsessionNumberE'
-          expr: '1'
-    - match: 1
-      nodes:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:15581
-      - type: 'link'
-        label: '{playerNameE}'
-        target: 'FPNo' # ./00137-FPNo.mws.yaml
-        snapshot: true
-        onclick:
-        # ../.source/FearoftheUnknown_Eng_v15.cs:15664
-        - type: 'assign'
-          var: 'signedInPlayerName'
-          expr: 'playerNameE'

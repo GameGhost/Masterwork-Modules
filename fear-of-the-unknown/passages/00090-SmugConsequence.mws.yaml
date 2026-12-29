@@ -2,7 +2,7 @@
 ---
 format: 'mws/0.6'
 passage_id: 'SmugConsequence'
-# ../en-US.restext:1011 | "Consequences of Smuggling"
+# ../en-US.restext:906 | "Consequences of Smuggling"
 title: 'restext://SmugConsequence_Title'
 layout: 'narration'
 nodes:
@@ -14,7 +14,7 @@ nodes:
 - type: 'text'
   # The source showed {letterWriterName} here, left over from an earlier passage: the player picks their
   # name only further down.
-  # ../en-US.restext:2944 | "**Letter from** _name ill..."
+  # ../en-US.restext:2541 | "**Letter from** _name ill..."
   value: 'restext://SmugConsequence_Heading_Lead'
 # ../.source/FearoftheUnknown_Eng_v15.cs:11844
 - type: 'include_passage'
@@ -22,9 +22,9 @@ nodes:
 # ../.source/FearoftheUnknown_Eng_v15.cs:11849
 - type: 'let'
   var: '_rnd_smugglingConfession'
-  # ../en-US.restext:1012 | SmugConsequence_SmugglingConfession_1 | "This fortified district o..."
-  # ../en-US.restext:1013 | SmugConsequence_SmugglingConfession_2 | "What is this place? It is..."
-  # ../en-US.restext:1014 | SmugConsequence_SmugglingConfession_3 | "I ask you to disregard th..."
+  # ../en-US.restext:907 | SmugConsequence_SmugglingConfession_1 | "This fortified district o..."
+  # ../en-US.restext:908 | SmugConsequence_SmugglingConfession_2 | "What is this place? It is..."
+  # ../en-US.restext:909 | SmugConsequence_SmugglingConfession_3 | "I ask you to disregard th..."
   expr: '["restext://SmugConsequence_SmugglingConfession_1", "restext://SmugConsequence_SmugglingConfession_2", "restext://SmugConsequence_SmugglingConfession_3"].shuffled("SmugConsequence_0")[0]'
 # ../.source/FearoftheUnknown_Eng_v15.cs:11847
 - type: 'break'
@@ -39,7 +39,7 @@ nodes:
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:11854
 - type: 'text'
-  # ../en-US.restext:1015 | "**Please choose your name..."
+  # ../en-US.restext:910 | "**Please choose your name..."
   value: 'restext://SmugConsequence_Prompt'
 # ../.source/FearoftheUnknown_Eng_v15.cs:11856
 - type: 'break'
@@ -54,10 +54,6 @@ nodes:
   - type: 'assign'
     var: 'letterWriterName'
     expr: 'playerNameA'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:11894
-  - type: 'assign'
-    var: 'smugglingConfessionCountA'
-    expr: 'smugglingConfessionCountA + 1'
   # ../.source/FearoftheUnknown_Eng_v15.cs:11895
   - type: 'conditional'
     if: 'SmugConsequence_next == "" || SmugConsequence_next == 0'
@@ -79,10 +75,6 @@ nodes:
   - type: 'assign'
     var: 'letterWriterName'
     expr: 'playerNameB'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:11906
-  - type: 'assign'
-    var: 'smugglingConfessionCountB'
-    expr: 'smugglingConfessionCountB + 1'
   # ../.source/FearoftheUnknown_Eng_v15.cs:11907
   - type: 'conditional'
     if: 'SmugConsequence_next == "" || SmugConsequence_next == 0'
@@ -108,10 +100,6 @@ nodes:
     - type: 'assign'
       var: 'letterWriterName'
       expr: 'playerNameC'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:11919
-    - type: 'assign'
-      var: 'smugglingConfessionCountC'
-      expr: 'smugglingConfessionCountC + 1'
     # ../.source/FearoftheUnknown_Eng_v15.cs:11920
     - type: 'let'
       var: '_rnd_smugglingConfession'
@@ -133,10 +121,6 @@ nodes:
     - type: 'assign'
       var: 'letterWriterName'
       expr: 'playerNameD'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:11927
-    - type: 'assign'
-      var: 'smugglingConfessionCountD'
-      expr: 'smugglingConfessionCountD + 1'
     # ../.source/FearoftheUnknown_Eng_v15.cs:11928
     - type: 'conditional'
       if: 'SmugConsequence_next == "" || SmugConsequence_next == 0'
@@ -148,29 +132,3 @@ nodes:
 # ../.source/FearoftheUnknown_Eng_v15.cs:11878
 - type: 'break'
   style: 'paragraph'
-# ../.source/FearoftheUnknown_Eng_v15.cs:11880
-- type: 'conditional'
-  if: 'playerCount > 4'
-  then:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:11883
-  - type: 'link'
-    label: '{playerNameE}'
-    target: '${SmugConsequence_next}'
-    snapshot: true
-    onclick:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:11939
-    - type: 'assign'
-      var: 'letterWriterName'
-      expr: 'playerNameE'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:11940
-    - type: 'assign'
-      var: 'smugglingConfessionCountE'
-      expr: 'smugglingConfessionCountE + 1'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:11941
-    - type: 'conditional'
-      if: 'SmugConsequence_next == "" || SmugConsequence_next == 0'
-      then:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:11943
-      - type: 'assign'
-        var: 'SmugConsequence_next'
-        expr: '["S4Con1", "S4Con2", "S4Con3"].shuffled("SmugConsequence_5")[0]'
