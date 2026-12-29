@@ -17,6 +17,12 @@ specialize in.
 
 ### Obsessions
 
+Passages: [`Gen1_Mania_FameToken_01_SignIn`](../passages/Gen1_Mania_FameToken_01_SignIn.mws.yaml),
+[`Gen1_Mania_KnowledgeToken_01_SignIn`](../passages/Gen1_Mania_KnowledgeToken_01_SignIn.mws.yaml),
+[`Gen1_Mania_ScienceToken_01_SignIn`](../passages/Gen1_Mania_ScienceToken_01_SignIn.mws.yaml),
+[`Gen1_Mania_RevengeToken_01_SignIn`](../passages/Gen1_Mania_RevengeToken_01_SignIn.mws.yaml),
+[`Gen1_Mania_R3_GenerationEnd_01_ObsessionDraw`](../passages/Gen1_Mania_R3_GenerationEnd_01_ObsessionDraw.mws.yaml)
+
 1. fame [first to reach 10VP]
 2. knowledge [first to reach Level 2 on the Journal Track]
 3. science [first to reach space 3 on the Insanity Track]
@@ -35,6 +41,8 @@ served at the meal was “wretched.” The next day she was served soup with one
 beef, “which on investigation, proved to be slightly spoiled.”
 
 ### JAIL - Haunted by the Ghosts of the Asylum
+
+Passages: [`Gen3_Privatized_R1_Intro_02_AsylumDeteriorated`](../passages/Gen3_Privatized_R1_Intro_02_AsylumDeteriorated.mws.yaml)
 
 Tales of the treatment of the inmates began to filter through the close-knit community. The Asylum became
 overcrowded and the county repurposed the facility into a Jail.
@@ -66,6 +74,11 @@ Round 2 Philosophical Debate Event -
 Original: [`4Notes`](../.source/FearoftheUnknown_Eng_v15.cs#L5946)
 
 ## How the Asylum project opens and divides the town
+
+Passages: [`Gen2_Creature_R1_AsylumOpening_01_Institution`](../passages/Gen2_Creature_R1_AsylumOpening_01_Institution.mws.yaml),
+[`Gen2_Creature_R2_AsylumInvestment_02_Donation`](../passages/Gen2_Creature_R2_AsylumInvestment_02_Donation.mws.yaml),
+[`Gen2_Creature_CountMeeting_01_SignIn`](../passages/Gen2_Creature_CountMeeting_01_SignIn.mws.yaml),
+[`Gen2_Creature_R3_GenerationEnd_03_ContributionTotals`](../passages/Gen2_Creature_R3_GenerationEnd_03_ContributionTotals.mws.yaml)
 
 Components:
 
@@ -125,6 +138,10 @@ Science, For Revenge, For Respect.]
 Original: [`NOTEforthissection`](../.source/FearoftheUnknown_Eng_v15.cs#L14405)
 
 ## The rehabilitation path
+
+Passages: [`Gen3_Liberal_AsylumVisit_01_SignIn`](../passages/Gen3_Liberal_AsylumVisit_01_SignIn.mws.yaml),
+[`Gen3_Liberal_EssentialSalts_02_Choice`](../passages/Gen3_Liberal_EssentialSalts_02_Choice.mws.yaml),
+[`Gen3_Shared_HuntRules`](../passages/Gen3_Shared_HuntRules.mws.yaml)
 
 Need
 

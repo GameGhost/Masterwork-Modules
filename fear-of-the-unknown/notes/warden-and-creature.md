@@ -5,6 +5,12 @@ where the script had code.
 
 ## What the Warden and the Creature want
 
+Passages: [`Gen3_Privatized_JunkPalace_01_SignIn`](../passages/Gen3_Privatized_JunkPalace_01_SignIn.mws.yaml),
+[`Gen3_Privatized_CreepyReward_01_SignIn`](../passages/Gen3_Privatized_CreepyReward_01_SignIn.mws.yaml),
+[`Gen3_Privatized_R1_HostileTakeover_04_NewRules`](../passages/Gen3_Privatized_R1_HostileTakeover_04_NewRules.mws.yaml),
+[`Gen3_Privatized_R2_CreatureIntervenes`](../passages/Gen3_Privatized_R2_CreatureIntervenes.mws.yaml),
+[`Gen3_Privatized_R3_GenerationEnd_02_EnterTheBattledome`](../passages/Gen3_Privatized_R3_GenerationEnd_02_EnterTheBattledome.mws.yaml)
+
 Need
 
 - [If the Asylum was given at least as much money as the Count:] Minor consequence
