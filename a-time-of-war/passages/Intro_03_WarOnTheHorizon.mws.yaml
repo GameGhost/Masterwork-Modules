@@ -6,6 +6,32 @@ passage_id: 'Intro_03_WarOnTheHorizon'
 title: 'restext://Intro_03_WarOnTheHorizon_Title'
 layout: 'narration'
 nodes:
+# ../.source/ATimeofWar_Eng_v8.cs:1319
+- type: 'assign'
+  var: 'winningFaction'
+  expr: '["separatists", "unifiedMonarchists"].shuffled("Intro_03_WarOnTheHorizon_WinningFaction")[0]'
+# ../.source/ATimeofWar_Eng_v8.cs:1322
+- type: 'assign'
+  var: 'winningFactionCrest'
+  expr: 'winningFaction == "separatists" ? "sickle" : "shield"'
+# ../.source/ATimeofWar_Eng_v8.cs:1323
+- type: 'assign'
+  var: 'losingFaction'
+  expr: 'winningFaction == "separatists" ? "unifiedMonarchists" : "separatists"'
+# ../.source/ATimeofWar_Eng_v8.cs:1324
+- type: 'assign'
+  var: 'losingFactionCrest'
+  expr: 'winningFaction == "separatists" ? "shield" : "sickle"'
+# Drawn here, with the faction it depends on: a rumor may give it away in the Town Hall before
+# Gen2_Martial_R2_Quartering_01_Request uses it.
+# ../.source/ATimeofWar_Eng_v8.cs:1333
+- type: 'conditional'
+  if: 'winningFaction == "separatists"'
+  then:
+  # ../.source/ATimeofWar_Eng_v8.cs:1335
+  - type: 'assign'
+    var: 'quarteringEnforced'
+    expr: '[true, false].shuffled("Intro_03_WarOnTheHorizon_QuarteringEnforced")[0]'
 - type: 'let'
   var: 'winningFactionText'
   # ../en-US.restext:273 | Faction_UnifiedMonarchists | "Unified Monarchists"

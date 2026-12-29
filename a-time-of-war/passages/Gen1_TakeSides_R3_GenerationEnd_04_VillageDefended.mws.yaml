@@ -33,23 +33,19 @@ nodes:
   - 'winningFactionText'
 # ../.source/ATimeofWar_Eng_v8.cs:2683
 - type: 'conditional'
-  conditions:
-  - if: '!barracksBuilt'
-    then:
-    # ../.source/ATimeofWar_Eng_v8.cs:2685
-    - type: 'text'
-      # ../en-US.restext:384 | "Against my wishes, the Ba..."
-      value: 'restext://Gen1_TakeSides_R3_GenerationEnd_04_VillageDefended_Narrative_02'
-      lets:
-      - 'winningFactionText'
-  - if: 'barracksBuilt'
-    then:
-    # ../.source/ATimeofWar_Eng_v8.cs:2693
-    - type: 'text'
-      # ../en-US.restext:385 | "True to our instructions,..."
-      value: 'restext://Gen1_TakeSides_R3_GenerationEnd_04_VillageDefended_Narrative_03'
-      lets:
-      - 'winningFactionText'
+  if: '!barracksBuilt'
+  then:
+  # ../.source/ATimeofWar_Eng_v8.cs:2685
+  - type: 'text'
+    value: 'restext://Gen1_TakeSides_R3_GenerationEnd_04_VillageDefended_Narrative_02'
+    lets:
+    - 'winningFactionText'
+  else:
+  # ../.source/ATimeofWar_Eng_v8.cs:2693
+  - type: 'text'
+    value: 'restext://Gen1_TakeSides_R3_GenerationEnd_04_VillageDefended_Narrative_03'
+    lets:
+    - 'winningFactionText'
 # ../.source/ATimeofWar_Eng_v8.cs:2705
 - type: 'break'
   style: 'paragraph'
@@ -60,20 +56,8 @@ nodes:
 # ../.source/ATimeofWar_Eng_v8.cs:2708
 - type: 'break'
   style: 'paragraph'
-# ../.source/ATimeofWar_Eng_v8.cs:2710
-- type: 'conditional'
-  if: 'winningFaction == "separatists"'
-  then:
-  # ../.source/ATimeofWar_Eng_v8.cs:2712
-  - type: 'link'
-    # ../en-US.restext:26 | "Click to continue..."
-    label: 'restext://Click_ToContinue'
-    target: 'Gen2_Martial_R1_Intro_01_Separatists' # ./Gen2_Martial_R1_Intro_01_Separatists.mws.yaml
-    snapshot: true
-  else:
-  # ../.source/ATimeofWar_Eng_v8.cs:2716
-  - type: 'link'
-    # ../en-US.restext:26 | "Click to continue..."
-    label: 'restext://Click_ToContinue'
-    target: 'Gen2_Martial_R1_Intro_01_Monarchists' # ./Gen2_Martial_R1_Intro_01_Monarchists.mws.yaml
-    snapshot: true
+# ../.source/ATimeofWar_Eng_v8.cs:2712
+- type: 'link'
+  label: 'restext://Click_ToContinue'
+  target: '${winningFaction == "separatists" ? "Gen2_Martial_R1_Intro_01_Separatists" : "Gen2_Martial_R1_Intro_01_Monarchists"}' # ./Gen2_Martial_R1_Intro_01_Separatists.mws.yaml, ./Gen2_Martial_R1_Intro_01_Monarchists.mws.yaml
+  snapshot: true

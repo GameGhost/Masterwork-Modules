@@ -51,46 +51,6 @@ nodes:
       value: 'restext://Gen1_TakeSides_TownHall_02_Guard_Narrative_03'
       lets:
       - 'winningFactionCrestText'
-    # ../.source/ATimeofWar_Eng_v8.cs:2003
-    - type: 'break'
-      style: 'paragraph'
-    # ../.source/ATimeofWar_Eng_v8.cs:2007
-    - type: 'popup'
-      layout: 'setup'
-      # ../en-US.restext:25 | "Click here to continue..."
-      label: 'restext://Click_HereToContinue'
-      target: '${Gen1_TakeSides_TownHall_02_Guard_next}'
-      # ../en-US.restext:277 | "Close"
-      okay: 'restext://UIButton_Close'
-      snapshot: true
-      header:
-      - type: 'conditional'
-        if: 'winningFactionCrest == "sickle"'
-        then:
-        - type: 'image'
-          asset: 'image://setup/S3_SickleToken'
-          style: 'setup-image'
-        else:
-        - type: 'image'
-          asset: 'image://setup/S3_ShieldToken'
-          style: 'setup-image'
-      content:
-      # ../.source/ATimeofWar_Eng_v8.cs:1918
-      - type: 'conditional'
-        if: 'Gen1_TakeSides_TownHall_02_Guard_next == ""'
-        then:
-        # ../.source/ATimeofWar_Eng_v8.cs:1920
-        - type: 'assign'
-          var: 'Gen1_TakeSides_TownHall_02_Guard_next'
-          expr: '["Gen1_TakeSides_TownHall_04_IngredientReward", "Gen1_TakeSides_TownHall_04_KnowledgeReward", "Gen1_TakeSides_TownHall_04_PublicSpeakingReward"].shuffled("Gen1_TakeSides_TownHall_02_Guard_Next")[0]'
-      # ../.source/ATimeofWar_Eng_v8.cs:1929
-      - type: 'break'
-      # ../.source/ATimeofWar_Eng_v8.cs:1932
-      - type: 'text'
-        # ../en-US.restext:334 | "**Gain the {winningFactio..."
-        value: 'restext://Gen1_TakeSides_TownHall_02_Guard_Directive'
-        lets:
-        - 'winningFactionCrestText'
     else:
     # ../.source/ATimeofWar_Eng_v8.cs:2011
     - type: 'text'
@@ -114,36 +74,35 @@ nodes:
       value: 'restext://Gen1_TakeSides_TownHall_02_Guard_Narrative_06'
       lets:
       - 'winningFactionCrestText'
-    # ../.source/ATimeofWar_Eng_v8.cs:2035
-    - type: 'break'
-      style: 'paragraph'
-    # ../.source/ATimeofWar_Eng_v8.cs:2039
-    - type: 'popup'
-      layout: 'setup'
-      # ../en-US.restext:25 | "Click here to continue..."
-      label: 'restext://Click_HereToContinue'
-      target: '${["Gen1_TakeSides_TownHall_04_IngredientReward", "Gen1_TakeSides_TownHall_04_KnowledgeReward", "Gen1_TakeSides_TownHall_04_PublicSpeakingReward"].shuffled("Gen1_TakeSides_TownHall_02_Guard_RewardMartial")[0]}' # ./Gen1_TakeSides_TownHall_04_IngredientReward.mws.yaml, ./Gen1_TakeSides_TownHall_04_KnowledgeReward.mws.yaml, ./Gen1_TakeSides_TownHall_04_PublicSpeakingReward.mws.yaml
-      # ../en-US.restext:277 | "Close"
-      okay: 'restext://UIButton_Close'
-      snapshot: true
-      header:
-      - type: 'conditional'
-        if: 'winningFactionCrest == "sickle"'
-        then:
-        - type: 'image'
-          asset: 'image://setup/S3_SickleToken'
-          style: 'setup-image'
-        else:
-        - type: 'image'
-          asset: 'image://setup/S3_ShieldToken'
-          style: 'setup-image'
-      content:
-      # ../.source/ATimeofWar_Eng_v8.cs:1971
-      - type: 'text'
-        # ../en-US.restext:334 | "**Gain the {winningFactio..."
-        value: 'restext://Gen1_TakeSides_TownHall_02_Guard_Directive'
-        lets:
-        - 'winningFactionCrestText'
+  # ../.source/ATimeofWar_Eng_v8.cs:2035
+  - type: 'break'
+    style: 'paragraph'
+  # ../.source/ATimeofWar_Eng_v8.cs:2039
+  - type: 'popup'
+    layout: 'setup'
+    label: 'restext://Click_ToContinue'
+    target: '${["Gen1_TakeSides_TownHall_04_IngredientReward", "Gen1_TakeSides_TownHall_04_KnowledgeReward", "Gen1_TakeSides_TownHall_04_PublicSpeakingReward"].shuffled("Gen1_TakeSides_TownHall_02_Guard_Next")[0]}' # ./Gen1_TakeSides_TownHall_04_IngredientReward.mws.yaml, ./Gen1_TakeSides_TownHall_04_KnowledgeReward.mws.yaml, ./Gen1_TakeSides_TownHall_04_PublicSpeakingReward.mws.yaml
+    # ../en-US.restext:277 | "Close"
+    okay: 'restext://UIButton_Close'
+    snapshot: true
+    header:
+    - type: 'conditional'
+      if: 'winningFactionCrest == "sickle"'
+      then:
+      - type: 'image'
+        asset: 'image://setup/S3_SickleToken'
+        style: 'setup-image'
+      else:
+      - type: 'image'
+        asset: 'image://setup/S3_ShieldToken'
+        style: 'setup-image'
+    content:
+    # ../.source/ATimeofWar_Eng_v8.cs:1932
+    - type: 'text'
+      # ../en-US.restext:334 | "**Gain the {winningFactio..."
+      value: 'restext://Gen1_TakeSides_TownHall_02_Guard_Directive'
+      lets:
+      - 'winningFactionCrestText'
 # ../.source/ATimeofWar_Eng_v8.cs:1905
 - type: 'assign'
   var: 'guardVisited'

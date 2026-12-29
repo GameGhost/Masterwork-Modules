@@ -40,20 +40,11 @@ nodes:
   style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:15848
 - type: 'link'
-  # ../en-US.restext:25 | "Click here to continue..."
-  label: 'restext://Click_HereToContinue'
-  target: '${Gen1_TakeSides_TownHall_03_InvestmentConfirmed_next}'
+  label: 'restext://Click_ToContinue'
+  target: '${["Gen1_TakeSides_TownHall_04_IngredientReward", "Gen1_TakeSides_TownHall_04_KnowledgeReward", "Gen1_TakeSides_TownHall_04_PublicSpeakingReward"].shuffled("Gen1_TakeSides_TownHall_03_InvestmentConfirmed_Next")[0]}' # ./Gen1_TakeSides_TownHall_04_IngredientReward.mws.yaml, ./Gen1_TakeSides_TownHall_04_KnowledgeReward.mws.yaml, ./Gen1_TakeSides_TownHall_04_PublicSpeakingReward.mws.yaml
   snapshot: true
   onclick:
   # ../.source/ATimeofWar_Eng_v8.cs:15854
   - type: 'assign'
     var: 'mayorsAssistantVisited'
     expr: 'true'
-  # ../.source/ATimeofWar_Eng_v8.cs:15855
-  - type: 'conditional'
-    if: 'Gen1_TakeSides_TownHall_03_InvestmentConfirmed_next == ""'
-    then:
-    # ../.source/ATimeofWar_Eng_v8.cs:15857
-    - type: 'assign'
-      var: 'Gen1_TakeSides_TownHall_03_InvestmentConfirmed_next'
-      expr: '["Gen1_TakeSides_TownHall_04_IngredientReward", "Gen1_TakeSides_TownHall_04_KnowledgeReward", "Gen1_TakeSides_TownHall_04_PublicSpeakingReward"].shuffled("Gen1_TakeSides_TownHall_03_InvestmentConfirmed_Next")[0]'

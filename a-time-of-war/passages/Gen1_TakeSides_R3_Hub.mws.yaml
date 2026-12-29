@@ -24,6 +24,10 @@ nodes:
   - type: 'conditional'
     if: 'barracksBuilt'
     then:
+    # ../.source/ATimeofWar_Eng_v8.cs:1338
+    - type: 'assign'
+      var: 'barracksMood'
+      expr: '["mean", "nice"].shuffled("Gen1_TakeSides_R3_Hub_BarracksMood")[0]'
     # ../.source/ATimeofWar_Eng_v8.cs:2071
     - type: 'popup'
       layout: 'setup'
@@ -79,9 +83,6 @@ nodes:
       - type: 'text'
         # ../en-US.restext:345 | "Before the end of the Gen..."
         value: 'restext://Gen1_TakeSides_R3_Hub_Directive_04'
-    # ../.source/ATimeofWar_Eng_v8.cs:2119
-    - type: 'break'
-      style: 'paragraph'
     else:
     # ../.source/ATimeofWar_Eng_v8.cs:2127
     - type: 'section'
@@ -159,37 +160,9 @@ nodes:
   - type: 'link'
     # ../en-US.restext:349 | "Click here at the End of ..."
     label: 'restext://Gen1_TakeSides_R3_Hub_Click'
-    target: '${pass}'
+    target: '${barracksBuilt ? "Gen1_TakeSides_R3_GenerationEnd_01_BarracksPenalty" : competitiveBonus != "" ? "Gen1_TakeSides_R3_GenerationEnd_02_InvestmentBonus" : generationTwoPath == "timeTravel" ? "Gen1_TakeSides_R3_GenerationEnd_03_KeepExperiments" : "Gen1_TakeSides_R3_GenerationEnd_04_VillageDefended"}' # ./Gen1_TakeSides_R3_GenerationEnd_01_BarracksPenalty.mws.yaml, ./Gen1_TakeSides_R3_GenerationEnd_02_InvestmentBonus.mws.yaml, ./Gen1_TakeSides_R3_GenerationEnd_03_KeepExperiments.mws.yaml, ./Gen1_TakeSides_R3_GenerationEnd_04_VillageDefended.mws.yaml
     snapshot: true
     onclick:
-    # ../.source/ATimeofWar_Eng_v8.cs:2245
-    - type: 'let'
-      var: 'pass'
-      expr: '!barracksBuilt ? (competitiveBonus == "" ? (generationTwoPath == "timeTravel" ? ("Gen1_TakeSides_R3_GenerationEnd_03_KeepExperiments") : ("Gen1_TakeSides_R3_GenerationEnd_04_VillageDefended")) : ("Gen1_TakeSides_R3_GenerationEnd_02_InvestmentBonus")) : ("Gen1_TakeSides_R3_GenerationEnd_01_BarracksPenalty")'
-    # ../.source/ATimeofWar_Eng_v8.cs:2246
-    - type: 'conditional'
-      if: 'pass == "Gen1_TakeSides_R3_GenerationEnd_03_KeepExperiments"'
-      then:
-      # ../.source/ATimeofWar_Eng_v8.cs:2248
-      # Town-name secrets ignore case and spaces; the source matched the exact word.
-      - type: 'let'
-        var: 'townKey'
-        expr: 'townName.toLower().replace(" ", "")'
-      - type: 'switch'
-        on: 'townKey'
-        cases:
-        - match: 'paradox'
-          nodes:
-          # ../.source/ATimeofWar_Eng_v8.cs:2250
-          - type: 'assign'
-            var: 'generationTwoPath'
-            expr: '"timeTravel"'
-        - match: 'destruction'
-          nodes:
-          # ../.source/ATimeofWar_Eng_v8.cs:2254
-          - type: 'assign'
-            var: 'generationTwoPath'
-            expr: '"martialLaw"'
     # ../.source/ATimeofWar_Eng_v8.cs:2257
     - type: 'assign'
       var: '_ProgressRound'

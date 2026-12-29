@@ -6,62 +6,15 @@ passage_id: 'Gen1_TakeSides_R3_GenerationEnd_01_BarracksPenalty'
 title: 'restext://Gen1_TakeSides_R3_GenerationEnd_01_BarracksPenalty_Title'
 layout: 'narration'
 nodes:
-# ../.source/ATimeofWar_Eng_v8.cs:20059
-- type: 'conditional'
-  if: 'barracksBuilt'
-  then:
-  # ../.source/ATimeofWar_Eng_v8.cs:20067
-  - type: 'text'
-    # ../en-US.restext:1351 | "If any player's Caretaker..."
-    value: 'restext://Gen1_TakeSides_R3_GenerationEnd_01_BarracksPenalty_Directive'
-  # ../.source/ATimeofWar_Eng_v8.cs:20074
-  - type: 'break'
-    style: 'paragraph'
-  # ../.source/ATimeofWar_Eng_v8.cs:20076
-  - type: 'conditional'
-    if: 'competitiveBonus == ""'
-    then:
-    # ../.source/ATimeofWar_Eng_v8.cs:20078
-    # Town-name secrets ignore case and spaces; the source matched the exact word.
-    - type: 'let'
-      var: 'townKey'
-      expr: 'townName.toLower().replace(" ", "")'
-    - type: 'switch'
-      on: 'townKey'
-      cases:
-      - match: 'paradox'
-        nodes:
-        # ../.source/ATimeofWar_Eng_v8.cs:20080
-        - type: 'assign'
-          var: 'generationTwoPath'
-          expr: '"timeTravel"'
-      - match: 'destruction'
-        nodes:
-        # ../.source/ATimeofWar_Eng_v8.cs:20084
-        - type: 'assign'
-          var: 'generationTwoPath'
-          expr: '"martialLaw"'
-    # ../.source/ATimeofWar_Eng_v8.cs:20086
-    - type: 'conditional'
-      if: 'generationTwoPath == "timeTravel"'
-      then:
-      # ../.source/ATimeofWar_Eng_v8.cs:20087
-      - type: 'link'
-        # ../en-US.restext:26 | "Click to continue..."
-        label: 'restext://Click_ToContinue'
-        target: 'Gen1_TakeSides_R3_GenerationEnd_03_KeepExperiments' # ./Gen1_TakeSides_R3_GenerationEnd_03_KeepExperiments.mws.yaml
-        snapshot: true
-      else:
-      # ../.source/ATimeofWar_Eng_v8.cs:20089
-      - type: 'link'
-        # ../en-US.restext:26 | "Click to continue..."
-        label: 'restext://Click_ToContinue'
-        target: 'Gen1_TakeSides_R3_GenerationEnd_04_VillageDefended' # ./Gen1_TakeSides_R3_GenerationEnd_04_VillageDefended.mws.yaml
-        snapshot: true
-    else:
-    # ../.source/ATimeofWar_Eng_v8.cs:20093
-    - type: 'link'
-      # ../en-US.restext:26 | "Click to continue..."
-      label: 'restext://Click_ToContinue'
-      target: 'Gen1_TakeSides_R3_GenerationEnd_02_InvestmentBonus' # ./Gen1_TakeSides_R3_GenerationEnd_02_InvestmentBonus.mws.yaml
-      snapshot: true
+# Only reached when the Barracks was built.
+# ../.source/ATimeofWar_Eng_v8.cs:20067
+- type: 'text'
+  value: 'restext://Gen1_TakeSides_R3_GenerationEnd_01_BarracksPenalty_Directive'
+# ../.source/ATimeofWar_Eng_v8.cs:20074
+- type: 'break'
+  style: 'paragraph'
+# ../.source/ATimeofWar_Eng_v8.cs:20087
+- type: 'link'
+  label: 'restext://Click_ToContinue'
+  target: '${competitiveBonus != "" ? "Gen1_TakeSides_R3_GenerationEnd_02_InvestmentBonus" : generationTwoPath == "timeTravel" ? "Gen1_TakeSides_R3_GenerationEnd_03_KeepExperiments" : "Gen1_TakeSides_R3_GenerationEnd_04_VillageDefended"}' # ./Gen1_TakeSides_R3_GenerationEnd_02_InvestmentBonus.mws.yaml, ./Gen1_TakeSides_R3_GenerationEnd_03_KeepExperiments.mws.yaml, ./Gen1_TakeSides_R3_GenerationEnd_04_VillageDefended.mws.yaml
+  snapshot: true

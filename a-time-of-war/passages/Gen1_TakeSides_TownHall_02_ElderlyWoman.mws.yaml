@@ -43,19 +43,14 @@ nodes:
     style: 'paragraph'
   # ../.source/ATimeofWar_Eng_v8.cs:2394
   - type: 'conditional'
-    if: 'generationTwoPath == "martialLaw"'
+    if: 'generationTwoPath == "martialLaw" && quarteringEnforced'
     then:
-    # ../.source/ATimeofWar_Eng_v8.cs:2396
-    - type: 'conditional'
-      if: 'quarteringEnforced'
-      then:
-      # ../.source/ATimeofWar_Eng_v8.cs:2398
-      - type: 'text'
-        # ../en-US.restext:361 | "She continued, \"And if t..."
-        value: 'restext://Gen1_TakeSides_TownHall_02_ElderlyWoman_Narrative_04'
-      # ../.source/ATimeofWar_Eng_v8.cs:2405
-      - type: 'break'
-        style: 'paragraph'
+    # ../.source/ATimeofWar_Eng_v8.cs:2398
+    - type: 'text'
+      value: 'restext://Gen1_TakeSides_TownHall_02_ElderlyWoman_Narrative_04'
+    # ../.source/ATimeofWar_Eng_v8.cs:2405
+    - type: 'break'
+      style: 'paragraph'
   # ../.source/ATimeofWar_Eng_v8.cs:2410
   - type: 'link'
     # ../en-US.restext:31 | "When you have finished re..."
@@ -72,18 +67,6 @@ nodes:
         var: 'Gen1_TakeSides_TownHall_02_ElderlyWoman_next'
         expr: '["Gen1_TakeSides_TownHall_04_IngredientReward", "Gen1_TakeSides_TownHall_04_KnowledgeReward", "Gen1_TakeSides_TownHall_04_PublicSpeakingReward"].shuffled("Gen1_TakeSides_TownHall_02_ElderlyWoman_Next")[0]'
 # ../.source/ATimeofWar_Eng_v8.cs:2364
-- type: 'switch'
-  on: 'winningFaction'
-  cases:
-  - match: 'separatists'
-    nodes:
-    # ../.source/ATimeofWar_Eng_v8.cs:2366
-    - type: 'assign'
-      var: 'monarchistBonusSide'
-      expr: '"lose"'
-  - match: 'unifiedMonarchists'
-    nodes:
-    # ../.source/ATimeofWar_Eng_v8.cs:2370
-    - type: 'assign'
-      var: 'monarchistBonusSide'
-      expr: '"win"'
+- type: 'assign'
+  var: 'monarchistBonusSide'
+  expr: 'winningFaction == "unifiedMonarchists" ? "win" : "lose"'
