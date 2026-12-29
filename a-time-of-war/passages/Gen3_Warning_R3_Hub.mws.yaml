@@ -14,6 +14,8 @@ nodes:
 - type: 'assign'
   var: 'round'
   expr: '15'
+# Not one-time, so no done flag: play only comes back here from a time shift, which moves it to another
+# page of the Village Chronicle.
 # ../.source/ATimeofWar_Eng_v8.cs:7651
 - type: 'popup'
   layout: 'setup'
@@ -81,11 +83,15 @@ nodes:
       title: 'restext://Gen3_MonarchReign_R3_Hub_Heading_Church'
       style: 'hub-card'
       content:
-      - type: 'link'
+      - type: 'popup'
+        layout: 'note'
         # ../en-US.restext:703 | "Click here"
         label: 'restext://Gen3_MonarchReign_R3_Hub_Click_Church'
-        target: 'Gen3_Shared_ChurchRules' # ./Gen3_Shared_ChurchRules.mws.yaml
-        snapshot: true
+        # ../en-US.restext:277 | "Close"
+        okay: 'restext://UIButton_Close'
+        content:
+        - type: 'include_passage'
+          target: 'Gen3_Shared_ChurchRules' # ./Gen3_Shared_ChurchRules.mws.yaml
       - type: 'text'
         # ../en-US.restext:704 | "for an explanation of the..."
         value: 'restext://Gen3_MonarchReign_R3_Hub_Directive_Church_Fragment'
@@ -242,11 +248,15 @@ nodes:
       title: 'restext://Gen3_MonarchReign_R3_Hub_Heading_Church'
       style: 'hub-card'
       content:
-      - type: 'link'
+      - type: 'popup'
+        layout: 'note'
         # ../en-US.restext:703 | "Click here"
         label: 'restext://Gen3_MonarchReign_R3_Hub_Click_Church'
-        target: 'Gen3_Shared_ChurchRules' # ./Gen3_Shared_ChurchRules.mws.yaml
-        snapshot: true
+        # ../en-US.restext:277 | "Close"
+        okay: 'restext://UIButton_Close'
+        content:
+        - type: 'include_passage'
+          target: 'Gen3_Shared_ChurchRules' # ./Gen3_Shared_ChurchRules.mws.yaml
       - type: 'text'
         # ../en-US.restext:704 | "for an explanation of the..."
         value: 'restext://Gen3_MonarchReign_R3_Hub_Directive_Church_Fragment'

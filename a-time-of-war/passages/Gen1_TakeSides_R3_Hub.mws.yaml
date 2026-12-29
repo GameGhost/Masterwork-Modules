@@ -16,30 +16,55 @@ nodes:
   expr: '3'
 # ../.source/ATimeofWar_Eng_v8.cs:2067
 - type: 'conditional'
+  if: '!takeSidesR3SetupDone'
+  then:
+  - type: 'assign'
+    var: 'takeSidesR3SetupDone'
+    expr: 'true'
+  - type: 'conditional'
+    if: 'barracksBuilt'
+    then:
+    # ../.source/ATimeofWar_Eng_v8.cs:2071
+    - type: 'popup'
+      layout: 'setup'
+      # ../en-US.restext:276 | "Accept"
+      okay: 'restext://UIButton_Accept'
+      header:
+      # ../.source/ATimeofWar_Eng_v8.cs:2075
+      - type: 'image'
+        asset: 'image://setup/Caretaker'
+        style: 'setup-image'
+      content:
+      # ../.source/ATimeofWar_Eng_v8.cs:2077
+      - type: 'text'
+        # ../en-US.restext:340 | "Turn to page **2** of the..."
+        value: 'restext://Gen1_TakeSides_R3_Hub_Directive_01'
+      # ../.source/ATimeofWar_Eng_v8.cs:2083
+      - type: 'break'
+        style: 'paragraph'
+      # ../.source/ATimeofWar_Eng_v8.cs:2085
+      - type: 'text'
+        # ../en-US.restext:341 | "Each player takes a Caret..."
+        value: 'restext://Gen1_TakeSides_R3_Hub_Directive_02'
+    else:
+    # ../.source/ATimeofWar_Eng_v8.cs:2156
+    - type: 'popup'
+      layout: 'setup'
+      # ../en-US.restext:276 | "Accept"
+      okay: 'restext://UIButton_Accept'
+      header:
+      # ../.source/ATimeofWar_Eng_v8.cs:2160
+      - type: 'image'
+        asset: 'image://setup/VillageChronicleCover'
+        style: 'setup-image'
+      content:
+      # ../.source/ATimeofWar_Eng_v8.cs:2162
+      - type: 'text'
+        # ../en-US.restext:339 | "Turn to page **3** of the..."
+        value: 'restext://Gen1_TakeSides_R3_Hub_Directive_06'
+- type: 'conditional'
   if: 'barracksBuilt'
   then:
-  # ../.source/ATimeofWar_Eng_v8.cs:2071
-  - type: 'popup'
-    layout: 'setup'
-    # ../en-US.restext:276 | "Accept"
-    okay: 'restext://UIButton_Accept'
-    header:
-    # ../.source/ATimeofWar_Eng_v8.cs:2075
-    - type: 'image'
-      asset: 'image://setup/Caretaker'
-      style: 'setup-image'
-    content:
-    # ../.source/ATimeofWar_Eng_v8.cs:2077
-    - type: 'text'
-      # ../en-US.restext:340 | "Turn to page **2** of the..."
-      value: 'restext://Gen1_TakeSides_R3_Hub_Directive_01'
-    # ../.source/ATimeofWar_Eng_v8.cs:2083
-    - type: 'break'
-      style: 'paragraph'
-    # ../.source/ATimeofWar_Eng_v8.cs:2085
-    - type: 'text'
-      # ../en-US.restext:341 | "Each player takes a Caret..."
-      value: 'restext://Gen1_TakeSides_R3_Hub_Directive_02'
   # ../.source/ATimeofWar_Eng_v8.cs:2098
   - type: 'conditional'
     if: 'barracksMood == "mean"'
@@ -75,22 +100,6 @@ nodes:
       - type: 'text'
         # ../en-US.restext:344 | "If your Caretaker piece r..."
         value: 'restext://Gen1_TakeSides_R3_Hub_Directive_05'
-  else:
-  # ../.source/ATimeofWar_Eng_v8.cs:2156
-  - type: 'popup'
-    layout: 'setup'
-    # ../en-US.restext:276 | "Accept"
-    okay: 'restext://UIButton_Accept'
-    header:
-    # ../.source/ATimeofWar_Eng_v8.cs:2160
-    - type: 'image'
-      asset: 'image://setup/VillageChronicleCover'
-      style: 'setup-image'
-    content:
-    # ../.source/ATimeofWar_Eng_v8.cs:2162
-    - type: 'text'
-      # ../en-US.restext:339 | "Turn to page **3** of the..."
-      value: 'restext://Gen1_TakeSides_R3_Hub_Directive_06'
 # ../.source/ATimeofWar_Eng_v8.cs:2170
 - type: 'break'
   style: 'paragraph'

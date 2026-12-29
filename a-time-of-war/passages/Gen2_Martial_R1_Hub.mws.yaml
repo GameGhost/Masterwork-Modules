@@ -26,8 +26,29 @@ nodes:
   expr: '7'
 # ../.source/ATimeofWar_Eng_v8.cs:3633
 - type: 'conditional'
-  if: '!martialLawSetupShownCount'
+  if: '!martialLawStarted'
   then:
+  # ../.source/ATimeofWar_Eng_v8.cs:3661
+  - type: 'assign'
+    var: 'martialLawStarted'
+    expr: 'true'
+  # ../.source/ATimeofWar_Eng_v8.cs:3662
+  - type: 'conditional'
+    if: 'winningFaction == "unifiedMonarchists"'
+    then:
+    # ../.source/ATimeofWar_Eng_v8.cs:3664
+    - type: 'assign'
+      var: 'suspicionMarkerSpace'
+      expr: 'suspicionMarkerSpace + 1'
+    else:
+    # ../.source/ATimeofWar_Eng_v8.cs:3668
+    - type: 'let'
+      var: '_rnd_suspicionMarkerShift'
+      expr: 'rand_between(0, 1, "Gen2_Martial_R1_Hub_SuspicionMarkerShift")'
+    # ../.source/ATimeofWar_Eng_v8.cs:3668
+    - type: 'assign'
+      var: 'suspicionMarkerSpace'
+      expr: 'suspicionMarkerSpace - _rnd_suspicionMarkerShift'
   # ../.source/ATimeofWar_Eng_v8.cs:3638
   - type: 'popup'
     layout: 'setup'
@@ -49,31 +70,6 @@ nodes:
     - type: 'text'
       # ../en-US.restext:90 | "Place the Suspicion Marke..."
       value: 'restext://Directive_PlaceSuspicionMarker_Lead'
-    # ../.source/ATimeofWar_Eng_v8.cs:3659
-    - type: 'conditional'
-      if: '!martialLawStarted'
-      then:
-      # ../.source/ATimeofWar_Eng_v8.cs:3661
-      - type: 'assign'
-        var: 'martialLawStarted'
-        expr: 'true'
-      # ../.source/ATimeofWar_Eng_v8.cs:3662
-      - type: 'conditional'
-        if: 'winningFaction == "unifiedMonarchists"'
-        then:
-        # ../.source/ATimeofWar_Eng_v8.cs:3664
-        - type: 'assign'
-          var: 'suspicionMarkerSpace'
-          expr: 'suspicionMarkerSpace + 1'
-        else:
-        # ../.source/ATimeofWar_Eng_v8.cs:3668
-        - type: 'let'
-          var: '_rnd_suspicionMarkerShift'
-          expr: 'rand_between(0, 1, "Gen2_Martial_R1_Hub_SuspicionMarkerShift")'
-        # ../.source/ATimeofWar_Eng_v8.cs:3668
-        - type: 'assign'
-          var: 'suspicionMarkerSpace'
-          expr: 'suspicionMarkerSpace - _rnd_suspicionMarkerShift'
     # ../.source/ATimeofWar_Eng_v8.cs:3671
     - type: 'text'
       # ../en-US.restext:105 | "**{suspicionMarkerSpace}*..."

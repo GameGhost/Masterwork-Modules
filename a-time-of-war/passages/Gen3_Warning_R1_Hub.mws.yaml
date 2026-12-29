@@ -16,8 +16,11 @@ nodes:
   expr: '13'
 # ../.source/ATimeofWar_Eng_v8.cs:6796
 - type: 'conditional'
-  if: '!timeTravelGenerationThreeSetupShown'
+  if: '!warningR1SetupDone'
   then:
+  - type: 'assign'
+    var: 'warningR1SetupDone'
+    expr: 'true'
   # ../.source/ATimeofWar_Eng_v8.cs:6800
   - type: 'popup'
     layout: 'setup'

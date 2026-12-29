@@ -1,0 +1,307 @@
+# Passage tests for the end of the Village Meeting: after the last player's turn the announcement shows if a bonus
+# has been chosen, by anyone and at any time. Otherwise play goes straight to round 2.
+# The format is in docs/passage-tests.md in the code repo; run them with `ModulePacker test`.
+format: 'mwtest/0.1'
+tests:
+- name: '2 players, last turn, with a bonus: the announcement, then round 2'
+  start: Gen1_TakeSides_R1_VillageMeeting_02_Conversation
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    competitiveBonus: 'money'
+    generationTwoPath: 'timeTravel'
+    losingFaction: 'unifiedMonarchists'
+    round: 1
+    townHallEventActive: true
+    townHallEventTurnCount: 1
+    townName: 'Ashford'
+    winningFaction: 'separatists'
+  draws:
+    Gen1_TakeSides_R1_VillageMeeting_02_Conversation_TownHallPeople: ['elderlyWoman', 'guard', 'gentleman', 'hunchedFigure', 'protesters', 'mayorsAssistant']
+    Gen1_TakeSides_TownHall_02_ElderlyWoman_Next: ['Gen1_TakeSides_TownHall_04_IngredientReward', 'Gen1_TakeSides_TownHall_04_KnowledgeReward', 'Gen1_TakeSides_TownHall_04_PublicSpeakingReward']
+  steps:
+  - follow: Narrative_SomberElderlyWoman
+  - follow: Click_FinishedReadingContinue
+  - expect: { passage: Gen1_TakeSides_TownHall_04_IngredientReward }
+  - accept: Click_ToContinue
+  - expect:
+      passage: Gen1_TakeSides_R1_VillageMeeting_03_InvestmentAnnounced
+      shows: [Gen1_TakeSides_R1_VillageMeeting_03_InvestmentAnnounced_Narrative_WealthBonus_Fragment, Gen1_TakeSides_R1_VillageMeeting_03_InvestmentAnnounced_Narrative_GenerousSpirit]
+  - follow: Click_ToContinue
+  - expect: { passage: Gen1_TakeSides_R2_Hub, vars: { competitiveBonus: 'money', townHallEventActive: false } }
+
+- name: '2 players, last turn, with no bonus: round 2, and the Mayor''s assistant is still there'
+  start: Gen1_TakeSides_R1_VillageMeeting_02_Conversation
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    competitiveBonus: ''
+    generationTwoPath: 'timeTravel'
+    losingFaction: 'unifiedMonarchists'
+    round: 1
+    townHallEventActive: true
+    townHallEventTurnCount: 1
+    townName: 'Ashford'
+    winningFaction: 'separatists'
+  draws:
+    Gen1_TakeSides_R1_VillageMeeting_02_Conversation_TownHallPeople: ['elderlyWoman', 'guard', 'gentleman', 'hunchedFigure', 'protesters', 'mayorsAssistant']
+    Gen1_TakeSides_TownHall_02_ElderlyWoman_Next: ['Gen1_TakeSides_TownHall_04_IngredientReward', 'Gen1_TakeSides_TownHall_04_KnowledgeReward', 'Gen1_TakeSides_TownHall_04_PublicSpeakingReward']
+  steps:
+  - follow: Narrative_SomberElderlyWoman
+  - follow: Click_FinishedReadingContinue
+  - expect: { passage: Gen1_TakeSides_TownHall_04_IngredientReward }
+  - accept: Click_ToContinue
+  - expect: { passage: Gen1_TakeSides_R2_Hub, vars: { mayorsAssistantVisited: false, townHallEventActive: false } }
+
+- name: '2 players, an earlier turn: the next player''s, even with a bonus'
+  start: Gen1_TakeSides_R1_VillageMeeting_02_Conversation
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    competitiveBonus: 'money'
+    generationTwoPath: 'timeTravel'
+    losingFaction: 'unifiedMonarchists'
+    round: 1
+    townHallEventActive: true
+    townHallEventTurnCount: 0
+    townName: 'Ashford'
+    winningFaction: 'separatists'
+  draws:
+    Gen1_TakeSides_R1_VillageMeeting_02_Conversation_TownHallPeople: ['elderlyWoman', 'guard', 'gentleman', 'hunchedFigure', 'protesters', 'mayorsAssistant']
+    Gen1_TakeSides_TownHall_02_ElderlyWoman_Next: ['Gen1_TakeSides_TownHall_04_IngredientReward', 'Gen1_TakeSides_TownHall_04_KnowledgeReward', 'Gen1_TakeSides_TownHall_04_PublicSpeakingReward']
+  steps:
+  - follow: Narrative_SomberElderlyWoman
+  - follow: Click_FinishedReadingContinue
+  - expect: { passage: Gen1_TakeSides_TownHall_04_IngredientReward }
+  - accept: Click_ToContinue
+  - expect: { passage: Gen1_TakeSides_R1_VillageMeeting_02_Conversation, vars: { townHallEventTurnCount: 2 } }
+
+- name: '3 players, last turn, with a bonus: the announcement, then round 2'
+  start: Gen1_TakeSides_R1_VillageMeeting_02_Conversation
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    competitiveBonus: 'knowledge'
+    generationTwoPath: 'timeTravel'
+    losingFaction: 'unifiedMonarchists'
+    round: 1
+    townHallEventActive: true
+    townHallEventTurnCount: 2
+    townName: 'Ashford'
+    winningFaction: 'separatists'
+  draws:
+    Gen1_TakeSides_R1_VillageMeeting_02_Conversation_TownHallPeople: ['elderlyWoman', 'guard', 'gentleman', 'hunchedFigure', 'protesters', 'mayorsAssistant']
+    Gen1_TakeSides_TownHall_02_ElderlyWoman_Next: ['Gen1_TakeSides_TownHall_04_KnowledgeReward', 'Gen1_TakeSides_TownHall_04_IngredientReward', 'Gen1_TakeSides_TownHall_04_PublicSpeakingReward']
+  steps:
+  - follow: Narrative_SomberElderlyWoman
+  - follow: Click_FinishedReadingContinue
+  - expect: { passage: Gen1_TakeSides_TownHall_04_KnowledgeReward }
+  - accept: Click_ToContinue
+  - expect:
+      passage: Gen1_TakeSides_R1_VillageMeeting_03_InvestmentAnnounced
+      shows: [Gen1_TakeSides_R1_VillageMeeting_03_InvestmentAnnounced_Narrative_KnowledgeBonus_Fragment, Gen1_TakeSides_R1_VillageMeeting_03_InvestmentAnnounced_Narrative_GenerousSpirit]
+  - follow: Click_ToContinue
+  - expect: { passage: Gen1_TakeSides_R2_Hub, vars: { competitiveBonus: 'knowledge', townHallEventActive: false } }
+
+- name: '3 players, last turn, with no bonus: round 2, and the Mayor''s assistant is still there'
+  start: Gen1_TakeSides_R1_VillageMeeting_02_Conversation
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    competitiveBonus: ''
+    generationTwoPath: 'timeTravel'
+    losingFaction: 'unifiedMonarchists'
+    round: 1
+    townHallEventActive: true
+    townHallEventTurnCount: 2
+    townName: 'Ashford'
+    winningFaction: 'separatists'
+  draws:
+    Gen1_TakeSides_R1_VillageMeeting_02_Conversation_TownHallPeople: ['elderlyWoman', 'guard', 'gentleman', 'hunchedFigure', 'protesters', 'mayorsAssistant']
+    Gen1_TakeSides_TownHall_02_ElderlyWoman_Next: ['Gen1_TakeSides_TownHall_04_KnowledgeReward', 'Gen1_TakeSides_TownHall_04_IngredientReward', 'Gen1_TakeSides_TownHall_04_PublicSpeakingReward']
+  steps:
+  - follow: Narrative_SomberElderlyWoman
+  - follow: Click_FinishedReadingContinue
+  - expect: { passage: Gen1_TakeSides_TownHall_04_KnowledgeReward }
+  - accept: Click_ToContinue
+  - expect: { passage: Gen1_TakeSides_R2_Hub, vars: { mayorsAssistantVisited: false, townHallEventActive: false } }
+
+- name: '3 players, an earlier turn: the next player''s, even with a bonus'
+  start: Gen1_TakeSides_R1_VillageMeeting_02_Conversation
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    competitiveBonus: 'knowledge'
+    generationTwoPath: 'timeTravel'
+    losingFaction: 'unifiedMonarchists'
+    round: 1
+    townHallEventActive: true
+    townHallEventTurnCount: 1
+    townName: 'Ashford'
+    winningFaction: 'separatists'
+  draws:
+    Gen1_TakeSides_R1_VillageMeeting_02_Conversation_TownHallPeople: ['elderlyWoman', 'guard', 'gentleman', 'hunchedFigure', 'protesters', 'mayorsAssistant']
+    Gen1_TakeSides_TownHall_02_ElderlyWoman_Next: ['Gen1_TakeSides_TownHall_04_KnowledgeReward', 'Gen1_TakeSides_TownHall_04_IngredientReward', 'Gen1_TakeSides_TownHall_04_PublicSpeakingReward']
+  steps:
+  - follow: Narrative_SomberElderlyWoman
+  - follow: Click_FinishedReadingContinue
+  - expect: { passage: Gen1_TakeSides_TownHall_04_KnowledgeReward }
+  - accept: Click_ToContinue
+  - expect: { passage: Gen1_TakeSides_R1_VillageMeeting_02_Conversation, vars: { townHallEventTurnCount: 3 } }
+
+- name: '4 players, last turn, with a bonus: the announcement, then round 2'
+  start: Gen1_TakeSides_R1_VillageMeeting_02_Conversation
+  vars:
+    playerCount: 4
+    players: ['A', 'B', 'C', 'D']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
+    competitiveBonus: 'ingredients'
+    generationTwoPath: 'timeTravel'
+    losingFaction: 'unifiedMonarchists'
+    round: 1
+    townHallEventActive: true
+    townHallEventTurnCount: 3
+    townName: 'Ashford'
+    winningFaction: 'separatists'
+  draws:
+    Gen1_TakeSides_R1_VillageMeeting_02_Conversation_TownHallPeople: ['elderlyWoman', 'guard', 'gentleman', 'hunchedFigure', 'protesters', 'mayorsAssistant']
+    Gen1_TakeSides_TownHall_02_ElderlyWoman_Next: ['Gen1_TakeSides_TownHall_04_PublicSpeakingReward', 'Gen1_TakeSides_TownHall_04_IngredientReward', 'Gen1_TakeSides_TownHall_04_KnowledgeReward']
+  steps:
+  - follow: Narrative_SomberElderlyWoman
+  - follow: Click_FinishedReadingContinue
+  - expect: { passage: Gen1_TakeSides_TownHall_04_PublicSpeakingReward }
+  - accept: Click_ToContinue
+  - expect:
+      passage: Gen1_TakeSides_R1_VillageMeeting_03_InvestmentAnnounced
+      shows: [Gen1_TakeSides_R1_VillageMeeting_03_InvestmentAnnounced_Narrative_IngredientBonus_Fragment, Gen1_TakeSides_R1_VillageMeeting_03_InvestmentAnnounced_Narrative_GenerousSpirit]
+  - follow: Click_ToContinue
+  - expect: { passage: Gen1_TakeSides_R2_Hub, vars: { competitiveBonus: 'ingredients', townHallEventActive: false } }
+
+- name: '4 players, last turn, with no bonus: round 2, and the Mayor''s assistant is still there'
+  start: Gen1_TakeSides_R1_VillageMeeting_02_Conversation
+  vars:
+    playerCount: 4
+    players: ['A', 'B', 'C', 'D']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
+    competitiveBonus: ''
+    generationTwoPath: 'timeTravel'
+    losingFaction: 'unifiedMonarchists'
+    round: 1
+    townHallEventActive: true
+    townHallEventTurnCount: 3
+    townName: 'Ashford'
+    winningFaction: 'separatists'
+  draws:
+    Gen1_TakeSides_R1_VillageMeeting_02_Conversation_TownHallPeople: ['elderlyWoman', 'guard', 'gentleman', 'hunchedFigure', 'protesters', 'mayorsAssistant']
+    Gen1_TakeSides_TownHall_02_ElderlyWoman_Next: ['Gen1_TakeSides_TownHall_04_PublicSpeakingReward', 'Gen1_TakeSides_TownHall_04_IngredientReward', 'Gen1_TakeSides_TownHall_04_KnowledgeReward']
+  steps:
+  - follow: Narrative_SomberElderlyWoman
+  - follow: Click_FinishedReadingContinue
+  - expect: { passage: Gen1_TakeSides_TownHall_04_PublicSpeakingReward }
+  - accept: Click_ToContinue
+  - expect: { passage: Gen1_TakeSides_R2_Hub, vars: { mayorsAssistantVisited: false, townHallEventActive: false } }
+
+- name: '4 players, an earlier turn: the next player''s, even with a bonus'
+  start: Gen1_TakeSides_R1_VillageMeeting_02_Conversation
+  vars:
+    playerCount: 4
+    players: ['A', 'B', 'C', 'D']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
+    competitiveBonus: 'ingredients'
+    generationTwoPath: 'timeTravel'
+    losingFaction: 'unifiedMonarchists'
+    round: 1
+    townHallEventActive: true
+    townHallEventTurnCount: 2
+    townName: 'Ashford'
+    winningFaction: 'separatists'
+  draws:
+    Gen1_TakeSides_R1_VillageMeeting_02_Conversation_TownHallPeople: ['elderlyWoman', 'guard', 'gentleman', 'hunchedFigure', 'protesters', 'mayorsAssistant']
+    Gen1_TakeSides_TownHall_02_ElderlyWoman_Next: ['Gen1_TakeSides_TownHall_04_PublicSpeakingReward', 'Gen1_TakeSides_TownHall_04_IngredientReward', 'Gen1_TakeSides_TownHall_04_KnowledgeReward']
+  steps:
+  - follow: Narrative_SomberElderlyWoman
+  - follow: Click_FinishedReadingContinue
+  - expect: { passage: Gen1_TakeSides_TownHall_04_PublicSpeakingReward }
+  - accept: Click_ToContinue
+  - expect: { passage: Gen1_TakeSides_R1_VillageMeeting_02_Conversation, vars: { townHallEventTurnCount: 4 } }
+
+- name: 'The Creepy reward leads to the announcement too'
+  start: Gen1_TakeSides_TownHall_04_CreepyReward
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    competitiveBonus: 'money'
+    round: 1
+    townHallEventActive: true
+    townHallEventTurnCount: 2
+    townName: 'Ashford'
+  steps:
+  - accept: Click_ToContinue
+  - expect: { passage: Gen1_TakeSides_R1_VillageMeeting_03_InvestmentAnnounced }
+
+- name: 'A bonus chosen on the last turn is announced'
+  start: Gen1_TakeSides_R1_VillageMeeting_02_Conversation
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 1
+    townHallEventActive: true
+    townHallEventTurnCount: 1
+    townName: 'Ashford'
+  draws:
+    Gen1_TakeSides_R1_VillageMeeting_02_Conversation_TownHallPeople: ['guard', 'mayorsAssistant', 'elderlyWoman', 'gentleman', 'hunchedFigure', 'protesters']
+    Gen1_TakeSides_TownHall_02_MayorsAssistant_CompetitiveBonusOptions: ['money', 'knowledge', 'ingredients']
+  steps:
+  - follow: Narrative_ConservativelyDressedWoman
+  - follow: Gen1_TakeSides_TownHall_02_MayorsAssistant_Choice_Money
+  - follow: Click_HereToContinue
+  - accept: Click_ToContinue
+  - expect: { passage: Gen1_TakeSides_R1_VillageMeeting_03_InvestmentAnnounced, shows: [Gen1_TakeSides_R1_VillageMeeting_03_InvestmentAnnounced_Narrative_WealthBonus_Fragment] }
+
+- name: 'A visit to the Town Hall in round 1 returns to its hub, even with a bonus'
+  start: Gen1_TakeSides_TownHall_04_KnowledgeReward
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    competitiveBonus: 'money'
+    round: 1
+    townName: 'Ashford'
+  steps:
+  - accept: Click_ToContinue
+  - expect: { passage: Gen1_TakeSides_R1_Hub }
+
+- name: 'A visit to the Town Hall in round 2 returns to its hub, even with a bonus'
+  start: Gen1_TakeSides_TownHall_04_KnowledgeReward
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    competitiveBonus: 'money'
+    round: 2
+    townName: 'Ashford'
+  steps:
+  - accept: Click_ToContinue
+  - expect: { passage: Gen1_TakeSides_R2_Hub }
+
+- name: 'The Barracks vote leads straight to round 3'
+  start: Gen1_TakeSides_R2_BarracksVote_03_Reaction
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    losingFaction: 'unifiedMonarchists'
+    losingFactionCrest: 'sickle'
+    winningFaction: 'separatists'
+    winningFactionCrest: 'shield'
+  steps:
+  - accept: Click_ToContinue
+  - expect: { passage: Gen1_TakeSides_R3_Hub }

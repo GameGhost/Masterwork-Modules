@@ -9,16 +9,9 @@ nodes:
   var: 'townHallEventTurnCount'
   expr: 'townHallEventTurnCount + 1'
 # ../.source/ATimeofWar_Eng_v8.cs:13041
-- type: 'conditional'
-  if: 'townHallEventTurnCount <= players.count()'
-  then:
-  - type: 'let'
-    var: 'townHallPlayer'
-    expr: 'players[townHallEventTurnCount - 1]'
-  else:
-  # ../.source/ATimeofWar_Eng_v8.cs:13063
-  - type: 'goto'
-    target: 'Gen1_TakeSides_R1_VillageMeeting_03_InvestmentAnnounced' # ./Gen1_TakeSides_R1_VillageMeeting_03_InvestmentAnnounced.mws.yaml
+- type: 'let'
+  var: 'townHallPlayer'
+  expr: 'players[townHallEventTurnCount - 1]'
 # ../.source/ATimeofWar_Eng_v8.cs:13039
 - type: 'text'
   # ../en-US.restext:900 | "**Carefully hand this Sto..."

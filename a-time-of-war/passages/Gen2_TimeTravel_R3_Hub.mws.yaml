@@ -14,13 +14,14 @@ nodes:
 - type: 'assign'
   var: 'round'
   expr: '6'
-# ../.source/ATimeofWar_Eng_v8.cs:3009
 - type: 'conditional'
-  if: '!barracksBuilt'
+  if: '!timeTravelR3SetupDone'
   then:
-  # ../.source/ATimeofWar_Eng_v8.cs:3011
+  - type: 'assign'
+    var: 'timeTravelR3SetupDone'
+    expr: 'true'
   - type: 'conditional'
-    if: '!timeTravelLateSetupShown'
+    if: '!barracksBuilt'
     then:
     # ../.source/ATimeofWar_Eng_v8.cs:3016
     - type: 'popup'
@@ -37,6 +38,10 @@ nodes:
       - type: 'text'
         # ../en-US.restext:410 | "Turn to page **14** of th..."
         value: 'restext://Gen2_TimeTravel_R3_Hub_Directive_01'
+# ../.source/ATimeofWar_Eng_v8.cs:3009
+- type: 'conditional'
+  if: '!barracksBuilt'
+  then:
   # ../.source/ATimeofWar_Eng_v8.cs:3034
   - type: 'section'
     # ../en-US.restext:142 | "**Military Demands**"

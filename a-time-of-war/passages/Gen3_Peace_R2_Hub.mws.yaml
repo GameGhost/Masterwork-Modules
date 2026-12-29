@@ -14,14 +14,18 @@ nodes:
 - type: 'assign'
   var: 'round'
   expr: '20'
-# ../.source/ATimeofWar_Eng_v8.cs:6124
-- type: 'assign'
-  var: 'peaceWeaponTokenCount'
-  expr: 'rand_between(1, 2, "Gen3_Peace_R2_Hub_PeaceWeaponTokenCount")'
 # ../.source/ATimeofWar_Eng_v8.cs:6127
 - type: 'conditional'
-  if: '!worldConquestSetupShown2'
+  if: '!peaceR2SetupDone'
   then:
+  - type: 'assign'
+    var: 'peaceR2SetupDone'
+    expr: 'true'
+  # Stored, since the Late Years hub hands out the same number.
+  # ../.source/ATimeofWar_Eng_v8.cs:6124
+  - type: 'assign'
+    var: 'peaceWeaponTokenCount'
+    expr: 'rand_between(1, 2, "Gen3_Peace_R2_Hub_PeaceWeaponTokenCount")'
   # ../.source/ATimeofWar_Eng_v8.cs:6131
   - type: 'popup'
     layout: 'setup'

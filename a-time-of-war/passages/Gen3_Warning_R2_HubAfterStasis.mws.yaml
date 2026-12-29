@@ -14,25 +14,31 @@ nodes:
 - type: 'assign'
   var: 'round'
   expr: '14'
-# ../.source/ATimeofWar_Eng_v8.cs:7548
 - type: 'conditional'
-  if: '!greatGrandfathersMasterworkCompleted'
+  if: '!warningR2StasisSetupDone'
   then:
-  # ../.source/ATimeofWar_Eng_v8.cs:7552
-  - type: 'popup'
-    layout: 'setup'
-    # ../en-US.restext:276 | "Accept"
-    okay: 'restext://UIButton_Accept'
-    header:
-    # ../.source/ATimeofWar_Eng_v8.cs:7556
-    - type: 'image'
-      asset: 'image://setup/VillageChronicleCover'
-      style: 'setup-image'
-    content:
-    # ../.source/ATimeofWar_Eng_v8.cs:7558
-    - type: 'text'
-      # ../en-US.restext:106 | "Turn to page **16** of th..."
-      value: 'restext://Directive_TurnToPageSixteen'
+  - type: 'assign'
+    var: 'warningR2StasisSetupDone'
+    expr: 'true'
+  # ../.source/ATimeofWar_Eng_v8.cs:7548
+  - type: 'conditional'
+    if: '!greatGrandfathersMasterworkCompleted'
+    then:
+    # ../.source/ATimeofWar_Eng_v8.cs:7552
+    - type: 'popup'
+      layout: 'setup'
+      # ../en-US.restext:276 | "Accept"
+      okay: 'restext://UIButton_Accept'
+      header:
+      # ../.source/ATimeofWar_Eng_v8.cs:7556
+      - type: 'image'
+        asset: 'image://setup/VillageChronicleCover'
+        style: 'setup-image'
+      content:
+      # ../.source/ATimeofWar_Eng_v8.cs:7558
+      - type: 'text'
+        # ../en-US.restext:106 | "Turn to page **16** of th..."
+        value: 'restext://Directive_TurnToPageSixteen'
 # ../.source/ATimeofWar_Eng_v8.cs:7568
 - type: 'conditional'
   if: '!greatGrandfathersMasterworkCompleted'
