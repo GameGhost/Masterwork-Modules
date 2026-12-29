@@ -1,0 +1,95 @@
+# Passage tests for the Church's explanation: a popup on the hubs whose Village Chronicle page has the Church that
+# takes one of three amounts (pages 10, 17 and 20).
+# The format is in docs/passage-tests.md in the code repo; run them with `ModulePacker test`.
+format: 'mwtest/0.1'
+tests:
+- name: 'Monarch''s Reign, round 3, page 10: the statue was built'
+  start: Gen3_MonarchReign_R3_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    commemorativeStatueBuilt: true
+    titledName: { A: 'Ada', B: 'Ben' }
+  steps:
+  - expect: { shows: [Gen3_MonarchReign_R3_Hub_Heading_Church, Gen3_Shared_ChurchRules_Directive_01] }
+  - accept: Gen3_MonarchReign_R3_Hub_Click_Church
+  - expect: { passage: Gen3_MonarchReign_R3_Hub }
+
+- name: 'Monarch''s Reign, round 3, page 9: no statue, so no Church'
+  start: Gen3_MonarchReign_R3_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    titledName: { A: 'Ada', B: 'Ben' }
+  steps:
+  - expect: { hides: [Gen3_MonarchReign_R3_Hub_Heading_Church, Gen3_Shared_ChurchRules_Directive_01] }
+
+- name: 'Warning, round 2, page 17'
+  start: Gen3_Warning_R2_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    timeShiftPage: 17
+  steps:
+  - accept: UIButton_Accept
+  - accept: Gen3_MonarchReign_R3_Hub_Click_Church
+  - expect: { passage: Gen3_Warning_R2_Hub, shows: [Gen3_Shared_ChurchRules_Directive_01], hides: [Gen3_Warning_R2_Hub_Directive_01] }
+
+- name: 'Warning, round 2, page 20'
+  start: Gen3_Warning_R2_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    timeShiftPage: 20
+  steps:
+  - accept: UIButton_Accept
+  - accept: Gen3_MonarchReign_R3_Hub_Click_Church
+  - expect: { passage: Gen3_Warning_R2_Hub, shows: [Gen3_Shared_ChurchRules_Directive_01], hides: [Gen3_Warning_R2_Hub_Directive_01] }
+
+- name: 'Warning, round 2, page 18: no Church of this kind'
+  start: Gen3_Warning_R2_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    timeShiftPage: 18
+  steps:
+  - expect: { hides: [Gen3_MonarchReign_R3_Hub_Heading_Church, Gen3_Shared_ChurchRules_Directive_01] }
+
+- name: 'Warning, round 3, page 17'
+  start: Gen3_Warning_R3_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    timeShiftPage: 17
+  steps:
+  - accept: UIButton_Accept
+  - accept: Gen3_MonarchReign_R3_Hub_Click_Church
+  - expect: { passage: Gen3_Warning_R3_Hub, shows: [Gen3_Shared_ChurchRules_Directive_01], hides: [Gen3_Warning_R3_Hub_Directive_01] }
+
+- name: 'Warning, round 3, page 20'
+  start: Gen3_Warning_R3_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    timeShiftPage: 20
+  steps:
+  - accept: UIButton_Accept
+  - accept: Gen3_MonarchReign_R3_Hub_Click_Church
+  - expect: { passage: Gen3_Warning_R3_Hub, shows: [Gen3_Shared_ChurchRules_Directive_01], hides: [Gen3_Warning_R3_Hub_Directive_01] }
+
+- name: 'Warning, round 3, page 18: no Church of this kind'
+  start: Gen3_Warning_R3_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    timeShiftPage: 18
+  steps:
+  - expect: { hides: [Gen3_MonarchReign_R3_Hub_Heading_Church, Gen3_Shared_ChurchRules_Directive_01] }

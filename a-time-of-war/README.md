@@ -12,6 +12,13 @@ what was kept as shipped and what is deferred.
 
 - **The Gen I setup** (`Gen1_TakeSides_R1_Hub`) draws the tracker space and the start player once. The original
   drew new ones every time the hub was shown before the first Town Hall visit.
+- **The end of the Village Meeting** (`Gen1_TakeSides_R1_VillageMeeting_03_InvestmentAnnounced`) announces the bonus the
+  village will invest in, if one has been chosen, as the Mayor's assistant promises. The original has the
+  passage but never shows it.
+- **The Peace weapon tokens** (`Gen3_Peace_R2_Hub`) are drawn once, and round 3 hands out the same number. The
+  original drew again every time the round 2 hub was shown.
+- **The change of allegiance** after the Barracks vote is gone. The original's authors had disabled its draw, so it
+  never happened.
 - **Naming the village "Paradox" or "Destruction"** (the English names, in every language) sets the
   Gen II branch from the start (`Intro_02_FathersJournal`), so the early rumors agree with it, and every later
   check ignores case and spaces. The original matched the exact word, and only from Gen I's end,
@@ -30,8 +37,9 @@ what was kept as shipped and what is deferred.
   does. The original linked straight on to final scoring.
 - **The University in Gen III** (`Gen3_Shared_UniversityRules`) always says "pay $1", as the hubs do. The original left it
   out outside the Paradox rounds.
-- **Pages 17 and 20 in the Warning hubs** (`Gen3_Warning_R2_Hub`, `Gen3_Warning_R3_Hub`) link the Church explanation, as
-  Monarch Reign 3 does, since the printed pages carry its variable action.
+- **Pages 17 and 20 in the Warning hubs** (`Gen3_Warning_R2_Hub`, `Gen3_Warning_R3_Hub`) show the Church explanation, as
+  Monarch Reign 3 does, since the printed pages carry its variable action. On all three hubs it opens as a
+  popup, where the original had a page to return from.
 - **Text slips**: "against" no longer shows literal markup, "When the the round" and "{faction}'s noble
   cause" (on plural faction names) are corrected, and a missing space after the village
   name and after the Crown directions is restored. `Gen3_Paradox_R1_Intro_01_BrighterFuture` and `Gen3_Warning_R1_Intro_01_ModernFuture`, which share

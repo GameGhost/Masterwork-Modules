@@ -16,39 +16,39 @@ nodes:
   expr: '1'
 # ../.source/ATimeofWar_Eng_v8.cs:1494
 - type: 'conditional'
-  if: '!townHallVisitCount'
+  if: '!takeSidesR1SetupDone'
   then:
+  - type: 'assign'
+    var: 'takeSidesR1SetupDone'
+    expr: 'true'
   # The source drew the tracker space and start player inside the setup popup, so every hub visit
-  # before the first Town Hall visit showed new ones. They're drawn once now, on the first visit.
-  - type: 'conditional'
-    if: 'startPlayer == ""'
-    then:
-    # ../.source/ATimeofWar_Eng_v8.cs:1537
-    - type: 'switch'
-      on: 'playerCount'
-      cases:
-      - match: 2
-        nodes:
-        # ../.source/ATimeofWar_Eng_v8.cs:1539
-        - type: 'assign'
-          var: 'suspicionMarkerSpace'
-          expr: 'rand_between(4, 6, "Gen1_TakeSides_R1_Hub_SuspicionMarkerSpaceTwoPlayers")'
-      - match: 3
-        nodes:
-        # ../.source/ATimeofWar_Eng_v8.cs:1543
-        - type: 'assign'
-          var: 'suspicionMarkerSpace'
-          expr: 'rand_between(6, 8, "Gen1_TakeSides_R1_Hub_SuspicionMarkerSpaceThreePlayers")'
-      - match: 4
-        nodes:
-        # ../.source/ATimeofWar_Eng_v8.cs:1547
-        - type: 'assign'
-          var: 'suspicionMarkerSpace'
-          expr: 'rand_between(7, 9, "Gen1_TakeSides_R1_Hub_SuspicionMarkerSpaceFourPlayers")'
-    # ../.source/ATimeofWar_Eng_v8.cs:1565
-    - type: 'assign'
-      var: 'startPlayer'
-      expr: 'players.shuffled("Gen1_TakeSides_R1_Hub_StartPlayer")[0]'
+  # before the first Town Hall visit showed new ones. They're drawn once, on the first visit.
+  # ../.source/ATimeofWar_Eng_v8.cs:1537
+  - type: 'switch'
+    on: 'playerCount'
+    cases:
+    - match: 2
+      nodes:
+      # ../.source/ATimeofWar_Eng_v8.cs:1539
+      - type: 'assign'
+        var: 'suspicionMarkerSpace'
+        expr: 'rand_between(4, 6, "Gen1_TakeSides_R1_Hub_SuspicionMarkerSpaceTwoPlayers")'
+    - match: 3
+      nodes:
+      # ../.source/ATimeofWar_Eng_v8.cs:1543
+      - type: 'assign'
+        var: 'suspicionMarkerSpace'
+        expr: 'rand_between(6, 8, "Gen1_TakeSides_R1_Hub_SuspicionMarkerSpaceThreePlayers")'
+    - match: 4
+      nodes:
+      # ../.source/ATimeofWar_Eng_v8.cs:1547
+      - type: 'assign'
+        var: 'suspicionMarkerSpace'
+        expr: 'rand_between(7, 9, "Gen1_TakeSides_R1_Hub_SuspicionMarkerSpaceFourPlayers")'
+  # ../.source/ATimeofWar_Eng_v8.cs:1565
+  - type: 'assign'
+    var: 'startPlayer'
+    expr: 'players.shuffled("Gen1_TakeSides_R1_Hub_StartPlayer")[0]'
   # ../.source/ATimeofWar_Eng_v8.cs:1499
   - type: 'popup'
     layout: 'setup'

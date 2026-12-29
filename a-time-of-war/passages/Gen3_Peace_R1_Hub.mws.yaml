@@ -16,8 +16,26 @@ nodes:
   expr: '19'
 # ../.source/ATimeofWar_Eng_v8.cs:5956
 - type: 'conditional'
-  if: '!worldConquestSetupShown1'
+  if: '!worldConquestStarted'
   then:
+  # ../.source/ATimeofWar_Eng_v8.cs:5988
+  - type: 'assign'
+    var: 'worldConquestStarted'
+    expr: 'true'
+  # ../.source/ATimeofWar_Eng_v8.cs:5989
+  - type: 'assign'
+    var: 'suspicionMarkerSpace'
+    expr: 'suspicionMarkerSpace + 1'
+  # ../.source/ATimeofWar_Eng_v8.cs:5990
+  - type: 'switch'
+    on: 'playerCount'
+    cases:
+    - match: 4
+      nodes:
+      # ../.source/ATimeofWar_Eng_v8.cs:5992
+      - type: 'assign'
+        var: 'suspicionMarkerSpace'
+        expr: 'suspicionMarkerSpace + 1'
   # ../.source/ATimeofWar_Eng_v8.cs:5960
   - type: 'popup'
     layout: 'setup'
@@ -48,28 +66,6 @@ nodes:
     - type: 'text'
       # ../en-US.restext:90 | "Place the Suspicion Marke..."
       value: 'restext://Directive_PlaceSuspicionMarker_Lead'
-    # ../.source/ATimeofWar_Eng_v8.cs:5986
-    - type: 'conditional'
-      if: '!worldConquestStarted'
-      then:
-      # ../.source/ATimeofWar_Eng_v8.cs:5988
-      - type: 'assign'
-        var: 'worldConquestStarted'
-        expr: 'true'
-      # ../.source/ATimeofWar_Eng_v8.cs:5989
-      - type: 'assign'
-        var: 'suspicionMarkerSpace'
-        expr: 'suspicionMarkerSpace + 1'
-      # ../.source/ATimeofWar_Eng_v8.cs:5990
-      - type: 'switch'
-        on: 'playerCount'
-        cases:
-        - match: 4
-          nodes:
-          # ../.source/ATimeofWar_Eng_v8.cs:5992
-          - type: 'assign'
-            var: 'suspicionMarkerSpace'
-            expr: 'suspicionMarkerSpace + 1'
     # ../.source/ATimeofWar_Eng_v8.cs:5999
     - type: 'text'
       # ../en-US.restext:105 | "**{suspicionMarkerSpace}*..."

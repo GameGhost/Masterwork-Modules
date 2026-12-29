@@ -29,14 +29,13 @@ nodes:
 - type: 'assign'
   var: 'round'
   expr: '9'
-# ../.source/ATimeofWar_Eng_v8.cs:4961
-- type: 'assign'
-  var: 'sabotagedPlayer'
-  expr: '""'
 # ../.source/ATimeofWar_Eng_v8.cs:4963
 - type: 'conditional'
-  if: 'martialLawSetupShownCount <= 2'
+  if: '!martialR3SetupDone'
   then:
+  - type: 'assign'
+    var: 'martialR3SetupDone'
+    expr: 'true'
   # ../.source/ATimeofWar_Eng_v8.cs:4965
   - type: 'conditional'
     if: 'secondBuildingDestroyed'

@@ -24,14 +24,17 @@ nodes:
 - type: 'assign'
   var: 'round'
   expr: '8'
-# ../.source/ATimeofWar_Eng_v8.cs:3862
-- type: 'assign'
-  var: 'sabotagedPlayer'
-  expr: '""'
 # ../.source/ATimeofWar_Eng_v8.cs:3864
 - type: 'conditional'
-  if: 'martialLawSetupShownCount <= 1'
+  if: '!martialR2SetupDone'
   then:
+  - type: 'assign'
+    var: 'martialR2SetupDone'
+    expr: 'true'
+  # ../.source/ATimeofWar_Eng_v8.cs:3862
+  - type: 'assign'
+    var: 'sabotagedPlayer'
+    expr: '""'
   # ../.source/ATimeofWar_Eng_v8.cs:3866
   - type: 'conditional'
     if: 'destroyedBuildingCount == 1'
