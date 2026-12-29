@@ -9,7 +9,7 @@
 ---
 format: 'mws/0.6'
 passage_id: 'Showcase_Entry'
-# ../en-US.restext:100 | "Layout Showcase"
+# ../en-US.restext:101 | "Layout Showcase"
 title: 'restext://Showcase_Entry_Title'
 layout: 'hub_early'
 nodes:
@@ -30,7 +30,7 @@ nodes:
   var: '_ProgressRound'
   expr: 'demoRound - 1'
 - type: 'text'
-  # ../en-US.restext:101 | "Jump into any layout belo..."
+  # ../en-US.restext:102 | "Jump into any layout belo..."
   value: 'restext://Showcase_Entry_Narrative_Intro'
 - type: 'break'
   style: 'paragraph'
@@ -40,287 +40,246 @@ nodes:
 # content — this is a manual-testing aid, not real content, so no dedicated styling of its own.
 - type: 'section'
   style: 'hub-card'
-  # ../en-US.restext:103 | "Round Selector (testing only)"
+  # ../en-US.restext:104 | "Round Selector (testing only)"
   title: 'restext://Showcase_RoundSelector_Title'
   content:
   - type: 'text'
-    # ../en-US.restext:104 | "Currently previewing roun..."
+    # ../en-US.restext:105 | "Currently previewing roun..."
     value: 'restext://Showcase_RoundSelector_Current'
   - type: 'break'
-  - type: 'link'
-    label: 'I-1'
-    target: 'Showcase_Entry'
-    snapshot: false
-    onclick:
-    - type: 'assign'
-      var: 'demoRound'
-      expr: '1'
-  - type: 'link'
-    label: 'I-2'
-    target: 'Showcase_Entry'
-    snapshot: false
-    onclick:
-    - type: 'assign'
-      var: 'demoRound'
-      expr: '2'
-  - type: 'link'
-    label: 'I-3'
-    target: 'Showcase_Entry'
-    snapshot: false
-    onclick:
-    - type: 'assign'
-      var: 'demoRound'
-      expr: '3'
-  - type: 'link'
-    label: 'II-1'
-    target: 'Showcase_Entry'
-    snapshot: false
-    onclick:
-    - type: 'assign'
-      var: 'demoRound'
-      expr: '4'
-  - type: 'link'
-    label: 'II-2'
-    target: 'Showcase_Entry'
-    snapshot: false
-    onclick:
-    - type: 'assign'
-      var: 'demoRound'
-      expr: '5'
-  - type: 'link'
-    label: 'II-3'
-    target: 'Showcase_Entry'
-    snapshot: false
-    onclick:
-    - type: 'assign'
-      var: 'demoRound'
-      expr: '6'
-  - type: 'link'
-    label: 'III-1'
-    target: 'Showcase_Entry'
-    snapshot: false
-    onclick:
-    - type: 'assign'
-      var: 'demoRound'
-      expr: '7'
-  - type: 'link'
-    label: 'III-2'
-    target: 'Showcase_Entry'
-    snapshot: false
-    onclick:
-    - type: 'assign'
-      var: 'demoRound'
-      expr: '8'
-  - type: 'link'
-    label: 'III-3'
-    target: 'Showcase_Entry'
-    snapshot: false
-    onclick:
-    - type: 'assign'
-      var: 'demoRound'
-      expr: '9'
+  - type: 'let'
+    var: 'roundNames'
+    # ../en-US.restext:106 | Showcase_RoundSelector_FirstEarly | "I-1"
+    # ../en-US.restext:107 | Showcase_RoundSelector_FirstMiddle | "I-2"
+    # ../en-US.restext:108 | Showcase_RoundSelector_FirstLate | "I-3"
+    # ../en-US.restext:109 | Showcase_RoundSelector_SecondEarly | "II-1"
+    # ../en-US.restext:110 | Showcase_RoundSelector_SecondMiddle | "II-2"
+    # ../en-US.restext:111 | Showcase_RoundSelector_SecondLate | "II-3"
+    # ../en-US.restext:112 | Showcase_RoundSelector_ThirdEarly | "III-1"
+    # ../en-US.restext:113 | Showcase_RoundSelector_ThirdMiddle | "III-2"
+    # ../en-US.restext:114 | Showcase_RoundSelector_ThirdLate | "III-3"
+    expr: '["restext://Showcase_RoundSelector_FirstEarly", "restext://Showcase_RoundSelector_FirstMiddle", "restext://Showcase_RoundSelector_FirstLate", "restext://Showcase_RoundSelector_SecondEarly", "restext://Showcase_RoundSelector_SecondMiddle", "restext://Showcase_RoundSelector_SecondLate", "restext://Showcase_RoundSelector_ThirdEarly", "restext://Showcase_RoundSelector_ThirdMiddle", "restext://Showcase_RoundSelector_ThirdLate"]'
+  - type: 'let'
+    var: 'roundNumbers'
+    expr: '[1, 2, 3, 4, 5, 6, 7, 8, 9]'
+  - type: 'foreach'
+    var: 'roundNumber'
+    in: 'roundNumbers'
+    do:
+    # The round already showing isn't offered.
+    - type: 'conditional'
+      if: 'roundNumber != demoRound'
+      then:
+      - type: 'link'
+        label: '{roundNames[roundNumber - 1]}'
+        target: 'Showcase_Entry'
+        snapshot: false
+        onclick:
+        - type: 'assign'
+          var: 'demoRound'
+          expr: 'roundNumber'
 - type: 'break'
   style: 'paragraph'
 - type: 'section'
   style: 'hub-card'
-  # ../en-US.restext:105 | "Story Passages"
+  # ../en-US.restext:115 | "Story Passages"
   title: 'restext://Showcase_Story_Title'
   content:
   - type: 'text'
-    # ../en-US.restext:106 | "Full-frame narration, int..."
+    # ../en-US.restext:116 | "Full-frame narration, int..."
     value: 'restext://Showcase_Story_Body'
   - type: 'break'
   - type: 'link'
-    # ../en-US.restext:107 | "Narration — short"
+    # ../en-US.restext:117 | "Narration — short"
     label: 'restext://Showcase_Story_NarrationShort'
     target: 'Showcase_NarrationShort'
   - type: 'break'
   - type: 'link'
-    # ../en-US.restext:108 | "Narration — long (scroll test)"
+    # ../en-US.restext:118 | "Narration — long (scroll test)"
     label: 'restext://Showcase_Story_NarrationLong'
     target: 'Showcase_NarrationLong'
   - type: 'break'
   - type: 'link'
-    # ../en-US.restext:109 | "Introduction"
+    # ../en-US.restext:119 | "Introduction"
     label: 'restext://Showcase_Story_Introduction'
     target: 'Showcase_Introduction'
   - type: 'break'
   - type: 'link'
-    # ../en-US.restext:110 | "Event"
+    # ../en-US.restext:120 | "Event"
     label: 'restext://Showcase_Story_Event'
     target: 'Showcase_Event'
 - type: 'section'
   style: 'hub-card'
-  # ../en-US.restext:111 | "Hub Passages"
+  # ../en-US.restext:121 | "Hub Passages"
   title: 'restext://Showcase_Hubs_Title'
   content:
   - type: 'text'
-    # ../en-US.restext:112 | "The per-generation locati..."
+    # ../en-US.restext:122 | "The per-generation locati..."
     value: 'restext://Showcase_Hubs_Body'
   - type: 'break'
   - type: 'link'
-    # ../en-US.restext:113 | "Hub — early years"
+    # ../en-US.restext:123 | "Hub — early years"
     label: 'restext://Showcase_Hubs_Early'
     target: 'Showcase_HubEarly'
   - type: 'break'
   - type: 'link'
-    # ../en-US.restext:114 | "Hub — middle years"
+    # ../en-US.restext:124 | "Hub — middle years"
     label: 'restext://Showcase_Hubs_Middle'
     target: 'Showcase_HubMiddle'
   - type: 'break'
   - type: 'link'
-    # ../en-US.restext:115 | "Hub — late years (scroll test)"
+    # ../en-US.restext:125 | "Hub — late years (scroll test)"
     label: 'restext://Showcase_Hubs_Late'
     target: 'Showcase_HubLate'
 - type: 'section'
   style: 'hub-card'
-  # ../en-US.restext:116 | "Popups"
+  # ../en-US.restext:126 | "Popups"
   title: 'restext://Showcase_Popups_Title'
   content:
   - type: 'text'
-    # ../en-US.restext:117 | "Triggered right here on t..."
+    # ../en-US.restext:127 | "Triggered right here on t..."
     value: 'restext://Showcase_Popups_Body'
   - type: 'break'
     style: 'paragraph'
   - type: 'text'
-    # ../en-US.restext:120 | "Setup (instructional popup):"
+    # ../en-US.restext:130 | "Setup (instructional popup):"
     value: 'restext://Showcase_Popups_SetupHeading'
     style: 'text-sm'
   - type: 'break'
   - type: 'popup'
     layout: 'setup'
-    # ../en-US.restext:118 | "Okay only"
+    # ../en-US.restext:128 | "Okay only"
     label: 'restext://Showcase_Popups_OkayOnly'
     header:
     - type: 'image'
       asset: 'image://_demo/setup_dubious_bartering'
       style: 'setup-image'
-      # ../en-US.restext:121 | "Dubious Bartering card"
+      # ../en-US.restext:131 | "Dubious Bartering card"
       title: 'restext://Showcase_Popups_SetupImage'
     content:
     - type: 'text'
-      # ../en-US.restext:122 | "Retrieve the Dubious Bart..."
+      # ../en-US.restext:132 | "Retrieve the Dubious Bart..."
       value: 'restext://Showcase_Popups_SetupBody'
-    # ../en-US.restext:88 | "Accept"
+    # ../en-US.restext:89 | "Accept"
     okay: 'restext://Common_Accept'
     target: 'Showcase_Entry'
     snapshot: false
   - type: 'popup'
     layout: 'setup'
-    # ../en-US.restext:119 | "Okay + Cancel"
+    # ../en-US.restext:129 | "Okay + Cancel"
     label: 'restext://Showcase_Popups_OkayCancel'
     header:
     - type: 'image'
       asset: 'image://_demo/setup_dubious_bartering'
       style: 'setup-image'
-      # ../en-US.restext:121 | "Dubious Bartering card"
+      # ../en-US.restext:131 | "Dubious Bartering card"
       title: 'restext://Showcase_Popups_SetupImage'
     content:
     - type: 'text'
-      # ../en-US.restext:122 | "Retrieve the Dubious Bart..."
+      # ../en-US.restext:132 | "Retrieve the Dubious Bart..."
       value: 'restext://Showcase_Popups_SetupBody'
-    # ../en-US.restext:88 | "Accept"
+    # ../en-US.restext:89 | "Accept"
     okay: 'restext://Common_Accept'
-    # ../en-US.restext:89 | "Cancel"
+    # ../en-US.restext:90 | "Cancel"
     cancel: 'restext://Common_Cancel'
     target: 'Showcase_Entry'
     snapshot: false
   - type: 'break'
     style: 'paragraph'
   - type: 'text'
-    # ../en-US.restext:123 | "End of round:"
+    # ../en-US.restext:133 | "End of round:"
     value: 'restext://Showcase_Popups_EndOfRoundHeading'
     style: 'text-sm'
   - type: 'break'
   - type: 'popup'
     layout: 'end_of_round'
-    # ../en-US.restext:118 | "Okay only"
+    # ../en-US.restext:128 | "Okay only"
     label: 'restext://Showcase_Popups_OkayOnly'
     content:
     - type: 'text'
-      # ../en-US.restext:124 | "End of Round"
+      # ../en-US.restext:134 | "End of Round"
       value: 'restext://Showcase_Popups_EndOfRoundTitle'
       style: 'popup-title'
     - type: 'text'
-      # ../en-US.restext:125 | "The Early Years of the Fi..."
+      # ../en-US.restext:135 | "The Early Years of the Fi..."
       value: 'restext://Showcase_Popups_EndOfRoundBody'
-    # ../en-US.restext:90 | "Confirm"
+    # ../en-US.restext:91 | "Confirm"
     okay: 'restext://Common_Confirm'
     target: 'Showcase_Entry'
     snapshot: false
   - type: 'popup'
     layout: 'end_of_round'
-    # ../en-US.restext:119 | "Okay + Cancel"
+    # ../en-US.restext:129 | "Okay + Cancel"
     label: 'restext://Showcase_Popups_OkayCancel'
     content:
     - type: 'text'
-      # ../en-US.restext:124 | "End of Round"
+      # ../en-US.restext:134 | "End of Round"
       value: 'restext://Showcase_Popups_EndOfRoundTitle'
       style: 'popup-title'
     - type: 'text'
-      # ../en-US.restext:125 | "The Early Years of the Fi..."
+      # ../en-US.restext:135 | "The Early Years of the Fi..."
       value: 'restext://Showcase_Popups_EndOfRoundBody'
-    # ../en-US.restext:90 | "Confirm"
+    # ../en-US.restext:91 | "Confirm"
     okay: 'restext://Common_Confirm'
-    # ../en-US.restext:89 | "Cancel"
+    # ../en-US.restext:90 | "Cancel"
     cancel: 'restext://Common_Cancel'
     target: 'Showcase_Entry'
     snapshot: false
   - type: 'break'
     style: 'paragraph'
   - type: 'text'
-    # ../en-US.restext:126 | "End of generation:"
+    # ../en-US.restext:136 | "End of generation:"
     value: 'restext://Showcase_Popups_EndOfGenerationHeading'
     style: 'text-sm'
   - type: 'break'
   - type: 'popup'
     layout: 'end_of_generation'
-    # ../en-US.restext:118 | "Okay only"
+    # ../en-US.restext:128 | "Okay only"
     label: 'restext://Showcase_Popups_OkayOnly'
     content:
     - type: 'text'
-      # ../en-US.restext:127 | "End of Generation"
+      # ../en-US.restext:137 | "End of Generation"
       value: 'restext://Showcase_Popups_EndOfGenerationTitle'
       style: 'popup-title'
     - type: 'text'
-      # ../en-US.restext:128 | "The First Generation has ..."
+      # ../en-US.restext:138 | "The First Generation has ..."
       value: 'restext://Showcase_Popups_EndOfGenerationBody'
-    # ../en-US.restext:90 | "Confirm"
+    # ../en-US.restext:91 | "Confirm"
     okay: 'restext://Common_Confirm'
     target: 'Showcase_Entry'
     snapshot: false
   - type: 'popup'
     layout: 'end_of_generation'
-    # ../en-US.restext:119 | "Okay + Cancel"
+    # ../en-US.restext:129 | "Okay + Cancel"
     label: 'restext://Showcase_Popups_OkayCancel'
     content:
     - type: 'text'
-      # ../en-US.restext:127 | "End of Generation"
+      # ../en-US.restext:137 | "End of Generation"
       value: 'restext://Showcase_Popups_EndOfGenerationTitle'
       style: 'popup-title'
     - type: 'text'
-      # ../en-US.restext:128 | "The First Generation has ..."
+      # ../en-US.restext:138 | "The First Generation has ..."
       value: 'restext://Showcase_Popups_EndOfGenerationBody'
-    # ../en-US.restext:90 | "Confirm"
+    # ../en-US.restext:91 | "Confirm"
     okay: 'restext://Common_Confirm'
-    # ../en-US.restext:89 | "Cancel"
+    # ../en-US.restext:90 | "Cancel"
     cancel: 'restext://Common_Cancel'
     target: 'Showcase_Entry'
     snapshot: false
   - type: 'break'
     style: 'paragraph'
   - type: 'text'
-    # ../en-US.restext:129 | "Input prompt (fixed-size ..."
+    # ../en-US.restext:139 | "Input prompt (fixed-size ..."
     value: 'restext://Showcase_Popups_PromptHeading'
     style: 'text-sm'
   - type: 'break'
   - type: 'popup'
     layout: 'prompt'
-    # ../en-US.restext:118 | "Okay only"
+    # ../en-US.restext:128 | "Okay only"
     label: 'restext://Showcase_Popups_OkayOnly'
     content:
     - type: 'text'
-      # ../en-US.restext:130 | "Count up all the heart to..."
+      # ../en-US.restext:140 | "Count up all the heart to..."
       value: 'restext://Showcase_Popups_PromptBody'
     - type: 'input'
       var: 'demoInputValue'
@@ -331,39 +290,39 @@ nodes:
     snapshot: false
   - type: 'popup'
     layout: 'prompt'
-    # ../en-US.restext:119 | "Okay + Cancel"
+    # ../en-US.restext:129 | "Okay + Cancel"
     label: 'restext://Showcase_Popups_OkayCancel'
     content:
     - type: 'text'
-      # ../en-US.restext:130 | "Count up all the heart to..."
+      # ../en-US.restext:140 | "Count up all the heart to..."
       value: 'restext://Showcase_Popups_PromptBody'
     - type: 'input'
       var: 'demoInputValue'
       min: 0
     # ../en-US.restext:20 | "Continue"
     okay: 'restext://Common_Continue'
-    # ../en-US.restext:89 | "Cancel"
+    # ../en-US.restext:90 | "Cancel"
     cancel: 'restext://Common_Cancel'
     target: 'Showcase_Entry'
     snapshot: false
   - type: 'break'
     style: 'paragraph'
   - type: 'text'
-    # ../en-US.restext:131 | "Choice (generic bordered ..."
+    # ../en-US.restext:141 | "Choice (generic bordered ..."
     value: 'restext://Showcase_Popups_ChoiceHeading'
     style: 'text-sm'
   - type: 'break'
   - type: 'popup'
     layout: 'choice'
-    # ../en-US.restext:132 | "Choose Audio Voice"
+    # ../en-US.restext:142 | "Choose Audio Voice"
     label: 'restext://Showcase_Popups_ChoiceTitle'
     content:
     - type: 'text'
-      # ../en-US.restext:132 | "Choose Audio Voice"
+      # ../en-US.restext:142 | "Choose Audio Voice"
       value: 'restext://Showcase_Popups_ChoiceTitle'
       style: 'popup-title'
     - type: 'text'
-      # ../en-US.restext:133 | "Feminine"
+      # ../en-US.restext:143 | "Feminine"
       value: 'restext://Showcase_Popups_ChoiceFeminine'
       style: 'choice-label'
     - type: 'input'
@@ -371,48 +330,48 @@ nodes:
       style: 'choice-checkbox'
     # ../en-US.restext:20 | "Continue"
     okay: 'restext://Common_Continue'
-    # ../en-US.restext:89 | "Cancel"
+    # ../en-US.restext:90 | "Cancel"
     cancel: 'restext://Common_Cancel'
     target: 'Showcase_Entry'
     snapshot: false
   - type: 'break'
     style: 'paragraph'
   - type: 'text'
-    # ../en-US.restext:134 | "Reveal countdown needs it..."
+    # ../en-US.restext:144 | "Reveal countdown needs it..."
     value: 'restext://Showcase_Popups_CountdownHeading'
     style: 'text-sm'
   - type: 'break'
   - type: 'link'
-    # ../en-US.restext:135 | "Popup — reveal countdown"
+    # ../en-US.restext:145 | "Popup — reveal countdown"
     label: 'restext://Showcase_Popups_CountdownLink'
     target: 'Showcase_Countdown'
   - type: 'break'
   - type: 'text'
-    # ../en-US.restext:136 | "Reveal (hidden text) need..."
+    # ../en-US.restext:146 | "Reveal (hidden text) need..."
     value: 'restext://Showcase_Popups_RevealHeading'
     style: 'text-sm'
   - type: 'break'
   - type: 'link'
-    # ../en-US.restext:137 | "Popup — reveal (hidden text)"
+    # ../en-US.restext:147 | "Popup — reveal (hidden text)"
     label: 'restext://Showcase_Popups_RevealLink'
     target: 'Showcase_Reveal'
 - type: 'section'
   style: 'hub-card'
-  # ../en-US.restext:138 | "Demo Module"
+  # ../en-US.restext:148 | "Demo Module"
   title: 'restext://Showcase_DemoModule_Title'
   content:
   - type: 'text'
-    # ../en-US.restext:139 | "A small self-contained sc..."
+    # ../en-US.restext:149 | "A small self-contained sc..."
     value: 'restext://Showcase_DemoModule_Body'
   - type: 'break'
   - type: 'link'
-    # ../en-US.restext:140 | "Enter the Demo Module"
+    # ../en-US.restext:150 | "Enter the Demo Module"
     label: 'restext://Showcase_DemoModule_Link'
     target: 'Demo_Hub'
 - type: 'break'
   style: 'paragraph'
 - type: 'link'
-  # ../en-US.restext:102 | "Continue →"
+  # ../en-US.restext:103 | "Continue →"
   label: 'restext://Showcase_Entry_Click_Continue'
   target: 'Scoring_01_ScoreEntry'
   snapshot: true

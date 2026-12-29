@@ -2,11 +2,11 @@
 # Format: Key=Value  (one string per line)
 #
 # Every player-facing string in my-fathers-work-template's passages, so translating the template
-# needs only a new {locale}.restext. Passages reference these as restext:// keys; the only inline
-# display text left is language-neutral (round numerals, "?"). scripts/sync-template.ps1 keeps the
-# keys its setup and scoring passages use in step in every scenario's own restext. Keys are
-# namespaced by passage group (Setup_, Scoring_, Showcase_, Demo_, ...) to avoid colliding with a
-# module's own keys; Common_TheEnd and SpecialEvent_Title deliberately match the scenarios' keys.
+# needs only a new {locale}.restext. Passages reference these as restext:// keys, and hold no
+# display text of their own. scripts/sync-template.ps1 keeps the keys its setup and scoring passages
+# use in step in every scenario's own restext. Keys are namespaced by passage group (Setup_,
+# Scoring_, Showcase_, Demo_, ...) to avoid colliding with a module's own keys; Common_TheEnd and
+# SpecialEvent_Title deliberately match the scenarios' keys.
 #
 # Countdown_* backs the countdown_action popup's own digit/REVEAL text (Showcase_Popup_
 # RevealCountdown.mws.yaml) — these are displayed via CSS-timed opacity, not markdown/template
@@ -32,10 +32,10 @@ Number_Four_Lower=four
 Setup_PlayerIntro_Body_Inheritance=As siblings of an influential family of Eastern European descent, the **{playerCountText}** of us have received a not-insignificant portion of our family's estate.
 Setup_PlayerIntro_Body_Names=Before we begin, let us make this historical fiction more engaging by providing our names.
 
-Setup_PassBook_A=Carefully pass the storybook to Player A
-Setup_PassBook_B=Carefully pass the storybook to Player B
-Setup_PassBook_C=Carefully pass the storybook to Player C
-Setup_PassBook_D=Carefully pass the storybook to Player D
+Setup_PassBook_A={icon:alert} **Carefully pass the storybook to Player A**
+Setup_PassBook_B={icon:alert} **Carefully pass the storybook to Player B**
+Setup_PassBook_C={icon:alert} **Carefully pass the storybook to Player C**
+Setup_PassBook_D={icon:alert} **Carefully pass the storybook to Player D**
 
 Setup_NameEntry_Label_A=Player A - Please enter your given name:
 Setup_NameEntry_Label_B=Player B - Please enter your given name:
@@ -64,6 +64,7 @@ Setup_TownName_ConfirmBody_FittingName=Of course, {townName} is an appropriate a
 FinalScoring_Entry_Title=Score Entry
 FinalScoring_Header_Player=Player
 FinalScoring_Entry_HeaderScore=Score
+FinalScoring_HelpButton=?
 FinalScoring_HelpBody=Add any additional points from Vanity Estate Upgrades
 
 FinalScoring_TieBreaker_Title=Tie Breaker
@@ -102,6 +103,15 @@ Showcase_Entry_Narrative_Intro=Jump into any layout below to see it styled for r
 Showcase_Entry_Click_Continue=Continue →
 Showcase_RoundSelector_Title=Round Selector (testing only)
 Showcase_RoundSelector_Current=Currently previewing round {demoRound}. Pick a different one:
+Showcase_RoundSelector_FirstEarly=I-1
+Showcase_RoundSelector_FirstMiddle=I-2
+Showcase_RoundSelector_FirstLate=I-3
+Showcase_RoundSelector_SecondEarly=II-1
+Showcase_RoundSelector_SecondMiddle=II-2
+Showcase_RoundSelector_SecondLate=II-3
+Showcase_RoundSelector_ThirdEarly=III-1
+Showcase_RoundSelector_ThirdMiddle=III-2
+Showcase_RoundSelector_ThirdLate=III-3
 Showcase_Story_Title=Story Passages
 Showcase_Story_Body=Full-frame narration, introduction, and special-event content.
 Showcase_Story_NarrationShort=Narration — short
@@ -196,10 +206,10 @@ Showcase_Reveal_Narrative_Evening=By evening, the notation had been transcribed 
 Showcase_Reveal_Narrative_Representative=A representative arrived within the week, unannounced, and was received all the same. Their mannerisms were especially secretive and plotting, though their offer -- once made -- was plain enough: support, substantial and immediate, in exchange for nothing more than a favor to be named later. It was, they noted with an unsettling grin, always easier to ask a friend than a stranger.
 Showcase_Reveal_Directive_Choose=**CHOOSE:**
 Showcase_Reveal_Choice_Accept=Accept the offer.
-Showcase_Reveal_Directive_Accept=(To gain $2.)
+Showcase_Reveal_Directive_Accept= (To gain $2.)
 Showcase_Reveal_Directive_Or=OR
 Showcase_Reveal_Choice_Refuse=Refuse the offer.
-Showcase_Reveal_Directive_Refuse=(To avoid a debt in the future.)
+Showcase_Reveal_Directive_Refuse= (To avoid a debt in the future.)
 
 Showcase_Countdown_Title=Reveal Countdown Popup
 Showcase_Countdown_Narrative_Intro=A genuinely nested popup: the outer note holds the instructions and never closes on its own — the inner popup's own trigger button sits inline in its content, and its Okay button is invisible and full-screen until a CSS countdown finishes.
@@ -210,11 +220,10 @@ Showcase_Countdown_Button_StartBidding=Start Bidding
 
 Ending_Title=Editor's Note
 Ending_Subtitle=August 1923
-Ending_Winner={winnerName} has won the day.
-Ending_SharedGlory=There were {winnerCount} siblings who will share the glory.
-Ending_UnlockedPrefix=You have unlocked the
-Ending_Name="There Could Never Be Peace"
-Ending_UnlockedSuffix=ending.
+Ending_Winner={playerName[winner]} has won the day.
+Ending_SharedGlory=The family has won the day. There were {winnerCount} siblings who will share the glory.
+Ending_Unlocked=You have unlocked the **"{endingTitle}"** ending.
+Ending_Name=There Could Never Be Peace
 Ending_CloseHint=Close this popup to end the game.
 
 Demo_BackToSquare=← Back to the square
@@ -265,5 +274,4 @@ Demo_Ending_Title=What Waits Below
 Demo_Ending_Subtitle=A Demo Ending
 Demo_Ending_Narrative=You lower a lantern into the well and finally see it — pale eyes, patient and old, staring back from the depths beneath {townName}.
 DemoEnding_WellDepths=END-WellDepths
-Demo_Ending_Heading_EndingName="{demoEnding}"
 Demo_Ending_Directive=Close this popup to end this demo playthrough.
