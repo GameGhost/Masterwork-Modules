@@ -1,10 +1,13 @@
 # Masterwork-authored passage (not extractor output) — replaces the reference app's native
-# ViewRankingPage UI. Reached once winnerA-D and winnerCount are set (by Scoring_01_ScoreEntry, Scoring_02_TieBreaker1 or
-# Scoring_03_TieBreaker2). Builds a ranked player list (array of records + toSorted), then displays each
-# player's rank position with a crown on whoever shares the top score — covers both a single winner
-# and a family win. Continue hands off to Ending_Start, which navigates to whichever ending was
-# already decided by the story (Ending_Start_next) — Scoring_04_Ranking itself never picks an ending, only
-# the winner display.
+# ViewRankingPage UI. Reached once `leaders` and `winner` are set (by Scoring_01_ScoreEntry,
+# Scoring_02_TieBreaker1 or Scoring_03_TieBreaker2). Ranks the players in play by points, with a crown
+# on the winner, or on everyone who shares the win. Continue hands off to Ending_Start, which navigates
+# to whichever ending was already decided by the story (Ending_Start_next) — Scoring_04_Ranking itself
+# never picks an ending, only the winner display.
+#
+# Players with equal points share a place, and the next place is skipped (1st, 2nd, 2nd, 4th). They're
+# listed in letter order, since toSorted keeps equal items in theirs. The winners' extra point lifts them
+# above anyone they beat on a tie-break, and changes no other place.
 #
 # All four rows sit inside one outer `section style: 'rank-panel'` — the fixed-size element carrying
 # panel_ranking.png's own background (style.css's own comment on .style-rank-panel explains why this
@@ -34,86 +37,63 @@ layout: 'ranking'
 nodes:
 - type: 'let'
   var: 'playerScores'
-  expr: '[{ player_name: playerNameA, points: scoreA + (winnerA ? 1 : 0) }, { player_name: playerNameB, points: scoreB + (winnerB ? 1 : 0) }, { player_name: playerNameC, points: scoreC + (winnerC ? 1 : 0) }, { player_name: playerNameD, points: scoreD + (winnerD ? 1 : 0) }]'
+  expr: '[]'
+- type: 'foreach'
+  var: 'player'
+  in: 'players'
+  do:
+  - type: 'let'
+    var: 'playerScores'
+    expr: '[..playerScores, { player: player, points: score[player] + leaders.countif(player) }]'
 - type: 'let'
   var: 'rankedPlayers'
   expr: 'playerScores.toSorted("descending", "points")'
+# Transitional (Masterwork-Modules#156): for endings that don't use winner yet.
 - type: 'assign'
   var: 'winnerName'
   # ../en-US.restext:2409 | "The family"
-  expr: 'winnerCount > 1 ? "restext://FinalScoring_Winner_TheFamily" : rankedPlayers[0].player_name'
+  expr: 'winner == "" ? "restext://FinalScoring_Winner_TheFamily" : playerName[winner]'
 - type: 'let'
-  var: 'topScore'
-  expr: 'rankedPlayers[0].points'
+  var: 'placeNames'
+  # ../en-US.restext:2399 | FinalScoring_Rank_1st | "1st"
+  # ../en-US.restext:2400 | FinalScoring_Rank_2nd | "2nd"
+  # ../en-US.restext:2401 | FinalScoring_Rank_3rd | "3rd"
+  # ../en-US.restext:2402 | FinalScoring_Rank_4th | "4th"
+  expr: '["restext://FinalScoring_Rank_1st", "restext://FinalScoring_Rank_2nd", "restext://FinalScoring_Rank_3rd", "restext://FinalScoring_Rank_4th"]'
+- type: 'let'
+  var: 'rows'
+  expr: '[0, 1, 2, 3]'
+- type: 'let'
+  var: 'place'
+  expr: '1'
 - type: 'section'
   style: 'rank-panel'
   content:
-  - type: 'section'
-    style: 'rank-row'
-    content:
-    - type: 'text'
-      # ../en-US.restext:2399 | "1st"
-      value: 'restext://FinalScoring_Rank_1st'
-      style: 'rank-degree'
-    - type: 'text'
-      value: '{rankedPlayers[0].player_name}'
-      style: 'rank-name'
-    - type: 'conditional'
-      if: 'rankedPlayers[0].points == topScore'
-      then:
-      - type: 'image'
-        asset: 'image://inputs/ranking_crown'
-  - type: 'section'
-    style: 'rank-row'
-    content:
-    - type: 'text'
-      # ../en-US.restext:2400 | "2nd"
-      value: 'restext://FinalScoring_Rank_2nd'
-      style: 'rank-degree'
-    - type: 'text'
-      value: '{rankedPlayers[1].player_name}'
-      style: 'rank-name'
-    - type: 'conditional'
-      if: 'rankedPlayers[1].points == topScore'
-      then:
-      - type: 'image'
-        asset: 'image://inputs/ranking_crown'
-  - type: 'section'
-    style: 'rank-row'
-    content:
-    - type: 'conditional'
-      if: 'playerCount >= 3'
-      then:
-      - type: 'text'
-        # ../en-US.restext:2401 | "3rd"
-        value: 'restext://FinalScoring_Rank_3rd'
-        style: 'rank-degree'
-      - type: 'text'
-        value: '{rankedPlayers[2].player_name}'
-        style: 'rank-name'
+  - type: 'foreach'
+    var: 'row'
+    in: 'rows'
+    do:
+    - type: 'section'
+      style: 'rank-row'
+      content:
       - type: 'conditional'
-        if: 'rankedPlayers[2].points == topScore'
+        if: 'row < rankedPlayers.count()'
         then:
-        - type: 'image'
-          asset: 'image://inputs/ranking_crown'
-  - type: 'section'
-    style: 'rank-row'
-    content:
-    - type: 'conditional'
-      if: 'playerCount >= 4'
-      then:
-      - type: 'text'
-        # ../en-US.restext:2402 | "4th"
-        value: 'restext://FinalScoring_Rank_4th'
-        style: 'rank-degree'
-      - type: 'text'
-        value: '{rankedPlayers[3].player_name}'
-        style: 'rank-name'
-      - type: 'conditional'
-        if: 'rankedPlayers[3].points == topScore'
-        then:
-        - type: 'image'
-          asset: 'image://inputs/ranking_crown'
+        # The place above if the points are equal, else the row's number.
+        - type: 'let'
+          var: 'place'
+          expr: 'row > 0 && rankedPlayers[row].points == rankedPlayers[row - 1].points ? place : row + 1'
+        - type: 'text'
+          value: '{placeNames[place - 1]}'
+          style: 'rank-degree'
+        - type: 'text'
+          value: '{playerName[rankedPlayers[row].player]}'
+          style: 'rank-name'
+        - type: 'conditional'
+          if: 'leaders.countif(rankedPlayers[row].player) > 0'
+          then:
+          - type: 'image'
+            asset: 'image://inputs/ranking_crown'
 - type: 'link'
   # ../en-US.restext:2387 | "Continue"
   label: 'restext://Common_Continue'

@@ -16,8 +16,8 @@
     - Shared keys the passages use (Common_Close and the like): added if missing, never overwritten.
       One with a different value has to be settled by hand.
     - Variables: variables/players.yaml and scoring.yaml, as template-players.yaml and
-      template-scoring.yaml. Another declaration of one of their variables is removed, so each
-      variable is declared once.
+      template-scoring.yaml, types included. Another declaration of one of their variables is
+      removed, so each variable is declared once.
 
     Intro_Preparations (after setup) and Ending_Start (after the ranking) belong to each scenario.
     Template passages link to them, so their IDs must be the same in every module.
@@ -99,8 +99,13 @@ function Get-Strings([string[]]$Lines) {
 
 function Get-PassageId([string]$Text) { [regex]::Match($Text, "(?m)^passage_id:[ \t]*['`"]?([^'`"\r\n]+)").Groups[1].Value }
 
+# The names under variables:, not those of the types beside it.
 function Get-DeclaredVariables([string]$Path) {
-    [regex]::Matches((Get-Comparable $Path), '(?m)^  (\w+):') | ForEach-Object { $_.Groups[1].Value }
+    $section = ''
+    foreach ($line in (Get-Comparable $Path).Split("`n")) {
+        if ($line -match '^(\w+):') { $section = $Matches[1] }
+        elseif ($section -ceq 'variables' -and $line -match '^  (\w+):') { $Matches[1] }
+    }
 }
 
 # $Text without the declarations of $Names under variables:, and which of them it had. Everything

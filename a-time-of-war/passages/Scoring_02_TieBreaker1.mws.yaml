@@ -1,11 +1,10 @@
 # Masterwork-authored passage (not extractor output) — replaces the reference app's native
 # ViewTieBreaker UI's first round (Assets/Scripts/UI/ViewTieBreaker.cs, OnTieBreaker1/
 # OnContinueButton's isTieBreaker1 branch). Reached from Scoring_01_ScoreEntry when 2+ players
-# share the top score. Shows only the tied players (scoreX == maxScore, computed on
-# Scoring_01_ScoreEntry's Continue and still live as a let var), each with a self-reported
-# "completed their Masterwork" checkbox. Zero checked -> family win; exactly one checked -> that
-# player wins outright (+1 score bump, matching ViewTieBreaker.cs); two or more checked -> a
-# second tie-break round (Scoring_03_TieBreaker2).
+# share the top score. Shows only the tied players (`leaders`), each with a self-reported "completed their
+# Masterwork" checkbox. Exactly one checked -> that player wins outright. Two or more checked -> those
+# go on to a second tie-break round (Scoring_03_TieBreaker2). Zero checked -> every tied player goes on
+# to it, as the rulebook says ("If still tied", p. 24), where the reference app gives the family the win.
 #
 # Each row is a `section style: 'score-row'` (same shape as Scoring_01_ScoreEntry, see style.css's
 # own comment) — being a real block-level element per row means the old needs_break bookkeeping
@@ -37,103 +36,48 @@ nodes:
       # ../en-US.restext:2103 | "Completed Masterwork"
       value: 'restext://FinalScoring_TieBreaker1_HeaderCompleted'
       style: 'score-heading'
-  - type: 'conditional'
-    if: 'winnerA'
-    then:
+  - type: 'foreach'
+    var: 'player'
+    in: 'leaders'
+    do:
     - type: 'section'
       style: 'score-row'
       content:
       - type: 'text'
-        value: '{playerNameA}'
+        value: '{playerName[player]}'
         style: 'player-label'
       - type: 'input'
         style: 'check-input'
-        var: 'masterworkCompletedA'
-  - type: 'conditional'
-    if: 'winnerB'
-    then:
-    - type: 'section'
-      style: 'score-row'
-      content:
-      - type: 'text'
-        value: '{playerNameB}'
-        style: 'player-label'
-      - type: 'input'
-        style: 'check-input'
-        var: 'masterworkCompletedB'
-  - type: 'conditional'
-    if: 'winnerC'
-    then:
-    - type: 'section'
-      style: 'score-row'
-      content:
-      - type: 'text'
-        value: '{playerNameC}'
-        style: 'player-label'
-      - type: 'input'
-        style: 'check-input'
-        var: 'masterworkCompletedC'
-  - type: 'conditional'
-    if: 'winnerD'
-    then:
-    - type: 'section'
-      style: 'score-row'
-      content:
-      - type: 'text'
-        value: '{playerNameD}'
-        style: 'player-label'
-      - type: 'input'
-        style: 'check-input'
-        var: 'masterworkCompletedD'
+        var: 'masterworkCompleted[player]'
 - type: 'link'
   # ../en-US.restext:2085 | "Continue"
   label: 'restext://Common_Continue'
   style: 'btn-brown'
   onclick:
   - type: 'let'
-    var: 'masterworkCompletedCount'
-    expr: '(masterworkCompletedA ? 1 : 0) + (masterworkCompletedB ? 1 : 0) + (masterworkCompletedC ? 1 : 0) + (masterworkCompletedD ? 1 : 0)'
+    var: 'completedPlayers'
+    expr: '[]'
+  - type: 'foreach'
+    var: 'player'
+    in: 'leaders'
+    do:
+    - type: 'conditional'
+      if: 'masterworkCompleted[player]'
+      then:
+      - type: 'let'
+        var: 'completedPlayers'
+        expr: '[..completedPlayers, player]'
   - type: 'conditional'
-    if: 'masterworkCompletedCount > 0'
+    if: 'completedPlayers.count() > 0'
     then:
-    - type: 'conditional'
-      if: 'winnerA && !masterworkCompletedA'
-      then:
-      - type: 'assign'
-        var: 'winnerA'
-        expr: 'false'
-      - type: 'assign'
-        var: 'winnerCount'
-        expr: 'winnerCount - 1'
-    - type: 'conditional'
-      if: 'winnerB && !masterworkCompletedB'
-      then:
-      - type: 'assign'
-        var: 'winnerB'
-        expr: 'false'
-      - type: 'assign'
-        var: 'winnerCount'
-        expr: 'winnerCount - 1'
-    - type: 'conditional'
-      if: 'winnerC && !masterworkCompletedC'
-      then:
-      - type: 'assign'
-        var: 'winnerC'
-        expr: 'false'
-      - type: 'assign'
-        var: 'winnerCount'
-        expr: 'winnerCount - 1'
-    - type: 'conditional'
-      if: 'winnerD && !masterworkCompletedD'
-      then:
-      - type: 'assign'
-        var: 'winnerD'
-        expr: 'false'
-      - type: 'assign'
-        var: 'winnerCount'
-        expr: 'winnerCount - 1'
+    - type: 'assign'
+      var: 'leaders'
+      expr: 'completedPlayers'
+  - type: 'assign'
+    var: 'winner'
+    expr: 'leaders.count() == 1 ? leaders[0] : ""'
   - type: 'conditional'
-    if: 'winnerCount == 1'
+    if: 'winner != ""'
     then:
     - type: 'goto'
       target: 'Scoring_04_Ranking'

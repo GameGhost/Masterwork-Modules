@@ -1,5 +1,5 @@
 # Masterwork-authored onboarding passage (not extractor output) — see CLAUDE.md in the repo root.
-# Same self-navigating input pattern as Setup_03_PlayerNameA. After the greeting, a game with four
+# Same self-navigating input pattern as Setup_04_PlayerNameB. After the greeting, a game with four
 # players goes on to the last name.
 ---
 format: 'mws/0.6'
@@ -12,8 +12,14 @@ layout: 'player_setup'
 audio:
   music: 'audio://bgm/setup_theme'
 nodes:
+- type: 'let'
+  var: 'enteredName'
+  expr: 'playerName["C"].toLower().replace(" ", "")'
+- type: 'let'
+  var: 'nameTaken'
+  expr: 'playerName["C"] != "" && (enteredName == playerName["A"].toLower().replace(" ", "") || enteredName == playerName["B"].toLower().replace(" ", ""))'
 - type: 'conditional'
-  if: 'playerNameC == ""'
+  if: 'playerName["C"] == "" || nameTaken'
   then:
   - type: 'text'
     # ../en-US.restext:2420 | "Carefully pass the storyb..."
@@ -21,12 +27,19 @@ nodes:
     style: 'setup-alert'
   - type: 'break'
     style: 'paragraph'
+  - type: 'conditional'
+    if: 'nameTaken'
+    then:
+    - type: 'text'
+      # ../en-US.restext:2435 | "That name is already take..."
+      value: 'restext://Setup_NameEntry_NameTaken'
+      style: 'setup-input-label'
   - type: 'text'
     # ../en-US.restext:2416 | "Player C - Please enter y..."
     value: 'restext://Setup_NameEntry_Label_C'
     style: 'setup-input-label'
   - type: 'input'
-    var: 'playerNameC'
+    var: 'playerName["C"]'
     style: 'setup-input'
   - type: 'link'
     # ../en-US.restext:2387 | "Continue"
@@ -34,6 +47,13 @@ nodes:
     style: 'btn-brown'
     target: 'Setup_05_PlayerNameC'
     snapshot: false
+    onclick:
+    # Transitional (Masterwork-Modules#156): for scenario passages that don't use player letters yet.
+    - type: 'assign'
+      var: 'playerNameC'
+      expr: 'playerName["C"]'
+  # Torn-parchment note popup (screenshot: Setup-04) — auto-displays once the name is accepted, replacing
+  # this passage's own re-render of the input branch above.
   else:
   - type: 'popup'
     layout: 'note_clear'
@@ -49,7 +69,7 @@ nodes:
       value: '{nameGreeting}'
     - type: 'break'
     - type: 'text'
-      value: '{playerNameC}'
+      value: '{playerName["C"]}'
       style: 'text-xl'
     - type: 'break'
       style: 'paragraph'
@@ -58,5 +78,16 @@ nodes:
       value: 'restext://Setup_WarmRegards'
     # ../en-US.restext:2387 | "Continue"
     okay: 'restext://Common_Continue'
-    target: '${playerCount > 3 ? "Setup_06_PlayerNameD" : "Setup_07_TownNameEntry"}'
-    snapshot: false
+    # Each screen is a timeline entry. The town name's label is its own title.
+    onclose:
+    - type: 'conditional'
+      if: 'players.count() > 3'
+      then:
+      - type: 'goto'
+        target: 'Setup_06_PlayerNameD'
+        # ../en-US.restext:2439 | "Player D's name"
+        snapshot: 'restext://Setup_05_PlayerNameC_Timeline'
+      else:
+      - type: 'goto'
+        target: 'Setup_07_TownNameEntry'
+        snapshot: true

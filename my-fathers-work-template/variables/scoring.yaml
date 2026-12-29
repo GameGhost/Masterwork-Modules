@@ -1,30 +1,21 @@
-# Session variables backing the score-entry, tie-break and ranking passages (Scoring_01_ScoreEntry, Scoring_02_TieBreaker1,
-# Scoring_03_TieBreaker2, Scoring_04_Ranking).
+# Session variables backing the score-entry, tie-break and ranking passages (Scoring_01_ScoreEntry,
+# Scoring_02_TieBreaker1, Scoring_03_TieBreaker2, Scoring_04_Ranking).
 variables:
-  scoreA: int
-  scoreB: int
-  scoreC: int
-  scoreD: int
+  score: { type: 'map', keyType: 'player', itemType: 'int' }
 
   # Tie round 1: did this player complete their Masterwork? Self-reported by the players at the
   # table, not derived from any tracked game state.
-  masterworkCompletedA: bool
-  masterworkCompletedB: bool
-  masterworkCompletedC: bool
-  masterworkCompletedD: bool
+  masterworkCompleted: { type: 'map', keyType: 'player', itemType: 'bool' }
 
-  # Tie round 2: "Estate Upgrades" count for whichever players are still tied after round 1 —
-  # added into their scoreA-D total, never used standalone.
-  estateUpgradeCountA: int
-  estateUpgradeCountB: int
-  estateUpgradeCountC: int
-  estateUpgradeCountD: int
+  # Tie round 2: how many Estate Upgrades does each player still tied after round 1 have?
+  estateUpgradeCount: { type: 'map', keyType: 'player', itemType: 'int' }
 
-  # Winner Tracking
-  winnerA: bool
-  winnerB: bool
-  winnerC: bool
-  winnerD: bool
-  winnerCount: int
+  # The players who can still win: first everyone on the top score, then those each tie-break leaves.
+  # In the ranking they're the winner, or the players who share the win.
+  leaders: { type: 'array', itemType: 'player' }
+  # "" when the win is shared.
+  winner: 'player'
 
+  # Transitional: the winner's name, or "The family", for endings that don't use winner yet.
+  # Masterwork-Modules#156 removes it.
   winnerName: 'string'
