@@ -5,6 +5,9 @@ were added where the script broke off.
 
 ## The good side won: the monsters are real
 
+Passages: [`Gen3_Prosperity_R1_Intro_02_HuntSetup`](../passages/Gen3_Prosperity_R1_Intro_02_HuntSetup.mws.yaml),
+[`Gen3_Prosperity_R1_Intro_04_EquitableValues`](../passages/Gen3_Prosperity_R1_Intro_04_EquitableValues.mws.yaml)
+
 **NOTE: If we do ever add a 5th player, the HUNT on this leg is not coded for 5 players.**
 
 BONUS - Place an End-game goal if one of the Buildings that was Concealed.
@@ -12,6 +15,10 @@ BONUS - Place an End-game goal if one of the Buildings that was Concealed.
 Equity - Players that are behind are given a little boost.
 
 ### Good Wolves
+
+Passages: [`Gen3_Prosperity_R1_WolvesAmends_01_Message`](../passages/Gen3_Prosperity_R1_WolvesAmends_01_Message.mws.yaml),
+[`Gen3_Prosperity_AngryMobMessage`](../passages/Gen3_Prosperity_AngryMobMessage.mws.yaml),
+[`Gen3_Prosperity_R2_Frenzy_01_Proposal`](../passages/Gen3_Prosperity_R2_Frenzy_01_Proposal.mws.yaml)
 
 Monsters - REAL
 
@@ -30,6 +37,9 @@ put a storybook token on the Angy Mob token.
 Perhaps we should start a FRENZY in town.
 
 ### Good Hunters
+
+Passages: [`Gen3_Prosperity_R1_Hunt_01_Preparation`](../passages/Gen3_Prosperity_R1_Hunt_01_Preparation.mws.yaml),
+[`Gen3_Prosperity_R2_Hunt_05_Fate`](../passages/Gen3_Prosperity_R2_Hunt_05_Fate.mws.yaml)
 
 Hunters - MONSTERS ARE REAL
 
@@ -74,9 +84,16 @@ Original: [`GoodNote-Goals_`](../.source/TheCostofDisease_Eng_v10.cs#L22539)
 
 ## The evil side won: the Hunters' monsters are not real
 
+Passages: [`Gen3_GloomyGothic_R1_Intro_05_LosingFactionAid`](../passages/Gen3_GloomyGothic_R1_Intro_05_LosingFactionAid.mws.yaml)
+
 LosingOrderAid entry should NOT appear if no one has joined the Losing faction.
 
 ### EVIL WOLVES
+
+Passages: [`Gen3_GloomyGothic_R1_Intro_07_CharityVial`](../passages/Gen3_GloomyGothic_R1_Intro_07_CharityVial.mws.yaml),
+[`Gen3_GloomyGothic_R1_WolvesDonation_01_Request`](../passages/Gen3_GloomyGothic_R1_WolvesDonation_01_Request.mws.yaml),
+[`Gen3_GloomyGothic_MasterworkMessage`](../passages/Gen3_GloomyGothic_MasterworkMessage.mws.yaml),
+[`Gen3_GloomyGothic_R3_ResearchAward`](../passages/Gen3_GloomyGothic_R3_ResearchAward.mws.yaml)
 
 - EVIL bonus - players given a token
 - GOOD penalty - can't use Monster Spawn in town. Gain Creepy.
@@ -114,6 +131,11 @@ Other ideas -
 - Occult Experiments Encouraged - Most receives points.
 
 ### EVIL HUNTERS
+
+Passages: [`Gen3_GloomyGothic_R1_Intro_07_CharityPenalty`](../passages/Gen3_GloomyGothic_R1_Intro_07_CharityPenalty.mws.yaml),
+[`Gen3_GloomyGothic_R1_HuntersVote_02_Vote`](../passages/Gen3_GloomyGothic_R1_HuntersVote_02_Vote.mws.yaml),
+[`Gen3_GloomyGothic_R2_GrandContest_03_Donation`](../passages/Gen3_GloomyGothic_R2_GrandContest_03_Donation.mws.yaml),
+[`Gen3_GloomyGothic_R1_HuntersTax`](../passages/Gen3_GloomyGothic_R1_HuntersTax.mws.yaml)
 
 - GOOD consequence - can't use token. Also move on Creepy.
 - If Bank was built - Mayor Award

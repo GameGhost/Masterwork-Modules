@@ -1,0 +1,52 @@
+﻿# ../.source/TheCostofDisease_Eng_v10.cs:26551
+---
+format: 'mws/0.6'
+passage_id: 'Gen3_NoUniversity_R1_DistrustInMedicine'
+# ../en-US.restext:1764 | "Distrust in Medicine"
+title: 'restext://Gen3_NoUniversity_R1_DistrustInMedicine_Title'
+layout: 'narration'
+nodes:
+# ../.source/TheCostofDisease_Eng_v10.cs:26560
+- type: 'text'
+  # ../en-US.restext:1765 | "With the Hospital slowly ..."
+  value: 'restext://Gen3_NoUniversity_R1_DistrustInMedicine_Narrative_01'
+# ../.source/TheCostofDisease_Eng_v10.cs:26561
+- type: 'break'
+  style: 'paragraph'
+# ../.source/TheCostofDisease_Eng_v10.cs:26563
+- type: 'text'
+  # ../en-US.restext:1766 | "Having no target for thei..."
+  value: 'restext://Gen3_NoUniversity_R1_DistrustInMedicine_Narrative_02'
+# ../.source/TheCostofDisease_Eng_v10.cs:26566
+- type: 'break'
+  style: 'paragraph'
+# ../.source/TheCostofDisease_Eng_v10.cs:26570
+- type: 'popup'
+  layout: 'setup'
+  # ../en-US.restext:37 | "Click to continue..."
+  label: 'restext://Click_ToContinue'
+  target: 'Gen3_NoUniversity_R1_ParentStudy_01_JournalEntries' # ./Gen3_NoUniversity_R1_ParentStudy_01_JournalEntries.mws.yaml
+  # ../en-US.restext:347 | "Close"
+  okay: 'restext://UIButton_Close'
+  snapshot: true
+  header:
+  # ../.source/TheCostofDisease_Eng_v10.cs:26592
+  - type: 'image'
+    asset: 'image://setup/AngryMob_Icon'
+    style: 'setup-image'
+  content:
+  # ../.source/TheCostofDisease_Eng_v10.cs:26601
+  - type: 'conditional'
+    if: 'yellowFeverCurePlayerName == "" || yellowFeverCurePlayerName == 0'
+    then:
+    # ../.source/TheCostofDisease_Eng_v10.cs:26602
+    - type: 'assign'
+      var: 'yellowFeverCurePlayerName'
+      expr: 'playerNameA'
+  # ../.source/TheCostofDisease_Eng_v10.cs:26593
+  - type: 'break'
+    style: 'paragraph'
+  # ../.source/TheCostofDisease_Eng_v10.cs:26597
+  - type: 'text'
+    # ../en-US.restext:1767 | "**Move the** {icon:angrym..."
+    value: 'restext://Gen3_NoUniversity_R1_DistrustInMedicine_Directive'

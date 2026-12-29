@@ -1,0 +1,179 @@
+﻿# ../.source/TheCostofDisease_Eng_v10.cs:1618
+---
+format: 'mws/0.6'
+passage_id: 'Gen1_Fever_R1_Hub'
+# ../en-US.restext:345 | "YELLOW FEVER"
+title: 'restext://Title_YellowFever'
+# ../en-US.restext:321 | "Early Years"
+subtitle: 'restext://Title_EarlyYears'
+tags:
+- 'HUB'
+layout: 'hub_early'
+nodes:
+# ../.source/TheCostofDisease_Eng_v10.cs:1625
+- type: 'assign'
+  var: 'round'
+  expr: '1'
+# ../.source/TheCostofDisease_Eng_v10.cs:1627
+- type: 'conditional'
+  if: '!yellowFeverSetupShown'
+  then:
+  # The source drew the start player inside the setup popup, so every hub visit before the first
+  # track visit showed a new one. It's drawn once now, on the first visit.
+  - type: 'conditional'
+    if: 'startPlayerName == ""'
+    then:
+    # ../.source/TheCostofDisease_Eng_v10.cs:1672
+    - type: 'switch'
+      on: 'playerCount'
+      cases:
+      - match: 2
+        nodes:
+        # ../.source/TheCostofDisease_Eng_v10.cs:1674
+        - type: 'assign'
+          var: 'startPlayerName'
+          expr: '[playerNameA, playerNameB].shuffled("Gen1_Fever_R1_Hub_StartPlayerNameTwoPlayers")[0]'
+      - match: 3
+        nodes:
+        # ../.source/TheCostofDisease_Eng_v10.cs:1678
+        - type: 'assign'
+          var: 'startPlayerName'
+          expr: '[playerNameA, playerNameB, playerNameC].shuffled("Gen1_Fever_R1_Hub_StartPlayerNameThreePlayers")[0]'
+      - match: 4
+        nodes:
+        # ../.source/TheCostofDisease_Eng_v10.cs:1682
+        - type: 'assign'
+          var: 'startPlayerName'
+          expr: '[playerNameA, playerNameB, playerNameC, playerNameD].shuffled("Gen1_Fever_R1_Hub_StartPlayerNameFourPlayers")[0]'
+  # ../.source/TheCostofDisease_Eng_v10.cs:1631
+  - type: 'popup'
+    layout: 'setup'
+    # ../en-US.restext:346 | "Accept"
+    okay: 'restext://UIButton_Accept'
+    header:
+    # ../.source/TheCostofDisease_Eng_v10.cs:1635
+    - type: 'image'
+      asset: 'image://setup/StartPlayerToken'
+      style: 'setup-image'
+    content:
+    # ../.source/TheCostofDisease_Eng_v10.cs:1638
+    - type: 'text'
+      # ../en-US.restext:376 | "Turn to **The Cost of Dis..."
+      value: 'restext://Gen1_Fever_R1_Hub_Directive_01'
+    # ../.source/TheCostofDisease_Eng_v10.cs:1657
+    - type: 'break'
+    # ../.source/TheCostofDisease_Eng_v10.cs:1658
+    - type: 'text'
+      # ../en-US.restext:377 | "Retrieve the {icon:s1_hea..."
+      value: 'restext://Gen1_Fever_R1_Hub_Directive_02'
+    - type: 'let'
+      var: '_rnd_startPlayerName'
+      expr: 'startPlayerName'
+    # ../.source/TheCostofDisease_Eng_v10.cs:1662
+    - type: 'break'
+    - type: 'text'
+      # ../en-US.restext:378 | "Give the **Start Player**..."
+      value: 'restext://Gen1_Fever_R1_Hub_Directive_03'
+      lets:
+      - '_rnd_startPlayerName'
+# ../.source/TheCostofDisease_Eng_v10.cs:1696
+- type: 'section'
+  # ../en-US.restext:141 | "**BUILD A HOSPITAL**"
+  title: 'restext://Heading_BuildHospital'
+  style: 'hub-card'
+  content:
+  # ../.source/TheCostofDisease_Eng_v10.cs:1704
+  - type: 'text'
+    # ../en-US.restext:184 | "The church can no longer ..."
+    value: 'restext://Directive_ChurchDonationsBuildHospital'
+  # ../.source/TheCostofDisease_Eng_v10.cs:1714
+  - type: 'break'
+    style: 'paragraph'
+  # ../.source/TheCostofDisease_Eng_v10.cs:1716
+  - type: 'text'
+    # ../en-US.restext:379 | "At the end of the Generat..."
+    value: 'restext://Gen1_Fever_R1_Hub_Directive_04'
+# ../.source/TheCostofDisease_Eng_v10.cs:1730
+- type: 'break'
+  style: 'paragraph'
+# ../.source/TheCostofDisease_Eng_v10.cs:1732
+- type: 'conditional'
+  if: 'creepyEventResolved == 0'
+  then:
+  # ../.source/TheCostofDisease_Eng_v10.cs:1736
+  - type: 'section'
+    # ../en-US.restext:138 | "{icon:storybook} **Attrac..."
+    title: 'restext://Heading_AttractingAttention'
+    style: 'hub-card'
+    content:
+    # ../.source/TheCostofDisease_Eng_v10.cs:1745
+    - type: 'text'
+      # ../en-US.restext:279 | "If a player reaches the *..."
+      value: 'restext://Resource_CreepyTrack_4thSpace_Lead'
+    # ../.source/TheCostofDisease_Eng_v10.cs:1753
+    - type: 'link'
+      # ../en-US.restext:49 | "click here"
+      label: 'restext://Click_Here_Plain'
+      target: 'Gen1_Fever_CreepyEvent_01_PlayerSelect' # ./Gen1_Fever_CreepyEvent_01_PlayerSelect.mws.yaml
+      snapshot: true
+  # ../.source/TheCostofDisease_Eng_v10.cs:1755
+  - type: 'break'
+    style: 'paragraph'
+# ../.source/TheCostofDisease_Eng_v10.cs:1758
+- type: 'conditional'
+  if: 'sanityEventResolved == 0'
+  then:
+  # ../.source/TheCostofDisease_Eng_v10.cs:1762
+  - type: 'section'
+    # ../en-US.restext:160 | "{icon:storybook} **The Ma..."
+    title: 'restext://Heading_MarkOfGenius'
+    style: 'hub-card'
+    content:
+    # ../.source/TheCostofDisease_Eng_v10.cs:1771
+    - type: 'text'
+      # ../en-US.restext:290 | "If a player reaches the *..."
+      value: 'restext://Resource_InsanityTrack_3rdSpace_Lead'
+    # ../.source/TheCostofDisease_Eng_v10.cs:1779
+    - type: 'link'
+      # ../en-US.restext:48 | "click here."
+      label: 'restext://Click_Here_Period'
+      target: 'Gen1_Fever_SanityEvent_01_PlayerSelect' # ./Gen1_Fever_SanityEvent_01_PlayerSelect.mws.yaml
+      snapshot: true
+# ../.source/TheCostofDisease_Eng_v10.cs:1782
+- type: 'break'
+  style: 'paragraph'
+# ../.source/TheCostofDisease_Eng_v10.cs:1786
+- type: 'section'
+  # ../en-US.restext:148 | "**Second round Event - El..."
+  title: 'restext://Heading_ElectionSeason'
+  style: 'hub-card'
+  content:
+  # ../.source/TheCostofDisease_Eng_v10.cs:1794
+  - type: 'text'
+    # ../en-US.restext:115 | "Political pandering may r..."
+    value: 'restext://Election_PanderingFlavor'
+  # ../.source/TheCostofDisease_Eng_v10.cs:1797
+  - type: 'break'
+    style: 'paragraph'
+  # ../.source/TheCostofDisease_Eng_v10.cs:1801
+  - type: 'popup'
+    layout: 'end_of_round'
+    # ../en-US.restext:380 | "Click here to continue to..."
+    label: 'restext://Gen1_Fever_R1_Hub_Button'
+    target: 'Gen1_Fever_R1_FortuitousAssistance' # ./Gen1_Fever_R1_FortuitousAssistance.mws.yaml
+    # ../en-US.restext:351 | "End of Round"
+    okay: 'restext://UIButton_EndOfRound'
+    onclose:
+    - type: 'assign'
+      var: '_ProgressRound'
+      expr: '1'
+    snapshot: true
+    content:
+    - type: 'text'
+      # ../en-US.restext:381 | "The Early Years of the Fi..."
+      value: 'restext://Gen1_Fever_R1_Hub_Directive_05'
+    - type: 'break'
+      style: 'paragraph'
+    - type: 'text'
+      # ../en-US.restext:305 | "Then, perform all Start o..."
+      value: 'restext://Round_StartMiddleYears_Rule'

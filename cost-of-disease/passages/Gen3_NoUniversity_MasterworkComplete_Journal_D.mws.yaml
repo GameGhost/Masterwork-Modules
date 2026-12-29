@@ -1,0 +1,76 @@
+﻿# ../.source/TheCostofDisease_Eng_v10.cs:18938
+# include_passage target — spliced into other passages' bodies at render time; never displays its own title
+---
+format: 'mws/0.6'
+passage_id: 'Gen3_NoUniversity_MasterworkComplete_Journal_D'
+layout: 'narration'
+nodes:
+# ../.source/TheCostofDisease_Eng_v10.cs:18942
+- type: 'let'
+  var: '_rnd_masterworkExclamationD'
+  # ../en-US.restext:269 | Narrative_MasterworkExclaim_WorkDone | "The Work is Done"
+  # ../en-US.restext:266 | Narrative_MasterworkExclaim_Impossible | "I Have Done the Impossible"
+  # ../en-US.restext:268 | Narrative_MasterworkExclaim_LegacyEnsured | "My Legacy is Ensured"
+  # ../en-US.restext:267 | Narrative_MasterworkExclaim_Laugh | "AH HA HA HAAAAA!!!"
+  # ../en-US.restext:264 | Narrative_MasterworkExclaim_GloriousCreation | "My Glorious Creation"
+  # ../en-US.restext:265 | Narrative_MasterworkExclaim_GloryForever | "The Glory is Mine Forever!"
+  expr: '["restext://Narrative_MasterworkExclaim_WorkDone", "restext://Narrative_MasterworkExclaim_Impossible", "restext://Narrative_MasterworkExclaim_LegacyEnsured", "restext://Narrative_MasterworkExclaim_Laugh", "restext://Narrative_MasterworkExclaim_GloriousCreation", "restext://Narrative_MasterworkExclaim_GloryForever"].shuffled("Gen3_NoUniversity_MasterworkComplete_Journal_D_MasterworkExclamationD")[0]'
+# ../.source/TheCostofDisease_Eng_v10.cs:18942
+- type: 'text'
+  # ../en-US.restext:1255 | "**{_rnd_masterworkExclama..."
+  value: 'restext://Gen3_NoUniversity_MasterworkComplete_Journal_D_Heading'
+  lets:
+  - '_rnd_masterworkExclamationD'
+# ../.source/TheCostofDisease_Eng_v10.cs:18949
+- type: 'break'
+# ../.source/TheCostofDisease_Eng_v10.cs:18950
+- type: 'switch'
+  on: 'masterworkTypeD'
+  cases:
+  - match: 'creature'
+    nodes:
+    # ../.source/TheCostofDisease_Eng_v10.cs:18952
+    - type: 'text'
+      # ../en-US.restext:262 | "Upon the stroke of midnig..."
+      value: 'restext://Narrative_MasterworkCreation_Lightning'
+  - match: 'power'
+    nodes:
+    # ../.source/TheCostofDisease_Eng_v10.cs:18958
+    - type: 'text'
+      # ../en-US.restext:1257 | "To see my work in the fle..."
+      value: 'restext://Gen3_NoUniversity_MasterworkComplete_Journal_D_Narrative_MasterworkCreation_Superpower'
+  - match: 'robot'
+    nodes:
+    # ../.source/TheCostofDisease_Eng_v10.cs:18966
+    - type: 'text'
+      # ../en-US.restext:1258 | "A brief, blinding flash a..."
+      value: 'restext://Gen3_NoUniversity_MasterworkComplete_Journal_D_Narrative_MasterworkCreation_Robot'
+  - match: 'weapon'
+    nodes:
+    # ../.source/TheCostofDisease_Eng_v10.cs:18975
+    - type: 'text'
+      # ../en-US.restext:263 | "I seized the firing mecha..."
+      value: 'restext://Narrative_MasterworkCreation_Weapon'
+  - match: 'medicine'
+    nodes:
+    # ../.source/TheCostofDisease_Eng_v10.cs:18979
+    - type: 'text'
+      # ../en-US.restext:1259 | "I tapped the glass bottle..."
+      value: 'restext://Gen3_NoUniversity_MasterworkComplete_Journal_D_Narrative_MasterworkCreation_Medicine'
+  - match: 'drug'
+    nodes:
+    # ../.source/TheCostofDisease_Eng_v10.cs:18988
+    - type: 'text'
+      # ../en-US.restext:1260 | "I observed the effects as..."
+      value: 'restext://Gen3_NoUniversity_MasterworkComplete_Journal_D_Narrative_MasterworkCreation_Drug'
+  - match: 'demon'
+    nodes:
+    # ../.source/TheCostofDisease_Eng_v10.cs:18994
+    - type: 'text'
+      # ../en-US.restext:1261 | "The world darkened around..."
+      value: 'restext://Gen3_NoUniversity_MasterworkComplete_Journal_D_Narrative_MasterworkCreation_DemonicCreature'
+  default:
+  # ../.source/TheCostofDisease_Eng_v10.cs:19002
+  - type: 'text'
+    # ../en-US.restext:1256 | "The preparations proved t..."
+    value: 'restext://Gen3_NoUniversity_MasterworkComplete_Journal_D_Narrative_MasterworkCreation_Ritual'

@@ -4,6 +4,13 @@ The original authors' notes on Generation III when the University was built, in 
 
 ## The Ultimate Disease
 
+Passages: [`Gen3_University_R1_Intro_02_LegacyOfLeadership`](../passages/Gen3_University_R1_Intro_02_LegacyOfLeadership.mws.yaml),
+[`Gen3_University_R1_CharityLegacy`](../passages/Gen3_University_R1_CharityLegacy.mws.yaml),
+[`Gen3_University_R1_Intro_04_GuidingHandOfScience`](../passages/Gen3_University_R1_Intro_04_GuidingHandOfScience.mws.yaml),
+[`Gen3_University_R1_UltimateDisease_01_Proposal`](../passages/Gen3_University_R1_UltimateDisease_01_Proposal.mws.yaml),
+[`Gen3_University_R2_UltimateDisease_02_Vote`](../passages/Gen3_University_R2_UltimateDisease_02_Vote.mws.yaml),
+[`Gen3_University_R3_GenerationEnd_02_SciencePrize`](../passages/Gen3_University_R3_GenerationEnd_02_SciencePrize.mws.yaml)
+
 PostUni -
 
 - Mayor is rewarded.

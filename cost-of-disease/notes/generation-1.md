@@ -7,6 +7,12 @@ words.
 
 ### CREEPY 4
 
+Passages: [`Gen1_Fever_CreepyEvent_02_Offer`](../passages/Gen1_Fever_CreepyEvent_02_Offer.mws.yaml),
+[`Gen2_Devastation_R1_CreepyRefusalVisit`](../passages/Gen2_Devastation_R1_CreepyRefusalVisit.mws.yaml),
+[`Gen2_Hospital_R1_CreepyRefusalVisit`](../passages/Gen2_Hospital_R1_CreepyRefusalVisit.mws.yaml),
+[`Gen2_Devastation_R2_CreepyAcceptanceVisit_01_Visit`](../passages/Gen2_Devastation_R2_CreepyAcceptanceVisit_01_Visit.mws.yaml),
+[`Gen2_Hospital_R1_CreepyAcceptanceVisit`](../passages/Gen2_Hospital_R1_CreepyAcceptanceVisit.mws.yaml)
+
 Hunters = Evil
 
 - $2 > Gain $2. > Start of Gen 2 Angry Mob moves 1.
@@ -18,6 +24,12 @@ Wolves = Evil
 - No > 50% Lose 1 Creepy. > Gain READING ROOM
 
 ### SANITY 3
+
+Passages: [`Gen1_Fever_SanityEvent_02_Offer`](../passages/Gen1_Fever_SanityEvent_02_Offer.mws.yaml),
+[`Gen2_Devastation_R1_Intro_04_AbsentParent`](../passages/Gen2_Devastation_R1_Intro_04_AbsentParent.mws.yaml),
+[`Gen2_Hospital_R1_Intro_05_AbsentParent`](../passages/Gen2_Hospital_R1_Intro_05_AbsentParent.mws.yaml),
+[`Gen2_Devastation_R1_SecretMeeting_06_ExtraTurn`](../passages/Gen2_Devastation_R1_SecretMeeting_06_ExtraTurn.mws.yaml),
+[`Gen2_Hospital_HospitalVisit_03_ExtraTurn`](../passages/Gen2_Hospital_HospitalVisit_03_ExtraTurn.mws.yaml)
 
 - Yes > Pay $1. Gain Knowledge. Discard a Compulsion to Gain 1 more Knowledge. > Gen2 Start, Gain a
   Maladjustment / Lose 3VP.

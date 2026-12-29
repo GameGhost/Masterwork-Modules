@@ -1,0 +1,161 @@
+﻿# ../.source/TheCostofDisease_Eng_v10.cs:17494
+---
+format: 'mws/0.6'
+passage_id: 'Gen3_NoUniversity_R1_Intro_07_MasterworkType_C'
+# ../en-US.restext:343 | "What Type of Glorious Creation"
+title: 'restext://Title_WhatTypeOfGloriousCreation'
+layout: 'narration'
+nodes:
+# ../.source/TheCostofDisease_Eng_v10.cs:17502
+- type: 'text'
+  # ../en-US.restext:1197 | "With my unique {masterwor..."
+  value: 'restext://Gen3_NoUniversity_R1_Intro_07_MasterworkType_C_Narrative'
+# ../.source/TheCostofDisease_Eng_v10.cs:17507
+- type: 'break'
+  style: 'paragraph'
+# ../.source/TheCostofDisease_Eng_v10.cs:17509
+- type: 'text'
+  # ../en-US.restext:213 | "My creation could be desc..."
+  value: 'restext://Masterwork_ChooseType_Prompt'
+# ../.source/TheCostofDisease_Eng_v10.cs:17510
+- type: 'break'
+  style: 'paragraph'
+# ../.source/TheCostofDisease_Eng_v10.cs:17512
+- type: 'switch'
+  on: 'masterworkFocusC'
+  cases:
+  # ../en-US.restext:126 | "biology"
+  - match: 'restext://Focus_Biology_Lower'
+    nodes:
+    # ../.source/TheCostofDisease_Eng_v10.cs:17514
+    - type: 'assign'
+      var: 'masterworkCostKnowledgeC'
+      # ../en-US.restext:131 | Focus_Engineering | "Engineering"
+      # ../en-US.restext:128 | Focus_Chemistry | "Chemistry"
+      expr: '["restext://Focus_Engineering", "restext://Focus_Chemistry"].shuffled("Gen3_NoUniversity_R1_Intro_07_MasterworkType_C_MasterworkCostKnowledgeBiologyFocus")[0]'
+    # ../.source/TheCostofDisease_Eng_v10.cs:17516
+    - type: 'link'
+      # ../en-US.restext:221 | "Creature."
+      label: 'restext://Masterwork_Type_Creature'
+      target: 'Gen3_NoUniversity_R1_Intro_08_MasterworkName_C' # ./Gen3_NoUniversity_R1_Intro_08_MasterworkName_C.mws.yaml
+      snapshot: true
+      onclick:
+      # ../.source/TheCostofDisease_Eng_v10.cs:17562
+      - type: 'assign'
+        var: 'masterworkTypeC'
+        expr: '"creature"'
+    # ../.source/TheCostofDisease_Eng_v10.cs:17517
+    - type: 'break'
+      style: 'paragraph'
+    # ../.source/TheCostofDisease_Eng_v10.cs:17520
+    - type: 'link'
+      # ../en-US.restext:228 | "Superpower."
+      label: 'restext://Masterwork_Type_Superpower'
+      target: 'Gen3_NoUniversity_R1_Intro_08_MasterworkName_C' # ./Gen3_NoUniversity_R1_Intro_08_MasterworkName_C.mws.yaml
+      snapshot: true
+      onclick:
+      # ../.source/TheCostofDisease_Eng_v10.cs:17569
+      - type: 'assign'
+        var: 'masterworkTypeC'
+        expr: '"power"'
+  # ../en-US.restext:132 | "engineering"
+  - match: 'restext://Focus_Engineering_Lower'
+    nodes:
+    # ../.source/TheCostofDisease_Eng_v10.cs:17525
+    - type: 'assign'
+      var: 'masterworkCostKnowledgeC'
+      # ../en-US.restext:125 | Focus_Biology | "Biology"
+      # ../en-US.restext:128 | Focus_Chemistry | "Chemistry"
+      expr: '["restext://Focus_Biology", "restext://Focus_Chemistry"].shuffled("Gen3_NoUniversity_R1_Intro_07_MasterworkType_C_MasterworkCostKnowledgeEngineeringFocus")[0]'
+    # ../.source/TheCostofDisease_Eng_v10.cs:17527
+    - type: 'link'
+      # ../en-US.restext:227 | "Robot."
+      label: 'restext://Masterwork_Type_Robot'
+      target: 'Gen3_NoUniversity_R1_Intro_08_MasterworkName_C' # ./Gen3_NoUniversity_R1_Intro_08_MasterworkName_C.mws.yaml
+      snapshot: true
+      onclick:
+      # ../.source/TheCostofDisease_Eng_v10.cs:17576
+      - type: 'assign'
+        var: 'masterworkTypeC'
+        expr: '"robot"'
+    # ../.source/TheCostofDisease_Eng_v10.cs:17528
+    - type: 'break'
+      style: 'paragraph'
+    # ../.source/TheCostofDisease_Eng_v10.cs:17531
+    - type: 'link'
+      # ../en-US.restext:229 | "Weapon."
+      label: 'restext://Masterwork_Type_Weapon'
+      target: 'Gen3_NoUniversity_R1_Intro_08_MasterworkName_C' # ./Gen3_NoUniversity_R1_Intro_08_MasterworkName_C.mws.yaml
+      snapshot: true
+      onclick:
+      # ../.source/TheCostofDisease_Eng_v10.cs:17583
+      - type: 'assign'
+        var: 'masterworkTypeC'
+        expr: '"weapon"'
+  # ../en-US.restext:129 | "chemistry"
+  - match: 'restext://Focus_Chemistry_Lower'
+    nodes:
+    # ../.source/TheCostofDisease_Eng_v10.cs:17536
+    - type: 'assign'
+      var: 'masterworkCostKnowledgeC'
+      # ../en-US.restext:131 | Focus_Engineering | "Engineering"
+      # ../en-US.restext:125 | Focus_Biology | "Biology"
+      expr: '["restext://Focus_Engineering", "restext://Focus_Biology"].shuffled("Gen3_NoUniversity_R1_Intro_07_MasterworkType_C_MasterworkCostKnowledgeChemistryFocus")[0]'
+    # ../.source/TheCostofDisease_Eng_v10.cs:17538
+    - type: 'link'
+      # ../en-US.restext:225 | "Medicine."
+      label: 'restext://Masterwork_Type_Medicine'
+      target: 'Gen3_NoUniversity_R1_Intro_08_MasterworkName_C' # ./Gen3_NoUniversity_R1_Intro_08_MasterworkName_C.mws.yaml
+      snapshot: true
+      onclick:
+      # ../.source/TheCostofDisease_Eng_v10.cs:17590
+      - type: 'assign'
+        var: 'masterworkTypeC'
+        expr: '"medicine"'
+    # ../.source/TheCostofDisease_Eng_v10.cs:17539
+    - type: 'break'
+      style: 'paragraph'
+    # ../.source/TheCostofDisease_Eng_v10.cs:17542
+    - type: 'link'
+      # ../en-US.restext:223 | "Drug."
+      label: 'restext://Masterwork_Type_Drug'
+      target: 'Gen3_NoUniversity_R1_Intro_08_MasterworkName_C' # ./Gen3_NoUniversity_R1_Intro_08_MasterworkName_C.mws.yaml
+      snapshot: true
+      onclick:
+      # ../.source/TheCostofDisease_Eng_v10.cs:17597
+      - type: 'assign'
+        var: 'masterworkTypeC'
+        expr: '"drug"'
+  default:
+  # ../.source/TheCostofDisease_Eng_v10.cs:17547
+  - type: 'assign'
+    var: 'masterworkCostKnowledgeC'
+    # ../en-US.restext:131 | Focus_Engineering | "Engineering"
+    # ../en-US.restext:128 | Focus_Chemistry | "Chemistry"
+    # ../en-US.restext:125 | Focus_Biology | "Biology"
+    expr: '["restext://Focus_Engineering", "restext://Focus_Chemistry", "restext://Focus_Biology"].shuffled("Gen3_NoUniversity_R1_Intro_07_MasterworkType_C_MasterworkCostKnowledgeOccultFocus")[0]'
+  # ../.source/TheCostofDisease_Eng_v10.cs:17549
+  - type: 'link'
+    # ../en-US.restext:222 | "Demonic Creature."
+    label: 'restext://Masterwork_Type_DemonicCreature'
+    target: 'Gen3_NoUniversity_R1_Intro_08_MasterworkName_C' # ./Gen3_NoUniversity_R1_Intro_08_MasterworkName_C.mws.yaml
+    snapshot: true
+    onclick:
+    # ../.source/TheCostofDisease_Eng_v10.cs:17604
+    - type: 'assign'
+      var: 'masterworkTypeC'
+      expr: '"demon"'
+  # ../.source/TheCostofDisease_Eng_v10.cs:17550
+  - type: 'break'
+    style: 'paragraph'
+  # ../.source/TheCostofDisease_Eng_v10.cs:17553
+  - type: 'link'
+    # ../en-US.restext:226 | "Ritual."
+    label: 'restext://Masterwork_Type_Ritual'
+    target: 'Gen3_NoUniversity_R1_Intro_08_MasterworkName_C' # ./Gen3_NoUniversity_R1_Intro_08_MasterworkName_C.mws.yaml
+    snapshot: true
+    onclick:
+    # ../.source/TheCostofDisease_Eng_v10.cs:17611
+    - type: 'assign'
+      var: 'masterworkTypeC'
+      expr: '"ritual"'

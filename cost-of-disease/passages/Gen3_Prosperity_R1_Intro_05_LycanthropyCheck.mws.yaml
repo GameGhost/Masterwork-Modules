@@ -1,0 +1,52 @@
+﻿# ../.source/TheCostofDisease_Eng_v10.cs:24014
+---
+format: 'mws/0.6'
+passage_id: 'Gen3_Prosperity_R1_Intro_05_LycanthropyCheck'
+# ../en-US.restext:338 | "The Form of the Wolf"
+title: 'restext://Title_TheFormOfTheWolf'
+layout: 'narration'
+nodes:
+# ../.source/TheCostofDisease_Eng_v10.cs:24016
+- type: 'conditional'
+  # ../en-US.restext:27 | "good"
+  if: 'wolvesAlignment == "restext://Alignment_Good"'
+  then:
+  # ../.source/TheCostofDisease_Eng_v10.cs:24023
+  - type: 'text'
+    # ../en-US.restext:1615 | "Though the sight had now ..."
+    value: 'restext://Gen3_Prosperity_R1_Intro_05_LycanthropyCheck_Narrative'
+  # ../.source/TheCostofDisease_Eng_v10.cs:24026
+  - type: 'break'
+    style: 'paragraph'
+  # ../.source/TheCostofDisease_Eng_v10.cs:24029
+  - type: 'text'
+    # ../en-US.restext:81 | "Does any player have the ..."
+    value: 'restext://Directive_CheckLycanthropicStrength'
+  # ../.source/TheCostofDisease_Eng_v10.cs:24036
+  - type: 'break'
+    style: 'paragraph'
+  # ../.source/TheCostofDisease_Eng_v10.cs:24039
+  - type: 'link'
+    # ../en-US.restext:33 | "Yes."
+    label: 'restext://Choice_Yes_Period'
+    target: 'Gen3_Prosperity_R1_Intro_06_LycanthropyUpdate' # ./Gen3_Prosperity_R1_Intro_06_LycanthropyUpdate.mws.yaml
+    snapshot: true
+    onclick:
+    # ../.source/TheCostofDisease_Eng_v10.cs:24055
+    - type: 'assign'
+      var: 'lycanthropicStrengthInPlay'
+      # ../en-US.restext:32 | "yes"
+      expr: '"restext://YesNo_Yes"'
+  # ../.source/TheCostofDisease_Eng_v10.cs:24040
+  - type: 'break'
+    style: 'paragraph'
+  # ../.source/TheCostofDisease_Eng_v10.cs:24042
+  - type: 'link'
+    # ../en-US.restext:29 | "No."
+    label: 'restext://Choice_No_Period'
+    target: 'Gen3_Prosperity_R1_Hub' # ./Gen3_Prosperity_R1_Hub.mws.yaml
+    snapshot: true
+  else:
+  # ../.source/TheCostofDisease_Eng_v10.cs:24047
+  - type: 'goto'
+    target: 'Gen3_Prosperity_R1_Hub' # ./Gen3_Prosperity_R1_Hub.mws.yaml

@@ -1,0 +1,25 @@
+﻿# ../.source/TheCostofDisease_Eng_v10.cs:28405
+# include_passage target — spliced into other passages' bodies at render time; never displays its own title
+---
+format: 'mws/0.6'
+passage_id: 'Gen3_Prosperity_HuntDirection_West'
+layout: 'narration'
+nodes:
+# ../.source/TheCostofDisease_Eng_v10.cs:28407
+- type: 'text'
+  # ../en-US.restext:1861 | "The Hunting party explore..."
+  value: 'restext://Gen3_Prosperity_HuntDirection_West_Narrative'
+# ../.source/TheCostofDisease_Eng_v10.cs:28410
+- type: 'conditional'
+  if: 'Gen3_Prosperity_HuntDirection_West_next == "" || Gen3_Prosperity_HuntDirection_West_next == 0'
+  then:
+  # ../.source/TheCostofDisease_Eng_v10.cs:28412
+  - type: 'assign'
+    var: 'Gen3_Prosperity_HuntDirection_West_next'
+    expr: '["Gen3_Prosperity_HuntBeast_Golem", "Gen3_Prosperity_HuntBeast_Manticore"].shuffled("Gen3_Prosperity_HuntDirection_West_Next")[0]'
+# ../.source/TheCostofDisease_Eng_v10.cs:28408
+- type: 'break'
+  style: 'paragraph'
+# ../.source/TheCostofDisease_Eng_v10.cs:28414
+- type: 'include_passage'
+  target: '${Gen3_Prosperity_HuntDirection_West_next}'

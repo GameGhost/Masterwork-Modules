@@ -1,0 +1,97 @@
+﻿# Extracted content unchanged, plus an appended "Ending Unlocked" acknowledgement
+# popup (matches the reference app's ViewShareEnding.OpenSharePopupMenu, reached via
+# ViewGenerationEnding's generation-end flow — Assets/Scripts/UI/ViewShareEnding.cs). The image
+# asset is picked directly here per the user's preference (not any shared good/bad/per-module
+# selection mechanism the reference app doesn't actually use either — ViewShareEnding just
+# indexes photoclipImages by which of the 3 modules is playing, not by ending). record nodes are
+# forward-compatible placeholders for the Phase-3 achievement engine (currently a no-op — see
+# RecordNode's own doc comment); the "N of M endings" count is deferred until that lands, so this
+# popup only shows the ending-specific message.
+# ../.source/TheCostofDisease_Eng_v10.cs:3280
+---
+format: 'mws/0.6'
+passage_id: 'Ending_LegacyLivesOn'
+# ../en-US.restext:506 | "A Legacy Will Live On"
+title: 'restext://Ending_LegacyLivesOn_Title'
+layout: 'narration'
+nodes:
+# ../.source/TheCostofDisease_Eng_v10.cs:3289
+- type: 'text'
+  # ../en-US.restext:507 | "This manuscript is dedica..."
+  value: 'restext://Ending_LegacyLivesOn_Narrative_Dedication'
+# ../.source/TheCostofDisease_Eng_v10.cs:3290
+- type: 'break'
+  style: 'paragraph'
+# ../.source/TheCostofDisease_Eng_v10.cs:3292
+- type: 'text'
+  # ../en-US.restext:508 | "The family that commissio..."
+  value: 'restext://Ending_LegacyLivesOn_Narrative_Proceeds_Fragment'
+# ../.source/TheCostofDisease_Eng_v10.cs:3294
+- type: 'conditional'
+  # ../en-US.restext:32 | "yes"
+  if: 'universityBuilt == "restext://YesNo_Yes"'
+  then:
+  # ../.source/TheCostofDisease_Eng_v10.cs:3296
+  - type: 'text'
+    # ../en-US.restext:509 | ", as individuals associat..."
+    value: 'restext://Ending_LegacyLivesOn_Narrative_UniversityGroundbreaking_Fragment'
+# ../.source/TheCostofDisease_Eng_v10.cs:3298
+- type: 'text'
+  # ../en-US.restext:510 | " the absolute least they ..."
+  value: 'restext://Ending_LegacyLivesOn_Narrative_LeastTheyCouldDo_Fragment'
+# ../.source/TheCostofDisease_Eng_v10.cs:3300
+- type: 'break'
+  style: 'paragraph'
+# ../.source/TheCostofDisease_Eng_v10.cs:3302
+- type: 'switch'
+  on: 'electricalGridVotedDown'
+  cases:
+  - match: 0
+    nodes:
+    # ../.source/TheCostofDisease_Eng_v10.cs:3304
+    - type: 'text'
+      # ../en-US.restext:511 | "With the introduction of ..."
+      value: 'restext://Ending_LegacyLivesOn_Narrative_ElectricalGridBuilt'
+  - match: 1
+    nodes:
+    # ../.source/TheCostofDisease_Eng_v10.cs:3310
+    - type: 'text'
+      # ../en-US.restext:512 | "While we do not have hope..."
+      value: 'restext://Ending_LegacyLivesOn_Narrative_ElectricalGridVotedDown'
+# ../.source/TheCostofDisease_Eng_v10.cs:3312
+- type: 'text'
+  # ../en-US.restext:513 | " The eccentric and infamo..."
+  value: 'restext://Ending_LegacyLivesOn_Narrative_Legacy'
+# ../.source/TheCostofDisease_Eng_v10.cs:3315
+- type: 'break'
+  style: 'paragraph'
+# ../.source/TheCostofDisease_Eng_v10.cs:3318
+- type: 'text'
+  # ../en-US.restext:179 | "THE END?"
+  value: 'restext://Heading_TheEndQuestion'
+# - type: 'record'
+#   id: 'ending_nouni_good'
+# - type: 'record'
+#   id: 'endings_discovered'
+- type: 'popup'
+  layout: 'game_complete'
+  # ../en-US.restext:2388 | "The End"
+  label: 'restext://Common_TheEnd'
+  style: 'btn-forward'
+  header:
+  - type: 'image'
+    asset: 'image://picture_tcod_clean'
+  content:
+  - type: 'let'
+    var: 'endingTitle'
+    # ../en-US.restext:506 | "A Legacy Will Live On"
+    expr: '"restext://Ending_LegacyLivesOn_Title"'
+  - type: 'text'
+    # ../en-US.restext:2391 | "You have unlocked **{endi..."
+    value: 'restext://Common_YouHaveUnlockedEnding'
+    style: 'popup-title'
+    lets:
+    - 'endingTitle'
+  # ../en-US.restext:2386 | "Close"
+  okay: 'restext://Common_Close'
+  target: 'app::gameover'

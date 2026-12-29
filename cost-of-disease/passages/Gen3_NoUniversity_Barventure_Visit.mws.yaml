@@ -1,0 +1,109 @@
+﻿# ../.source/TheCostofDisease_Eng_v10.cs:3667
+---
+format: 'mws/0.6'
+passage_id: 'Gen3_NoUniversity_Barventure_Visit'
+# ../en-US.restext:560 | "Bar-venture"
+title: 'restext://Gen3_NoUniversity_Barventure_Visit_Title'
+layout: 'narration'
+nodes:
+# ../.source/TheCostofDisease_Eng_v10.cs:3673
+- type: 'assign'
+  var: 'barventureIntro'
+  expr: 'rand_between(1, 3, "Gen3_NoUniversity_Barventure_Visit_BarventureIntro")'
+# ../.source/TheCostofDisease_Eng_v10.cs:3674
+- type: 'assign'
+  var: 'generationThreeSetupShown'
+  expr: '1'
+# ../.source/TheCostofDisease_Eng_v10.cs:3676
+- type: 'switch'
+  on: 'barventureIntro'
+  cases:
+  - match: 1
+    nodes:
+    # ../.source/TheCostofDisease_Eng_v10.cs:3680
+    - type: 'text'
+      # ../en-US.restext:565 | "_Local records from this ..."
+      value: 'restext://Gen3_NoUniversity_Barventure_Visit_BarventureIntro_1'
+  - match: 2
+    nodes:
+    # ../.source/TheCostofDisease_Eng_v10.cs:3689
+    - type: 'text'
+      # ../en-US.restext:566 | "_As your historical curat..."
+      value: 'restext://Gen3_NoUniversity_Barventure_Visit_BarventureIntro_2'
+  default:
+  # ../.source/TheCostofDisease_Eng_v10.cs:3701
+  - type: 'let'
+    var: '_rnd_legalNoteValue'
+    # ../en-US.restext:561 | Gen3_NoUniversity_Barventure_Visit_LegalNoteValue_1 | "historical"
+    # ../en-US.restext:562 | Gen3_NoUniversity_Barventure_Visit_LegalNoteValue_2 | "comical"
+    # ../en-US.restext:563 | Gen3_NoUniversity_Barventure_Visit_LegalNoteValue_3 | "scientific"
+    expr: '["restext://Gen3_NoUniversity_Barventure_Visit_LegalNoteValue_1", "restext://Gen3_NoUniversity_Barventure_Visit_LegalNoteValue_2", "restext://Gen3_NoUniversity_Barventure_Visit_LegalNoteValue_3"].shuffled("Gen3_NoUniversity_Barventure_Visit_LegalNoteValue")[0]'
+  # ../.source/TheCostofDisease_Eng_v10.cs:3699
+  - type: 'text'
+    # ../en-US.restext:564 | "_It is in the interest of..."
+    value: 'restext://Gen3_NoUniversity_Barventure_Visit_BarventureIntro_3'
+    lets:
+    - '_rnd_legalNoteValue'
+# ../.source/TheCostofDisease_Eng_v10.cs:3707
+- type: 'break'
+  style: 'paragraph'
+# ../.source/TheCostofDisease_Eng_v10.cs:3709
+- type: 'switch'
+  on: 'round'
+  cases:
+  - match: 16
+    nodes:
+    # ../.source/TheCostofDisease_Eng_v10.cs:3711
+    - type: 'let'
+      var: '_rnd_barventureStatementEarly'
+      expr: '["Gen3_NoUniversity_Barventure_Blacksmith", "Gen3_NoUniversity_Barventure_Stables", "Gen3_NoUniversity_Barventure_FortuneTeller", "Gen3_NoUniversity_Barventure_Celebration", "Gen3_NoUniversity_Barventure_Argument", "Gen3_NoUniversity_Barventure_Arson", "Gen3_NoUniversity_Barventure_Cemetery"].shuffled("Gen3_NoUniversity_Barventure_Visit_BarventureStatementEarly")[0]'
+    # ../.source/TheCostofDisease_Eng_v10.cs:3711
+    - type: 'include_passage'
+      target: '${_rnd_barventureStatementEarly}'
+  - match: 17
+    nodes:
+    # ../.source/TheCostofDisease_Eng_v10.cs:3715
+    - type: 'let'
+      var: '_rnd_barventureStatementMiddle'
+      expr: '["Gen3_NoUniversity_Barventure_Blacksmith", "Gen3_NoUniversity_Barventure_Stables", "Gen3_NoUniversity_Barventure_FortuneTeller", "Gen3_NoUniversity_Barventure_Celebration", "Gen3_NoUniversity_Barventure_Argument", "Gen3_NoUniversity_Barventure_Arson", "Gen3_NoUniversity_Barventure_Cemetery"].shuffled("Gen3_NoUniversity_Barventure_Visit_BarventureStatementMiddle")[0]'
+    # ../.source/TheCostofDisease_Eng_v10.cs:3715
+    - type: 'include_passage'
+      target: '${_rnd_barventureStatementMiddle}'
+  default:
+  # ../.source/TheCostofDisease_Eng_v10.cs:3720
+  - type: 'let'
+    var: '_rnd_barventureStatementLate'
+    expr: '["Gen3_NoUniversity_Barventure_Blacksmith", "Gen3_NoUniversity_Barventure_Stables", "Gen3_NoUniversity_Barventure_FortuneTeller", "Gen3_NoUniversity_Barventure_Celebration", "Gen3_NoUniversity_Barventure_Arson", "Gen3_NoUniversity_Barventure_Cemetery"].shuffled("Gen3_NoUniversity_Barventure_Visit_BarventureStatementLate")[0]'
+  # ../.source/TheCostofDisease_Eng_v10.cs:3720
+  - type: 'include_passage'
+    target: '${_rnd_barventureStatementLate}'
+# ../.source/TheCostofDisease_Eng_v10.cs:3722
+- type: 'break'
+  style: 'paragraph'
+# ../.source/TheCostofDisease_Eng_v10.cs:3724
+- type: 'switch'
+  on: 'round'
+  cases:
+  - match: 16
+    nodes:
+    # ../.source/TheCostofDisease_Eng_v10.cs:3726
+    - type: 'link'
+      # ../en-US.restext:37 | "Click to continue..."
+      label: 'restext://Click_ToContinue'
+      target: 'Gen3_NoUniversity_R1_Hub' # ./Gen3_NoUniversity_R1_Hub.mws.yaml
+      snapshot: true
+  - match: 17
+    nodes:
+    # ../.source/TheCostofDisease_Eng_v10.cs:3730
+    - type: 'link'
+      # ../en-US.restext:37 | "Click to continue..."
+      label: 'restext://Click_ToContinue'
+      target: 'Gen3_NoUniversity_R2_Hub' # ./Gen3_NoUniversity_R2_Hub.mws.yaml
+      snapshot: true
+  default:
+  # ../.source/TheCostofDisease_Eng_v10.cs:3735
+  - type: 'link'
+    # ../en-US.restext:37 | "Click to continue..."
+    label: 'restext://Click_ToContinue'
+    target: 'Gen3_NoUniversity_R3_Hub' # ./Gen3_NoUniversity_R3_Hub.mws.yaml
+    snapshot: true
