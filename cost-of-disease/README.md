@@ -1,7 +1,7 @@
 # The Cost of Disease
 
 Extracted MWS module for *The Cost of Disease*, one of the scenario scripts for the boardgame
-*My Father's Work* (Renegade Game Studios). This module's own content (passages, overrides, layout
+*My Father's Work* (Renegade Game Studios). This module's own content (passages, layout
 chrome, assets) is project-internal to this repo. The `.source/` Cradle file it's extracted from is
 CC BY-NC-SA 4.0 (derived from the original app's own scripts) — see the repo-level `CLAUDE.md` for
 the full licensing boundary (never commit `.source/` or anything CC BY-NC-SA-derived to the
@@ -11,19 +11,17 @@ the full licensing boundary (never commit `.source/` or anything CC BY-NC-SA-der
 
 | Path | Owner | Purpose |
 |---|---|---|
-| `manifest.yaml` | hand-maintained | Module id/title/description, thumbnail, player count/playtime, entry passage, `passages`/`passages_override` paths, `style` stylesheet reference |
-| `passages/` | extracted, then hand-maintained | One `{NNN}-{PassageId}.mws.yaml` per passage. Extraction is frozen: fix or change a passage here, in place |
-| `passages-override/` | hand-maintained | `.mws.yaml` files applied after `passages/` at load time (`ModuleLoader.LoadFromDirectory`) — a matching `passage_id` replaces the extracted version, a new one is simply added. Holds the `_Setup_*`/`_Scoring_*` onboarding-and-scoring flow (copied verbatim from `my-fathers-work-template/passages/`, matching passage_ids `Setup_01_PlayerCountSelect`...`Setup_07_TownNameEntry`/`ScoreEntry`/`TieBreaker1`/`TieBreaker2`/`Ranking`), this module's own `00_Preparations`/`01_VarEndingsPassage` tie-in passages bridging setup/scoring into the real story content, and the 8 `END-*` ending overrides (extracted content plus an appended `game_complete` unlock popup). None of these come from the Cradle source as-is. Keep them in the current MWS format version — they don't get touched by extraction, so they can silently drift stale when the format revs |
-| `layouts/` | Empty — every layout this module uses, including `narration`/`introduction`/`hub_early`/`hub_middle`/`hub_late` (roundNum already derived from `_ProgressRound`, this module's own extractor-synthesized rounds-completed count — see `progress-map.json` below), lives in `mwf-common-assets/layouts/` instead, reached via this module's own `dependencies:` entry. Would only need a local file if this module's own `--progress-map` extraction ever assigned a different progress variable name than the shared default (`scripts/apply-template.ps1 -ProgressVariable`) | Layout-chrome files (`layouts/{layout_id}.mws.yaml}`) rendered around passages/popups sharing that `layout` value — see [`docs/mws-format-latest.md`](https://github.com/GameGhost/Masterwork/blob/main/docs/mws-format-latest.md) §8 |
+| `manifest.yaml` | hand-maintained | Module id/title/description, thumbnail, player count/playtime, entry passage, `style` stylesheet reference |
+| `passages/` | extracted, then hand-maintained | One `.mws.yaml` per passage. Extraction is frozen: fix or change a passage here, in place. The setup and scoring passages, tagged `template`, are copies of `my-fathers-work-template`'s: edit them there and run `scripts/sync-template.ps1`. `00_Preparations` and `VarEndingsPassage` tie them to the story, and the 8 `END-*` endings carry an appended `game_complete` unlock popup |
+| `layouts/` | Empty — every layout this module uses, including `narration`/`introduction`/`hub_early`/`hub_middle`/`hub_late` (roundNum already derived from `_ProgressRound`, this module's own extractor-synthesized rounds-completed count — see `progress-map.json` below), lives in `mwf-common-assets/layouts/` instead, reached via this module's own `dependencies:` entry. Would only need a local file if this module's own `--progress-map` extraction ever assigned a different progress variable name than the shared default | Layout-chrome files (`layouts/{layout_id}.mws.yaml}`) rendered around passages/popups sharing that `layout` value — see [`docs/mws-format-latest.md`](https://github.com/GameGhost/Masterwork/blob/main/docs/mws-format-latest.md) §8 |
 | `assets/` | This module's own scenario-specific content only: `audio/bgm`/`fonts`/`images/{backgrounds,borders,inputs,popup,progress}`/`style.css`/shared `icons/` all moved to `mwf-common-assets/assets/` instead — what's left here is `icons/` entries unique to this scenario, loose files directly under `images/` (the `picture_tcod_*`/`scenario_tile_*`/`scenariobox3d_disease` scenario art), and `images/setup/` (card/token art). Narration isn't here: it ships in the `cost-of-disease-voices-en-US/` voice pack |
-| `_variables.yaml` | extractor-owned | All session variables discovered during extraction, with inferred types/defaults. Overwritten on every re-extraction |
-| `en-US.restext` | extractor-owned | Extracted locale strings (`Key=Value`, one per line). Overwritten on every re-extraction — `Common_NNN` keys can renumber between runs as the set of shared strings shifts, which is exactly why `en-US.common.restext` exists below. Also hand-appended: the `Common_Close`/`Common_Continue`/`Scoring_*`/`Setup_*` keys the `passages-override/` content above references (copied from the template's own `en-US.restext`) — curated in `.source/en-US.common.restext` too so a re-extraction doesn't drop them, see below |
-| `.source/en-US.common.restext` | hand-maintained | Curated `Key=Value` file giving *stable* names to strings that would otherwise get an auto-renumbered `Common_NNN` id on every re-extraction (fed to `--common-restext`, note the `.source/` path — not the module root). Any override passage referencing a Common string should use one of these curated names, not a raw `Common_NNN` |
+| `_variables.yaml` | extracted, then hand-maintained | The session variables extraction discovered, with their types and defaults. The template's are in `variables/template-*.yaml` |
+| `en-US.restext` | extracted, then hand-maintained | English strings (`Key=Value`, one per line), including the template's `Setup_*` and `FinalScoring_*` |
+| `.source/en-US.common.restext` | hand-maintained | Curated `Key=Value` file giving *stable* names to strings that would otherwise get an auto-renumbered `Common_NNN` id on every re-extraction (fed to `--common-restext`, note the `.source/` path — not the module root). Any hand-authored passage referencing a Common string should use one of these curated names, not a raw `Common_NNN` |
 | `.source/TheCostofDisease_Eng_v10.cs` | extraction input | The Cradle 2.0.2.0 complete-class C# source this module is extracted from — CC BY-NC-SA, never commit to the code repo. This is the sole canonical copy re-extraction reads from |
 
-`361` extracted passages (`passages/`) plus 11 hand-authored `passages-override/` additions
-(`_Setup_01`–`07`, `_Scoring_01`–`04`) not already replacing an extracted passage_id — 373 total as
-loaded (`ModuleLoader`'s `module.Passages.Count`).
+373 passages: 361 extracted, and 12 hand-authored ones (the 11 from the template and
+`00_Preparations`).
 
 ## Changes from the original
 
@@ -72,9 +70,8 @@ dotnet run --project src/Masterwork.Extractor -- `
   --progress-map $progressmap
 ```
 
-This only touches `passages/`, `_variables.yaml`, and `en-US.restext` — `passages-override/`,
-`manifest.yaml`, `layouts/`, and `assets/` are never written by the extractor, so none of the
-template-application work above needs redoing after a re-extraction. See
+Extraction is frozen, and all three outputs (`passages/`, `_variables.yaml`, `en-US.restext`) are
+hand-maintained now, so point it at a scratch folder and merge by hand (repo-level `CLAUDE.md`). See
 [`docs/extractor.md`](https://github.com/GameGhost/Masterwork/blob/main/docs/extractor.md) for the
 full flag reference.
 

@@ -13,7 +13,7 @@ Extracted and hand-authored MWS (Masterwork Script) modules for
 | `mwf-common-assets/` | A shared asset pack (`.mwassets`, id `renegade.mwf_common_assets`) — the style/fonts/icons/images/audio and layout chrome all four modules above have in common, split out of `my-fathers-work-template`. Each module declares it as a `dependencies:` entry in its own `manifest.yaml`. |
 | `cost-of-disease-voices-en-US/`, `fear-of-the-unknown-voices-en-US/`, `a-time-of-war-voices-en-US/` | Each scenario's original English narration as a voice pack (`.mwvoices`), with a male and a female narrator. A player installs it alongside its scenario; the scenario itself ships no narration. |
 | `progress-map.json` | Shared hub-progress data (from the reference app's own `PassageTracker`) used by extraction — see `CLAUDE.md`. |
-| `scripts/` | PowerShell helpers, e.g. `apply-template.ps1` for pulling the template's shared styling/chrome into a real module. |
+| `scripts/` | PowerShell helpers, e.g. `sync-template.ps1`, which keeps each scenario's copies of the template's setup and scoring passages in step with it. |
 
 Packaged `.mwm`/`.mwassets` bundles — the zip formats the app actually loads — are build artifacts
 and aren't committed to this repo. Check this repo's [Releases](../../releases) for the latest
@@ -50,5 +50,5 @@ in the Masterwork repo for the full format spec.
 
 ## More detail
 
-See `CLAUDE.md` at this repo's root for the full repo layout, extraction commands, module-override
-mechanics, and `.mwm` bundling details.
+See `CLAUDE.md` at this repo's root for the full repo layout, extraction commands, template
+passages, mechanical changes, and `.mwm` bundling details.

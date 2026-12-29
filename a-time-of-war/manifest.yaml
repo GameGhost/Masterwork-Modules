@@ -38,11 +38,7 @@ save_metadata:
   - en-US: '{round == 0 || _ProgressRound >= 9 ? "" : _ProgressRound % 3 == 0 ? "Early Years" : _ProgressRound % 3 == 1 ? "Middle Years" : "Late Years"}'
   - fr: '{round == 0 || _ProgressRound >= 9 ? "" : _ProgressRound % 3 == 0 ? "Début de cycle" : _ProgressRound % 3 == 1 ? "Milieu de cycle" : "Fin de cycle"}'  # origin: official
 
-# Extractor-owned passages vs. hand-maintained ones. Base passages load first; passage_overrides
-# load after and win on a matching passage_id (new IDs are simply added). Re-running the extractor
-# only touches passages/, so hand-authored content here always survives a re-extraction.
 passages: 'passages'
-passages_override: 'passages-override'
 
 # This module's own visual styling — the app's chrome only emits structural class hooks
 # (layout-{value}, style-{value}); everything those hooks actually look like lives here.
@@ -64,8 +60,8 @@ dependencies:
 #
 # music.default_tracks: no distinct per-scenario theme track for A Time of War was confirmed in the
 # reference project's static clip mapping, so this uses the same shared 4-track sequence playlist
-# every official module now uses — template-canonical (assets/audio/bgm/, propagated via
-# scripts/apply-template.ps1), not A-Time-of-War-specific.
+# every official module now uses — in mwf-common-assets' assets/audio/bgm/, not
+# A-Time-of-War-specific.
 audio:
   music:
     default_tracks:

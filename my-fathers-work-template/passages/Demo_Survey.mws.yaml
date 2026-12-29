@@ -3,6 +3,7 @@
 # Demo Module logic/expression showcase — see Demo_Hub.mws.yaml.
 format: 'mws/0.6'
 passage_id: 'Demo_Survey'
+# ../en-US.restext:242 | "A Quick Survey"
 title: 'restext://Demo_Survey_Title'
 layout: 'narration'
 nodes:
@@ -10,23 +11,28 @@ nodes:
   var: '_ProgressRound'
   expr: 'demoRound - 1'
 - type: 'text'
+  # ../en-US.restext:243 | "Before we continue, a qui..."
   value: 'restext://Demo_Survey_Narrative'
 - type: 'break'
   style: 'paragraph'
 - type: 'popup'
   layout: 'prompt'
+  # ../en-US.restext:214 | "Take the survey"
   label: 'restext://Demo_TakeSurvey'
   content:
   - type: 'text'
+    # ../en-US.restext:244 | "How many people are in yo..."
     value: 'restext://Demo_Survey_Prompt'
   - type: 'input'
     var: 'demoPeopleCount'
     min: 0
+  # ../en-US.restext:245 | "Submit"
   okay: 'restext://Demo_Survey_Button'
   target: 'Demo_SurveyResult'
   snapshot: true
 - type: 'break'
 - type: 'link'
+  # ../en-US.restext:213 | "← Back to the square"
   label: 'restext://Demo_BackToSquare'
   target: 'Demo_Hub'
   snapshot: true

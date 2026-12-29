@@ -1,4 +1,6 @@
-﻿# ../.source/ATimeofWar_Eng_v8.cs:25364
+﻿# Extracted content unchanged, plus an appended "Ending Unlocked" popup. See
+# 00251-ATOW-End1.mws.yaml's own comment for the full rationale.
+# ../.source/ATimeofWar_Eng_v8.cs:25364
 ---
 format: 'mws/0.6'
 passage_id: 'ATOW-End7'
@@ -29,7 +31,7 @@ nodes:
   style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:25400
 - type: 'text'
-  # ../en-US.restext:2098 | "**1.** Who is **{winnerName}**?"
+  # ../en-US.restext:2098 | "**1.** Who is **{winnerNa..."
   value: 'restext://ATOW_End7_Narrative_QuestionOne'
 # ../.source/ATimeofWar_Eng_v8.cs:25409
 - type: 'break'
@@ -46,7 +48,7 @@ nodes:
     value: ' '
 # ../.source/ATimeofWar_Eng_v8.cs:25422
 - type: 'text'
-  # ../en-US.restext:2100 | "introduced? How did {newMeatName}"
+  # ../en-US.restext:2100 | "introduced? How did {newM..."
   value: 'restext://ATOW_End7_Narrative_QuestionTwo_HowDid_Fragment'
 # ../.source/ATimeofWar_Eng_v8.cs:25424
 - type: 'conditional'
@@ -63,7 +65,7 @@ nodes:
 - type: 'break'
 # ../.source/ATimeofWar_Eng_v8.cs:25430
 - type: 'text'
-  # ../en-US.restext:2102 | "**3.** {winnerName} was born ..."
+  # ../en-US.restext:2102 | "**3.** {winnerName} was b..."
   value: 'restext://ATOW_End7_Narrative_QuestionThree'
 # ../.source/ATimeofWar_Eng_v8.cs:25448
 - type: 'let'
@@ -78,8 +80,6 @@ nodes:
   # ../en-US.restext:263 | Title_MechanizedHumanArmorSuit | "Mechanized Human Armor Suit"
   # ../en-US.restext:251 | Title_DreamStealer | "Dream Stealer"
   expr: '["restext://Title_TigerLauncher", "restext://Title_PsychicMindbomb", "restext://Title_IrresistibleAphrodisiac", "restext://Title_HelmetMountedFlamethrower", "restext://Title_SteamGrenade", "restext://Title_RemoteControlledPlagueRatSwarm", "restext://Title_FlamingPitchfork", "restext://Title_MechanizedHumanArmorSuit", "restext://Title_DreamStealer"].shuffled("ATOW-End7_0")[0]'
-# ../.source/ATimeofWar_Eng_v8.cs:25439
-- type: 'break'
 # ../.source/ATimeofWar_Eng_v8.cs:25442
 - type: 'text'
   # ../en-US.restext:2103 | "**4.** What was the criti..."
@@ -99,3 +99,29 @@ nodes:
 - type: 'text'
   # ../en-US.restext:178 | "THE END?"
   value: 'restext://Heading_TheEndQuestion'
+# - type: 'record'
+#   id: 'ending_atow_end7'
+# - type: 'record'
+#   id: 'endings_discovered'
+- type: 'popup'
+  layout: 'game_complete'
+  # ../en-US.restext:2413 | "The End"
+  label: 'restext://Common_TheEnd'
+  style: 'btn-forward'
+  header:
+  - type: 'image'
+    asset: 'image://picture_atow_clean'
+  content:
+  - type: 'let'
+    var: 'endingTitle'
+    # ../en-US.restext:2094 | "History of Applied Sciences"
+    expr: '"restext://ATOW_End7_Title"'
+  - type: 'text'
+    # ../en-US.restext:2416 | "You have unlocked **{endi..."
+    value: 'restext://Common_YouHaveUnlockedEnding'
+    style: 'popup-title'
+    lets:
+    - 'endingTitle'
+  # ../en-US.restext:2411 | "Close"
+  okay: 'restext://Common_Close'
+  target: 'app::gameover'

@@ -6,8 +6,9 @@
 .DESCRIPTION
     Wraps Masterwork.ModulePacker (in the Masterwork code repo) to rebuild bundles at this repo's
     root from each source directory's current contents. Run this any time content changes and you
-    want the packaged bundle to reflect it — packaging is a pure repackaging step, it never
-    re-runs extraction or validates content (see this repo's own CLAUDE.md "Bundling" section).
+    want the packaged bundle to reflect it. A scenario is packed only while its copies of the
+    template's passages match the template (scripts/sync-template.ps1 -Check). Packaging never
+    re-runs extraction (see this repo's own CLAUDE.md "Bundling" section).
 
     Four modes, matching Masterwork.ModulePacker's own packing modes:
     - 'module' (default): standard .mwm — a module's own content only, `dependencies:` left as
@@ -147,6 +148,23 @@ function Add-PackageSignature {
     & dotnet run --project $packerProject -- sign $PackagePath $signingPfx $signingPassword
     if ($LASTEXITCODE -ne 0) {
         throw "Signing failed for $PackagePath."
+    }
+}
+
+# Stops before packing a scenario whose copies of the template's passages have drifted from it, and
+# before its version is bumped.
+function Assert-InStepWithTemplate {
+    param([string]$Name)
+
+    if ($Name -eq 'my-fathers-work-template') {
+        return
+    }
+
+    # The check changes nothing, and under -WhatIf even its property reads would be skipped.
+    $WhatIfPreference = $false
+    & (Join-Path $PSScriptRoot 'sync-template.ps1') -Check -Module $Name | Out-Host
+    if ($LASTEXITCODE -ne 0) {
+        throw "$Name is out of step with the template. Run scripts/sync-template.ps1, review the change, and repack."
     }
 }
 
@@ -348,6 +366,7 @@ switch ($Mode) {
     'module' {
         foreach ($dir in Get-ModuleDirectories) {
             Write-Host "$($dir.Name):"
+            Assert-InStepWithTemplate $dir.Name
 
             if ($IncrementVersion) {
                 Update-ManifestVersion -ManifestPath (Join-Path $dir.FullName 'manifest.yaml') -Part $IncrementVersion
@@ -374,6 +393,7 @@ switch ($Mode) {
 
         foreach ($dir in Get-ModuleDirectories) {
             Write-Host "$($dir.Name):"
+            Assert-InStepWithTemplate $dir.Name
 
             $depIds = Get-ManifestDependencyIds (Join-Path $dir.FullName 'manifest.yaml')
             $depDirs = New-Object 'System.Collections.Generic.List[string]'

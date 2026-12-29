@@ -1,11 +1,10 @@
 # Masterwork-authored passage (not extractor output) — replaces the reference app's native
-# ViewRankingPage UI. Reached once Vars.winner is already set (by _ScoreEntry.mws.yaml,
-# _TieBreaker1.mws.yaml, or _TieBreaker2.mws.yaml). Builds a ranked player list the same way
-# passages-override/00327-WinnerHUB.mws.yaml already validated (array-of-record + toSorted), then
-# displays each player's rank position with a crown on whoever shares the top score — covers both
-# a single winner and a family win. Continue hands off to VarEndingsPassage, which navigates to
-# whichever ending was already decided by the story (Vars.ending) — Ranking itself never picks
-# an ending, only the winner display.
+# ViewRankingPage UI. Reached once winnerA-D and winnerCount are set (by ScoreEntry, TieBreaker1 or
+# TieBreaker2). Builds a ranked player list (array of records + toSorted), then displays each
+# player's rank position with a crown on whoever shares the top score — covers both a single winner
+# and a family win. Continue hands off to VarEndingsPassage, which navigates to whichever ending was
+# already decided by the story (VarEndingsPassage_next) — Ranking itself never picks an ending, only
+# the winner display.
 #
 # All four rows sit inside one outer `section style: 'rank-panel'` — the fixed-size element carrying
 # panel_ranking.png's own background (style.css's own comment on .style-rank-panel explains why this
@@ -26,7 +25,11 @@
 ---
 format: 'mws/0.6'
 passage_id: 'Ranking'
+# ../en-US.restext:68 | "Rankings"
 title: 'restext://FinalScoring_Rank_Title'
+tags:
+- 'template'
+- 'scoring'
 layout: 'ranking'
 nodes:
 - type: 'let'
@@ -37,6 +40,7 @@ nodes:
   expr: 'playerScores.toSorted("descending", "points")'
 - type: 'assign'
   var: 'winnerName'
+  # ../en-US.restext:73 | "The family"
   expr: 'winnerCount > 1 ? "restext://FinalScoring_Winner_TheFamily" : rankedPlayers[0].player_name'
 - type: 'let'
   var: 'topScore'
@@ -48,6 +52,7 @@ nodes:
     style: 'rank-row'
     content:
     - type: 'text'
+      # ../en-US.restext:69 | "1st"
       value: 'restext://FinalScoring_Rank_1st'
       style: 'rank-degree'
     - type: 'text'
@@ -62,6 +67,7 @@ nodes:
     style: 'rank-row'
     content:
     - type: 'text'
+      # ../en-US.restext:70 | "2nd"
       value: 'restext://FinalScoring_Rank_2nd'
       style: 'rank-degree'
     - type: 'text'
@@ -79,6 +85,7 @@ nodes:
       if: 'playerCount >= 3'
       then:
       - type: 'text'
+        # ../en-US.restext:71 | "3rd"
         value: 'restext://FinalScoring_Rank_3rd'
         style: 'rank-degree'
       - type: 'text'
@@ -96,6 +103,7 @@ nodes:
       if: 'playerCount >= 4'
       then:
       - type: 'text'
+        # ../en-US.restext:72 | "4th"
         value: 'restext://FinalScoring_Rank_4th'
         style: 'rank-degree'
       - type: 'text'
@@ -107,6 +115,7 @@ nodes:
         - type: 'image'
           asset: 'image://inputs/ranking_crown'
 - type: 'link'
+  # ../en-US.restext:20 | "Continue"
   label: 'restext://Common_Continue'
   style: 'btn-brown'
   target: 'VarEndingsPassage'

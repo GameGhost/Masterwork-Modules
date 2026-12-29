@@ -1,4 +1,6 @@
-﻿# ../.source/ATimeofWar_Eng_v8.cs:25140
+﻿# Extracted content unchanged, plus an appended "Ending Unlocked" popup. See
+# 00251-ATOW-End1.mws.yaml's own comment for the full rationale.
+# ../.source/ATimeofWar_Eng_v8.cs:25140
 ---
 format: 'mws/0.6'
 passage_id: 'ATOW-End4'
@@ -73,3 +75,29 @@ nodes:
 - type: 'text'
   # ../en-US.restext:178 | "THE END?"
   value: 'restext://Heading_TheEndQuestion'
+# - type: 'record'
+#   id: 'ending_atow_end4'
+# - type: 'record'
+#   id: 'endings_discovered'
+- type: 'popup'
+  layout: 'game_complete'
+  # ../en-US.restext:2413 | "The End"
+  label: 'restext://Common_TheEnd'
+  style: 'btn-forward'
+  header:
+  - type: 'image'
+    asset: 'image://picture_atow_dirty'
+  content:
+  - type: 'let'
+    var: 'endingTitle'
+    # ../en-US.restext:2056 | "A Timeline Unbound"
+    expr: '"restext://ATOW_End4_Title"'
+  - type: 'text'
+    # ../en-US.restext:2416 | "You have unlocked **{endi..."
+    value: 'restext://Common_YouHaveUnlockedEnding'
+    style: 'popup-title'
+    lets:
+    - 'endingTitle'
+  # ../en-US.restext:2411 | "Close"
+  okay: 'restext://Common_Close'
+  target: 'app::gameover'

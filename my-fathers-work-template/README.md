@@ -136,8 +136,8 @@ the layout catalog exercises *visual* chrome, this exercises MWS *logic and expr
 This set mirrors what the Masterwork app's own former built-in demo module exercised end-to-end,
 before that app-level concept was retired in favor of real, playable module content — see
 [`src/Masterwork.Tests/FixtureModuleTests.cs`](https://github.com/GameGhost/Masterwork/blob/main/src/Masterwork.Tests/FixtureModuleTests.cs)
-in the Masterwork repo for the same coverage, ported to an inline test fixture. `scripts/apply-template.ps1` does **not** copy these passages into target
-modules (it only maps setup + scoring) — they're template-only, same as the layout catalog itself.
+in the Masterwork repo for the same coverage, ported to an inline test fixture. `scripts/sync-template.ps1` does **not** copy these passages into the
+scenarios (only the ones tagged `template`) — they're template-only, same as the layout catalog itself.
 
 ## Font scaling / responsive design
 
@@ -149,37 +149,25 @@ for anything sizing actual reading text, and `rem` only for chrome that should s
 (borders, background-image-matched button dimensions). Screen size/aspect ratio reuses the app's
 two existing breakpoints (`min-width: 48rem` / mobile) — no new ones were added.
 
-## Copying this into a real module
+## Keeping the scenarios in step
 
-Two scripts live in this repo's `scripts/` folder:
+Every scenario holds a copy of the 11 setup and scoring passages (`Setup_01_PlayerCountSelect` to
+`Setup_07_TownNameEntry`, `ScoreEntry`, `TieBreaker1`, `TieBreaker2` and `Ranking`), tagged `template`
+here and there, with their strings and variables. Edit and translate them only here, then sync:
 
 ```powershell
-# Preview first — never skip this on a module that already has customized content.
-.\scripts\apply-template.ps1 -TargetModule cost-of-disease -WhatIf
-
-# Then for real:
-.\scripts\apply-template.ps1 -TargetModule cost-of-disease
+.\scripts\sync-template.ps1          # update every scenario
+.\scripts\sync-template.ps1 -Check   # change nothing, fail if a copy differs
 ```
 
-`assets/style.css`, `assets/fonts/`, and every `layouts/*.mws.yaml` file — including the
-`narration`/`introduction`/`hub_early`/`hub_middle`/`hub_late` set, which already derives `roundNum`
-from `_ProgressRound` — no longer live in this module at all. They moved into `mwf-common-assets/`,
-a real `.mwassets` asset pack this module (and every real scenario) depends on via `manifest.yaml`'s
-own `dependencies:` entry, so there's nothing left for this script to copy by default. The only
-thing `-ProgressVariable` still copies+patches is a per-module override of those five layouts, and
-only when the target's own progress variable genuinely differs from the shared default — see the
-script's own `.DESCRIPTION` (none of the three official scenarios need this today). What it always
-copies is the setup + scoring passages (mapped into the target's `passages-override/` folder, e.g.
-`Scoring_01_ScoreEntry.mws.yaml` → `_ScoreEntry.mws.yaml` — see the script's own comments for the
-full name mapping). It never touches `passages/`, `_variables.yaml`, `en-US.restext`,
-`manifest.yaml`, or `.source/` — those are extractor-owned or per-module identity, per this repo's
-own `CLAUDE.md`.
+Commit the template's edit and the synced copies together. The scenarios make no local changes to
+these passages: if one needs something different, the template gains a variable, or a link to a
+passage the scenario owns. Two passages they link to are each scenario's own, so their IDs must
+match in every module: `00_Preparations` (after setup) and `VarEndingsPassage` (after the ranking).
 
-**This is a mechanical copy, not a merge.** Run `git diff` inside the target module afterward and
-reconcile by hand: a real module's scoring passages likely have per-scenario logic layered on top
-of whatever this template's generic version currently does (variable names, branch conditions),
-and blindly keeping the copy over local changes will silently discard that. The `-WhatIf` preview
-exists specifically so you can decide whether now is even the right time to run this for real.
+Styles, fonts, shared icons and images, and the `layouts/` live in `mwf-common-assets/`, a real
+`.mwassets` asset pack every module depends on through its manifest's `dependencies:`, so none of
+that is copied.
 
 Once you're happy with a module's version, bump and repack it:
 
@@ -187,5 +175,5 @@ Once you're happy with a module's version, bump and repack it:
 .\scripts\repack.ps1 -Module cost-of-disease -IncrementVersion minor
 ```
 
-See `scripts/repack.ps1 -?` / `scripts/apply-template.ps1 -?` (or `Get-Help <script> -Full`) for
+See `scripts/repack.ps1 -?` / `scripts/sync-template.ps1 -?` (or `Get-Help <script> -Full`) for
 the full parameter reference.

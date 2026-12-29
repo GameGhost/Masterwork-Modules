@@ -14,7 +14,7 @@ Per that release, individual files may be copied and modified as needed. This re
 module's own copy of just the script(s) it's extracted from, not the full archive.
 
 Everything else in a module directory — extracted/hand-authored passages, layout chrome,
-overrides, module-specific assets, manifests, and the packaged `.mwm` bundles — is this project's
+module-specific assets, manifests, and the packaged `.mwm` bundles — is this project's
 own original content, not derived from the RGS release above, apart from the official French in
 `fr.restext` (see French text below). `.mwm` bundles never include
 `.source/` (see `ModulePackage.WriteToBytes` in the code repo), so a packaged module never

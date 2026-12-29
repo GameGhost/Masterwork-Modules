@@ -5,7 +5,7 @@
 # final score into the existing (previously dead) scoreA-D session variables, then routes
 # straight to Ranking if there's a single top score, or TieBreaker1 if two or more players are
 # tied for it — matching ViewScoreEntry.OnContinueButton's own branch. See the reference
-# screenshots this and _TieBreaker1.mws.yaml/_TieBreaker2.mws.yaml (sharing the score_panel
+# screenshots this and TieBreaker1/TieBreaker2 (sharing the score_panel
 # layout) are modeled on.
 #
 # Each player row is a `section style: 'score-row'` (Scoring-01-Score-Entry.png shows a highlighted
@@ -24,7 +24,11 @@
 ---
 format: 'mws/0.6'
 passage_id: 'ScoreEntry'
+# ../en-US.restext:57 | "Score Entry"
 title: 'restext://FinalScoring_Entry_Title'
+tags:
+- 'template'
+- 'scoring'
 layout: 'score_panel'
 nodes:
 - type: 'section'
@@ -34,9 +38,11 @@ nodes:
     style: 'score-header-row'
     content:
     - type: 'text'
+      # ../en-US.restext:58 | "Player"
       value: 'restext://FinalScoring_Header_Player'
       style: 'player-heading'
     - type: 'text'
+      # ../en-US.restext:59 | "Score"
       value: 'restext://FinalScoring_Entry_HeaderScore'
       style: 'score-heading'
   - type: 'section'
@@ -86,6 +92,7 @@ nodes:
         var: 'scoreD'
         min: 0
 - type: 'link'
+  # ../en-US.restext:20 | "Continue"
   label: 'restext://Common_Continue'
   style: 'btn-brown'
   onclick:
@@ -147,5 +154,7 @@ nodes:
     style: 'help-highlight'
     content:
     - type: 'text'
+      # ../en-US.restext:60 | "Add any additional points..."
       value: 'restext://FinalScoring_HelpBody'
+  # ../en-US.restext:19 | "Close"
   cancel: 'restext://Common_Close'

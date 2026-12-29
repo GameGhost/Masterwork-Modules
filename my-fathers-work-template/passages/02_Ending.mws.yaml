@@ -1,10 +1,5 @@
-# Override — replaces broken extraction. The original Cradle body (Vars.winner =
-# GLOBALS.winnerName; abort(goToPassage: Vars.ending);) extracted to `expr: 'global:winnerName'`,
-# not valid MWS syntax — a dead extraction placeholder for reading Unity's GLOBALS static class,
-# which this module no longer has (or needs) any equivalent of. _Ranking.mws.yaml now sets
-# Vars.winner directly before navigating here, so this override needs nothing but the navigation
-# that was always the real point of this passage: Vars.ending was already decided by earlier
-# story branching, long before scoring.
+# Hand-written, not extracted. Ranking sets winnerName before navigating here, and earlier story
+# branching has set VarEndingsPassage_next, so this passage only has to navigate.
 #
 # Styled per Module-13A/B-Ending*.png: plain `narration` (title AND subtitle both used, unlike
 # every other narration demo — the one screenshot that actually exercises the subtitle) with the
@@ -17,7 +12,9 @@
 ---
 format: 'mws/0.6'
 passage_id: 'VarEndingsPassage'
+# ../en-US.restext:204 | "Editor's Note"
 title: 'restext://Ending_Title'
+# ../en-US.restext:205 | "August 1923"
 subtitle: 'restext://Ending_Subtitle'
 layout: 'narration'
 nodes:
@@ -25,16 +22,19 @@ nodes:
   var: '_ProgressRound'
   expr: '9'
 - type: 'text'
+  # ../en-US.restext:206 | "{winnerName} has won the day."
   value: 'restext://Ending_Winner'
 - type: 'conditional'
   if: 'winnerCount > 1'
   then:
   - type: 'text'
+    # ../en-US.restext:207 | "There were {winnerCount} ..."
     value: 'restext://Ending_SharedGlory'
 - type: 'break'
   style: 'paragraph'
 - type: 'popup'
   layout: 'game_complete'
+  # ../en-US.restext:84 | "The End"
   label: 'restext://Common_TheEnd'
   style: 'btn-forward'
   header:
@@ -42,16 +42,21 @@ nodes:
     asset: 'image://backgrounds/image_photo'
   content:
   - type: 'text'
+    # ../en-US.restext:208 | "You have unlocked the"
     value: 'restext://Ending_UnlockedPrefix'
     style: 'popup-title'
   - type: 'text'
+    # ../en-US.restext:209 | "\"There Could Never Be Peace\""
     value: 'restext://Ending_Name'
     style: 'popup-title-highlight'
   - type: 'text'
+    # ../en-US.restext:210 | "ending."
     value: 'restext://Ending_UnlockedSuffix'
     style: 'popup-title'
   - type: 'break'
   - type: 'text'
+    # ../en-US.restext:211 | "Close this popup to end t..."
     value: 'restext://Ending_CloseHint'
+  # ../en-US.restext:19 | "Close"
   okay: 'restext://Common_Close'
   target: 'app::gameover'

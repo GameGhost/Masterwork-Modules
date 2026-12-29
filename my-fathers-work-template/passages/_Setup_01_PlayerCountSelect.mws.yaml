@@ -1,14 +1,17 @@
-# Masterwork-authored onboarding passage (not extractor output) — see Modules/cost-of-disease/README.md.
+# Masterwork-authored onboarding passage (not extractor output) — see CLAUDE.md in the repo root.
 # Entry point for the module (tagged Begins-Here) since Masterwork moves player/town setup into the
 # module itself, inverting the original app's app-shell-level setup flow.
 ---
 format: 'mws/0.6'
 passage_id: 'Setup_01_PlayerCountSelect'
+# ../en-US.restext:22 | "Players"
 title: 'restext://Setup_PlayerCount_Title'
 tags:
 - 'Begins-Here'
+- 'template'
+- 'setup'
 layout: 'player_setup'
-# Setup-passage background music (Phase 5 Milestone 6.2) — shared across all onboarding passages
+# Setup-passage background music — shared across all onboarding passages
 # regardless of module, since none of them are scenario-specific content yet. Same source file as
 # the app theme's own main-menu music (Assets/SFX/Fathers work Title theme.ogg), copied separately
 # here since module audio:// resolution never reaches into the app theme project's own assets.
@@ -16,6 +19,7 @@ audio:
   music: 'audio://bgm/setup_theme'
 nodes:
 - type: 'text'
+  # ../en-US.restext:23 | "How many individuals will..."
   value: 'restext://Setup_PlayerCount_Prompt'
 - type: 'break'
   style: 'paragraph'
@@ -25,6 +29,7 @@ nodes:
   style: 'setup-choices'
   content:
   - type: 'link'
+    # ../en-US.restext:24 | "2 Players"
     label: 'restext://Setup_PlayerCount_Two'
     style: 'btn-players-2'
     target: 'Setup_02_PlayerNameIntro'
@@ -34,6 +39,7 @@ nodes:
       var: 'playerCount'
       expr: '2'
   - type: 'link'
+    # ../en-US.restext:25 | "3 Players"
     label: 'restext://Setup_PlayerCount_Three'
     style: 'btn-players-3'
     target: 'Setup_02_PlayerNameIntro'
@@ -43,6 +49,7 @@ nodes:
       var: 'playerCount'
       expr: '3'
   - type: 'link'
+    # ../en-US.restext:26 | "4 Players"
     label: 'restext://Setup_PlayerCount_Four'
     style: 'btn-players-4'
     target: 'Setup_02_PlayerNameIntro'
