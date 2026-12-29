@@ -7,22 +7,9 @@ title: 'restext://Gen3_Peace_Battle_01_Fight_Title'
 layout: 'narration'
 nodes:
 # ../.source/ATimeofWar_Eng_v8.cs:9769
-- type: 'conditional'
-  conditions:
-  - if: 'playerCount > 3'
-    then:
-    - type: 'let'
-      var: '_rnd_battlePlayerName'
-      expr: '[playerNameA, playerNameB, playerNameC, playerNameD].shuffled("Gen3_Peace_Battle_01_Fight_BattlePlayerNameFourPlayers")[0]'
-  - if: 'playerCount > 2'
-    then:
-    - type: 'let'
-      var: '_rnd_battlePlayerName'
-      expr: '[playerNameA, playerNameB, playerNameC].shuffled("Gen3_Peace_Battle_01_Fight_BattlePlayerNameThreePlayers")[0]'
-  else:
-  - type: 'let'
-    var: '_rnd_battlePlayerName'
-    expr: '[playerNameA, playerNameB].shuffled("Gen3_Peace_Battle_01_Fight_BattlePlayerNameTwoPlayers")[0]'
+- type: 'let'
+  var: 'battlePlayer'
+  expr: 'players.shuffled("Gen3_Peace_Battle_01_Fight_BattlePlayer")[0]'
 # ../.source/ATimeofWar_Eng_v8.cs:9772
 - type: 'let'
   var: '_rnd_battleBoast'

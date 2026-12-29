@@ -8,6 +8,10 @@ passage_id: 'Ending_HistoryOfAppliedSciences'
 title: 'restext://Ending_HistoryOfAppliedSciences_Title'
 layout: 'narration'
 nodes:
+- type: 'let'
+  var: 'winnerText'
+  # ../en-US.restext:2107 | "The family"
+  expr: 'winner == "" ? "restext://FinalScoring_Winner_TheFamily" : playerName[winner]'
 # ../.source/ATimeofWar_Eng_v8.cs:25373
 - type: 'text'
   # ../en-US.restext:1778 | "The 11th Edition of this ..."
@@ -31,7 +35,7 @@ nodes:
   style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:25400
 - type: 'text'
-  # ../en-US.restext:1781 | "**1.** Who is **{winnerNa..."
+  # ../en-US.restext:1781 | "**1.** Who is **{winnerTe..."
   value: 'restext://Ending_HistoryOfAppliedSciences_Narrative_QuestionOne'
 # ../.source/ATimeofWar_Eng_v8.cs:25409
 - type: 'break'
@@ -65,7 +69,7 @@ nodes:
 - type: 'break'
 # ../.source/ATimeofWar_Eng_v8.cs:25430
 - type: 'text'
-  # ../en-US.restext:1785 | "**3.** {winnerName} was b..."
+  # ../en-US.restext:1785 | "**3.** {winnerText} was b..."
   value: 'restext://Ending_HistoryOfAppliedSciences_Narrative_QuestionThree'
 # ../.source/ATimeofWar_Eng_v8.cs:25448
 - type: 'let'

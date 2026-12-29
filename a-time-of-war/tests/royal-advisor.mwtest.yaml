@@ -1,0 +1,187 @@
+# Passage tests for the royal advisor: signing in, counting decrees, the bonus for the most decrees, and the
+# regal title. The title used here is text from the module, so that its presence can be checked in any language.
+# The format is in docs/passage-tests.md in the code repo; run them with `ModulePacker test`.
+format: 'mwtest/0.1'
+tests:
+- name: 'Any of two players can visit the advisor, who hears of their decree'
+  start: Gen3_MonarchReign_RoyalAdvisor_01_SignIn
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    titledName: { A: 'Ada', B: 'Ben' }
+  steps:
+  - expect:
+      offers: [{ target: 'Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw', with: { player: 'A' } }, { target: 'Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw', with: { player: 'B' } }]
+  - follow: { target: 'Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw', with: { player: 'B' } }
+  - expect: { vars: { reigningPlayer: 'B' }, shows: [Storybook_HandToReigntemp_ReadAloud] }
+
+- name: 'Any of three players can visit the advisor, who hears of their decree'
+  start: Gen3_MonarchReign_RoyalAdvisor_01_SignIn
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    titledName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+  steps:
+  - expect:
+      offers: [{ target: 'Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw', with: { player: 'A' } }, { target: 'Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw', with: { player: 'B' } }, { target: 'Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw', with: { player: 'C' } }]
+  - follow: { target: 'Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw', with: { player: 'C' } }
+  - expect: { vars: { reigningPlayer: 'C' }, shows: [Storybook_HandToReigntemp_ReadAloud] }
+
+- name: 'Any of four players can visit the advisor, who hears of their decree'
+  start: Gen3_MonarchReign_RoyalAdvisor_01_SignIn
+  vars:
+    playerCount: 4
+    players: ['A', 'B', 'C', 'D']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
+    titledName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
+  steps:
+  - expect:
+      offers: [{ target: 'Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw', with: { player: 'A' } }, { target: 'Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw', with: { player: 'B' } }, { target: 'Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw', with: { player: 'C' } }, { target: 'Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw', with: { player: 'D' } }]
+  - follow: { target: 'Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw', with: { player: 'D' } }
+  - expect: { vars: { reigningPlayer: 'D' }, shows: [Storybook_HandToReigntemp_ReadAloud] }
+
+- name: 'A decree counts for the player who made it'
+  start: Gen3_MonarchReign_RoyalAdvisor_03_Drifters
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    reigningPlayer: 'B'
+    titledName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    benevolentDecreeCount: { A: 1, B: 1 }
+  steps:
+  - follow: Gen3_MonarchReign_RoyalAdvisor_03_Drifters_Choice_Benevolent
+  - expect:
+      vars: { benevolentDecreeCount: { A: 1, B: 2, C: 0 }, ironFistDecreeCount: { A: 0, B: 0, C: 0 } }
+
+- name: 'Two players: the most iron fist decrees take the bonus'
+  start: Gen3_MonarchReign_R3_GenerationEnd_02_ShadowBonus
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    decreeBonusKind: 'evil'
+    ironFistDecreeCount: { A: 1, B: 3 }
+    benevolentDecreeCount: { A: 9 }
+  steps:
+  - follow: Click_ToContinue
+  - expect:
+      passage: Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus
+      vars: { decreeBonusWinner: 'B' }
+      shows: [{ key: Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus_Directive_IronFistDecrees, with: { player: 'A' } }, { key: Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus_Directive_IronFistDecrees, with: { player: 'B' } }, Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus_Directive_WinnerGainsVP]
+      hides: [Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus_Directive_BenevolentDecrees, DecreeBonusWinner_TiedNoPlayer]
+
+- name: 'Three players: a tie for the most decrees gives the bonus to nobody'
+  start: Gen3_MonarchReign_R3_GenerationEnd_02_ShadowBonus
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    decreeBonusKind: 'good'
+    benevolentDecreeCount: { A: 2, B: 2, C: 1 }
+    ironFistDecreeCount: { A: 9 }
+  steps:
+  - follow: Click_ToContinue
+  - expect:
+      passage: Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus
+      vars: { decreeBonusWinner: '' }
+      shows: [{ key: Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus_Directive_BenevolentDecrees, with: { player: 'A' } }, { key: Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus_Directive_BenevolentDecrees, with: { player: 'B' } }, { key: Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus_Directive_BenevolentDecrees, with: { player: 'C' } }, Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus_Directive_WinnerGainsVP, DecreeBonusWinner_TiedNoPlayer]
+      hides: [Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus_Directive_IronFistDecrees]
+
+- name: 'Three players: the most iron fist decrees take the bonus'
+  start: Gen3_MonarchReign_R3_GenerationEnd_02_ShadowBonus
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    decreeBonusKind: 'evil'
+    ironFistDecreeCount: { A: 1, B: 2, C: 4 }
+    benevolentDecreeCount: { A: 9 }
+  steps:
+  - follow: Click_ToContinue
+  - expect:
+      passage: Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus
+      vars: { decreeBonusWinner: 'C' }
+      shows: [{ key: Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus_Directive_IronFistDecrees, with: { player: 'A' } }, { key: Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus_Directive_IronFistDecrees, with: { player: 'B' } }, { key: Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus_Directive_IronFistDecrees, with: { player: 'C' } }, Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus_Directive_WinnerGainsVP]
+      hides: [Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus_Directive_BenevolentDecrees, DecreeBonusWinner_TiedNoPlayer]
+
+- name: 'Four players: the most benevolent decrees take the bonus'
+  start: Gen3_MonarchReign_R3_GenerationEnd_02_ShadowBonus
+  vars:
+    playerCount: 4
+    players: ['A', 'B', 'C', 'D']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
+    decreeBonusKind: 'good'
+    benevolentDecreeCount: { A: 1, B: 1, C: 0, D: 2 }
+    ironFistDecreeCount: { A: 9 }
+  steps:
+  - follow: Click_ToContinue
+  - expect:
+      passage: Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus
+      vars: { decreeBonusWinner: 'D' }
+      shows: [{ key: Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus_Directive_BenevolentDecrees, with: { player: 'A' } }, { key: Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus_Directive_BenevolentDecrees, with: { player: 'B' } }, { key: Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus_Directive_BenevolentDecrees, with: { player: 'C' } }, { key: Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus_Directive_BenevolentDecrees, with: { player: 'D' } }, Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus_Directive_WinnerGainsVP]
+      hides: [Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus_Directive_IronFistDecrees, DecreeBonusWinner_TiedNoPlayer]
+
+- name: 'The advisor uses the title a player chose, and only for that player'
+  start: Gen3_MonarchReign_RoyalAdvisor_03_Recognition
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    reigningPlayer: 'B'
+    titledName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+  steps:
+  - expect: { hides: [Crest_Shield] }
+  - follow: Gen3_MonarchReign_RoyalAdvisor_03_Recognition_Choice_IronFist
+  - expect: { passage: Gen3_MonarchReign_RoyalAdvisor_04_RecognitionTitleEntry }
+  - input: { regalTitle: 'restext://Crest_Shield' }
+  - accept: UIButton_Continue
+  - expect:
+      passage: Gen3_MonarchReign_RoyalAdvisor_05_RecognitionTitle
+      vars: { playerName: { B: 'Ben' }, titledName: { A: 'Ada', C: 'Cora' } }
+      shows: [Gen3_MonarchReign_RoyalAdvisor_05_RecognitionTitle_Title, Crest_Shield]
+
+- name: 'The advisor calls a titled player by their title on a later visit'
+  start: Gen3_MonarchReign_RoyalAdvisor_03_Drifters
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    reigningPlayer: 'B'
+    titledName: { A: 'Ada', B: 'restext://Crest_Shield', C: 'Cora' }
+  steps:
+  - expect: { shows: [Storybook_HandToReigntemp_ReadAloud, Crest_Shield] }
+
+- name: "The title isn't used in scoring or the ending"
+  start: Scoring_01_ScoreEntry
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    titledName: { A: 'Ada', B: 'restext://Crest_Shield', C: 'Cora' }
+    Ending_Start_next: 'Ending_RoyalPraise'
+  steps:
+  - expect: { hides: [Crest_Shield] }
+  - input: { score: { A: 40, B: 57, C: 31 } }
+  - follow: Common_Continue
+  - expect: { passage: Scoring_04_Ranking, vars: { winner: 'B' }, hides: [Crest_Shield] }
+  - follow: Common_Continue
+  - expect:
+      passage: Ending_RoyalPraise
+      shows: [{ key: Ending_RoyalPraise_Narrative_02, with: { winnerText: 'Ben' } }]
+      hides: [Crest_Shield]
+
+- name: 'With a shared win, the ending names the family'
+  start: Ending_Start
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    leaders: ['A', 'B']
+    Ending_Start_next: 'Ending_RoyalPraise'
+  steps:
+  - expect:
+      passage: Ending_RoyalPraise
+      shows: [FinalScoring_Winner_TheFamily, Ending_RoyalPraise_Narrative_02]

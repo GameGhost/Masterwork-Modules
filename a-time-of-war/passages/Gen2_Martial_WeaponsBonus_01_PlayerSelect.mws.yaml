@@ -21,64 +21,17 @@ nodes:
 - type: 'break'
   style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:14454
-- type: 'link'
-  label: '{playerNameA}'
-  target: 'Gen2_Martial_WeaponsBonus_02_Reward' # ./Gen2_Martial_WeaponsBonus_02_Reward.mws.yaml
-  snapshot: true
-  onclick:
-  # ../.source/ATimeofWar_Eng_v8.cs:14487
-  - type: 'assign'
-    var: 'armedPlayer'
-    expr: 'playerNameA'
-# ../.source/ATimeofWar_Eng_v8.cs:14455
-- type: 'break'
-  style: 'paragraph'
-# ../.source/ATimeofWar_Eng_v8.cs:14458
-- type: 'link'
-  label: '{playerNameB}'
-  target: 'Gen2_Martial_WeaponsBonus_02_Reward' # ./Gen2_Martial_WeaponsBonus_02_Reward.mws.yaml
-  snapshot: true
-  onclick:
-  # ../.source/ATimeofWar_Eng_v8.cs:14494
-  - type: 'assign'
-    var: 'armedPlayer'
-    expr: 'playerNameB'
-# ../.source/ATimeofWar_Eng_v8.cs:14459
-- type: 'break'
-  style: 'paragraph'
-# ../.source/ATimeofWar_Eng_v8.cs:14461
-- type: 'conditional'
-  if: 'playerCount > 2'
-  then:
-  # ../.source/ATimeofWar_Eng_v8.cs:14464
+- type: 'foreach'
+  var: 'player'
+  in: 'players'
+  do:
   - type: 'link'
-    label: '{playerNameC}'
+    label: '{playerName[player]}'
     target: 'Gen2_Martial_WeaponsBonus_02_Reward' # ./Gen2_Martial_WeaponsBonus_02_Reward.mws.yaml
     snapshot: true
     onclick:
-    # ../.source/ATimeofWar_Eng_v8.cs:14501
     - type: 'assign'
       var: 'armedPlayer'
-      expr: 'playerNameC'
-  # ../.source/ATimeofWar_Eng_v8.cs:14465
+      expr: 'player'
   - type: 'break'
-# ../.source/ATimeofWar_Eng_v8.cs:14468
-- type: 'break'
-# ../.source/ATimeofWar_Eng_v8.cs:14469
-- type: 'conditional'
-  if: 'playerCount > 3'
-  then:
-  # ../.source/ATimeofWar_Eng_v8.cs:14472
-  - type: 'link'
-    label: '{playerNameD}'
-    target: 'Gen2_Martial_WeaponsBonus_02_Reward' # ./Gen2_Martial_WeaponsBonus_02_Reward.mws.yaml
-    snapshot: true
-    onclick:
-    # ../.source/ATimeofWar_Eng_v8.cs:14508
-    - type: 'assign'
-      var: 'armedPlayer'
-      expr: 'playerNameD'
-  # ../.source/ATimeofWar_Eng_v8.cs:14473
-  - type: 'break'
-# ../.source/ATimeofWar_Eng_v8.cs:14475
-- type: 'break'
+    style: 'paragraph'

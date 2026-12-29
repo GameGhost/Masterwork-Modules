@@ -8,6 +8,12 @@ tags:
 - 'INTRO'
 layout: 'introduction'
 nodes:
+- type: 'let'
+  var: 'playerCountText'
+  # ../en-US.restext:217 | Number_Two_Lower | "two"
+  # ../en-US.restext:216 | Number_Three_Lower | "three"
+  # ../en-US.restext:215 | Number_Four_Lower | "four"
+  expr: 'playerCount == 2 ? "restext://Number_Two_Lower" : playerCount == 3 ? "restext://Number_Three_Lower" : "restext://Number_Four_Lower"'
 - type: 'audio_track'
   asset: 'audio://vo/timetravelintro2'
   # ../en-US.restext:497 | "A Well Timed Discovery"

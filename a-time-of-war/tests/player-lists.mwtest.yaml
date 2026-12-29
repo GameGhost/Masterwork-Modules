@@ -1,0 +1,358 @@
+# Passage tests for the random player draws, and for the lists of names players pick from. A list with a
+# skipped player has a 2-player test that follows its only link without naming it, which fails if more are offered.
+# The format is in docs/passage-tests.md in the code repo; run them with `ModulePacker test`.
+format: 'mwtest/0.1'
+tests:
+- name: 'The start player is one of the two players'
+  start: Gen1_TakeSides_R1_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    townName: 'Ashford'
+  draws:
+    Gen1_TakeSides_R1_Hub_StartPlayer: ['B', 'A']
+  steps:
+  - expect:
+      vars: { startPlayer: 'B' }
+      shows: [Gen1_TakeSides_R1_Hub_Directive_02]
+
+- name: 'The start player is one of the three players'
+  start: Gen1_TakeSides_R1_Hub
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    townName: 'Ashford'
+  draws:
+    Gen1_TakeSides_R1_Hub_StartPlayer: ['C', 'A', 'B']
+  steps:
+  - expect:
+      vars: { startPlayer: 'C' }
+      shows: [Gen1_TakeSides_R1_Hub_Directive_02]
+
+- name: 'The start player is one of the four players'
+  start: Gen1_TakeSides_R1_Hub
+  vars:
+    playerCount: 4
+    players: ['A', 'B', 'C', 'D']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
+    townName: 'Ashford'
+  draws:
+    Gen1_TakeSides_R1_Hub_StartPlayer: ['D', 'B', 'A', 'C']
+  steps:
+  - expect:
+      vars: { startPlayer: 'D' }
+      shows: [Gen1_TakeSides_R1_Hub_Directive_02]
+
+# A pinned order has to list exactly the players drawn from. The boast itself can't be pinned: only one of the
+# three names the player, and a pin can't hold a text with a name in it.
+- name: 'The battle boast draws from the two players'
+  start: Gen3_Peace_Battle_01_Fight
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+  draws:
+    Gen3_Peace_Battle_01_Fight_BattlePlayer: ['B', 'A']
+  steps:
+  - expect:
+      shows: [Gen3_Peace_Battle_01_Fight_Directive_01]
+
+- name: 'The battle boast draws from the three players'
+  start: Gen3_Peace_Battle_01_Fight
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+  draws:
+    Gen3_Peace_Battle_01_Fight_BattlePlayer: ['C', 'A', 'B']
+  steps:
+  - expect:
+      shows: [Gen3_Peace_Battle_01_Fight_Directive_01]
+
+- name: 'The battle boast draws from the four players'
+  start: Gen3_Peace_Battle_01_Fight
+  vars:
+    playerCount: 4
+    players: ['A', 'B', 'C', 'D']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
+  draws:
+    Gen3_Peace_Battle_01_Fight_BattlePlayer: ['D', 'B', 'A', 'C']
+  steps:
+  - expect:
+      shows: [Gen3_Peace_Battle_01_Fight_Directive_01]
+
+- name: 'Any of two players can sabotage another, but not themselves'
+  start: Gen2_Martial_Sabotage_02_SignIn
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+  steps:
+  - expect:
+      offers: [{ target: 'Gen2_Martial_Sabotage_03_PlayerSelect', with: { player: 'A' } }, { target: 'Gen2_Martial_Sabotage_03_PlayerSelect', with: { player: 'B' } }]
+  - follow: { target: 'Gen2_Martial_Sabotage_03_PlayerSelect', with: { player: 'B' } }
+  - expect:
+      passage: Gen2_Martial_Sabotage_03_PlayerSelect
+      vars: { saboteur: 'B' }
+      offers: [{ target: 'Gen2_Martial_Sabotage_04_PlayerChosen', with: { player: 'A' } }]
+  - follow: { target: 'Gen2_Martial_Sabotage_04_PlayerChosen' }
+  - expect:
+      passage: Gen2_Martial_Sabotage_04_PlayerChosen
+      vars: { sabotagedPlayer: 'A' }
+      shows: [Gen2_Martial_Sabotage_04_PlayerChosen_Narrative]
+
+- name: 'With two players, the statue visit depends on whose statue it is'
+  start: Gen3_MonarchReign_R2_CommemorativeStatue_03_WinnerSelect
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+  steps:
+  - expect:
+      offers: [{ target: 'Gen3_MonarchReign_R2_CommemorativeStatue_04_Result', with: { player: 'A' } }, { target: 'Gen3_MonarchReign_R2_CommemorativeStatue_04_Result', with: { player: 'B' } }]
+  - follow: { target: 'Gen3_MonarchReign_R2_CommemorativeStatue_04_Result', with: { player: 'B' } }
+  - expect:
+      vars: { statuePlayer: 'B' }
+      shows: [Gen3_MonarchReign_R2_CommemorativeStatue_04_Result_Directive_01]
+
+- name: 'With two players, a player visits their own statue'
+  start: Gen3_MonarchReign_R3_StatueVisit_01_SignIn
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    statuePlayer: 'B'
+  steps:
+  - expect:
+      offers: [{ target: '${player == statuePlayer ? "Gen3_MonarchReign_R3_StatueVisit_02_OwnStatue" : "Gen3_MonarchReign_R3_StatueVisit_02_RivalStatue"}', with: { player: 'A' } }, { target: '${player == statuePlayer ? "Gen3_MonarchReign_R3_StatueVisit_02_OwnStatue" : "Gen3_MonarchReign_R3_StatueVisit_02_RivalStatue"}', with: { player: 'B' } }]
+  - follow: { target: '${player == statuePlayer ? "Gen3_MonarchReign_R3_StatueVisit_02_OwnStatue" : "Gen3_MonarchReign_R3_StatueVisit_02_RivalStatue"}', with: { player: 'B' } }
+  - expect:
+      passage: Gen3_MonarchReign_R3_StatueVisit_02_OwnStatue
+      shows: [Gen3_MonarchReign_R3_StatueVisit_02_OwnStatue_Directive_01]
+
+- name: "With two players, a player visits another's statue"
+  start: Gen3_MonarchReign_R3_StatueVisit_01_SignIn
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    statuePlayer: 'B'
+  steps:
+  - follow: { target: '${player == statuePlayer ? "Gen3_MonarchReign_R3_StatueVisit_02_OwnStatue" : "Gen3_MonarchReign_R3_StatueVisit_02_RivalStatue"}', with: { player: 'A' } }
+  - expect:
+      passage: Gen3_MonarchReign_R3_StatueVisit_02_RivalStatue
+      shows: [Gen3_MonarchReign_R3_StatueVisit_02_RivalStatue_Directive]
+
+- name: 'Any of two players can claim the weapons bonus'
+  start: Gen2_Martial_WeaponsBonus_01_PlayerSelect
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+  steps:
+  - expect:
+      offers: [{ target: 'Gen2_Martial_WeaponsBonus_02_Reward', with: { player: 'A' } }, { target: 'Gen2_Martial_WeaponsBonus_02_Reward', with: { player: 'B' } }]
+  - follow: { target: 'Gen2_Martial_WeaponsBonus_02_Reward', with: { player: 'B' } }
+  - expect:
+      vars: { armedPlayer: 'B' }
+      shows: [Gen2_Martial_WeaponsBonus_02_Reward_Directive_02]
+
+- name: 'The last of two players takes their turn at the village meeting'
+  start: Gen1_TakeSides_R1_VillageMeeting_02_Conversation
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    townHallEventTurnCount: 1
+  steps:
+  - expect:
+      passage: Gen1_TakeSides_R1_VillageMeeting_02_Conversation
+      shows: [{ key: Gen1_TakeSides_R1_VillageMeeting_02_Conversation_Directive, with: { townHallPlayer: 'B' } }]
+
+- name: 'Any of three players can sabotage another, but not themselves'
+  start: Gen2_Martial_Sabotage_02_SignIn
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+  steps:
+  - expect:
+      offers: [{ target: 'Gen2_Martial_Sabotage_03_PlayerSelect', with: { player: 'A' } }, { target: 'Gen2_Martial_Sabotage_03_PlayerSelect', with: { player: 'B' } }, { target: 'Gen2_Martial_Sabotage_03_PlayerSelect', with: { player: 'C' } }]
+  - follow: { target: 'Gen2_Martial_Sabotage_03_PlayerSelect', with: { player: 'C' } }
+  - expect:
+      passage: Gen2_Martial_Sabotage_03_PlayerSelect
+      vars: { saboteur: 'C' }
+      offers: [{ target: 'Gen2_Martial_Sabotage_04_PlayerChosen', with: { player: 'A' } }, { target: 'Gen2_Martial_Sabotage_04_PlayerChosen', with: { player: 'B' } }]
+  - follow: { target: 'Gen2_Martial_Sabotage_04_PlayerChosen', with: { player: 'B' } }
+  - expect:
+      passage: Gen2_Martial_Sabotage_04_PlayerChosen
+      vars: { sabotagedPlayer: 'B' }
+      shows: [Gen2_Martial_Sabotage_04_PlayerChosen_Narrative]
+
+- name: 'With three players, the statue visit depends on whose statue it is'
+  start: Gen3_MonarchReign_R2_CommemorativeStatue_03_WinnerSelect
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+  steps:
+  - expect:
+      offers: [{ target: 'Gen3_MonarchReign_R2_CommemorativeStatue_04_Result', with: { player: 'A' } }, { target: 'Gen3_MonarchReign_R2_CommemorativeStatue_04_Result', with: { player: 'B' } }, { target: 'Gen3_MonarchReign_R2_CommemorativeStatue_04_Result', with: { player: 'C' } }]
+  - follow: { target: 'Gen3_MonarchReign_R2_CommemorativeStatue_04_Result', with: { player: 'C' } }
+  - expect:
+      vars: { statuePlayer: 'C' }
+      shows: [Gen3_MonarchReign_R2_CommemorativeStatue_04_Result_Directive_01]
+
+- name: 'With three players, a player visits their own statue'
+  start: Gen3_MonarchReign_R3_StatueVisit_01_SignIn
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    statuePlayer: 'C'
+  steps:
+  - expect:
+      offers: [{ target: '${player == statuePlayer ? "Gen3_MonarchReign_R3_StatueVisit_02_OwnStatue" : "Gen3_MonarchReign_R3_StatueVisit_02_RivalStatue"}', with: { player: 'A' } }, { target: '${player == statuePlayer ? "Gen3_MonarchReign_R3_StatueVisit_02_OwnStatue" : "Gen3_MonarchReign_R3_StatueVisit_02_RivalStatue"}', with: { player: 'B' } }, { target: '${player == statuePlayer ? "Gen3_MonarchReign_R3_StatueVisit_02_OwnStatue" : "Gen3_MonarchReign_R3_StatueVisit_02_RivalStatue"}', with: { player: 'C' } }]
+  - follow: { target: '${player == statuePlayer ? "Gen3_MonarchReign_R3_StatueVisit_02_OwnStatue" : "Gen3_MonarchReign_R3_StatueVisit_02_RivalStatue"}', with: { player: 'C' } }
+  - expect:
+      passage: Gen3_MonarchReign_R3_StatueVisit_02_OwnStatue
+      shows: [Gen3_MonarchReign_R3_StatueVisit_02_OwnStatue_Directive_01]
+
+- name: "With three players, a player visits another's statue"
+  start: Gen3_MonarchReign_R3_StatueVisit_01_SignIn
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    statuePlayer: 'C'
+  steps:
+  - follow: { target: '${player == statuePlayer ? "Gen3_MonarchReign_R3_StatueVisit_02_OwnStatue" : "Gen3_MonarchReign_R3_StatueVisit_02_RivalStatue"}', with: { player: 'A' } }
+  - expect:
+      passage: Gen3_MonarchReign_R3_StatueVisit_02_RivalStatue
+      shows: [Gen3_MonarchReign_R3_StatueVisit_02_RivalStatue_Directive]
+
+- name: 'Any of three players can claim the weapons bonus'
+  start: Gen2_Martial_WeaponsBonus_01_PlayerSelect
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+  steps:
+  - expect:
+      offers: [{ target: 'Gen2_Martial_WeaponsBonus_02_Reward', with: { player: 'A' } }, { target: 'Gen2_Martial_WeaponsBonus_02_Reward', with: { player: 'B' } }, { target: 'Gen2_Martial_WeaponsBonus_02_Reward', with: { player: 'C' } }]
+  - follow: { target: 'Gen2_Martial_WeaponsBonus_02_Reward', with: { player: 'C' } }
+  - expect:
+      vars: { armedPlayer: 'C' }
+      shows: [Gen2_Martial_WeaponsBonus_02_Reward_Directive_02]
+
+- name: 'The last of three players takes their turn at the village meeting'
+  start: Gen1_TakeSides_R1_VillageMeeting_02_Conversation
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    townHallEventTurnCount: 2
+  steps:
+  - expect:
+      passage: Gen1_TakeSides_R1_VillageMeeting_02_Conversation
+      shows: [{ key: Gen1_TakeSides_R1_VillageMeeting_02_Conversation_Directive, with: { townHallPlayer: 'C' } }]
+
+- name: 'Any of four players can sabotage another, but not themselves'
+  start: Gen2_Martial_Sabotage_02_SignIn
+  vars:
+    playerCount: 4
+    players: ['A', 'B', 'C', 'D']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
+  steps:
+  - expect:
+      offers: [{ target: 'Gen2_Martial_Sabotage_03_PlayerSelect', with: { player: 'A' } }, { target: 'Gen2_Martial_Sabotage_03_PlayerSelect', with: { player: 'B' } }, { target: 'Gen2_Martial_Sabotage_03_PlayerSelect', with: { player: 'C' } }, { target: 'Gen2_Martial_Sabotage_03_PlayerSelect', with: { player: 'D' } }]
+  - follow: { target: 'Gen2_Martial_Sabotage_03_PlayerSelect', with: { player: 'D' } }
+  - expect:
+      passage: Gen2_Martial_Sabotage_03_PlayerSelect
+      vars: { saboteur: 'D' }
+      offers: [{ target: 'Gen2_Martial_Sabotage_04_PlayerChosen', with: { player: 'A' } }, { target: 'Gen2_Martial_Sabotage_04_PlayerChosen', with: { player: 'B' } }, { target: 'Gen2_Martial_Sabotage_04_PlayerChosen', with: { player: 'C' } }]
+  - follow: { target: 'Gen2_Martial_Sabotage_04_PlayerChosen', with: { player: 'C' } }
+  - expect:
+      passage: Gen2_Martial_Sabotage_04_PlayerChosen
+      vars: { sabotagedPlayer: 'C' }
+      shows: [Gen2_Martial_Sabotage_04_PlayerChosen_Narrative]
+
+- name: 'With four players, the statue visit depends on whose statue it is'
+  start: Gen3_MonarchReign_R2_CommemorativeStatue_03_WinnerSelect
+  vars:
+    playerCount: 4
+    players: ['A', 'B', 'C', 'D']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
+  steps:
+  - expect:
+      offers: [{ target: 'Gen3_MonarchReign_R2_CommemorativeStatue_04_Result', with: { player: 'A' } }, { target: 'Gen3_MonarchReign_R2_CommemorativeStatue_04_Result', with: { player: 'B' } }, { target: 'Gen3_MonarchReign_R2_CommemorativeStatue_04_Result', with: { player: 'C' } }, { target: 'Gen3_MonarchReign_R2_CommemorativeStatue_04_Result', with: { player: 'D' } }]
+  - follow: { target: 'Gen3_MonarchReign_R2_CommemorativeStatue_04_Result', with: { player: 'D' } }
+  - expect:
+      vars: { statuePlayer: 'D' }
+      shows: [Gen3_MonarchReign_R2_CommemorativeStatue_04_Result_Directive_01]
+
+- name: 'With four players, a player visits their own statue'
+  start: Gen3_MonarchReign_R3_StatueVisit_01_SignIn
+  vars:
+    playerCount: 4
+    players: ['A', 'B', 'C', 'D']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
+    statuePlayer: 'D'
+  steps:
+  - expect:
+      offers: [{ target: '${player == statuePlayer ? "Gen3_MonarchReign_R3_StatueVisit_02_OwnStatue" : "Gen3_MonarchReign_R3_StatueVisit_02_RivalStatue"}', with: { player: 'A' } }, { target: '${player == statuePlayer ? "Gen3_MonarchReign_R3_StatueVisit_02_OwnStatue" : "Gen3_MonarchReign_R3_StatueVisit_02_RivalStatue"}', with: { player: 'B' } }, { target: '${player == statuePlayer ? "Gen3_MonarchReign_R3_StatueVisit_02_OwnStatue" : "Gen3_MonarchReign_R3_StatueVisit_02_RivalStatue"}', with: { player: 'C' } }, { target: '${player == statuePlayer ? "Gen3_MonarchReign_R3_StatueVisit_02_OwnStatue" : "Gen3_MonarchReign_R3_StatueVisit_02_RivalStatue"}', with: { player: 'D' } }]
+  - follow: { target: '${player == statuePlayer ? "Gen3_MonarchReign_R3_StatueVisit_02_OwnStatue" : "Gen3_MonarchReign_R3_StatueVisit_02_RivalStatue"}', with: { player: 'D' } }
+  - expect:
+      passage: Gen3_MonarchReign_R3_StatueVisit_02_OwnStatue
+      shows: [Gen3_MonarchReign_R3_StatueVisit_02_OwnStatue_Directive_01]
+
+- name: "With four players, a player visits another's statue"
+  start: Gen3_MonarchReign_R3_StatueVisit_01_SignIn
+  vars:
+    playerCount: 4
+    players: ['A', 'B', 'C', 'D']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
+    statuePlayer: 'D'
+  steps:
+  - follow: { target: '${player == statuePlayer ? "Gen3_MonarchReign_R3_StatueVisit_02_OwnStatue" : "Gen3_MonarchReign_R3_StatueVisit_02_RivalStatue"}', with: { player: 'A' } }
+  - expect:
+      passage: Gen3_MonarchReign_R3_StatueVisit_02_RivalStatue
+      shows: [Gen3_MonarchReign_R3_StatueVisit_02_RivalStatue_Directive]
+
+- name: 'Any of four players can claim the weapons bonus'
+  start: Gen2_Martial_WeaponsBonus_01_PlayerSelect
+  vars:
+    playerCount: 4
+    players: ['A', 'B', 'C', 'D']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
+  steps:
+  - expect:
+      offers: [{ target: 'Gen2_Martial_WeaponsBonus_02_Reward', with: { player: 'A' } }, { target: 'Gen2_Martial_WeaponsBonus_02_Reward', with: { player: 'B' } }, { target: 'Gen2_Martial_WeaponsBonus_02_Reward', with: { player: 'C' } }, { target: 'Gen2_Martial_WeaponsBonus_02_Reward', with: { player: 'D' } }]
+  - follow: { target: 'Gen2_Martial_WeaponsBonus_02_Reward', with: { player: 'D' } }
+  - expect:
+      vars: { armedPlayer: 'D' }
+      shows: [Gen2_Martial_WeaponsBonus_02_Reward_Directive_02]
+
+- name: 'The last of four players takes their turn at the village meeting'
+  start: Gen1_TakeSides_R1_VillageMeeting_02_Conversation
+  vars:
+    playerCount: 4
+    players: ['A', 'B', 'C', 'D']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
+    townHallEventTurnCount: 3
+  steps:
+  - expect:
+      passage: Gen1_TakeSides_R1_VillageMeeting_02_Conversation
+      shows: [{ key: Gen1_TakeSides_R1_VillageMeeting_02_Conversation_Directive, with: { townHallPlayer: 'D' } }]
+
+- name: 'With nobody sabotaged, the round goes on'
+  start: Gen2_Martial_SabotageAftermath_01_Damage
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 8
+  steps:
+  - expect: { passage: Gen2_Martial_R2_EndOfRound }

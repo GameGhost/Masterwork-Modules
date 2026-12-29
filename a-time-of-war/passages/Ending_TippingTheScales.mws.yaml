@@ -8,6 +8,10 @@ passage_id: 'Ending_TippingTheScales'
 title: 'restext://Ending_TippingTheScales_Title'
 layout: 'narration'
 nodes:
+- type: 'let'
+  var: 'winnerText'
+  # ../en-US.restext:2107 | "The family"
+  expr: 'winner == "" ? "restext://FinalScoring_Winner_TheFamily" : playerName[winner]'
 # ../.source/ATimeofWar_Eng_v8.cs:25324
 - type: 'text'
   # ../en-US.restext:1771 | "This is not a story of Ic..."
@@ -31,7 +35,7 @@ nodes:
   style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:25342
 - type: 'text'
-  # ../en-US.restext:1774 | "But even as I, {winnerNam..."
+  # ../en-US.restext:1774 | "But even as I, {winnerTex..."
   value: 'restext://Ending_TippingTheScales_Narrative_04'
 # ../.source/ATimeofWar_Eng_v8.cs:25348
 - type: 'break'

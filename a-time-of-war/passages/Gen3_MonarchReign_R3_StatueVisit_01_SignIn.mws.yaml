@@ -21,102 +21,17 @@ nodes:
 - type: 'break'
   style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:18086
-- type: 'link'
-  label: '{playerNameA}'
-  snapshot: true
-  onclick:
-  # ../.source/ATimeofWar_Eng_v8.cs:18119
-  - type: 'assign'
-    var: 'statueVisitor'
-    expr: 'playerNameA'
-  # ../.source/ATimeofWar_Eng_v8.cs:18120
-  - type: 'conditional'
-    if: 'statueVisitor == statuePlayer'
-    then:
-    # ../.source/ATimeofWar_Eng_v8.cs:18122
-    - type: 'goto'
-      target: 'Gen3_MonarchReign_R3_StatueVisit_02_OwnStatue' # ./Gen3_MonarchReign_R3_StatueVisit_02_OwnStatue.mws.yaml
-    else:
-    # ../.source/ATimeofWar_Eng_v8.cs:18126
-    - type: 'goto'
-      target: 'Gen3_MonarchReign_R3_StatueVisit_02_RivalStatue' # ./Gen3_MonarchReign_R3_StatueVisit_02_RivalStatue.mws.yaml
-# ../.source/ATimeofWar_Eng_v8.cs:18087
-- type: 'break'
-  style: 'paragraph'
-# ../.source/ATimeofWar_Eng_v8.cs:18090
-- type: 'link'
-  label: '{playerNameB}'
-  snapshot: true
-  onclick:
-  # ../.source/ATimeofWar_Eng_v8.cs:18133
-  - type: 'assign'
-    var: 'statueVisitor'
-    expr: 'playerNameB'
-  # ../.source/ATimeofWar_Eng_v8.cs:18134
-  - type: 'conditional'
-    if: 'statueVisitor == statuePlayer'
-    then:
-    # ../.source/ATimeofWar_Eng_v8.cs:18136
-    - type: 'goto'
-      target: 'Gen3_MonarchReign_R3_StatueVisit_02_OwnStatue' # ./Gen3_MonarchReign_R3_StatueVisit_02_OwnStatue.mws.yaml
-    else:
-    # ../.source/ATimeofWar_Eng_v8.cs:18140
-    - type: 'goto'
-      target: 'Gen3_MonarchReign_R3_StatueVisit_02_RivalStatue' # ./Gen3_MonarchReign_R3_StatueVisit_02_RivalStatue.mws.yaml
-# ../.source/ATimeofWar_Eng_v8.cs:18091
-- type: 'break'
-  style: 'paragraph'
-# ../.source/ATimeofWar_Eng_v8.cs:18093
-- type: 'conditional'
-  if: 'playerCount > 2'
-  then:
-  # ../.source/ATimeofWar_Eng_v8.cs:18096
+- type: 'foreach'
+  var: 'player'
+  in: 'players'
+  do:
   - type: 'link'
-    label: '{playerNameC}'
+    label: '{playerName[player]}'
+    target: '${player == statuePlayer ? "Gen3_MonarchReign_R3_StatueVisit_02_OwnStatue" : "Gen3_MonarchReign_R3_StatueVisit_02_RivalStatue"}' # ./Gen3_MonarchReign_R3_StatueVisit_02_OwnStatue.mws.yaml, ./Gen3_MonarchReign_R3_StatueVisit_02_RivalStatue.mws.yaml
     snapshot: true
     onclick:
-    # ../.source/ATimeofWar_Eng_v8.cs:18147
     - type: 'assign'
       var: 'statueVisitor'
-      expr: 'playerNameC'
-    # ../.source/ATimeofWar_Eng_v8.cs:18148
-    - type: 'conditional'
-      if: 'statueVisitor == statuePlayer'
-      then:
-      # ../.source/ATimeofWar_Eng_v8.cs:18150
-      - type: 'goto'
-        target: 'Gen3_MonarchReign_R3_StatueVisit_02_OwnStatue' # ./Gen3_MonarchReign_R3_StatueVisit_02_OwnStatue.mws.yaml
-      else:
-      # ../.source/ATimeofWar_Eng_v8.cs:18154
-      - type: 'goto'
-        target: 'Gen3_MonarchReign_R3_StatueVisit_02_RivalStatue' # ./Gen3_MonarchReign_R3_StatueVisit_02_RivalStatue.mws.yaml
-  # ../.source/ATimeofWar_Eng_v8.cs:18097
-  - type: 'break'
-    style: 'paragraph'
-# ../.source/ATimeofWar_Eng_v8.cs:18100
-- type: 'conditional'
-  if: 'playerCount > 3'
-  then:
-  # ../.source/ATimeofWar_Eng_v8.cs:18103
-  - type: 'link'
-    label: '{playerNameD}'
-    snapshot: true
-    onclick:
-    # ../.source/ATimeofWar_Eng_v8.cs:18161
-    - type: 'assign'
-      var: 'statueVisitor'
-      expr: 'playerNameD'
-    # ../.source/ATimeofWar_Eng_v8.cs:18162
-    - type: 'conditional'
-      if: 'statueVisitor == statuePlayer'
-      then:
-      # ../.source/ATimeofWar_Eng_v8.cs:18164
-      - type: 'goto'
-        target: 'Gen3_MonarchReign_R3_StatueVisit_02_OwnStatue' # ./Gen3_MonarchReign_R3_StatueVisit_02_OwnStatue.mws.yaml
-      else:
-      # ../.source/ATimeofWar_Eng_v8.cs:18168
-      - type: 'goto'
-        target: 'Gen3_MonarchReign_R3_StatueVisit_02_RivalStatue' # ./Gen3_MonarchReign_R3_StatueVisit_02_RivalStatue.mws.yaml
-  # ../.source/ATimeofWar_Eng_v8.cs:18104
+      expr: 'player'
   - type: 'break'
     style: 'paragraph'

@@ -4,10 +4,13 @@ format: 'mws/0.6'
 passage_id: 'Gen3_Paradox_R1_TimeMachineVote_02_Ballot_A'
 layout: 'narration'
 nodes:
+- type: 'let'
+  var: 'player'
+  expr: '"A"'
 # ../.source/ATimeofWar_Eng_v8.cs:22889
 - type: 'text'
   # ../en-US.restext:237 | "**Carefully hand this Sto..."
-  value: 'restext://Storybook_HandDeviceToPlayer_A'
+  value: 'restext://Storybook_HandDeviceToPlayer'
 # ../.source/ATimeofWar_Eng_v8.cs:22894
 - type: 'break'
   style: 'paragraph'
@@ -63,8 +66,8 @@ nodes:
     onclick:
     # ../.source/ATimeofWar_Eng_v8.cs:22905
     - type: 'assign'
-      var: 'releasedSchematicsA'
-      expr: '"no"'
+      var: 'releasedSchematics[player]'
+      expr: 'false'
   # ../.source/ATimeofWar_Eng_v8.cs:22952
   - type: 'break'
     style: 'paragraph'
@@ -77,8 +80,8 @@ nodes:
     onclick:
     # ../.source/ATimeofWar_Eng_v8.cs:22912
     - type: 'assign'
-      var: 'releasedSchematicsA'
-      expr: '"yes"'
+      var: 'releasedSchematics[player]'
+      expr: 'true'
     # ../.source/ATimeofWar_Eng_v8.cs:22913
     - type: 'assign'
       var: 'schematicsReleaseCount'

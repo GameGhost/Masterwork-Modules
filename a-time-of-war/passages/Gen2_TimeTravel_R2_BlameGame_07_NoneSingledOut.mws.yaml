@@ -36,45 +36,17 @@ nodes:
     style: 'setup-image'
   content:
   # ../.source/ATimeofWar_Eng_v8.cs:10658
-  - type: 'conditional'
-    if: 'remainedSilentA == 1'
-    then:
-    # ../.source/ATimeofWar_Eng_v8.cs:10660
-    - type: 'text'
-      # ../en-US.restext:773 | "{playerNameA} remained si..."
-      value: 'restext://Gen2_TimeTravel_R2_BlameGame_07_NoneSingledOut_Directive_RemainedSilent'
-    # ../.source/ATimeofWar_Eng_v8.cs:10672
-    - type: 'break'
-  # ../.source/ATimeofWar_Eng_v8.cs:10674
-  - type: 'conditional'
-    if: 'remainedSilentB == 1'
-    then:
-    # ../.source/ATimeofWar_Eng_v8.cs:10676
-    - type: 'text'
-      # ../en-US.restext:774 | "{playerNameB} remained si..."
-      value: 'restext://Gen2_TimeTravel_R2_BlameGame_07_NoneSingledOut_Directive_B'
-    # ../.source/ATimeofWar_Eng_v8.cs:10688
-    - type: 'break'
-  # ../.source/ATimeofWar_Eng_v8.cs:10690
-  - type: 'conditional'
-    if: 'remainedSilentC == 1'
-    then:
-    # ../.source/ATimeofWar_Eng_v8.cs:10692
-    - type: 'text'
-      # ../en-US.restext:775 | "{playerNameC} remained si..."
-      value: 'restext://Gen2_TimeTravel_R2_BlameGame_07_NoneSingledOut_Directive_C'
-    # ../.source/ATimeofWar_Eng_v8.cs:10704
-    - type: 'break'
-  # ../.source/ATimeofWar_Eng_v8.cs:10706
-  - type: 'conditional'
-    if: 'remainedSilentD == 1'
-    then:
-    # ../.source/ATimeofWar_Eng_v8.cs:10708
-    - type: 'text'
-      # ../en-US.restext:776 | "{playerNameD} remained si..."
-      value: 'restext://Gen2_TimeTravel_R2_BlameGame_07_NoneSingledOut_Directive_D'
-    # ../.source/ATimeofWar_Eng_v8.cs:10720
-    - type: 'break'
+  - type: 'foreach'
+    var: 'player'
+    in: 'players'
+    do:
+    - type: 'conditional'
+      if: 'remainedSilent[player]'
+      then:
+      - type: 'text'
+        # ../en-US.restext:773 | "{playerName[player]} rema..."
+        value: 'restext://Gen2_TimeTravel_R2_BlameGame_07_NoneSingledOut_Directive_RemainedSilent'
+      - type: 'break'
   # ../.source/ATimeofWar_Eng_v8.cs:10738
   - type: 'break'
   # ../.source/ATimeofWar_Eng_v8.cs:10739

@@ -32,80 +32,27 @@ nodes:
 - type: 'break'
   style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:15234
-- type: 'switch'
-  on: 'decreeBonusKind'
-  cases:
-  - match: 'good'
-    nodes:
-    # ../.source/ATimeofWar_Eng_v8.cs:15236
+- type: 'foreach'
+  var: 'player'
+  in: 'players'
+  do:
+  - type: 'conditional'
+    if: 'decreeBonusKind == "good"'
+    then:
     - type: 'text'
-      # ../en-US.restext:1021 | "{playerNameA} : {benevole..."
+      # ../en-US.restext:1021 | "{playerName[player]} : {b..."
       value: 'restext://Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus_Directive_BenevolentDecrees'
-    # ../.source/ATimeofWar_Eng_v8.cs:15240
-    - type: 'break'
-    # ../.source/ATimeofWar_Eng_v8.cs:15241
+    else:
     - type: 'text'
-      # ../en-US.restext:1022 | "{playerNameB} : {benevole..."
-      value: 'restext://Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus_Directive_BenevolentDecrees_B'
-    # ../.source/ATimeofWar_Eng_v8.cs:15245
-    - type: 'break'
-    # ../.source/ATimeofWar_Eng_v8.cs:15246
-    - type: 'conditional'
-      if: 'playerCount > 2'
-      then:
-      # ../.source/ATimeofWar_Eng_v8.cs:15248
-      - type: 'text'
-        # ../en-US.restext:1023 | "{playerNameC} : {benevole..."
-        value: 'restext://Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus_Directive_BenevolentDecrees_C'
-      # ../.source/ATimeofWar_Eng_v8.cs:15252
-      - type: 'break'
-    # ../.source/ATimeofWar_Eng_v8.cs:15254
-    - type: 'conditional'
-      if: 'playerCount > 3'
-      then:
-      # ../.source/ATimeofWar_Eng_v8.cs:15256
-      - type: 'text'
-        # ../en-US.restext:1024 | "{playerNameD} : {benevole..."
-        value: 'restext://Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus_Directive_BenevolentDecrees_D'
-      # ../.source/ATimeofWar_Eng_v8.cs:15260
-      - type: 'break'
-  - match: 'evil'
-    nodes:
-    # ../.source/ATimeofWar_Eng_v8.cs:15273
-    - type: 'text'
-      # ../en-US.restext:1025 | "{playerNameA} : {ironFist..."
+      # ../en-US.restext:1025 | "{playerName[player]} : {i..."
       value: 'restext://Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus_Directive_IronFistDecrees'
-    # ../.source/ATimeofWar_Eng_v8.cs:15277
-    - type: 'break'
-    # ../.source/ATimeofWar_Eng_v8.cs:15278
-    - type: 'text'
-      # ../en-US.restext:1026 | "{playerNameB} : {ironFist..."
-      value: 'restext://Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus_Directive_IronFistDecrees_B'
-    # ../.source/ATimeofWar_Eng_v8.cs:15282
-    - type: 'break'
-    # ../.source/ATimeofWar_Eng_v8.cs:15283
-    - type: 'conditional'
-      if: 'playerCount > 2'
-      then:
-      # ../.source/ATimeofWar_Eng_v8.cs:15285
-      - type: 'text'
-        # ../en-US.restext:1027 | "{playerNameC} : {ironFist..."
-        value: 'restext://Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus_Directive_IronFistDecrees_C'
-      # ../.source/ATimeofWar_Eng_v8.cs:15289
-      - type: 'break'
-    # ../.source/ATimeofWar_Eng_v8.cs:15291
-    - type: 'conditional'
-      if: 'playerCount > 3'
-      then:
-      # ../.source/ATimeofWar_Eng_v8.cs:15293
-      - type: 'text'
-        # ../en-US.restext:1028 | "{playerNameD} : {ironFist..."
-        value: 'restext://Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus_Directive_IronFistDecrees_D'
-      # ../.source/ATimeofWar_Eng_v8.cs:15297
-      - type: 'break'
-# ../.source/ATimeofWar_Eng_v8.cs:15308
+  - type: 'break'
 - type: 'break'
   style: 'paragraph'
+- type: 'let'
+  var: 'decreeBonusWinnerText'
+  # ../en-US.restext:1675 | "Multiple players are tied..."
+  expr: 'decreeBonusWinner == "" ? "restext://DecreeBonusWinner_TiedNoPlayer" : playerName[decreeBonusWinner]'
 # ../.source/ATimeofWar_Eng_v8.cs:15312
 - type: 'popup'
   layout: 'setup'
@@ -123,5 +70,5 @@ nodes:
   content:
   # ../.source/ATimeofWar_Eng_v8.cs:15330
   - type: 'text'
-    # ../en-US.restext:1030 | "{decreeBonusWinner} gains..."
+    # ../en-US.restext:1030 | "{decreeBonusWinnerText} g..."
     value: 'restext://Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus_Directive_WinnerGainsVP'

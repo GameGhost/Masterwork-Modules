@@ -21,62 +21,17 @@ nodes:
 - type: 'break'
   style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:21600
-- type: 'link'
-  label: '{playerNameA}'
-  target: 'Gen2_Martial_Sabotage_03_PlayerSelect' # ./Gen2_Martial_Sabotage_03_PlayerSelect.mws.yaml
-  snapshot: true
-  onclick:
-  # ../.source/ATimeofWar_Eng_v8.cs:21633
-  - type: 'assign'
-    var: 'saboteur'
-    expr: 'playerNameA'
-# ../.source/ATimeofWar_Eng_v8.cs:21601
-- type: 'break'
-  style: 'paragraph'
-# ../.source/ATimeofWar_Eng_v8.cs:21604
-- type: 'link'
-  label: '{playerNameB}'
-  target: 'Gen2_Martial_Sabotage_03_PlayerSelect' # ./Gen2_Martial_Sabotage_03_PlayerSelect.mws.yaml
-  snapshot: true
-  onclick:
-  # ../.source/ATimeofWar_Eng_v8.cs:21640
-  - type: 'assign'
-    var: 'saboteur'
-    expr: 'playerNameB'
-# ../.source/ATimeofWar_Eng_v8.cs:21605
-- type: 'break'
-  style: 'paragraph'
-# ../.source/ATimeofWar_Eng_v8.cs:21607
-- type: 'conditional'
-  if: 'playerCount > 2'
-  then:
-  # ../.source/ATimeofWar_Eng_v8.cs:21610
+- type: 'foreach'
+  var: 'player'
+  in: 'players'
+  do:
   - type: 'link'
-    label: '{playerNameC}'
+    label: '{playerName[player]}'
     target: 'Gen2_Martial_Sabotage_03_PlayerSelect' # ./Gen2_Martial_Sabotage_03_PlayerSelect.mws.yaml
     snapshot: true
     onclick:
-    # ../.source/ATimeofWar_Eng_v8.cs:21647
     - type: 'assign'
       var: 'saboteur'
-      expr: 'playerNameC'
-  # ../.source/ATimeofWar_Eng_v8.cs:21611
-  - type: 'break'
-    style: 'paragraph'
-# ../.source/ATimeofWar_Eng_v8.cs:21614
-- type: 'conditional'
-  if: 'playerCount > 3'
-  then:
-  # ../.source/ATimeofWar_Eng_v8.cs:21617
-  - type: 'link'
-    label: '{playerNameD}'
-    target: 'Gen2_Martial_Sabotage_03_PlayerSelect' # ./Gen2_Martial_Sabotage_03_PlayerSelect.mws.yaml
-    snapshot: true
-    onclick:
-    # ../.source/ATimeofWar_Eng_v8.cs:21654
-    - type: 'assign'
-      var: 'saboteur'
-      expr: 'playerNameD'
-  # ../.source/ATimeofWar_Eng_v8.cs:21618
+      expr: 'player'
   - type: 'break'
     style: 'paragraph'

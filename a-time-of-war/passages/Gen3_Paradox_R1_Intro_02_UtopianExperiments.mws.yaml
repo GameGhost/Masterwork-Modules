@@ -6,6 +6,12 @@ passage_id: 'Gen3_Paradox_R1_Intro_02_UtopianExperiments'
 title: 'restext://Gen3_Paradox_R1_Intro_02_UtopianExperiments_Title'
 layout: 'narration'
 nodes:
+- type: 'let'
+  var: 'playerCountText'
+  # ../en-US.restext:217 | Number_Two_Lower | "two"
+  # ../en-US.restext:216 | Number_Three_Lower | "three"
+  # ../en-US.restext:215 | Number_Four_Lower | "four"
+  expr: 'playerCount == 2 ? "restext://Number_Two_Lower" : playerCount == 3 ? "restext://Number_Three_Lower" : "restext://Number_Four_Lower"'
 # ../.source/ATimeofWar_Eng_v8.cs:6500
 - type: 'text'
   # ../en-US.restext:600 | "While the journal was an ..."

@@ -296,45 +296,17 @@ nodes:
     - match: 7
       nodes:
       # ../.source/ATimeofWar_Eng_v8.cs:16680
-      - type: 'conditional'
-        if: 'releasedSchematicsA == "yes"'
-        then:
-        # ../.source/ATimeofWar_Eng_v8.cs:16682
-        - type: 'text'
-          # ../en-US.restext:1122 | "{playerNameA} must flip t..."
-          value: 'restext://Gen3_Paradox_R2_NewParadox_02_Outcome_Directive_FlipGiantMasterwork'
-        # ../.source/ATimeofWar_Eng_v8.cs:16684
-        - type: 'break'
-      # ../.source/ATimeofWar_Eng_v8.cs:16686
-      - type: 'conditional'
-        if: 'releasedSchematicsB == "yes"'
-        then:
-        # ../.source/ATimeofWar_Eng_v8.cs:16688
-        - type: 'text'
-          # ../en-US.restext:1123 | "{playerNameB} must flip t..."
-          value: 'restext://Gen3_Paradox_R2_NewParadox_02_Outcome_Directive_FlipGiantMasterwork_B'
-        # ../.source/ATimeofWar_Eng_v8.cs:16690
-        - type: 'break'
-      # ../.source/ATimeofWar_Eng_v8.cs:16692
-      - type: 'conditional'
-        if: 'releasedSchematicsC == "yes"'
-        then:
-        # ../.source/ATimeofWar_Eng_v8.cs:16694
-        - type: 'text'
-          # ../en-US.restext:1124 | "{playerNameC} must flip t..."
-          value: 'restext://Gen3_Paradox_R2_NewParadox_02_Outcome_Directive_FlipGiantMasterwork_C'
-        # ../.source/ATimeofWar_Eng_v8.cs:16696
-        - type: 'break'
-      # ../.source/ATimeofWar_Eng_v8.cs:16698
-      - type: 'conditional'
-        if: 'releasedSchematicsD == "yes"'
-        then:
-        # ../.source/ATimeofWar_Eng_v8.cs:16700
-        - type: 'text'
-          # ../en-US.restext:1125 | "{playerNameD} must flip t..."
-          value: 'restext://Gen3_Paradox_R2_NewParadox_02_Outcome_Directive_FlipGiantMasterwork_D'
-        # ../.source/ATimeofWar_Eng_v8.cs:16702
-        - type: 'break'
+      - type: 'foreach'
+        var: 'player'
+        in: 'players'
+        do:
+        - type: 'conditional'
+          if: 'releasedSchematics[player]'
+          then:
+          - type: 'text'
+            # ../en-US.restext:1122 | "{playerName[player]} must..."
+            value: 'restext://Gen3_Paradox_R2_NewParadox_02_Outcome_Directive_FlipGiantMasterwork'
+          - type: 'break'
       # ../.source/ATimeofWar_Eng_v8.cs:16710
       - type: 'break'
       # ../.source/ATimeofWar_Eng_v8.cs:16711

@@ -9,34 +9,13 @@ nodes:
   var: 'townHallEventTurnCount'
   expr: 'townHallEventTurnCount + 1'
 # ../.source/ATimeofWar_Eng_v8.cs:13041
-- type: 'switch'
-  on: 'townHallEventTurnCount'
-  cases:
-  - match: 1
-    nodes:
-    # ../.source/ATimeofWar_Eng_v8.cs:13043
-    - type: 'let'
-      var: '_rnd_townHallEventPlayerName'
-      expr: 'playerNameA'
-  - match: 2
-    nodes:
-    # ../.source/ATimeofWar_Eng_v8.cs:13047
-    - type: 'let'
-      var: '_rnd_townHallEventPlayerName'
-      expr: 'playerNameB'
-  - match: 3
-    nodes:
-    # ../.source/ATimeofWar_Eng_v8.cs:13051
-    - type: 'let'
-      var: '_rnd_townHallEventPlayerName'
-      expr: 'playerNameC'
-  - match: 4
-    nodes:
-    # ../.source/ATimeofWar_Eng_v8.cs:13055
-    - type: 'let'
-      var: '_rnd_townHallEventPlayerName'
-      expr: 'playerNameD'
-  default:
+- type: 'conditional'
+  if: 'townHallEventTurnCount <= players.count()'
+  then:
+  - type: 'let'
+    var: 'townHallPlayer'
+    expr: 'players[townHallEventTurnCount - 1]'
+  else:
   # ../.source/ATimeofWar_Eng_v8.cs:13063
   - type: 'goto'
     target: 'Gen1_TakeSides_R1_VillageMeeting_03_InvestmentAnnounced' # ./Gen1_TakeSides_R1_VillageMeeting_03_InvestmentAnnounced.mws.yaml
@@ -45,7 +24,7 @@ nodes:
   # ../en-US.restext:911 | "**Carefully hand this Sto..."
   value: 'restext://Gen1_TakeSides_R1_VillageMeeting_02_Conversation_Directive'
   lets:
-  - '_rnd_townHallEventPlayerName'
+  - 'townHallPlayer'
 # ../.source/ATimeofWar_Eng_v8.cs:13066
 - type: 'break'
   style: 'paragraph'
