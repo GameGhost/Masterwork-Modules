@@ -2,8 +2,8 @@
 ---
 format: 'mws/0.6'
 passage_id: 'Gen2_Martial_R3_GenerationEnd_03_BuildingsDestroyed'
-# ../en-US.restext:548 | Gen2_Martial_R3_GenerationEnd_03_BuildingsDestroyed_Title_ResistanceWon | "Victory for the Resistance"
-# ../en-US.restext:549 | Gen2_Martial_R3_GenerationEnd_03_BuildingsDestroyed_Title_ResistanceQuashed | "Resistance Quashed"
+# ../en-US.restext:547 | Gen2_Martial_R3_GenerationEnd_03_BuildingsDestroyed_Title_ResistanceWon | "Victory for the Resistance"
+# ../en-US.restext:548 | Gen2_Martial_R3_GenerationEnd_03_BuildingsDestroyed_Title_ResistanceQuashed | "Resistance Quashed"
 title: '{destroyedBuildingCount >= resistanceVictoryThreshold ? "restext://Gen2_Martial_R3_GenerationEnd_03_BuildingsDestroyed_Title_ResistanceWon" : "restext://Gen2_Martial_R3_GenerationEnd_03_BuildingsDestroyed_Title_ResistanceQuashed"}'
 tags:
 - 'END'
@@ -11,13 +11,13 @@ layout: 'narration'
 nodes:
 - type: 'let'
   var: 'winningFactionText'
-  # ../en-US.restext:274 | Faction_UnifiedMonarchists | "Unified Monarchists"
-  # ../en-US.restext:262 | Faction_Separatists | "Separatists"
+  # ../en-US.restext:273 | Faction_UnifiedMonarchists | "Unified Monarchists"
+  # ../en-US.restext:261 | Faction_Separatists | "Separatists"
   expr: 'winningFaction == "unifiedMonarchists" ? "restext://Faction_UnifiedMonarchists" : "restext://Faction_Separatists"'
 - type: 'let'
   var: 'losingFactionText'
-  # ../en-US.restext:274 | Faction_UnifiedMonarchists | "Unified Monarchists"
-  # ../en-US.restext:262 | Faction_Separatists | "Separatists"
+  # ../en-US.restext:273 | Faction_UnifiedMonarchists | "Unified Monarchists"
+  # ../en-US.restext:261 | Faction_Separatists | "Separatists"
   expr: 'losingFaction == "unifiedMonarchists" ? "restext://Faction_UnifiedMonarchists" : "restext://Faction_Separatists"'
 # ../.source/ATimeofWar_Eng_v8.cs:5412
 - type: 'conditional'
@@ -25,7 +25,7 @@ nodes:
   then:
   # ../.source/ATimeofWar_Eng_v8.cs:5419
   - type: 'text'
-    # ../en-US.restext:552 | "With **{destroyedBuilding..."
+    # ../en-US.restext:551 | "With **{destroyedBuilding..."
     value: 'restext://Gen2_Martial_R3_GenerationEnd_03_BuildingsDestroyed_Narrative_01'
     lets:
     - 'losingFactionText'
@@ -34,7 +34,7 @@ nodes:
     style: 'paragraph'
   # ../.source/ATimeofWar_Eng_v8.cs:5430
   - type: 'text'
-    # ../en-US.restext:551 | "It was just as I had plan..."
+    # ../en-US.restext:550 | "It was just as I had plan..."
     value: 'restext://Gen2_Martial_R3_GenerationEnd_03_BuildingsDestroyed_Narrative_02'
   # ../.source/ATimeofWar_Eng_v8.cs:5433
   - type: 'break'
@@ -46,48 +46,48 @@ nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:5439
     - type: 'popup'
       layout: 'end_of_generation'
-      # ../en-US.restext:26 | "Click here to continue..."
+      # ../en-US.restext:25 | "Click here to continue..."
       label: 'restext://Click_HereToContinue'
       target: 'Gen3_Peace_R1_Intro_01_PeaceThroughWar' # ./Gen3_Peace_R1_Intro_01_PeaceThroughWar.mws.yaml
-      # ../en-US.restext:278 | "Close"
+      # ../en-US.restext:277 | "Close"
       okay: 'restext://UIButton_Close'
       snapshot: true
       content:
       - type: 'let'
         var: 'title'
-        # ../en-US.restext:243 | "End of Generation"
+        # ../en-US.restext:242 | "End of Generation"
         expr: '"restext://Title_EndOfGeneration"'
       - type: 'let'
         var: 'completedRound'
         expr: '6'
       - type: 'text'
-        # ../en-US.restext:71 | "Remove all player pieces ..."
+        # ../en-US.restext:70 | "Remove all player pieces ..."
         value: 'restext://Directive_EndGeneration_PlayersKeepWeaponTokens'
     else:
     # ../.source/ATimeofWar_Eng_v8.cs:5446
     - type: 'popup'
       layout: 'end_of_generation'
-      # ../en-US.restext:26 | "Click here to continue..."
+      # ../en-US.restext:25 | "Click here to continue..."
       label: 'restext://Click_HereToContinue'
       target: 'Gen3_MonarchReign_R1_Intro_01_HeavyIsTheCrown' # ./Gen3_MonarchReign_R1_Intro_01_HeavyIsTheCrown.mws.yaml
-      # ../en-US.restext:278 | "Close"
+      # ../en-US.restext:277 | "Close"
       okay: 'restext://UIButton_Close'
       snapshot: true
       content:
       - type: 'let'
         var: 'title'
-        # ../en-US.restext:243 | "End of Generation"
+        # ../en-US.restext:242 | "End of Generation"
         expr: '"restext://Title_EndOfGeneration"'
       - type: 'let'
         var: 'completedRound'
         expr: '6'
       - type: 'text'
-        # ../en-US.restext:71 | "Remove all player pieces ..."
+        # ../en-US.restext:70 | "Remove all player pieces ..."
         value: 'restext://Directive_EndGeneration_PlayersKeepWeaponTokens'
   else:
   # ../.source/ATimeofWar_Eng_v8.cs:5457
   - type: 'text'
-    # ../en-US.restext:550 | "With **so few buildings d..."
+    # ../en-US.restext:549 | "With **so few buildings d..."
     value: 'restext://Gen2_Martial_R3_GenerationEnd_03_BuildingsDestroyed_Narrative_03'
     lets:
     - 'winningFactionText'
@@ -96,7 +96,7 @@ nodes:
     style: 'paragraph'
   # ../.source/ATimeofWar_Eng_v8.cs:5469
   - type: 'text'
-    # ../en-US.restext:551 | "It was just as I had plan..."
+    # ../en-US.restext:550 | "It was just as I had plan..."
     value: 'restext://Gen2_Martial_R3_GenerationEnd_03_BuildingsDestroyed_Narrative_02'
   # ../.source/ATimeofWar_Eng_v8.cs:5472
   - type: 'break'
@@ -108,41 +108,41 @@ nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:5478
     - type: 'popup'
       layout: 'end_of_generation'
-      # ../en-US.restext:26 | "Click here to continue..."
+      # ../en-US.restext:25 | "Click here to continue..."
       label: 'restext://Click_HereToContinue'
       target: 'Gen3_MonarchReign_R1_Intro_01_HeavyIsTheCrown' # ./Gen3_MonarchReign_R1_Intro_01_HeavyIsTheCrown.mws.yaml
-      # ../en-US.restext:278 | "Close"
+      # ../en-US.restext:277 | "Close"
       okay: 'restext://UIButton_Close'
       snapshot: true
       content:
       - type: 'let'
         var: 'title'
-        # ../en-US.restext:243 | "End of Generation"
+        # ../en-US.restext:242 | "End of Generation"
         expr: '"restext://Title_EndOfGeneration"'
       - type: 'let'
         var: 'completedRound'
         expr: '6'
       - type: 'text'
-        # ../en-US.restext:71 | "Remove all player pieces ..."
+        # ../en-US.restext:70 | "Remove all player pieces ..."
         value: 'restext://Directive_EndGeneration_PlayersKeepWeaponTokens'
     else:
     # ../.source/ATimeofWar_Eng_v8.cs:5485
     - type: 'popup'
       layout: 'end_of_generation'
-      # ../en-US.restext:26 | "Click here to continue..."
+      # ../en-US.restext:25 | "Click here to continue..."
       label: 'restext://Click_HereToContinue'
       target: 'Gen3_Peace_R1_Intro_01_PeaceThroughWar' # ./Gen3_Peace_R1_Intro_01_PeaceThroughWar.mws.yaml
-      # ../en-US.restext:278 | "Close"
+      # ../en-US.restext:277 | "Close"
       okay: 'restext://UIButton_Close'
       snapshot: true
       content:
       - type: 'let'
         var: 'title'
-        # ../en-US.restext:243 | "End of Generation"
+        # ../en-US.restext:242 | "End of Generation"
         expr: '"restext://Title_EndOfGeneration"'
       - type: 'let'
         var: 'completedRound'
         expr: '6'
       - type: 'text'
-        # ../en-US.restext:71 | "Remove all player pieces ..."
+        # ../en-US.restext:70 | "Remove all player pieces ..."
         value: 'restext://Directive_EndGeneration_PlayersKeepWeaponTokens'
