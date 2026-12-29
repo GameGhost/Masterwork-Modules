@@ -2,6 +2,7 @@
 ---
 format: 'mws/0.6'
 passage_id: 'Gen2_Martial_R2_BarracksService'
+# ../en-US.restext:259 | "Service Required"
 title: 'restext://Title_ServiceRequired'
 layout: 'narration'
 nodes:
@@ -9,13 +10,16 @@ nodes:
   if: 'winningFaction == "unifiedMonarchists" && sabotagedBuilding1 != "barracks"'
   then:
   - type: 'text'
+    # ../en-US.restext:190 | "I was admittedly distress..."
     value: 'restext://Narrative_DistressedMonarchyMilitaryService'
   - type: 'break'
     style: 'paragraph'
   - type: 'popup'
     layout: 'setup'
+    # ../en-US.restext:25 | "Click to continue..."
     label: 'restext://Click_ToContinue'
     target: 'Gen2_Martial_SabotageAftermath_01_Damage' # ./Gen2_Martial_SabotageAftermath_01_Damage.mws.yaml
+    # ../en-US.restext:274 | "Close"
     okay: 'restext://UIButton_Close'
     snapshot: true
     header:
@@ -35,12 +39,14 @@ nodes:
           var: '_rnd_barracksCreepyGain'
           expr: 'rand_between(1, 2, "Gen2_Martial_R2_BarracksService_CreepyGain")'
         - type: 'text'
+          # ../en-US.restext:61 | "Any player who did not pl..."
           value: 'restext://Directive_BarracksPenalty_GainCreepy'
           lets:
           - '_rnd_barracksCreepyGain'
       - match: 'loseIncome'
         nodes:
         - type: 'text'
+          # ../en-US.restext:62 | "Any player who did not pl..."
           value: 'restext://Directive_BarracksPenalty_LoseIncome'
       - match: 'loseVP'
         nodes:
@@ -48,15 +54,18 @@ nodes:
           var: '_rnd_barracksVPLoss'
           expr: 'rand_between(2, 3, "Gen2_Martial_R2_BarracksService_VPLoss")'
         - type: 'text'
+          # ../en-US.restext:63 | "Any player who did not pl..."
           value: 'restext://Directive_BarracksPenalty_LoseVP'
           lets:
           - '_rnd_barracksVPLoss'
       - match: 'flipFlag'
         nodes:
         - type: 'text'
+          # ../en-US.restext:64 | "Any player who did not pl..."
           value: 'restext://Directive_BarracksPenalty_FlipFlag'
       default:
       - type: 'text'
+        # ../en-US.restext:65 | "Any player who did not pl..."
         value: 'restext://Directive_BarracksPenalty_None'
   else:
   - type: 'goto'

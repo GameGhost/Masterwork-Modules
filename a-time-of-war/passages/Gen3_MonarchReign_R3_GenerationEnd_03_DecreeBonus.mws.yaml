@@ -2,14 +2,14 @@
 ---
 format: 'mws/0.6'
 passage_id: 'Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus'
-# ../en-US.restext:1005 | Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus_Title_Benevolent | "Benevolence Bonus"
-# ../en-US.restext:1006 | Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus_Title_IronFist | "Iron Fist Bonus"
+# ../en-US.restext:999 | Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus_Title_Benevolent | "Benevolence Bonus"
+# ../en-US.restext:1000 | Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus_Title_IronFist | "Iron Fist Bonus"
 title: '{decreeBonusKind == "benevolent" ? "restext://Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus_Title_Benevolent" : "restext://Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus_Title_IronFist"}'
 layout: 'narration'
 nodes:
 # ../.source/ATimeofWar_Eng_v8.cs:15211
 - type: 'text'
-  # ../en-US.restext:1007 | "The player with the most "
+  # ../en-US.restext:1001 | "The player with the most "
   value: 'restext://Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus_Directive_PlayerWithMost_Fragment'
 # ../.source/ATimeofWar_Eng_v8.cs:15212
 - type: 'conditional'
@@ -17,16 +17,16 @@ nodes:
   then:
   # ../.source/ATimeofWar_Eng_v8.cs:15216
   - type: 'text'
-    # ../en-US.restext:1009 | "**Benevolent**"
+    # ../en-US.restext:1003 | "**Benevolent**"
     value: 'restext://Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus_Directive_Benevolent_Fragment'
   else:
   # ../.source/ATimeofWar_Eng_v8.cs:15223
   - type: 'text'
-    # ../en-US.restext:1008 | "**Iron Fist**"
+    # ../en-US.restext:1002 | "**Iron Fist**"
     value: 'restext://Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus_Directive_IronFist_Fragment'
 # ../.source/ATimeofWar_Eng_v8.cs:15226
 - type: 'text'
-  # ../en-US.restext:1010 | " decrees will now receive..."
+  # ../en-US.restext:1004 | " decrees will now receive..."
   value: 'restext://Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus_Directive_DecreesReceiveBonus_Fragment'
 # ../.source/ATimeofWar_Eng_v8.cs:15232
 - type: 'break'
@@ -40,26 +40,26 @@ nodes:
     if: 'decreeBonusKind == "benevolent"'
     then:
     - type: 'text'
-      # ../en-US.restext:1011 | "{playerName[player]} : {b..."
+      # ../en-US.restext:1005 | "{playerName[player]} : {b..."
       value: 'restext://Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus_Directive_BenevolentDecrees'
     else:
     - type: 'text'
-      # ../en-US.restext:1012 | "{playerName[player]} : {i..."
+      # ../en-US.restext:1006 | "{playerName[player]} : {i..."
       value: 'restext://Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus_Directive_IronFistDecrees'
   - type: 'break'
 - type: 'break'
   style: 'paragraph'
 - type: 'let'
   var: 'decreeBonusWinnerText'
-  # ../en-US.restext:1638 | "Multiple players are tied..."
+  # ../en-US.restext:1613 | "Multiple players are tied..."
   expr: 'decreeBonusWinner == "" ? "restext://DecreeBonusWinner_TiedNoPlayer" : playerName[decreeBonusWinner]'
 # ../.source/ATimeofWar_Eng_v8.cs:15312
 - type: 'popup'
   layout: 'setup'
-  # ../en-US.restext:1013 | "Click to continue to Fina..."
+  # ../en-US.restext:1007 | "Click to continue to Fina..."
   label: 'restext://Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus_Button'
   target: 'Gen3_Shared_R3_FinalScoring' # ./Gen3_Shared_R3_FinalScoring.mws.yaml
-  # ../en-US.restext:277 | "Close"
+  # ../en-US.restext:274 | "Close"
   okay: 'restext://UIButton_Close'
   snapshot: true
   header:
@@ -70,5 +70,5 @@ nodes:
   content:
   # ../.source/ATimeofWar_Eng_v8.cs:15330
   - type: 'text'
-    # ../en-US.restext:1014 | "{decreeBonusWinnerText} g..."
+    # ../en-US.restext:1008 | "{decreeBonusWinnerText} g..."
     value: 'restext://Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus_Directive_WinnerGainsVP'
