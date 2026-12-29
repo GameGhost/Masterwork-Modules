@@ -1,0 +1,25 @@
+﻿# ../.source/TheCostofDisease_Eng_v10.cs:28427
+# include_passage target — spliced into other passages' bodies at render time; never displays its own title
+---
+format: 'mws/0.6'
+passage_id: 'Gen3_Prosperity_HuntDirection_East'
+layout: 'narration'
+nodes:
+# ../.source/TheCostofDisease_Eng_v10.cs:28429
+- type: 'text'
+  # ../en-US.restext:1864 | "The Hunting party explore..."
+  value: 'restext://Gen3_Prosperity_HuntDirection_East_Narrative'
+# ../.source/TheCostofDisease_Eng_v10.cs:28432
+- type: 'conditional'
+  if: 'Gen3_Prosperity_HuntDirection_East_next == "" || Gen3_Prosperity_HuntDirection_East_next == 0'
+  then:
+  # ../.source/TheCostofDisease_Eng_v10.cs:28434
+  - type: 'assign'
+    var: 'Gen3_Prosperity_HuntDirection_East_next'
+    expr: '["Gen3_Prosperity_HuntBeast_Pricolici", "Gen3_Prosperity_HuntBeast_Troll"].shuffled("HuntEast_0")[0]'
+# ../.source/TheCostofDisease_Eng_v10.cs:28430
+- type: 'break'
+  style: 'paragraph'
+# ../.source/TheCostofDisease_Eng_v10.cs:28436
+- type: 'include_passage'
+  target: '${Gen3_Prosperity_HuntDirection_East_next}'

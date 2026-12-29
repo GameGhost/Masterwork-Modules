@@ -1,0 +1,46 @@
+﻿# ../.source/TheCostofDisease_Eng_v10.cs:3750
+---
+format: 'mws/0.6'
+passage_id: 'Gen1_Fever_R3_GenerationEnd_01_CharityCount'
+# ../en-US.restext:569 | "Legacy of Charity"
+title: 'restext://Gen1_Fever_R3_GenerationEnd_01_CharityCount_Title'
+layout: 'narration'
+nodes:
+# ../.source/TheCostofDisease_Eng_v10.cs:3758
+- type: 'conditional'
+  if: '!charityHeartTokenCount_submitted'
+  then:
+  - type: 'popup'
+    layout: 'prompt'
+    content:
+    - type: 'text'
+      # ../en-US.restext:570 | "Count up all the heart to..."
+      value: 'restext://Gen1_Fever_R3_GenerationEnd_01_CharityCount_Prompt'
+    - type: 'input'
+      label: ''
+      var: 'charityHeartTokenCount'
+    # ../en-US.restext:349 | "Continue"
+    okay: 'restext://UIButton_Continue'
+    onclose:
+    - type: 'assign'
+      var: 'charityHeartTokenCount_submitted'
+      expr: 'true'
+    snapshot: true
+    target: 'Gen1_Fever_R3_GenerationEnd_01_CharityCount' # ./Gen1_Fever_R3_GenerationEnd_01_CharityCount.mws.yaml
+# ../.source/TheCostofDisease_Eng_v10.cs:3769
+- type: 'assign'
+  var: 'charityHeartTokenCount'
+  expr: 'charityHeartTokenCount'
+# ../.source/TheCostofDisease_Eng_v10.cs:3771
+- type: 'text'
+  # ../en-US.restext:571 | "Now count up the {icon:s1..."
+  value: 'restext://Gen1_Fever_R3_GenerationEnd_01_CharityCount_Directive'
+# ../.source/TheCostofDisease_Eng_v10.cs:3787
+- type: 'break'
+  style: 'paragraph'
+# ../.source/TheCostofDisease_Eng_v10.cs:3789
+- type: 'link'
+  # ../en-US.restext:37 | "Click to continue..."
+  label: 'restext://Click_ToContinue'
+  target: 'Gen1_Fever_R3_GenerationEnd_02_CharityAwarded' # ./Gen1_Fever_R3_GenerationEnd_02_CharityAwarded.mws.yaml
+  snapshot: true

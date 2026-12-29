@@ -642,3 +642,6 @@ row names the batch that made it.
 | An event that is a vote with three or four players and a bid with two has the steps `Vote` and `Bid`, then `VoteResult` and `BidResult`. | `Gen2_Martial_R2_AfternoonTea_02_Vote`, `_02_Bid` | | 25 |
 | A passage that only explains a rule or a location, linked from hubs, ends in `Rules`. | `Gen2_Martial_OutpostRules` | | 25 |
 | The steps where players name who acts are `SignIn` (the player at the device) and `PlayerSelect` (another player). | `Gen2_Martial_Sabotage_02_SignIn`, `_03_PlayerSelect` | | 25 |
+| A path name abbreviated in the script is written out. | `Gen3_NoUniversity` (`NoUni1`) | | 26 |
+| A step where players choose an option on the device ends in `Select`, and one where the app only decides where to go ends in `Check`. | `Gen1_Fever_R2_MayorElection_04_BuildingSelect`, `Gen2_Hospital_R2_Symposium_04_YellowFeverCheck` | | 26 |
+| The passages a chain shows on request, outside its order, take its name and what they are, without a number. | `Gen3_NoUniversity_MasterworkRecipe_Details_A`, `Gen3_Prosperity_HuntBeast_Golem` | | 26 |

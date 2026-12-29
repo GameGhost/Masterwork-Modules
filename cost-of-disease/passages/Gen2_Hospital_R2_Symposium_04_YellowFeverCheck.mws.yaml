@@ -1,0 +1,94 @@
+﻿# ../.source/TheCostofDisease_Eng_v10.cs:25648
+---
+format: 'mws/0.6'
+passage_id: 'Gen2_Hospital_R2_Symposium_04_YellowFeverCheck'
+# ../en-US.restext:1727 | "A Cure for Yellow Fever"
+title: 'restext://Gen2_Hospital_R2_Symposium_04_YellowFeverCheck_Title'
+layout: 'narration'
+nodes:
+# ../.source/TheCostofDisease_Eng_v10.cs:25655
+- type: 'conditional'
+  if: 'Gen2_Hospital_R2_Symposium_04_YellowFeverCheck_next == "" || Gen2_Hospital_R2_Symposium_04_YellowFeverCheck_next == 0'
+  then:
+  # ../.source/TheCostofDisease_Eng_v10.cs:25657
+  - type: 'assign'
+    var: 'Gen2_Hospital_R2_Symposium_04_YellowFeverCheck_next'
+    expr: 'rand_between(1, 3, "SymposiumMiddle_0")'
+# ../.source/TheCostofDisease_Eng_v10.cs:25659
+- type: 'assign'
+  var: 'symposiumQuote'
+  expr: 'Gen2_Hospital_R2_Symposium_04_YellowFeverCheck_next'
+# ../.source/TheCostofDisease_Eng_v10.cs:25661
+- type: 'text'
+  # ../en-US.restext:1728 | "\"Vague, tawdry.\" The no..."
+  value: 'restext://Gen2_Hospital_R2_Symposium_04_YellowFeverCheck_Narrative_01'
+# ../.source/TheCostofDisease_Eng_v10.cs:25663
+- type: 'switch'
+  on: 'symposiumQuote'
+  cases:
+  - match: 1
+    nodes:
+    # ../.source/TheCostofDisease_Eng_v10.cs:25665
+    - type: 'text'
+      # ../en-US.restext:1730 | "\"All angst and ambition ..."
+      value: 'restext://Gen2_Hospital_R2_Symposium_04_YellowFeverCheck_Narrative_02'
+  - match: 2
+    nodes:
+    # ../.source/TheCostofDisease_Eng_v10.cs:25670
+    - type: 'text'
+      # ../en-US.restext:1731 | "\"Of note, however, was o..."
+      value: 'restext://Gen2_Hospital_R2_Symposium_04_YellowFeverCheck_Narrative_03'
+    # ../.source/TheCostofDisease_Eng_v10.cs:25673
+    - type: 'break'
+      style: 'paragraph'
+    # ../.source/TheCostofDisease_Eng_v10.cs:25675
+    - type: 'text'
+      # ../en-US.restext:1732 | "'It's simple. Wash your h..."
+      value: 'restext://Gen2_Hospital_R2_Symposium_04_YellowFeverCheck_Narrative_04'
+  default:
+  # ../.source/TheCostofDisease_Eng_v10.cs:25680
+  - type: 'text'
+    # ../en-US.restext:1729 | "\"Delightfully crude, but..."
+    value: 'restext://Gen2_Hospital_R2_Symposium_04_YellowFeverCheck_Narrative_05'
+# ../.source/TheCostofDisease_Eng_v10.cs:25683
+- type: 'break'
+  style: 'paragraph'
+# ../.source/TheCostofDisease_Eng_v10.cs:25685
+- type: 'text'
+  # ../en-US.restext:1733 | "At first they seemed intr..."
+  value: 'restext://Gen2_Hospital_R2_Symposium_04_YellowFeverCheck_Narrative_06'
+# ../.source/TheCostofDisease_Eng_v10.cs:25686
+- type: 'break'
+  style: 'paragraph'
+# ../.source/TheCostofDisease_Eng_v10.cs:25688
+- type: 'conditional'
+  # ../en-US.restext:32 | "yes"
+  if: 'yellowFeverCurePublished == "restext://YesNo_Yes"'
+  then:
+  # ../.source/TheCostofDisease_Eng_v10.cs:25690
+  - type: 'text'
+    # ../en-US.restext:1735 | "And it was the **publicat..."
+    value: 'restext://Gen2_Hospital_R2_Symposium_04_YellowFeverCheck_Narrative_YellowFeverCurePublished'
+  # ../.source/TheCostofDisease_Eng_v10.cs:25702
+  - type: 'break'
+    style: 'paragraph'
+  # ../.source/TheCostofDisease_Eng_v10.cs:25704
+  - type: 'link'
+    # ../en-US.restext:36 | "Click here to continue..."
+    label: 'restext://Click_HereToContinue'
+    target: 'Gen2_Hospital_R2_Symposium_05_Success' # ./Gen2_Hospital_R2_Symposium_05_Success.mws.yaml
+    snapshot: true
+  else:
+  # ../.source/TheCostofDisease_Eng_v10.cs:25708
+  - type: 'text'
+    # ../en-US.restext:1734 | "And without the publicati..."
+    value: 'restext://Gen2_Hospital_R2_Symposium_04_YellowFeverCheck_Narrative_YellowFeverCureNotPublished'
+  # ../.source/TheCostofDisease_Eng_v10.cs:25715
+  - type: 'break'
+    style: 'paragraph'
+  # ../.source/TheCostofDisease_Eng_v10.cs:25717
+  - type: 'link'
+    # ../en-US.restext:36 | "Click here to continue..."
+    label: 'restext://Click_HereToContinue'
+    target: 'Gen2_Hospital_R2_Symposium_05_Failure' # ./Gen2_Hospital_R2_Symposium_05_Failure.mws.yaml
+    snapshot: true

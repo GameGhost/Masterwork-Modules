@@ -1,0 +1,25 @@
+﻿# ../.source/TheCostofDisease_Eng_v10.cs:28383
+# include_passage target — spliced into other passages' bodies at render time; never displays its own title
+---
+format: 'mws/0.6'
+passage_id: 'Gen3_Prosperity_HuntDirection_North'
+layout: 'narration'
+nodes:
+# ../.source/TheCostofDisease_Eng_v10.cs:28385
+- type: 'text'
+  # ../en-US.restext:1858 | "The Hunting party explore..."
+  value: 'restext://Gen3_Prosperity_HuntDirection_North_Narrative'
+# ../.source/TheCostofDisease_Eng_v10.cs:28388
+- type: 'conditional'
+  if: 'Gen3_Prosperity_HuntDirection_North_next == "" || Gen3_Prosperity_HuntDirection_North_next == 0'
+  then:
+  # ../.source/TheCostofDisease_Eng_v10.cs:28390
+  - type: 'assign'
+    var: 'Gen3_Prosperity_HuntDirection_North_next'
+    expr: '["Gen3_Prosperity_HuntBeast_Wight", "Gen3_Prosperity_HuntBeast_MoonPresence"].shuffled("HuntNorth_0")[0]'
+# ../.source/TheCostofDisease_Eng_v10.cs:28386
+- type: 'break'
+  style: 'paragraph'
+# ../.source/TheCostofDisease_Eng_v10.cs:28392
+- type: 'include_passage'
+  target: '${Gen3_Prosperity_HuntDirection_North_next}'

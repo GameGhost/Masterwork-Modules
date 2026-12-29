@@ -1,0 +1,53 @@
+﻿# ../.source/TheCostofDisease_Eng_v10.cs:28939
+---
+format: 'mws/0.6'
+passage_id: 'Gen3_Shared_ImmortalityEffect_02_Draw'
+layout: 'narration'
+nodes:
+# ../.source/TheCostofDisease_Eng_v10.cs:28941
+- type: 'assign'
+  var: 'deleteriousEffects'
+  expr: '["Gen3_Shared_ImmortalityEffect_03_CaretakerLoss", "Gen3_Shared_ImmortalityEffect_03_IngredientLoss", "Gen3_Shared_ImmortalityEffect_03_VPLoss", "Gen3_Shared_ImmortalityEffect_03_NoEffect"]'
+# ../.source/TheCostofDisease_Eng_v10.cs:28943
+- type: 'conditional'
+  if: 'deleteriousEffectSeen1 == "visited"'
+  then:
+  # ../.source/TheCostofDisease_Eng_v10.cs:28945
+  - type: 'assign'
+    var: 'deleteriousEffects'
+    expr: 'deleteriousEffects.except("Gen3_Shared_ImmortalityEffect_03_CaretakerLoss")'
+# ../.source/TheCostofDisease_Eng_v10.cs:28948
+- type: 'conditional'
+  if: 'deleteriousEffectSeen2 == "visited"'
+  then:
+  # ../.source/TheCostofDisease_Eng_v10.cs:28950
+  - type: 'assign'
+    var: 'deleteriousEffects'
+    expr: 'deleteriousEffects.except("Gen3_Shared_ImmortalityEffect_03_IngredientLoss")'
+# ../.source/TheCostofDisease_Eng_v10.cs:28953
+- type: 'conditional'
+  if: 'deleteriousEffectSeen3 == "visited"'
+  then:
+  # ../.source/TheCostofDisease_Eng_v10.cs:28955
+  - type: 'assign'
+    var: 'deleteriousEffects'
+    expr: 'deleteriousEffects.except("Gen3_Shared_ImmortalityEffect_03_VPLoss")'
+# ../.source/TheCostofDisease_Eng_v10.cs:28958
+- type: 'conditional'
+  if: 'deleteriousEffectSeen4 == "visited"'
+  then:
+  # ../.source/TheCostofDisease_Eng_v10.cs:28960
+  - type: 'assign'
+    var: 'deleteriousEffects'
+    expr: 'deleteriousEffects.except("Gen3_Shared_ImmortalityEffect_03_NoEffect")'
+# ../.source/TheCostofDisease_Eng_v10.cs:28964
+- type: 'assign'
+  var: 'deleteriousEffects'
+  expr: 'deleteriousEffects.shuffled("EffectRandomizer_0")'
+# ../.source/TheCostofDisease_Eng_v10.cs:28966
+- type: 'assign'
+  var: 'Gen3_Shared_ImmortalityEffect_02_Draw_next'
+  expr: 'deleteriousEffects[0]'
+# ../.source/TheCostofDisease_Eng_v10.cs:28969
+- type: 'goto'
+  target: '${Gen3_Shared_ImmortalityEffect_02_Draw_next}'
