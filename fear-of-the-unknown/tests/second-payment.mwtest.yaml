@@ -1,0 +1,33 @@
+# After the last player answers the second payment demand, play goes on to its outcome. It never asks
+# for a player who isn't in the game.
+format: 'mwtest/0.1'
+tests:
+- name: 'Two players: B pays, and nobody else is asked'
+  start: PaymentOrDeathB
+  vars: { playerCount: 2, playerNameA: 'Ada', playerNameB: 'Ben', businessmanDebtB: 1 }
+  steps:
+  - follow: Choice_YesWillPayEntireAmount
+  - accept: Click_ToContinue
+  - expect: { passage: Liberal3 }
+
+- name: 'Three players: C pays, and nobody else is asked'
+  start: PaymentOrDeathC
+  vars: { playerCount: 3, playerNameA: 'Ada', playerNameB: 'Ben', playerNameC: 'Cora', businessmanDebtC: 1 }
+  steps:
+  - follow: Choice_YesWillPayEntireAmount
+  - accept: Click_ToContinue
+  - expect: { passage: Liberal3 }
+
+- name: 'Four players: B, C and D are each asked, then the outcome'
+  start: PaymentOrDeathB
+  vars: { playerCount: 4, playerNameA: 'Ada', playerNameB: 'Ben', playerNameC: 'Cora', playerNameD: 'Dov', businessmanDebtB: 1, businessmanDebtC: 1, businessmanDebtD: 1 }
+  steps:
+  - follow: Choice_YesWillPayEntireAmount
+  - accept: Click_ToContinue
+  - expect: { passage: PaymentOrDeathC }
+  - follow: Choice_YesWillPayEntireAmount
+  - accept: Click_ToContinue
+  - expect: { passage: PaymentOrDeathD }
+  - follow: Choice_YesWillPayEntireAmount
+  - accept: Click_ToContinue
+  - expect: { passage: Liberal3 }

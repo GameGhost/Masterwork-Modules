@@ -20,299 +20,8 @@ nodes:
 # ../.source/TheCostofDisease_Eng_v10.cs:8336
 - type: 'break'
   style: 'paragraph'
-# ../.source/TheCostofDisease_Eng_v10.cs:8340
-- type: 'popup'
-  layout: 'setup'
-  # ../en-US.restext:36 | "Click here to continue..."
-  label: 'restext://Click_HereToContinue'
-  target: 'Gen1Insanity-Yes' # ./00302-Gen1Insanity-Yes.mws.yaml
-  # ../en-US.restext:347 | "Close"
-  okay: 'restext://UIButton_Close'
-  snapshot: true
-  header:
-  # ../.source/TheCostofDisease_Eng_v10.cs:8486
-  - type: 'image'
-    asset: 'image://setup/S1_LetterBACK'
-    style: 'setup-image'
-  content:
-  # ../.source/TheCostofDisease_Eng_v10.cs:8488
-  - type: 'text'
-    # ../en-US.restext:828 | "Retrieve the **Letter** c..."
-    value: 'restext://Lettercode_Directive_RetrieveLetterCards'
-  # ../.source/TheCostofDisease_Eng_v10.cs:8497
-  - type: 'conditional'
-    if: '!letterCardsDealt'
-    then:
-    # ../.source/TheCostofDisease_Eng_v10.cs:8499
-    - type: 'assign'
-      var: 'letterCardNumbers'
-      expr: '[1, 2, 3, 4, 5, 6]'
-    # ../.source/TheCostofDisease_Eng_v10.cs:8500
-    - type: 'assign'
-      var: 'letterCardNumbers'
-      expr: 'letterCardNumbers.shuffled("Lettercode_0")'
-    # ../.source/TheCostofDisease_Eng_v10.cs:8501
-    - type: 'assign'
-      var: 'letterCardNumberA'
-      expr: 'letterCardNumbers[0]'
-    # ../.source/TheCostofDisease_Eng_v10.cs:8502
-    - type: 'assign'
-      var: 'letterCardNumberB'
-      expr: 'letterCardNumbers[1]'
-    # ../.source/TheCostofDisease_Eng_v10.cs:8503
-    - type: 'assign'
-      var: 'letterCardNumberC'
-      expr: 'letterCardNumbers[2]'
-    # ../.source/TheCostofDisease_Eng_v10.cs:8504
-    - type: 'assign'
-      var: 'letterCardNumberD'
-      expr: 'letterCardNumbers[3]'
-    # ../.source/TheCostofDisease_Eng_v10.cs:8505
-    - type: 'assign'
-      var: 'letterCardNumberE'
-      expr: 'letterCardNumbers[4]'
-  # ../.source/TheCostofDisease_Eng_v10.cs:8496
-  - type: 'break'
-    style: 'paragraph'
-  # ../.source/TheCostofDisease_Eng_v10.cs:8510
-  - type: 'text'
-    # ../en-US.restext:829 | "**{playerNameA} collects ..."
-    value: 'restext://Lettercode_Directive_CollectLetter_A'
-  # ../.source/TheCostofDisease_Eng_v10.cs:8516
-  - type: 'break'
-  # ../.source/TheCostofDisease_Eng_v10.cs:8519
-  - type: 'text'
-    # ../en-US.restext:830 | "**{playerNameB} collects ..."
-    value: 'restext://Lettercode_Directive_CollectLetter_B'
-  # ../.source/TheCostofDisease_Eng_v10.cs:8525
-  - type: 'break'
-  # ../.source/TheCostofDisease_Eng_v10.cs:8526
-  - type: 'conditional'
-    if: 'playerCount > 2'
-    then:
-    # ../.source/TheCostofDisease_Eng_v10.cs:8530
-    - type: 'text'
-      # ../en-US.restext:831 | "**{playerNameC} collects ..."
-      value: 'restext://Lettercode_Directive_CollectLetter_C'
-    # ../.source/TheCostofDisease_Eng_v10.cs:8535
-    - type: 'break'
-  # ../.source/TheCostofDisease_Eng_v10.cs:8537
-  - type: 'conditional'
-    if: 'playerCount > 3'
-    then:
-    # ../.source/TheCostofDisease_Eng_v10.cs:8541
-    - type: 'text'
-      # ../en-US.restext:832 | "**{playerNameD} collects ..."
-      value: 'restext://Lettercode_Directive_CollectLetter_D'
-    # ../.source/TheCostofDisease_Eng_v10.cs:8546
-    - type: 'break'
-  # ../.source/TheCostofDisease_Eng_v10.cs:8559
-  - type: 'break'
-  # ../.source/TheCostofDisease_Eng_v10.cs:8560
-  - type: 'text'
-    # ../en-US.restext:833 | "Once all players have rec..."
-    value: 'restext://Lettercode_Directive_ReadSecretly'
-  # ../.source/TheCostofDisease_Eng_v10.cs:8563
-  - type: 'switch'
-    on: 'letterCardNumberA'
-    cases:
-    - match: 1
-      nodes:
-      # ../.source/TheCostofDisease_Eng_v10.cs:8565
-      - type: 'assign'
-        var: 'letterCardHolderName1'
-        expr: 'playerNameA'
-    - match: 2
-      nodes:
-      # ../.source/TheCostofDisease_Eng_v10.cs:8569
-      - type: 'assign'
-        var: 'letterCardHolderName2'
-        expr: 'playerNameA'
-    - match: 3
-      nodes:
-      # ../.source/TheCostofDisease_Eng_v10.cs:8573
-      - type: 'assign'
-        var: 'letterCardHolderName3'
-        expr: 'playerNameA'
-    - match: 4
-      nodes:
-      # ../.source/TheCostofDisease_Eng_v10.cs:8577
-      - type: 'assign'
-        var: 'letterCardHolderName4'
-        expr: 'playerNameA'
-    - match: 5
-      nodes:
-      # ../.source/TheCostofDisease_Eng_v10.cs:8581
-      - type: 'assign'
-        var: 'letterCardHolderName5'
-        expr: 'playerNameA'
-    - match: 6
-      nodes:
-      # ../.source/TheCostofDisease_Eng_v10.cs:8585
-      - type: 'assign'
-        var: 'letterCardHolderName6'
-        expr: 'playerNameA'
-  # ../.source/TheCostofDisease_Eng_v10.cs:8587
-  - type: 'switch'
-    on: 'letterCardNumberB'
-    cases:
-    - match: 1
-      nodes:
-      # ../.source/TheCostofDisease_Eng_v10.cs:8589
-      - type: 'assign'
-        var: 'letterCardHolderName1'
-        expr: 'playerNameB'
-    - match: 2
-      nodes:
-      # ../.source/TheCostofDisease_Eng_v10.cs:8593
-      - type: 'assign'
-        var: 'letterCardHolderName2'
-        expr: 'playerNameB'
-    - match: 3
-      nodes:
-      # ../.source/TheCostofDisease_Eng_v10.cs:8597
-      - type: 'assign'
-        var: 'letterCardHolderName3'
-        expr: 'playerNameB'
-    - match: 4
-      nodes:
-      # ../.source/TheCostofDisease_Eng_v10.cs:8601
-      - type: 'assign'
-        var: 'letterCardHolderName4'
-        expr: 'playerNameB'
-    - match: 5
-      nodes:
-      # ../.source/TheCostofDisease_Eng_v10.cs:8605
-      - type: 'assign'
-        var: 'letterCardHolderName5'
-        expr: 'playerNameB'
-    - match: 6
-      nodes:
-      # ../.source/TheCostofDisease_Eng_v10.cs:8609
-      - type: 'assign'
-        var: 'letterCardHolderName6'
-        expr: 'playerNameB'
-  # ../.source/TheCostofDisease_Eng_v10.cs:8611
-  - type: 'switch'
-    on: 'letterCardNumberC'
-    cases:
-    - match: 1
-      nodes:
-      # ../.source/TheCostofDisease_Eng_v10.cs:8613
-      - type: 'assign'
-        var: 'letterCardHolderName1'
-        expr: 'playerNameC'
-    - match: 2
-      nodes:
-      # ../.source/TheCostofDisease_Eng_v10.cs:8617
-      - type: 'assign'
-        var: 'letterCardHolderName2'
-        expr: 'playerNameC'
-    - match: 3
-      nodes:
-      # ../.source/TheCostofDisease_Eng_v10.cs:8621
-      - type: 'assign'
-        var: 'letterCardHolderName3'
-        expr: 'playerNameC'
-    - match: 4
-      nodes:
-      # ../.source/TheCostofDisease_Eng_v10.cs:8625
-      - type: 'assign'
-        var: 'letterCardHolderName4'
-        expr: 'playerNameC'
-    - match: 5
-      nodes:
-      # ../.source/TheCostofDisease_Eng_v10.cs:8629
-      - type: 'assign'
-        var: 'letterCardHolderName5'
-        expr: 'playerNameC'
-    - match: 6
-      nodes:
-      # ../.source/TheCostofDisease_Eng_v10.cs:8633
-      - type: 'assign'
-        var: 'letterCardHolderName6'
-        expr: 'playerNameC'
-  # ../.source/TheCostofDisease_Eng_v10.cs:8635
-  - type: 'switch'
-    on: 'letterCardNumberD'
-    cases:
-    - match: 1
-      nodes:
-      # ../.source/TheCostofDisease_Eng_v10.cs:8637
-      - type: 'assign'
-        var: 'letterCardHolderName1'
-        expr: 'playerNameD'
-    - match: 2
-      nodes:
-      # ../.source/TheCostofDisease_Eng_v10.cs:8641
-      - type: 'assign'
-        var: 'letterCardHolderName2'
-        expr: 'playerNameD'
-    - match: 3
-      nodes:
-      # ../.source/TheCostofDisease_Eng_v10.cs:8645
-      - type: 'assign'
-        var: 'letterCardHolderName3'
-        expr: 'playerNameD'
-    - match: 4
-      nodes:
-      # ../.source/TheCostofDisease_Eng_v10.cs:8649
-      - type: 'assign'
-        var: 'letterCardHolderName4'
-        expr: 'playerNameD'
-    - match: 5
-      nodes:
-      # ../.source/TheCostofDisease_Eng_v10.cs:8653
-      - type: 'assign'
-        var: 'letterCardHolderName5'
-        expr: 'playerNameD'
-    - match: 6
-      nodes:
-      # ../.source/TheCostofDisease_Eng_v10.cs:8657
-      - type: 'assign'
-        var: 'letterCardHolderName6'
-        expr: 'playerNameD'
-  # The fifth card is dealt to nobody, so its holder is blank here.
-  # ../.source/TheCostofDisease_Eng_v10.cs:8659
-  - type: 'switch'
-    on: 'letterCardNumberE'
-    cases:
-    - match: 1
-      nodes:
-      # ../.source/TheCostofDisease_Eng_v10.cs:8661
-      - type: 'assign'
-        var: 'letterCardHolderName1'
-        expr: '""'
-    - match: 2
-      nodes:
-      # ../.source/TheCostofDisease_Eng_v10.cs:8665
-      - type: 'assign'
-        var: 'letterCardHolderName2'
-        expr: '""'
-    - match: 3
-      nodes:
-      # ../.source/TheCostofDisease_Eng_v10.cs:8669
-      - type: 'assign'
-        var: 'letterCardHolderName3'
-        expr: '""'
-    - match: 4
-      nodes:
-      # ../.source/TheCostofDisease_Eng_v10.cs:8673
-      - type: 'assign'
-        var: 'letterCardHolderName4'
-        expr: '""'
-    - match: 5
-      nodes:
-      # ../.source/TheCostofDisease_Eng_v10.cs:8677
-      - type: 'assign'
-        var: 'letterCardHolderName5'
-        expr: '""'
-    - match: 6
-      nodes:
-      # ../.source/TheCostofDisease_Eng_v10.cs:8681
-      - type: 'assign'
-        var: 'letterCardHolderName6'
-        expr: '""'
+# Dealt once, before the popup that hands the letters out, so the holders stored here match it. The source
+# dealt again in the popup, which hid that it gave C's letter to A or B in a game of four.
 # ../.source/TheCostofDisease_Eng_v10.cs:8342
 - type: 'conditional'
   if: '!letterCardsDealt'
@@ -324,7 +33,7 @@ nodes:
   # ../.source/TheCostofDisease_Eng_v10.cs:8345
   - type: 'assign'
     var: 'letterCardNumbers'
-    expr: 'letterCardNumbers.shuffled("Lettercode_1")'
+    expr: 'letterCardNumbers.shuffled("Lettercode_0")'
   # ../.source/TheCostofDisease_Eng_v10.cs:8346
   - type: 'assign'
     var: 'letterCardNumberA'
@@ -433,7 +142,7 @@ nodes:
     nodes:
     # ../.source/TheCostofDisease_Eng_v10.cs:8402
     - type: 'conditional'
-      if: 'playerCount == 3'
+      if: 'playerCount >= 3'
       then:
       - type: 'assign'
         var: 'letterCardHolderName1'
@@ -446,7 +155,7 @@ nodes:
     nodes:
     # ../.source/TheCostofDisease_Eng_v10.cs:8406
     - type: 'conditional'
-      if: 'playerCount == 3'
+      if: 'playerCount >= 3'
       then:
       - type: 'assign'
         var: 'letterCardHolderName2'
@@ -459,7 +168,7 @@ nodes:
     nodes:
     # ../.source/TheCostofDisease_Eng_v10.cs:8410
     - type: 'conditional'
-      if: 'playerCount == 3'
+      if: 'playerCount >= 3'
       then:
       - type: 'assign'
         var: 'letterCardHolderName3'
@@ -472,7 +181,7 @@ nodes:
     nodes:
     # ../.source/TheCostofDisease_Eng_v10.cs:8414
     - type: 'conditional'
-      if: 'playerCount == 3'
+      if: 'playerCount >= 3'
       then:
       - type: 'assign'
         var: 'letterCardHolderName4'
@@ -485,7 +194,7 @@ nodes:
     nodes:
     # ../.source/TheCostofDisease_Eng_v10.cs:8418
     - type: 'conditional'
-      if: 'playerCount == 3'
+      if: 'playerCount >= 3'
       then:
       - type: 'assign'
         var: 'letterCardHolderName5'
@@ -498,7 +207,7 @@ nodes:
     nodes:
     # ../.source/TheCostofDisease_Eng_v10.cs:8422
     - type: 'conditional'
-      if: 'playerCount == 3'
+      if: 'playerCount >= 3'
       then:
       - type: 'assign'
         var: 'letterCardHolderName6'
@@ -755,3 +464,63 @@ nodes:
       - type: 'assign'
         var: 'letterCardHolderName6'
         expr: '[playerNameA, playerNameB].shuffled("Lettercode_37")[0]'
+# ../.source/TheCostofDisease_Eng_v10.cs:8340
+- type: 'popup'
+  layout: 'setup'
+  # ../en-US.restext:36 | "Click here to continue..."
+  label: 'restext://Click_HereToContinue'
+  target: 'Gen1Insanity-Yes' # ./00302-Gen1Insanity-Yes.mws.yaml
+  # ../en-US.restext:347 | "Close"
+  okay: 'restext://UIButton_Close'
+  snapshot: true
+  header:
+  # ../.source/TheCostofDisease_Eng_v10.cs:8486
+  - type: 'image'
+    asset: 'image://setup/S1_LetterBACK'
+    style: 'setup-image'
+  content:
+  # ../.source/TheCostofDisease_Eng_v10.cs:8488
+  - type: 'text'
+    # ../en-US.restext:828 | "Retrieve the **Letter** c..."
+    value: 'restext://Lettercode_Directive_RetrieveLetterCards'
+  # ../.source/TheCostofDisease_Eng_v10.cs:8496
+  - type: 'break'
+    style: 'paragraph'
+  # ../.source/TheCostofDisease_Eng_v10.cs:8510
+  - type: 'text'
+    # ../en-US.restext:829 | "**{playerNameA} collects ..."
+    value: 'restext://Lettercode_Directive_CollectLetter_A'
+  # ../.source/TheCostofDisease_Eng_v10.cs:8516
+  - type: 'break'
+  # ../.source/TheCostofDisease_Eng_v10.cs:8519
+  - type: 'text'
+    # ../en-US.restext:830 | "**{playerNameB} collects ..."
+    value: 'restext://Lettercode_Directive_CollectLetter_B'
+  # ../.source/TheCostofDisease_Eng_v10.cs:8525
+  - type: 'break'
+  # ../.source/TheCostofDisease_Eng_v10.cs:8526
+  - type: 'conditional'
+    if: 'playerCount > 2'
+    then:
+    # ../.source/TheCostofDisease_Eng_v10.cs:8530
+    - type: 'text'
+      # ../en-US.restext:831 | "**{playerNameC} collects ..."
+      value: 'restext://Lettercode_Directive_CollectLetter_C'
+    # ../.source/TheCostofDisease_Eng_v10.cs:8535
+    - type: 'break'
+  # ../.source/TheCostofDisease_Eng_v10.cs:8537
+  - type: 'conditional'
+    if: 'playerCount > 3'
+    then:
+    # ../.source/TheCostofDisease_Eng_v10.cs:8541
+    - type: 'text'
+      # ../en-US.restext:832 | "**{playerNameD} collects ..."
+      value: 'restext://Lettercode_Directive_CollectLetter_D'
+    # ../.source/TheCostofDisease_Eng_v10.cs:8546
+    - type: 'break'
+  # ../.source/TheCostofDisease_Eng_v10.cs:8559
+  - type: 'break'
+  # ../.source/TheCostofDisease_Eng_v10.cs:8560
+  - type: 'text'
+    # ../en-US.restext:833 | "Once all players have rec..."
+    value: 'restext://Lettercode_Directive_ReadSecretly'
