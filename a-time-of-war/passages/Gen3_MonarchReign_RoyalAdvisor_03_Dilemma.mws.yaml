@@ -1,0 +1,157 @@
+﻿# ../.source/ATimeofWar_Eng_v8.cs:27484
+---
+format: 'mws/0.6'
+passage_id: 'Gen3_MonarchReign_RoyalAdvisor_03_Dilemma'
+tags:
+- 'revised'
+layout: 'narration'
+nodes:
+# ../.source/ATimeofWar_Eng_v8.cs:27489
+- type: 'text'
+  # ../en-US.restext:241 | "**Carefully hand the Stor..."
+  value: 'restext://Storybook_HandToReigntemp_ReadAloud'
+# ../.source/ATimeofWar_Eng_v8.cs:27498
+- type: 'let'
+  var: '_rnd_dilemmaTitle'
+  # ../en-US.restext:1947 | Gen3_MonarchReign_RoyalAdvisor_03_Dilemma_DilemmaTitle_1 | "Decision"
+  # ../en-US.restext:1948 | Gen3_MonarchReign_RoyalAdvisor_03_Dilemma_DilemmaTitle_2 | "Dilemma"
+  # ../en-US.restext:1949 | Gen3_MonarchReign_RoyalAdvisor_03_Dilemma_DilemmaTitle_3 | "Conundrum"
+  expr: '["restext://Gen3_MonarchReign_RoyalAdvisor_03_Dilemma_DilemmaTitle_1", "restext://Gen3_MonarchReign_RoyalAdvisor_03_Dilemma_DilemmaTitle_2", "restext://Gen3_MonarchReign_RoyalAdvisor_03_Dilemma_DilemmaTitle_3"].shuffled("Gen3_MonarchReign_RoyalAdvisor_03_Dilemma_DilemmaTitle")[0]'
+# ../.source/ATimeofWar_Eng_v8.cs:27493
+- type: 'break'
+  style: 'paragraph'
+# ../.source/ATimeofWar_Eng_v8.cs:27497
+- type: 'text'
+  # ../en-US.restext:1950 | "**Royal {_rnd_dilemmaTitle}**"
+  value: 'restext://Gen3_MonarchReign_RoyalAdvisor_03_Dilemma_Heading'
+  lets:
+  - '_rnd_dilemmaTitle'
+# ../.source/ATimeofWar_Eng_v8.cs:27501
+- type: 'let'
+  var: '_rnd_dinnerOpening'
+  # ../en-US.restext:1951 | Gen3_MonarchReign_RoyalAdvisor_03_Dilemma_DinnerOpening_1 | "After a brief dinner,"
+  # ../en-US.restext:1952 | Gen3_MonarchReign_RoyalAdvisor_03_Dilemma_DinnerOpening_2 | "With some rejuvenating sp..."
+  # ../en-US.restext:1953 | Gen3_MonarchReign_RoyalAdvisor_03_Dilemma_DinnerOpening_3 | "I easily ingratiated myse..."
+  expr: '["restext://Gen3_MonarchReign_RoyalAdvisor_03_Dilemma_DinnerOpening_1", "restext://Gen3_MonarchReign_RoyalAdvisor_03_Dilemma_DinnerOpening_2", "restext://Gen3_MonarchReign_RoyalAdvisor_03_Dilemma_DinnerOpening_3"].shuffled("Gen3_MonarchReign_RoyalAdvisor_03_Dilemma_DinnerOpening")[0]'
+# ../.source/ATimeofWar_Eng_v8.cs:27500
+- type: 'break'
+# ../.source/ATimeofWar_Eng_v8.cs:27501
+- type: 'text'
+  # ../en-US.restext:1954 | "{_rnd_dinnerOpening} the ..."
+  value: 'restext://Gen3_MonarchReign_RoyalAdvisor_03_Dilemma_Narrative_01'
+  lets:
+  - '_rnd_dinnerOpening'
+# ../.source/ATimeofWar_Eng_v8.cs:27507
+- type: 'break'
+  style: 'paragraph'
+# ../.source/ATimeofWar_Eng_v8.cs:27509
+- type: 'text'
+  # ../en-US.restext:1955 | "It was only proper that m..."
+  value: 'restext://Gen3_MonarchReign_RoyalAdvisor_03_Dilemma_Narrative_02'
+# ../.source/ATimeofWar_Eng_v8.cs:27510
+- type: 'break'
+  style: 'paragraph'
+# ../.source/ATimeofWar_Eng_v8.cs:27514
+- type: 'text'
+  # ../en-US.restext:130 | "**The choice became clear..."
+  value: 'restext://Heading_ChoiceBecameClearAfterDeliberation'
+# ../.source/ATimeofWar_Eng_v8.cs:27516
+- type: 'break'
+  style: 'paragraph'
+# ../.source/ATimeofWar_Eng_v8.cs:27519
+- type: 'link'
+  # ../en-US.restext:1956 | "I took the side of the people."
+  label: 'restext://Gen3_MonarchReign_RoyalAdvisor_03_Dilemma_Choice_Benevolent'
+  target: 'Gen3_MonarchReign_RoyalAdvisor_04_DilemmaResult' # ./Gen3_MonarchReign_RoyalAdvisor_04_DilemmaResult.mws.yaml
+  snapshot: true
+  onclick:
+  # ../.source/ATimeofWar_Eng_v8.cs:27531
+  - type: 'assign'
+    var: 'advisorChoice'
+    expr: '1'
+  # ../.source/ATimeofWar_Eng_v8.cs:27532
+  - type: 'conditional'
+    if: 'reigningPlayerName == playerNameA'
+    then:
+    # ../.source/ATimeofWar_Eng_v8.cs:27534
+    - type: 'assign'
+      var: 'benevolentDecreeCountA'
+      expr: 'benevolentDecreeCountA + 1'
+  # ../.source/ATimeofWar_Eng_v8.cs:27536
+  - type: 'conditional'
+    if: 'reigningPlayerName == playerNameB'
+    then:
+    # ../.source/ATimeofWar_Eng_v8.cs:27538
+    - type: 'assign'
+      var: 'benevolentDecreeCountB'
+      expr: 'benevolentDecreeCountB + 1'
+  # ../.source/ATimeofWar_Eng_v8.cs:27540
+  - type: 'conditional'
+    if: 'reigningPlayerName == playerNameC'
+    then:
+    # ../.source/ATimeofWar_Eng_v8.cs:27542
+    - type: 'assign'
+      var: 'benevolentDecreeCountC'
+      expr: 'benevolentDecreeCountC + 1'
+  # ../.source/ATimeofWar_Eng_v8.cs:27544
+  - type: 'conditional'
+    if: 'reigningPlayerName == playerNameD'
+    then:
+    # ../.source/ATimeofWar_Eng_v8.cs:27546
+    - type: 'assign'
+      var: 'benevolentDecreeCountD'
+      expr: 'benevolentDecreeCountD + 1'
+# ../.source/ATimeofWar_Eng_v8.cs:27520
+- type: 'text'
+  # ../en-US.restext:1957 | " This will result in: {cr..."
+  value: 'restext://Gen3_MonarchReign_RoyalAdvisor_03_Dilemma_Directive_BenevolentResult'
+# ../.source/ATimeofWar_Eng_v8.cs:27521
+- type: 'break'
+  style: 'paragraph'
+# ../.source/ATimeofWar_Eng_v8.cs:27524
+- type: 'link'
+  # ../en-US.restext:1958 | "To hell with the people."
+  label: 'restext://Gen3_MonarchReign_RoyalAdvisor_03_Dilemma_Choice_IronFist'
+  target: 'Gen3_MonarchReign_RoyalAdvisor_04_DilemmaResult' # ./Gen3_MonarchReign_RoyalAdvisor_04_DilemmaResult.mws.yaml
+  snapshot: true
+  onclick:
+  # ../.source/ATimeofWar_Eng_v8.cs:27558
+  - type: 'assign'
+    var: 'advisorChoice'
+    expr: '2'
+  # ../.source/ATimeofWar_Eng_v8.cs:27559
+  - type: 'conditional'
+    if: 'reigningPlayerName == playerNameA'
+    then:
+    # ../.source/ATimeofWar_Eng_v8.cs:27561
+    - type: 'assign'
+      var: 'ironFistDecreeCountA'
+      expr: 'ironFistDecreeCountA + 1'
+  # ../.source/ATimeofWar_Eng_v8.cs:27563
+  - type: 'conditional'
+    if: 'reigningPlayerName == playerNameB'
+    then:
+    # ../.source/ATimeofWar_Eng_v8.cs:27565
+    - type: 'assign'
+      var: 'ironFistDecreeCountB'
+      expr: 'ironFistDecreeCountB + 1'
+  # ../.source/ATimeofWar_Eng_v8.cs:27567
+  - type: 'conditional'
+    if: 'reigningPlayerName == playerNameC'
+    then:
+    # ../.source/ATimeofWar_Eng_v8.cs:27569
+    - type: 'assign'
+      var: 'ironFistDecreeCountC'
+      expr: 'ironFistDecreeCountC + 1'
+  # ../.source/ATimeofWar_Eng_v8.cs:27571
+  - type: 'conditional'
+    if: 'reigningPlayerName == playerNameD'
+    then:
+    # ../.source/ATimeofWar_Eng_v8.cs:27573
+    - type: 'assign'
+      var: 'ironFistDecreeCountD'
+      expr: 'ironFistDecreeCountD + 1'
+# ../.source/ATimeofWar_Eng_v8.cs:27525
+- type: 'text'
+  # ../en-US.restext:1959 | " This will result in: {cr..."
+  value: 'restext://Gen3_MonarchReign_RoyalAdvisor_03_Dilemma_Directive_IronFistResult'

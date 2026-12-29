@@ -1,0 +1,117 @@
+﻿# ../.source/ATimeofWar_Eng_v8.cs:18652
+---
+format: 'mws/0.6'
+passage_id: 'Gen2_Martial_R2_AfternoonTea_04_Destroy'
+# ../en-US.restext:1243 | "A Destructive Success"
+title: 'restext://Gen2_Martial_R2_AfternoonTea_04_Destroy_Title'
+layout: 'narration'
+nodes:
+# ../.source/ATimeofWar_Eng_v8.cs:18659
+- type: 'conditional'
+  # ../en-US.restext:263 | "Outpost"
+  if: 'afternoonTeaTarget == "restext://Building_Outpost"'
+  then:
+  # ../.source/ATimeofWar_Eng_v8.cs:18661
+  - type: 'assign'
+    var: 'destroyedBuildingCount'
+    expr: '2'
+  # ../.source/ATimeofWar_Eng_v8.cs:18662 always used page 8. Page 7 is the Outpost's page when the
+  # Laborer's Union went earlier, as in Gen2_Martial_R2_Sabotage_01_SecondOffer.
+  - type: 'assign'
+    var: 'sabotagePage'
+    # ../en-US.restext:1186 | "Laborer's Union"
+    expr: 'sabotagedBuilding1 == "restext://Building_LaborersUnion" ? 7 : 8'
+  # Not in the source: record the destroyed Outpost, as Gen2_Martial_R2_Sabotage_01_SecondOffer does.
+  - type: 'assign'
+    var: 'sabotagedBuilding2'
+    # ../en-US.restext:263 | "Outpost"
+    expr: '"restext://Building_Outpost"'
+  else:
+  # ../.source/ATimeofWar_Eng_v8.cs:18666
+  - type: 'assign'
+    var: 'destroyedBuildingCount'
+    expr: '1'
+  # ../.source/ATimeofWar_Eng_v8.cs:18667
+  - type: 'assign'
+    var: 'sabotagePage'
+    expr: '5'
+  # Not in the source: record the destroyed Barracks, so the Late hub and Gen2_Martial_R3_GenerationEnd_01_BarracksService stop
+  # treating it as standing.
+  - type: 'assign'
+    var: 'sabotagedBuilding1'
+    # ../en-US.restext:243 | "Barracks"
+    expr: '"restext://Building_Barracks"'
+# Not in the source: like the other sabotage confirmations, have the Late setup name the page.
+- type: 'assign'
+  var: 'secondBuildingDestroyed'
+  expr: '1'
+# ../.source/ATimeofWar_Eng_v8.cs:18670
+- type: 'text'
+  # ../en-US.restext:1244 | "The {afternoonTeaTarget} ..."
+  value: 'restext://Gen2_Martial_R2_AfternoonTea_04_Destroy_Narrative_01'
+# ../.source/ATimeofWar_Eng_v8.cs:18677
+- type: 'break'
+  style: 'paragraph'
+# ../.source/ATimeofWar_Eng_v8.cs:18679
+- type: 'conditional'
+  # ../en-US.restext:243 | "Barracks"
+  if: 'afternoonTeaTarget == "restext://Building_Barracks"'
+  then:
+  # ../.source/ATimeofWar_Eng_v8.cs:18681
+  - type: 'text'
+    # ../en-US.restext:1245 | "With minimal casualties, ..."
+    value: 'restext://Gen2_Martial_R2_AfternoonTea_04_Destroy_Narrative_02'
+  # ../.source/ATimeofWar_Eng_v8.cs:18683
+  - type: 'break'
+    style: 'paragraph'
+# ../.source/ATimeofWar_Eng_v8.cs:18686
+- type: 'break'
+  style: 'paragraph'
+# ../.source/ATimeofWar_Eng_v8.cs:18690
+- type: 'popup'
+  layout: 'setup'
+  # ../en-US.restext:28 | "Click to continue..."
+  label: 'restext://Click_ToContinue'
+  target: 'Gen2_Martial_R2_EndOfRound' # ./Gen2_Martial_R2_EndOfRound.mws.yaml
+  # ../en-US.restext:282 | "Close"
+  okay: 'restext://UIButton_Close'
+  snapshot: true
+  header:
+  # ../.source/ATimeofWar_Eng_v8.cs:18704
+  - type: 'image'
+    asset: 'image://setup/AngryMob_Icon'
+    style: 'setup-image'
+  content:
+  # ../.source/ATimeofWar_Eng_v8.cs:18707
+  - type: 'conditional'
+    conditions:
+    - if: 'playerCount < 4'
+      then:
+      # ../.source/ATimeofWar_Eng_v8.cs:18707
+      - type: 'text'
+        # ../en-US.restext:1246 | "Move the {icon:angrymob_i..."
+        value: 'restext://Gen2_Martial_R2_AfternoonTea_04_Destroy_Directive_AngryMob_TwoOrThreePlayers'
+    - if: 'playerCount > 3'
+      then:
+      # ../.source/ATimeofWar_Eng_v8.cs:18707
+      - type: 'text'
+        # ../en-US.restext:1247 | "Move the {icon:angrymob_i..."
+        value: 'restext://Gen2_Martial_R2_AfternoonTea_04_Destroy_Directive_AngryMob_FourOrMorePlayers'
+  # ../.source/ATimeofWar_Eng_v8.cs:18724
+  - type: 'break'
+    style: 'paragraph'
+  # ../.source/ATimeofWar_Eng_v8.cs:18726
+  - type: 'text'
+    # ../en-US.restext:1248 | "All players must discard ..."
+    value: 'restext://Gen2_Martial_R2_AfternoonTea_04_Destroy_Directive_01'
+  # ../.source/ATimeofWar_Eng_v8.cs:18727
+  - type: 'break'
+    style: 'paragraph'
+  # ../.source/ATimeofWar_Eng_v8.cs:18729
+  - type: 'conditional'
+    if: 'playerCount > 2'
+    then:
+    # ../.source/ATimeofWar_Eng_v8.cs:18731
+    - type: 'text'
+      # ../en-US.restext:1249 | "All players who voted **N..."
+      value: 'restext://Gen2_Martial_R2_AfternoonTea_04_Destroy_Directive_02'

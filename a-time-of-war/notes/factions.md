@@ -5,6 +5,9 @@ where the script had code.
 
 ## The two paths and the two factions
 
+Passages: [`Gen1_TakeSides_R3_GenerationEnd_04_VillageDevastated`](../passages/Gen1_TakeSides_R3_GenerationEnd_04_VillageDevastated.mws.yaml),
+[`Gen1_TakeSides_R3_GenerationEnd_04_VillageDefended`](../passages/Gen1_TakeSides_R3_GenerationEnd_04_VillageDefended.mws.yaml)
+
 The second generation follows one of two paths:
 
 1. Time Travel
@@ -32,6 +35,11 @@ END OF ROUND CANT HAPPEN IMMEDIATELY HERE. DELAY IT. MAKE SURE TO END IT.
 
 ### Sabotage
 
+Passages: [`Gen2_Martial_R1_Sabotage_01_Offer`](../passages/Gen2_Martial_R1_Sabotage_01_Offer.mws.yaml),
+[`Gen2_Martial_R2_Sabotage_01_Offer`](../passages/Gen2_Martial_R2_Sabotage_01_Offer.mws.yaml),
+[`Gen2_Martial_R2_Sabotage_01_SecondOffer`](../passages/Gen2_Martial_R2_Sabotage_01_SecondOffer.mws.yaml),
+[`Gen2_Martial_Sabotage_02_BuildingSelect`](../passages/Gen2_Martial_Sabotage_02_BuildingSelect.mws.yaml)
+
 Sabotage option FIRST then other things
 
 - Lose 3VP & Destroy a completed Experiment.
@@ -50,6 +58,11 @@ If the Barracks is destroyed, need to negate the End of Round Event for Monarchi
 service.
 
 ### How the factions differ
+
+Passages: [`Gen2_Martial_R2_Quartering_01_Request`](../passages/Gen2_Martial_R2_Quartering_01_Request.mws.yaml),
+[`Gen2_Martial_R2_AfternoonTea_01_Invitation`](../passages/Gen2_Martial_R2_AfternoonTea_01_Invitation.mws.yaml),
+[`Gen2_Martial_R2_MilitaryBribe_01_Proposal`](../passages/Gen2_Martial_R2_MilitaryBribe_01_Proposal.mws.yaml),
+[`Gen2_Martial_OutpostRules`](../passages/Gen2_Martial_OutpostRules.mws.yaml)
 
 Make sure the clue about the Quartering only appears on the Separatist WINNER side of things.
 
@@ -70,6 +83,10 @@ Monarchist = tea parties, cakes, lax
 Endings - Sabotage successes. Support.
 
 ### The Barracks
+
+Passages: [`Gen2_Martial_R1_BarracksService`](../passages/Gen2_Martial_R1_BarracksService.mws.yaml),
+[`Gen2_Martial_R2_BarracksService`](../passages/Gen2_Martial_R2_BarracksService.mws.yaml),
+[`Gen2_Martial_R3_GenerationEnd_01_BarracksService`](../passages/Gen2_Martial_R3_GenerationEnd_01_BarracksService.mws.yaml)
 
 Barracks rule for 2nd round. Maybe it just requires you to place a person there. There is a chance that
 you will be penalized if you do not provide service. The populace will distrust you.

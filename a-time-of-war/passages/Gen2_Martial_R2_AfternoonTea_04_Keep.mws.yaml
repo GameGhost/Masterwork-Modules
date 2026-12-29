@@ -1,0 +1,52 @@
+﻿# ../.source/ATimeofWar_Eng_v8.cs:18769
+---
+format: 'mws/0.6'
+passage_id: 'Gen2_Martial_R2_AfternoonTea_04_Keep'
+# ../en-US.restext:1252 | "Conspiracy Failed"
+title: 'restext://Gen2_Martial_R2_AfternoonTea_04_Keep_Title'
+layout: 'narration'
+nodes:
+# ../.source/ATimeofWar_Eng_v8.cs:18776
+- type: 'conditional'
+  if: 'playerCount > 2'
+  then:
+  # ../.source/ATimeofWar_Eng_v8.cs:18778
+  - type: 'text'
+    # ../en-US.restext:1254 | "I could not fault my cous..."
+    value: 'restext://Gen2_Martial_R2_AfternoonTea_04_Keep_Narrative_ThreeOrMorePlayers'
+  else:
+  # ../.source/ATimeofWar_Eng_v8.cs:18784
+  - type: 'text'
+    # ../en-US.restext:1253 | "My altruistic nature woul..."
+    value: 'restext://Gen2_Martial_R2_AfternoonTea_04_Keep_Narrative_TwoPlayers'
+# ../.source/ATimeofWar_Eng_v8.cs:18786
+- type: 'break'
+  style: 'paragraph'
+# ../.source/ATimeofWar_Eng_v8.cs:18790
+- type: 'popup'
+  layout: 'setup'
+  # ../en-US.restext:28 | "Click to continue..."
+  label: 'restext://Click_ToContinue'
+  target: 'Gen2_Martial_R2_BarracksService' # ./Gen2_Martial_R2_BarracksService.mws.yaml
+  # ../en-US.restext:282 | "Close"
+  okay: 'restext://UIButton_Close'
+  snapshot: true
+  header:
+  # ../.source/ATimeofWar_Eng_v8.cs:18805
+  - type: 'image'
+    asset: 'image://setup/S3_AdvancedWeaponry'
+    style: 'setup-image'
+  content:
+  # ../.source/ATimeofWar_Eng_v8.cs:18808
+  - type: 'conditional'
+    if: 'playerCount > 2'
+    then:
+    # ../.source/ATimeofWar_Eng_v8.cs:18810
+    - type: 'text'
+      # ../en-US.restext:1256 | "All players who voted **Y..."
+      value: 'restext://Gen2_Martial_R2_AfternoonTea_04_Keep_Directive_ThreeOrMorePlayers'
+    else:
+    # ../.source/ATimeofWar_Eng_v8.cs:18832
+    - type: 'text'
+      # ../en-US.restext:1255 | "The player who did not wi..."
+      value: 'restext://Gen2_Martial_R2_AfternoonTea_04_Keep_Directive_TwoPlayers'

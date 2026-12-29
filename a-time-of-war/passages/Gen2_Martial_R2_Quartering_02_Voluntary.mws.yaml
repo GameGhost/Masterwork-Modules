@@ -1,0 +1,44 @@
+﻿# ../.source/ATimeofWar_Eng_v8.cs:5274
+---
+format: 'mws/0.6'
+passage_id: 'Gen2_Martial_R2_Quartering_02_Voluntary'
+# ../en-US.restext:538 | "Voluntary Quartering"
+title: 'restext://Gen2_Martial_R2_Quartering_02_Voluntary_Title'
+layout: 'narration'
+nodes:
+# ../.source/ATimeofWar_Eng_v8.cs:5281
+- type: 'text'
+  # ../en-US.restext:539 | "The military is busy tend..."
+  value: 'restext://Gen2_Martial_R2_Quartering_02_Voluntary_Narrative'
+# ../.source/ATimeofWar_Eng_v8.cs:5284
+- type: 'break'
+  style: 'paragraph'
+# ../.source/ATimeofWar_Eng_v8.cs:5288
+- type: 'popup'
+  layout: 'setup'
+  # ../en-US.restext:28 | "Click to continue..."
+  label: 'restext://Click_ToContinue'
+  # ../en-US.restext:266 | "Separatists"
+  target: '${winningFaction == "restext://Faction_Separatists" ? "Gen2_Martial_R2_MilitaryBribe_01_Proposal" : "Gen2_Martial_R2_BarracksService"}' # ./Gen2_Martial_R2_MilitaryBribe_01_Proposal.mws.yaml, ./Gen2_Martial_R2_BarracksService.mws.yaml
+  # ../en-US.restext:282 | "Close"
+  okay: 'restext://UIButton_Close'
+  snapshot: true
+  header:
+  # ../.source/ATimeofWar_Eng_v8.cs:5304
+  - type: 'image'
+    asset: 'image://setup/ScoreTrackMarker'
+    style: 'setup-image'
+  content:
+  # ../.source/ATimeofWar_Eng_v8.cs:5310
+  - type: 'let'
+    var: '_rnd_voluntaryQuarteringVP'
+    expr: 'rand_between(1, 4, "Gen2_Martial_R2_Quartering_02_Voluntary_VoluntaryQuarteringVP")'
+  # ../.source/ATimeofWar_Eng_v8.cs:5305
+  - type: 'break'
+    style: 'paragraph'
+  # ../.source/ATimeofWar_Eng_v8.cs:5309
+  - type: 'text'
+    # ../en-US.restext:540 | "**Award {_rnd_voluntaryQu..."
+    value: 'restext://Gen2_Martial_R2_Quartering_02_Voluntary_Directive'
+    lets:
+    - '_rnd_voluntaryQuarteringVP'

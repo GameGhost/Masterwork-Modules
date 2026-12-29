@@ -1,0 +1,50 @@
+﻿# ../.source/ATimeofWar_Eng_v8.cs:24253
+---
+format: 'mws/0.6'
+passage_id: 'Gen3_Peace_R3_FinalBattle_02_Complete'
+# ../en-US.restext:1666 | "Campaign Complete"
+title: 'restext://Gen3_Peace_R3_FinalBattle_02_Complete_Title'
+layout: 'narration'
+nodes:
+# ../.source/ATimeofWar_Eng_v8.cs:24261
+- type: 'conditional'
+  if: 'peaceEventOutcome == 1'
+  then:
+  # ../.source/ATimeofWar_Eng_v8.cs:24263
+  - type: 'text'
+    # ../en-US.restext:1669 | "Any players with unused {..."
+    value: 'restext://Gen3_Peace_R3_FinalBattle_02_Complete_Directive_DiscardWeaponTokens'
+  else:
+  # ../.source/ATimeofWar_Eng_v8.cs:24281
+  - type: 'text'
+    # ../en-US.restext:1667 | "The player with the most ..."
+    value: 'restext://Gen3_Peace_R3_FinalBattle_02_Complete_Directive_MostWeaponTokens'
+  # ../.source/ATimeofWar_Eng_v8.cs:24288
+  - type: 'break'
+    style: 'paragraph'
+  # ../.source/ATimeofWar_Eng_v8.cs:24290
+  - type: 'text'
+    # ../en-US.restext:1668 | "You must still pay the co..."
+    value: 'restext://Gen3_Peace_R3_FinalBattle_02_Complete_Directive_PayEstateCost'
+# ../.source/ATimeofWar_Eng_v8.cs:24292
+- type: 'break'
+  style: 'paragraph'
+# ../.source/ATimeofWar_Eng_v8.cs:24294
+- type: 'link'
+  # ../en-US.restext:1670 | "Click to move to Final Sc..."
+  label: 'restext://Gen3_Peace_R3_FinalBattle_02_Complete_Click'
+  target: 'Gen3_Shared_R3_FinalScoring' # ./Gen3_Shared_R3_FinalScoring.mws.yaml
+  snapshot: true
+# ../.source/ATimeofWar_Eng_v8.cs:24296
+- type: 'conditional'
+  if: 'peaceEventYesCount == 2'
+  then:
+  # ../.source/ATimeofWar_Eng_v8.cs:24298
+  - type: 'assign'
+    var: 'Ending_Start_next'
+    expr: '"Ending_HistoryOfAppliedSciences"' # ./Ending_HistoryOfAppliedSciences.mws.yaml
+  else:
+  # ../.source/ATimeofWar_Eng_v8.cs:24302
+  - type: 'assign'
+    var: 'Ending_Start_next'
+    expr: '"Ending_LocalLegend"' # ./Ending_LocalLegend.mws.yaml

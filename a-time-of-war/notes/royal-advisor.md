@@ -5,6 +5,9 @@ where the script had code or broke off.
 
 ## Advisor to the royal family
 
+Passages: [`Gen3_MonarchReign_RoyalAdvisor_01_SignIn`](../passages/Gen3_MonarchReign_RoyalAdvisor_01_SignIn.mws.yaml),
+[`Gen3_MonarchReign_R3_GenerationEnd_02_ShadowBonus`](../passages/Gen3_MonarchReign_R3_GenerationEnd_02_ShadowBonus.mws.yaml)
+
 Visit the Town Hall. Trade in Tokens to become an advisor to the royal family. Guns for Clout.
 
 Make a choice/decree.
@@ -30,6 +33,10 @@ Pages [in the Village Chronicle]:
 
 ### Commemorative Statue
 
+Passages: [`Gen3_MonarchReign_R2_CommemorativeStatue_01_Announcement`](../passages/Gen3_MonarchReign_R2_CommemorativeStatue_01_Announcement.mws.yaml),
+[`Gen3_MonarchReign_R3_StatueVisit_02_OwnStatue`](../passages/Gen3_MonarchReign_R3_StatueVisit_02_OwnStatue.mws.yaml),
+[`Gen3_MonarchReign_R3_StatueVisit_02_RivalStatue`](../passages/Gen3_MonarchReign_R3_StatueVisit_02_RivalStatue.mws.yaml)
+
 Who is it awarded to? One of us. Vote with $/guns?
 
 What does it do? Sign in.
@@ -53,6 +60,11 @@ What does it do? Sign in.
 Original: [`9Note`](../.source/ATimeofWar_Eng_v8.cs#L15414)
 
 ## Decrees
+
+Passages: [`Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw`](../passages/Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw.mws.yaml),
+[`Gen3_MonarchReign_RoyalAdvisor_03_Drifters`](../passages/Gen3_MonarchReign_RoyalAdvisor_03_Drifters.mws.yaml),
+[`Gen3_MonarchReign_RoyalAdvisor_03_HuntingGrounds`](../passages/Gen3_MonarchReign_RoyalAdvisor_03_HuntingGrounds.mws.yaml),
+[`Gen3_MonarchReign_RoyalAdvisor_03_Recognition`](../passages/Gen3_MonarchReign_RoyalAdvisor_03_Recognition.mws.yaml)
 
 List of Decrees - REIGNS STYLE
 

@@ -1,0 +1,76 @@
+﻿# ../.source/ATimeofWar_Eng_v8.cs:21939
+---
+format: 'mws/0.6'
+passage_id: 'Gen2_Martial_SabotageAftermath_01_Damage'
+# ../en-US.restext:1513 | "Cruel Betrayal"
+title: 'restext://Gen2_Martial_SabotageAftermath_01_Damage_Title'
+layout: 'narration'
+nodes:
+# ../.source/ATimeofWar_Eng_v8.cs:21941
+- type: 'conditional'
+  # ../en-US.restext:16 | "none"
+  if: 'sabotagedPlayerName == "restext://Player_None"'
+  then:
+  # ../.source/ATimeofWar_Eng_v8.cs:21944
+  - type: 'conditional'
+    if: 'round == 7'
+    then:
+    # ../.source/ATimeofWar_Eng_v8.cs:21946
+    - type: 'goto'
+      target: 'Gen2_Martial_R1_EndOfRound' # ./Gen2_Martial_R1_EndOfRound.mws.yaml
+    else:
+    # ../.source/ATimeofWar_Eng_v8.cs:21951
+    - type: 'goto'
+      target: 'Gen2_Martial_R2_EndOfRound' # ./Gen2_Martial_R2_EndOfRound.mws.yaml
+  else:
+  # ../.source/ATimeofWar_Eng_v8.cs:21963
+  - type: 'let'
+    var: '_rnd_sabotageDamage'
+    # ../en-US.restext:1514 | Gen2_Martial_SabotageAftermath_01_Damage_SabotageDamage_1 | "The exterior wall near th..."
+    # ../en-US.restext:1515 | Gen2_Martial_SabotageAftermath_01_Damage_SabotageDamage_2 | "The papers within my labo..."
+    expr: '["restext://Gen2_Martial_SabotageAftermath_01_Damage_SabotageDamage_1", "restext://Gen2_Martial_SabotageAftermath_01_Damage_SabotageDamage_2"].shuffled("Gen2_Martial_SabotageAftermath_01_Damage_SabotageDamage")[0]'
+  # ../.source/ATimeofWar_Eng_v8.cs:21962
+  - type: 'text'
+    # ../en-US.restext:1516 | "I awoke to discover a sec..."
+    value: 'restext://Gen2_Martial_SabotageAftermath_01_Damage_Narrative_01'
+    lets:
+    - '_rnd_sabotageDamage'
+  # ../.source/ATimeofWar_Eng_v8.cs:21964
+  - type: 'break'
+    style: 'paragraph'
+  # ../.source/ATimeofWar_Eng_v8.cs:21966
+  - type: 'text'
+    # ../en-US.restext:1517 | "Though the repairs would ..."
+    value: 'restext://Gen2_Martial_SabotageAftermath_01_Damage_Narrative_02'
+  # ../.source/ATimeofWar_Eng_v8.cs:21969
+  - type: 'break'
+    style: 'paragraph'
+  # ../.source/ATimeofWar_Eng_v8.cs:21973
+  - type: 'popup'
+    layout: 'setup'
+    # ../en-US.restext:28 | "Click to continue..."
+    label: 'restext://Click_ToContinue'
+    target: 'Gen2_Martial_SabotageAftermath_02_Response' # ./Gen2_Martial_SabotageAftermath_02_Response.mws.yaml
+    # ../en-US.restext:282 | "Close"
+    okay: 'restext://UIButton_Close'
+    snapshot: true
+    header:
+    # ../.source/ATimeofWar_Eng_v8.cs:21991
+    - type: 'image'
+      asset: 'image://setup/ScoreTrackMarker'
+      style: 'setup-image'
+    content:
+    # ../.source/ATimeofWar_Eng_v8.cs:22000
+    - type: 'let'
+      var: '_rnd_sabotageDamage'
+      # ../en-US.restext:1518 | "and must **discard 1 Expe..."
+      expr: '["", "restext://Gen2_Martial_SabotageAftermath_01_Damage_Directive_DiscardExperiment_Fragment"].shuffled("Gen2_Martial_SabotageAftermath_01_Damage_ExperimentLoss")[0]'
+    # ../.source/ATimeofWar_Eng_v8.cs:21992
+    - type: 'break'
+      style: 'paragraph'
+    # ../.source/ATimeofWar_Eng_v8.cs:21994
+    - type: 'text'
+      # ../en-US.restext:1519 | "{sabotagedPlayerName} **l..."
+      value: 'restext://Gen2_Martial_SabotageAftermath_01_Damage_Directive'
+      lets:
+      - '_rnd_sabotageDamage'

@@ -1,0 +1,94 @@
+﻿# Extracted content unchanged, plus an appended "Ending Unlocked" popup (game_complete
+# layout, target: app::gameover — see Play.razor's GameSession.IsGameOverRequested). Header image
+# is picture_atow_clean/dirty (same pairing as Cost of Disease's picture_tcod_clean/dirty), picked
+# per ending by narrative tone rather than by any in-source good/bad flag — A Time of War's Cradle
+# source has no such flag, unlike Cost of Disease's Good/Evil-suffixed passage names; same for
+# every ending in this module. This ending ("A Giant Success") reads as grandiose,
+# self-aggrandizing ambition rather than a clean triumph — picture_atow_clean per the confirmed
+# classification, despite the mixed tone.
+# ../.source/ATimeofWar_Eng_v8.cs:24995
+---
+format: 'mws/0.6'
+passage_id: 'Ending_GiantSuccess'
+# ../en-US.restext:1713 | "A Giant Success"
+title: 'restext://Ending_GiantSuccess_Title'
+layout: 'narration'
+nodes:
+# ../.source/ATimeofWar_Eng_v8.cs:25004
+- type: 'text'
+  # ../en-US.restext:1714 | "And so it is that this ch..."
+  value: 'restext://Ending_GiantSuccess_Narrative_01'
+# ../.source/ATimeofWar_Eng_v8.cs:25014
+- type: 'break'
+  style: 'paragraph'
+# ../.source/ATimeofWar_Eng_v8.cs:25016
+- type: 'text'
+  # ../en-US.restext:1715 | "But damn it all, I swear ..."
+  value: 'restext://Ending_GiantSuccess_Narrative_02'
+# ../.source/ATimeofWar_Eng_v8.cs:25021
+- type: 'break'
+  style: 'paragraph'
+# ../.source/ATimeofWar_Eng_v8.cs:25023
+- type: 'conditional'
+  if: 'schematicsReleaseCount >= 1'
+  then:
+  # ../.source/ATimeofWar_Eng_v8.cs:25025
+  - type: 'text'
+    # ../en-US.restext:1716 | "Releasing the Time Machin..."
+    value: 'restext://Ending_GiantSuccess_Narrative_03'
+# ../.source/ATimeofWar_Eng_v8.cs:25032
+- type: 'let'
+  var: '_rnd_giantInvention'
+  # ../en-US.restext:1717 | Ending_GiantSuccess_GiantInvention_1 | "Giant Spider Chariot"
+  # ../en-US.restext:1718 | Ending_GiantSuccess_GiantInvention_2 | "Giant Love Potion"
+  # ../en-US.restext:1719 | Ending_GiantSuccess_GiantInvention_3 | "Giant Teleportation Device"
+  expr: '["restext://Ending_GiantSuccess_GiantInvention_1", "restext://Ending_GiantSuccess_GiantInvention_2", "restext://Ending_GiantSuccess_GiantInvention_3"].shuffled("Ending_GiantSuccess_GiantInvention")[0]'
+# ../.source/ATimeofWar_Eng_v8.cs:25027
+- type: 'break'
+  style: 'paragraph'
+# ../.source/ATimeofWar_Eng_v8.cs:25031
+- type: 'text'
+  # ../en-US.restext:1720 | "What could be more innova..."
+  value: 'restext://Ending_GiantSuccess_Narrative_04'
+  lets:
+  - '_rnd_giantInvention'
+# ../.source/ATimeofWar_Eng_v8.cs:25034
+- type: 'break'
+  style: 'paragraph'
+# ../.source/ATimeofWar_Eng_v8.cs:25036
+- type: 'text'
+  # ../en-US.restext:1721 | "This is not the end; it i..."
+  value: 'restext://Ending_GiantSuccess_Narrative_05'
+# ../.source/ATimeofWar_Eng_v8.cs:25039
+- type: 'break'
+  style: 'paragraph'
+# ../.source/ATimeofWar_Eng_v8.cs:25041
+- type: 'text'
+  # ../en-US.restext:176 | "THE END?"
+  value: 'restext://Heading_TheEndQuestion'
+# - type: 'record'
+#   id: 'ending_atow_end1'
+# - type: 'record'
+#   id: 'endings_discovered'
+- type: 'popup'
+  layout: 'game_complete'
+  # ../en-US.restext:2086 | "The End"
+  label: 'restext://Common_TheEnd'
+  style: 'btn-forward'
+  header:
+  - type: 'image'
+    asset: 'image://picture_atow_clean'
+  content:
+  - type: 'let'
+    var: 'endingTitle'
+    # ../en-US.restext:1713 | "A Giant Success"
+    expr: '"restext://Ending_GiantSuccess_Title"'
+  - type: 'text'
+    # ../en-US.restext:2089 | "You have unlocked **{endi..."
+    value: 'restext://Common_YouHaveUnlockedEnding'
+    style: 'popup-title'
+    lets:
+    - 'endingTitle'
+  # ../en-US.restext:2084 | "Close"
+  okay: 'restext://Common_Close'
+  target: 'app::gameover'

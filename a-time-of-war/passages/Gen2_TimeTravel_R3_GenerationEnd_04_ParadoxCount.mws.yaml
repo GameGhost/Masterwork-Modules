@@ -1,0 +1,81 @@
+﻿# ../.source/ATimeofWar_Eng_v8.cs:3201
+---
+format: 'mws/0.6'
+passage_id: 'Gen2_TimeTravel_R3_GenerationEnd_04_ParadoxCount'
+# ../en-US.restext:280 | "Paradox"
+title: 'restext://Town_Paradox'
+tags:
+- 'END'
+layout: 'narration'
+nodes:
+# ../.source/ATimeofWar_Eng_v8.cs:3214
+- type: 'switch'
+  on: 'playerCount'
+  cases:
+  - match: 2
+    nodes:
+    # ../.source/ATimeofWar_Eng_v8.cs:3216
+    - type: 'assign'
+      var: 'paradoxTokenThreshold'
+      expr: 'rand_between(1, 3, "Gen2_TimeTravel_R3_GenerationEnd_04_ParadoxCount_ParadoxTokenThresholdTwoPlayers")'
+  - match: 3
+    nodes:
+    # ../.source/ATimeofWar_Eng_v8.cs:3220
+    - type: 'assign'
+      var: 'paradoxTokenThreshold'
+      expr: 'rand_between(2, 4, "Gen2_TimeTravel_R3_GenerationEnd_04_ParadoxCount_ParadoxTokenThresholdThreePlayers")'
+  - match: 4
+    nodes:
+    # ../.source/ATimeofWar_Eng_v8.cs:3224
+    - type: 'assign'
+      var: 'paradoxTokenThreshold'
+      expr: 'rand_between(3, 5, "Gen2_TimeTravel_R3_GenerationEnd_04_ParadoxCount_ParadoxTokenThresholdFourPlayers")'
+# ../.source/ATimeofWar_Eng_v8.cs:3231
+- type: 'popup'
+  layout: 'end_of_generation'
+  # ../en-US.restext:283 | "Confirm"
+  okay: 'restext://UIButton_Confirm'
+  content:
+  - type: 'text'
+    # ../en-US.restext:73 | "Remove all player pieces ..."
+    value: 'restext://Directive_EndGeneration_ReturnMasterworkParadoxToQuarters'
+  - type: 'let'
+    var: 'generation'
+    expr: '6'
+# ../.source/ATimeofWar_Eng_v8.cs:3234
+- type: 'text'
+  # ../en-US.restext:420 | "Time continued on as norm..."
+  value: 'restext://Gen2_TimeTravel_R3_GenerationEnd_04_ParadoxCount_Narrative'
+# ../.source/ATimeofWar_Eng_v8.cs:3236
+- type: 'break'
+  style: 'paragraph'
+# ../.source/ATimeofWar_Eng_v8.cs:3240
+- type: 'text'
+  # ../en-US.restext:421 | "**Count the total number ..."
+  value: 'restext://Gen2_TimeTravel_R3_GenerationEnd_04_ParadoxCount_Directive_01'
+# ../.source/ATimeofWar_Eng_v8.cs:3245
+- type: 'break'
+  style: 'paragraph'
+# ../.source/ATimeofWar_Eng_v8.cs:3247
+- type: 'text'
+  # ../en-US.restext:422 | "If the number is **{parad..."
+  value: 'restext://Gen2_TimeTravel_R3_GenerationEnd_04_ParadoxCount_Directive_02'
+# ../.source/ATimeofWar_Eng_v8.cs:3254
+- type: 'link'
+  # ../en-US.restext:423 | "Click here to continue"
+  label: 'restext://Gen2_TimeTravel_R3_GenerationEnd_04_ParadoxCount_Click'
+  target: 'Gen3_Warning_R1_Intro_01_ModernFuture' # ./Gen3_Warning_R1_Intro_01_ModernFuture.mws.yaml
+  snapshot: true
+# ../.source/ATimeofWar_Eng_v8.cs:3255
+- type: 'break'
+  style: 'paragraph'
+# ../.source/ATimeofWar_Eng_v8.cs:3257
+- type: 'text'
+  # ../en-US.restext:424 | "If the number of {icon:s3..."
+  value: 'restext://Gen2_TimeTravel_R3_GenerationEnd_04_ParadoxCount_Directive_03'
+# ../.source/ATimeofWar_Eng_v8.cs:3261
+- type: 'link'
+  # ../en-US.restext:27 | "Click here to continue..."
+  label: 'restext://Click_HereToContinue'
+  target: 'Gen2_TimeTravel_R3_GenerationEnd_05_TimeParadoxCards' # ./Gen2_TimeTravel_R3_GenerationEnd_05_TimeParadoxCards.mws.yaml
+  snapshot: true

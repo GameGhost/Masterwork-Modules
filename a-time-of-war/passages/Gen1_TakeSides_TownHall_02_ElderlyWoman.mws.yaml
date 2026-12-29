@@ -1,0 +1,91 @@
+﻿# ../.source/ATimeofWar_Eng_v8.cs:2349
+---
+format: 'mws/0.6'
+passage_id: 'Gen1_TakeSides_TownHall_02_ElderlyWoman'
+layout: 'narration'
+nodes:
+# ../.source/ATimeofWar_Eng_v8.cs:2354
+- type: 'text'
+  # ../en-US.restext:242 | "**Carefully pick up this ..."
+  value: 'restext://Storybook_PickUpDevicePrivate'
+# ../.source/ATimeofWar_Eng_v8.cs:2357
+- type: 'break'
+  style: 'paragraph'
+# ../.source/ATimeofWar_Eng_v8.cs:2362
+- type: 'popup'
+  # ../en-US.restext:40 | "Once you are ready, click..."
+  label: 'restext://Click_RevealSecretConversation'
+  layout: 'reveal'
+  # ../en-US.restext:282 | "Close"
+  cancel: 'restext://UIButton_Close'
+  snapshot: true
+  content:
+  # ../.source/ATimeofWar_Eng_v8.cs:2378
+  - type: 'text'
+    # ../en-US.restext:363 | "The older woman smiled as..."
+    value: 'restext://Gen1_TakeSides_TownHall_02_ElderlyWoman_Narrative_01'
+  # ../.source/ATimeofWar_Eng_v8.cs:2380
+  - type: 'break'
+    style: 'paragraph'
+  # ../.source/ATimeofWar_Eng_v8.cs:2382
+  - type: 'text'
+    # ../en-US.restext:364 | "\"The rumor is that the U..."
+    value: 'restext://Gen1_TakeSides_TownHall_02_ElderlyWoman_Narrative_02'
+  # ../.source/ATimeofWar_Eng_v8.cs:2384
+  - type: 'break'
+    style: 'paragraph'
+  # ../.source/ATimeofWar_Eng_v8.cs:2386
+  - type: 'text'
+    # ../en-US.restext:365 | "I was able to interpret h..."
+    value: 'restext://Gen1_TakeSides_TownHall_02_ElderlyWoman_Narrative_03'
+  # ../.source/ATimeofWar_Eng_v8.cs:2392
+  - type: 'break'
+    style: 'paragraph'
+  # ../.source/ATimeofWar_Eng_v8.cs:2394
+  - type: 'conditional'
+    if: 'generationTwoPath == 2'
+    then:
+    # ../.source/ATimeofWar_Eng_v8.cs:2396
+    - type: 'conditional'
+      if: 'quarteringEnforced == "yes"'
+      then:
+      # ../.source/ATimeofWar_Eng_v8.cs:2398
+      - type: 'text'
+        # ../en-US.restext:366 | "She continued, \"And if t..."
+        value: 'restext://Gen1_TakeSides_TownHall_02_ElderlyWoman_Narrative_04'
+      # ../.source/ATimeofWar_Eng_v8.cs:2405
+      - type: 'break'
+        style: 'paragraph'
+  # ../.source/ATimeofWar_Eng_v8.cs:2410
+  - type: 'link'
+    # ../en-US.restext:33 | "When you have finished re..."
+    label: 'restext://Click_FinishedReadingContinue'
+    target: '${Gen1_TakeSides_TownHall_02_ElderlyWoman_next}'
+    snapshot: true
+    onclick:
+    # ../.source/ATimeofWar_Eng_v8.cs:2424
+    - type: 'conditional'
+      if: 'Gen1_TakeSides_TownHall_02_ElderlyWoman_next == "" || Gen1_TakeSides_TownHall_02_ElderlyWoman_next == 0'
+      then:
+      # ../.source/ATimeofWar_Eng_v8.cs:2426
+      - type: 'assign'
+        var: 'Gen1_TakeSides_TownHall_02_ElderlyWoman_next'
+        expr: '["Gen1_TakeSides_TownHall_04_IngredientReward", "Gen1_TakeSides_TownHall_04_KnowledgeReward", "Gen1_TakeSides_TownHall_04_PublicSpeakingReward"].shuffled("Gen1_TakeSides_TownHall_02_ElderlyWoman_Next")[0]'
+# ../.source/ATimeofWar_Eng_v8.cs:2364
+- type: 'switch'
+  on: 'winningFaction'
+  cases:
+  # ../en-US.restext:266 | "Separatists"
+  - match: 'restext://Faction_Separatists'
+    nodes:
+    # ../.source/ATimeofWar_Eng_v8.cs:2366
+    - type: 'assign'
+      var: 'monarchistBonusSide'
+      expr: '"lose"'
+  # ../en-US.restext:278 | "Unified Monarchists"
+  - match: 'restext://Faction_UnifiedMonarchists'
+    nodes:
+    # ../.source/ATimeofWar_Eng_v8.cs:2370
+    - type: 'assign'
+      var: 'monarchistBonusSide'
+      expr: '"win"'

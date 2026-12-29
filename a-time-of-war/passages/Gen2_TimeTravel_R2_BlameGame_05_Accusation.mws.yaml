@@ -1,0 +1,352 @@
+﻿# ../.source/ATimeofWar_Eng_v8.cs:8397
+---
+format: 'mws/0.6'
+passage_id: 'Gen2_TimeTravel_R2_BlameGame_05_Accusation'
+# ../en-US.restext:694 | "Passing the Blame"
+title: 'restext://Gen2_TimeTravel_R2_BlameGame_05_Accusation_Title'
+layout: 'narration'
+nodes:
+# ../.source/ATimeofWar_Eng_v8.cs:8406
+- type: 'text'
+  # ../en-US.restext:96 | "**Reminder: Do not allow ..."
+  value: 'restext://Directive_ReminderDoNotAllowOthersSeeScreen'
+# ../.source/ATimeofWar_Eng_v8.cs:8408
+- type: 'break'
+  style: 'paragraph'
+# ../.source/ATimeofWar_Eng_v8.cs:8410
+- type: 'text'
+  # ../en-US.restext:695 | "The soldiers took a momen..."
+  value: 'restext://Gen2_TimeTravel_R2_BlameGame_05_Accusation_Narrative_01'
+# ../.source/ATimeofWar_Eng_v8.cs:8416
+- type: 'break'
+  style: 'paragraph'
+# ../.source/ATimeofWar_Eng_v8.cs:8418
+- type: 'text'
+  # ../en-US.restext:696 | "I was struck by a **sudde..."
+  value: 'restext://Gen2_TimeTravel_R2_BlameGame_05_Accusation_Narrative_02'
+# ../.source/ATimeofWar_Eng_v8.cs:8423
+- type: 'break'
+  style: 'paragraph'
+# ../.source/ATimeofWar_Eng_v8.cs:8425
+- type: 'text'
+  # ../en-US.restext:697 | "If my cousins and I could..."
+  value: 'restext://Gen2_TimeTravel_R2_BlameGame_05_Accusation_Narrative_03'
+# ../.source/ATimeofWar_Eng_v8.cs:8428
+- type: 'break'
+  style: 'paragraph'
+# ../.source/ATimeofWar_Eng_v8.cs:8430
+- type: 'text'
+  # ../en-US.restext:698 | "I knew that whoever was c..."
+  value: 'restext://Gen2_TimeTravel_R2_BlameGame_05_Accusation_Narrative_04'
+# ../.source/ATimeofWar_Eng_v8.cs:8440
+- type: 'break'
+  style: 'paragraph'
+# ../.source/ATimeofWar_Eng_v8.cs:8442
+- type: 'text'
+  # ../en-US.restext:699 | "I decided:"
+  value: 'restext://Gen2_TimeTravel_R2_BlameGame_05_Accusation_Prompt'
+# ../.source/ATimeofWar_Eng_v8.cs:8443
+- type: 'break'
+  style: 'paragraph'
+# ../.source/ATimeofWar_Eng_v8.cs:8445
+- type: 'switch'
+  on: 'blameVoteTurn'
+  cases:
+  - match: 1
+    nodes:
+    # ../.source/ATimeofWar_Eng_v8.cs:8448
+    - type: 'link'
+      # ../en-US.restext:700 | "To stay silent."
+      label: 'restext://Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_StaySilent'
+      target: 'Gen2_TimeTravel_R2_BlameGame_03_Interrogation_B' # ./Gen2_TimeTravel_R2_BlameGame_03_Interrogation_B.mws.yaml
+      snapshot: true
+      onclick:
+      # ../.source/ATimeofWar_Eng_v8.cs:8572
+      - type: 'assign'
+        var: 'remainedSilentA'
+        expr: '1'
+    # ../.source/ATimeofWar_Eng_v8.cs:8449
+    - type: 'break'
+    # ../.source/ATimeofWar_Eng_v8.cs:8451
+    - type: 'link'
+      # ../en-US.restext:701 | "To blame {playerNameB}."
+      label: 'restext://Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame_B'
+      target: 'Gen2_TimeTravel_R2_BlameGame_03_Interrogation_B' # ./Gen2_TimeTravel_R2_BlameGame_03_Interrogation_B.mws.yaml
+      snapshot: true
+      onclick:
+      # ../.source/ATimeofWar_Eng_v8.cs:8579
+      - type: 'assign'
+        var: 'blameVoteCountB'
+        expr: 'blameVoteCountB + 1'
+    # ../.source/ATimeofWar_Eng_v8.cs:8452
+    - type: 'conditional'
+      if: 'playerCount >= 3'
+      then:
+      # ../.source/ATimeofWar_Eng_v8.cs:8454
+      - type: 'break'
+      # ../.source/ATimeofWar_Eng_v8.cs:8456
+      - type: 'link'
+        # ../en-US.restext:702 | "To blame {playerNameC}."
+        label: 'restext://Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame_C'
+        target: 'Gen2_TimeTravel_R2_BlameGame_03_Interrogation_B' # ./Gen2_TimeTravel_R2_BlameGame_03_Interrogation_B.mws.yaml
+        snapshot: true
+        onclick:
+        # ../.source/ATimeofWar_Eng_v8.cs:8586
+        - type: 'assign'
+          var: 'blameVoteCountC'
+          expr: 'blameVoteCountC + 1'
+    # ../.source/ATimeofWar_Eng_v8.cs:8458
+    - type: 'conditional'
+      if: 'playerCount >= 4'
+      then:
+      # ../.source/ATimeofWar_Eng_v8.cs:8460
+      - type: 'break'
+      # ../.source/ATimeofWar_Eng_v8.cs:8462
+      - type: 'link'
+        # ../en-US.restext:703 | "To blame {playerNameD}."
+        label: 'restext://Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame_D'
+        target: 'Gen2_TimeTravel_R2_BlameGame_03_Interrogation_B' # ./Gen2_TimeTravel_R2_BlameGame_03_Interrogation_B.mws.yaml
+        snapshot: true
+        onclick:
+        # ../.source/ATimeofWar_Eng_v8.cs:8593
+        - type: 'assign'
+          var: 'blameVoteCountD'
+          expr: 'blameVoteCountD + 1'
+  - match: 2
+    nodes:
+    # ../.source/ATimeofWar_Eng_v8.cs:8474
+    - type: 'link'
+      # ../en-US.restext:700 | "To stay silent."
+      label: 'restext://Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_StaySilent'
+      snapshot: true
+      onclick:
+      # ../.source/ATimeofWar_Eng_v8.cs:8607
+      - type: 'assign'
+        var: 'remainedSilentB'
+        expr: '1'
+      # ../.source/ATimeofWar_Eng_v8.cs:8608
+      - type: 'conditional'
+        if: 'playerCount == 2'
+        then:
+        # ../.source/ATimeofWar_Eng_v8.cs:8610
+        - type: 'goto'
+          target: 'Gen2_TimeTravel_R2_BlameGame_06_Reveal' # ./Gen2_TimeTravel_R2_BlameGame_06_Reveal.mws.yaml
+        else:
+        # ../.source/ATimeofWar_Eng_v8.cs:8614
+        - type: 'goto'
+          target: 'Gen2_TimeTravel_R2_BlameGame_03_Interrogation_C' # ./Gen2_TimeTravel_R2_BlameGame_03_Interrogation_C.mws.yaml
+    # ../.source/ATimeofWar_Eng_v8.cs:8475
+    - type: 'break'
+    # ../.source/ATimeofWar_Eng_v8.cs:8477
+    - type: 'link'
+      # ../en-US.restext:704 | "To blame {playerNameA}."
+      label: 'restext://Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame_A'
+      snapshot: true
+      onclick:
+      # ../.source/ATimeofWar_Eng_v8.cs:8621
+      - type: 'assign'
+        var: 'blameVoteCountA'
+        expr: 'blameVoteCountA + 1'
+      # ../.source/ATimeofWar_Eng_v8.cs:8622
+      - type: 'conditional'
+        if: 'playerCount == 2'
+        then:
+        # ../.source/ATimeofWar_Eng_v8.cs:8624
+        - type: 'goto'
+          target: 'Gen2_TimeTravel_R2_BlameGame_06_Reveal' # ./Gen2_TimeTravel_R2_BlameGame_06_Reveal.mws.yaml
+        else:
+        # ../.source/ATimeofWar_Eng_v8.cs:8628
+        - type: 'goto'
+          target: 'Gen2_TimeTravel_R2_BlameGame_03_Interrogation_C' # ./Gen2_TimeTravel_R2_BlameGame_03_Interrogation_C.mws.yaml
+    # ../.source/ATimeofWar_Eng_v8.cs:8478
+    - type: 'conditional'
+      if: 'playerCount >= 3'
+      then:
+      # ../.source/ATimeofWar_Eng_v8.cs:8480
+      - type: 'break'
+      # ../.source/ATimeofWar_Eng_v8.cs:8482
+      - type: 'link'
+        # ../en-US.restext:702 | "To blame {playerNameC}."
+        label: 'restext://Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame_C'
+        target: 'Gen2_TimeTravel_R2_BlameGame_03_Interrogation_C' # ./Gen2_TimeTravel_R2_BlameGame_03_Interrogation_C.mws.yaml
+        snapshot: true
+        onclick:
+        # ../.source/ATimeofWar_Eng_v8.cs:8635
+        - type: 'assign'
+          var: 'blameVoteCountC'
+          expr: 'blameVoteCountC + 1'
+    # ../.source/ATimeofWar_Eng_v8.cs:8484
+    - type: 'conditional'
+      if: 'playerCount >= 4'
+      then:
+      # ../.source/ATimeofWar_Eng_v8.cs:8486
+      - type: 'break'
+      # ../.source/ATimeofWar_Eng_v8.cs:8488
+      - type: 'link'
+        # ../en-US.restext:703 | "To blame {playerNameD}."
+        label: 'restext://Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame_D'
+        target: 'Gen2_TimeTravel_R2_BlameGame_03_Interrogation_C' # ./Gen2_TimeTravel_R2_BlameGame_03_Interrogation_C.mws.yaml
+        snapshot: true
+        onclick:
+        # ../.source/ATimeofWar_Eng_v8.cs:8642
+        - type: 'assign'
+          var: 'blameVoteCountD'
+          expr: 'blameVoteCountD + 1'
+  - match: 3
+    nodes:
+    # ../.source/ATimeofWar_Eng_v8.cs:8500
+    - type: 'link'
+      # ../en-US.restext:700 | "To stay silent."
+      label: 'restext://Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_StaySilent'
+      snapshot: true
+      onclick:
+      # ../.source/ATimeofWar_Eng_v8.cs:8656
+      - type: 'assign'
+        var: 'remainedSilentC'
+        expr: '1'
+      # ../.source/ATimeofWar_Eng_v8.cs:8657
+      - type: 'conditional'
+        if: 'playerCount == 3'
+        then:
+        # ../.source/ATimeofWar_Eng_v8.cs:8659
+        - type: 'goto'
+          target: 'Gen2_TimeTravel_R2_BlameGame_06_Reveal' # ./Gen2_TimeTravel_R2_BlameGame_06_Reveal.mws.yaml
+        else:
+        # ../.source/ATimeofWar_Eng_v8.cs:8663
+        - type: 'goto'
+          target: 'Gen2_TimeTravel_R2_BlameGame_03_Interrogation_D' # ./Gen2_TimeTravel_R2_BlameGame_03_Interrogation_D.mws.yaml
+    # ../.source/ATimeofWar_Eng_v8.cs:8501
+    - type: 'break'
+    # ../.source/ATimeofWar_Eng_v8.cs:8503
+    - type: 'link'
+      # ../en-US.restext:704 | "To blame {playerNameA}."
+      label: 'restext://Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame_A'
+      snapshot: true
+      onclick:
+      # ../.source/ATimeofWar_Eng_v8.cs:8670
+      - type: 'assign'
+        var: 'blameVoteCountA'
+        expr: 'blameVoteCountA + 1'
+      # ../.source/ATimeofWar_Eng_v8.cs:8671
+      - type: 'conditional'
+        if: 'playerCount == 3'
+        then:
+        # ../.source/ATimeofWar_Eng_v8.cs:8673
+        - type: 'goto'
+          target: 'Gen2_TimeTravel_R2_BlameGame_06_Reveal' # ./Gen2_TimeTravel_R2_BlameGame_06_Reveal.mws.yaml
+        else:
+        # ../.source/ATimeofWar_Eng_v8.cs:8677
+        - type: 'goto'
+          target: 'Gen2_TimeTravel_R2_BlameGame_03_Interrogation_D' # ./Gen2_TimeTravel_R2_BlameGame_03_Interrogation_D.mws.yaml
+    # ../.source/ATimeofWar_Eng_v8.cs:8504
+    - type: 'conditional'
+      if: 'playerCount >= 3'
+      then:
+      # ../.source/ATimeofWar_Eng_v8.cs:8506
+      - type: 'break'
+      # ../.source/ATimeofWar_Eng_v8.cs:8508
+      - type: 'link'
+        # ../en-US.restext:701 | "To blame {playerNameB}."
+        label: 'restext://Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame_B'
+        snapshot: true
+        onclick:
+        # ../.source/ATimeofWar_Eng_v8.cs:8684
+        - type: 'assign'
+          var: 'blameVoteCountB'
+          expr: 'blameVoteCountB + 1'
+        # ../.source/ATimeofWar_Eng_v8.cs:8685
+        - type: 'conditional'
+          if: 'playerCount == 3'
+          then:
+          # ../.source/ATimeofWar_Eng_v8.cs:8687
+          - type: 'goto'
+            target: 'Gen2_TimeTravel_R2_BlameGame_06_Reveal' # ./Gen2_TimeTravel_R2_BlameGame_06_Reveal.mws.yaml
+          else:
+          # ../.source/ATimeofWar_Eng_v8.cs:8691
+          - type: 'goto'
+            target: 'Gen2_TimeTravel_R2_BlameGame_03_Interrogation_D' # ./Gen2_TimeTravel_R2_BlameGame_03_Interrogation_D.mws.yaml
+    # ../.source/ATimeofWar_Eng_v8.cs:8510
+    - type: 'conditional'
+      if: 'playerCount >= 4'
+      then:
+      # ../.source/ATimeofWar_Eng_v8.cs:8512
+      - type: 'break'
+      # ../.source/ATimeofWar_Eng_v8.cs:8514
+      - type: 'link'
+        # ../en-US.restext:703 | "To blame {playerNameD}."
+        label: 'restext://Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame_D'
+        target: 'Gen2_TimeTravel_R2_BlameGame_03_Interrogation_D' # ./Gen2_TimeTravel_R2_BlameGame_03_Interrogation_D.mws.yaml
+        snapshot: true
+        onclick:
+        # ../.source/ATimeofWar_Eng_v8.cs:8698
+        - type: 'assign'
+          var: 'blameVoteCountD'
+          expr: 'blameVoteCountD + 1'
+  - match: 4
+    nodes:
+    # ../.source/ATimeofWar_Eng_v8.cs:8526
+    - type: 'link'
+      # ../en-US.restext:700 | "To stay silent."
+      label: 'restext://Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_StaySilent'
+      snapshot: true
+      onclick:
+      # ../.source/ATimeofWar_Eng_v8.cs:8712
+      - type: 'assign'
+        var: 'remainedSilentD'
+        expr: '1'
+      # ../.source/ATimeofWar_Eng_v8.cs:8715
+      - type: 'goto'
+        target: 'Gen2_TimeTravel_R2_BlameGame_06_Reveal' # ./Gen2_TimeTravel_R2_BlameGame_06_Reveal.mws.yaml
+    # ../.source/ATimeofWar_Eng_v8.cs:8527
+    - type: 'break'
+    # ../.source/ATimeofWar_Eng_v8.cs:8529
+    - type: 'link'
+      # ../en-US.restext:704 | "To blame {playerNameA}."
+      label: 'restext://Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame_A'
+      snapshot: true
+      onclick:
+      # ../.source/ATimeofWar_Eng_v8.cs:8726
+      - type: 'assign'
+        var: 'blameVoteCountA'
+        expr: 'blameVoteCountA + 1'
+      # ../.source/ATimeofWar_Eng_v8.cs:8729
+      - type: 'goto'
+        target: 'Gen2_TimeTravel_R2_BlameGame_06_Reveal' # ./Gen2_TimeTravel_R2_BlameGame_06_Reveal.mws.yaml
+    # ../.source/ATimeofWar_Eng_v8.cs:8530
+    - type: 'conditional'
+      if: 'playerCount >= 3'
+      then:
+      # ../.source/ATimeofWar_Eng_v8.cs:8532
+      - type: 'break'
+      # ../.source/ATimeofWar_Eng_v8.cs:8534
+      - type: 'link'
+        # ../en-US.restext:701 | "To blame {playerNameB}."
+        label: 'restext://Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame_B'
+        snapshot: true
+        onclick:
+        # ../.source/ATimeofWar_Eng_v8.cs:8740
+        - type: 'assign'
+          var: 'blameVoteCountB'
+          expr: 'blameVoteCountB + 1'
+        # ../.source/ATimeofWar_Eng_v8.cs:8743
+        - type: 'goto'
+          target: 'Gen2_TimeTravel_R2_BlameGame_06_Reveal' # ./Gen2_TimeTravel_R2_BlameGame_06_Reveal.mws.yaml
+    # ../.source/ATimeofWar_Eng_v8.cs:8536
+    - type: 'conditional'
+      if: 'playerCount >= 4'
+      then:
+      # ../.source/ATimeofWar_Eng_v8.cs:8538
+      - type: 'break'
+      # ../.source/ATimeofWar_Eng_v8.cs:8540
+      - type: 'link'
+        # ../en-US.restext:702 | "To blame {playerNameC}."
+        label: 'restext://Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame_C'
+        snapshot: true
+        onclick:
+        # ../.source/ATimeofWar_Eng_v8.cs:8754
+        - type: 'assign'
+          var: 'blameVoteCountC'
+          expr: 'blameVoteCountC + 1'
+        # ../.source/ATimeofWar_Eng_v8.cs:8757
+        - type: 'goto'
+          target: 'Gen2_TimeTravel_R2_BlameGame_06_Reveal' # ./Gen2_TimeTravel_R2_BlameGame_06_Reveal.mws.yaml

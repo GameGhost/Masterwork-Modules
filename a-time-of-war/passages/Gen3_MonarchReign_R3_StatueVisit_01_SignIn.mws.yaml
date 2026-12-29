@@ -1,0 +1,122 @@
+﻿# ../.source/ATimeofWar_Eng_v8.cs:18069
+---
+format: 'mws/0.6'
+passage_id: 'Gen3_MonarchReign_R3_StatueVisit_01_SignIn'
+# ../en-US.restext:1205 | "Memorial Observance"
+title: 'restext://Gen3_MonarchReign_R3_StatueVisit_01_SignIn_Title'
+layout: 'narration'
+nodes:
+# ../.source/ATimeofWar_Eng_v8.cs:18076
+- type: 'text'
+  # ../en-US.restext:1206 | "It was both a marvelous t..."
+  value: 'restext://Gen3_MonarchReign_R3_StatueVisit_01_SignIn_Narrative'
+# ../.source/ATimeofWar_Eng_v8.cs:18077
+- type: 'break'
+  style: 'paragraph'
+# ../.source/ATimeofWar_Eng_v8.cs:18081
+- type: 'text'
+  # ../en-US.restext:1207 | "**Which player visited th..."
+  value: 'restext://Gen3_MonarchReign_R3_StatueVisit_01_SignIn_Prompt'
+# ../.source/ATimeofWar_Eng_v8.cs:18083
+- type: 'break'
+  style: 'paragraph'
+# ../.source/ATimeofWar_Eng_v8.cs:18086
+- type: 'link'
+  label: '{playerNameA}'
+  snapshot: true
+  onclick:
+  # ../.source/ATimeofWar_Eng_v8.cs:18119
+  - type: 'assign'
+    var: 'statueVisitorName'
+    expr: 'playerNameA'
+  # ../.source/ATimeofWar_Eng_v8.cs:18120
+  - type: 'conditional'
+    if: 'statueVisitorName == statuePlayerName'
+    then:
+    # ../.source/ATimeofWar_Eng_v8.cs:18122
+    - type: 'goto'
+      target: 'Gen3_MonarchReign_R3_StatueVisit_02_OwnStatue' # ./Gen3_MonarchReign_R3_StatueVisit_02_OwnStatue.mws.yaml
+    else:
+    # ../.source/ATimeofWar_Eng_v8.cs:18126
+    - type: 'goto'
+      target: 'Gen3_MonarchReign_R3_StatueVisit_02_RivalStatue' # ./Gen3_MonarchReign_R3_StatueVisit_02_RivalStatue.mws.yaml
+# ../.source/ATimeofWar_Eng_v8.cs:18087
+- type: 'break'
+  style: 'paragraph'
+# ../.source/ATimeofWar_Eng_v8.cs:18090
+- type: 'link'
+  label: '{playerNameB}'
+  snapshot: true
+  onclick:
+  # ../.source/ATimeofWar_Eng_v8.cs:18133
+  - type: 'assign'
+    var: 'statueVisitorName'
+    expr: 'playerNameB'
+  # ../.source/ATimeofWar_Eng_v8.cs:18134
+  - type: 'conditional'
+    if: 'statueVisitorName == statuePlayerName'
+    then:
+    # ../.source/ATimeofWar_Eng_v8.cs:18136
+    - type: 'goto'
+      target: 'Gen3_MonarchReign_R3_StatueVisit_02_OwnStatue' # ./Gen3_MonarchReign_R3_StatueVisit_02_OwnStatue.mws.yaml
+    else:
+    # ../.source/ATimeofWar_Eng_v8.cs:18140
+    - type: 'goto'
+      target: 'Gen3_MonarchReign_R3_StatueVisit_02_RivalStatue' # ./Gen3_MonarchReign_R3_StatueVisit_02_RivalStatue.mws.yaml
+# ../.source/ATimeofWar_Eng_v8.cs:18091
+- type: 'break'
+  style: 'paragraph'
+# ../.source/ATimeofWar_Eng_v8.cs:18093
+- type: 'conditional'
+  if: 'playerCount > 2'
+  then:
+  # ../.source/ATimeofWar_Eng_v8.cs:18096
+  - type: 'link'
+    label: '{playerNameC}'
+    snapshot: true
+    onclick:
+    # ../.source/ATimeofWar_Eng_v8.cs:18147
+    - type: 'assign'
+      var: 'statueVisitorName'
+      expr: 'playerNameC'
+    # ../.source/ATimeofWar_Eng_v8.cs:18148
+    - type: 'conditional'
+      if: 'statueVisitorName == statuePlayerName'
+      then:
+      # ../.source/ATimeofWar_Eng_v8.cs:18150
+      - type: 'goto'
+        target: 'Gen3_MonarchReign_R3_StatueVisit_02_OwnStatue' # ./Gen3_MonarchReign_R3_StatueVisit_02_OwnStatue.mws.yaml
+      else:
+      # ../.source/ATimeofWar_Eng_v8.cs:18154
+      - type: 'goto'
+        target: 'Gen3_MonarchReign_R3_StatueVisit_02_RivalStatue' # ./Gen3_MonarchReign_R3_StatueVisit_02_RivalStatue.mws.yaml
+  # ../.source/ATimeofWar_Eng_v8.cs:18097
+  - type: 'break'
+    style: 'paragraph'
+# ../.source/ATimeofWar_Eng_v8.cs:18100
+- type: 'conditional'
+  if: 'playerCount > 3'
+  then:
+  # ../.source/ATimeofWar_Eng_v8.cs:18103
+  - type: 'link'
+    label: '{playerNameD}'
+    snapshot: true
+    onclick:
+    # ../.source/ATimeofWar_Eng_v8.cs:18161
+    - type: 'assign'
+      var: 'statueVisitorName'
+      expr: 'playerNameD'
+    # ../.source/ATimeofWar_Eng_v8.cs:18162
+    - type: 'conditional'
+      if: 'statueVisitorName == statuePlayerName'
+      then:
+      # ../.source/ATimeofWar_Eng_v8.cs:18164
+      - type: 'goto'
+        target: 'Gen3_MonarchReign_R3_StatueVisit_02_OwnStatue' # ./Gen3_MonarchReign_R3_StatueVisit_02_OwnStatue.mws.yaml
+      else:
+      # ../.source/ATimeofWar_Eng_v8.cs:18168
+      - type: 'goto'
+        target: 'Gen3_MonarchReign_R3_StatueVisit_02_RivalStatue' # ./Gen3_MonarchReign_R3_StatueVisit_02_RivalStatue.mws.yaml
+  # ../.source/ATimeofWar_Eng_v8.cs:18104
+  - type: 'break'
+    style: 'paragraph'

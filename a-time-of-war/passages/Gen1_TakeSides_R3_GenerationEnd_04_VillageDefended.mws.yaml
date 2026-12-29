@@ -1,0 +1,69 @@
+﻿# ../.source/ATimeofWar_Eng_v8.cs:2656
+---
+format: 'mws/0.6'
+passage_id: 'Gen1_TakeSides_R3_GenerationEnd_04_VillageDefended'
+# ../en-US.restext:386 | "A Town Fully Defended"
+title: 'restext://Gen1_TakeSides_R3_GenerationEnd_04_VillageDefended_Title'
+tags:
+- 'END'
+layout: 'narration'
+nodes:
+# ../.source/ATimeofWar_Eng_v8.cs:2676
+- type: 'popup'
+  layout: 'end_of_generation'
+  # ../en-US.restext:283 | "Confirm"
+  okay: 'restext://UIButton_Confirm'
+  content:
+  - type: 'text'
+    # ../en-US.restext:387 | "Remove all player pieces ..."
+    value: 'restext://Gen1_TakeSides_R3_GenerationEnd_04_VillageDefended_Directive'
+  - type: 'let'
+    var: 'generation'
+    expr: '3'
+# ../.source/ATimeofWar_Eng_v8.cs:2678
+- type: 'text'
+  # ../en-US.restext:388 | "The {winningFaction} have..."
+  value: 'restext://Gen1_TakeSides_R3_GenerationEnd_04_VillageDefended_Narrative_01'
+# ../.source/ATimeofWar_Eng_v8.cs:2683
+- type: 'conditional'
+  conditions:
+  - if: 'barracksBuilt == "no"'
+    then:
+    # ../.source/ATimeofWar_Eng_v8.cs:2685
+    - type: 'text'
+      # ../en-US.restext:389 | "Against my wishes, the Ba..."
+      value: 'restext://Gen1_TakeSides_R3_GenerationEnd_04_VillageDefended_Narrative_02'
+  - if: 'barracksBuilt == "yes"'
+    then:
+    # ../.source/ATimeofWar_Eng_v8.cs:2693
+    - type: 'text'
+      # ../en-US.restext:390 | "True to our instructions,..."
+      value: 'restext://Gen1_TakeSides_R3_GenerationEnd_04_VillageDefended_Narrative_03'
+# ../.source/ATimeofWar_Eng_v8.cs:2705
+- type: 'break'
+  style: 'paragraph'
+# ../.source/ATimeofWar_Eng_v8.cs:2707
+- type: 'text'
+  # ../en-US.restext:391 | "It is fitting that I came..."
+  value: 'restext://Gen1_TakeSides_R3_GenerationEnd_04_VillageDefended_Narrative_04'
+# ../.source/ATimeofWar_Eng_v8.cs:2708
+- type: 'break'
+  style: 'paragraph'
+# ../.source/ATimeofWar_Eng_v8.cs:2710
+- type: 'conditional'
+  # ../en-US.restext:266 | "Separatists"
+  if: 'winningFaction == "restext://Faction_Separatists"'
+  then:
+  # ../.source/ATimeofWar_Eng_v8.cs:2712
+  - type: 'link'
+    # ../en-US.restext:28 | "Click to continue..."
+    label: 'restext://Click_ToContinue'
+    target: 'Gen2_Martial_R1_Intro_01_Separatists' # ./Gen2_Martial_R1_Intro_01_Separatists.mws.yaml
+    snapshot: true
+  else:
+  # ../.source/ATimeofWar_Eng_v8.cs:2716
+  - type: 'link'
+    # ../en-US.restext:28 | "Click to continue..."
+    label: 'restext://Click_ToContinue'
+    target: 'Gen2_Martial_R1_Intro_01_Monarchists' # ./Gen2_Martial_R1_Intro_01_Monarchists.mws.yaml
+    snapshot: true

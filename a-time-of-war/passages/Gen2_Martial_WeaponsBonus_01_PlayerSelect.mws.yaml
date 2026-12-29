@@ -1,0 +1,84 @@
+﻿# ../.source/ATimeofWar_Eng_v8.cs:14433
+---
+format: 'mws/0.6'
+passage_id: 'Gen2_Martial_WeaponsBonus_01_PlayerSelect'
+# ../en-US.restext:984 | "Amassment of Weaponry"
+title: 'restext://Gen2_Martial_WeaponsBonus_01_PlayerSelect_Title'
+layout: 'narration'
+nodes:
+# ../.source/ATimeofWar_Eng_v8.cs:14440
+- type: 'text'
+  # ../en-US.restext:985 | "With the glorious schemat..."
+  value: 'restext://Gen2_Martial_WeaponsBonus_01_PlayerSelect_Narrative'
+# ../.source/ATimeofWar_Eng_v8.cs:14441
+- type: 'break'
+  style: 'paragraph'
+# ../.source/ATimeofWar_Eng_v8.cs:14444
+- type: 'text'
+  # ../en-US.restext:986 | "Choose the name of the pl..."
+  value: 'restext://Gen2_Martial_WeaponsBonus_01_PlayerSelect_Prompt'
+# ../.source/ATimeofWar_Eng_v8.cs:14451
+- type: 'break'
+  style: 'paragraph'
+# ../.source/ATimeofWar_Eng_v8.cs:14454
+- type: 'link'
+  label: '{playerNameA}'
+  target: 'Gen2_Martial_WeaponsBonus_02_Reward' # ./Gen2_Martial_WeaponsBonus_02_Reward.mws.yaml
+  snapshot: true
+  onclick:
+  # ../.source/ATimeofWar_Eng_v8.cs:14487
+  - type: 'assign'
+    var: 'armedPlayerName'
+    expr: 'playerNameA'
+# ../.source/ATimeofWar_Eng_v8.cs:14455
+- type: 'break'
+  style: 'paragraph'
+# ../.source/ATimeofWar_Eng_v8.cs:14458
+- type: 'link'
+  label: '{playerNameB}'
+  target: 'Gen2_Martial_WeaponsBonus_02_Reward' # ./Gen2_Martial_WeaponsBonus_02_Reward.mws.yaml
+  snapshot: true
+  onclick:
+  # ../.source/ATimeofWar_Eng_v8.cs:14494
+  - type: 'assign'
+    var: 'armedPlayerName'
+    expr: 'playerNameB'
+# ../.source/ATimeofWar_Eng_v8.cs:14459
+- type: 'break'
+  style: 'paragraph'
+# ../.source/ATimeofWar_Eng_v8.cs:14461
+- type: 'conditional'
+  if: 'playerCount > 2'
+  then:
+  # ../.source/ATimeofWar_Eng_v8.cs:14464
+  - type: 'link'
+    label: '{playerNameC}'
+    target: 'Gen2_Martial_WeaponsBonus_02_Reward' # ./Gen2_Martial_WeaponsBonus_02_Reward.mws.yaml
+    snapshot: true
+    onclick:
+    # ../.source/ATimeofWar_Eng_v8.cs:14501
+    - type: 'assign'
+      var: 'armedPlayerName'
+      expr: 'playerNameC'
+  # ../.source/ATimeofWar_Eng_v8.cs:14465
+  - type: 'break'
+# ../.source/ATimeofWar_Eng_v8.cs:14468
+- type: 'break'
+# ../.source/ATimeofWar_Eng_v8.cs:14469
+- type: 'conditional'
+  if: 'playerCount > 3'
+  then:
+  # ../.source/ATimeofWar_Eng_v8.cs:14472
+  - type: 'link'
+    label: '{playerNameD}'
+    target: 'Gen2_Martial_WeaponsBonus_02_Reward' # ./Gen2_Martial_WeaponsBonus_02_Reward.mws.yaml
+    snapshot: true
+    onclick:
+    # ../.source/ATimeofWar_Eng_v8.cs:14508
+    - type: 'assign'
+      var: 'armedPlayerName'
+      expr: 'playerNameD'
+  # ../.source/ATimeofWar_Eng_v8.cs:14473
+  - type: 'break'
+# ../.source/ATimeofWar_Eng_v8.cs:14475
+- type: 'break'

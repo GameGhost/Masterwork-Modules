@@ -1,0 +1,51 @@
+﻿# ../.source/ATimeofWar_Eng_v8.cs:5190
+---
+format: 'mws/0.6'
+passage_id: 'Gen2_Martial_R2_Quartering_02_Enforced'
+# ../en-US.restext:532 | "Quartering Enforced"
+title: 'restext://Gen2_Martial_R2_Quartering_02_Enforced_Title'
+layout: 'narration'
+nodes:
+# ../.source/ATimeofWar_Eng_v8.cs:5197
+- type: 'text'
+  # ../en-US.restext:533 | "The military accepts our ..."
+  value: 'restext://Gen2_Martial_R2_Quartering_02_Enforced_Narrative'
+# ../.source/ATimeofWar_Eng_v8.cs:5199
+- type: 'break'
+  style: 'paragraph'
+# ../.source/ATimeofWar_Eng_v8.cs:5203
+- type: 'popup'
+  layout: 'setup'
+  # ../en-US.restext:28 | "Click to continue..."
+  label: 'restext://Click_ToContinue'
+  # ../en-US.restext:266 | "Separatists"
+  target: '${winningFaction == "restext://Faction_Separatists" ? "Gen2_Martial_R2_MilitaryBribe_01_Proposal" : "Gen2_Martial_R2_BarracksService"}' # ./Gen2_Martial_R2_MilitaryBribe_01_Proposal.mws.yaml, ./Gen2_Martial_R2_BarracksService.mws.yaml
+  # ../en-US.restext:282 | "Close"
+  okay: 'restext://UIButton_Close'
+  snapshot: true
+  header:
+  # ../.source/ATimeofWar_Eng_v8.cs:5229
+  - type: 'image'
+    asset: 'image://setup/S3_EstateUpgradeBack'
+    style: 'setup-image'
+  content:
+  # ../.source/ATimeofWar_Eng_v8.cs:5235
+  - type: 'let'
+    var: '_rnd_enforcedQuarteringVP'
+    expr: 'rand_between(1, 3, "Gen2_Martial_R2_Quartering_02_Enforced_EnforcedQuarteringVP")'
+  # ../.source/ATimeofWar_Eng_v8.cs:5230
+  - type: 'break'
+    style: 'paragraph'
+  # ../.source/ATimeofWar_Eng_v8.cs:5234
+  - type: 'text'
+    # ../en-US.restext:534 | "**Award {_rnd_enforcedQua..."
+    value: 'restext://Gen2_Martial_R2_Quartering_02_Enforced_Directive_01'
+    lets:
+    - '_rnd_enforcedQuarteringVP'
+  # ../.source/ATimeofWar_Eng_v8.cs:5238
+  - type: 'break'
+    style: 'paragraph'
+  # ../.source/ATimeofWar_Eng_v8.cs:5240
+  - type: 'text'
+    # ../en-US.restext:535 | "All other players **MUST*..."
+    value: 'restext://Gen2_Martial_R2_Quartering_02_Enforced_Directive_02'

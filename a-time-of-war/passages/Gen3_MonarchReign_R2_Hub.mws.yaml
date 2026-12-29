@@ -1,0 +1,212 @@
+﻿# ../.source/ATimeofWar_Eng_v8.cs:8984
+---
+format: 'mws/0.6'
+passage_id: 'Gen3_MonarchReign_R2_Hub'
+# ../en-US.restext:260 | "Monarchy Reigns"
+title: 'restext://Title_MonarchyReigns'
+# ../en-US.restext:258 | "Middle Years"
+subtitle: 'restext://Title_MiddleYears'
+tags:
+- 'format'
+layout: 'hub_middle'
+nodes:
+# ../.source/ATimeofWar_Eng_v8.cs:8991
+- type: 'assign'
+  var: 'round'
+  expr: '17'
+# ../.source/ATimeofWar_Eng_v8.cs:8994
+- type: 'conditional'
+  conditions:
+  - if: '!crackedDownOnDemonstrations'
+    then:
+    # ../.source/ATimeofWar_Eng_v8.cs:8998
+    - type: 'section'
+      # ../en-US.restext:147 | "**Monarchist Allegiance**"
+      title: 'restext://Heading_MonarchistAllegiance'
+      style: 'hub-card'
+      content:
+      # ../.source/ATimeofWar_Eng_v8.cs:9006
+      - type: 'text'
+        # ../en-US.restext:85 | "If a player does **NOT** ..."
+        value: 'restext://Directive_NoMonarchistFlag_OnceAction'
+  - if: 'crackedDownOnDemonstrations == "yes"'
+    then:
+    # ../.source/ATimeofWar_Eng_v8.cs:9031
+    - type: 'section'
+      # ../en-US.restext:147 | "**Monarchist Allegiance**"
+      title: 'restext://Heading_MonarchistAllegiance'
+      style: 'hub-card'
+      content:
+      # ../.source/ATimeofWar_Eng_v8.cs:9039
+      - type: 'text'
+        # ../en-US.restext:84 | "If a player does **NOT** ..."
+        value: 'restext://Directive_NoMonarchistFlag_CannotVisit'
+# ../.source/ATimeofWar_Eng_v8.cs:9052
+- type: 'break'
+  style: 'paragraph'
+# ../.source/ATimeofWar_Eng_v8.cs:9056
+- type: 'section'
+  # ../en-US.restext:163 | "{icon:storybooktoken} **R..."
+  title: 'restext://Heading_StorybookToken_RoyalDecree'
+  style: 'hub-card'
+  content:
+  # ../.source/ATimeofWar_Eng_v8.cs:9066
+  - type: 'text'
+    # ../en-US.restext:80 | "The Monarchy is likely to..."
+    value: 'restext://Directive_MonarchyListensGenerous_Fragment'
+  # ../.source/ATimeofWar_Eng_v8.cs:9074
+  - type: 'link'
+    # ../en-US.restext:45 | "click here to make a roya..."
+    label: 'restext://Click_ToMakeRoyalDecree'
+    target: 'Gen3_MonarchReign_RoyalAdvisor_01_SignIn' # ./Gen3_MonarchReign_RoyalAdvisor_01_SignIn.mws.yaml
+    snapshot: true
+# ../.source/ATimeofWar_Eng_v8.cs:9076
+- type: 'break'
+  style: 'paragraph'
+# ../.source/ATimeofWar_Eng_v8.cs:9080
+- type: 'section'
+  # ../en-US.restext:148 | "**Most Decrees**"
+  title: 'restext://Heading_MostDecrees'
+  style: 'hub-card'
+  content:
+  # ../.source/ATimeofWar_Eng_v8.cs:9089
+  - type: 'text'
+    # ../en-US.restext:93 | "The player who makes the most "
+    value: 'restext://Directive_PlayerWhoMakesTheMost_Fragment'
+  # ../.source/ATimeofWar_Eng_v8.cs:9092
+  - type: 'conditional'
+    if: 'decreeBonusKind == "good"'
+    then:
+    # ../.source/ATimeofWar_Eng_v8.cs:9094
+    - type: 'text'
+      # ../en-US.restext:9 | "**benevolent**"
+      value: 'restext://Directive_Benevolent_Fragment'
+    else:
+    # ../.source/ATimeofWar_Eng_v8.cs:9099
+    - type: 'text'
+      # ../en-US.restext:13 | "**iron fist**"
+      value: 'restext://Directive_IronFist_Fragment'
+  # ../.source/ATimeofWar_Eng_v8.cs:9102
+  - type: 'text'
+    # ../en-US.restext:219 | " decrees will gain **{dec..."
+    value: 'restext://Reward_DecreesGainDecreeBonusVP_Fragment'
+# ../.source/ATimeofWar_Eng_v8.cs:9116
+- type: 'break'
+  style: 'paragraph'
+# ../.source/ATimeofWar_Eng_v8.cs:9120
+- type: 'section'
+  # ../en-US.restext:143 | "**Like a Whispering Shadow**"
+  title: 'restext://Heading_LikeAWhisperingShadow'
+  style: 'hub-card'
+  content:
+  # ../.source/ATimeofWar_Eng_v8.cs:9128
+  - type: 'text'
+    # ../en-US.restext:218 | "At the End of the Generat..."
+    value: 'restext://Reward_ClosestToCrownToken_Gain6VP'
+# ../.source/ATimeofWar_Eng_v8.cs:9141
+- type: 'break'
+  style: 'paragraph'
+# ../.source/ATimeofWar_Eng_v8.cs:9145
+- type: 'section'
+  # ../en-US.restext:164 | "{icon:storybooktoken} **R..."
+  title: 'restext://Heading_StorybookToken_RoyalsTakeNotice'
+  style: 'hub-card'
+  content:
+  # ../.source/ATimeofWar_Eng_v8.cs:9155
+  - type: 'text'
+    # ../en-US.restext:88 | "If a player ever overlaps..."
+    value: 'restext://Directive_OverlapsExceedsCrownToken_Fragment'
+  # ../.source/ATimeofWar_Eng_v8.cs:9162
+  - type: 'conditional'
+    if: 'firstCrownConsequenceApplied == 0'
+    then:
+    # ../.source/ATimeofWar_Eng_v8.cs:9164
+    - type: 'link'
+      # ../en-US.restext:35 | "click here for the negati..."
+      label: 'restext://Click_HereForNegativeConsequence'
+      target: 'Gen3_MonarchReign_FirstCrownConsequence' # ./Gen3_MonarchReign_FirstCrownConsequence.mws.yaml
+      snapshot: true
+    else:
+    # ../.source/ATimeofWar_Eng_v8.cs:9169
+    - type: 'link'
+      # ../en-US.restext:35 | "click here for the negati..."
+      label: 'restext://Click_HereForNegativeConsequence'
+      target: 'Gen3_MonarchReign_LaterCrownConsequence' # ./Gen3_MonarchReign_LaterCrownConsequence.mws.yaml
+      snapshot: true
+# ../.source/ATimeofWar_Eng_v8.cs:9172
+- type: 'break'
+  style: 'paragraph'
+# ../.source/ATimeofWar_Eng_v8.cs:9174
+- type: 'conditional'
+  if: 'firstCrownConsequenceApplied == 1'
+  then:
+  # ../.source/ATimeofWar_Eng_v8.cs:9179
+  - type: 'section'
+    # ../en-US.restext:155 | "**Royal Eye**"
+    title: 'restext://Heading_RoyalEye'
+    style: 'hub-card'
+    content:
+    # ../.source/ATimeofWar_Eng_v8.cs:9188
+    - type: 'text'
+      # ../en-US.restext:61 | "Any player with a {icon:c..."
+      value: 'restext://Directive_CreepyMarkerOnScoreTrackLose1VP'
+  # ../.source/ATimeofWar_Eng_v8.cs:9199
+  - type: 'break'
+    style: 'paragraph'
+# ../.source/ATimeofWar_Eng_v8.cs:9202
+- type: 'switch'
+  on: 'weaponReward'
+  cases:
+  - match: 'money'
+    nodes:
+    # ../.source/ATimeofWar_Eng_v8.cs:9206
+    - type: 'section'
+      # ../en-US.restext:184 | "**Weapon Token Bonus**"
+      title: 'restext://Heading_WeaponTokenBonus'
+      style: 'hub-card'
+      content:
+      # ../.source/ATimeofWar_Eng_v8.cs:9215
+      - type: 'text'
+        # ../en-US.restext:114 | "{icon:s3_weapontoken}toke..."
+        value: 'restext://Directive_WeaponTokensSpendLikeMoney'
+  - match: 'vp'
+    nodes:
+    # ../.source/ATimeofWar_Eng_v8.cs:9222
+    - type: 'section'
+      # ../en-US.restext:184 | "**Weapon Token Bonus**"
+      title: 'restext://Heading_WeaponTokenBonus'
+      style: 'hub-card'
+      content:
+      # ../.source/ATimeofWar_Eng_v8.cs:9231
+      - type: 'text'
+        # ../en-US.restext:187 | "While our attempt to infl..."
+        value: 'restext://Narrative_AttemptInfluenceMilitaryUnsuccessful'
+# ../.source/ATimeofWar_Eng_v8.cs:9241
+- type: 'break'
+  style: 'paragraph'
+# ../.source/ATimeofWar_Eng_v8.cs:9244
+- type: 'section'
+  style: 'hub-card'
+  content:
+  # ../.source/ATimeofWar_Eng_v8.cs:9249
+  - type: 'popup'
+    layout: 'end_of_round'
+    # ../en-US.restext:31 | "Click here at the end of ..."
+    label: 'restext://Click_EndRound_NextRound'
+    target: '${advisorEventCount >= statueAdvisorEventThreshold ? "Gen3_MonarchReign_R2_CommemorativeStatue_01_Announcement" : "Gen3_MonarchReign_R3_Hub"}' # ./Gen3_MonarchReign_R2_CommemorativeStatue_01_Announcement.mws.yaml, ./Gen3_MonarchReign_R3_Hub.mws.yaml
+    # ../en-US.restext:285 | "End of Round"
+    okay: 'restext://UIButton_EndOfRound'
+    onclose:
+    - type: 'assign'
+      var: '_ProgressRound'
+      expr: '8'
+    snapshot: true
+    content:
+    - type: 'text'
+      # ../en-US.restext:228 | "The Middle Years of the T..."
+      value: 'restext://Round_GenerationIII_MiddleEnded'
+    - type: 'break'
+      style: 'paragraph'
+    - type: 'text'
+      # ../en-US.restext:230 | "Then, perform all Start o..."
+      value: 'restext://Round_StartLateYears_Rule'

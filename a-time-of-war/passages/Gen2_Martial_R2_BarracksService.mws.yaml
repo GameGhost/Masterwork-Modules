@@ -1,0 +1,184 @@
+﻿# ../.source/ATimeofWar_Eng_v8.cs:17377
+---
+format: 'mws/0.6'
+passage_id: 'Gen2_Martial_R2_BarracksService'
+# ../en-US.restext:267 | "Service Required"
+title: 'restext://Title_ServiceRequired'
+layout: 'narration'
+nodes:
+# ../.source/ATimeofWar_Eng_v8.cs:17379
+- type: 'assign'
+  var: 'barracksPenalty'
+  expr: 'rand_between(1, 5, "Gen2_Martial_R2_BarracksService_Penalty")'
+# ../.source/ATimeofWar_Eng_v8.cs:17380
+- type: 'conditional'
+  conditions:
+  # ../en-US.restext:1186 | "Laborer's Union"
+  - if: 'sabotagedBuilding1 == "restext://Building_LaborersUnion"'
+    then:
+    # ../.source/ATimeofWar_Eng_v8.cs:17382
+    - type: 'conditional'
+      # ../en-US.restext:278 | "Unified Monarchists"
+      if: 'winningFaction == "restext://Faction_UnifiedMonarchists"'
+      then:
+      # ../.source/ATimeofWar_Eng_v8.cs:17389
+      - type: 'text'
+        # ../en-US.restext:193 | "I was admittedly distress..."
+        value: 'restext://Narrative_DistressedMonarchyMilitaryService'
+      # ../.source/ATimeofWar_Eng_v8.cs:17390
+      - type: 'break'
+        style: 'paragraph'
+      # ../.source/ATimeofWar_Eng_v8.cs:17393
+      - type: 'popup'
+        layout: 'setup'
+        # ../en-US.restext:27 | "Click here to continue..."
+        label: 'restext://Click_HereToContinue'
+        target: 'Gen2_Martial_SabotageAftermath_01_Damage' # ./Gen2_Martial_SabotageAftermath_01_Damage.mws.yaml
+        # ../en-US.restext:282 | "Close"
+        okay: 'restext://UIButton_Close'
+        snapshot: true
+        header:
+        # ../.source/ATimeofWar_Eng_v8.cs:17437
+        - type: 'image'
+          asset: 'image://setup/BuildingS3Barracks'
+          style: 'setup-image'
+        content:
+        # ../.source/ATimeofWar_Eng_v8.cs:17439
+        - type: 'text'
+          # ../en-US.restext:65 | "Any player who did not pl..."
+          value: 'restext://Directive_DidNotPlaceOnBarracks_Fragment'
+        # ../.source/ATimeofWar_Eng_v8.cs:17440
+        - type: 'switch'
+          on: 'barracksPenalty'
+          cases:
+          - match: 1
+            nodes:
+            # ../.source/ATimeofWar_Eng_v8.cs:17445
+            - type: 'let'
+              var: '_rnd_barracksCreepyGain2'
+              expr: 'rand_between(1, 2, "Gen2_Martial_R2_BarracksService_CreepyGainUnionSabotaged")'
+            # ../.source/ATimeofWar_Eng_v8.cs:17442
+            - type: 'text'
+              # ../en-US.restext:1173 | "gains **{_rnd_barracksCre..."
+              value: 'restext://Gen2_Martial_R2_BarracksService_BarracksPenalty_1'
+              lets:
+              - '_rnd_barracksCreepyGain2'
+          - match: 2
+            nodes:
+            # ../.source/ATimeofWar_Eng_v8.cs:17452
+            - type: 'text'
+              # ../en-US.restext:94 | "receives **$1 less** inco..."
+              value: 'restext://Directive_Receives1LessIncome'
+          - match: 3
+            nodes:
+            # ../.source/ATimeofWar_Eng_v8.cs:17468
+            - type: 'let'
+              var: '_rnd_barracksVPLoss2'
+              expr: 'rand_between(2, 3, "Gen2_Martial_R2_BarracksService_VPLossUnionSabotaged")'
+            # ../.source/ATimeofWar_Eng_v8.cs:17463
+            - type: 'text'
+              # ../en-US.restext:1174 | "**must** immediately lose..."
+              value: 'restext://Gen2_Martial_R2_BarracksService_BarracksPenalty_3'
+              lets:
+              - '_rnd_barracksVPLoss2'
+          - match: 4
+            nodes:
+            # ../.source/ATimeofWar_Eng_v8.cs:17477
+            - type: 'text'
+              # ../en-US.restext:81 | "**must** flip their Flag ..."
+              value: 'restext://Directive_MustFlipToSeparatist'
+          default:
+          # ../.source/ATimeofWar_Eng_v8.cs:17493
+          - type: 'text'
+            # ../en-US.restext:77 | "is fortunate as the Monar..."
+            value: 'restext://Directive_FortunateMonarchyNoPenalty'
+      else:
+      # ../.source/ATimeofWar_Eng_v8.cs:17397
+      - type: 'goto'
+        target: 'Gen2_Martial_SabotageAftermath_01_Damage' # ./Gen2_Martial_SabotageAftermath_01_Damage.mws.yaml
+  - if: '!sabotagedBuilding1'
+    then:
+    # ../.source/ATimeofWar_Eng_v8.cs:17402
+    - type: 'conditional'
+      # ../en-US.restext:278 | "Unified Monarchists"
+      if: 'winningFaction == "restext://Faction_UnifiedMonarchists"'
+      then:
+      # ../.source/ATimeofWar_Eng_v8.cs:17409
+      - type: 'text'
+        # ../en-US.restext:193 | "I was admittedly distress..."
+        value: 'restext://Narrative_DistressedMonarchyMilitaryService'
+      # ../.source/ATimeofWar_Eng_v8.cs:17410
+      - type: 'break'
+        style: 'paragraph'
+      # ../.source/ATimeofWar_Eng_v8.cs:17413
+      - type: 'popup'
+        layout: 'setup'
+        # ../en-US.restext:27 | "Click here to continue..."
+        label: 'restext://Click_HereToContinue'
+        target: 'Gen2_Martial_SabotageAftermath_01_Damage' # ./Gen2_Martial_SabotageAftermath_01_Damage.mws.yaml
+        # ../en-US.restext:282 | "Close"
+        okay: 'restext://UIButton_Close'
+        snapshot: true
+        header:
+        # ../.source/ATimeofWar_Eng_v8.cs:17512
+        - type: 'image'
+          asset: 'image://setup/BuildingS3Barracks'
+          style: 'setup-image'
+        content:
+        # ../.source/ATimeofWar_Eng_v8.cs:17514
+        - type: 'text'
+          # ../en-US.restext:65 | "Any player who did not pl..."
+          value: 'restext://Directive_DidNotPlaceOnBarracks_Fragment'
+        # ../.source/ATimeofWar_Eng_v8.cs:17515
+        - type: 'switch'
+          on: 'barracksPenalty'
+          cases:
+          - match: 1
+            nodes:
+            # ../.source/ATimeofWar_Eng_v8.cs:17520
+            - type: 'let'
+              var: '_rnd_barracksCreepyGain2'
+              expr: 'rand_between(1, 2, "Gen2_Martial_R2_BarracksService_CreepyGain")'
+            # ../.source/ATimeofWar_Eng_v8.cs:17517
+            - type: 'text'
+              # ../en-US.restext:1173 | "gains **{_rnd_barracksCre..."
+              value: 'restext://Gen2_Martial_R2_BarracksService_BarracksPenalty_1'
+              lets:
+              - '_rnd_barracksCreepyGain2'
+          - match: 2
+            nodes:
+            # ../.source/ATimeofWar_Eng_v8.cs:17527
+            - type: 'text'
+              # ../en-US.restext:94 | "receives **$1 less** inco..."
+              value: 'restext://Directive_Receives1LessIncome'
+          - match: 3
+            nodes:
+            # ../.source/ATimeofWar_Eng_v8.cs:17543
+            - type: 'let'
+              var: '_rnd_barracksVPLoss2'
+              expr: 'rand_between(2, 3, "Gen2_Martial_R2_BarracksService_VPLoss")'
+            # ../.source/ATimeofWar_Eng_v8.cs:17538
+            - type: 'text'
+              # ../en-US.restext:1174 | "**must** immediately lose..."
+              value: 'restext://Gen2_Martial_R2_BarracksService_BarracksPenalty_3'
+              lets:
+              - '_rnd_barracksVPLoss2'
+          - match: 4
+            nodes:
+            # ../.source/ATimeofWar_Eng_v8.cs:17552
+            - type: 'text'
+              # ../en-US.restext:81 | "**must** flip their Flag ..."
+              value: 'restext://Directive_MustFlipToSeparatist'
+          default:
+          # ../.source/ATimeofWar_Eng_v8.cs:17568
+          - type: 'text'
+            # ../en-US.restext:77 | "is fortunate as the Monar..."
+            value: 'restext://Directive_FortunateMonarchyNoPenalty'
+      else:
+      # ../.source/ATimeofWar_Eng_v8.cs:17417
+      - type: 'goto'
+        target: 'Gen2_Martial_SabotageAftermath_01_Damage' # ./Gen2_Martial_SabotageAftermath_01_Damage.mws.yaml
+  else:
+  # ../.source/ATimeofWar_Eng_v8.cs:17422
+  - type: 'goto'
+    target: 'Gen2_Martial_SabotageAftermath_01_Damage' # ./Gen2_Martial_SabotageAftermath_01_Damage.mws.yaml

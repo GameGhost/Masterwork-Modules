@@ -1,0 +1,75 @@
+﻿# ../.source/ATimeofWar_Eng_v8.cs:12322
+---
+format: 'mws/0.6'
+passage_id: 'Gen3_Warning_R2_FortuitousLetter_01_Delivery'
+layout: 'narration'
+nodes:
+# ../.source/ATimeofWar_Eng_v8.cs:12327
+- type: 'text'
+  # ../en-US.restext:235 | "**Carefully give this Sto..."
+  value: 'restext://Storybook_GiveDeviceToLosingFactionCrestHolder'
+# ../.source/ATimeofWar_Eng_v8.cs:12332
+- type: 'break'
+  style: 'paragraph'
+# ../.source/ATimeofWar_Eng_v8.cs:12339
+- type: 'popup'
+  # ../en-US.restext:40 | "Once you are ready, click..."
+  label: 'restext://Click_RevealSecretConversation'
+  layout: 'reveal'
+  # ../en-US.restext:282 | "Close"
+  cancel: 'restext://UIButton_Close'
+  snapshot: true
+  content:
+  # ../.source/ATimeofWar_Eng_v8.cs:12348
+  - type: 'text'
+    # ../en-US.restext:859 | "**A Fortuitous Letter?**"
+    value: 'restext://Gen3_Warning_R2_FortuitousLetter_01_Delivery_Heading'
+  # ../.source/ATimeofWar_Eng_v8.cs:12350
+  - type: 'break'
+  # ../.source/ATimeofWar_Eng_v8.cs:12351
+  - type: 'text'
+    # ../en-US.restext:860 | "One morning under a swirl..."
+    value: 'restext://Gen3_Warning_R2_FortuitousLetter_01_Delivery_Narrative'
+  # ../.source/ATimeofWar_Eng_v8.cs:12352
+  - type: 'break'
+    style: 'paragraph'
+  # ../.source/ATimeofWar_Eng_v8.cs:12354
+  - type: 'text'
+    # ../en-US.restext:861 | "\"Which flag do you fly?\..."
+    value: 'restext://Gen3_Warning_R2_FortuitousLetter_01_Delivery_Prompt'
+  # ../.source/ATimeofWar_Eng_v8.cs:12359
+  - type: 'break'
+  # ../.source/ATimeofWar_Eng_v8.cs:12360
+  - type: 'conditional'
+    # ../en-US.restext:266 | "Separatists"
+    if: 'losingFaction == "restext://Faction_Separatists"'
+    then:
+    # ../.source/ATimeofWar_Eng_v8.cs:12362
+    - type: 'link'
+      # ../en-US.restext:21 | "Separatists."
+      label: 'restext://Choice_SeparatistsPeriod'
+      target: 'Gen3_Warning_R2_FortuitousLetter_02_UndergroundContacts' # ./Gen3_Warning_R2_FortuitousLetter_02_UndergroundContacts.mws.yaml
+      snapshot: true
+    # ../.source/ATimeofWar_Eng_v8.cs:12363
+    - type: 'break'
+    # ../.source/ATimeofWar_Eng_v8.cs:12364
+    - type: 'link'
+      # ../en-US.restext:23 | "Unified Monarchists."
+      label: 'restext://Choice_UnifiedMonarchistsPeriod'
+      target: 'Gen3_Warning_R2_FortuitousLetter_02_NoConsequence' # ./Gen3_Warning_R2_FortuitousLetter_02_NoConsequence.mws.yaml
+      snapshot: true
+    else:
+    # ../.source/ATimeofWar_Eng_v8.cs:12368
+    - type: 'link'
+      # ../en-US.restext:23 | "Unified Monarchists."
+      label: 'restext://Choice_UnifiedMonarchistsPeriod'
+      target: 'Gen3_Warning_R2_FortuitousLetter_02_UndergroundContacts' # ./Gen3_Warning_R2_FortuitousLetter_02_UndergroundContacts.mws.yaml
+      snapshot: true
+    # ../.source/ATimeofWar_Eng_v8.cs:12369
+    - type: 'break'
+    # ../.source/ATimeofWar_Eng_v8.cs:12370
+    - type: 'link'
+      # ../en-US.restext:21 | "Separatists."
+      label: 'restext://Choice_SeparatistsPeriod'
+      target: 'Gen3_Warning_R2_FortuitousLetter_02_NoConsequence' # ./Gen3_Warning_R2_FortuitousLetter_02_NoConsequence.mws.yaml
+      snapshot: true
