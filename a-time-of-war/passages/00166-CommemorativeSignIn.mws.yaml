@@ -120,27 +120,3 @@ nodes:
   # ../.source/ATimeofWar_Eng_v8.cs:18104
   - type: 'break'
     style: 'paragraph'
-# ../.source/ATimeofWar_Eng_v8.cs:18107
-- type: 'conditional'
-  if: 'playerCount > 4'
-  then:
-  # ../.source/ATimeofWar_Eng_v8.cs:18110
-  - type: 'link'
-    label: '{playerNameE}'
-    snapshot: true
-    onclick:
-    # ../.source/ATimeofWar_Eng_v8.cs:18175
-    - type: 'assign'
-      var: 'statueVisitorName'
-      expr: 'playerNameE'
-    # ../.source/ATimeofWar_Eng_v8.cs:18176
-    - type: 'conditional'
-      if: 'statueVisitorName == statuePlayerName'
-      then:
-      # ../.source/ATimeofWar_Eng_v8.cs:18178
-      - type: 'goto'
-        target: 'CommemorativeMAIN' # ./00167-CommemorativeMAIN.mws.yaml
-      else:
-      # ../.source/ATimeofWar_Eng_v8.cs:18182
-      - type: 'goto'
-        target: 'CommemorativeOTHER' # ./00168-CommemorativeOTHER.mws.yaml

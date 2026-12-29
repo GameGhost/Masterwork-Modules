@@ -6,7 +6,7 @@ passage_id: 'SeedGUNS'
 # ../en-US.restext:1097 | SeedGUNS_Title_IngredientBonus | "Ingredient Bonus"
 # ../en-US.restext:1098 | SeedGUNS_Title_WealthBonus | "Wealth Bonus"
 # ../en-US.restext:1096 | SeedGUNS_Title_KnowledgeBonus | "Knowledge Bonus"
-title: '{competitiveBonus == 1 ? "restext://SeedGUNS_Title_KnowledgeBonus" : competitiveBonus == 2 ? "restext://SeedGUNS_Title_IngredientBonus" : competitiveBonus == 3 ? "restext://SeedGUNS_Title_WealthBonus" : "restext://SeedGUNS_Title_KnowledgeBonus"}'
+title: '{competitiveBonus == 1 ? "restext://SeedGUNS_Title_KnowledgeBonus" : competitiveBonus == 2 ? "restext://SeedGUNS_Title_IngredientBonus" : "restext://SeedGUNS_Title_WealthBonus"}'
 layout: 'narration'
 nodes:
 # ../.source/ATimeofWar_Eng_v8.cs:14192
@@ -135,36 +135,3 @@ nodes:
         value: 'restext://SeedGUNS_Directive_StorybookTokenVP'
         lets:
         - '_rnd_storybookTokenVP'
-  default:
-  # ../.source/ATimeofWar_Eng_v8.cs:14274
-  - type: 'text'
-    # ../en-US.restext:1099 | "All players count up the ..."
-    value: 'restext://SeedGUNS_Directive_KnowledgeBonus'
-  # ../.source/ATimeofWar_Eng_v8.cs:14282
-  - type: 'break'
-    style: 'paragraph'
-  # ../.source/ATimeofWar_Eng_v8.cs:14286
-  - type: 'popup'
-    layout: 'setup'
-    # ../en-US.restext:28 | "Click to continue..."
-    label: 'restext://Click_ToContinue'
-    target: '${generationTwoPath == 1 ? "Warwarn" : "TowardsWar"}' # ./00112-Warwarn.mws.yaml, ./00014-TowardsWar.mws.yaml
-    # ../en-US.restext:289 | "Close"
-    okay: 'restext://UIButton_Close'
-    snapshot: true
-    header:
-    # ../.source/ATimeofWar_Eng_v8.cs:14303
-    - type: 'image'
-      asset: 'image://setup/ScoreTrackMarker'
-      style: 'setup-image'
-    content:
-    # ../.source/ATimeofWar_Eng_v8.cs:14314
-    - type: 'let'
-      var: '_rnd_storybookTokenVP'
-      expr: 'rand_between(2, 3, "SeedGUNS_3")'
-    # ../.source/ATimeofWar_Eng_v8.cs:14305
-    - type: 'text'
-      # ../en-US.restext:1100 | "Any player with a {icon:s..."
-      value: 'restext://SeedGUNS_Directive_StorybookTokenVP'
-      lets:
-      - '_rnd_storybookTokenVP'

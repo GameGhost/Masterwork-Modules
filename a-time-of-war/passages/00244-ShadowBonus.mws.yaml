@@ -118,46 +118,6 @@ nodes:
             var: 'decreeBonusWinnerName'
             # ../en-US.restext:1992 | "Multiple players are tied..."
             expr: '"restext://DecreeBonusWinner_TiedNoPlayer"'
-      default:
-      # ../.source/ATimeofWar_Eng_v8.cs:24404
-      - type: 'conditional'
-        conditions:
-        - if: 'benevolentDecreeCountA > max(benevolentDecreeCountB, benevolentDecreeCountC, benevolentDecreeCountD, benevolentDecreeCountE)'
-          then:
-          # ../.source/ATimeofWar_Eng_v8.cs:24406
-          - type: 'assign'
-            var: 'decreeBonusWinnerName'
-            expr: 'playerNameA'
-        - if: 'benevolentDecreeCountB > max(benevolentDecreeCountC, benevolentDecreeCountD, benevolentDecreeCountE)'
-          then:
-          # ../.source/ATimeofWar_Eng_v8.cs:24410
-          - type: 'assign'
-            var: 'decreeBonusWinnerName'
-            expr: 'playerNameB'
-        - if: 'benevolentDecreeCountC > max(benevolentDecreeCountD, benevolentDecreeCountE)'
-          then:
-          # ../.source/ATimeofWar_Eng_v8.cs:24414
-          - type: 'assign'
-            var: 'decreeBonusWinnerName'
-            expr: 'playerNameC'
-        - if: 'benevolentDecreeCountD > max(benevolentDecreeCountE)'
-          then:
-          # ../.source/ATimeofWar_Eng_v8.cs:24418
-          - type: 'assign'
-            var: 'decreeBonusWinnerName'
-            expr: 'playerNameD'
-        - if: 'benevolentDecreeCountE > max(benevolentDecreeCountB, benevolentDecreeCountC, benevolentDecreeCountD, benevolentDecreeCountA)'
-          then:
-          # ../.source/ATimeofWar_Eng_v8.cs:24422
-          - type: 'assign'
-            var: 'decreeBonusWinnerName'
-            expr: 'playerNameE'
-        else:
-        # ../.source/ATimeofWar_Eng_v8.cs:24426
-        - type: 'assign'
-          var: 'decreeBonusWinnerName'
-          # ../en-US.restext:1992 | "Multiple players are tied..."
-          expr: '"restext://DecreeBonusWinner_TiedNoPlayer"'
   - match: 'evil'
     nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:24432
@@ -251,46 +211,6 @@ nodes:
             var: 'decreeBonusWinnerName'
             # ../en-US.restext:1992 | "Multiple players are tied..."
             expr: '"restext://DecreeBonusWinner_TiedNoPlayer"'
-      default:
-      # ../.source/ATimeofWar_Eng_v8.cs:24491
-      - type: 'conditional'
-        conditions:
-        - if: 'ironFistDecreeCountA > max(ironFistDecreeCountB, ironFistDecreeCountC, ironFistDecreeCountD, ironFistDecreeCountE)'
-          then:
-          # ../.source/ATimeofWar_Eng_v8.cs:24493
-          - type: 'assign'
-            var: 'decreeBonusWinnerName'
-            expr: 'playerNameA'
-        - if: 'ironFistDecreeCountB > max(ironFistDecreeCountC, ironFistDecreeCountD, ironFistDecreeCountE)'
-          then:
-          # ../.source/ATimeofWar_Eng_v8.cs:24497
-          - type: 'assign'
-            var: 'decreeBonusWinnerName'
-            expr: 'playerNameB'
-        - if: 'ironFistDecreeCountC > max(ironFistDecreeCountD, ironFistDecreeCountE)'
-          then:
-          # ../.source/ATimeofWar_Eng_v8.cs:24501
-          - type: 'assign'
-            var: 'decreeBonusWinnerName'
-            expr: 'playerNameC'
-        - if: 'ironFistDecreeCountD > max(ironFistDecreeCountE)'
-          then:
-          # ../.source/ATimeofWar_Eng_v8.cs:24505
-          - type: 'assign'
-            var: 'decreeBonusWinnerName'
-            expr: 'playerNameD'
-        - if: 'ironFistDecreeCountE > max(ironFistDecreeCountB, ironFistDecreeCountC, ironFistDecreeCountD, ironFistDecreeCountA)'
-          then:
-          # ../.source/ATimeofWar_Eng_v8.cs:24509
-          - type: 'assign'
-            var: 'decreeBonusWinnerName'
-            expr: 'playerNameE'
-        else:
-        # ../.source/ATimeofWar_Eng_v8.cs:24513
-        - type: 'assign'
-          var: 'decreeBonusWinnerName'
-          # ../en-US.restext:1992 | "Multiple players are tied..."
-          expr: '"restext://DecreeBonusWinner_TiedNoPlayer"'
 # ../.source/ATimeofWar_Eng_v8.cs:24517
 - type: 'switch'
   on: 'playerCount'
@@ -337,21 +257,6 @@ nodes:
         expr: '"ATOW-End6"' # ./00256-ATOW-End6.mws.yaml
       else:
       # ../.source/ATimeofWar_Eng_v8.cs:24547
-      - type: 'assign'
-        var: 'VarEndingsPassage_next'
-        expr: '"ATOW-End5"' # ./00255-ATOW-End5.mws.yaml
-  - match: 5
-    nodes:
-    # ../.source/ATimeofWar_Eng_v8.cs:24552
-    - type: 'conditional'
-      if: 'crownConsequenceCount > 2'
-      then:
-      # ../.source/ATimeofWar_Eng_v8.cs:24554
-      - type: 'assign'
-        var: 'VarEndingsPassage_next'
-        expr: '"ATOW-End6"' # ./00256-ATOW-End6.mws.yaml
-      else:
-      # ../.source/ATimeofWar_Eng_v8.cs:24558
       - type: 'assign'
         var: 'VarEndingsPassage_next'
         expr: '"ATOW-End5"' # ./00255-ATOW-End5.mws.yaml
