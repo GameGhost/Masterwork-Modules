@@ -1,0 +1,71 @@
+﻿# ../.source/FearoftheUnknown_Eng_v15.cs:35385
+---
+format: 'mws/0.6'
+passage_id: 'Gen3_Liberal_EssentialSalts_03_TooRisky'
+# ../en-US.restext:2236 | "The Risk is Too Great"
+title: 'restext://Gen3_Liberal_EssentialSalts_03_TooRisky_Title'
+layout: 'narration'
+nodes:
+# ../.source/FearoftheUnknown_Eng_v15.cs:35395
+- type: 'text'
+  # ../en-US.restext:166 | "**Journal of {featuredPla..."
+  value: 'restext://Heading_JournalOfFeaturedPlayer_Continued'
+# ../.source/FearoftheUnknown_Eng_v15.cs:35404
+- type: 'break'
+  style: 'paragraph'
+# ../.source/FearoftheUnknown_Eng_v15.cs:35406
+- type: 'text'
+  # ../en-US.restext:2237 | "Today I placed a single l..."
+  value: 'restext://Gen3_Liberal_EssentialSalts_03_TooRisky_Narrative_01'
+# ../.source/FearoftheUnknown_Eng_v15.cs:35409
+- type: 'break'
+  style: 'paragraph'
+# ../.source/FearoftheUnknown_Eng_v15.cs:35411
+- type: 'text'
+  # ../en-US.restext:2238 | "Life is meant to be extin..."
+  value: 'restext://Gen3_Liberal_EssentialSalts_03_TooRisky_Narrative_02'
+# ../.source/FearoftheUnknown_Eng_v15.cs:35413
+- type: 'break'
+  style: 'paragraph'
+# ../.source/FearoftheUnknown_Eng_v15.cs:35415
+- type: 'text'
+  # ../en-US.restext:2239 | "You were cut short at the..."
+  value: 'restext://Gen3_Liberal_EssentialSalts_03_TooRisky_Narrative_03'
+# ../.source/FearoftheUnknown_Eng_v15.cs:35417
+- type: 'break'
+  style: 'paragraph'
+# ../.source/FearoftheUnknown_Eng_v15.cs:35421
+- type: 'popup'
+  layout: 'setup'
+  # ../en-US.restext:29 | "Click to continue..."
+  label: 'restext://Click_ToContinue'
+  target: '${round == 19 ? "Gen3_Liberal_R1_AsylumProgram_01_Aid" : Gen3_Liberal_EssentialSalts_03_TooRisky_next}' # ./Gen3_Liberal_R1_AsylumProgram_01_Aid.mws.yaml
+  # ../en-US.restext:357 | "Close"
+  okay: 'restext://UIButton_Close'
+  snapshot: true
+  header:
+  # ../.source/FearoftheUnknown_Eng_v15.cs:35464
+  - type: 'image'
+    asset: 'image://setup/Creepy_Icon'
+    style: 'setup-image'
+  content:
+  # ../.source/FearoftheUnknown_Eng_v15.cs:35440
+  - type: 'conditional'
+    if: 'round == 19'
+    then: []
+    else:
+    # ../.source/FearoftheUnknown_Eng_v15.cs:35450
+    - type: 'conditional'
+      if: 'Gen3_Liberal_EssentialSalts_03_TooRisky_next == "" || Gen3_Liberal_EssentialSalts_03_TooRisky_next == 0'
+      then:
+      # ../.source/FearoftheUnknown_Eng_v15.cs:35452
+      - type: 'assign'
+        var: 'Gen3_Liberal_EssentialSalts_03_TooRisky_next'
+        expr: '["Gen3_Liberal_R2_EconomicStimulus_01_Proposal", "Gen3_Liberal_R2_DeathAndTaxes_01_Levy"].shuffled("EssentialSaltsNo_0")[0]'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:35465
+  - type: 'break'
+    style: 'paragraph'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:35467
+  - type: 'text'
+    # ../en-US.restext:2240 | "All players **Lose 1** {i..."
+    value: 'restext://Gen3_Liberal_EssentialSalts_03_TooRisky_Directive'

@@ -1,0 +1,98 @@
+﻿# ../.source/FearoftheUnknown_Eng_v15.cs:32295
+---
+format: 'mws/0.6'
+passage_id: 'Gen3_Privatized_CreepyReward_02_JunkyardScrap'
+# ../en-US.restext:2074 | "Junkyard Scrap"
+title: 'restext://Gen3_Privatized_CreepyReward_02_JunkyardScrap_Title'
+layout: 'narration'
+nodes:
+# ../.source/FearoftheUnknown_Eng_v15.cs:32305
+- type: 'text'
+  # ../en-US.restext:2075 | "**Journal Entry: {signedI..."
+  value: 'restext://Gen3_Privatized_CreepyReward_02_JunkyardScrap_Heading_Lead'
+# ../.source/FearoftheUnknown_Eng_v15.cs:32311
+- type: 'include_passage'
+  target: 'Shared_DateText' # ./Shared_DateText.mws.yaml
+# ../.source/FearoftheUnknown_Eng_v15.cs:32315
+- type: 'assign'
+  var: 'creepyRewardClaimCount'
+  expr: 'creepyRewardClaimCount + 1'
+# ../.source/FearoftheUnknown_Eng_v15.cs:32316
+- type: 'assign'
+  var: 'privatizedSetupShown'
+  expr: '1'
+# ../.source/FearoftheUnknown_Eng_v15.cs:32314
+- type: 'break'
+  style: 'paragraph'
+# ../.source/FearoftheUnknown_Eng_v15.cs:32318
+- type: 'text'
+  # ../en-US.restext:2076 | "\"What a joy it is to see..."
+  value: 'restext://Gen3_Privatized_CreepyReward_02_JunkyardScrap_Narrative_01'
+# ../.source/FearoftheUnknown_Eng_v15.cs:32322
+- type: 'break'
+  style: 'paragraph'
+# ../.source/FearoftheUnknown_Eng_v15.cs:32324
+- type: 'text'
+  # ../en-US.restext:2077 | "I was stunned by the insi..."
+  value: 'restext://Gen3_Privatized_CreepyReward_02_JunkyardScrap_Narrative_Opening_Fragment'
+# ../.source/FearoftheUnknown_Eng_v15.cs:32328
+- type: 'conditional'
+  # ../en-US.restext:340 | "The Butcher"
+  if: 'wardenName == "restext://Warden_TheButcher"'
+  then:
+  # ../.source/FearoftheUnknown_Eng_v15.cs:32330
+  - type: 'text'
+    # ../en-US.restext:2079 | "her cleaver into the air ..."
+    value: 'restext://Gen3_Privatized_CreepyReward_02_JunkyardScrap_Narrative_TheButcher_Fragment'
+  else:
+  # ../.source/FearoftheUnknown_Eng_v15.cs:32336
+  - type: 'text'
+    # ../en-US.restext:2078 | "his hammer and pounded it..."
+    value: 'restext://Gen3_Privatized_CreepyReward_02_JunkyardScrap_Narrative_TheBloodsmith_Fragment'
+# ../.source/FearoftheUnknown_Eng_v15.cs:32338
+- type: 'text'
+  # ../en-US.restext:2080 | " \"Your fate is sealed an..."
+  value: 'restext://Gen3_Privatized_CreepyReward_02_JunkyardScrap_Narrative_Closing_Fragment'
+# ../.source/FearoftheUnknown_Eng_v15.cs:32341
+- type: 'break'
+  style: 'paragraph'
+# ../.source/FearoftheUnknown_Eng_v15.cs:32343
+- type: 'text'
+  # ../en-US.restext:2081 | "It was then that I was of..."
+  value: 'restext://Gen3_Privatized_CreepyReward_02_JunkyardScrap_Narrative_02'
+# ../.source/FearoftheUnknown_Eng_v15.cs:32346
+- type: 'break'
+  style: 'paragraph'
+# ../.source/FearoftheUnknown_Eng_v15.cs:32348
+- type: 'text'
+  # ../en-US.restext:2082 | "Had I truly become a mons..."
+  value: 'restext://Gen3_Privatized_CreepyReward_02_JunkyardScrap_Narrative_03'
+# ../.source/FearoftheUnknown_Eng_v15.cs:32352
+- type: 'break'
+  style: 'paragraph'
+# ../.source/FearoftheUnknown_Eng_v15.cs:32356
+- type: 'popup'
+  layout: 'setup'
+  # ../en-US.restext:51 | "Click to return..."
+  label: 'restext://Click_Return'
+  target: '${round == 17 ? "Gen3_Privatized_R2_Hub" : "Gen3_Privatized_R3_Hub"}' # ./Gen3_Privatized_R2_Hub.mws.yaml, ./Gen3_Privatized_R3_Hub.mws.yaml
+  # ../en-US.restext:357 | "Close"
+  okay: 'restext://UIButton_Close'
+  snapshot: true
+  header:
+  # ../.source/FearoftheUnknown_Eng_v15.cs:32370
+  - type: 'image'
+    asset: 'image://setup/EstateUpgradeBack3'
+    style: 'setup-image'
+  content:
+  # ../.source/FearoftheUnknown_Eng_v15.cs:32373
+  - type: 'text'
+    # ../en-US.restext:2083 | "Draw the top 2 Estate Upg..."
+    value: 'restext://Gen3_Privatized_CreepyReward_02_JunkyardScrap_Directive_01'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:32374
+  - type: 'break'
+    style: 'paragraph'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:32376
+  - type: 'text'
+    # ../en-US.restext:2084 | "Build 1 of them at no cos..."
+    value: 'restext://Gen3_Privatized_CreepyReward_02_JunkyardScrap_Directive_02'

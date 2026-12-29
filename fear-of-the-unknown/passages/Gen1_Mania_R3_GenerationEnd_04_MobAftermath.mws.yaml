@@ -1,0 +1,159 @@
+﻿# ../.source/FearoftheUnknown_Eng_v15.cs:2501
+---
+format: 'mws/0.6'
+passage_id: 'Gen1_Mania_R3_GenerationEnd_04_MobAftermath'
+# ../en-US.restext:424 | Gen1_Mania_R3_GenerationEnd_04_MobAftermath_Title_NoPlayerOvertaken | "More Secrets to Quell"
+# ../en-US.restext:425 | Gen1_Mania_R3_GenerationEnd_04_MobAftermath_Title_PlayerOvertaken | "A Return to Civility"
+title: '{mobOvertookPlayer == "no" ? "restext://Gen1_Mania_R3_GenerationEnd_04_MobAftermath_Title_NoPlayerOvertaken" : "restext://Gen1_Mania_R3_GenerationEnd_04_MobAftermath_Title_PlayerOvertaken"}'
+tags:
+- 'END'
+layout: 'narration'
+nodes:
+# ../.source/FearoftheUnknown_Eng_v15.cs:2511
+- type: 'conditional'
+  if: 'mobOvertookPlayer == "no"'
+  then:
+  # ../.source/FearoftheUnknown_Eng_v15.cs:2521
+  - type: 'text'
+    # ../en-US.restext:153 | "**Collected Letters -** _..."
+    value: 'restext://Heading_CollectedLetters_StokerVictoria'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:2531
+  - type: 'switch'
+    on: 'playerCount'
+    cases:
+    - match: 2
+      nodes:
+      # ../.source/FearoftheUnknown_Eng_v15.cs:2533
+      - type: 'assign'
+        var: 'drawnPlayerName'
+        expr: '[playerNameA, playerNameB].shuffled("S4Witch2_0")[0]'
+    - match: 3
+      nodes:
+      # ../.source/FearoftheUnknown_Eng_v15.cs:2537
+      - type: 'assign'
+        var: 'drawnPlayerName'
+        expr: '[playerNameA, playerNameB, playerNameC].shuffled("S4Witch2_1")[0]'
+    - match: 4
+      nodes:
+      # ../.source/FearoftheUnknown_Eng_v15.cs:2541
+      - type: 'assign'
+        var: 'drawnPlayerName'
+        expr: '[playerNameA, playerNameB, playerNameC, playerNameD].shuffled("S4Witch2_2")[0]'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:2547
+  - type: 'assign'
+    var: 'featuredPlayerName'
+    expr: 'drawnPlayerName'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:2527
+  - type: 'break'
+    style: 'paragraph'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:2529
+  - type: 'text'
+    # ../en-US.restext:177 | "My dear {featuredPlayerNa..."
+    value: 'restext://Heading_MyDearFeaturedPlayerII'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:2550
+  - type: 'break'
+    style: 'paragraph'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:2552
+  - type: 'text'
+    # ../en-US.restext:430 | "You must forgive the late..."
+    value: 'restext://Gen1_Mania_R3_GenerationEnd_04_MobAftermath_Narrative_01'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:2557
+  - type: 'break'
+    style: 'paragraph'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:2559
+  - type: 'text'
+    # ../en-US.restext:431 | "For a few years, I watche..."
+    value: 'restext://Gen1_Mania_R3_GenerationEnd_04_MobAftermath_Narrative_02'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:2562
+  - type: 'break'
+    style: 'paragraph'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:2564
+  - type: 'text'
+    # ../en-US.restext:432 | "With **no one overtaken t..."
+    value: 'restext://Gen1_Mania_R3_GenerationEnd_04_MobAftermath_Narrative_03'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:2570
+  - type: 'break'
+    style: 'paragraph'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:2573
+  - type: 'link'
+    # ../en-US.restext:433 | "I fear their suspicions h..."
+    label: 'restext://Gen1_Mania_R3_GenerationEnd_04_MobAftermath_Click_NoPlayerOvertaken'
+    target: 'Gen2_Foreign_R1_Intro_01_HexesAndHysteria' # ./Gen2_Foreign_R1_Intro_01_HexesAndHysteria.mws.yaml
+    snapshot: true
+  else:
+  # ../.source/FearoftheUnknown_Eng_v15.cs:2585
+  - type: 'text'
+    # ../en-US.restext:426 | "**Collected Letters -** _..."
+    value: 'restext://Gen1_Mania_R3_GenerationEnd_04_MobAftermath_Heading_PlayerOvertaken'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:2595
+  - type: 'switch'
+    on: 'playerCount'
+    cases:
+    - match: 2
+      nodes:
+      # ../.source/FearoftheUnknown_Eng_v15.cs:2597
+      - type: 'assign'
+        var: 'drawnPlayerName'
+        expr: '[playerNameA, playerNameB].shuffled("S4Witch2_4")[0]'
+    - match: 3
+      nodes:
+      # ../.source/FearoftheUnknown_Eng_v15.cs:2601
+      - type: 'assign'
+        var: 'drawnPlayerName'
+        expr: '[playerNameA, playerNameB, playerNameC].shuffled("S4Witch2_5")[0]'
+    - match: 4
+      nodes:
+      # ../.source/FearoftheUnknown_Eng_v15.cs:2605
+      - type: 'assign'
+        var: 'drawnPlayerName'
+        expr: '[playerNameA, playerNameB, playerNameC, playerNameD].shuffled("S4Witch2_6")[0]'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:2611
+  - type: 'assign'
+    var: 'featuredPlayerName'
+    expr: 'drawnPlayerName'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:2591
+  - type: 'break'
+    style: 'paragraph'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:2593
+  - type: 'text'
+    # ../en-US.restext:176 | "My dear, {featuredPlayerN..."
+    value: 'restext://Heading_MyDearFeaturedPlayerII_Comma'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:2614
+  - type: 'break'
+    style: 'paragraph'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:2616
+  - type: 'text'
+    # ../en-US.restext:427 | "You must forgive me for n..."
+    value: 'restext://Gen1_Mania_R3_GenerationEnd_04_MobAftermath_Narrative_04'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:2617
+  - type: 'break'
+    style: 'paragraph'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:2619
+  - type: 'text'
+    # ../en-US.restext:428 | "However, these rumors wer..."
+    value: 'restext://Gen1_Mania_R3_GenerationEnd_04_MobAftermath_Narrative_05'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:2626
+  - type: 'break'
+    style: 'paragraph'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:2629
+  - type: 'link'
+    # ../en-US.restext:429 | "There is no need to rush ..."
+    label: 'restext://Gen1_Mania_R3_GenerationEnd_04_MobAftermath_Click_PlayerOvertaken'
+    target: 'Gen2_Creature_R1_Intro_01_TowardsCivility' # ./Gen2_Creature_R1_Intro_01_TowardsCivility.mws.yaml
+    snapshot: true
+# ../.source/FearoftheUnknown_Eng_v15.cs:2632
+- type: 'conditional'
+  if: 'obsessionTokenClaimCount < 4'
+  then: []
+# ../.source/FearoftheUnknown_Eng_v15.cs:2633
+- type: 'popup'
+  layout: 'end_of_generation'
+  # ../en-US.restext:358 | "Confirm"
+  okay: 'restext://UIButton_Confirm'
+  content:
+  - type: 'text'
+    # ../en-US.restext:84 | "Remove all player pieces ..."
+    value: 'restext://Directive_EndGeneration_ReturnUnusedStorybookTokens'
+  - type: 'let'
+    var: 'generation'
+    expr: '3'

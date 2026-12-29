@@ -1,0 +1,69 @@
+﻿# ../.source/FearoftheUnknown_Eng_v15.cs:9285
+---
+format: 'mws/0.6'
+passage_id: 'Gen2_Foreign_R1_Intro_07_HexLocationSelect_D'
+layout: 'narration'
+nodes:
+# ../.source/FearoftheUnknown_Eng_v15.cs:9288
+- type: 'conditional'
+  if: 'playerCount == 3'
+  then:
+  # ../.source/FearoftheUnknown_Eng_v15.cs:9290
+  - type: 'goto'
+    target: 'Gen2_Foreign_R1_Intro_08_HexPlacement' # ./Gen2_Foreign_R1_Intro_08_HexPlacement.mws.yaml
+# ../.source/FearoftheUnknown_Eng_v15.cs:9294
+- type: 'text'
+  # ../en-US.restext:303 | "**Carefully pick up this ..."
+  value: 'restext://Storybook_PickUpDeviceHandToPlayer_D'
+# ../.source/FearoftheUnknown_Eng_v15.cs:9298
+- type: 'break'
+  style: 'paragraph'
+# ../.source/FearoftheUnknown_Eng_v15.cs:9300
+- type: 'text'
+  # ../en-US.restext:159 | "I would like to hex:"
+  value: 'restext://Prompt_IWouldLikeToHex'
+# ../.source/FearoftheUnknown_Eng_v15.cs:9301
+- type: 'break'
+  style: 'paragraph'
+# ../.source/FearoftheUnknown_Eng_v15.cs:9304
+- type: 'link'
+  # ../en-US.restext:342 | "The Church"
+  label: 'restext://Choice_TheChurch'
+  target: 'Gen2_Foreign_R1_Intro_08_HexPlacement' # ./Gen2_Foreign_R1_Intro_08_HexPlacement.mws.yaml
+  snapshot: true
+  onclick:
+  # ../.source/FearoftheUnknown_Eng_v15.cs:9319
+  - type: 'assign'
+    var: 'firstHexLocationD'
+    # ../en-US.restext:314 | "Church"
+    expr: '"restext://Location_Church"'
+# ../.source/FearoftheUnknown_Eng_v15.cs:9305
+- type: 'break'
+  style: 'paragraph'
+# ../.source/FearoftheUnknown_Eng_v15.cs:9308
+- type: 'link'
+  # ../en-US.restext:351 | "The Traveling Caravan"
+  label: 'restext://Choice_TheTravelingCaravan'
+  target: 'Gen2_Foreign_R1_Intro_08_HexPlacement' # ./Gen2_Foreign_R1_Intro_08_HexPlacement.mws.yaml
+  snapshot: true
+  onclick:
+  # ../.source/FearoftheUnknown_Eng_v15.cs:9326
+  - type: 'assign'
+    var: 'firstHexLocationD'
+    # ../en-US.restext:352 | "Traveling Caravan"
+    expr: '"restext://Location_TravelingCaravan"'
+# ../.source/FearoftheUnknown_Eng_v15.cs:9309
+- type: 'break'
+  style: 'paragraph'
+# ../.source/FearoftheUnknown_Eng_v15.cs:9312
+- type: 'link'
+  # ../en-US.restext:349 | "The Laborer's Union"
+  label: 'restext://Choice_TheLaborersUnion'
+  target: 'Gen2_Foreign_R1_Intro_08_HexPlacement' # ./Gen2_Foreign_R1_Intro_08_HexPlacement.mws.yaml
+  snapshot: true
+  onclick:
+  # ../.source/FearoftheUnknown_Eng_v15.cs:9333
+  - type: 'assign'
+    var: 'firstHexLocationD'
+    # ../en-US.restext:325 | "Laborer's Union"
+    expr: '"restext://Location_LaborersUnion"'

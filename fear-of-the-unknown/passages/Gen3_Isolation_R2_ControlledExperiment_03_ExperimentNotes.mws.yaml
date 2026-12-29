@@ -1,0 +1,110 @@
+﻿# ../.source/FearoftheUnknown_Eng_v15.cs:23882
+---
+format: 'mws/0.6'
+passage_id: 'Gen3_Isolation_R2_ControlledExperiment_03_ExperimentNotes'
+# ../en-US.restext:1509 | "Devastating and Expected ..."
+title: 'restext://Gen3_Isolation_R2_ControlledExperiment_03_ExperimentNotes_Title'
+layout: 'narration'
+nodes:
+# ../.source/FearoftheUnknown_Eng_v15.cs:23894
+- type: 'switch'
+  on: 'playerCount'
+  cases:
+  - match: 2
+    nodes:
+    # ../.source/FearoftheUnknown_Eng_v15.cs:23896
+    - type: 'assign'
+      var: 'drawnPlayerName'
+      expr: '[playerNameA, playerNameB].shuffled("SmugEvent2ACont_0")[0]'
+  - match: 3
+    nodes:
+    # ../.source/FearoftheUnknown_Eng_v15.cs:23900
+    - type: 'assign'
+      var: 'drawnPlayerName'
+      expr: '[playerNameA, playerNameB, playerNameC].shuffled("SmugEvent2ACont_1")[0]'
+  - match: 4
+    nodes:
+    # ../.source/FearoftheUnknown_Eng_v15.cs:23904
+    - type: 'assign'
+      var: 'drawnPlayerName'
+      expr: '[playerNameA, playerNameB, playerNameC, playerNameD].shuffled("SmugEvent2ACont_2")[0]'
+# ../.source/FearoftheUnknown_Eng_v15.cs:23911
+- type: 'assign'
+  var: 'featuredPlayerName'
+  expr: 'drawnPlayerName'
+# ../.source/FearoftheUnknown_Eng_v15.cs:23892
+- type: 'text'
+  # ../en-US.restext:1510 | "**Journal of** **{feature..."
+  value: 'restext://Gen3_Isolation_R2_ControlledExperiment_03_ExperimentNotes_Heading_Journal'
+# ../.source/FearoftheUnknown_Eng_v15.cs:23920
+- type: 'break'
+  style: 'paragraph'
+# ../.source/FearoftheUnknown_Eng_v15.cs:23922
+- type: 'switch'
+  on: 'smugglingExperimentField'
+  cases:
+  - match: 'chem'
+    nodes:
+    # ../.source/FearoftheUnknown_Eng_v15.cs:23924
+    - type: 'text'
+      # ../en-US.restext:1511 | "Experiment Notes - A Fabr..."
+      value: 'restext://Gen3_Isolation_R2_ControlledExperiment_03_ExperimentNotes_Heading_Chemistry'
+    # ../.source/FearoftheUnknown_Eng_v15.cs:23925
+    - type: 'break'
+    # ../.source/FearoftheUnknown_Eng_v15.cs:23926
+    - type: 'text'
+      # ../en-US.restext:1512 | "While seemingly innocuous..."
+      value: 'restext://Gen3_Isolation_R2_ControlledExperiment_03_ExperimentNotes_Narrative_Chemistry'
+  - match: 'eng'
+    nodes:
+    # ../.source/FearoftheUnknown_Eng_v15.cs:23930
+    - type: 'text'
+      # ../en-US.restext:1513 | "Experiment Notes - A Robo..."
+      value: 'restext://Gen3_Isolation_R2_ControlledExperiment_03_ExperimentNotes_Heading_Engineering'
+    # ../.source/FearoftheUnknown_Eng_v15.cs:23931
+    - type: 'break'
+    # ../.source/FearoftheUnknown_Eng_v15.cs:23932
+    - type: 'text'
+      # ../en-US.restext:1514 | "Possibly a flawed idea fr..."
+      value: 'restext://Gen3_Isolation_R2_ControlledExperiment_03_ExperimentNotes_Narrative_Engineering'
+  - match: 'bio'
+    nodes:
+    # ../.source/FearoftheUnknown_Eng_v15.cs:23936
+    - type: 'text'
+      # ../en-US.restext:1515 | "Experiment Notes - Inject..."
+      value: 'restext://Gen3_Isolation_R2_ControlledExperiment_03_ExperimentNotes_Heading_Biology'
+    # ../.source/FearoftheUnknown_Eng_v15.cs:23937
+    - type: 'break'
+    # ../.source/FearoftheUnknown_Eng_v15.cs:23938
+    - type: 'text'
+      # ../en-US.restext:1516 | "The cage in which our gre..."
+      value: 'restext://Gen3_Isolation_R2_ControlledExperiment_03_ExperimentNotes_Narrative_Biology'
+# ../.source/FearoftheUnknown_Eng_v15.cs:23940
+- type: 'break'
+  style: 'paragraph'
+# ../.source/FearoftheUnknown_Eng_v15.cs:23942
+- type: 'text'
+  # ../en-US.restext:1517 | "However, undaunted, the E..."
+  value: 'restext://Gen3_Isolation_R2_ControlledExperiment_03_ExperimentNotes_Narrative_ExperimentSubdued'
+# ../.source/FearoftheUnknown_Eng_v15.cs:23944
+- type: 'break'
+  style: 'paragraph'
+# ../.source/FearoftheUnknown_Eng_v15.cs:23947
+- type: 'link'
+  # ../en-US.restext:54 | "Click to see if the Exper..."
+  label: 'restext://Click_SeeExperimentRampageContinues'
+  target: '${Gen3_Isolation_R2_ControlledExperiment_03_ExperimentNotes_next}'
+  snapshot: true
+  onclick:
+  # ../.source/FearoftheUnknown_Eng_v15.cs:23955
+  - type: 'conditional'
+    if: 'Gen3_Isolation_R2_ControlledExperiment_03_ExperimentNotes_next == "" || Gen3_Isolation_R2_ControlledExperiment_03_ExperimentNotes_next == 0'
+    then:
+    # ../.source/FearoftheUnknown_Eng_v15.cs:23957
+    - type: 'assign'
+      var: 'Gen3_Isolation_R2_ControlledExperiment_03_ExperimentNotes_next'
+      expr: '["Gen3_Isolation_R2_ControlledExperiment_04_BankDestroyed", "Gen3_Isolation_R2_ControlledExperiment_04_BankDestroyed", "Gen3_Isolation_R2_ControlledExperiment_05_RampageEnds"].shuffled("SmugEvent2ACont_4")[0]'
+# ../.source/FearoftheUnknown_Eng_v15.cs:23948
+- type: 'assign'
+  var: 'isolationChroniclePage'
+  expr: '16'

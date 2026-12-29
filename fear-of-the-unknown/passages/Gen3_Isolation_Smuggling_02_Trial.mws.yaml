@@ -1,0 +1,73 @@
+﻿# ../.source/FearoftheUnknown_Eng_v15.cs:5184
+---
+format: 'mws/0.6'
+passage_id: 'Gen3_Isolation_Smuggling_02_Trial'
+# ../en-US.restext:610 | "The Trial"
+title: 'restext://Gen3_Isolation_Smuggling_02_Trial_Title'
+layout: 'narration'
+nodes:
+# ../.source/FearoftheUnknown_Eng_v15.cs:5194
+- type: 'text'
+  # ../en-US.restext:174 | "**Letter from {letterWrit..."
+  value: 'restext://Heading_LetterFromLetterWriter_Lead'
+# ../.source/FearoftheUnknown_Eng_v15.cs:5200
+- type: 'include_passage'
+  target: 'Shared_DateText' # ./Shared_DateText.mws.yaml
+# ../.source/FearoftheUnknown_Eng_v15.cs:5203
+- type: 'break'
+  style: 'paragraph'
+# ../.source/FearoftheUnknown_Eng_v15.cs:5205
+- type: 'text'
+  # ../en-US.restext:611 | "I have been served a noti..."
+  value: 'restext://Gen3_Isolation_Smuggling_02_Trial_Narrative'
+# ../.source/FearoftheUnknown_Eng_v15.cs:5206
+- type: 'break'
+  style: 'paragraph'
+# ../.source/FearoftheUnknown_Eng_v15.cs:5210
+- type: 'text'
+  # ../en-US.restext:149 | "**Choose:**"
+  value: 'restext://Heading_ChooseColon'
+# ../.source/FearoftheUnknown_Eng_v15.cs:5217
+- type: 'let'
+  var: '_rnd_trialBribeCost'
+  expr: 'rand_between(1, 2, "S4Con2_0")'
+# ../.source/FearoftheUnknown_Eng_v15.cs:5212
+- type: 'break'
+# ../.source/FearoftheUnknown_Eng_v15.cs:5213
+- type: 'text'
+  # ../en-US.restext:612 | "You may pay **${_rnd_tria..."
+  value: 'restext://Gen3_Isolation_Smuggling_02_Trial_Prompt'
+  lets:
+  - '_rnd_trialBribeCost'
+# ../.source/FearoftheUnknown_Eng_v15.cs:5222
+- type: 'break'
+  style: 'paragraph'
+# ../.source/FearoftheUnknown_Eng_v15.cs:5225
+- type: 'link'
+  # ../en-US.restext:613 | "Pay the $ to the supply a..."
+  label: 'restext://Gen3_Isolation_Smuggling_02_Trial_Choice_PayBribe'
+  target: 'Gen3_Isolation_Smuggling_03_TrialResult' # ./Gen3_Isolation_Smuggling_03_TrialResult.mws.yaml
+  snapshot: true
+  onclick:
+  # ../.source/FearoftheUnknown_Eng_v15.cs:5236
+  - type: 'assign'
+    var: 'trialBribePaid'
+    expr: '1'
+# ../.source/FearoftheUnknown_Eng_v15.cs:5226
+- type: 'break'
+  style: 'paragraph'
+# ../.source/FearoftheUnknown_Eng_v15.cs:5229
+- type: 'link'
+  # ../en-US.restext:614 | "Accept the Outcome."
+  label: 'restext://Gen3_Isolation_Smuggling_02_Trial_Choice_AcceptOutcome'
+  target: 'Gen3_Isolation_Smuggling_03_TrialResult' # ./Gen3_Isolation_Smuggling_03_TrialResult.mws.yaml
+  snapshot: true
+  onclick:
+  # ../.source/FearoftheUnknown_Eng_v15.cs:5243
+  - type: 'assign'
+    var: 'trialBribePaid'
+    expr: '0'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:5244
+  - type: 'assign'
+    var: 'trialOutcome'
+    expr: 'rand_between(0, 2, "S4Con2_1")'

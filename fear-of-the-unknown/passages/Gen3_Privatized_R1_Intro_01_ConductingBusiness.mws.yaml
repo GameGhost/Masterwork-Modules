@@ -1,0 +1,126 @@
+﻿# ../.source/FearoftheUnknown_Eng_v15.cs:4201
+---
+format: 'mws/0.6'
+passage_id: 'Gen3_Privatized_R1_Intro_01_ConductingBusiness'
+# ../en-US.restext:543 | "Conducting Business"
+title: 'restext://Gen3_Privatized_R1_Intro_01_ConductingBusiness_Title'
+# ../en-US.restext:321 | "GENERATION III"
+subtitle: 'restext://Title_GenerationIII'
+tags:
+- 'INTRO'
+layout: 'introduction'
+nodes:
+- type: 'audio_track'
+  asset: 'audio://vo/privatizedintro'
+  # ../en-US.restext:543 | "Conducting Business"
+  title: 'restext://Gen3_Privatized_R1_Intro_01_ConductingBusiness_Title'
+  autoplay: true
+  bgm_behavior: 'pause'
+# ../.source/FearoftheUnknown_Eng_v15.cs:4214
+- type: 'switch'
+  on: 'playerCount'
+  cases:
+  - match: 2
+    nodes:
+    # ../.source/FearoftheUnknown_Eng_v15.cs:4216
+    - type: 'assign'
+      var: 'drawnPlayerName'
+      expr: '[playerNameA, playerNameB].shuffled("PrivatizedIntro_0")[0]'
+  - match: 3
+    nodes:
+    # ../.source/FearoftheUnknown_Eng_v15.cs:4220
+    - type: 'assign'
+      var: 'drawnPlayerName'
+      expr: '[playerNameA, playerNameB, playerNameC].shuffled("PrivatizedIntro_1")[0]'
+  - match: 4
+    nodes:
+    # ../.source/FearoftheUnknown_Eng_v15.cs:4224
+    - type: 'assign'
+      var: 'drawnPlayerName'
+      expr: '[playerNameA, playerNameB, playerNameC, playerNameD].shuffled("PrivatizedIntro_2")[0]'
+# ../.source/FearoftheUnknown_Eng_v15.cs:4230
+- type: 'assign'
+  var: 'featuredPlayerName'
+  expr: 'drawnPlayerName'
+# ../.source/FearoftheUnknown_Eng_v15.cs:4212
+- type: 'text'
+  # Dated 9 August to match the letter ("it is August"); the source's heading said 9 February.
+  # ../en-US.restext:2540 | "**Letter from** **{featur..."
+  value: 'restext://Gen3_Privatized_R1_Intro_01_ConductingBusiness_Heading'
+# ../.source/FearoftheUnknown_Eng_v15.cs:4239
+- type: 'break'
+  style: 'paragraph'
+# ../.source/FearoftheUnknown_Eng_v15.cs:4241
+- type: 'text'
+  # ../en-US.restext:544 | "I will keep this letter b..."
+  value: 'restext://Gen3_Privatized_R1_Intro_01_ConductingBusiness_Narrative_01'
+# ../.source/FearoftheUnknown_Eng_v15.cs:4242
+- type: 'break'
+  style: 'paragraph'
+# ../.source/FearoftheUnknown_Eng_v15.cs:4244
+- type: 'text'
+  # ../en-US.restext:545 | "You are probably interest..."
+  value: 'restext://Gen3_Privatized_R1_Intro_01_ConductingBusiness_Narrative_02'
+# ../.source/FearoftheUnknown_Eng_v15.cs:4245
+- type: 'break'
+  style: 'paragraph'
+# ../.source/FearoftheUnknown_Eng_v15.cs:4247
+- type: 'text'
+  # ../en-US.restext:546 | "News of the day: The Asyl..."
+  value: 'restext://Gen3_Privatized_R1_Intro_01_ConductingBusiness_Narrative_03'
+# ../.source/FearoftheUnknown_Eng_v15.cs:4248
+- type: 'break'
+  style: 'paragraph'
+# ../.source/FearoftheUnknown_Eng_v15.cs:4250
+- type: 'text'
+  # ../en-US.restext:547 | "And I — I am doing well. ..."
+  value: 'restext://Gen3_Privatized_R1_Intro_01_ConductingBusiness_Narrative_04'
+# ../.source/FearoftheUnknown_Eng_v15.cs:4251
+- type: 'break'
+  style: 'paragraph'
+# ../.source/FearoftheUnknown_Eng_v15.cs:4253
+- type: 'text'
+  # ../en-US.restext:548 | "I must work quickly, as I..."
+  value: 'restext://Gen3_Privatized_R1_Intro_01_ConductingBusiness_Narrative_05'
+# ../.source/FearoftheUnknown_Eng_v15.cs:4256
+- type: 'break'
+  style: 'paragraph'
+# ../.source/FearoftheUnknown_Eng_v15.cs:4258
+- type: 'link'
+  # ../en-US.restext:29 | "Click to continue..."
+  label: 'restext://Click_ToContinue'
+  target: 'Gen3_Privatized_R1_Intro_02_AsylumDeteriorated' # ./Gen3_Privatized_R1_Intro_02_AsylumDeteriorated.mws.yaml
+  snapshot: true
+# ../.source/FearoftheUnknown_Eng_v15.cs:4260
+- type: 'assign'
+  var: 'creatureKilled'
+  expr: '0'
+# ../.source/FearoftheUnknown_Eng_v15.cs:4262
+- type: 'assign'
+  var: 'generationPath'
+  expr: '"PEPrivatized"'
+# ../.source/FearoftheUnknown_Eng_v15.cs:4267
+- type: 'conditional'
+  if: 'killedTownsperson == "butcher"'
+  then:
+  # ../.source/FearoftheUnknown_Eng_v15.cs:4269
+  - type: 'assign'
+    var: 'wardenName'
+    # ../en-US.restext:340 | "The Butcher"
+    expr: '"restext://Warden_TheButcher"'
+  else:
+  # ../.source/FearoftheUnknown_Eng_v15.cs:4274
+  - type: 'assign'
+    var: 'wardenName'
+    # ../en-US.restext:549 | "The Bloodsmith"
+    expr: '"restext://Warden_TheBloodsmith"'
+# ../.source/FearoftheUnknown_Eng_v15.cs:4276
+- type: 'assign'
+  var: 'junkPalacePenalty'
+  # ../en-US.restext:550 | Gen3_Privatized_R1_Intro_01_ConductingBusiness_JunkPalacePenalty_1 | "Lose 5VP"
+  # ../en-US.restext:551 | Gen3_Privatized_R1_Intro_01_ConductingBusiness_JunkPalacePenalty_2 | "Discard a Vanity Estate U..."
+  expr: '["restext://Gen3_Privatized_R1_Intro_01_ConductingBusiness_JunkPalacePenalty_1", "restext://Gen3_Privatized_R1_Intro_01_ConductingBusiness_JunkPalacePenalty_2"].shuffled("PrivatizedIntro_4")[0]'
+# ../.source/FearoftheUnknown_Eng_v15.cs:4277
+- type: 'assign'
+  var: 'creepyRewardClaimCount'
+  expr: '0'

@@ -1,0 +1,87 @@
+﻿# ../.source/FearoftheUnknown_Eng_v15.cs:32831
+---
+format: 'mws/0.6'
+passage_id: 'Gen3_Privatized_R3_GenerationEnd_08_WarriorName_C'
+# ../en-US.restext:2122 | Gen3_Privatized_R3_GenerationEnd_08_WarriorName_C_Title_Complete | "{_rpl_completedWarriorNam..."
+# ../en-US.restext:315 | Title_Complete | "Complete"
+title: '{warriorNameC ? "restext://Gen3_Privatized_R3_GenerationEnd_08_WarriorName_C_Title_Complete" : "restext://Title_Complete"}'
+layout: 'narration'
+nodes:
+# ../.source/FearoftheUnknown_Eng_v15.cs:32834
+- type: 'conditional'
+  if: '!warriorNameC_submitted'
+  then:
+  - type: 'popup'
+    layout: 'prompt'
+    content:
+    - type: 'text'
+      # ../en-US.restext:88 | "Please enter the epic nam..."
+      value: 'restext://Prompt_EnterWarriorName'
+    - type: 'input'
+      label: ''
+      var: 'warriorNameC'
+    # ../en-US.restext:359 | "Continue"
+    okay: 'restext://UIButton_Continue'
+    onclose:
+    - type: 'assign'
+      var: 'warriorNameC_submitted'
+      expr: 'true'
+    snapshot: true
+    target: 'Gen3_Privatized_R3_GenerationEnd_08_WarriorName_C' # ./Gen3_Privatized_R3_GenerationEnd_08_WarriorName_C.mws.yaml
+# ../.source/FearoftheUnknown_Eng_v15.cs:32850
+- type: 'conditional'
+  if: 'warriorNameC'
+  then:
+  # ../.source/FearoftheUnknown_Eng_v15.cs:32851
+  - type: 'let'
+    var: '_rpl_completedWarriorNameC'
+    expr: 'warriorNameC.replace("_3", "")'
+# ../.source/FearoftheUnknown_Eng_v15.cs:32858
+- type: 'text'
+  # ../en-US.restext:2123 | "Agility: **{agilityC}**"
+  value: 'restext://Gen3_Privatized_R3_GenerationEnd_08_WarriorName_C_Directive_01'
+# ../.source/FearoftheUnknown_Eng_v15.cs:32863
+- type: 'break'
+# ../.source/FearoftheUnknown_Eng_v15.cs:32864
+- type: 'text'
+  # ../en-US.restext:2124 | "Strength: **{strengthC}**"
+  value: 'restext://Gen3_Privatized_R3_GenerationEnd_08_WarriorName_C_Directive_02'
+# ../.source/FearoftheUnknown_Eng_v15.cs:32869
+- type: 'break'
+# ../.source/FearoftheUnknown_Eng_v15.cs:32870
+- type: 'text'
+  # ../en-US.restext:2125 | "Life: **{lifeC}**"
+  value: 'restext://Gen3_Privatized_R3_GenerationEnd_08_WarriorName_C_Directive_03'
+# ../.source/FearoftheUnknown_Eng_v15.cs:32875
+- type: 'break'
+  style: 'paragraph'
+# ../.source/FearoftheUnknown_Eng_v15.cs:32879
+- type: 'text'
+  # ../en-US.restext:187 | "**You are ready for a tri..."
+  value: 'restext://Heading_ReadyForTrialByCombat'
+# ../.source/FearoftheUnknown_Eng_v15.cs:32881
+- type: 'break'
+  style: 'paragraph'
+# ../.source/FearoftheUnknown_Eng_v15.cs:32883
+- type: 'text'
+  # ../en-US.restext:94 | "If this is correct, please "
+  value: 'restext://Directive_IfCorrectPlease_Fragment'
+# ../.source/FearoftheUnknown_Eng_v15.cs:32884
+- type: 'link'
+  # ../en-US.restext:59 | "click to continue..."
+  label: 'restext://Click_ToContinue_Lower'
+  target: 'Gen3_Privatized_R3_GenerationEnd_04_WarriorStart_D' # ./Gen3_Privatized_R3_GenerationEnd_04_WarriorStart_D.mws.yaml
+  snapshot: true
+# ../.source/FearoftheUnknown_Eng_v15.cs:32885
+- type: 'break'
+  style: 'paragraph'
+# ../.source/FearoftheUnknown_Eng_v15.cs:32888
+- type: 'text'
+  # ../en-US.restext:95 | "If this is in error, please "
+  value: 'restext://Directive_IfErrorPlease_Fragment'
+# ../.source/FearoftheUnknown_Eng_v15.cs:32889
+- type: 'link'
+  # ../en-US.restext:52 | "return to the start..."
+  label: 'restext://Click_ReturnToStart'
+  target: 'Gen3_Privatized_R3_GenerationEnd_04_WarriorStart_C' # ./Gen3_Privatized_R3_GenerationEnd_04_WarriorStart_C.mws.yaml
+  snapshot: true

@@ -1,0 +1,89 @@
+﻿# ../.source/FearoftheUnknown_Eng_v15.cs:35586
+---
+format: 'mws/0.6'
+passage_id: 'Gen3_Liberal_R2_EconomicStimulus_06_BribeResult'
+# ../en-US.restext:2315 | "Bribe Resolved"
+title: 'restext://Gen3_Liberal_R2_EconomicStimulus_06_BribeResult_Title'
+tags:
+- 'revised'
+layout: 'narration'
+nodes:
+# ../.source/FearoftheUnknown_Eng_v15.cs:35594
+- type: 'text'
+  # ../en-US.restext:2316 | "Count up all coins offere..."
+  value: 'restext://Gen3_Liberal_R2_EconomicStimulus_06_BribeResult_Directive'
+# ../.source/FearoftheUnknown_Eng_v15.cs:35604
+- type: 'break'
+  style: 'paragraph'
+# ../.source/FearoftheUnknown_Eng_v15.cs:35608
+- type: 'text'
+  # ../en-US.restext:149 | "**Choose:**"
+  value: 'restext://Heading_ChooseColon'
+# ../.source/FearoftheUnknown_Eng_v15.cs:35610
+- type: 'break'
+  style: 'paragraph'
+# ../.source/FearoftheUnknown_Eng_v15.cs:35613
+- type: 'link'
+  # ../en-US.restext:2317 | "Click here if the bribe s..."
+  label: 'restext://Gen3_Liberal_R2_EconomicStimulus_06_BribeResult_Choice_BribeSucceeded'
+  target: '__UNREACHABLE__'
+  snapshot: true
+  onclick:
+  # ../.source/FearoftheUnknown_Eng_v15.cs:35624
+  - type: 'assign'
+    var: 'bribeSucceeded'
+    expr: '"yes"'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:35625
+  - type: 'conditional'
+    if: 'creatureRequestOutcome == 2'
+    then:
+    # ../.source/FearoftheUnknown_Eng_v15.cs:35627
+    - type: 'goto'
+      target: 'Gen3_Liberal_R2_EconomicStimulus_07_CreatureIntervenes' # ./Gen3_Liberal_R2_EconomicStimulus_07_CreatureIntervenes.mws.yaml
+    else:
+    # ../.source/FearoftheUnknown_Eng_v15.cs:35631
+    - type: 'switch'
+      on: 'liberalEventChoice'
+      cases:
+      - match: 'taxes'
+        nodes:
+        # ../.source/FearoftheUnknown_Eng_v15.cs:35633
+        - type: 'goto'
+          target: 'Gen3_Liberal_R2_EconomicStimulus_08_EstateTaxes' # ./Gen3_Liberal_R2_EconomicStimulus_08_EstateTaxes.mws.yaml
+      - match: 'nationalist'
+        nodes:
+        # ../.source/FearoftheUnknown_Eng_v15.cs:35637
+        - type: 'goto'
+          target: 'Gen3_Liberal_R2_EconomicStimulus_08_EthnicSeparatism' # ./Gen3_Liberal_R2_EconomicStimulus_08_EthnicSeparatism.mws.yaml
+# ../.source/FearoftheUnknown_Eng_v15.cs:35614
+- type: 'break'
+  style: 'paragraph'
+# ../.source/FearoftheUnknown_Eng_v15.cs:35617
+- type: 'link'
+  # ../en-US.restext:2318 | "Click here if the bribe c..."
+  label: 'restext://Gen3_Liberal_R2_EconomicStimulus_06_BribeResult_Choice_BribeNotMade'
+  snapshot: true
+  onclick:
+  # ../.source/FearoftheUnknown_Eng_v15.cs:35645
+  - type: 'assign'
+    var: 'bribeSucceeded'
+    expr: '"no"'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:35646
+  - type: 'conditional'
+    if: 'creatureRequestOutcome == 2'
+    then:
+    # ../.source/FearoftheUnknown_Eng_v15.cs:35648
+    - type: 'goto'
+      target: 'Gen3_Liberal_R2_EconomicStimulus_07_CreatureIntervenes' # ./Gen3_Liberal_R2_EconomicStimulus_07_CreatureIntervenes.mws.yaml
+    else:
+    # ../.source/FearoftheUnknown_Eng_v15.cs:35652
+    - type: 'conditional'
+      if: 'Gen3_Liberal_R2_EconomicStimulus_06_BribeResult_next == "" || Gen3_Liberal_R2_EconomicStimulus_06_BribeResult_next == 0'
+      then:
+      # ../.source/FearoftheUnknown_Eng_v15.cs:35654
+      - type: 'assign'
+        var: 'Gen3_Liberal_R2_EconomicStimulus_06_BribeResult_next'
+        expr: '["Gen3_Liberal_R2_EconomicStimulus_08_EstateTaxes", "Gen3_Liberal_R2_EconomicStimulus_08_EthnicSeparatism"].shuffled("LiberalEvent2ab_0")[0]'
+    # ../.source/FearoftheUnknown_Eng_v15.cs:35656
+    - type: 'goto'
+      target: '${Gen3_Liberal_R2_EconomicStimulus_06_BribeResult_next}'

@@ -1,0 +1,64 @@
+﻿# ../.source/FearoftheUnknown_Eng_v15.cs:5257
+---
+format: 'mws/0.6'
+passage_id: 'Gen3_Isolation_Smuggling_02_PoliticsAsUsual'
+# ../en-US.restext:617 | "Politics as Usual"
+title: 'restext://Gen3_Isolation_Smuggling_02_PoliticsAsUsual_Title'
+layout: 'narration'
+nodes:
+# ../.source/FearoftheUnknown_Eng_v15.cs:5267
+- type: 'text'
+  # ../en-US.restext:174 | "**Letter from {letterWrit..."
+  value: 'restext://Heading_LetterFromLetterWriter_Lead'
+# ../.source/FearoftheUnknown_Eng_v15.cs:5273
+- type: 'include_passage'
+  target: 'Shared_DateText' # ./Shared_DateText.mws.yaml
+# ../.source/FearoftheUnknown_Eng_v15.cs:5276
+- type: 'break'
+  style: 'paragraph'
+# ../.source/FearoftheUnknown_Eng_v15.cs:5278
+- type: 'text'
+  # ../en-US.restext:618 | "I will not carry on this ..."
+  value: 'restext://Gen3_Isolation_Smuggling_02_PoliticsAsUsual_Narrative_01'
+# ../.source/FearoftheUnknown_Eng_v15.cs:5282
+- type: 'break'
+  style: 'paragraph'
+# ../.source/FearoftheUnknown_Eng_v15.cs:5284
+- type: 'text'
+  # ../en-US.restext:619 | "It does not matter. The p..."
+  value: 'restext://Gen3_Isolation_Smuggling_02_PoliticsAsUsual_Narrative_02'
+# ../.source/FearoftheUnknown_Eng_v15.cs:5287
+- type: 'assign'
+  var: 'smugglingConfessionOutcome'
+  expr: 'rand_between(1, 2, "S4Con3_0")'
+# ../.source/FearoftheUnknown_Eng_v15.cs:5288
+- type: 'break'
+  style: 'paragraph'
+# ../.source/FearoftheUnknown_Eng_v15.cs:5292
+- type: 'popup'
+  layout: 'setup'
+  # ../en-US.restext:29 | "Click to continue..."
+  label: 'restext://Click_ToContinue'
+  target: '${round == 11 ? "Gen3_Isolation_R2_Hub" : "Gen3_Isolation_R3_Hub"}' # ./Gen3_Isolation_R2_Hub.mws.yaml, ./Gen3_Isolation_R3_Hub.mws.yaml
+  # ../en-US.restext:357 | "Close"
+  okay: 'restext://UIButton_Close'
+  snapshot: true
+  header:
+  # ../.source/FearoftheUnknown_Eng_v15.cs:5318
+  - type: 'image'
+    asset: 'image://setup/Creepy_Icon'
+    style: 'setup-image'
+  content:
+  # ../.source/FearoftheUnknown_Eng_v15.cs:5321
+  - type: 'conditional'
+    if: 'smugglingConfessionOutcome == 1'
+    then:
+    # ../.source/FearoftheUnknown_Eng_v15.cs:5323
+    - type: 'text'
+      # ../en-US.restext:102 | "Nothing happens."
+      value: 'restext://Directive_NothingHappens'
+    else:
+    # ../.source/FearoftheUnknown_Eng_v15.cs:5328
+    - type: 'text'
+      # ../en-US.restext:620 | "Gain 1 {icon:creepy_icon}..."
+      value: 'restext://Gen3_Isolation_Smuggling_02_PoliticsAsUsual_Directive_GainOneCreepy'

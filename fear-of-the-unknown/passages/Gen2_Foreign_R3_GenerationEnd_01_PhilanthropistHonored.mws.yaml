@@ -1,0 +1,78 @@
+﻿# ../.source/FearoftheUnknown_Eng_v15.cs:5441
+---
+format: 'mws/0.6'
+passage_id: 'Gen2_Foreign_R3_GenerationEnd_01_PhilanthropistHonored'
+# ../en-US.restext:630 | "Most Honored Philanthropist"
+title: 'restext://Gen2_Foreign_R3_GenerationEnd_01_PhilanthropistHonored_Title'
+layout: 'narration'
+nodes:
+# ../.source/FearoftheUnknown_Eng_v15.cs:5451
+- type: 'text'
+  # ../en-US.restext:179 | "**Newsprint - {newspaperN..."
+  value: 'restext://Heading_Newsprint_13Feb1891_FromNewspaper'
+# ../.source/FearoftheUnknown_Eng_v15.cs:5460
+- type: 'break'
+  style: 'paragraph'
+# ../.source/FearoftheUnknown_Eng_v15.cs:5462
+- type: 'text'
+  # ../en-US.restext:631 | "The mayor of the town, in..."
+  value: 'restext://Gen2_Foreign_R3_GenerationEnd_01_PhilanthropistHonored_Narrative'
+# ../.source/FearoftheUnknown_Eng_v15.cs:5471
+- type: 'break'
+  style: 'paragraph'
+# ../.source/FearoftheUnknown_Eng_v15.cs:5475
+- type: 'popup'
+  layout: 'setup'
+  # ../en-US.restext:29 | "Click to continue..."
+  label: 'restext://Click_ToContinue'
+  target: '${Gen2_Foreign_R3_GenerationEnd_01_PhilanthropistHonored_next}'
+  # ../en-US.restext:357 | "Close"
+  okay: 'restext://UIButton_Close'
+  snapshot: true
+  header:
+  # ../.source/FearoftheUnknown_Eng_v15.cs:5500
+  - type: 'image'
+    asset: 'image://setup/S2_BrickTokens'
+    style: 'setup-image'
+  content:
+  # ../.source/FearoftheUnknown_Eng_v15.cs:5489
+  - type: 'conditional'
+    if: 'Gen2_Foreign_R3_GenerationEnd_01_PhilanthropistHonored_next == "" || Gen2_Foreign_R3_GenerationEnd_01_PhilanthropistHonored_next == 0'
+    then:
+    # ../.source/FearoftheUnknown_Eng_v15.cs:5491
+    - type: 'assign'
+      var: 'Gen2_Foreign_R3_GenerationEnd_01_PhilanthropistHonored_next'
+      expr: '["Gen2_Foreign_R3_GenerationEnd_02_MemorialFate", "Gen2_Foreign_R3_GenerationEnd_02_WitchHuntFate"].shuffled("S4IsoBrick_0")[0]'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:5488
+  - type: 'break'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:5518
+  - type: 'let'
+    var: '_rnd_mostBricksVP'
+    expr: 'rand_between(2, 5, "S4IsoBrick_1")'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:5501
+  - type: 'break'
+    style: 'paragraph'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:5503
+  - type: 'text'
+    # ../en-US.restext:632 | "The player who collected ..."
+    value: 'restext://Gen2_Foreign_R3_GenerationEnd_01_PhilanthropistHonored_Directive_01'
+    lets:
+    - '_rnd_mostBricksVP'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:5527
+  - type: 'break'
+    style: 'paragraph'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:5529
+  - type: 'conditional'
+    if: 'playerCount >= 4'
+    then:
+    # ../.source/FearoftheUnknown_Eng_v15.cs:5531
+    - type: 'text'
+      # ../en-US.restext:633 | "The player who collected ..."
+      value: 'restext://Gen2_Foreign_R3_GenerationEnd_01_PhilanthropistHonored_Directive_02'
+    # ../.source/FearoftheUnknown_Eng_v15.cs:5542
+    - type: 'break'
+      style: 'paragraph'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:5547
+  - type: 'text'
+    # ../en-US.restext:634 | "_Note: Do not discard the..."
+    value: 'restext://Gen2_Foreign_R3_GenerationEnd_01_PhilanthropistHonored_Directive_03'

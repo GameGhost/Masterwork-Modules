@@ -1,0 +1,75 @@
+﻿# Extracted content unchanged, plus an appended "Ending Unlocked" popup. See
+# Ending_ModelCity.mws.yaml's own comment for the full rationale.
+# ../.source/FearoftheUnknown_Eng_v15.cs:29574
+---
+format: 'mws/0.6'
+passage_id: 'Ending_Committed'
+# ../en-US.restext:1876 | "Committed"
+title: 'restext://Ending_Committed_Title'
+layout: 'narration'
+nodes:
+# ../.source/FearoftheUnknown_Eng_v15.cs:29585
+- type: 'text'
+  # ../en-US.restext:1877 | "**Case File: {winnerName}..."
+  value: 'restext://Ending_Committed_Heading'
+# ../.source/FearoftheUnknown_Eng_v15.cs:29594
+- type: 'break'
+  style: 'paragraph'
+# ../.source/FearoftheUnknown_Eng_v15.cs:29596
+- type: 'text'
+  # ../en-US.restext:1878 | "Patient exhibits no signs..."
+  value: 'restext://Ending_Committed_Narrative_01'
+# ../.source/FearoftheUnknown_Eng_v15.cs:29597
+- type: 'break'
+  style: 'paragraph'
+# ../.source/FearoftheUnknown_Eng_v15.cs:29599
+- type: 'text'
+  # ../en-US.restext:1879 | "Demeanor: calm, distant. ..."
+  value: 'restext://Ending_Committed_Narrative_02'
+# ../.source/FearoftheUnknown_Eng_v15.cs:29600
+- type: 'break'
+  style: 'paragraph'
+# ../.source/FearoftheUnknown_Eng_v15.cs:29602
+- type: 'text'
+  # ../en-US.restext:1880 | "Stitching area appears to..."
+  value: 'restext://Ending_Committed_Narrative_03'
+# ../.source/FearoftheUnknown_Eng_v15.cs:29604
+- type: 'break'
+  style: 'paragraph'
+# ../.source/FearoftheUnknown_Eng_v15.cs:29606
+- type: 'text'
+  # ../en-US.restext:1881 | "Physician Assessment: Rem..."
+  value: 'restext://Ending_Committed_Narrative_04'
+# ../.source/FearoftheUnknown_Eng_v15.cs:29608
+- type: 'break'
+  style: 'paragraph'
+# ../.source/FearoftheUnknown_Eng_v15.cs:29611
+- type: 'text'
+  # ../en-US.restext:217 | "THE END?"
+  value: 'restext://Heading_TheEndQuestion'
+# - type: 'record'
+#   id: 'ending_fotu_end7'
+# - type: 'record'
+#   id: 'endings_discovered'
+- type: 'popup'
+  layout: 'game_complete'
+  # ../en-US.restext:2490 | "The End"
+  label: 'restext://Common_TheEnd'
+  style: 'btn-forward'
+  header:
+  - type: 'image'
+    asset: 'image://picture_fotu_clean'
+  content:
+  - type: 'let'
+    var: 'endingTitle'
+    # ../en-US.restext:1876 | "Committed"
+    expr: '"restext://Ending_Committed_Title"'
+  - type: 'text'
+    # ../en-US.restext:2493 | "You have unlocked **{endi..."
+    value: 'restext://Common_YouHaveUnlockedEnding'
+    style: 'popup-title'
+    lets:
+    - 'endingTitle'
+  # ../en-US.restext:2488 | "Close"
+  okay: 'restext://Common_Close'
+  target: 'app::gameover'

@@ -1,0 +1,50 @@
+﻿# ../.source/FearoftheUnknown_Eng_v15.cs:19802
+---
+format: 'mws/0.6'
+passage_id: 'Gen2_Creature_R3_GenerationEnd_07_PaymentRefused_B'
+# ../en-US.restext:343 | "The Count is Disappointed"
+title: 'restext://Title_TheCountIsDisappointed'
+tags:
+- 'format'
+- 'question'
+layout: 'narration'
+nodes:
+# ../.source/FearoftheUnknown_Eng_v15.cs:19812
+- type: 'text'
+  # ../en-US.restext:163 | "**Journal of {playerNameB..."
+  value: 'restext://Heading_Journal_1892_OfPlayer_B'
+# ../.source/FearoftheUnknown_Eng_v15.cs:19821
+- type: 'break'
+  style: 'paragraph'
+# ../.source/FearoftheUnknown_Eng_v15.cs:19823
+- type: 'text'
+  # ../en-US.restext:233 | "\"Our employer will not b..."
+  value: 'restext://Narrative_EmployerNotPleased'
+# ../.source/FearoftheUnknown_Eng_v15.cs:19824
+- type: 'break'
+  style: 'paragraph'
+# ../.source/FearoftheUnknown_Eng_v15.cs:19827
+- type: 'link'
+  # ../en-US.restext:29 | "Click to continue..."
+  label: 'restext://Click_ToContinue'
+  target: '__UNREACHABLE__'
+  snapshot: true
+  onclick:
+  # ../.source/FearoftheUnknown_Eng_v15.cs:19834
+  - type: 'assign'
+    var: 'businessmanDebtB'
+    expr: 'businessmanDebtB + 1'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:19835
+  - type: 'conditional'
+    if: 'playerCount > 2'
+    then:
+    # ../.source/FearoftheUnknown_Eng_v15.cs:19837
+    - type: 'goto'
+      target: 'Gen2_Creature_R3_GenerationEnd_06_PaymentDemand_C' # ./Gen2_Creature_R3_GenerationEnd_06_PaymentDemand_C.mws.yaml
+  # ../.source/FearoftheUnknown_Eng_v15.cs:19839
+  - type: 'conditional'
+    if: 'playerCount == 2'
+    then:
+    # ../.source/FearoftheUnknown_Eng_v15.cs:19841
+    - type: 'goto'
+      target: 'Gen2_Creature_R3_GenerationEnd_08_FateDraw' # ./Gen2_Creature_R3_GenerationEnd_08_FateDraw.mws.yaml

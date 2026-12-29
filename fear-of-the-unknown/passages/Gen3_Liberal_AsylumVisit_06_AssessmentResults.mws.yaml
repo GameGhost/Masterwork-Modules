@@ -1,0 +1,261 @@
+﻿# ../.source/FearoftheUnknown_Eng_v15.cs:37878
+---
+format: 'mws/0.6'
+passage_id: 'Gen3_Liberal_AsylumVisit_06_AssessmentResults'
+# ../en-US.restext:182 | "Patient {patientName}"
+title: 'restext://Title_Patient'
+# ../en-US.restext:145 | "Assessment Results"
+subtitle: 'restext://Subtitle_AssessmentResults'
+tags:
+- 'revised'
+layout: 'narration'
+nodes:
+# ../.source/FearoftheUnknown_Eng_v15.cs:37891
+- type: 'let'
+  var: '_rnd_metabolismTestResult'
+  # ../en-US.restext:2458 | Gen3_Liberal_AsylumVisit_06_AssessmentResults_MetabolismTestResult_1 | "an abnormally low result ..."
+  # ../en-US.restext:2459 | Gen3_Liberal_AsylumVisit_06_AssessmentResults_MetabolismTestResult_2 | "a reasonably low result w..."
+  # ../en-US.restext:2460 | Gen3_Liberal_AsylumVisit_06_AssessmentResults_MetabolismTestResult_3 | "no statistically signific..."
+  # ../en-US.restext:2461 | Gen3_Liberal_AsylumVisit_06_AssessmentResults_MetabolismTestResult_4 | "a slightly higher result ..."
+  # ../en-US.restext:2462 | Gen3_Liberal_AsylumVisit_06_AssessmentResults_MetabolismTestResult_5 | "an abnormally high percen..."
+  expr: '["restext://Gen3_Liberal_AsylumVisit_06_AssessmentResults_MetabolismTestResult_1", "restext://Gen3_Liberal_AsylumVisit_06_AssessmentResults_MetabolismTestResult_2", "restext://Gen3_Liberal_AsylumVisit_06_AssessmentResults_MetabolismTestResult_3", "restext://Gen3_Liberal_AsylumVisit_06_AssessmentResults_MetabolismTestResult_4", "restext://Gen3_Liberal_AsylumVisit_06_AssessmentResults_MetabolismTestResult_5"].shuffled("AsylumTestResults_0")[0]'
+# ../.source/FearoftheUnknown_Eng_v15.cs:37897
+- type: 'let'
+  var: '_rnd_physicalExamResult'
+  # ../en-US.restext:2463 | Gen3_Liberal_AsylumVisit_06_AssessmentResults_PhysicalExamResult_1 | "minor signs of malnutriti..."
+  # ../en-US.restext:2464 | Gen3_Liberal_AsylumVisit_06_AssessmentResults_PhysicalExamResult_2 | "a healthy individual with..."
+  # ../en-US.restext:2465 | Gen3_Liberal_AsylumVisit_06_AssessmentResults_PhysicalExamResult_3 | "nothing particularly conc..."
+  # ../en-US.restext:2466 | Gen3_Liberal_AsylumVisit_06_AssessmentResults_PhysicalExamResult_4 | "signs of obesity due to a..."
+  expr: '["restext://Gen3_Liberal_AsylumVisit_06_AssessmentResults_PhysicalExamResult_1", "restext://Gen3_Liberal_AsylumVisit_06_AssessmentResults_PhysicalExamResult_2", "restext://Gen3_Liberal_AsylumVisit_06_AssessmentResults_PhysicalExamResult_3", "restext://Gen3_Liberal_AsylumVisit_06_AssessmentResults_PhysicalExamResult_4"].shuffled("AsylumTestResults_1")[0]'
+# ../.source/FearoftheUnknown_Eng_v15.cs:37889
+- type: 'text'
+  # ../en-US.restext:2467 | "After completion of a ful..."
+  value: 'restext://Gen3_Liberal_AsylumVisit_06_AssessmentResults_Narrative_Evaluation'
+  lets:
+  - '_rnd_metabolismTestResult'
+  - '_rnd_physicalExamResult'
+# ../.source/FearoftheUnknown_Eng_v15.cs:37901
+- type: 'break'
+  style: 'paragraph'
+# ../.source/FearoftheUnknown_Eng_v15.cs:37903
+- type: 'conditional'
+  if: 'assessmentScore <= 3'
+  then:
+  # ../.source/FearoftheUnknown_Eng_v15.cs:37905
+  - type: 'conditional'
+    if: 'assessmentReport == "" || assessmentReport == 0'
+    then:
+    # ../.source/FearoftheUnknown_Eng_v15.cs:37907
+    - type: 'assign'
+      var: 'assessmentReport'
+      expr: 'rand_between(1, 5, "AsylumTestResults_2")'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:37909
+  - type: 'assign'
+    var: 'assessmentReportShown'
+    expr: 'assessmentReport'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:37910
+  - type: 'switch'
+    on: 'assessmentReportShown'
+    cases:
+    - match: 1
+      nodes:
+      # ../.source/FearoftheUnknown_Eng_v15.cs:37912
+      - type: 'text'
+        # ../en-US.restext:2469 | "It is of my informed opin..."
+        value: 'restext://Gen3_Liberal_AsylumVisit_06_AssessmentResults_AssessmentReport_1'
+      # ../.source/FearoftheUnknown_Eng_v15.cs:37921
+      - type: 'break'
+        style: 'paragraph'
+    - match: 2
+      nodes:
+      # ../.source/FearoftheUnknown_Eng_v15.cs:37927
+      - type: 'text'
+        # ../en-US.restext:2470 | "Patient {patientName} has..."
+        value: 'restext://Gen3_Liberal_AsylumVisit_06_AssessmentResults_AssessmentReport_2'
+      # ../.source/FearoftheUnknown_Eng_v15.cs:37933
+      - type: 'break'
+        style: 'paragraph'
+    - match: 3
+      nodes:
+      # ../.source/FearoftheUnknown_Eng_v15.cs:37939
+      - type: 'text'
+        # ../en-US.restext:2471 | "I have offered training t..."
+        value: 'restext://Gen3_Liberal_AsylumVisit_06_AssessmentResults_AssessmentReport_3'
+      # ../.source/FearoftheUnknown_Eng_v15.cs:37944
+      - type: 'break'
+        style: 'paragraph'
+    - match: 4
+      nodes:
+      # ../.source/FearoftheUnknown_Eng_v15.cs:37950
+      - type: 'text'
+        # ../en-US.restext:2472 | "After several aggressive ..."
+        value: 'restext://Gen3_Liberal_AsylumVisit_06_AssessmentResults_AssessmentReport_4'
+      # ../.source/FearoftheUnknown_Eng_v15.cs:37953
+      - type: 'break'
+        style: 'paragraph'
+    - match: 5
+      nodes:
+      # ../.source/FearoftheUnknown_Eng_v15.cs:37959
+      - type: 'text'
+        # ../en-US.restext:2473 | "It appears patient {patie..."
+        value: 'restext://Gen3_Liberal_AsylumVisit_06_AssessmentResults_AssessmentReport_5'
+      # ../.source/FearoftheUnknown_Eng_v15.cs:37962
+      - type: 'break'
+        style: 'paragraph'
+  else:
+  # ../.source/FearoftheUnknown_Eng_v15.cs:37969
+  - type: 'text'
+    # ../en-US.restext:2468 | "Patient {patientName} has..."
+    value: 'restext://Gen3_Liberal_AsylumVisit_06_AssessmentResults_Narrative_PermanentResidency'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:37972
+  - type: 'break'
+    style: 'paragraph'
+# ../.source/FearoftheUnknown_Eng_v15.cs:37976
+- type: 'break'
+  style: 'paragraph'
+# ../.source/FearoftheUnknown_Eng_v15.cs:37979
+- type: 'popup'
+  layout: 'setup'
+  # ../en-US.restext:29 | "Click to continue..."
+  label: 'restext://Click_ToContinue'
+  target: '${round == 19 ? "Gen3_Liberal_R1_Hub" : round == 20 ? "Gen3_Liberal_R2_Hub" : "Gen3_Liberal_R3_Hub"}' # ./Gen3_Liberal_R1_Hub.mws.yaml, ./Gen3_Liberal_R2_Hub.mws.yaml, ./Gen3_Liberal_R3_Hub.mws.yaml
+  # ../en-US.restext:357 | "Close"
+  okay: 'restext://UIButton_Close'
+  snapshot: true
+  header:
+  - type: 'conditional'
+    if: 'assessmentScore <= 3'
+    then:
+    # ../.source/FearoftheUnknown_Eng_v15.cs:38003
+    - type: 'switch'
+      on: 'assessmentReportShown'
+      cases:
+      - match: 1
+        nodes:
+        # ../.source/FearoftheUnknown_Eng_v15.cs:38009
+        - type: 'image'
+          asset: 'image://setup/Money_Icon'
+          style: 'setup-image'
+      - match: 2
+        nodes:
+        # ../.source/FearoftheUnknown_Eng_v15.cs:38030
+        - type: 'image'
+          asset: 'image://setup/MaladjustmentBack'
+          style: 'setup-image'
+      - match: 3
+        nodes:
+        # ../.source/FearoftheUnknown_Eng_v15.cs:38052
+        - type: 'image'
+          asset: 'image://setup/Caretaker'
+          style: 'setup-image'
+      - match: 4
+        nodes:
+        # ../.source/FearoftheUnknown_Eng_v15.cs:38078
+        - type: 'image'
+          asset: 'image://setup/MaladjustmentBack'
+          style: 'setup-image'
+      - match: 5
+        nodes:
+        # ../.source/FearoftheUnknown_Eng_v15.cs:38096
+        - type: 'image'
+          asset: 'image://setup/Caretaker'
+          style: 'setup-image'
+    else:
+    # ../.source/FearoftheUnknown_Eng_v15.cs:38118
+    - type: 'image'
+      asset: 'image://setup/Self'
+      style: 'setup-image'
+  content:
+  - type: 'conditional'
+    if: 'assessmentScore <= 3'
+    then:
+    # ../.source/FearoftheUnknown_Eng_v15.cs:38003
+    - type: 'switch'
+      on: 'assessmentReportShown'
+      cases:
+      - match: 1
+        nodes:
+        # ../.source/FearoftheUnknown_Eng_v15.cs:38012
+        - type: 'text'
+          # ../en-US.restext:2477 | "Pay **$1 to the supply** ..."
+          value: 'restext://Gen3_Liberal_AsylumVisit_06_AssessmentResults_Directive_PayOrLoseVP'
+        # ../.source/FearoftheUnknown_Eng_v15.cs:38018
+        - type: 'break'
+          style: 'paragraph'
+        # ../.source/FearoftheUnknown_Eng_v15.cs:38020
+        - type: 'text'
+          # ../en-US.restext:118 | "Then, return your {icon:c..."
+          value: 'restext://Directive_ReturnCreepyMarkerStart'
+      - match: 2
+        nodes:
+        # ../.source/FearoftheUnknown_Eng_v15.cs:38033
+        - type: 'text'
+          # ../en-US.restext:2478 | "Gain a **Maladjustment** ..."
+          value: 'restext://Gen3_Liberal_AsylumVisit_06_AssessmentResults_Directive_GainMaladjustment'
+        # ../.source/FearoftheUnknown_Eng_v15.cs:38040
+        - type: 'break'
+          style: 'paragraph'
+        # ../.source/FearoftheUnknown_Eng_v15.cs:38042
+        - type: 'text'
+          # ../en-US.restext:118 | "Then, return your {icon:c..."
+          value: 'restext://Directive_ReturnCreepyMarkerStart'
+      - match: 3
+        nodes:
+        # ../.source/FearoftheUnknown_Eng_v15.cs:38055
+        - type: 'text'
+          # ../en-US.restext:2479 | "Immediately place one of ..."
+          value: 'restext://Gen3_Liberal_AsylumVisit_06_AssessmentResults_Directive_CaretakerToLost'
+        # ../.source/FearoftheUnknown_Eng_v15.cs:38066
+        - type: 'break'
+          style: 'paragraph'
+        # ../.source/FearoftheUnknown_Eng_v15.cs:38068
+        - type: 'text'
+          # ../en-US.restext:118 | "Then, return your {icon:c..."
+          value: 'restext://Directive_ReturnCreepyMarkerStart'
+      - match: 4
+        nodes:
+        # ../.source/FearoftheUnknown_Eng_v15.cs:38081
+        - type: 'text'
+          # ../en-US.restext:2478 | "Gain a **Maladjustment** ..."
+          value: 'restext://Gen3_Liberal_AsylumVisit_06_AssessmentResults_Directive_GainMaladjustment'
+        # ../.source/FearoftheUnknown_Eng_v15.cs:38088
+        - type: 'break'
+          style: 'paragraph'
+        # ../.source/FearoftheUnknown_Eng_v15.cs:38090
+        - type: 'text'
+          # ../en-US.restext:118 | "Then, return your {icon:c..."
+          value: 'restext://Directive_ReturnCreepyMarkerStart'
+      - match: 5
+        nodes:
+        # ../.source/FearoftheUnknown_Eng_v15.cs:38102
+        - type: 'text'
+          # ../en-US.restext:2480 | "Gain 2 {icon:insanity_icon}."
+          value: 'restext://Gen3_Liberal_AsylumVisit_06_AssessmentResults_Directive_GainInsanity'
+        # ../.source/FearoftheUnknown_Eng_v15.cs:38105
+        - type: 'break'
+          style: 'paragraph'
+        # ../.source/FearoftheUnknown_Eng_v15.cs:38107
+        - type: 'text'
+          # ../en-US.restext:118 | "Then, return your {icon:c..."
+          value: 'restext://Directive_ReturnCreepyMarkerStart'
+    else:
+    # ../.source/FearoftheUnknown_Eng_v15.cs:38121
+    - type: 'conditional'
+      if: 'round == 0'
+      then:
+      # ../.source/FearoftheUnknown_Eng_v15.cs:38123
+      - type: 'text'
+        # ../en-US.restext:2475 | "Lose 4 VP."
+        value: 'restext://Gen3_Liberal_AsylumVisit_06_AssessmentResults_Directive_LoseFourVP'
+      else:
+      # ../.source/FearoftheUnknown_Eng_v15.cs:38127
+      - type: 'text'
+        # ../en-US.restext:2474 | "If you have not placed yo..."
+        value: 'restext://Gen3_Liberal_AsylumVisit_06_AssessmentResults_Directive_SelfToLost'
+    # ../.source/FearoftheUnknown_Eng_v15.cs:38135
+    - type: 'break'
+      style: 'paragraph'
+    # ../.source/FearoftheUnknown_Eng_v15.cs:38137
+    - type: 'text'
+      # ../en-US.restext:2476 | "Then, **remove your** {ic..."
+      value: 'restext://Gen3_Liberal_AsylumVisit_06_AssessmentResults_Directive_RemoveCreepyMarker'

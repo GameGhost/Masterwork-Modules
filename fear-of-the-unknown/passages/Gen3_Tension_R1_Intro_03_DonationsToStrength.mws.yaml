@@ -1,0 +1,111 @@
+﻿# ../.source/FearoftheUnknown_Eng_v15.cs:31535
+---
+format: 'mws/0.6'
+passage_id: 'Gen3_Tension_R1_Intro_03_DonationsToStrength'
+# ../en-US.restext:2019 | "Our Donations to Strength"
+title: 'restext://Gen3_Tension_R1_Intro_03_DonationsToStrength_Title'
+layout: 'narration'
+nodes:
+# ../.source/FearoftheUnknown_Eng_v15.cs:31537
+- type: 'conditional'
+  if: 'generationTwoOutcome == "witch"'
+  then:
+  # ../.source/FearoftheUnknown_Eng_v15.cs:31545
+  - type: 'include_passage'
+    target: 'Shared_JournalHeading' # ./Shared_JournalHeading.mws.yaml
+  # ../.source/FearoftheUnknown_Eng_v15.cs:31546
+  - type: 'break'
+    style: 'paragraph'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:31548
+  - type: 'text'
+    # ../en-US.restext:2020 | "It was clear our donation..."
+    value: 'restext://Gen3_Tension_R1_Intro_03_DonationsToStrength_Narrative'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:31555
+  - type: 'break'
+    style: 'paragraph'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:31559
+  - type: 'text'
+    # ../en-US.restext:2021 | "**Brick Count**"
+    value: 'restext://Gen3_Tension_R1_Intro_03_DonationsToStrength_Heading'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:31561
+  - type: 'break'
+    style: 'paragraph'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:31563
+  - type: 'text'
+    # ../en-US.restext:2022 | "Count up all Memorial bri..."
+    value: 'restext://Gen3_Tension_R1_Intro_03_DonationsToStrength_Directive_CountBricks'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:31564
+  - type: 'break'
+    style: 'paragraph'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:31566
+  - type: 'text'
+    # ../en-US.restext:96 | "If "
+    value: 'restext://Directive_If_Fragment'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:31567
+  - type: 'switch'
+    on: 'playerCount'
+    cases:
+    - match: 2
+      nodes:
+      # ../.source/FearoftheUnknown_Eng_v15.cs:31569
+      - type: 'assign'
+        var: 'wallHeight'
+        expr: 'rand_between(2, 5, "WallCheck_0")'
+      # ../.source/FearoftheUnknown_Eng_v15.cs:31570
+      - type: 'text'
+        value: '{wallHeight}'
+    - match: 3
+      nodes:
+      # ../.source/FearoftheUnknown_Eng_v15.cs:31574
+      - type: 'assign'
+        var: 'wallHeight'
+        expr: 'wallHeight + 2'
+      # ../.source/FearoftheUnknown_Eng_v15.cs:31575
+      - type: 'text'
+        value: '{wallHeight}'
+    - match: 4
+      nodes:
+      # ../.source/FearoftheUnknown_Eng_v15.cs:31579
+      - type: 'assign'
+        var: 'wallHeight'
+        expr: 'wallHeight + 3'
+      # ../.source/FearoftheUnknown_Eng_v15.cs:31580
+      - type: 'text'
+        value: '{wallHeight}'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:31587
+  - type: 'text'
+    # ../en-US.restext:2023 | " or more pieces have been..."
+    value: 'restext://Gen3_Tension_R1_Intro_03_DonationsToStrength_Directive_WallBuilt_Fragment'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:31590
+  - type: 'link'
+    # ../en-US.restext:39 | "click here..."
+    label: 'restext://Click_HereEllipsis_Lower'
+    target: 'Gen3_Tension_R1_Intro_04_InvestmentReward' # ./Gen3_Tension_R1_Intro_04_InvestmentReward.mws.yaml
+    snapshot: true
+    onclick:
+    # ../.source/FearoftheUnknown_Eng_v15.cs:31607
+    - type: 'assign'
+      var: 'wallBuilt'
+      expr: '"yes"'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:31591
+  - type: 'break'
+    style: 'paragraph'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:31593
+  - type: 'text'
+    # ../en-US.restext:2024 | "If fewer bricks have been..."
+    value: 'restext://Gen3_Tension_R1_Intro_03_DonationsToStrength_Directive_WallNotBuilt_Fragment'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:31595
+  - type: 'link'
+    # ../en-US.restext:39 | "click here..."
+    label: 'restext://Click_HereEllipsis_Lower'
+    target: 'Gen3_Tension_R1_Intro_04_InvestmentReward' # ./Gen3_Tension_R1_Intro_04_InvestmentReward.mws.yaml
+    snapshot: true
+    onclick:
+    # ../.source/FearoftheUnknown_Eng_v15.cs:31614
+    - type: 'assign'
+      var: 'wallBuilt'
+      expr: '"no"'
+  else:
+  # ../.source/FearoftheUnknown_Eng_v15.cs:31600
+  - type: 'goto'
+    target: 'Gen3_Tension_R1_Intro_04_InvestmentReward' # ./Gen3_Tension_R1_Intro_04_InvestmentReward.mws.yaml

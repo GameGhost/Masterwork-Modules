@@ -1,0 +1,161 @@
+﻿# ../.source/FearoftheUnknown_Eng_v15.cs:24251
+---
+format: 'mws/0.6'
+passage_id: 'Gen2_Shared_R1_Obsession_02_ObsessionCard_B'
+# ../en-US.restext:2326 | "{playerNameB}'s Obsession"
+title: 'restext://Gen2_Shared_R1_Obsession_02_ObsessionCard_B_Title'
+tags:
+- 'revised'
+layout: 'narration'
+nodes:
+# ../.source/FearoftheUnknown_Eng_v15.cs:24262
+- type: 'text'
+  # ../en-US.restext:2327 | "**Journal of {playerNameB..."
+  value: 'restext://Gen2_Shared_R1_Obsession_02_ObsessionCard_B_Heading_Lead'
+# ../.source/FearoftheUnknown_Eng_v15.cs:24268
+- type: 'include_passage'
+  target: 'Shared_DateText' # ./Shared_DateText.mws.yaml
+# ../.source/FearoftheUnknown_Eng_v15.cs:24271
+- type: 'break'
+  style: 'paragraph'
+# ../.source/FearoftheUnknown_Eng_v15.cs:24273
+- type: 'conditional'
+  conditions:
+  - if: 'playerNameB == fameObsessionPlayerName'
+    then:
+    # ../.source/FearoftheUnknown_Eng_v15.cs:24275
+    - type: 'text'
+      # ../en-US.restext:243 | "My lust for fame knows no..."
+      value: 'restext://Narrative_LustForFame'
+    # ../.source/FearoftheUnknown_Eng_v15.cs:24276
+    - type: 'break'
+      style: 'paragraph'
+  - if: 'playerNameB == knowledgeObsessionPlayerName'
+    then:
+    # ../.source/FearoftheUnknown_Eng_v15.cs:24282
+    - type: 'text'
+      # ../en-US.restext:258 | "My thirst for knowledge i..."
+      value: 'restext://Narrative_ThirstForKnowledge'
+    # ../.source/FearoftheUnknown_Eng_v15.cs:24285
+    - type: 'break'
+      style: 'paragraph'
+  - if: 'playerNameB == scienceObsessionPlayerName'
+    then:
+    # ../.source/FearoftheUnknown_Eng_v15.cs:24291
+    - type: 'text'
+      # ../en-US.restext:232 | "I have spent days upon da..."
+      value: 'restext://Narrative_DaysLockedAwayLaboratory'
+    # ../.source/FearoftheUnknown_Eng_v15.cs:24292
+    - type: 'break'
+      style: 'paragraph'
+  - if: 'playerNameB == revengeObsessionPlayerName'
+    then:
+    # ../.source/FearoftheUnknown_Eng_v15.cs:24298
+    - type: 'text'
+      # ../en-US.restext:256 | "I am surrounded by simple..."
+      value: 'restext://Narrative_SurroundedBySimpleMindedFilth'
+    # ../.source/FearoftheUnknown_Eng_v15.cs:24301
+    - type: 'break'
+      style: 'paragraph'
+  - if: 'playerNameB == respectObsessionPlayerName'
+    then:
+    # ../.source/FearoftheUnknown_Eng_v15.cs:24307
+    - type: 'text'
+      # ../en-US.restext:260 | "I will not suffer fools. ..."
+      value: 'restext://Narrative_WillNotSufferFools'
+    # ../.source/FearoftheUnknown_Eng_v15.cs:24315
+    - type: 'break'
+      style: 'paragraph'
+  else:
+  # ../.source/FearoftheUnknown_Eng_v15.cs:24321
+  - type: 'text'
+    # ../en-US.restext:252 | "I find pleasure in the si..."
+    value: 'restext://Narrative_PleasureInExperimentation'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:24322
+  - type: 'break'
+    style: 'paragraph'
+# ../.source/FearoftheUnknown_Eng_v15.cs:24327
+- type: 'popup'
+  layout: 'setup'
+  # ../en-US.restext:29 | "Click to continue..."
+  label: 'restext://Click_ToContinue'
+  target: '${playerCount > 2 ? "Gen2_Shared_R1_Obsession_02_ObsessionCard_C" : "Gen2_Shared_R1_Obsession_03_AbilityRules"}' # ./Gen2_Shared_R1_Obsession_02_ObsessionCard_C.mws.yaml, ./Gen2_Shared_R1_Obsession_03_AbilityRules.mws.yaml
+  # ../en-US.restext:357 | "Close"
+  okay: 'restext://UIButton_Close'
+  snapshot: true
+  header:
+  - type: 'conditional'
+    conditions:
+    - if: 'playerNameB == fameObsessionPlayerName'
+      then:
+      # ../.source/FearoftheUnknown_Eng_v15.cs:24350
+      - type: 'image'
+        asset: 'image://setup/S2_Obsession'
+        style: 'setup-image'
+    - if: 'playerNameB == knowledgeObsessionPlayerName'
+      then:
+      # ../.source/FearoftheUnknown_Eng_v15.cs:24367
+      - type: 'image'
+        asset: 'image://setup/S2_Obsession'
+        style: 'setup-image'
+    - if: 'playerNameB == scienceObsessionPlayerName'
+      then:
+      # ../.source/FearoftheUnknown_Eng_v15.cs:24384
+      - type: 'image'
+        asset: 'image://setup/S2_Obsession'
+        style: 'setup-image'
+    - if: 'playerNameB == revengeObsessionPlayerName'
+      then:
+      # ../.source/FearoftheUnknown_Eng_v15.cs:24401
+      - type: 'image'
+        asset: 'image://setup/S2_Obsession'
+        style: 'setup-image'
+    - if: 'playerNameB == respectObsessionPlayerName'
+      then:
+      # ../.source/FearoftheUnknown_Eng_v15.cs:24418
+      - type: 'image'
+        asset: 'image://setup/S2_Obsession'
+        style: 'setup-image'
+    else:
+    # ../.source/FearoftheUnknown_Eng_v15.cs:24435
+    - type: 'image'
+      asset: 'image://setup/S2_Obsession'
+      style: 'setup-image'
+  content:
+  - type: 'conditional'
+    conditions:
+    - if: 'playerNameB == fameObsessionPlayerName'
+      then:
+      # ../.source/FearoftheUnknown_Eng_v15.cs:24355
+      - type: 'text'
+        # ../en-US.restext:265 | "**{fameObsessionPlayerNam..."
+        value: 'restext://Directive_GainsForFameObsession'
+    - if: 'playerNameB == knowledgeObsessionPlayerName'
+      then:
+      # ../.source/FearoftheUnknown_Eng_v15.cs:24372
+      - type: 'text'
+        # ../en-US.restext:266 | "**{knowledgeObsessionPlay..."
+        value: 'restext://Directive_GainsForKnowledgeObsession'
+    - if: 'playerNameB == scienceObsessionPlayerName'
+      then:
+      # ../.source/FearoftheUnknown_Eng_v15.cs:24389
+      - type: 'text'
+        # ../en-US.restext:267 | "**{scienceObsessionPlayer..."
+        value: 'restext://Directive_GainsForScienceObsession'
+    - if: 'playerNameB == revengeObsessionPlayerName'
+      then:
+      # ../.source/FearoftheUnknown_Eng_v15.cs:24406
+      - type: 'text'
+        # ../en-US.restext:268 | "**{revengeObsessionPlayer..."
+        value: 'restext://Directive_GainsForRevengeObsession'
+    - if: 'playerNameB == respectObsessionPlayerName'
+      then:
+      # ../.source/FearoftheUnknown_Eng_v15.cs:24423
+      - type: 'text'
+        # ../en-US.restext:269 | "**{respectObsessionPlayer..."
+        value: 'restext://Directive_GainsForRespectObsession'
+    else:
+    # ../.source/FearoftheUnknown_Eng_v15.cs:24440
+    - type: 'text'
+      # ../en-US.restext:2328 | "**{playerNameB} gains the..."
+      value: 'restext://Gen2_Shared_R1_Obsession_02_ObsessionCard_B_Directive_GainsForEntertainmentObsession'

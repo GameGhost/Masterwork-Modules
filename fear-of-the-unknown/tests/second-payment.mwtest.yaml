@@ -3,31 +3,31 @@
 format: 'mwtest/0.1'
 tests:
 - name: 'Two players: B pays, and nobody else is asked'
-  start: PaymentOrDeathB
+  start: Gen3_Shared_R2_SecondPayment_01_Demand_B
   vars: { playerCount: 2, playerNameA: 'Ada', playerNameB: 'Ben', businessmanDebtB: 1 }
   steps:
   - follow: Choice_YesWillPayEntireAmount
   - accept: Click_ToContinue
-  - expect: { passage: Liberal3 }
+  - expect: { passage: Gen3_Liberal_R3_Hub }
 
 - name: 'Three players: C pays, and nobody else is asked'
-  start: PaymentOrDeathC
+  start: Gen3_Shared_R2_SecondPayment_01_Demand_C
   vars: { playerCount: 3, playerNameA: 'Ada', playerNameB: 'Ben', playerNameC: 'Cora', businessmanDebtC: 1 }
   steps:
   - follow: Choice_YesWillPayEntireAmount
   - accept: Click_ToContinue
-  - expect: { passage: Liberal3 }
+  - expect: { passage: Gen3_Liberal_R3_Hub }
 
 - name: 'Four players: B, C and D are each asked, then the outcome'
-  start: PaymentOrDeathB
+  start: Gen3_Shared_R2_SecondPayment_01_Demand_B
   vars: { playerCount: 4, playerNameA: 'Ada', playerNameB: 'Ben', playerNameC: 'Cora', playerNameD: 'Dov', businessmanDebtB: 1, businessmanDebtC: 1, businessmanDebtD: 1 }
   steps:
   - follow: Choice_YesWillPayEntireAmount
   - accept: Click_ToContinue
-  - expect: { passage: PaymentOrDeathC }
+  - expect: { passage: Gen3_Shared_R2_SecondPayment_01_Demand_C }
   - follow: Choice_YesWillPayEntireAmount
   - accept: Click_ToContinue
-  - expect: { passage: PaymentOrDeathD }
+  - expect: { passage: Gen3_Shared_R2_SecondPayment_01_Demand_D }
   - follow: Choice_YesWillPayEntireAmount
   - accept: Click_ToContinue
-  - expect: { passage: Liberal3 }
+  - expect: { passage: Gen3_Liberal_R3_Hub }

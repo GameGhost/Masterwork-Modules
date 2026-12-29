@@ -1,0 +1,70 @@
+﻿# Extracted content unchanged, plus an appended "Ending Unlocked" popup. See
+# Ending_ModelCity.mws.yaml's own comment for the full rationale (same for every ending in this
+# module). This ending reads as a tragic/negative outcome (estate "in ruins", legacy
+# buried) — picture_fotu_dirty.
+# ../.source/FearoftheUnknown_Eng_v15.cs:23583
+---
+format: 'mws/0.6'
+passage_id: 'Ending_FadedIntoObscurity'
+# ../en-US.restext:1478 | "Faded Into Obscurity"
+title: 'restext://Ending_FadedIntoObscurity_Title'
+layout: 'narration'
+nodes:
+# ../.source/FearoftheUnknown_Eng_v15.cs:23594
+- type: 'text'
+  # ../en-US.restext:1479 | "**Correspondence - {winne..."
+  value: 'restext://Ending_FadedIntoObscurity_Heading'
+# ../.source/FearoftheUnknown_Eng_v15.cs:23603
+- type: 'break'
+  style: 'paragraph'
+# ../.source/FearoftheUnknown_Eng_v15.cs:23605
+- type: 'text'
+  # ../en-US.restext:1480 | "It feels like ages since ..."
+  value: 'restext://Ending_FadedIntoObscurity_Narrative_01'
+# ../.source/FearoftheUnknown_Eng_v15.cs:23606
+- type: 'break'
+  style: 'paragraph'
+# ../.source/FearoftheUnknown_Eng_v15.cs:23608
+- type: 'text'
+  # ../en-US.restext:1481 | "Yet, even now the indomit..."
+  value: 'restext://Ending_FadedIntoObscurity_Narrative_02'
+# ../.source/FearoftheUnknown_Eng_v15.cs:23609
+- type: 'break'
+  style: 'paragraph'
+# ../.source/FearoftheUnknown_Eng_v15.cs:23611
+- type: 'text'
+  # ../en-US.restext:1482 | "As I pen this note, my la..."
+  value: 'restext://Ending_FadedIntoObscurity_Narrative_03'
+# ../.source/FearoftheUnknown_Eng_v15.cs:23614
+- type: 'break'
+  style: 'paragraph'
+# ../.source/FearoftheUnknown_Eng_v15.cs:23617
+- type: 'text'
+  # ../en-US.restext:217 | "THE END?"
+  value: 'restext://Heading_TheEndQuestion'
+# - type: 'record'
+#   id: 'ending_fotu_end1'
+# - type: 'record'
+#   id: 'endings_discovered'
+- type: 'popup'
+  layout: 'game_complete'
+  # ../en-US.restext:2490 | "The End"
+  label: 'restext://Common_TheEnd'
+  style: 'btn-forward'
+  header:
+  - type: 'image'
+    asset: 'image://picture_fotu_dirty'
+  content:
+  - type: 'let'
+    var: 'endingTitle'
+    # ../en-US.restext:1478 | "Faded Into Obscurity"
+    expr: '"restext://Ending_FadedIntoObscurity_Title"'
+  - type: 'text'
+    # ../en-US.restext:2493 | "You have unlocked **{endi..."
+    value: 'restext://Common_YouHaveUnlockedEnding'
+    style: 'popup-title'
+    lets:
+    - 'endingTitle'
+  # ../en-US.restext:2488 | "Close"
+  okay: 'restext://Common_Close'
+  target: 'app::gameover'

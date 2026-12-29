@@ -10,18 +10,18 @@ Where this module knowingly plays differently from the original app's script. Th
 in [Masterwork-Modules#8](https://github.com/GameGhost/Masterwork-Modules/issues/8), which also lists
 what was kept as shipped and what is deferred.
 
-- **The Gen I tracker space** (`Mania`) is drawn once. The original drew a new one every time the hub
+- **The Gen I tracker space** (`Gen1_Mania_R1_Hub`) is drawn once. The original drew a new one every time the hub
   was shown before its setup was done.
-- **Retrieval of Property** (`AsylumMeet`) checks the visiting player's own visits. The original sent
+- **Retrieval of Property** (`Gen2_Creature_AsylumVisit_02_ServantRetrieved`) checks the visiting player's own visits. The original sent
   everyone to the completed version once any player had visited twice.
-- **The Town Hall bonus in the Smuggler's event** (`SmugEvent2A`) goes only to players who have
+- **The Town Hall bonus in the Smuggler's event** (`Gen3_Isolation_R2_ControlledExperiment_02_TownHallDestroyed`) goes only to players who have
   visited the Town Hall. The original gave it to the first player when nobody had.
-- **The smuggling consequence letter** (`SmugConsequence`) is headed "name illegible". The original
+- **The smuggling consequence letter** (`Gen3_Isolation_Smuggling_01_SignIn`) is headed "name illegible". The original
   showed a name left over from an earlier passage, before the player had picked one.
-- **"Conducting Business"** (`PrivatizedIntro`) is dated 9 August, 1892, matching the letter's "it is
+- **"Conducting Business"** (`Gen3_Privatized_R1_Intro_01_ConductingBusiness`) is dated 9 August, 1892, matching the letter's "it is
   August". The original's heading said 9 February.
 - **Naming the village "debug"** no longer prints a version number in the Gen III intros.
-- **The battle in the Battledome** (`BattleIntro` to `BattleEnd`) goes on until one warrior is left, as
+- **The battle in the Battledome** (`Gen3_Privatized_R3_GenerationEnd_09_MainEvent` to `Gen3_Privatized_R3_GenerationEnd_12_BattleEnd`) goes on until one warrior is left, as
   the scenario tells the players. The original could end it with several standing, let destroyed
   warriors fight on and win, and never end when nobody could do damage. Now:
   - Only a warrior still standing attacks or is attacked. A roll of 40 always hits, and a warrior with
@@ -29,12 +29,12 @@ what was kept as shipped and what is deferred.
   - A warrior with 0 Life fights, and any hit destroys it. One with all three stats at 0 is left out.
     If that leaves one, it wins at once. If it leaves none, nobody gains the 9VP.
   - Two warriors can have the same name.
-- **Refusing the essential salts** (`EssentialSalts1`) always leads to `EssentialSaltsNo` and then the
+- **Refusing the essential salts** (`Gen3_Liberal_EssentialSalts_02_Choice`) always leads to `Gen3_Liberal_EssentialSalts_03_TooRisky` and then the
   round's event. The original jumped to the round-21 hub half the time, skipping up to a round.
-- **A failed expedition after round 21** (`ExpNo`), the last round, has the players return the Hunt
+- **A failed expedition after round 21** (`Gen3_Shared_Hunt_04_CreatureEscapes`), the last round, has the players return the Hunt
   tokens. The original told them to place the tokens for another expedition.
-- **The Obsession penalty** (`Tension3`, `PEWitchEnding`) applies only if the family stole. The
+- **The Obsession penalty** (`Gen3_Tension_R3_Hub`, `Gen3_Shared_R3_ObsessionResolution`) applies only if the family stole. The
   original's final penalty applied when a family of 3 or 4 had *not* stolen, and always with 2 players.
-- **Reaching the end of round 13 with no overtake** (`TenseConfirm`) moves the Angry Mob to the Romani
+- **Reaching the end of round 13 with no overtake** (`Gen3_Tension_R1_TownMeeting_01_CalmBeforeTheTempest`) moves the Angry Mob to the Romani
   token and goes on to the consequences. The original said the Mob stays where it is, and returned to
   the hub for a second End of Round.
