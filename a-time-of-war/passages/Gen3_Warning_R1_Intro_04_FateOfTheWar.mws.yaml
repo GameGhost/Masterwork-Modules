@@ -6,6 +6,11 @@ passage_id: 'Gen3_Warning_R1_Intro_04_FateOfTheWar'
 title: 'restext://Gen3_Warning_R1_Intro_04_FateOfTheWar_Title'
 layout: 'narration'
 nodes:
+- type: 'let'
+  var: 'winningFactionText'
+  # ../en-US.restext:274 | Faction_UnifiedMonarchists | "Unified Monarchists"
+  # ../en-US.restext:262 | Faction_Separatists | "Separatists"
+  expr: 'winningFaction == "unifiedMonarchists" ? "restext://Faction_UnifiedMonarchists" : "restext://Faction_Separatists"'
 # ../.source/ATimeofWar_Eng_v8.cs:21055
 - type: 'text'
   # ../en-US.restext:1447 | "As a brief consideration ..."
@@ -19,13 +24,14 @@ nodes:
   value: 'restext://Gen3_Warning_R1_Intro_04_FateOfTheWar_Narrative_DetailsSparse_Fragment'
 # ../.source/ATimeofWar_Eng_v8.cs:21062
 - type: 'conditional'
-  # ../en-US.restext:262 | "Separatists"
-  if: 'winningFaction == "restext://Faction_Separatists"'
+  if: 'winningFaction == "separatists"'
   then:
   # ../.source/ATimeofWar_Eng_v8.cs:21064
   - type: 'text'
-    # ../en-US.restext:1451 | "the {winningFaction} were..."
+    # ../en-US.restext:1451 | "the {winningFactionText} ..."
     value: 'restext://Gen3_Warning_R1_Intro_04_FateOfTheWar_Narrative_SeparatistsWon_Fragment'
+    lets:
+    - 'winningFactionText'
   # ../.source/ATimeofWar_Eng_v8.cs:21069
   - type: 'break'
     style: 'paragraph'
@@ -36,8 +42,10 @@ nodes:
   else:
   # ../.source/ATimeofWar_Eng_v8.cs:21077
   - type: 'text'
-    # ../en-US.restext:1449 | "the {winningFaction} were..."
+    # ../en-US.restext:1449 | "the {winningFactionText} ..."
     value: 'restext://Gen3_Warning_R1_Intro_04_FateOfTheWar_Narrative_UnifiedMonarchistsWon_Fragment'
+    lets:
+    - 'winningFactionText'
   # ../.source/ATimeofWar_Eng_v8.cs:21082
   - type: 'break'
     style: 'paragraph'

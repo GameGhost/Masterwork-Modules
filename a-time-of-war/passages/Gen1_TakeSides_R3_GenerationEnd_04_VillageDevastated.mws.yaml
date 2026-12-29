@@ -8,6 +8,11 @@ tags:
 - 'END'
 layout: 'narration'
 nodes:
+- type: 'let'
+  var: 'winningFactionText'
+  # ../en-US.restext:274 | Faction_UnifiedMonarchists | "Unified Monarchists"
+  # ../en-US.restext:262 | Faction_Separatists | "Separatists"
+  expr: 'winningFaction == "unifiedMonarchists" ? "restext://Faction_UnifiedMonarchists" : "restext://Faction_Separatists"'
 # ../.source/ATimeofWar_Eng_v8.cs:20138
 - type: 'popup'
   layout: 'end_of_generation'
@@ -29,17 +34,21 @@ nodes:
   style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:20143
 - type: 'conditional'
-  if: 'barracksBuilt == "yes"'
+  if: 'barracksBuilt'
   then:
   # ../.source/ATimeofWar_Eng_v8.cs:20145
   - type: 'text'
     # ../en-US.restext:1365 | "Unfortunately, the {winni..."
     value: 'restext://Gen1_TakeSides_R3_GenerationEnd_04_VillageDevastated_Narrative_BarracksBuilt'
+    lets:
+    - 'winningFactionText'
   else:
   # ../.source/ATimeofWar_Eng_v8.cs:20154
   - type: 'text'
     # ../en-US.restext:1364 | "Without the support of th..."
     value: 'restext://Gen1_TakeSides_R3_GenerationEnd_04_VillageDevastated_Narrative_BarracksNotBuilt'
+    lets:
+    - 'winningFactionText'
 # ../.source/ATimeofWar_Eng_v8.cs:20159
 - type: 'break'
   style: 'paragraph'

@@ -7,6 +7,16 @@ title: 'restext://Gen1_TakeSides_R2_BarracksVote_03_Reaction_Title'
 layout: 'narration'
 nodes:
 - type: 'let'
+  var: 'winningFactionText'
+  # ../en-US.restext:274 | Faction_UnifiedMonarchists | "Unified Monarchists"
+  # ../en-US.restext:262 | Faction_Separatists | "Separatists"
+  expr: 'winningFaction == "unifiedMonarchists" ? "restext://Faction_UnifiedMonarchists" : "restext://Faction_Separatists"'
+- type: 'let'
+  var: 'losingFactionText'
+  # ../en-US.restext:274 | Faction_UnifiedMonarchists | "Unified Monarchists"
+  # ../en-US.restext:262 | Faction_Separatists | "Separatists"
+  expr: 'losingFaction == "unifiedMonarchists" ? "restext://Faction_UnifiedMonarchists" : "restext://Faction_Separatists"'
+- type: 'let'
   var: 'playerCountText'
   # ../en-US.restext:216 | Number_Two_Lower | "two"
   # ../en-US.restext:215 | Number_Three_Lower | "three"
@@ -14,7 +24,7 @@ nodes:
   expr: 'playerCount == 2 ? "restext://Number_Two_Lower" : playerCount == 3 ? "restext://Number_Three_Lower" : "restext://Number_Four_Lower"'
 # ../.source/ATimeofWar_Eng_v8.cs:3388
 - type: 'conditional'
-  if: 'barracksBuilt == "yes"'
+  if: 'barracksBuilt'
   then:
   # ../.source/ATimeofWar_Eng_v8.cs:3390
   - type: 'text'
@@ -54,6 +64,8 @@ nodes:
   - type: 'text'
     # ../en-US.restext:441 | "All players who voted to ..."
     value: 'restext://Gen1_TakeSides_R2_BarracksVote_03_Reaction_Directive_01'
+    lets:
+    - 'winningFactionText'
   # ../.source/ATimeofWar_Eng_v8.cs:3464
   - type: 'conditional'
     if: 'separatistBonusSide == "win"'
@@ -80,6 +92,8 @@ nodes:
   - type: 'text'
     # ../en-US.restext:444 | "All players who voted aga..."
     value: 'restext://Gen1_TakeSides_R2_BarracksVote_03_Reaction_Directive_02'
+    lets:
+    - 'losingFactionText'
   # ../.source/ATimeofWar_Eng_v8.cs:3494
   - type: 'conditional'
     if: 'monarchistBonusSide == "lose"'

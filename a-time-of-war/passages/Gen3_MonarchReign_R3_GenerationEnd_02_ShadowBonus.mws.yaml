@@ -24,7 +24,7 @@ nodes:
 # source compared players B and C only with the players after them, so a tie could still name a winner.
 - type: 'let'
   var: 'mostDecreesCount'
-  expr: 'decreeBonusKind == "good" ? max(benevolentDecreeCount["A"], benevolentDecreeCount["B"], benevolentDecreeCount["C"], benevolentDecreeCount["D"]) : max(ironFistDecreeCount["A"], ironFistDecreeCount["B"], ironFistDecreeCount["C"], ironFistDecreeCount["D"])'
+  expr: 'decreeBonusKind == "benevolent" ? max(benevolentDecreeCount["A"], benevolentDecreeCount["B"], benevolentDecreeCount["C"], benevolentDecreeCount["D"]) : max(ironFistDecreeCount["A"], ironFistDecreeCount["B"], ironFistDecreeCount["C"], ironFistDecreeCount["D"])'
 - type: 'let'
   var: 'mostDecreesPlayers'
   expr: '[]'
@@ -33,7 +33,7 @@ nodes:
   in: 'players'
   do:
   - type: 'conditional'
-    if: '(decreeBonusKind == "good" ? benevolentDecreeCount[player] : ironFistDecreeCount[player]) == mostDecreesCount'
+    if: '(decreeBonusKind == "benevolent" ? benevolentDecreeCount[player] : ironFistDecreeCount[player]) == mostDecreesCount'
     then:
     - type: 'let'
       var: 'mostDecreesPlayers'

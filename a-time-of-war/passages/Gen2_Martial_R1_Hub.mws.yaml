@@ -10,6 +10,16 @@ tags:
 - 'HUB'
 layout: 'hub_early'
 nodes:
+- type: 'let'
+  var: 'losingFactionText'
+  # ../en-US.restext:274 | Faction_UnifiedMonarchists | "Unified Monarchists"
+  # ../en-US.restext:262 | Faction_Separatists | "Separatists"
+  expr: 'losingFaction == "unifiedMonarchists" ? "restext://Faction_UnifiedMonarchists" : "restext://Faction_Separatists"'
+- type: 'let'
+  var: 'separatistIncentiveText'
+  # ../en-US.restext:1331 | Gen2_Martial_R1_Intro_03_AdvancedWeaponry_SeparatistBarracksIncentive1_1 | "you may gain 1 Servant fr..."
+  # ../en-US.restext:1332 | Gen2_Martial_R1_Intro_03_AdvancedWeaponry_SeparatistBarracksIncentive1_2 | "you may gain 1 Servant fr..."
+  expr: 'separatistBarracksIncentive1 == "loseCreepy" ? "restext://Gen2_Martial_R1_Intro_03_AdvancedWeaponry_SeparatistBarracksIncentive1_1" : "restext://Gen2_Martial_R1_Intro_03_AdvancedWeaponry_SeparatistBarracksIncentive1_2"'
 # ../.source/ATimeofWar_Eng_v8.cs:3631
 - type: 'assign'
   var: 'round'
@@ -46,11 +56,10 @@ nodes:
       # ../.source/ATimeofWar_Eng_v8.cs:3661
       - type: 'assign'
         var: 'martialLawStarted'
-        expr: '1'
+        expr: 'true'
       # ../.source/ATimeofWar_Eng_v8.cs:3662
       - type: 'conditional'
-        # ../en-US.restext:274 | "Unified Monarchists"
-        if: 'winningFaction == "restext://Faction_UnifiedMonarchists"'
+        if: 'winningFaction == "unifiedMonarchists"'
         then:
         # ../.source/ATimeofWar_Eng_v8.cs:3664
         - type: 'assign'
@@ -87,12 +96,13 @@ nodes:
   content:
   # ../.source/ATimeofWar_Eng_v8.cs:3696
   - type: 'text'
-    # ../en-US.restext:453 | "The {losingFaction} are d..."
+    # ../en-US.restext:453 | "The {losingFactionText} a..."
     value: 'restext://Gen2_Martial_R1_Hub_Directive_02'
+    lets:
+    - 'losingFactionText'
   # ../.source/ATimeofWar_Eng_v8.cs:3711
   - type: 'conditional'
-    # ../en-US.restext:262 | "Separatists"
-    if: 'losingFaction == "restext://Faction_Separatists"'
+    if: 'losingFaction == "separatists"'
     then:
     # ../.source/ATimeofWar_Eng_v8.cs:3715
     - type: 'text'
@@ -107,12 +117,14 @@ nodes:
   - type: 'text'
     # ../en-US.restext:456 | "as a gift from the {losin..."
     value: 'restext://Gen2_Martial_R1_Hub_Directive_03'
+    lets:
+    - 'losingFactionText'
 # ../.source/ATimeofWar_Eng_v8.cs:3731
 - type: 'break'
   style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:3733
 - type: 'conditional'
-  if: 'weaponsBonusClaimed == 0'
+  if: '!weaponsBonusClaimed'
   then:
   # ../.source/ATimeofWar_Eng_v8.cs:3738
   - type: 'section'
@@ -137,8 +149,7 @@ nodes:
 - type: 'switch'
   on: 'winningFaction'
   cases:
-  # ../en-US.restext:274 | "Unified Monarchists"
-  - match: 'restext://Faction_UnifiedMonarchists'
+  - match: 'unifiedMonarchists'
     nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:3762
     - type: 'section'
@@ -157,8 +168,7 @@ nodes:
       - type: 'text'
         # ../en-US.restext:90 | "When placing a piece on t..."
         value: 'restext://Directive_PlaceOnBarracksNoBonus'
-  # ../en-US.restext:262 | "Separatists"
-  - match: 'restext://Faction_Separatists'
+  - match: 'separatists'
     nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:3788
     - type: 'section'
@@ -177,6 +187,8 @@ nodes:
       - type: 'text'
         # ../en-US.restext:457 | "When placing a piece on t..."
         value: 'restext://Gen2_Martial_R1_Hub_Directive_04'
+        lets:
+        - 'separatistIncentiveText'
     # ../.source/ATimeofWar_Eng_v8.cs:3807
     - type: 'break'
       style: 'paragraph'

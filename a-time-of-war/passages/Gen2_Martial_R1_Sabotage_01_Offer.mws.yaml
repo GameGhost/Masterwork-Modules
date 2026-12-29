@@ -4,6 +4,11 @@ format: 'mws/0.6'
 passage_id: 'Gen2_Martial_R1_Sabotage_01_Offer'
 layout: 'narration'
 nodes:
+- type: 'let'
+  var: 'losingFactionText'
+  # ../en-US.restext:274 | Faction_UnifiedMonarchists | "Unified Monarchists"
+  # ../en-US.restext:262 | Faction_Separatists | "Separatists"
+  expr: 'losingFaction == "unifiedMonarchists" ? "restext://Faction_UnifiedMonarchists" : "restext://Faction_Separatists"'
 # ../.source/ATimeofWar_Eng_v8.cs:17891
 - type: 'text'
   # ../en-US.restext:1173 | "**Carefully hand this Sto..."
@@ -37,6 +42,8 @@ nodes:
   - type: 'text'
     # ../en-US.restext:1174 | "It was time to strike whi..."
     value: 'restext://Gen2_Martial_R1_Sabotage_01_Offer_Narrative'
+    lets:
+    - 'losingFactionText'
   # ../.source/ATimeofWar_Eng_v8.cs:17924
   - type: 'assign'
     var: 'sabotagedPlayer'

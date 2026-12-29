@@ -8,26 +8,31 @@ tags:
 - 'revised'
 layout: 'narration'
 nodes:
+- type: 'let'
+  var: 'crownMoveLeftText'
+  # ../en-US.restext:1820 | "Move the Crown token \"1 ..."
+  expr: 'decree.benevolentMovesCrown ? "restext://Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_Directive_MoveCrownLeft_Fragment" : ""'
+- type: 'let'
+  var: 'crownMoveRightText'
+  # ../en-US.restext:1821 | "Move the Crown token \"1 ..."
+  expr: 'decree.ironFistMovesCrown ? "restext://Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_Directive_MoveCrownRight_Fragment" : ""'
 # ../.source/ATimeofWar_Eng_v8.cs:28587
 - type: 'text'
   # ../en-US.restext:2013 | "The advisor thanked me fo..."
   value: 'restext://Gen3_MonarchReign_RoyalAdvisor_04_WeaponTechnologyResult_Narrative_AdvisorThanked'
 # ../.source/ATimeofWar_Eng_v8.cs:28589
-- type: 'switch'
-  on: 'advisorChoice'
-  cases:
-  - match: 1
-    nodes:
-    # ../.source/ATimeofWar_Eng_v8.cs:28591
-    - type: 'text'
-      # ../en-US.restext:2014 | "But, in this case, it was..."
-      value: 'restext://Gen3_MonarchReign_RoyalAdvisor_04_WeaponTechnologyResult_Narrative_Benevolent'
-  - match: 2
-    nodes:
-    # ../.source/ATimeofWar_Eng_v8.cs:28596
-    - type: 'text'
-      # ../en-US.restext:2015 | "In the end, however, I co..."
-      value: 'restext://Gen3_MonarchReign_RoyalAdvisor_04_WeaponTechnologyResult_Narrative_IronFist'
+- type: 'conditional'
+  if: 'decree.ruling == "benevolent"'
+  then:
+  # ../.source/ATimeofWar_Eng_v8.cs:28591
+  - type: 'text'
+    # ../en-US.restext:2014 | "But, in this case, it was..."
+    value: 'restext://Gen3_MonarchReign_RoyalAdvisor_04_WeaponTechnologyResult_Narrative_Benevolent'
+  else:
+  # ../.source/ATimeofWar_Eng_v8.cs:28596
+  - type: 'text'
+    # ../en-US.restext:2015 | "In the end, however, I co..."
+    value: 'restext://Gen3_MonarchReign_RoyalAdvisor_04_WeaponTechnologyResult_Narrative_IronFist'
 # ../.source/ATimeofWar_Eng_v8.cs:28600
 - type: 'break'
   style: 'paragraph'
@@ -48,12 +53,14 @@ nodes:
   content:
   # ../.source/ATimeofWar_Eng_v8.cs:28633
   - type: 'conditional'
-    if: 'advisorChoice == 1'
+    if: 'decree.ruling == "benevolent"'
     then:
     # ../.source/ATimeofWar_Eng_v8.cs:28635
     - type: 'text'
       # ../en-US.restext:2017 | "{crownMoveLeftText}Gain 1..."
       value: 'restext://Gen3_MonarchReign_RoyalAdvisor_04_WeaponTechnologyResult_Directive_BenevolentEffect'
+      lets:
+      - 'crownMoveLeftText'
     # ../.source/ATimeofWar_Eng_v8.cs:28643
     - type: 'assign'
       var: 'weaponReward'
@@ -63,6 +70,8 @@ nodes:
     - type: 'text'
       # ../en-US.restext:2016 | "{crownMoveRightText} Gain..."
       value: 'restext://Gen3_MonarchReign_RoyalAdvisor_04_WeaponTechnologyResult_Directive_IronFistEffect'
+      lets:
+      - 'crownMoveRightText'
     # ../.source/ATimeofWar_Eng_v8.cs:28656
     - type: 'assign'
       var: 'weaponReward'

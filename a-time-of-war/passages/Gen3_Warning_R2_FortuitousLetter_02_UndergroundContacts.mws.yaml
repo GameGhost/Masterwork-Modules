@@ -6,6 +6,11 @@ passage_id: 'Gen3_Warning_R2_FortuitousLetter_02_UndergroundContacts'
 title: 'restext://Gen3_Warning_R2_FortuitousLetter_02_UndergroundContacts_Title'
 layout: 'narration'
 nodes:
+- type: 'let'
+  var: 'losingFactionCrestText'
+  # ../en-US.restext:296 | Crest_Sickle | "Sickle"
+  # ../en-US.restext:295 | Crest_Shield | "Shield"
+  expr: 'losingFactionCrest == "sickle" ? "restext://Crest_Sickle" : "restext://Crest_Shield"'
 # ../.source/ATimeofWar_Eng_v8.cs:12397
 - type: 'text'
   # ../en-US.restext:855 | "It seemed completely out ..."
@@ -25,14 +30,13 @@ nodes:
   layout: 'setup'
   # ../en-US.restext:27 | "Click to continue..."
   label: 'restext://Click_ToContinue'
-  target: '${timeShiftsStopped == "yes" ? "Gen3_Warning_R3_HubAfterStasis" : "Gen3_Warning_R3_Hub"}' # ./Gen3_Warning_R3_HubAfterStasis.mws.yaml, ./Gen3_Warning_R3_Hub.mws.yaml
+  target: '${timeShiftsStopped ? "Gen3_Warning_R3_HubAfterStasis" : "Gen3_Warning_R3_Hub"}' # ./Gen3_Warning_R3_HubAfterStasis.mws.yaml, ./Gen3_Warning_R3_Hub.mws.yaml
   # ../en-US.restext:278 | "Close"
   okay: 'restext://UIButton_Close'
   snapshot: true
   header:
   - type: 'conditional'
-    # ../en-US.restext:296 | "Sickle"
-    if: 'losingFactionCrest == "restext://Crest_Sickle"'
+    if: 'losingFactionCrest == "sickle"'
     then:
     - type: 'image'
       asset: 'image://setup/S3_SickleToken'
@@ -46,3 +50,5 @@ nodes:
   - type: 'text'
     # ../en-US.restext:857 | "Place the {losingFactionC..."
     value: 'restext://Gen3_Warning_R2_FortuitousLetter_02_UndergroundContacts_Directive'
+    lets:
+    - 'losingFactionCrestText'

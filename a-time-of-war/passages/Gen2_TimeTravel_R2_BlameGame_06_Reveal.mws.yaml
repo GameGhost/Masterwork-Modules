@@ -6,6 +6,11 @@ passage_id: 'Gen2_TimeTravel_R2_BlameGame_06_Reveal'
 title: 'restext://Gen2_TimeTravel_R2_BlameGame_06_Reveal_Title'
 layout: 'narration'
 nodes:
+- type: 'let'
+  var: 'winningFactionText'
+  # ../en-US.restext:274 | Faction_UnifiedMonarchists | "Unified Monarchists"
+  # ../en-US.restext:262 | Faction_Separatists | "Separatists"
+  expr: 'winningFaction == "unifiedMonarchists" ? "restext://Faction_UnifiedMonarchists" : "restext://Faction_Separatists"'
 # ../.source/ATimeofWar_Eng_v8.cs:11014
 - type: 'text'
   # ../en-US.restext:53 | "**All players may again v..."
@@ -44,10 +49,10 @@ nodes:
   expr: 'mostBlamed.count() == 1 ? mostBlamed[0] : ""'
 - type: 'assign'
   var: 'blameOutcome'
-  expr: 'blamedPlayer != "" ? 1 : mostVotes == 0 ? 2 : 0'
+  expr: 'blamedPlayer != "" ? "oneBlamed" : mostVotes == 0 ? "allSilent" : "noneSingledOut"'
 - type: 'let'
   var: 'nextPassage'
-  expr: 'blameOutcome == 1 ? "Gen2_TimeTravel_R2_BlameGame_07_OneBlamed" : blameOutcome == 2 ? "Gen2_TimeTravel_R3_Hub" : "Gen2_TimeTravel_R2_BlameGame_07_NoneSingledOut"' # ./Gen2_TimeTravel_R2_BlameGame_07_OneBlamed.mws.yaml, ./Gen2_TimeTravel_R3_Hub.mws.yaml, ./Gen2_TimeTravel_R2_BlameGame_07_NoneSingledOut.mws.yaml
+  expr: 'blameOutcome == "oneBlamed" ? "Gen2_TimeTravel_R2_BlameGame_07_OneBlamed" : blameOutcome == "allSilent" ? "Gen2_TimeTravel_R3_Hub" : "Gen2_TimeTravel_R2_BlameGame_07_NoneSingledOut"' # ./Gen2_TimeTravel_R2_BlameGame_07_OneBlamed.mws.yaml, ./Gen2_TimeTravel_R3_Hub.mws.yaml, ./Gen2_TimeTravel_R2_BlameGame_07_NoneSingledOut.mws.yaml
 - type: 'conditional'
   if: 'flagPurchaseCount > 0'
   then:
@@ -71,10 +76,14 @@ nodes:
       - type: 'text'
         # ../en-US.restext:777 | "The player who chose to p..."
         value: 'restext://Gen2_TimeTravel_R2_BlameGame_06_Reveal_Directive_OneFlagBuyer'
+        lets:
+        - 'winningFactionText'
       else:
       - type: 'text'
         # ../en-US.restext:778 | "Any player who chose to p..."
         value: 'restext://Gen2_TimeTravel_R2_BlameGame_06_Reveal_Directive_SeveralFlagBuyers'
+        lets:
+        - 'winningFactionText'
   else:
   - type: 'link'
     # ../en-US.restext:27 | "Click to continue..."

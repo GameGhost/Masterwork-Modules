@@ -6,6 +6,14 @@ tags:
 - 'revised'
 layout: 'narration'
 nodes:
+- type: 'let'
+  var: 'crownMoveLeftText'
+  # ../en-US.restext:1820 | "Move the Crown token \"1 ..."
+  expr: 'decree.benevolentMovesCrown ? "restext://Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_Directive_MoveCrownLeft_Fragment" : ""'
+- type: 'let'
+  var: 'crownMoveRightText'
+  # ../en-US.restext:1821 | "Move the Crown token \"1 ..."
+  expr: 'decree.ironFistMovesCrown ? "restext://Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_Directive_MoveCrownRight_Fragment" : ""'
 # ../.source/ATimeofWar_Eng_v8.cs:28197
 - type: 'text'
   # ../en-US.restext:237 | "**Carefully hand the Stor..."
@@ -50,8 +58,8 @@ nodes:
   onclick:
   # ../.source/ATimeofWar_Eng_v8.cs:28240
   - type: 'assign'
-    var: 'advisorChoice'
-    expr: '1'
+    var: 'decree.ruling'
+    expr: '"benevolent"'
   # ../.source/ATimeofWar_Eng_v8.cs:28241
   - type: 'assign'
     var: 'benevolentDecreeCount[reigningPlayer]'
@@ -60,6 +68,8 @@ nodes:
 - type: 'text'
   # ../en-US.restext:1988 | "_This will result in: {cr..."
   value: 'restext://Gen3_MonarchReign_RoyalAdvisor_03_WeaponTechnology_Directive_BenevolentResult'
+  lets:
+  - 'crownMoveLeftText'
 # ../.source/ATimeofWar_Eng_v8.cs:28227
 - type: 'break'
   style: 'paragraph'
@@ -72,8 +82,8 @@ nodes:
   onclick:
   # ../.source/ATimeofWar_Eng_v8.cs:28267
   - type: 'assign'
-    var: 'advisorChoice'
-    expr: '2'
+    var: 'decree.ruling'
+    expr: '"ironFist"'
   # ../.source/ATimeofWar_Eng_v8.cs:28268
   - type: 'assign'
     var: 'ironFistDecreeCount[reigningPlayer]'
@@ -82,3 +92,5 @@ nodes:
 - type: 'text'
   # ../en-US.restext:1990 | "_This will result in: {cr..."
   value: 'restext://Gen3_MonarchReign_RoyalAdvisor_03_WeaponTechnology_Directive_IronFistResult'
+  lets:
+  - 'crownMoveRightText'

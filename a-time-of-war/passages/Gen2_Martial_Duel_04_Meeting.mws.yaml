@@ -27,8 +27,7 @@ nodes:
   style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:19440
 - type: 'conditional'
-  # ../en-US.restext:19 | "science"
-  if: 'duelType == "restext://DuelType_Science"'
+  if: 'duel.type == "science"'
   then:
   # ../.source/ATimeofWar_Eng_v8.cs:19442
   - type: 'text'
@@ -50,35 +49,14 @@ nodes:
   snapshot: true
 # ../.source/ATimeofWar_Eng_v8.cs:19454
 - type: 'conditional'
-  # ../en-US.restext:19 | "science"
-  if: 'duelType == "restext://DuelType_Science"'
+  if: 'duel.type == "science"'
   then:
   # ../.source/ATimeofWar_Eng_v8.cs:19456
   - type: 'assign'
-    var: 'duelScience'
-    # ../en-US.restext:116 | Focus_Engineering | "Engineering"
-    # ../en-US.restext:115 | Focus_Chemistry | "Chemistry"
-    # ../en-US.restext:114 | Focus_Biology | "Biology"
-    # ../en-US.restext:1293 | Focus_Occult | "Occult"
-    expr: '["restext://Focus_Engineering", "restext://Focus_Chemistry", "restext://Focus_Biology", "restext://Focus_Occult"].shuffled("Gen2_Martial_Duel_04_Meeting_DuelScience")[0]'
+    var: 'duel.science'
+    expr: '["engineering", "chemistry", "biology", "occult"].shuffled("Gen2_Martial_Duel_04_Meeting_DuelScience")[0]'
   else:
   # ../.source/ATimeofWar_Eng_v8.cs:19460
   - type: 'assign'
-    var: 'duelShot'
-    expr: 'rand_between(1, 5, "Gen2_Martial_Duel_04_Meeting_DuelShot")'
-  # ../.source/ATimeofWar_Eng_v8.cs:19461
-  - type: 'conditional'
-    if: 'duelShot < 3'
-    then:
-    # ../.source/ATimeofWar_Eng_v8.cs:19464
-    - type: 'assign'
-      var: 'duelLoser'
-      expr: 'saboteur'
-  # ../.source/ATimeofWar_Eng_v8.cs:19466
-  - type: 'conditional'
-    if: 'duelShot > 2'
-    then:
-    # ../.source/ATimeofWar_Eng_v8.cs:19469
-    - type: 'assign'
-      var: 'duelLoser'
-      expr: 'sabotagedPlayer'
+    var: 'duel.loser'
+    expr: 'rand_between(1, 5, "Gen2_Martial_Duel_04_Meeting_DuelShot") < 3 ? saboteur : sabotagedPlayer'

@@ -8,7 +8,7 @@ layout: 'narration'
 nodes:
 # ../.source/ATimeofWar_Eng_v8.cs:15873
 - type: 'conditional'
-  if: 'competitiveBonus >= 1'
+  if: 'competitiveBonus != ""'
   then:
   # ../.source/ATimeofWar_Eng_v8.cs:15882
   - type: 'text'
@@ -18,19 +18,19 @@ nodes:
   - type: 'switch'
     on: 'competitiveBonus'
     cases:
-    - match: 1
+    - match: 'knowledge'
       nodes:
       # ../.source/ATimeofWar_Eng_v8.cs:15887
       - type: 'text'
         # ../en-US.restext:1057 | "the scholarly **knowledge**"
         value: 'restext://Gen1_TakeSides_R1_VillageMeeting_03_InvestmentAnnounced_Narrative_KnowledgeBonus_Fragment'
-    - match: 2
+    - match: 'ingredients'
       nodes:
       # ../.source/ATimeofWar_Eng_v8.cs:15895
       - type: 'text'
         # ../en-US.restext:1058 | "the bountiful **resources**"
         value: 'restext://Gen1_TakeSides_R1_VillageMeeting_03_InvestmentAnnounced_Narrative_IngredientBonus_Fragment'
-    - match: 3
+    - match: 'money'
       nodes:
       # ../.source/ATimeofWar_Eng_v8.cs:15903
       - type: 'text'
@@ -51,7 +51,7 @@ nodes:
   # ../.source/ATimeofWar_Eng_v8.cs:15919
   - type: 'assign'
     var: 'mayorsAssistantVisited'
-    expr: '"visited"'
+    expr: 'true'
   # ../.source/ATimeofWar_Eng_v8.cs:15920
   - type: 'goto'
     target: 'Gen1_TakeSides_R2_Hub' # ./Gen1_TakeSides_R2_Hub.mws.yaml

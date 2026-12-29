@@ -17,19 +17,19 @@ nodes:
 - type: 'switch'
   on: 'competitiveBonus'
   cases:
-  - match: 1
+  - match: 'knowledge'
     nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:15815
     - type: 'text'
       # ../en-US.restext:1050 | "There was nothing more bo..."
       value: 'restext://Gen1_TakeSides_TownHall_03_InvestmentConfirmed_Narrative_KnowledgeBonus'
-  - match: 2
+  - match: 'ingredients'
     nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:15825
     - type: 'text'
       # ../en-US.restext:1051 | "From the azalea blossoms ..."
       value: 'restext://Gen1_TakeSides_TownHall_03_InvestmentConfirmed_Narrative_IngredientBonus'
-  - match: 3
+  - match: 'money'
     nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:15836
     - type: 'text'
@@ -48,10 +48,10 @@ nodes:
   # ../.source/ATimeofWar_Eng_v8.cs:15854
   - type: 'assign'
     var: 'mayorsAssistantVisited'
-    expr: '"visited"'
+    expr: 'true'
   # ../.source/ATimeofWar_Eng_v8.cs:15855
   - type: 'conditional'
-    if: 'Gen1_TakeSides_TownHall_03_InvestmentConfirmed_next == "" || Gen1_TakeSides_TownHall_03_InvestmentConfirmed_next == 0'
+    if: 'Gen1_TakeSides_TownHall_03_InvestmentConfirmed_next == ""'
     then:
     # ../.source/ATimeofWar_Eng_v8.cs:15857
     - type: 'assign'

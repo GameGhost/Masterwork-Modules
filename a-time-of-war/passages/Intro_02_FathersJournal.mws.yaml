@@ -78,7 +78,7 @@ nodes:
 # ../.source/ATimeofWar_Eng_v8.cs:1318
 - type: 'assign'
   var: 'generationTwoPath'
-  expr: 'rand_between(1, 2, "Intro_02_FathersJournal_GenerationTwoPath")'
+  expr: '["timeTravel", "martialLaw"][rand_between(0, 1, "Intro_02_FathersJournal_GenerationTwoPath")]'
 # Not in the source: the "Paradox" and "Destruction" village names force the Gen II branch from the
 # start, so the early rumors agree with it. The source applied them only later, and not on every
 # route (Gen1_TakeSides_R3_Hub skipped it when heading straight to Gen1_TakeSides_R3_GenerationEnd_04_VillageDefended). The English names are canonical
@@ -92,63 +92,53 @@ nodes:
     then:
     - type: 'assign'
       var: 'generationTwoPath'
-      expr: '1'
+      expr: '"timeTravel"'
   - if: 'townKey == "destruction"'
     then:
     - type: 'assign'
       var: 'generationTwoPath'
-      expr: '2'
+      expr: '"martialLaw"'
 # ../.source/ATimeofWar_Eng_v8.cs:1319
 - type: 'assign'
   var: 'winningFaction'
-  # ../en-US.restext:262 | Faction_Separatists | "Separatists"
-  # ../en-US.restext:274 | Faction_UnifiedMonarchists | "Unified Monarchists"
-  expr: '["restext://Faction_Separatists", "restext://Faction_UnifiedMonarchists"].shuffled("Intro_02_FathersJournal_WinningFaction")[0]'
+  expr: '["separatists", "unifiedMonarchists"].shuffled("Intro_02_FathersJournal_WinningFaction")[0]'
 # ../.source/ATimeofWar_Eng_v8.cs:1320
 - type: 'conditional'
-  # ../en-US.restext:262 | "Separatists"
-  if: 'winningFaction == "restext://Faction_Separatists"'
+  if: 'winningFaction == "separatists"'
   then:
   # ../.source/ATimeofWar_Eng_v8.cs:1322
   - type: 'assign'
     var: 'winningFactionCrest'
-    # ../en-US.restext:296 | "Sickle"
-    expr: '"restext://Crest_Sickle"'
+    expr: '"sickle"'
   # ../.source/ATimeofWar_Eng_v8.cs:1323
   - type: 'assign'
     var: 'losingFaction'
-    # ../en-US.restext:274 | "Unified Monarchists"
-    expr: '"restext://Faction_UnifiedMonarchists"'
+    expr: '"unifiedMonarchists"'
   # ../.source/ATimeofWar_Eng_v8.cs:1324
   - type: 'assign'
     var: 'losingFactionCrest'
-    # ../en-US.restext:295 | "Shield"
-    expr: '"restext://Crest_Shield"'
+    expr: '"shield"'
   else:
   # ../.source/ATimeofWar_Eng_v8.cs:1328
   - type: 'assign'
     var: 'winningFactionCrest'
-    # ../en-US.restext:295 | "Shield"
-    expr: '"restext://Crest_Shield"'
+    expr: '"shield"'
   # ../.source/ATimeofWar_Eng_v8.cs:1329
   - type: 'assign'
     var: 'losingFaction'
-    # ../en-US.restext:262 | "Separatists"
-    expr: '"restext://Faction_Separatists"'
+    expr: '"separatists"'
   # ../.source/ATimeofWar_Eng_v8.cs:1330
   - type: 'assign'
     var: 'losingFactionCrest'
-    # ../en-US.restext:296 | "Sickle"
-    expr: '"restext://Crest_Sickle"'
+    expr: '"sickle"'
 # ../.source/ATimeofWar_Eng_v8.cs:1333
 - type: 'conditional'
-  # ../en-US.restext:262 | "Separatists"
-  if: 'winningFaction == "restext://Faction_Separatists"'
+  if: 'winningFaction == "separatists"'
   then:
   # ../.source/ATimeofWar_Eng_v8.cs:1335
   - type: 'assign'
     var: 'quarteringEnforced'
-    expr: '["yes", "no"].shuffled("Intro_02_FathersJournal_QuarteringEnforced")[0]'
+    expr: '[true, false].shuffled("Intro_02_FathersJournal_QuarteringEnforced")[0]'
 # ../.source/ATimeofWar_Eng_v8.cs:1337
 - type: 'assign'
   var: 'oldManVisitCount'
@@ -160,12 +150,12 @@ nodes:
 # ../.source/ATimeofWar_Eng_v8.cs:1339
 - type: 'assign'
   var: 'separatistBonusSide'
-  expr: '0'
+  expr: '""'
 # ../.source/ATimeofWar_Eng_v8.cs:1340
 - type: 'assign'
   var: 'monarchistBonusSide'
-  expr: '0'
+  expr: '""'
 # ../.source/ATimeofWar_Eng_v8.cs:1341
 - type: 'assign'
   var: 'competitiveBonus'
-  expr: '0'
+  expr: '""'

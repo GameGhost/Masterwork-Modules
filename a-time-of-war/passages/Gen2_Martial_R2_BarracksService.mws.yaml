@@ -9,17 +9,15 @@ nodes:
 # ../.source/ATimeofWar_Eng_v8.cs:17379
 - type: 'assign'
   var: 'barracksPenalty'
-  expr: 'rand_between(1, 5, "Gen2_Martial_R2_BarracksService_Penalty")'
+  expr: '["gainCreepy", "loseIncome", "loseVP", "flipFlag", "none"][rand_between(0, 4, "Gen2_Martial_R2_BarracksService_Penalty")]'
 # ../.source/ATimeofWar_Eng_v8.cs:17380
 - type: 'conditional'
   conditions:
-  # ../en-US.restext:1167 | "Laborer's Union"
-  - if: 'sabotagedBuilding1 == "restext://Building_LaborersUnion"'
+  - if: 'sabotagedBuilding1 == "laborersUnion"'
     then:
     # ../.source/ATimeofWar_Eng_v8.cs:17382
     - type: 'conditional'
-      # ../en-US.restext:274 | "Unified Monarchists"
-      if: 'winningFaction == "restext://Faction_UnifiedMonarchists"'
+      if: 'winningFaction == "unifiedMonarchists"'
       then:
       # ../.source/ATimeofWar_Eng_v8.cs:17389
       - type: 'text'
@@ -51,7 +49,7 @@ nodes:
         - type: 'switch'
           on: 'barracksPenalty'
           cases:
-          - match: 1
+          - match: 'gainCreepy'
             nodes:
             # ../.source/ATimeofWar_Eng_v8.cs:17445
             - type: 'let'
@@ -63,13 +61,13 @@ nodes:
               value: 'restext://Gen2_Martial_R2_BarracksService_BarracksPenalty_1'
               lets:
               - '_rnd_barracksCreepyGain2'
-          - match: 2
+          - match: 'loseIncome'
             nodes:
             # ../.source/ATimeofWar_Eng_v8.cs:17452
             - type: 'text'
               # ../en-US.restext:93 | "receives **$1 less** inco..."
               value: 'restext://Directive_Receives1LessIncome'
-          - match: 3
+          - match: 'loseVP'
             nodes:
             # ../.source/ATimeofWar_Eng_v8.cs:17468
             - type: 'let'
@@ -81,7 +79,7 @@ nodes:
               value: 'restext://Gen2_Martial_R2_BarracksService_BarracksPenalty_3'
               lets:
               - '_rnd_barracksVPLoss2'
-          - match: 4
+          - match: 'flipFlag'
             nodes:
             # ../.source/ATimeofWar_Eng_v8.cs:17477
             - type: 'text'
@@ -96,12 +94,11 @@ nodes:
       # ../.source/ATimeofWar_Eng_v8.cs:17397
       - type: 'goto'
         target: 'Gen2_Martial_SabotageAftermath_01_Damage' # ./Gen2_Martial_SabotageAftermath_01_Damage.mws.yaml
-  - if: '!sabotagedBuilding1'
+  - if: 'sabotagedBuilding1 == ""'
     then:
     # ../.source/ATimeofWar_Eng_v8.cs:17402
     - type: 'conditional'
-      # ../en-US.restext:274 | "Unified Monarchists"
-      if: 'winningFaction == "restext://Faction_UnifiedMonarchists"'
+      if: 'winningFaction == "unifiedMonarchists"'
       then:
       # ../.source/ATimeofWar_Eng_v8.cs:17409
       - type: 'text'
@@ -133,7 +130,7 @@ nodes:
         - type: 'switch'
           on: 'barracksPenalty'
           cases:
-          - match: 1
+          - match: 'gainCreepy'
             nodes:
             # ../.source/ATimeofWar_Eng_v8.cs:17520
             - type: 'let'
@@ -145,13 +142,13 @@ nodes:
               value: 'restext://Gen2_Martial_R2_BarracksService_BarracksPenalty_1'
               lets:
               - '_rnd_barracksCreepyGain2'
-          - match: 2
+          - match: 'loseIncome'
             nodes:
             # ../.source/ATimeofWar_Eng_v8.cs:17527
             - type: 'text'
               # ../en-US.restext:93 | "receives **$1 less** inco..."
               value: 'restext://Directive_Receives1LessIncome'
-          - match: 3
+          - match: 'loseVP'
             nodes:
             # ../.source/ATimeofWar_Eng_v8.cs:17543
             - type: 'let'
@@ -163,7 +160,7 @@ nodes:
               value: 'restext://Gen2_Martial_R2_BarracksService_BarracksPenalty_3'
               lets:
               - '_rnd_barracksVPLoss2'
-          - match: 4
+          - match: 'flipFlag'
             nodes:
             # ../.source/ATimeofWar_Eng_v8.cs:17552
             - type: 'text'

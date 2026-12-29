@@ -6,6 +6,11 @@ passage_id: 'Intro_03_WarOnTheHorizon'
 title: 'restext://Intro_03_WarOnTheHorizon_Title'
 layout: 'narration'
 nodes:
+- type: 'let'
+  var: 'winningFactionText'
+  # ../en-US.restext:274 | Faction_UnifiedMonarchists | "Unified Monarchists"
+  # ../en-US.restext:262 | Faction_Separatists | "Separatists"
+  expr: 'winningFaction == "unifiedMonarchists" ? "restext://Faction_UnifiedMonarchists" : "restext://Faction_Separatists"'
 # ../.source/ATimeofWar_Eng_v8.cs:16321
 - type: 'text'
   # ../en-US.restext:1065 | "The spectre of war haunte..."
@@ -17,6 +22,8 @@ nodes:
 - type: 'text'
   # ../en-US.restext:1066 | "The Separatists felt alie..."
   value: 'restext://Intro_03_WarOnTheHorizon_Narrative_02'
+  lets:
+  - 'winningFactionText'
 # ../.source/ATimeofWar_Eng_v8.cs:16331
 - type: 'break'
   style: 'paragraph'
@@ -31,8 +38,7 @@ nodes:
   snapshot: true
   header:
   - type: 'conditional'
-    # ../en-US.restext:262 | "Separatists"
-    if: 'winningFaction == "restext://Faction_Separatists"'
+    if: 'winningFaction == "separatists"'
     then:
     - type: 'image'
       asset: 'image://setup/S3_FlagSeparatists'
@@ -46,3 +52,5 @@ nodes:
   - type: 'text'
     # ../en-US.restext:1067 | "Place the {winningFaction..."
     value: 'restext://Intro_03_WarOnTheHorizon_Directive'
+    lets:
+    - 'winningFactionText'

@@ -43,11 +43,11 @@ nodes:
     style: 'paragraph'
   # ../.source/ATimeofWar_Eng_v8.cs:2394
   - type: 'conditional'
-    if: 'generationTwoPath == 2'
+    if: 'generationTwoPath == "martialLaw"'
     then:
     # ../.source/ATimeofWar_Eng_v8.cs:2396
     - type: 'conditional'
-      if: 'quarteringEnforced == "yes"'
+      if: 'quarteringEnforced'
       then:
       # ../.source/ATimeofWar_Eng_v8.cs:2398
       - type: 'text'
@@ -65,7 +65,7 @@ nodes:
     onclick:
     # ../.source/ATimeofWar_Eng_v8.cs:2424
     - type: 'conditional'
-      if: 'Gen1_TakeSides_TownHall_02_ElderlyWoman_next == "" || Gen1_TakeSides_TownHall_02_ElderlyWoman_next == 0'
+      if: 'Gen1_TakeSides_TownHall_02_ElderlyWoman_next == ""'
       then:
       # ../.source/ATimeofWar_Eng_v8.cs:2426
       - type: 'assign'
@@ -75,15 +75,13 @@ nodes:
 - type: 'switch'
   on: 'winningFaction'
   cases:
-  # ../en-US.restext:262 | "Separatists"
-  - match: 'restext://Faction_Separatists'
+  - match: 'separatists'
     nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:2366
     - type: 'assign'
       var: 'monarchistBonusSide'
       expr: '"lose"'
-  # ../en-US.restext:274 | "Unified Monarchists"
-  - match: 'restext://Faction_UnifiedMonarchists'
+  - match: 'unifiedMonarchists'
     nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:2370
     - type: 'assign'

@@ -6,10 +6,14 @@ passage_id: 'Gen2_TimeTravel_R3_GenerationEnd_05_RustyTimeMachine'
 title: 'restext://Gen2_TimeTravel_R3_GenerationEnd_05_RustyTimeMachine_Title'
 layout: 'narration'
 nodes:
+- type: 'let'
+  var: 'timeMachineRepairCountText'
+  # ../en-US.restext:430 | TimeMachineRepairCount_One | "one piece"
+  # ../en-US.restext:432 | TimeMachineRepairCount_Two | "two pieces"
+  expr: 'timeMachineRepairCount == 1 ? "restext://TimeMachineRepairCount_One" : "restext://TimeMachineRepairCount_Two"'
 # ../.source/ATimeofWar_Eng_v8.cs:20367
 - type: 'conditional'
-  # ../en-US.restext:24 | "zero pieces"
-  if: 'timeMachineRepairCountText == "restext://TimeMachineRepairCount_Zero"'
+  if: 'timeMachineRepairCount == 0'
   then:
   # ../.source/ATimeofWar_Eng_v8.cs:20369
   - type: 'text'
@@ -27,6 +31,8 @@ nodes:
   - type: 'text'
     # ../en-US.restext:1386 | "Through some stroke of lu..."
     value: 'restext://Gen2_TimeTravel_R3_GenerationEnd_05_RustyTimeMachine_Narrative_03'
+    lets:
+    - 'timeMachineRepairCountText'
   # ../.source/ATimeofWar_Eng_v8.cs:20384
   - type: 'break'
     style: 'paragraph'

@@ -6,6 +6,11 @@ passage_id: 'Gen3_Paradox_R1_Intro_05_LegacyOfIntrigue'
 title: 'restext://Gen3_Paradox_R1_Intro_05_LegacyOfIntrigue_Title'
 layout: 'narration'
 nodes:
+- type: 'let'
+  var: 'losingFactionCrestText'
+  # ../en-US.restext:296 | Crest_Sickle | "Sickle"
+  # ../en-US.restext:295 | Crest_Shield | "Shield"
+  expr: 'losingFactionCrest == "sickle" ? "restext://Crest_Sickle" : "restext://Crest_Shield"'
 # ../.source/ATimeofWar_Eng_v8.cs:20727
 - type: 'text'
   # ../en-US.restext:53 | "**All players may again v..."
@@ -15,8 +20,10 @@ nodes:
   style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:20731
 - type: 'text'
-  # ../en-US.restext:1419 | "The {losingFactionCrest} ..."
+  # ../en-US.restext:1419 | "The {losingFactionCrestTe..."
   value: 'restext://Gen3_Paradox_R1_Intro_05_LegacyOfIntrigue_Narrative_01'
+  lets:
+  - 'losingFactionCrestText'
 # ../.source/ATimeofWar_Eng_v8.cs:20737
 - type: 'break'
   style: 'paragraph'
@@ -45,8 +52,7 @@ nodes:
   snapshot: true
   header:
   - type: 'conditional'
-    # ../en-US.restext:296 | "Sickle"
-    if: 'losingFactionCrest == "restext://Crest_Sickle"'
+    if: 'losingFactionCrest == "sickle"'
     then:
     - type: 'image'
       asset: 'image://setup/S3_SickleToken'
@@ -60,6 +66,8 @@ nodes:
   - type: 'text'
     # ../en-US.restext:1422 | "Remove the Suspicion Mark..."
     value: 'restext://Gen3_Paradox_R1_Intro_05_LegacyOfIntrigue_Directive'
+    lets:
+    - 'losingFactionCrestText'
   # ../.source/ATimeofWar_Eng_v8.cs:20786
   - type: 'break'
     style: 'paragraph'
@@ -67,10 +75,11 @@ nodes:
   - type: 'text'
     # ../en-US.restext:74 | "The first time a player's..."
     value: 'restext://Directive_FirstTimeReachesLosingFactionCrest_Fragment'
+    lets:
+    - 'losingFactionCrestText'
   # ../.source/ATimeofWar_Eng_v8.cs:20797
   - type: 'conditional'
-    # ../en-US.restext:274 | "Unified Monarchists"
-    if: 'winningFaction == "restext://Faction_UnifiedMonarchists"'
+    if: 'winningFaction == "unifiedMonarchists"'
     then:
     # ../.source/ATimeofWar_Eng_v8.cs:20799
     - type: 'text'

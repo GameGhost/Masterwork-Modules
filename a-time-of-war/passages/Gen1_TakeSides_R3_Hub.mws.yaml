@@ -16,7 +16,7 @@ nodes:
   expr: '3'
 # ../.source/ATimeofWar_Eng_v8.cs:2067
 - type: 'conditional'
-  if: 'barracksBuilt == "yes"'
+  if: 'barracksBuilt'
   then:
   # ../.source/ATimeofWar_Eng_v8.cs:2071
   - type: 'popup'
@@ -98,7 +98,7 @@ nodes:
 - type: 'switch'
   on: 'competitiveBonus'
   cases:
-  - match: 1
+  - match: 'knowledge'
     nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:2176
     - type: 'section'
@@ -112,7 +112,7 @@ nodes:
         value: 'restext://Gen1_TakeSides_R3_Hub_Directive_KnowledgeBonus'
     # ../.source/ATimeofWar_Eng_v8.cs:2189
     - type: 'break'
-  - match: 2
+  - match: 'ingredients'
     nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:2196
     - type: 'section'
@@ -126,7 +126,7 @@ nodes:
         value: 'restext://Gen1_TakeSides_R3_Hub_Directive_IngredientBonus'
     # ../.source/ATimeofWar_Eng_v8.cs:2208
     - type: 'break'
-  - match: 3
+  - match: 'money'
     nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:2215
     - type: 'section'
@@ -156,7 +156,7 @@ nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:2245
     - type: 'let'
       var: 'pass'
-      expr: 'barracksBuilt != "yes" ? (competitiveBonus == 0 ? (generationTwoPath == 1 ? ("Gen1_TakeSides_R3_GenerationEnd_03_KeepExperiments") : ("Gen1_TakeSides_R3_GenerationEnd_04_VillageDefended")) : ("Gen1_TakeSides_R3_GenerationEnd_02_InvestmentBonus")) : ("Gen1_TakeSides_R3_GenerationEnd_01_BarracksPenalty")'
+      expr: '!barracksBuilt ? (competitiveBonus == "" ? (generationTwoPath == "timeTravel" ? ("Gen1_TakeSides_R3_GenerationEnd_03_KeepExperiments") : ("Gen1_TakeSides_R3_GenerationEnd_04_VillageDefended")) : ("Gen1_TakeSides_R3_GenerationEnd_02_InvestmentBonus")) : ("Gen1_TakeSides_R3_GenerationEnd_01_BarracksPenalty")'
     # ../.source/ATimeofWar_Eng_v8.cs:2246
     - type: 'conditional'
       if: 'pass == "Gen1_TakeSides_R3_GenerationEnd_03_KeepExperiments"'
@@ -174,13 +174,13 @@ nodes:
           # ../.source/ATimeofWar_Eng_v8.cs:2250
           - type: 'assign'
             var: 'generationTwoPath'
-            expr: '1'
+            expr: '"timeTravel"'
         - match: 'destruction'
           nodes:
           # ../.source/ATimeofWar_Eng_v8.cs:2254
           - type: 'assign'
             var: 'generationTwoPath'
-            expr: '2'
+            expr: '"martialLaw"'
     # ../.source/ATimeofWar_Eng_v8.cs:2257
     - type: 'assign'
       var: '_ProgressRound'

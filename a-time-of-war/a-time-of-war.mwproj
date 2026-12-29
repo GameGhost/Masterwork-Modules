@@ -3,10 +3,11 @@ format: 'mwproj/0.1'
 checks:
   # Correctness checks: packing stops on a finding.
   undeclared-variable: error
-  # Warnings until this module's variables hold choice values rather than text, and declare their types.
-  variable-type: warning
-  stored-text: warning
-  compare-by-key: error
+  variable-type: error
+  stored-text: error
+  # Off: stored-text bans text from logic altogether, and this would report the choice values themselves,
+  # since many ("biology", "science") equal a displayed string.
+  compare-by-key: off
   # Everything that can't be reached was deleted (renames/21-atow-dead-content.yaml).
   unreachable-passage: error
   # Naming checks (docs/naming-convention.md in the code repo): the scenario's names follow the

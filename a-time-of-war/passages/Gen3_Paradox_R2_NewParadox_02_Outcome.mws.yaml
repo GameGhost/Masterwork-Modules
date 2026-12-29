@@ -10,16 +10,21 @@ passage_id: 'Gen3_Paradox_R2_NewParadox_02_Outcome'
 # ../en-US.restext:1075 | Gen3_Paradox_R2_NewParadox_02_Outcome_Title_ReturnToSuspicion | "A Return to Suspicion"
 # ../en-US.restext:1076 | Gen3_Paradox_R2_NewParadox_02_Outcome_Title_Targeted | "Targeted"
 # ../en-US.restext:1077 | Gen3_Paradox_R2_NewParadox_02_Outcome_Title_UtterCatastrophe | "Utter Catastrophe"
-title: '{paradoxOutcome == 1 ? "restext://Gen3_Paradox_R2_NewParadox_02_Outcome_Title_SurgeOfProductivity" : paradoxOutcome == 2 ? "restext://Gen3_Paradox_R2_NewParadox_02_Outcome_Title_ClarityOfPurpose" : paradoxOutcome == 3 ? "restext://Gen3_Paradox_R2_NewParadox_02_Outcome_Title_NoneLeftBehind" : paradoxOutcome == 4 ? "restext://Gen3_Paradox_R2_NewParadox_02_Outcome_Title_FutureNotes" : paradoxOutcome == 5 ? "restext://Gen3_Paradox_R2_NewParadox_02_Outcome_Title_TrustAndBenevolence" : paradoxOutcome == 6 ? "restext://Gen3_Paradox_R2_NewParadox_02_Outcome_Title_ReturnToSuspicion" : paradoxOutcome == 7 ? "restext://Gen3_Paradox_R2_NewParadox_02_Outcome_Title_Targeted" : paradoxOutcome == 8 ? "restext://Gen3_Paradox_R2_NewParadox_02_Outcome_Title_UtterCatastrophe" : ""}'
+title: '{paradoxOutcome == "surgeOfProductivity" ? "restext://Gen3_Paradox_R2_NewParadox_02_Outcome_Title_SurgeOfProductivity" : paradoxOutcome == "clarityOfPurpose" ? "restext://Gen3_Paradox_R2_NewParadox_02_Outcome_Title_ClarityOfPurpose" : paradoxOutcome == "noneLeftBehind" ? "restext://Gen3_Paradox_R2_NewParadox_02_Outcome_Title_NoneLeftBehind" : paradoxOutcome == "futureNotes" ? "restext://Gen3_Paradox_R2_NewParadox_02_Outcome_Title_FutureNotes" : paradoxOutcome == "trustAndBenevolence" ? "restext://Gen3_Paradox_R2_NewParadox_02_Outcome_Title_TrustAndBenevolence" : paradoxOutcome == "returnToSuspicion" ? "restext://Gen3_Paradox_R2_NewParadox_02_Outcome_Title_ReturnToSuspicion" : paradoxOutcome == "targeted" ? "restext://Gen3_Paradox_R2_NewParadox_02_Outcome_Title_Targeted" : paradoxOutcome == "utterCatastrophe" ? "restext://Gen3_Paradox_R2_NewParadox_02_Outcome_Title_UtterCatastrophe" : ""}'
 tags:
 - 'Incomplete'
 layout: 'narration'
 nodes:
+- type: 'let'
+  var: 'losingFactionCrestText'
+  # ../en-US.restext:296 | Crest_Sickle | "Sickle"
+  # ../en-US.restext:295 | Crest_Shield | "Shield"
+  expr: 'losingFactionCrest == "sickle" ? "restext://Crest_Sickle" : "restext://Crest_Shield"'
 # ../.source/ATimeofWar_Eng_v8.cs:16379
 - type: 'switch'
   on: 'paradoxOutcome'
   cases:
-  - match: 1
+  - match: 'surgeOfProductivity'
     nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:16387
     - type: 'text'
@@ -35,7 +40,7 @@ nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:16391
     - type: 'break'
       style: 'paragraph'
-  - match: 2
+  - match: 'clarityOfPurpose'
     nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:16403
     - type: 'text'
@@ -51,7 +56,7 @@ nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:16407
     - type: 'break'
       style: 'paragraph'
-  - match: 3
+  - match: 'noneLeftBehind'
     nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:16418
     - type: 'text'
@@ -74,7 +79,7 @@ nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:16426
     - type: 'break'
       style: 'paragraph'
-  - match: 4
+  - match: 'futureNotes'
     nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:16438
     - type: 'text'
@@ -97,7 +102,7 @@ nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:16454
     - type: 'break'
       style: 'paragraph'
-  - match: 5
+  - match: 'trustAndBenevolence'
     nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:16466
     - type: 'text'
@@ -113,7 +118,7 @@ nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:16470
     - type: 'break'
       style: 'paragraph'
-  - match: 6
+  - match: 'returnToSuspicion'
     nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:16482
     - type: 'text'
@@ -136,7 +141,7 @@ nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:16491
     - type: 'break'
       style: 'paragraph'
-  - match: 7
+  - match: 'targeted'
     nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:16503
     - type: 'text'
@@ -159,7 +164,7 @@ nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:16510
     - type: 'break'
       style: 'paragraph'
-  - match: 8
+  - match: 'utterCatastrophe'
     nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:16522
     - type: 'text'
@@ -190,7 +195,7 @@ nodes:
   layout: 'setup'
   # ../en-US.restext:27 | "Click to continue..."
   label: 'restext://Click_ToContinue'
-  target: '${paradoxOutcome == 6 ? "Gen3_Paradox_R3_HubAfterDisaster" : paradoxOutcome == 8 ? "Gen3_Paradox_R3_HubAfterDisaster" : "Gen3_Paradox_R3_Hub"}' # ./Gen3_Paradox_R3_HubAfterDisaster.mws.yaml, ./Gen3_Paradox_R3_Hub.mws.yaml
+  target: '${paradoxOutcome == "returnToSuspicion" ? "Gen3_Paradox_R3_HubAfterDisaster" : paradoxOutcome == "utterCatastrophe" ? "Gen3_Paradox_R3_HubAfterDisaster" : "Gen3_Paradox_R3_Hub"}' # ./Gen3_Paradox_R3_HubAfterDisaster.mws.yaml, ./Gen3_Paradox_R3_Hub.mws.yaml
   # ../en-US.restext:278 | "Close"
   okay: 'restext://UIButton_Close'
   snapshot: true
@@ -198,49 +203,49 @@ nodes:
   - type: 'switch'
     on: 'paradoxOutcome'
     cases:
-    - match: 1
+    - match: 'surgeOfProductivity'
       nodes:
       # ../.source/ATimeofWar_Eng_v8.cs:16565
       - type: 'image'
         asset: 'image://setup/ExperimentCFront'
         style: 'setup-image'
-    - match: 2
+    - match: 'clarityOfPurpose'
       nodes:
       # ../.source/ATimeofWar_Eng_v8.cs:16587
       - type: 'image'
         asset: 'image://setup/CompulsionBack'
         style: 'setup-image'
-    - match: 3
+    - match: 'noneLeftBehind'
       nodes:
       # ../.source/ATimeofWar_Eng_v8.cs:16600
       - type: 'image'
         asset: 'image://setup/ScoreTrackMarker'
         style: 'setup-image'
-    - match: 4
+    - match: 'futureNotes'
       nodes:
       # ../.source/ATimeofWar_Eng_v8.cs:16616
       - type: 'image'
         asset: 'image://setup/MFWlogo'
         style: 'setup-image'
-    - match: 5
+    - match: 'trustAndBenevolence'
       nodes:
       # ../.source/ATimeofWar_Eng_v8.cs:16628
       - type: 'image'
         asset: 'image://setup/LoseCreepy'
         style: 'setup-image'
-    - match: 6
+    - match: 'returnToSuspicion'
       nodes:
       # ../.source/ATimeofWar_Eng_v8.cs:16654
       - type: 'image'
         asset: 'image://setup/AngryMob_Icon'
         style: 'setup-image'
-    - match: 7
+    - match: 'targeted'
       nodes:
       # ../.source/ATimeofWar_Eng_v8.cs:16677
       - type: 'image'
         asset: 'image://setup/S3_CardBack'
         style: 'setup-image'
-    - match: 8
+    - match: 'utterCatastrophe'
       nodes:
       # ../.source/ATimeofWar_Eng_v8.cs:16726
       - type: 'image'
@@ -250,42 +255,46 @@ nodes:
   - type: 'switch'
     on: 'paradoxOutcome'
     cases:
-    - match: 1
+    - match: 'surgeOfProductivity'
       nodes:
       # ../.source/ATimeofWar_Eng_v8.cs:16568
       - type: 'text'
         # ../en-US.restext:1099 | "All players **draw a C-le..."
         value: 'restext://Gen3_Paradox_R2_NewParadox_02_Outcome_Directive_01'
-    - match: 2
+    - match: 'clarityOfPurpose'
       nodes:
       # ../.source/ATimeofWar_Eng_v8.cs:16590
       - type: 'text'
         # ../en-US.restext:1100 | "All players immediately m..."
         value: 'restext://Gen3_Paradox_R2_NewParadox_02_Outcome_Directive_02'
-    - match: 3
+    - match: 'noneLeftBehind'
       nodes:
       # ../.source/ATimeofWar_Eng_v8.cs:16603
       - type: 'text'
         # ../en-US.restext:1101 | "Each player immediately *..."
         value: 'restext://Gen3_Paradox_R2_NewParadox_02_Outcome_Directive_03'
-    - match: 4
+    - match: 'futureNotes'
       nodes:
       # ../.source/ATimeofWar_Eng_v8.cs:16619
       - type: 'text'
         # ../en-US.restext:1102 | "Nothing happens. However,..."
         value: 'restext://Gen3_Paradox_R2_NewParadox_02_Outcome_Directive_04'
-    - match: 5
+    - match: 'trustAndBenevolence'
       nodes:
       # ../.source/ATimeofWar_Eng_v8.cs:16631
       - type: 'text'
         # ../en-US.restext:1103 | "All players **lose** 1 {i..."
         value: 'restext://Gen3_Paradox_R2_NewParadox_02_Outcome_Directive_05'
-    - match: 6
+        lets:
+        - 'losingFactionCrestText'
+    - match: 'returnToSuspicion'
       nodes:
       # ../.source/ATimeofWar_Eng_v8.cs:16657
       - type: 'text'
         # ../en-US.restext:1104 | "Retrieve the Angry Mob ma..."
         value: 'restext://Gen3_Paradox_R2_NewParadox_02_Outcome_Directive_06'
+        lets:
+        - 'losingFactionCrestText'
       # ../.source/ATimeofWar_Eng_v8.cs:16663
       - type: 'break'
         style: 'paragraph'
@@ -293,7 +302,7 @@ nodes:
       - type: 'text'
         # ../en-US.restext:1105 | "_If any player has alread..."
         value: 'restext://Gen3_Paradox_R2_NewParadox_02_Outcome_Directive_07'
-    - match: 7
+    - match: 'targeted'
       nodes:
       # ../.source/ATimeofWar_Eng_v8.cs:16680
       - type: 'foreach'
@@ -313,7 +322,7 @@ nodes:
       - type: 'text'
         # ../en-US.restext:1107 | "Any player with a face-do..."
         value: 'restext://Gen3_Paradox_R2_NewParadox_02_Outcome_Directive_08'
-    - match: 8
+    - match: 'utterCatastrophe'
       nodes:
       # ../.source/ATimeofWar_Eng_v8.cs:16729
       - type: 'text'
@@ -326,3 +335,5 @@ nodes:
       - type: 'text'
         # ../en-US.restext:1109 | "Return the **In Memoriam*..."
         value: 'restext://Gen3_Paradox_R2_NewParadox_02_Outcome_Directive_10'
+        lets:
+        - 'losingFactionCrestText'

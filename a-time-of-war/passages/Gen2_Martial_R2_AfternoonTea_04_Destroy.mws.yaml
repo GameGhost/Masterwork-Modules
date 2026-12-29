@@ -6,10 +6,14 @@ passage_id: 'Gen2_Martial_R2_AfternoonTea_04_Destroy'
 title: 'restext://Gen2_Martial_R2_AfternoonTea_04_Destroy_Title'
 layout: 'narration'
 nodes:
+- type: 'let'
+  var: 'afternoonTeaTargetText'
+  # ../en-US.restext:259 | Building_Outpost | "Outpost"
+  # ../en-US.restext:239 | Building_Barracks | "Barracks"
+  expr: 'afternoonTeaTarget == "outpost" ? "restext://Building_Outpost" : "restext://Building_Barracks"'
 # ../.source/ATimeofWar_Eng_v8.cs:18659
 - type: 'conditional'
-  # ../en-US.restext:259 | "Outpost"
-  if: 'afternoonTeaTarget == "restext://Building_Outpost"'
+  if: 'afternoonTeaTarget == "outpost"'
   then:
   # ../.source/ATimeofWar_Eng_v8.cs:18661
   - type: 'assign'
@@ -19,13 +23,11 @@ nodes:
   # Laborer's Union went earlier, as in Gen2_Martial_R2_Sabotage_01_SecondOffer.
   - type: 'assign'
     var: 'sabotagePage'
-    # ../en-US.restext:1167 | "Laborer's Union"
-    expr: 'sabotagedBuilding1 == "restext://Building_LaborersUnion" ? 7 : 8'
+    expr: 'sabotagedBuilding1 == "laborersUnion" ? 7 : 8'
   # Not in the source: record the destroyed Outpost, as Gen2_Martial_R2_Sabotage_01_SecondOffer does.
   - type: 'assign'
     var: 'sabotagedBuilding2'
-    # ../en-US.restext:259 | "Outpost"
-    expr: '"restext://Building_Outpost"'
+    expr: '"outpost"'
   else:
   # ../.source/ATimeofWar_Eng_v8.cs:18666
   - type: 'assign'
@@ -39,23 +41,23 @@ nodes:
   # treating it as standing.
   - type: 'assign'
     var: 'sabotagedBuilding1'
-    # ../en-US.restext:239 | "Barracks"
-    expr: '"restext://Building_Barracks"'
+    expr: '"barracks"'
 # Not in the source: like the other sabotage confirmations, have the Late setup name the page.
 - type: 'assign'
   var: 'secondBuildingDestroyed'
-  expr: '1'
+  expr: 'true'
 # ../.source/ATimeofWar_Eng_v8.cs:18670
 - type: 'text'
-  # ../en-US.restext:1225 | "The {afternoonTeaTarget} ..."
+  # ../en-US.restext:1225 | "The {afternoonTeaTargetTe..."
   value: 'restext://Gen2_Martial_R2_AfternoonTea_04_Destroy_Narrative_01'
+  lets:
+  - 'afternoonTeaTargetText'
 # ../.source/ATimeofWar_Eng_v8.cs:18677
 - type: 'break'
   style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:18679
 - type: 'conditional'
-  # ../en-US.restext:239 | "Barracks"
-  if: 'afternoonTeaTarget == "restext://Building_Barracks"'
+  if: 'afternoonTeaTarget == "barracks"'
   then:
   # ../.source/ATimeofWar_Eng_v8.cs:18681
   - type: 'text'

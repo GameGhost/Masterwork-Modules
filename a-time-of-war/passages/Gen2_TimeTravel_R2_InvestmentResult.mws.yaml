@@ -5,7 +5,7 @@ passage_id: 'Gen2_TimeTravel_R2_InvestmentResult'
 # ../en-US.restext:2038 | Gen2_TimeTravel_R2_InvestmentResult_Title_KnowledgeBonus | "A Place of Knowledge"
 # ../en-US.restext:2039 | Gen2_TimeTravel_R2_InvestmentResult_Title_IngredientBonus | "A Wealth of Goods"
 # ../en-US.restext:2040 | Gen2_TimeTravel_R2_InvestmentResult_Title_WealthBonus | "An Investor's Paradise"
-title: '{competitiveBonus == 1 ? "restext://Gen2_TimeTravel_R2_InvestmentResult_Title_KnowledgeBonus" : competitiveBonus == 2 ? "restext://Gen2_TimeTravel_R2_InvestmentResult_Title_IngredientBonus" : "restext://Gen2_TimeTravel_R2_InvestmentResult_Title_WealthBonus"}'
+title: '{competitiveBonus == "knowledge" ? "restext://Gen2_TimeTravel_R2_InvestmentResult_Title_KnowledgeBonus" : competitiveBonus == "ingredients" ? "restext://Gen2_TimeTravel_R2_InvestmentResult_Title_IngredientBonus" : "restext://Gen2_TimeTravel_R2_InvestmentResult_Title_WealthBonus"}'
 tags:
 - 'revised'
 layout: 'narration'
@@ -14,7 +14,7 @@ nodes:
 - type: 'switch'
   on: 'competitiveBonus'
   cases:
-  - match: 1
+  - match: 'knowledge'
     nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:29011
     - type: 'text'
@@ -29,7 +29,7 @@ nodes:
       value: 'restext://Gen2_TimeTravel_R2_InvestmentResult_Narrative_02'
     # ../.source/ATimeofWar_Eng_v8.cs:29017
     - type: 'break'
-  - match: 2
+  - match: 'ingredients'
     nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:29026
     - type: 'text'
@@ -79,13 +79,13 @@ nodes:
   - type: 'switch'
     on: 'competitiveBonus'
     cases:
-    - match: 1
+    - match: 'knowledge'
       nodes:
       # ../.source/ATimeofWar_Eng_v8.cs:29064
       - type: 'text'
         # ../en-US.restext:2048 | "The player with the Story..."
         value: 'restext://Gen2_TimeTravel_R2_InvestmentResult_Directive_KnowledgeBonus'
-    - match: 2
+    - match: 'ingredients'
       nodes:
       # ../.source/ATimeofWar_Eng_v8.cs:29069
       - type: 'text'

@@ -8,6 +8,11 @@ tags:
 - 'END'
 layout: 'narration'
 nodes:
+- type: 'let'
+  var: 'winningFactionText'
+  # ../en-US.restext:274 | Faction_UnifiedMonarchists | "Unified Monarchists"
+  # ../en-US.restext:262 | Faction_Separatists | "Separatists"
+  expr: 'winningFaction == "unifiedMonarchists" ? "restext://Faction_UnifiedMonarchists" : "restext://Faction_Separatists"'
 # ../.source/ATimeofWar_Eng_v8.cs:2676
 - type: 'popup'
   layout: 'end_of_generation'
@@ -22,23 +27,29 @@ nodes:
     expr: '3'
 # ../.source/ATimeofWar_Eng_v8.cs:2678
 - type: 'text'
-  # ../en-US.restext:384 | "The {winningFaction} have..."
+  # ../en-US.restext:384 | "The {winningFactionText} ..."
   value: 'restext://Gen1_TakeSides_R3_GenerationEnd_04_VillageDefended_Narrative_01'
+  lets:
+  - 'winningFactionText'
 # ../.source/ATimeofWar_Eng_v8.cs:2683
 - type: 'conditional'
   conditions:
-  - if: 'barracksBuilt == "no"'
+  - if: '!barracksBuilt'
     then:
     # ../.source/ATimeofWar_Eng_v8.cs:2685
     - type: 'text'
       # ../en-US.restext:385 | "Against my wishes, the Ba..."
       value: 'restext://Gen1_TakeSides_R3_GenerationEnd_04_VillageDefended_Narrative_02'
-  - if: 'barracksBuilt == "yes"'
+      lets:
+      - 'winningFactionText'
+  - if: 'barracksBuilt'
     then:
     # ../.source/ATimeofWar_Eng_v8.cs:2693
     - type: 'text'
       # ../en-US.restext:386 | "True to our instructions,..."
       value: 'restext://Gen1_TakeSides_R3_GenerationEnd_04_VillageDefended_Narrative_03'
+      lets:
+      - 'winningFactionText'
 # ../.source/ATimeofWar_Eng_v8.cs:2705
 - type: 'break'
   style: 'paragraph'
@@ -51,8 +62,7 @@ nodes:
   style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:2710
 - type: 'conditional'
-  # ../en-US.restext:262 | "Separatists"
-  if: 'winningFaction == "restext://Faction_Separatists"'
+  if: 'winningFaction == "separatists"'
   then:
   # ../.source/ATimeofWar_Eng_v8.cs:2712
   - type: 'link'

@@ -8,10 +8,22 @@ tags:
 - 'END'
 layout: 'narration'
 nodes:
+- type: 'let'
+  var: 'winningFactionText'
+  # ../en-US.restext:274 | Faction_UnifiedMonarchists | "Unified Monarchists"
+  # ../en-US.restext:262 | Faction_Separatists | "Separatists"
+  expr: 'winningFaction == "unifiedMonarchists" ? "restext://Faction_UnifiedMonarchists" : "restext://Faction_Separatists"'
+- type: 'let'
+  var: 'losingFactionText'
+  # ../en-US.restext:274 | Faction_UnifiedMonarchists | "Unified Monarchists"
+  # ../en-US.restext:262 | Faction_Separatists | "Separatists"
+  expr: 'losingFaction == "unifiedMonarchists" ? "restext://Faction_UnifiedMonarchists" : "restext://Faction_Separatists"'
 # ../.source/ATimeofWar_Eng_v8.cs:22612
 - type: 'text'
   # ../en-US.restext:1553 | "It appeared that the cont..."
   value: 'restext://Gen2_Martial_R3_GenerationEnd_03_WeaponryCount_Narrative'
+  lets:
+  - 'losingFactionText'
 # ../.source/ATimeofWar_Eng_v8.cs:22617
 - type: 'break'
   style: 'paragraph'
@@ -19,13 +31,15 @@ nodes:
 - type: 'text'
   # ../en-US.restext:1554 | "**Count the number of com..."
   value: 'restext://Gen2_Martial_R3_GenerationEnd_03_WeaponryCount_Directive'
+  lets:
+  - 'winningFactionText'
+  - 'losingFactionText'
 # ../.source/ATimeofWar_Eng_v8.cs:22636
 - type: 'break'
   style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:22638
 - type: 'conditional'
-  # ../en-US.restext:274 | "Unified Monarchists"
-  if: 'winningFaction == "restext://Faction_UnifiedMonarchists"'
+  if: 'winningFaction == "unifiedMonarchists"'
   then:
   # ../.source/ATimeofWar_Eng_v8.cs:22642
   - type: 'popup'

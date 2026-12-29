@@ -8,26 +8,31 @@ tags:
 - 'revised'
 layout: 'narration'
 nodes:
+- type: 'let'
+  var: 'crownMoveLeftText'
+  # ../en-US.restext:1820 | "Move the Crown token \"1 ..."
+  expr: 'decree.benevolentMovesCrown ? "restext://Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_Directive_MoveCrownLeft_Fragment" : ""'
+- type: 'let'
+  var: 'crownMoveRightText'
+  # ../en-US.restext:1821 | "Move the Crown token \"1 ..."
+  expr: 'decree.ironFistMovesCrown ? "restext://Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_Directive_MoveCrownRight_Fragment" : ""'
 # ../.source/ATimeofWar_Eng_v8.cs:28487
 - type: 'text'
   # ../en-US.restext:2006 | "The advisor thanked me fo..."
   value: 'restext://Gen3_MonarchReign_RoyalAdvisor_04_SpiritualismResult_Narrative_AdvisorThanked'
 # ../.source/ATimeofWar_Eng_v8.cs:28488
-- type: 'switch'
-  on: 'advisorChoice'
-  cases:
-  - match: 1
-    nodes:
-    # ../.source/ATimeofWar_Eng_v8.cs:28490
-    - type: 'text'
-      # ../en-US.restext:2007 | "And by treating it withou..."
-      value: 'restext://Gen3_MonarchReign_RoyalAdvisor_04_SpiritualismResult_Narrative_Benevolent'
-  - match: 2
-    nodes:
-    # ../.source/ATimeofWar_Eng_v8.cs:28495
-    - type: 'text'
-      # ../en-US.restext:2008 | "It could not be taken lig..."
-      value: 'restext://Gen3_MonarchReign_RoyalAdvisor_04_SpiritualismResult_Narrative_IronFist'
+- type: 'conditional'
+  if: 'decree.ruling == "benevolent"'
+  then:
+  # ../.source/ATimeofWar_Eng_v8.cs:28490
+  - type: 'text'
+    # ../en-US.restext:2007 | "And by treating it withou..."
+    value: 'restext://Gen3_MonarchReign_RoyalAdvisor_04_SpiritualismResult_Narrative_Benevolent'
+  else:
+  # ../.source/ATimeofWar_Eng_v8.cs:28495
+  - type: 'text'
+    # ../en-US.restext:2008 | "It could not be taken lig..."
+    value: 'restext://Gen3_MonarchReign_RoyalAdvisor_04_SpiritualismResult_Narrative_IronFist'
 # ../.source/ATimeofWar_Eng_v8.cs:28498
 - type: 'break'
   style: 'paragraph'
@@ -48,17 +53,21 @@ nodes:
   content:
   # ../.source/ATimeofWar_Eng_v8.cs:28532
   - type: 'conditional'
-    if: 'advisorChoice == 1'
+    if: 'decree.ruling == "benevolent"'
     then:
     # ../.source/ATimeofWar_Eng_v8.cs:28534
     - type: 'text'
       # ../en-US.restext:2010 | "{crownMoveLeftText} All p..."
       value: 'restext://Gen3_MonarchReign_RoyalAdvisor_04_SpiritualismResult_Directive_BenevolentEffect'
+      lets:
+      - 'crownMoveLeftText'
     else:
     # ../.source/ATimeofWar_Eng_v8.cs:28546
     - type: 'text'
       # ../en-US.restext:2009 | "{crownMoveRightText} Choo..."
       value: 'restext://Gen3_MonarchReign_RoyalAdvisor_04_SpiritualismResult_Directive_IronFistEffect'
+      lets:
+      - 'crownMoveRightText'
   # ../.source/ATimeofWar_Eng_v8.cs:28555
   - type: 'break'
     style: 'paragraph'

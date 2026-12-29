@@ -10,6 +10,11 @@ tags:
 - 'HUB'
 layout: 'hub_early'
 nodes:
+- type: 'let'
+  var: 'losingFactionCrestText'
+  # ../en-US.restext:296 | Crest_Sickle | "Sickle"
+  # ../en-US.restext:295 | Crest_Shield | "Shield"
+  expr: 'losingFactionCrest == "sickle" ? "restext://Crest_Sickle" : "restext://Crest_Shield"'
 # ../.source/ATimeofWar_Eng_v8.cs:4316
 - type: 'assign'
   var: 'round'
@@ -53,10 +58,11 @@ nodes:
   - type: 'text'
     # ../en-US.restext:77 | "Ignore any {icon:angrymob..."
     value: 'restext://Directive_IgnoreMobIconsLosingFactionCrestStays_Fragment'
+    lets:
+    - 'losingFactionCrestText'
   # ../.source/ATimeofWar_Eng_v8.cs:4369
   - type: 'conditional'
-    # ../en-US.restext:274 | "Unified Monarchists"
-    if: 'winningFaction == "restext://Faction_UnifiedMonarchists"'
+    if: 'winningFaction == "unifiedMonarchists"'
     then:
     # ../.source/ATimeofWar_Eng_v8.cs:4371
     - type: 'text'

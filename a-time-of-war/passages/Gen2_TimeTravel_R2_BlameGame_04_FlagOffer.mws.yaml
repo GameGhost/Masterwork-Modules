@@ -6,6 +6,11 @@ passage_id: 'Gen2_TimeTravel_R2_BlameGame_04_FlagOffer'
 title: 'restext://Gen2_TimeTravel_R2_BlameGame_04_FlagOffer_Title'
 layout: 'narration'
 nodes:
+- type: 'let'
+  var: 'winningFactionText'
+  # ../en-US.restext:274 | Faction_UnifiedMonarchists | "Unified Monarchists"
+  # ../en-US.restext:262 | Faction_Separatists | "Separatists"
+  expr: 'winningFaction == "unifiedMonarchists" ? "restext://Faction_UnifiedMonarchists" : "restext://Faction_Separatists"'
 # ../.source/ATimeofWar_Eng_v8.cs:8336
 - type: 'text'
   # ../en-US.restext:95 | "**Reminder: Do not allow ..."
@@ -24,6 +29,8 @@ nodes:
 - type: 'text'
   # ../en-US.restext:684 | "\"We are always looking f..."
   value: 'restext://Gen2_TimeTravel_R2_BlameGame_04_FlagOffer_Narrative_02'
+  lets:
+  - 'winningFactionText'
 # ../.source/ATimeofWar_Eng_v8.cs:8352
 - type: 'break'
   style: 'paragraph'
@@ -31,6 +38,8 @@ nodes:
 - type: 'text'
   # ../en-US.restext:685 | "Do you accept the offer o..."
   value: 'restext://Gen2_TimeTravel_R2_BlameGame_04_FlagOffer_Prompt'
+  lets:
+  - 'winningFactionText'
 # ../.source/ATimeofWar_Eng_v8.cs:8364
 - type: 'break'
   style: 'paragraph'

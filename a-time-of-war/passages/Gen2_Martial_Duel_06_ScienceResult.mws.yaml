@@ -6,10 +6,19 @@ passage_id: 'Gen2_Martial_Duel_06_ScienceResult'
 title: 'restext://Gen2_Martial_Duel_06_ScienceResult_Title'
 layout: 'narration'
 nodes:
+- type: 'let'
+  var: 'duelScienceText'
+  # ../en-US.restext:116 | Focus_Engineering | "Engineering"
+  # ../en-US.restext:115 | Focus_Chemistry | "Chemistry"
+  # ../en-US.restext:114 | Focus_Biology | "Biology"
+  # ../en-US.restext:1293 | Focus_Occult | "Occult"
+  expr: 'duel.science == "engineering" ? "restext://Focus_Engineering" : duel.science == "chemistry" ? "restext://Focus_Chemistry" : duel.science == "biology" ? "restext://Focus_Biology" : "restext://Focus_Occult"'
 # ../.source/ATimeofWar_Eng_v8.cs:22064
 - type: 'text'
   # ../en-US.restext:1508 | "Please choose which playe..."
   value: 'restext://Gen2_Martial_Duel_06_ScienceResult_Prompt'
+  lets:
+  - 'duelScienceText'
 # ../.source/ATimeofWar_Eng_v8.cs:22067
 - type: 'break'
   style: 'paragraph'
@@ -22,7 +31,7 @@ nodes:
   onclick:
   # ../.source/ATimeofWar_Eng_v8.cs:22087
   - type: 'assign'
-    var: 'duelLoser'
+    var: 'duel.loser'
     expr: 'saboteur'
 # ../.source/ATimeofWar_Eng_v8.cs:22071
 - type: 'break'
@@ -36,7 +45,7 @@ nodes:
   onclick:
   # ../.source/ATimeofWar_Eng_v8.cs:22095
   - type: 'assign'
-    var: 'duelLoser'
+    var: 'duel.loser'
     expr: 'sabotagedPlayer'
 # ../.source/ATimeofWar_Eng_v8.cs:22076
 - type: 'break'
@@ -50,5 +59,5 @@ nodes:
   onclick:
   # ../.source/ATimeofWar_Eng_v8.cs:22103
   - type: 'assign'
-    var: 'duelLoser'
+    var: 'duel.loser'
     expr: '""'

@@ -8,6 +8,16 @@ layout: 'narration'
 audio:
   on_display: 'audio://sfx/special_event'
 nodes:
+- type: 'let'
+  var: 'winningFactionText'
+  # ../en-US.restext:274 | Faction_UnifiedMonarchists | "Unified Monarchists"
+  # ../en-US.restext:262 | Faction_Separatists | "Separatists"
+  expr: 'winningFaction == "unifiedMonarchists" ? "restext://Faction_UnifiedMonarchists" : "restext://Faction_Separatists"'
+- type: 'let'
+  var: 'losingFactionText'
+  # ../en-US.restext:274 | Faction_UnifiedMonarchists | "Unified Monarchists"
+  # ../en-US.restext:262 | Faction_Separatists | "Separatists"
+  expr: 'losingFaction == "unifiedMonarchists" ? "restext://Faction_UnifiedMonarchists" : "restext://Faction_Separatists"'
 # ../.source/ATimeofWar_Eng_v8.cs:2738
 - type: 'text'
   # ../en-US.restext:233 | "Special Event"
@@ -26,6 +36,8 @@ nodes:
 - type: 'text'
   # ../en-US.restext:391 | "Being conscious of the do..."
   value: 'restext://Gen1_TakeSides_R2_BarracksVote_01_Vote_Narrative_02'
+  lets:
+  - 'winningFactionText'
 # ../.source/ATimeofWar_Eng_v8.cs:2752
 - type: 'break'
   style: 'paragraph'
@@ -39,19 +51,26 @@ nodes:
 - type: 'text'
   # ../en-US.restext:393 | "Each player takes a {winn..."
   value: 'restext://Gen1_TakeSides_R2_BarracksVote_01_Vote_Directive_01'
+  lets:
+  - 'winningFactionText'
+  - 'losingFactionText'
 # ../.source/ATimeofWar_Eng_v8.cs:2767
 - type: 'break'
   style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:2771
 - type: 'text'
-  # ../en-US.restext:394 | "**{winningFaction}**: Is ..."
+  # ../en-US.restext:394 | "**{winningFactionText}**:..."
   value: 'restext://Gen1_TakeSides_R2_BarracksVote_01_Vote_Directive_02'
+  lets:
+  - 'winningFactionText'
 # ../.source/ATimeofWar_Eng_v8.cs:2774
 - type: 'break'
 # ../.source/ATimeofWar_Eng_v8.cs:2777
 - type: 'text'
-  # ../en-US.restext:395 | "**{losingFaction}**: Is a..."
+  # ../en-US.restext:395 | "**{losingFactionText}**: ..."
   value: 'restext://Gen1_TakeSides_R2_BarracksVote_01_Vote_Directive_03'
+  lets:
+  - 'losingFactionText'
 # ../.source/ATimeofWar_Eng_v8.cs:2780
 - type: 'break'
   style: 'paragraph'

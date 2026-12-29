@@ -6,9 +6,19 @@ passage_id: 'Gen1_TakeSides_R2_BarracksVote_04_ChangeOfAllegiance'
 title: 'restext://Gen1_TakeSides_R2_BarracksVote_04_ChangeOfAllegiance_Title'
 layout: 'narration'
 nodes:
+- type: 'let'
+  var: 'winningFactionText'
+  # ../en-US.restext:274 | Faction_UnifiedMonarchists | "Unified Monarchists"
+  # ../en-US.restext:262 | Faction_Separatists | "Separatists"
+  expr: 'winningFaction == "unifiedMonarchists" ? "restext://Faction_UnifiedMonarchists" : "restext://Faction_Separatists"'
+- type: 'let'
+  var: 'losingFactionText'
+  # ../en-US.restext:274 | Faction_UnifiedMonarchists | "Unified Monarchists"
+  # ../en-US.restext:262 | Faction_Separatists | "Separatists"
+  expr: 'losingFaction == "unifiedMonarchists" ? "restext://Faction_UnifiedMonarchists" : "restext://Faction_Separatists"'
 # ../.source/ATimeofWar_Eng_v8.cs:19934
 - type: 'conditional'
-  if: 'allegianceChanged == 1'
+  if: 'allegianceChanged'
   then:
   # ../.source/ATimeofWar_Eng_v8.cs:19941
   - type: 'text'
@@ -43,6 +53,9 @@ nodes:
     - type: 'text'
       # ../en-US.restext:1350 | "Return the {losingFaction..."
       value: 'restext://Gen1_TakeSides_R2_BarracksVote_04_ChangeOfAllegiance_Directive'
+      lets:
+      - 'winningFactionText'
+      - 'losingFactionText'
   else:
   # ../.source/ATimeofWar_Eng_v8.cs:19956
   - type: 'goto'

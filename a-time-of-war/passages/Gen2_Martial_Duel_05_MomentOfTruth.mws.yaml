@@ -2,20 +2,27 @@
 ---
 format: 'mws/0.6'
 passage_id: 'Gen2_Martial_Duel_05_MomentOfTruth'
-# ../en-US.restext:19 | DuelType_Science | "science"
-# ../en-US.restext:1296 | Gen2_Martial_Duel_05_MomentOfTruth_Title_Pistols | "The Moment of Truth"
-title: '{duelType == "restext://DuelType_Science" ? duelScience : "restext://Gen2_Martial_Duel_05_MomentOfTruth_Title_Pistols"}'
+# ../en-US.restext:1296 | "The Moment of Truth"
+title: '{duel.type == "science" ? duelScienceText : "restext://Gen2_Martial_Duel_05_MomentOfTruth_Title_Pistols"}'
 layout: 'narration'
 nodes:
+- type: 'let'
+  var: 'duelScienceText'
+  # ../en-US.restext:116 | Focus_Engineering | "Engineering"
+  # ../en-US.restext:115 | Focus_Chemistry | "Chemistry"
+  # ../en-US.restext:114 | Focus_Biology | "Biology"
+  # ../en-US.restext:1293 | Focus_Occult | "Occult"
+  expr: 'duel.science == "engineering" ? "restext://Focus_Engineering" : duel.science == "chemistry" ? "restext://Focus_Chemistry" : duel.science == "biology" ? "restext://Focus_Biology" : "restext://Focus_Occult"'
 # ../.source/ATimeofWar_Eng_v8.cs:19486
 - type: 'conditional'
-  # ../en-US.restext:19 | "science"
-  if: 'duelType == "restext://DuelType_Science"'
+  if: 'duel.type == "science"'
   then:
   # ../.source/ATimeofWar_Eng_v8.cs:19494
   - type: 'text'
     # ../en-US.restext:1298 | "The scientific duel will ..."
     value: 'restext://Gen2_Martial_Duel_05_MomentOfTruth_Narrative_Science'
+    lets:
+    - 'duelScienceText'
   # ../.source/ATimeofWar_Eng_v8.cs:19506
   - type: 'break'
     style: 'paragraph'
@@ -38,6 +45,8 @@ nodes:
     - type: 'text'
       # ../en-US.restext:1299 | "{playerName[sabotagedPlay..."
       value: 'restext://Gen2_Martial_Duel_05_MomentOfTruth_Directive_01'
+      lets:
+      - 'duelScienceText'
     # ../.source/ATimeofWar_Eng_v8.cs:19545
     - type: 'break'
       style: 'paragraph'
@@ -45,6 +54,8 @@ nodes:
     - type: 'text'
       # ../en-US.restext:1300 | "They then count how many ..."
       value: 'restext://Gen2_Martial_Duel_05_MomentOfTruth_Directive_02'
+      lets:
+      - 'duelScienceText'
     # ../.source/ATimeofWar_Eng_v8.cs:19551
     - type: 'break'
       style: 'paragraph'
@@ -52,6 +63,8 @@ nodes:
     - type: 'text'
       # ../en-US.restext:1301 | "Each player adds these tw..."
       value: 'restext://Gen2_Martial_Duel_05_MomentOfTruth_Directive_03'
+      lets:
+      - 'duelScienceText'
   else:
   # ../.source/ATimeofWar_Eng_v8.cs:19519
   - type: 'text'

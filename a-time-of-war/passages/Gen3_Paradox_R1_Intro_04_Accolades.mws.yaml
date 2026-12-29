@@ -6,6 +6,11 @@ passage_id: 'Gen3_Paradox_R1_Intro_04_Accolades'
 title: 'restext://Gen3_Paradox_R1_Intro_04_Accolades_Title'
 layout: 'narration'
 nodes:
+- type: 'let'
+  var: 'losingFactionCrestText'
+  # ../en-US.restext:296 | Crest_Sickle | "Sickle"
+  # ../en-US.restext:295 | Crest_Shield | "Shield"
+  expr: 'losingFactionCrest == "sickle" ? "restext://Crest_Sickle" : "restext://Crest_Shield"'
 # ../.source/ATimeofWar_Eng_v8.cs:20876
 - type: 'text'
   # ../en-US.restext:1435 | "I soon discovered that th..."
@@ -39,6 +44,8 @@ nodes:
   - type: 'text'
     # ../en-US.restext:1437 | "Remove the Suspicion Mark..."
     value: 'restext://Gen3_Paradox_R1_Intro_04_Accolades_Directive'
+    lets:
+    - 'losingFactionCrestText'
   # ../.source/ATimeofWar_Eng_v8.cs:20923
   - type: 'break'
     style: 'paragraph'
@@ -46,10 +53,11 @@ nodes:
   - type: 'text'
     # ../en-US.restext:74 | "The first time a player's..."
     value: 'restext://Directive_FirstTimeReachesLosingFactionCrest_Fragment'
+    lets:
+    - 'losingFactionCrestText'
   # ../.source/ATimeofWar_Eng_v8.cs:20934
   - type: 'conditional'
-    # ../en-US.restext:274 | "Unified Monarchists"
-    if: 'winningFaction == "restext://Faction_UnifiedMonarchists"'
+    if: 'winningFaction == "unifiedMonarchists"'
     then:
     # ../.source/ATimeofWar_Eng_v8.cs:20936
     - type: 'text'

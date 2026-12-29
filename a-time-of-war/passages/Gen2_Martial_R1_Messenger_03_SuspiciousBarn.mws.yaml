@@ -6,6 +6,11 @@ passage_id: 'Gen2_Martial_R1_Messenger_03_SuspiciousBarn'
 title: 'restext://Gen2_Martial_R1_Messenger_03_SuspiciousBarn_Title'
 layout: 'narration'
 nodes:
+- type: 'let'
+  var: 'winningFactionCrestText'
+  # ../en-US.restext:296 | Crest_Sickle | "Sickle"
+  # ../en-US.restext:295 | Crest_Shield | "Shield"
+  expr: 'winningFactionCrest == "sickle" ? "restext://Crest_Sickle" : "restext://Crest_Shield"'
 # ../.source/ATimeofWar_Eng_v8.cs:4183
 - type: 'text'
   # ../en-US.restext:53 | "**All players may again v..."
@@ -20,7 +25,7 @@ nodes:
 # ../.source/ATimeofWar_Eng_v8.cs:4190
 - type: 'assign'
   var: 'consortedWithEnemy'
-  expr: '"yes"'
+  expr: 'true'
 # ../.source/ATimeofWar_Eng_v8.cs:4189
 - type: 'break'
   style: 'paragraph'
@@ -29,8 +34,7 @@ nodes:
   layout: 'setup'
   # ../en-US.restext:26 | "Click here to continue..."
   label: 'restext://Click_HereToContinue'
-  # ../en-US.restext:274 | "Unified Monarchists"
-  target: '${winningFaction == "restext://Faction_UnifiedMonarchists" ? "Gen2_Martial_R1_BarracksService" : "Gen2_Martial_SabotageAftermath_01_Damage"}' # ./Gen2_Martial_R1_BarracksService.mws.yaml, ./Gen2_Martial_SabotageAftermath_01_Damage.mws.yaml
+  target: '${winningFaction == "unifiedMonarchists" ? "Gen2_Martial_R1_BarracksService" : "Gen2_Martial_SabotageAftermath_01_Damage"}' # ./Gen2_Martial_R1_BarracksService.mws.yaml, ./Gen2_Martial_SabotageAftermath_01_Damage.mws.yaml
   # ../en-US.restext:278 | "Close"
   okay: 'restext://UIButton_Close'
   snapshot: true
@@ -51,3 +55,5 @@ nodes:
   - type: 'text'
     # ../en-US.restext:479 | "Then, discard the {winnin..."
     value: 'restext://Gen2_Martial_R1_Messenger_03_SuspiciousBarn_Directive_02'
+    lets:
+    - 'winningFactionCrestText'

@@ -1,0 +1,337 @@
+# Passage tests for the Barracks: the penalty for not serving under the Monarchists, and the incentives that
+# replace it under the Separatists.
+# The format is in docs/passage-tests.md in the code repo; run them with `ModulePacker test`.
+format: 'mwtest/0.1'
+tests:
+- name: 'The penalty in round 1: gainCreepy'
+  start: Gen2_Martial_R1_BarracksService
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winningFaction: 'unifiedMonarchists'
+  draws:
+    Gen2_Martial_R1_BarracksService_Penalty: 0
+    Gen2_Martial_R1_BarracksService_CreepyGain: 2
+  steps:
+  - expect:
+      vars: { barracksPenalty: 'gainCreepy' }
+      shows: [{ key: Gen2_Martial_R1_BarracksService_BarracksPenalty_1, with: { _rnd_barracksCreepyGain1: 2 } }]
+      hides: [Directive_Receives1LessIncome, Gen2_Martial_R1_BarracksService_BarracksPenalty_3, Directive_MustFlipToSeparatist, Directive_FortunateMonarchyNoPenalty]
+
+- name: 'The penalty in round 1: loseIncome'
+  start: Gen2_Martial_R1_BarracksService
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winningFaction: 'unifiedMonarchists'
+    sabotagedBuilding1: 'laborersUnion'
+  draws:
+    Gen2_Martial_R1_BarracksService_Penalty: 1
+  steps:
+  - expect:
+      vars: { barracksPenalty: 'loseIncome' }
+      shows: [Directive_Receives1LessIncome]
+      hides: [Gen2_Martial_R1_BarracksService_BarracksPenalty_1, Gen2_Martial_R1_BarracksService_BarracksPenalty_3, Directive_MustFlipToSeparatist, Directive_FortunateMonarchyNoPenalty]
+
+- name: 'The penalty in round 1: loseVP'
+  start: Gen2_Martial_R1_BarracksService
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winningFaction: 'unifiedMonarchists'
+  draws:
+    Gen2_Martial_R1_BarracksService_Penalty: 2
+    Gen2_Martial_R1_BarracksService_VPLoss: 2
+  steps:
+  - expect:
+      vars: { barracksPenalty: 'loseVP' }
+      shows: [{ key: Gen2_Martial_R1_BarracksService_BarracksPenalty_3, with: { _rnd_barracksVPLoss1: 2 } }]
+      hides: [Gen2_Martial_R1_BarracksService_BarracksPenalty_1, Directive_Receives1LessIncome, Directive_MustFlipToSeparatist, Directive_FortunateMonarchyNoPenalty]
+
+- name: 'The penalty in round 1: flipFlag'
+  start: Gen2_Martial_R1_BarracksService
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winningFaction: 'unifiedMonarchists'
+    sabotagedBuilding1: 'laborersUnion'
+  draws:
+    Gen2_Martial_R1_BarracksService_Penalty: 3
+  steps:
+  - expect:
+      vars: { barracksPenalty: 'flipFlag' }
+      shows: [Directive_MustFlipToSeparatist]
+      hides: [Gen2_Martial_R1_BarracksService_BarracksPenalty_1, Directive_Receives1LessIncome, Gen2_Martial_R1_BarracksService_BarracksPenalty_3, Directive_FortunateMonarchyNoPenalty]
+
+- name: 'The penalty in round 1: none'
+  start: Gen2_Martial_R1_BarracksService
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winningFaction: 'unifiedMonarchists'
+  draws:
+    Gen2_Martial_R1_BarracksService_Penalty: 4
+  steps:
+  - expect:
+      vars: { barracksPenalty: 'none' }
+      shows: [Directive_FortunateMonarchyNoPenalty]
+      hides: [Gen2_Martial_R1_BarracksService_BarracksPenalty_1, Directive_Receives1LessIncome, Gen2_Martial_R1_BarracksService_BarracksPenalty_3, Directive_MustFlipToSeparatist]
+
+- name: 'The penalty in round 2: gainCreepy'
+  start: Gen2_Martial_R2_BarracksService
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winningFaction: 'unifiedMonarchists'
+  draws:
+    Gen2_Martial_R2_BarracksService_Penalty: 0
+    Gen2_Martial_R2_BarracksService_CreepyGain: 2
+  steps:
+  - expect:
+      vars: { barracksPenalty: 'gainCreepy' }
+      shows: [{ key: Gen2_Martial_R2_BarracksService_BarracksPenalty_1, with: { _rnd_barracksCreepyGain2: 2 } }]
+      hides: [Directive_Receives1LessIncome, Gen2_Martial_R2_BarracksService_BarracksPenalty_3, Directive_MustFlipToSeparatist, Directive_FortunateMonarchyNoPenalty]
+
+- name: 'The penalty in round 2: loseIncome'
+  start: Gen2_Martial_R2_BarracksService
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winningFaction: 'unifiedMonarchists'
+    sabotagedBuilding1: 'laborersUnion'
+  draws:
+    Gen2_Martial_R2_BarracksService_Penalty: 1
+  steps:
+  - expect:
+      vars: { barracksPenalty: 'loseIncome' }
+      shows: [Directive_Receives1LessIncome]
+      hides: [Gen2_Martial_R2_BarracksService_BarracksPenalty_1, Gen2_Martial_R2_BarracksService_BarracksPenalty_3, Directive_MustFlipToSeparatist, Directive_FortunateMonarchyNoPenalty]
+
+- name: 'The penalty in round 2: loseVP'
+  start: Gen2_Martial_R2_BarracksService
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winningFaction: 'unifiedMonarchists'
+  draws:
+    Gen2_Martial_R2_BarracksService_Penalty: 2
+    Gen2_Martial_R2_BarracksService_VPLoss: 2
+  steps:
+  - expect:
+      vars: { barracksPenalty: 'loseVP' }
+      shows: [{ key: Gen2_Martial_R2_BarracksService_BarracksPenalty_3, with: { _rnd_barracksVPLoss2: 2 } }]
+      hides: [Gen2_Martial_R2_BarracksService_BarracksPenalty_1, Directive_Receives1LessIncome, Directive_MustFlipToSeparatist, Directive_FortunateMonarchyNoPenalty]
+
+- name: 'The penalty in round 2: flipFlag'
+  start: Gen2_Martial_R2_BarracksService
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winningFaction: 'unifiedMonarchists'
+    sabotagedBuilding1: 'laborersUnion'
+  draws:
+    Gen2_Martial_R2_BarracksService_Penalty: 3
+  steps:
+  - expect:
+      vars: { barracksPenalty: 'flipFlag' }
+      shows: [Directive_MustFlipToSeparatist]
+      hides: [Gen2_Martial_R2_BarracksService_BarracksPenalty_1, Directive_Receives1LessIncome, Gen2_Martial_R2_BarracksService_BarracksPenalty_3, Directive_FortunateMonarchyNoPenalty]
+
+- name: 'The penalty in round 2: none'
+  start: Gen2_Martial_R2_BarracksService
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winningFaction: 'unifiedMonarchists'
+  draws:
+    Gen2_Martial_R2_BarracksService_Penalty: 4
+  steps:
+  - expect:
+      vars: { barracksPenalty: 'none' }
+      shows: [Directive_FortunateMonarchyNoPenalty]
+      hides: [Gen2_Martial_R2_BarracksService_BarracksPenalty_1, Directive_Receives1LessIncome, Gen2_Martial_R2_BarracksService_BarracksPenalty_3, Directive_MustFlipToSeparatist]
+
+- name: 'The penalty in round 3: gainCreepy'
+  start: Gen2_Martial_R3_GenerationEnd_01_BarracksService
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winningFaction: 'unifiedMonarchists'
+  draws:
+    Gen2_Martial_R3_GenerationEnd_01_BarracksService_Penalty: 0
+    Gen2_Martial_R3_GenerationEnd_01_BarracksService_CreepyGain: 2
+  steps:
+  - expect:
+      vars: { barracksPenalty: 'gainCreepy' }
+      shows: [{ key: Gen2_Martial_R3_GenerationEnd_01_BarracksService_BarracksPenalty_1, with: { _rnd_barracksCreepyGain3: 2 } }]
+      hides: [Directive_Receives1LessIncome, Gen2_Martial_R3_GenerationEnd_01_BarracksService_BarracksPenalty_3, Directive_MustFlipToSeparatist, Directive_FortunateMonarchyNoPenalty]
+
+- name: 'The penalty in round 3: loseIncome'
+  start: Gen2_Martial_R3_GenerationEnd_01_BarracksService
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winningFaction: 'unifiedMonarchists'
+    sabotagedBuilding1: 'laborersUnion'
+  draws:
+    Gen2_Martial_R3_GenerationEnd_01_BarracksService_Penalty: 1
+  steps:
+  - expect:
+      vars: { barracksPenalty: 'loseIncome' }
+      shows: [Directive_Receives1LessIncome]
+      hides: [Gen2_Martial_R3_GenerationEnd_01_BarracksService_BarracksPenalty_1, Gen2_Martial_R3_GenerationEnd_01_BarracksService_BarracksPenalty_3, Directive_MustFlipToSeparatist, Directive_FortunateMonarchyNoPenalty]
+
+- name: 'The penalty in round 3: loseVP'
+  start: Gen2_Martial_R3_GenerationEnd_01_BarracksService
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winningFaction: 'unifiedMonarchists'
+  draws:
+    Gen2_Martial_R3_GenerationEnd_01_BarracksService_Penalty: 2
+    Gen2_Martial_R3_GenerationEnd_01_BarracksService_VPLoss: 2
+  steps:
+  - expect:
+      vars: { barracksPenalty: 'loseVP' }
+      shows: [{ key: Gen2_Martial_R3_GenerationEnd_01_BarracksService_BarracksPenalty_3, with: { _rnd_barracksVPLoss3: 2 } }]
+      hides: [Gen2_Martial_R3_GenerationEnd_01_BarracksService_BarracksPenalty_1, Directive_Receives1LessIncome, Directive_MustFlipToSeparatist, Directive_FortunateMonarchyNoPenalty]
+
+- name: 'The penalty in round 3: flipFlag'
+  start: Gen2_Martial_R3_GenerationEnd_01_BarracksService
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winningFaction: 'unifiedMonarchists'
+    sabotagedBuilding1: 'laborersUnion'
+  draws:
+    Gen2_Martial_R3_GenerationEnd_01_BarracksService_Penalty: 3
+  steps:
+  - expect:
+      vars: { barracksPenalty: 'flipFlag' }
+      shows: [Directive_MustFlipToSeparatist]
+      hides: [Gen2_Martial_R3_GenerationEnd_01_BarracksService_BarracksPenalty_1, Directive_Receives1LessIncome, Gen2_Martial_R3_GenerationEnd_01_BarracksService_BarracksPenalty_3, Directive_FortunateMonarchyNoPenalty]
+
+- name: 'The penalty in round 3: none'
+  start: Gen2_Martial_R3_GenerationEnd_01_BarracksService
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winningFaction: 'unifiedMonarchists'
+  draws:
+    Gen2_Martial_R3_GenerationEnd_01_BarracksService_Penalty: 4
+  steps:
+  - expect:
+      vars: { barracksPenalty: 'none' }
+      shows: [Directive_FortunateMonarchyNoPenalty]
+      hides: [Gen2_Martial_R3_GenerationEnd_01_BarracksService_BarracksPenalty_1, Directive_Receives1LessIncome, Gen2_Martial_R3_GenerationEnd_01_BarracksService_BarracksPenalty_3, Directive_MustFlipToSeparatist]
+
+- name: 'The Separatists'' incentive in round 1: loseCreepy'
+  start: Gen2_Martial_R1_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winningFaction: 'separatists'
+    losingFaction: 'unifiedMonarchists'
+    separatistBarracksIncentive1: 'loseCreepy'
+  steps:
+  - expect: { shows: [Gen2_Martial_R1_Intro_03_AdvancedWeaponry_SeparatistBarracksIncentive1_1], hides: [Gen2_Martial_R1_Intro_03_AdvancedWeaponry_SeparatistBarracksIncentive1_2] }
+
+- name: 'The Separatists'' incentive in round 1: gainVP'
+  start: Gen2_Martial_R1_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winningFaction: 'separatists'
+    losingFaction: 'unifiedMonarchists'
+    separatistBarracksIncentive1: 'gainVP'
+  steps:
+  - expect: { shows: [Gen2_Martial_R1_Intro_03_AdvancedWeaponry_SeparatistBarracksIncentive1_2], hides: [Gen2_Martial_R1_Intro_03_AdvancedWeaponry_SeparatistBarracksIncentive1_1] }
+
+- name: 'The Separatists'' incentive in round 2: gainKnowledge'
+  start: Gen2_Martial_R2_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winningFaction: 'separatists'
+    losingFaction: 'unifiedMonarchists'
+    separatistBarracksIncentive2: 'gainKnowledge'
+  steps:
+  - expect: { shows: [Gen2_Martial_R1_Intro_03_AdvancedWeaponry_SeparatistBarracksIncentive2_1], hides: [Gen2_Martial_R1_Intro_03_AdvancedWeaponry_SeparatistBarracksIncentive2_2] }
+
+- name: 'The Separatists'' incentive in round 2: buyCaretaker'
+  start: Gen2_Martial_R2_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winningFaction: 'separatists'
+    losingFaction: 'unifiedMonarchists'
+    separatistBarracksIncentive2: 'buyCaretaker'
+  steps:
+  - expect: { shows: [Gen2_Martial_R1_Intro_03_AdvancedWeaponry_SeparatistBarracksIncentive2_2], hides: [Gen2_Martial_R1_Intro_03_AdvancedWeaponry_SeparatistBarracksIncentive2_1] }
+
+- name: 'The Separatists'' incentive in round 3: gainCaretaker'
+  start: Gen2_Martial_R3_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winningFaction: 'separatists'
+    losingFaction: 'unifiedMonarchists'
+    separatistBarracksIncentive3: 'gainCaretaker'
+  steps:
+  - expect: { shows: [Gen2_Martial_R1_Intro_03_AdvancedWeaponry_SeparatistBarracksIncentive3_1], hides: [Gen2_Martial_R1_Intro_03_AdvancedWeaponry_SeparatistBarracksIncentive3_2] }
+
+- name: 'The Separatists'' incentive in round 3: gainKnowledgeAndVP'
+  start: Gen2_Martial_R3_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winningFaction: 'separatists'
+    losingFaction: 'unifiedMonarchists'
+    separatistBarracksIncentive3: 'gainKnowledgeAndVP'
+  steps:
+  - expect: { shows: [Gen2_Martial_R1_Intro_03_AdvancedWeaponry_SeparatistBarracksIncentive3_2], hides: [Gen2_Martial_R1_Intro_03_AdvancedWeaponry_SeparatistBarracksIncentive3_1] }
+
+- name: 'The Monarchists'' incentive in round 3: none'
+  start: Gen2_Martial_R3_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winningFaction: 'unifiedMonarchists'
+    losingFaction: 'separatists'
+    monarchistBarracksIncentive3: 'none'
+  steps:
+  - expect: { shows: [Gen2_Martial_R1_Intro_03_AdvancedWeaponry_MonarchistBarracksIncentive3_1], hides: [Gen2_Martial_R1_Intro_03_AdvancedWeaponry_MonarchistBarracksIncentive3_2] }
+
+- name: 'The Monarchists'' incentive in round 3: gainMoney'
+  start: Gen2_Martial_R3_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winningFaction: 'unifiedMonarchists'
+    losingFaction: 'separatists'
+    monarchistBarracksIncentive3: 'gainMoney'
+  steps:
+  - expect: { shows: [Gen2_Martial_R1_Intro_03_AdvancedWeaponry_MonarchistBarracksIncentive3_2], hides: [Gen2_Martial_R1_Intro_03_AdvancedWeaponry_MonarchistBarracksIncentive3_1] }

@@ -5,7 +5,7 @@ passage_id: 'Gen1_TakeSides_R3_GenerationEnd_02_InvestmentBonus'
 # ../en-US.restext:965 | Gen1_TakeSides_R3_GenerationEnd_02_InvestmentBonus_Title_KnowledgeBonus | "Knowledge Bonus"
 # ../en-US.restext:966 | Gen1_TakeSides_R3_GenerationEnd_02_InvestmentBonus_Title_IngredientBonus | "Ingredient Bonus"
 # ../en-US.restext:967 | Gen1_TakeSides_R3_GenerationEnd_02_InvestmentBonus_Title_WealthBonus | "Wealth Bonus"
-title: '{competitiveBonus == 1 ? "restext://Gen1_TakeSides_R3_GenerationEnd_02_InvestmentBonus_Title_KnowledgeBonus" : competitiveBonus == 2 ? "restext://Gen1_TakeSides_R3_GenerationEnd_02_InvestmentBonus_Title_IngredientBonus" : "restext://Gen1_TakeSides_R3_GenerationEnd_02_InvestmentBonus_Title_WealthBonus"}'
+title: '{competitiveBonus == "knowledge" ? "restext://Gen1_TakeSides_R3_GenerationEnd_02_InvestmentBonus_Title_KnowledgeBonus" : competitiveBonus == "ingredients" ? "restext://Gen1_TakeSides_R3_GenerationEnd_02_InvestmentBonus_Title_IngredientBonus" : "restext://Gen1_TakeSides_R3_GenerationEnd_02_InvestmentBonus_Title_WealthBonus"}'
 layout: 'narration'
 nodes:
 # ../.source/ATimeofWar_Eng_v8.cs:14192
@@ -21,18 +21,18 @@ nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:14194
     - type: 'assign'
       var: 'generationTwoPath'
-      expr: '1'
+      expr: '"timeTravel"'
   - match: 'destruction'
     nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:14198
     - type: 'assign'
       var: 'generationTwoPath'
-      expr: '2'
+      expr: '"martialLaw"'
 # ../.source/ATimeofWar_Eng_v8.cs:14200
 - type: 'switch'
   on: 'competitiveBonus'
   cases:
-  - match: 1
+  - match: 'knowledge'
     nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:14208
     - type: 'text'
@@ -46,7 +46,7 @@ nodes:
       layout: 'setup'
       # ../en-US.restext:27 | "Click to continue..."
       label: 'restext://Click_ToContinue'
-      target: '${generationTwoPath == 1 ? "Gen1_TakeSides_R3_GenerationEnd_03_KeepExperiments" : "Gen1_TakeSides_R3_GenerationEnd_04_VillageDefended"}' # ./Gen1_TakeSides_R3_GenerationEnd_03_KeepExperiments.mws.yaml, ./Gen1_TakeSides_R3_GenerationEnd_04_VillageDefended.mws.yaml
+      target: '${generationTwoPath == "timeTravel" ? "Gen1_TakeSides_R3_GenerationEnd_03_KeepExperiments" : "Gen1_TakeSides_R3_GenerationEnd_04_VillageDefended"}' # ./Gen1_TakeSides_R3_GenerationEnd_03_KeepExperiments.mws.yaml, ./Gen1_TakeSides_R3_GenerationEnd_04_VillageDefended.mws.yaml
       # ../en-US.restext:278 | "Close"
       okay: 'restext://UIButton_Close'
       snapshot: true
@@ -66,7 +66,7 @@ nodes:
         value: 'restext://Gen1_TakeSides_R3_GenerationEnd_02_InvestmentBonus_Directive_StorybookTokenVP'
         lets:
         - '_rnd_storybookTokenVP'
-  - match: 2
+  - match: 'ingredients'
     nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:14230
     - type: 'text'
@@ -80,7 +80,7 @@ nodes:
       layout: 'setup'
       # ../en-US.restext:27 | "Click to continue..."
       label: 'restext://Click_ToContinue'
-      target: '${generationTwoPath == 1 ? "Gen1_TakeSides_R3_GenerationEnd_03_KeepExperiments" : "Gen1_TakeSides_R3_GenerationEnd_04_VillageDefended"}' # ./Gen1_TakeSides_R3_GenerationEnd_03_KeepExperiments.mws.yaml, ./Gen1_TakeSides_R3_GenerationEnd_04_VillageDefended.mws.yaml
+      target: '${generationTwoPath == "timeTravel" ? "Gen1_TakeSides_R3_GenerationEnd_03_KeepExperiments" : "Gen1_TakeSides_R3_GenerationEnd_04_VillageDefended"}' # ./Gen1_TakeSides_R3_GenerationEnd_03_KeepExperiments.mws.yaml, ./Gen1_TakeSides_R3_GenerationEnd_04_VillageDefended.mws.yaml
       # ../en-US.restext:278 | "Close"
       okay: 'restext://UIButton_Close'
       snapshot: true
@@ -100,7 +100,7 @@ nodes:
         value: 'restext://Gen1_TakeSides_R3_GenerationEnd_02_InvestmentBonus_Directive_StorybookTokenVP'
         lets:
         - '_rnd_storybookTokenVP'
-  - match: 3
+  - match: 'money'
     nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:14252
     - type: 'text'
@@ -114,7 +114,7 @@ nodes:
       layout: 'setup'
       # ../en-US.restext:27 | "Click to continue..."
       label: 'restext://Click_ToContinue'
-      target: '${generationTwoPath == 1 ? "Gen1_TakeSides_R3_GenerationEnd_03_KeepExperiments" : "Gen1_TakeSides_R3_GenerationEnd_04_VillageDefended"}' # ./Gen1_TakeSides_R3_GenerationEnd_03_KeepExperiments.mws.yaml, ./Gen1_TakeSides_R3_GenerationEnd_04_VillageDefended.mws.yaml
+      target: '${generationTwoPath == "timeTravel" ? "Gen1_TakeSides_R3_GenerationEnd_03_KeepExperiments" : "Gen1_TakeSides_R3_GenerationEnd_04_VillageDefended"}' # ./Gen1_TakeSides_R3_GenerationEnd_03_KeepExperiments.mws.yaml, ./Gen1_TakeSides_R3_GenerationEnd_04_VillageDefended.mws.yaml
       # ../en-US.restext:278 | "Close"
       okay: 'restext://UIButton_Close'
       snapshot: true

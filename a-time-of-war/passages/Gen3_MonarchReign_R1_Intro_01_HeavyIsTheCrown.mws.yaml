@@ -59,7 +59,7 @@ nodes:
   # ../.source/ATimeofWar_Eng_v8.cs:5550
   - type: 'assign'
     var: 'monarchReignStarted'
-    expr: '1'
+    expr: 'true'
   # ../.source/ATimeofWar_Eng_v8.cs:5551
   - type: 'assign'
     var: 'suspicionMarkerSpace'
@@ -70,13 +70,12 @@ nodes:
   expr: 'rand_between(5, 8, "Gen3_MonarchReign_R1_Intro_01_HeavyIsTheCrown_DecreeBonusVP")'
 # ../.source/ATimeofWar_Eng_v8.cs:5558
 - type: 'conditional'
-  # ../en-US.restext:274 | "Unified Monarchists"
-  if: 'losingFaction == "restext://Faction_UnifiedMonarchists"'
+  if: 'losingFaction == "unifiedMonarchists"'
   then:
   # ../.source/ATimeofWar_Eng_v8.cs:5560
   - type: 'assign'
     var: 'warPathGenerationThreeReached'
-    expr: '"yes"'
+    expr: 'true'
 # ../.source/ATimeofWar_Eng_v8.cs:5562
 - type: 'switch'
   on: 'playerCount'
@@ -119,9 +118,9 @@ nodes:
   expr: '0'
 # ../.source/ATimeofWar_Eng_v8.cs:5590
 - type: 'assign'
-  var: 'crackedDownOnDemonstrations'
-  expr: '0'
+  var: 'freedomOfSpeechRuling'
+  expr: '""'
 # ../.source/ATimeofWar_Eng_v8.cs:5591
 - type: 'assign'
   var: 'weaponReward'
-  expr: '0'
+  expr: '""'

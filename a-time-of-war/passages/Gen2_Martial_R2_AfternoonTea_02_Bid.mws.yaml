@@ -8,6 +8,11 @@ layout: 'narration'
 audio:
   on_display: 'audio://sfx/special_event'
 nodes:
+- type: 'let'
+  var: 'afternoonTeaTargetText'
+  # ../en-US.restext:259 | Building_Outpost | "Outpost"
+  # ../en-US.restext:239 | Building_Barracks | "Barracks"
+  expr: 'afternoonTeaTarget == "outpost" ? "restext://Building_Outpost" : "restext://Building_Barracks"'
 # ../.source/ATimeofWar_Eng_v8.cs:26917
 - type: 'text'
   # ../en-US.restext:233 | "Special Event"
@@ -26,6 +31,8 @@ nodes:
 - type: 'text'
   # ../en-US.restext:1873 | "Once both players are rea..."
   value: 'restext://Gen2_Martial_R2_AfternoonTea_02_Bid_Directive_01'
+  lets:
+  - 'afternoonTeaTargetText'
 # ../.source/ATimeofWar_Eng_v8.cs:26933
 - type: 'break'
   style: 'paragraph'
@@ -33,6 +40,8 @@ nodes:
 - type: 'text'
   # ../en-US.restext:1874 | "_A tied vote will result ..."
   value: 'restext://Gen2_Martial_R2_AfternoonTea_02_Bid_Directive_02'
+  lets:
+  - 'afternoonTeaTargetText'
 # ../.source/ATimeofWar_Eng_v8.cs:26946
 - type: 'break'
   style: 'paragraph'

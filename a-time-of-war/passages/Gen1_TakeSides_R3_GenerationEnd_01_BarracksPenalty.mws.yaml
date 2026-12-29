@@ -8,7 +8,7 @@ layout: 'narration'
 nodes:
 # ../.source/ATimeofWar_Eng_v8.cs:20059
 - type: 'conditional'
-  if: 'barracksBuilt == "yes"'
+  if: 'barracksBuilt'
   then:
   # ../.source/ATimeofWar_Eng_v8.cs:20067
   - type: 'text'
@@ -19,7 +19,7 @@ nodes:
     style: 'paragraph'
   # ../.source/ATimeofWar_Eng_v8.cs:20076
   - type: 'conditional'
-    if: 'competitiveBonus == 0'
+    if: 'competitiveBonus == ""'
     then:
     # ../.source/ATimeofWar_Eng_v8.cs:20078
     # Town-name secrets ignore case and spaces; the source matched the exact word.
@@ -34,16 +34,16 @@ nodes:
         # ../.source/ATimeofWar_Eng_v8.cs:20080
         - type: 'assign'
           var: 'generationTwoPath'
-          expr: '1'
+          expr: '"timeTravel"'
       - match: 'destruction'
         nodes:
         # ../.source/ATimeofWar_Eng_v8.cs:20084
         - type: 'assign'
           var: 'generationTwoPath'
-          expr: '2'
+          expr: '"martialLaw"'
     # ../.source/ATimeofWar_Eng_v8.cs:20086
     - type: 'conditional'
-      if: 'generationTwoPath == 1'
+      if: 'generationTwoPath == "timeTravel"'
       then:
       # ../.source/ATimeofWar_Eng_v8.cs:20087
       - type: 'link'
