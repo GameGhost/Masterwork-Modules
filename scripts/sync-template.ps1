@@ -12,15 +12,18 @@
       longer has is deleted. The restext preview comments are ignored, since their line numbers
       differ per module, and regenerated after a sync.
     - Text: the passages' own keys (Setup_*, FinalScoring_*) with their "# origin:" comments, in
-      every locale both have. A key the template no longer has is deleted.
+      every locale of the template. A key the template no longer has is deleted.
     - Shared keys the passages use (Common_Close and the like): added if missing, never overwritten.
-      One with a different value has to be settled by hand, so it fails a sync too.
+      One with a different value has to be settled by hand.
     - Variables: variables/players.yaml and scoring.yaml, as template-players.yaml and
       template-scoring.yaml. Another declaration of one of their variables is removed, so each
       variable is declared once.
 
     00_Preparations (after setup) and VarEndingsPassage (after the ranking) belong to each scenario.
     Template passages link to them, so their IDs must be the same in every module.
+
+    A sync also fails on what it can't settle: a shared key with a different value, a locale the
+    scenario lacks, or an untagged passage with a template passage's ID.
 
     Exit code: 0 in step, 1 a difference that -Check found or that a sync can't settle.
 
@@ -94,6 +97,8 @@ function Get-Strings([string[]]$Lines) {
     , $strings
 }
 
+function Get-PassageId([string]$Text) { [regex]::Match($Text, "(?m)^passage_id:[ \t]*['`"]?([^'`"\r\n]+)").Groups[1].Value }
+
 function Get-DeclaredVariables([string]$Path) {
     [regex]::Matches((Get-Comparable $Path), '(?m)^  (\w+):') | ForEach-Object { $_.Groups[1].Value }
 }
@@ -134,9 +139,17 @@ function Sync-Scenario([string]$Name) {
         if (-not $Check) { Remove-Item -LiteralPath $file.FullName }
     }
 
+    foreach ($file in Get-ChildItem (Join-Path $dir 'passages') -Filter '*.mws.yaml' | Where-Object Name -NotIn $passages.Name) {
+        $text = Read-Text $file.FullName
+        $id = Get-PassageId $text
+        if ($id -cin $passageIds -and -not (Test-TemplateTag $text)) {
+            $conflicts.Add("passages/$($file.Name): has the ID of the template's passage $id")
+        }
+    }
+
     foreach ($locale in $templateStrings.Keys) {
         $path = Join-Path $dir "$locale.restext"
-        if (-not (Test-Path $path)) { continue }
+        if (-not (Test-Path $path)) { $conflicts.Add("$locale.restext: missing"); continue }
         $source = $templateStrings[$locale]
         $text = Read-Text $path
         $newline = $text.Contains("`r`n") ? "`r`n" : "`n"
@@ -213,6 +226,7 @@ function Sync-Scenario([string]$Name) {
 # --- What the template says --------------------------------------------------------------------
 $passages = Get-TemplatePassages $template
 if (-not $passages) { throw "No passage of $templateName is tagged 'template'." }
+$passageIds = @($passages | ForEach-Object { Get-PassageId (Read-Text $_.FullName) })
 $variables = @($variableFiles.Keys | ForEach-Object { Get-DeclaredVariables (Join-Path $template 'variables' $_) })
 $sharedKeys = @($passages | ForEach-Object { [regex]::Matches((Read-Text $_.FullName), 'restext://([A-Za-z0-9_]+)') } |
         ForEach-Object { $_.Groups[1].Value } | Where-Object { $_ -notmatch $ownedKey } | Select-Object -Unique)
@@ -232,10 +246,12 @@ if ($Module) {
 }
 
 # --- Sync or check -----------------------------------------------------------------------------
-$changed = @(); $failed = $false
+if (-not $Check -and -not (Test-Path $packerProject)) {
+    throw "Masterwork.ModulePacker project not found at '$packerProject'. Pass -CodeRepoPath if the code repo isn't a sibling of this one."
+}
+$failed = $false
 foreach ($name in $scenarios) {
     $result = Sync-Scenario $name
-    if ($result.Differences.Count -and -not $Check) { $changed += Join-Path $repoRoot $name }
     if ($result.Conflicts.Count -or ($Check -and $result.Differences.Count)) { $failed = $true }
 
     if ($result.Differences.Count + $result.Conflicts.Count -eq 0) { "${name}: in step with the template"; continue }
@@ -244,13 +260,15 @@ foreach ($name in $scenarios) {
         $result.Differences | ForEach-Object { "  $_" }
     }
     if ($result.Conflicts.Count) {
-        "${name}: settle by hand, a sync never overwrites a shared key"
+        "${name}: settle by hand, a sync can't"
         $result.Conflicts | ForEach-Object { "  $_" }
     }
 }
 
-if ($changed) {
-    & dotnet run --project $packerProject -- previews @changed
+# Always, not only after a change: a run whose previews failed is then repaired by the next one.
+if (-not $Check) {
+    $directories = @($scenarios | ForEach-Object { Join-Path $repoRoot $_ })
+    & dotnet run --project $packerProject -- previews @directories
     if ($LASTEXITCODE -ne 0) { throw 'Regenerating the restext previews failed.' }
 }
 if ($Check -and $failed) { "Edit these passages only in $templateName, then run scripts/sync-template.ps1." }

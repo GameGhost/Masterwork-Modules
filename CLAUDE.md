@@ -273,8 +273,8 @@ signature state (`Unsigned`/`Valid`/`Invalid`) and, when signed, the signer and 
 Every `.mwm`/`.mwassets`/`.mwvoices` at the repo root — including any `{name}.standalone.mwm` — is a build
 artifact (gitignored, safe to regenerate any time from its source directory), not a hand-maintained
 file. All four modules (three official scenarios plus `my-fathers-work-template`),
-`mwf-common-assets` and the three voice packs ship this way; bundling never re-runs extraction or validates content, so
-re-bundle after every content change you want reflected in the packaged file.
+`mwf-common-assets` and the three voice packs ship this way; bundling never re-runs extraction (a scenario out of step
+with the template stops it, see "Template passages"), so re-bundle after every content change you want reflected in the packaged file.
 
 Each of the four modules declares `mwf-common-assets` as a `dependencies:` entry in its own
 `manifest.yaml` (`id: 'renegade.mwf_common_assets'` + exact pinned `version`) and no longer keeps a

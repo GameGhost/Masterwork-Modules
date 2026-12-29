@@ -14,12 +14,13 @@
     "Mechanical changes" in this repo's CLAUDE.md, and docs/renames.md in the code repo for what a
     trace holds and how to read a difference.
 
-    Exit code: 0 every module replays identically, 1 something differs. Anything else that goes wrong
+    Exit code: 0 every module replays identically, 1 something differs or a module is gone. Anything else that goes wrong
     (no such commit, a failed build, a module that can't be recorded) is an error and also exits 1.
 
 .PARAMETER Base
     The commit to compare with. Defaults to HEAD: the uncommitted changes are what is checked. Use
-    'origin/main' for a whole branch.
+    'origin/main' for a whole branch: the comparison is with the commit it branched from, so later
+    changes on main don't count.
 
 .PARAMETER Module
     Check only these modules (directory names at the repo root). Defaults to every module.
@@ -67,7 +68,8 @@ function Get-ContentDirectories([string]$Root, [string]$Type) {
     } | ForEach-Object Name
 }
 
-$commit = Invoke-Git rev-parse --verify --short "$Base^{commit}"
+$baseCommit = Invoke-Git rev-parse --verify "$Base^{commit}"
+$commit = Invoke-Git rev-parse --short (Invoke-Git merge-base $baseCommit HEAD)
 $modules = @(Get-ContentDirectories $repoRoot 'module')
 if ($Module) {
     $unknown = @($Module | Where-Object { $_ -notin $modules })
@@ -94,6 +96,7 @@ try {
     $build = & dotnet build $packerProject -c Release -o $tools --nologo -v quiet
     if ($LASTEXITCODE -ne 0) { throw "Building Masterwork.ModulePacker failed:`n$($build -join "`n")" }
 
+    $gone = @(if (-not $Module) { Get-ContentDirectories $baseTree 'module' | Where-Object { $_ -notin $modules } })
     $new = @($modules | Where-Object { -not (Test-Path (Join-Path $baseTree $_ 'manifest.yaml')) })
     $modules = @($modules | Where-Object { $_ -notin $new })
     $basePacks = @(Get-ContentDirectories $baseTree 'assets' | ForEach-Object { Join-Path $baseTree $_ })
@@ -125,5 +128,6 @@ foreach ($result in $results) {
     $result.Output | ForEach-Object { "  $_" }
 }
 foreach ($name in $new) { ''; "${name}: new since $commit, nothing to compare" }
+foreach ($name in $gone) { ''; "${name}: GONE since $commit" }
 
-exit (@($results | Where-Object ExitCode -NE 0).Count ? 1 : 0)
+exit ($gone.Count + @($results | Where-Object ExitCode -NE 0).Count ? 1 : 0)
