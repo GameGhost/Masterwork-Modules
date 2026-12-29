@@ -80,12 +80,6 @@ nodes:
       # ../.source/TheCostofDisease_Eng_v10.cs:14578
       - type: 'goto'
         target: 'HospitalVisitReject' # ./00358-HospitalVisitReject.mws.yaml
-    # ../en-US.restext:34 | "yes"
-    - if: 'hospitalVisitorName == playerNameE && hospitalVisitedE == "restext://YesNo_Yes"'
-      then:
-      # ../.source/TheCostofDisease_Eng_v10.cs:14582
-      - type: 'goto'
-        target: 'HospitalVisitReject' # ./00358-HospitalVisitReject.mws.yaml
     else:
     # ../.source/TheCostofDisease_Eng_v10.cs:14586
     - type: 'goto'
@@ -128,12 +122,6 @@ nodes:
     - if: 'hospitalVisitorName == playerNameD && hospitalVisitedD == "restext://YesNo_Yes"'
       then:
       # ../.source/TheCostofDisease_Eng_v10.cs:14608
-      - type: 'goto'
-        target: 'HospitalVisitReject' # ./00358-HospitalVisitReject.mws.yaml
-    # ../en-US.restext:34 | "yes"
-    - if: 'hospitalVisitorName == playerNameE && hospitalVisitedE == "restext://YesNo_Yes"'
-      then:
-      # ../.source/TheCostofDisease_Eng_v10.cs:14612
       - type: 'goto'
         target: 'HospitalVisitReject' # ./00358-HospitalVisitReject.mws.yaml
     else:
@@ -184,12 +172,6 @@ nodes:
         # ../.source/TheCostofDisease_Eng_v10.cs:14638
         - type: 'goto'
           target: 'HospitalVisitReject' # ./00358-HospitalVisitReject.mws.yaml
-      # ../en-US.restext:34 | "yes"
-      - if: 'hospitalVisitorName == playerNameE && hospitalVisitedE == "restext://YesNo_Yes"'
-        then:
-        # ../.source/TheCostofDisease_Eng_v10.cs:14642
-        - type: 'goto'
-          target: 'HospitalVisitReject' # ./00358-HospitalVisitReject.mws.yaml
       else:
       # ../.source/TheCostofDisease_Eng_v10.cs:14646
       - type: 'goto'
@@ -238,12 +220,6 @@ nodes:
         # ../.source/TheCostofDisease_Eng_v10.cs:14668
         - type: 'goto'
           target: 'HospitalVisitReject' # ./00358-HospitalVisitReject.mws.yaml
-      # ../en-US.restext:34 | "yes"
-      - if: 'hospitalVisitorName == playerNameE && hospitalVisitedE == "restext://YesNo_Yes"'
-        then:
-        # ../.source/TheCostofDisease_Eng_v10.cs:14672
-        - type: 'goto'
-          target: 'HospitalVisitReject' # ./00358-HospitalVisitReject.mws.yaml
       else:
       # ../.source/TheCostofDisease_Eng_v10.cs:14676
       - type: 'goto'
@@ -251,54 +227,3 @@ nodes:
   # ../.source/TheCostofDisease_Eng_v10.cs:14548
   - type: 'break'
     style: 'paragraph'
-# ../.source/TheCostofDisease_Eng_v10.cs:14551
-- type: 'conditional'
-  if: 'playerCount > 4'
-  then:
-  # ../.source/TheCostofDisease_Eng_v10.cs:14554
-  - type: 'link'
-    # ../en-US.restext:22 | "Dr. {playerNameE} Jr."
-    label: 'restext://Character_DrNameE_Jr'
-    snapshot: true
-    onclick:
-    # ../.source/TheCostofDisease_Eng_v10.cs:14683
-    - type: 'assign'
-      var: 'hospitalVisitorName'
-      expr: 'playerNameE'
-    # ../.source/TheCostofDisease_Eng_v10.cs:14684
-    - type: 'conditional'
-      conditions:
-      # ../en-US.restext:34 | "yes"
-      - if: 'hospitalVisitorName == playerNameA && hospitalVisitedA == "restext://YesNo_Yes"'
-        then:
-        # ../.source/TheCostofDisease_Eng_v10.cs:14686
-        - type: 'goto'
-          target: 'HospitalVisitReject' # ./00358-HospitalVisitReject.mws.yaml
-      # ../en-US.restext:34 | "yes"
-      - if: 'hospitalVisitorName == playerNameB && hospitalVisitedB == "restext://YesNo_Yes"'
-        then:
-        # ../.source/TheCostofDisease_Eng_v10.cs:14690
-        - type: 'goto'
-          target: 'HospitalVisitReject' # ./00358-HospitalVisitReject.mws.yaml
-      # ../en-US.restext:34 | "yes"
-      - if: 'hospitalVisitorName == playerNameC && hospitalVisitedC == "restext://YesNo_Yes"'
-        then:
-        # ../.source/TheCostofDisease_Eng_v10.cs:14694
-        - type: 'goto'
-          target: 'HospitalVisitReject' # ./00358-HospitalVisitReject.mws.yaml
-      # ../en-US.restext:34 | "yes"
-      - if: 'hospitalVisitorName == playerNameD && hospitalVisitedD == "restext://YesNo_Yes"'
-        then:
-        # ../.source/TheCostofDisease_Eng_v10.cs:14698
-        - type: 'goto'
-          target: 'HospitalVisitReject' # ./00358-HospitalVisitReject.mws.yaml
-      # ../en-US.restext:34 | "yes"
-      - if: 'hospitalVisitorName == playerNameE && hospitalVisitedE == "restext://YesNo_Yes"'
-        then:
-        # ../.source/TheCostofDisease_Eng_v10.cs:14702
-        - type: 'goto'
-          target: 'HospitalVisitReject' # ./00358-HospitalVisitReject.mws.yaml
-      else:
-      # ../.source/TheCostofDisease_Eng_v10.cs:14706
-      - type: 'goto'
-        target: 'HospitalVisitCheck2' # ./00131-HospitalVisitCheck2.mws.yaml

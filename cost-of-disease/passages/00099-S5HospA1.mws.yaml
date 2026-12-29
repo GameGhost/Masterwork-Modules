@@ -65,30 +65,6 @@ nodes:
         - type: 'assign'
           var: 'S5HospA1_next'
           expr: '"S5HospA1No"' # ./00100-S5HospA1No.mws.yaml
-    - match: 5
-      nodes:
-      # ../.source/TheCostofDisease_Eng_v10.cs:10995
-      - type: 'let'
-        var: '_rnd_immortalScientistThreshold5'
-        expr: 'rand_between(2, 4, "S5HospA1_2")'
-      # ../.source/TheCostofDisease_Eng_v10.cs:10995
-      - type: 'conditional'
-        if: 'immortalScientistCount >= _rnd_immortalScientistThreshold5'
-        then:
-        # ../.source/TheCostofDisease_Eng_v10.cs:10998
-        - type: 'assign'
-          var: 'S5HospA1_next'
-          expr: '"S5HospA1Yes"' # ./00024-S5HospA1Yes.mws.yaml
-        else:
-        # ../.source/TheCostofDisease_Eng_v10.cs:11003
-        - type: 'assign'
-          var: 'S5HospA1_next'
-          expr: '"S5HospA1No"' # ./00100-S5HospA1No.mws.yaml
-    default:
-    # ../.source/TheCostofDisease_Eng_v10.cs:11009
-    - type: 'assign'
-      var: 'S5HospA1_next'
-      expr: '"S5HospA1No"' # ./00100-S5HospA1No.mws.yaml
 # ../.source/TheCostofDisease_Eng_v10.cs:11012
 - type: 'goto'
   target: '${S5HospA1_next}'

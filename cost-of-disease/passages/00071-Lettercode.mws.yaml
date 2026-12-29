@@ -106,16 +106,6 @@ nodes:
       value: 'restext://Lettercode_Directive_CollectLetter_D'
     # ../.source/TheCostofDisease_Eng_v10.cs:8546
     - type: 'break'
-  # ../.source/TheCostofDisease_Eng_v10.cs:8548
-  - type: 'conditional'
-    if: 'playerCount > 4'
-    then:
-    # ../.source/TheCostofDisease_Eng_v10.cs:8552
-    - type: 'text'
-      # ../en-US.restext:904 | "**{playerNameE} collects ..."
-      value: 'restext://Lettercode_Directive_CollectLetter_E'
-    # ../.source/TheCostofDisease_Eng_v10.cs:8557
-    - type: 'break'
   # ../.source/TheCostofDisease_Eng_v10.cs:8559
   - type: 'break'
   # ../.source/TheCostofDisease_Eng_v10.cs:8560
@@ -282,6 +272,7 @@ nodes:
       - type: 'assign'
         var: 'letterCardHolderName6'
         expr: 'playerNameD'
+  # The fifth card is dealt to nobody, so its holder is blank here.
   # ../.source/TheCostofDisease_Eng_v10.cs:8659
   - type: 'switch'
     on: 'letterCardNumberE'
@@ -291,37 +282,37 @@ nodes:
       # ../.source/TheCostofDisease_Eng_v10.cs:8661
       - type: 'assign'
         var: 'letterCardHolderName1'
-        expr: 'playerNameE'
+        expr: '""'
     - match: 2
       nodes:
       # ../.source/TheCostofDisease_Eng_v10.cs:8665
       - type: 'assign'
         var: 'letterCardHolderName2'
-        expr: 'playerNameE'
+        expr: '""'
     - match: 3
       nodes:
       # ../.source/TheCostofDisease_Eng_v10.cs:8669
       - type: 'assign'
         var: 'letterCardHolderName3'
-        expr: 'playerNameE'
+        expr: '""'
     - match: 4
       nodes:
       # ../.source/TheCostofDisease_Eng_v10.cs:8673
       - type: 'assign'
         var: 'letterCardHolderName4'
-        expr: 'playerNameE'
+        expr: '""'
     - match: 5
       nodes:
       # ../.source/TheCostofDisease_Eng_v10.cs:8677
       - type: 'assign'
         var: 'letterCardHolderName5'
-        expr: 'playerNameE'
+        expr: '""'
     - match: 6
       nodes:
       # ../.source/TheCostofDisease_Eng_v10.cs:8681
       - type: 'assign'
         var: 'letterCardHolderName6'
-        expr: 'playerNameE'
+        expr: '""'
 # ../.source/TheCostofDisease_Eng_v10.cs:8342
 - type: 'conditional'
   if: '!letterCardsDealt'
@@ -650,11 +641,6 @@ nodes:
     - type: 'switch'
       on: 'playerCount'
       cases:
-      - match: 5
-        nodes:
-        - type: 'assign'
-          var: 'letterCardHolderName1'
-          expr: 'playerNameE'
       - match: 4
         nodes:
         - type: 'assign'
@@ -675,11 +661,6 @@ nodes:
     - type: 'switch'
       on: 'playerCount'
       cases:
-      - match: 5
-        nodes:
-        - type: 'assign'
-          var: 'letterCardHolderName2'
-          expr: 'playerNameE'
       - match: 4
         nodes:
         - type: 'assign'
@@ -700,11 +681,6 @@ nodes:
     - type: 'switch'
       on: 'playerCount'
       cases:
-      - match: 5
-        nodes:
-        - type: 'assign'
-          var: 'letterCardHolderName3'
-          expr: 'playerNameE'
       - match: 4
         nodes:
         - type: 'assign'
@@ -725,11 +701,6 @@ nodes:
     - type: 'switch'
       on: 'playerCount'
       cases:
-      - match: 5
-        nodes:
-        - type: 'assign'
-          var: 'letterCardHolderName4'
-          expr: 'playerNameE'
       - match: 4
         nodes:
         - type: 'assign'
@@ -750,11 +721,6 @@ nodes:
     - type: 'switch'
       on: 'playerCount'
       cases:
-      - match: 5
-        nodes:
-        - type: 'assign'
-          var: 'letterCardHolderName5'
-          expr: 'playerNameE'
       - match: 4
         nodes:
         - type: 'assign'
@@ -775,11 +741,6 @@ nodes:
     - type: 'switch'
       on: 'playerCount'
       cases:
-      - match: 5
-        nodes:
-        - type: 'assign'
-          var: 'letterCardHolderName6'
-          expr: 'playerNameE'
       - match: 4
         nodes:
         - type: 'assign'

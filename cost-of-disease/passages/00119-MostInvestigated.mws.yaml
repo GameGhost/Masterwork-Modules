@@ -9,11 +9,11 @@ nodes:
 # ../.source/TheCostofDisease_Eng_v10.cs:12892
 - type: 'let'
   var: 'investigationCounts'
-  expr: '[investigationCountA, investigationCountB, investigationCountC, investigationCountD, investigationCountE]'
+  expr: '[investigationCountA, investigationCountB, investigationCountC, investigationCountD]'
 # ../.source/TheCostofDisease_Eng_v10.cs:12893
 - type: 'let'
   var: 'maxInvestigationCount'
-  expr: 'max(investigationCountA, investigationCountB, investigationCountC, investigationCountD, investigationCountE)'
+  expr: 'max(investigationCountA, investigationCountB, investigationCountC, investigationCountD)'
 # ../.source/TheCostofDisease_Eng_v10.cs:12902
 - type: 'conditional'
   if: 'investigationCounts.countif("=" + maxInvestigationCount) > 1'
@@ -26,35 +26,29 @@ nodes:
   # ../.source/TheCostofDisease_Eng_v10.cs:12908
   - type: 'conditional'
     conditions:
-    - if: 'investigationCountA > max(investigationCountB, investigationCountC, investigationCountD, investigationCountE)'
+    - if: 'investigationCountA > max(investigationCountB, investigationCountC, investigationCountD)'
       then:
       # ../.source/TheCostofDisease_Eng_v10.cs:12910
       - type: 'assign'
         var: 'mostInvestigationsPlayerName'
         expr: 'playerNameA'
-    - if: 'investigationCountB > max(investigationCountC, investigationCountD, investigationCountE)'
+    - if: 'investigationCountB > max(investigationCountC, investigationCountD)'
       then:
       # ../.source/TheCostofDisease_Eng_v10.cs:12914
       - type: 'assign'
         var: 'mostInvestigationsPlayerName'
         expr: 'playerNameB'
-    - if: 'investigationCountC > max(investigationCountD, investigationCountE)'
+    - if: 'investigationCountC > investigationCountD'
       then:
       # ../.source/TheCostofDisease_Eng_v10.cs:12918
       - type: 'assign'
         var: 'mostInvestigationsPlayerName'
         expr: 'playerNameC'
-    - if: 'investigationCountD > max(investigationCountE)'
-      then:
-      # ../.source/TheCostofDisease_Eng_v10.cs:12922
-      - type: 'assign'
-        var: 'mostInvestigationsPlayerName'
-        expr: 'playerNameD'
     else:
-    # ../.source/TheCostofDisease_Eng_v10.cs:12926
+    # ../.source/TheCostofDisease_Eng_v10.cs:12922
     - type: 'assign'
       var: 'mostInvestigationsPlayerName'
-      expr: 'playerNameE'
+      expr: 'playerNameD'
 # ../.source/TheCostofDisease_Eng_v10.cs:12933
 - type: 'switch'
   on: 'huntersAlignment'

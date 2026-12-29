@@ -156,30 +156,6 @@ nodes:
         - type: 'text'
           # ../en-US.restext:2443 | "After {creepyEventPlayerN..."
           value: 'restext://Gen1Creepy_ConcealExpose_Narrative_SecretHandshake'
-    # ../.source/TheCostofDisease_Eng_v10.cs:29940
-    - type: 'conditional'
-      if: 'creepyEventPlayerName == playerNameE'
-      then:
-      # ../.source/TheCostofDisease_Eng_v10.cs:29942
-      - type: 'conditional'
-        # ../en-US.restext:122 | "hunters"
-        if: 'joinedFactionE == "restext://Faction_Hunters_Lower" || !joinedFactionE'
-        then:
-        # ../.source/TheCostofDisease_Eng_v10.cs:29944
-        - type: 'include_passage'
-          target: 'Gen1Creepy-EvilCollect' # ./00314-Gen1Creepy-EvilCollect.mws.yaml
-        else:
-        # ../.source/TheCostofDisease_Eng_v10.cs:29948
-        - type: 'text'
-          # ../en-US.restext:2442 | "\"We have decided to forg..."
-          value: 'restext://Gen1Creepy_ConcealExpose_Narrative_DebtForgiven'
-        # ../.source/TheCostofDisease_Eng_v10.cs:29949
-        - type: 'break'
-          style: 'paragraph'
-        # ../.source/TheCostofDisease_Eng_v10.cs:29951
-        - type: 'text'
-          # ../en-US.restext:2443 | "After {creepyEventPlayerN..."
-          value: 'restext://Gen1Creepy_ConcealExpose_Narrative_SecretHandshake'
   # ../.source/TheCostofDisease_Eng_v10.cs:29958
   - type: 'conditional'
     # ../en-US.restext:28 | "evil"
@@ -278,30 +254,6 @@ nodes:
         - type: 'break'
           style: 'paragraph'
         # ../.source/TheCostofDisease_Eng_v10.cs:30022
-        - type: 'text'
-          # ../en-US.restext:2443 | "After {creepyEventPlayerN..."
-          value: 'restext://Gen1Creepy_ConcealExpose_Narrative_SecretHandshake'
-    # ../.source/TheCostofDisease_Eng_v10.cs:30028
-    - type: 'conditional'
-      if: 'creepyEventPlayerName == playerNameE'
-      then:
-      # ../.source/TheCostofDisease_Eng_v10.cs:30030
-      - type: 'conditional'
-        # ../en-US.restext:127 | "wolves"
-        if: 'joinedFactionE == "restext://Faction_Wolves_Lower" || !joinedFactionE'
-        then:
-        # ../.source/TheCostofDisease_Eng_v10.cs:30032
-        - type: 'include_passage'
-          target: 'Gen1Creepy-EvilCollect' # ./00314-Gen1Creepy-EvilCollect.mws.yaml
-        else:
-        # ../.source/TheCostofDisease_Eng_v10.cs:30036
-        - type: 'text'
-          # ../en-US.restext:2442 | "\"We have decided to forg..."
-          value: 'restext://Gen1Creepy_ConcealExpose_Narrative_DebtForgiven'
-        # ../.source/TheCostofDisease_Eng_v10.cs:30037
-        - type: 'break'
-          style: 'paragraph'
-        # ../.source/TheCostofDisease_Eng_v10.cs:30039
         - type: 'text'
           # ../en-US.restext:2443 | "After {creepyEventPlayerN..."
           value: 'restext://Gen1Creepy_ConcealExpose_Narrative_SecretHandshake'
@@ -613,78 +565,66 @@ nodes:
             target: 'Devastation3' # ./00032-Devastation3.mws.yaml
             snapshot: true
       else:
-      # ../.source/TheCostofDisease_Eng_v10.cs:30100
-      - type: 'conditional'
-        # ../en-US.restext:122 | "hunters"
-        if: 'joinedFactionE == "restext://Faction_Hunters_Lower" || !joinedFactionE'
-        then:
-        # ../.source/TheCostofDisease_Eng_v10.cs:30103
-        - type: 'popup'
-          layout: 'setup'
-          # ../en-US.restext:39 | "Click to continue..."
-          label: 'restext://Click_ToContinue'
-          target: 'Devastation3' # ./00032-Devastation3.mws.yaml
-          # ../en-US.restext:356 | "Close"
-          okay: 'restext://UIButton_Close'
-          snapshot: true
-          header:
-          - type: 'conditional'
-            # ../en-US.restext:28 | "evil"
-            if: 'wolvesAlignment == "restext://Alignment_Evil"'
-            then:
-            # ../.source/TheCostofDisease_Eng_v10.cs:30190
+      # ../.source/TheCostofDisease_Eng_v10.cs:30103
+      - type: 'popup'
+        layout: 'setup'
+        # ../en-US.restext:39 | "Click to continue..."
+        label: 'restext://Click_ToContinue'
+        target: 'Devastation3' # ./00032-Devastation3.mws.yaml
+        # ../en-US.restext:356 | "Close"
+        okay: 'restext://UIButton_Close'
+        snapshot: true
+        header:
+        - type: 'conditional'
+          # ../en-US.restext:28 | "evil"
+          if: 'wolvesAlignment == "restext://Alignment_Evil"'
+          then:
+          # ../.source/TheCostofDisease_Eng_v10.cs:30190
+          - type: 'image'
+            asset: 'image://setup/DiscardEstateUpgrade_Icon'
+            style: 'setup-image'
+          else: []
+        content:
+        - type: 'conditional'
+          # ../en-US.restext:28 | "evil"
+          if: 'wolvesAlignment == "restext://Alignment_Evil"'
+          then:
+          # ../.source/TheCostofDisease_Eng_v10.cs:30191
+          - type: 'break'
+          # ../.source/TheCostofDisease_Eng_v10.cs:30192
+          - type: 'text'
+            # ../en-US.restext:87 | "Discard a **completed Exp..."
+            value: 'restext://Directive_DiscardExperimentOrUpgrade'
+          # ../.source/TheCostofDisease_Eng_v10.cs:30203
+          - type: 'break'
+            style: 'paragraph'
+          # ../.source/TheCostofDisease_Eng_v10.cs:30205
+          - type: 'text'
+            # ../en-US.restext:2447 | "Also, **Lose 1VP.**"
+            value: 'restext://Gen1Creepy_ConcealExpose_Directive_WolvesEvil_LoseOneVP'
+          else:
+          # ../.source/TheCostofDisease_Eng_v10.cs:30215
+          - type: 'popup'
+            layout: 'setup'
+            # ../en-US.restext:355 | "Accept"
+            okay: 'restext://UIButton_Accept'
+            header:
+            # ../.source/TheCostofDisease_Eng_v10.cs:30219
             - type: 'image'
               asset: 'image://setup/DiscardEstateUpgrade_Icon'
               style: 'setup-image'
-            else: []
-          content:
-          - type: 'conditional'
-            # ../en-US.restext:28 | "evil"
-            if: 'wolvesAlignment == "restext://Alignment_Evil"'
-            then:
-            # ../.source/TheCostofDisease_Eng_v10.cs:30191
-            - type: 'break'
-            # ../.source/TheCostofDisease_Eng_v10.cs:30192
+            content:
+            # ../.source/TheCostofDisease_Eng_v10.cs:30221
             - type: 'text'
-              # ../en-US.restext:87 | "Discard a **completed Exp..."
-              value: 'restext://Directive_DiscardExperimentOrUpgrade'
-            # ../.source/TheCostofDisease_Eng_v10.cs:30203
+              # ../en-US.restext:2445 | "Pay $2 to the supply OR *..."
+              value: 'restext://Gen1Creepy_ConcealExpose_Directive_HuntersEvil_PayOrDiscard'
+            # ../.source/TheCostofDisease_Eng_v10.cs:30227
             - type: 'break'
               style: 'paragraph'
-            # ../.source/TheCostofDisease_Eng_v10.cs:30205
+            # ../.source/TheCostofDisease_Eng_v10.cs:30229
             - type: 'text'
-              # ../en-US.restext:2447 | "Also, **Lose 1VP.**"
-              value: 'restext://Gen1Creepy_ConcealExpose_Directive_WolvesEvil_LoseOneVP'
-            else:
-            # ../.source/TheCostofDisease_Eng_v10.cs:30215
-            - type: 'popup'
-              layout: 'setup'
-              # ../en-US.restext:355 | "Accept"
-              okay: 'restext://UIButton_Accept'
-              header:
-              # ../.source/TheCostofDisease_Eng_v10.cs:30219
-              - type: 'image'
-                asset: 'image://setup/DiscardEstateUpgrade_Icon'
-                style: 'setup-image'
-              content:
-              # ../.source/TheCostofDisease_Eng_v10.cs:30221
-              - type: 'text'
-                # ../en-US.restext:2445 | "Pay $2 to the supply OR *..."
-                value: 'restext://Gen1Creepy_ConcealExpose_Directive_HuntersEvil_PayOrDiscard'
-              # ../.source/TheCostofDisease_Eng_v10.cs:30227
-              - type: 'break'
-                style: 'paragraph'
-              # ../.source/TheCostofDisease_Eng_v10.cs:30229
-              - type: 'text'
-                # ../en-US.restext:2446 | "Also, **Gain 1** {icon:in..."
-                value: 'restext://Gen1Creepy_ConcealExpose_Directive_HuntersEvil_GainInsanity'
-        else:
-        # ../.source/TheCostofDisease_Eng_v10.cs:30107
-        - type: 'link'
-          # ../en-US.restext:39 | "Click to continue..."
-          label: 'restext://Click_ToContinue'
-          target: 'Devastation3' # ./00032-Devastation3.mws.yaml
-          snapshot: true
+              # ../en-US.restext:2446 | "Also, **Gain 1** {icon:in..."
+              value: 'restext://Gen1Creepy_ConcealExpose_Directive_HuntersEvil_GainInsanity'
     else:
     # ../.source/TheCostofDisease_Eng_v10.cs:30113
     - type: 'conditional'
@@ -986,75 +926,63 @@ nodes:
             target: 'Devastation3' # ./00032-Devastation3.mws.yaml
             snapshot: true
       else:
-      # ../.source/TheCostofDisease_Eng_v10.cs:30163
-      - type: 'conditional'
-        # ../en-US.restext:127 | "wolves"
-        if: 'joinedFactionE == "restext://Faction_Wolves_Lower" || !joinedFactionE'
-        then:
-        # ../.source/TheCostofDisease_Eng_v10.cs:30166
-        - type: 'popup'
-          layout: 'setup'
-          # ../en-US.restext:39 | "Click to continue..."
-          label: 'restext://Click_ToContinue'
-          target: 'Devastation3' # ./00032-Devastation3.mws.yaml
-          # ../en-US.restext:356 | "Close"
-          okay: 'restext://UIButton_Close'
-          snapshot: true
-          header:
-          - type: 'conditional'
-            # ../en-US.restext:28 | "evil"
-            if: 'wolvesAlignment == "restext://Alignment_Evil"'
-            then:
-            # ../.source/TheCostofDisease_Eng_v10.cs:30190
+      # ../.source/TheCostofDisease_Eng_v10.cs:30166
+      - type: 'popup'
+        layout: 'setup'
+        # ../en-US.restext:39 | "Click to continue..."
+        label: 'restext://Click_ToContinue'
+        target: 'Devastation3' # ./00032-Devastation3.mws.yaml
+        # ../en-US.restext:356 | "Close"
+        okay: 'restext://UIButton_Close'
+        snapshot: true
+        header:
+        - type: 'conditional'
+          # ../en-US.restext:28 | "evil"
+          if: 'wolvesAlignment == "restext://Alignment_Evil"'
+          then:
+          # ../.source/TheCostofDisease_Eng_v10.cs:30190
+          - type: 'image'
+            asset: 'image://setup/DiscardEstateUpgrade_Icon'
+            style: 'setup-image'
+          else: []
+        content:
+        - type: 'conditional'
+          # ../en-US.restext:28 | "evil"
+          if: 'wolvesAlignment == "restext://Alignment_Evil"'
+          then:
+          # ../.source/TheCostofDisease_Eng_v10.cs:30191
+          - type: 'break'
+          # ../.source/TheCostofDisease_Eng_v10.cs:30192
+          - type: 'text'
+            # ../en-US.restext:87 | "Discard a **completed Exp..."
+            value: 'restext://Directive_DiscardExperimentOrUpgrade'
+          # ../.source/TheCostofDisease_Eng_v10.cs:30203
+          - type: 'break'
+            style: 'paragraph'
+          # ../.source/TheCostofDisease_Eng_v10.cs:30205
+          - type: 'text'
+            # ../en-US.restext:2447 | "Also, **Lose 1VP.**"
+            value: 'restext://Gen1Creepy_ConcealExpose_Directive_WolvesEvil_LoseOneVP'
+          else:
+          # ../.source/TheCostofDisease_Eng_v10.cs:30215
+          - type: 'popup'
+            layout: 'setup'
+            # ../en-US.restext:355 | "Accept"
+            okay: 'restext://UIButton_Accept'
+            header:
+            # ../.source/TheCostofDisease_Eng_v10.cs:30219
             - type: 'image'
               asset: 'image://setup/DiscardEstateUpgrade_Icon'
               style: 'setup-image'
-            else: []
-          content:
-          - type: 'conditional'
-            # ../en-US.restext:28 | "evil"
-            if: 'wolvesAlignment == "restext://Alignment_Evil"'
-            then:
-            # ../.source/TheCostofDisease_Eng_v10.cs:30191
-            - type: 'break'
-            # ../.source/TheCostofDisease_Eng_v10.cs:30192
+            content:
+            # ../.source/TheCostofDisease_Eng_v10.cs:30221
             - type: 'text'
-              # ../en-US.restext:87 | "Discard a **completed Exp..."
-              value: 'restext://Directive_DiscardExperimentOrUpgrade'
-            # ../.source/TheCostofDisease_Eng_v10.cs:30203
+              # ../en-US.restext:2445 | "Pay $2 to the supply OR *..."
+              value: 'restext://Gen1Creepy_ConcealExpose_Directive_HuntersEvil_PayOrDiscard'
+            # ../.source/TheCostofDisease_Eng_v10.cs:30227
             - type: 'break'
               style: 'paragraph'
-            # ../.source/TheCostofDisease_Eng_v10.cs:30205
+            # ../.source/TheCostofDisease_Eng_v10.cs:30229
             - type: 'text'
-              # ../en-US.restext:2447 | "Also, **Lose 1VP.**"
-              value: 'restext://Gen1Creepy_ConcealExpose_Directive_WolvesEvil_LoseOneVP'
-            else:
-            # ../.source/TheCostofDisease_Eng_v10.cs:30215
-            - type: 'popup'
-              layout: 'setup'
-              # ../en-US.restext:355 | "Accept"
-              okay: 'restext://UIButton_Accept'
-              header:
-              # ../.source/TheCostofDisease_Eng_v10.cs:30219
-              - type: 'image'
-                asset: 'image://setup/DiscardEstateUpgrade_Icon'
-                style: 'setup-image'
-              content:
-              # ../.source/TheCostofDisease_Eng_v10.cs:30221
-              - type: 'text'
-                # ../en-US.restext:2445 | "Pay $2 to the supply OR *..."
-                value: 'restext://Gen1Creepy_ConcealExpose_Directive_HuntersEvil_PayOrDiscard'
-              # ../.source/TheCostofDisease_Eng_v10.cs:30227
-              - type: 'break'
-                style: 'paragraph'
-              # ../.source/TheCostofDisease_Eng_v10.cs:30229
-              - type: 'text'
-                # ../en-US.restext:2446 | "Also, **Gain 1** {icon:in..."
-                value: 'restext://Gen1Creepy_ConcealExpose_Directive_HuntersEvil_GainInsanity'
-        else:
-        # ../.source/TheCostofDisease_Eng_v10.cs:30170
-        - type: 'link'
-          # ../en-US.restext:39 | "Click to continue..."
-          label: 'restext://Click_ToContinue'
-          target: 'Devastation3' # ./00032-Devastation3.mws.yaml
-          snapshot: true
+              # ../en-US.restext:2446 | "Also, **Gain 1** {icon:in..."
+              value: 'restext://Gen1Creepy_ConcealExpose_Directive_HuntersEvil_GainInsanity'
