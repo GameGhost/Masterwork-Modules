@@ -25,6 +25,7 @@
 ---
 format: 'mws/0.6'
 passage_id: 'Ranking'
+# ../en-US.restext:2428 | "Rankings"
 title: 'restext://FinalScoring_Rank_Title'
 tags:
 - 'template'
@@ -39,6 +40,7 @@ nodes:
   expr: 'playerScores.toSorted("descending", "points")'
 - type: 'assign'
   var: 'winnerName'
+  # ../en-US.restext:2434 | "The family"
   expr: 'winnerCount > 1 ? "restext://FinalScoring_Winner_TheFamily" : rankedPlayers[0].player_name'
 - type: 'let'
   var: 'topScore'
@@ -50,6 +52,7 @@ nodes:
     style: 'rank-row'
     content:
     - type: 'text'
+      # ../en-US.restext:2424 | "1st"
       value: 'restext://FinalScoring_Rank_1st'
       style: 'rank-degree'
     - type: 'text'
@@ -64,6 +67,7 @@ nodes:
     style: 'rank-row'
     content:
     - type: 'text'
+      # ../en-US.restext:2425 | "2nd"
       value: 'restext://FinalScoring_Rank_2nd'
       style: 'rank-degree'
     - type: 'text'
@@ -81,6 +85,7 @@ nodes:
       if: 'playerCount >= 3'
       then:
       - type: 'text'
+        # ../en-US.restext:2426 | "3rd"
         value: 'restext://FinalScoring_Rank_3rd'
         style: 'rank-degree'
       - type: 'text'
@@ -98,6 +103,7 @@ nodes:
       if: 'playerCount >= 4'
       then:
       - type: 'text'
+        # ../en-US.restext:2427 | "4th"
         value: 'restext://FinalScoring_Rank_4th'
         style: 'rank-degree'
       - type: 'text'
@@ -109,6 +115,7 @@ nodes:
         - type: 'image'
           asset: 'image://inputs/ranking_crown'
 - type: 'link'
+  # ../en-US.restext:2412 | "Continue"
   label: 'restext://Common_Continue'
   style: 'btn-brown'
   target: 'VarEndingsPassage'

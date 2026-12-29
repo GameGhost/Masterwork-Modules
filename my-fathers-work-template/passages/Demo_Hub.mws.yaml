@@ -7,6 +7,7 @@
 # depending on an app-level concept.
 format: 'mws/0.6'
 passage_id: 'Demo_Hub'
+# ../en-US.restext:216 | "Town Square"
 title: 'restext://Demo_Hub_Title'
 layout: 'narration'
 nodes:
@@ -14,6 +15,7 @@ nodes:
   var: '_ProgressRound'
   expr: 'demoRound - 1'
 - type: 'text'
+  # ../en-US.restext:217 | "Welcome to {townName}, ho..."
   value: 'restext://Demo_Hub_Narrative_Welcome'
 - type: 'break'
   style: 'paragraph'
@@ -24,6 +26,7 @@ nodes:
 - type: 'break'
   style: 'paragraph'
 - type: 'text'
+  # ../en-US.restext:218 | "The town crest bears the ..."
   value: 'restext://Demo_Hub_Narrative_Crest'
 - type: 'break'
   style: 'paragraph'
@@ -32,31 +35,38 @@ nodes:
   - if: 'demoWellVisitCount == 0'
     then:
     - type: 'text'
+      # ../en-US.restext:219 | "The old well at the squar..."
       value: 'restext://Demo_Hub_Narrative_WellNoVisits'
   - if: 'demoWellVisitCount == 1'
     then:
     - type: 'text'
+      # ../en-US.restext:220 | "Villagers murmur about st..."
       value: 'restext://Demo_Hub_Narrative_WellOneVisit'
   - if: 'demoWellVisitCount == 2'
     then:
     - type: 'text'
+      # ../en-US.restext:221 | "The murmurs have turned t..."
       value: 'restext://Demo_Hub_Narrative_WellTwoVisits'
   else:
   - type: 'text'
+    # ../en-US.restext:222 | "The town is on edge. What..."
     value: 'restext://Demo_Hub_Narrative_WellManyVisits'
 - type: 'break'
   style: 'paragraph'
 - type: 'link'
+  # ../en-US.restext:223 | "Visit the old well"
   label: 'restext://Demo_Hub_Click_VisitWell'
   target: 'Demo_Well'
   snapshot: true
 - type: 'break'
 - type: 'link'
+  # ../en-US.restext:214 | "Take the survey"
   label: 'restext://Demo_TakeSurvey'
   target: 'Demo_Survey'
   snapshot: true
 - type: 'break'
 - type: 'link'
+  # ../en-US.restext:224 | "Listen to the rumors"
   label: 'restext://Demo_Hub_Click_Rumors'
   target: 'Demo_Rumors'
   snapshot: true
@@ -65,11 +75,13 @@ nodes:
   then:
   - type: 'break'
   - type: 'link'
+    # ../en-US.restext:225 | "Confront what waits in th..."
     label: 'restext://Demo_Hub_Click_Confront'
     target: 'Demo_Ending'
     snapshot: true
 - type: 'break'
   style: 'paragraph'
 - type: 'link'
+  # ../en-US.restext:139 | "← Back to Showcase"
   label: 'restext://Showcase_Back'
   target: 'Example_Entry'
