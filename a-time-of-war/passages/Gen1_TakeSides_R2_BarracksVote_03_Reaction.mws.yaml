@@ -57,9 +57,22 @@ nodes:
   header:
   # ../.source/ATimeofWar_Eng_v8.cs:3458
   - type: 'image'
-    asset: 'image://setup/S3_SeparatistToken'
+    asset: 'image://setup/S3_ScenarioIcon'
     style: 'setup-image'
   content:
+  # Each instruction shows the flag that lies face up.
+  - type: 'conditional'
+    if: 'winningFaction == "separatists"'
+    then:
+    - type: 'image'
+      asset: 'image://setup/S3_FlagSeparatists'
+      size: '64'
+      align: 'center'
+    else:
+    - type: 'image'
+      asset: 'image://setup/S3_FlagUnitfiedMonarchists'
+      size: '64'
+      align: 'center'
   # Each faction's supporters back opposite sides of the vote, so a side gets one bonus at most.
   # ../.source/ATimeofWar_Eng_v8.cs:3460
   - type: 'conditional'
@@ -89,6 +102,18 @@ nodes:
   # ../.source/ATimeofWar_Eng_v8.cs:3481
   - type: 'break'
     style: 'paragraph'
+  - type: 'conditional'
+    if: 'losingFaction == "separatists"'
+    then:
+    - type: 'image'
+      asset: 'image://setup/S3_FlagSeparatists'
+      size: '64'
+      align: 'center'
+    else:
+    - type: 'image'
+      asset: 'image://setup/S3_FlagUnitfiedMonarchists'
+      size: '64'
+      align: 'center'
   # ../.source/ATimeofWar_Eng_v8.cs:3489
   - type: 'conditional'
     conditions:
