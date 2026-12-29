@@ -1,0 +1,16 @@
+# Passage tests for the layout showcase. The format is in docs/passage-tests.md in the code repo; run
+# them with `ModulePacker test`. The round links' labels are computed, so they're named by their round.
+format: 'mwtest/0.1'
+tests:
+- name: 'Picking a round shows it, and no longer offers it'
+  start: Showcase_Entry
+  steps:
+  - expect:
+      vars: { demoRound: 1 }
+      shows: [Showcase_RoundSelector_ThirdLate]
+  - follow: { target: Showcase_Entry, with: { roundNumber: 9 } }
+  - expect:
+      passage: Showcase_Entry
+      vars: { demoRound: 9, _ProgressRound: 8 }
+      offers: [{ target: Showcase_Entry, with: { roundNumber: 1 } }]
+      hides: [Showcase_RoundSelector_ThirdLate]
