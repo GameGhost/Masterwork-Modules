@@ -2,7 +2,7 @@
 ---
 format: 'mws/0.6'
 passage_id: 'HospitalNegative'
-# ../en-US.restext:1296 | "Lack of Hospitality"
+# ../en-US.restext:1110 | "Lack of Hospitality"
 title: 'restext://HospitalNegative_Title'
 layout: 'narration'
 nodes:
@@ -24,22 +24,22 @@ nodes:
   else:
   # ../.source/TheCostofDisease_Eng_v10.cs:14953
   - type: 'text'
-    # ../en-US.restext:1297 | "Unfortunately, the lack o..."
+    # ../en-US.restext:1111 | "Unfortunately, the lack o..."
     value: 'restext://HospitalNegative_Narrative'
   # ../.source/TheCostofDisease_Eng_v10.cs:14956
   - type: 'break'
     style: 'paragraph'
   # ../.source/TheCostofDisease_Eng_v10.cs:14959
   - type: 'conditional'
-    if: "(playerCount > 4 ? hospitalVisitedA == \"\" || hospitalVisitedB == \"\" || hospitalVisitedC == \"\" || hospitalVisitedD == \"\" || hospitalVisitedE == \"\" || hospitalVisitedA == 0 || hospitalVisitedB == 0 || hospitalVisitedC == 0 || hospitalVisitedD == 0 || hospitalVisitedE == 0 :\r\n                    playerCount > 3 ? hospitalVisitedA == \"\" || hospitalVisitedB == \"\" || hospitalVisitedC == \"\" || hospitalVisitedD == \"\" || hospitalVisitedA == 0 || hospitalVisitedB == 0 || hospitalVisitedC == 0 || hospitalVisitedD == 0 :\r\n                    playerCount > 2 ? hospitalVisitedA == \"\" || hospitalVisitedB == \"\" || hospitalVisitedC == \"\" || hospitalVisitedA == 0 || hospitalVisitedB == 0 || hospitalVisitedC == 0 : hospitalVisitedA == \"\" || hospitalVisitedB == \"\" || hospitalVisitedA == 0 || hospitalVisitedB == 0)"
+    if: 'playerCount > 3 ? hospitalVisitedA == "" || hospitalVisitedB == "" || hospitalVisitedC == "" || hospitalVisitedD == "" || hospitalVisitedA == 0 || hospitalVisitedB == 0 || hospitalVisitedC == 0 || hospitalVisitedD == 0 : playerCount > 2 ? hospitalVisitedA == "" || hospitalVisitedB == "" || hospitalVisitedC == "" || hospitalVisitedA == 0 || hospitalVisitedB == 0 || hospitalVisitedC == 0 : hospitalVisitedA == "" || hospitalVisitedB == "" || hospitalVisitedA == 0 || hospitalVisitedB == 0'
     then:
     # ../.source/TheCostofDisease_Eng_v10.cs:14964
     - type: 'popup'
       layout: 'setup'
-      # ../en-US.restext:38 | "Click here to continue..."
+      # ../en-US.restext:36 | "Click here to continue..."
       label: 'restext://Click_HereToContinue'
       target: 'NoHospitalCons' # ./00235-NoHospitalCons.mws.yaml
-      # ../en-US.restext:356 | "Close"
+      # ../en-US.restext:347 | "Close"
       okay: 'restext://UIButton_Close'
       snapshot: true
       header:
@@ -54,7 +54,7 @@ nodes:
         then:
         # ../.source/TheCostofDisease_Eng_v10.cs:14990
         - type: 'text'
-          # ../en-US.restext:1298 | "Dr. {playerNameA} Jr. mus..."
+          # ../en-US.restext:1112 | "Dr. {playerNameA} Jr. mus..."
           value: 'restext://HospitalNegative_Directive_LoseVPAndEstateUpgrade_A'
         # ../.source/TheCostofDisease_Eng_v10.cs:14993
         - type: 'break'
@@ -65,7 +65,7 @@ nodes:
         then:
         # ../.source/TheCostofDisease_Eng_v10.cs:14998
         - type: 'text'
-          # ../en-US.restext:1299 | "Dr. {playerNameB} Jr. mus..."
+          # ../en-US.restext:1113 | "Dr. {playerNameB} Jr. mus..."
           value: 'restext://HospitalNegative_Directive_LoseVPAndEstateUpgrade_B'
         # ../.source/TheCostofDisease_Eng_v10.cs:15001
         - type: 'break'
@@ -80,7 +80,7 @@ nodes:
           then:
           # ../.source/TheCostofDisease_Eng_v10.cs:15008
           - type: 'text'
-            # ../en-US.restext:1300 | "Dr. {playerNameC} Jr. mus..."
+            # ../en-US.restext:1114 | "Dr. {playerNameC} Jr. mus..."
             value: 'restext://HospitalNegative_Directive_LoseVPAndEstateUpgrade_C'
           # ../.source/TheCostofDisease_Eng_v10.cs:15011
           - type: 'break'
@@ -95,38 +95,23 @@ nodes:
           then:
           # ../.source/TheCostofDisease_Eng_v10.cs:15019
           - type: 'text'
-            # ../en-US.restext:1301 | "Dr. {playerNameD} Jr. mus..."
+            # ../en-US.restext:1115 | "Dr. {playerNameD} Jr. mus..."
             value: 'restext://HospitalNegative_Directive_LoseVPAndEstateUpgrade_D'
           # ../.source/TheCostofDisease_Eng_v10.cs:15022
           - type: 'break'
             style: 'paragraph'
-      # ../.source/TheCostofDisease_Eng_v10.cs:15026
-      - type: 'conditional'
-        if: 'playerCount > 4'
-        then:
-        # ../.source/TheCostofDisease_Eng_v10.cs:15028
-        - type: 'conditional'
-          if: '!hospitalVisitedE'
-          then:
-          # ../.source/TheCostofDisease_Eng_v10.cs:15030
-          - type: 'text'
-            # ../en-US.restext:1302 | "Dr. {playerNameE} Jr. mus..."
-            value: 'restext://HospitalNegative_Directive_LoseVPAndEstateUpgrade_E'
-          # ../.source/TheCostofDisease_Eng_v10.cs:15033
-          - type: 'break'
-            style: 'paragraph'
       # ../.source/TheCostofDisease_Eng_v10.cs:15037
       - type: 'conditional'
-        if: "!(playerCount > 4 ? hospitalVisitedA == \"\" || hospitalVisitedB == \"\" || hospitalVisitedC == \"\" || hospitalVisitedD == \"\" || hospitalVisitedE == \"\" || hospitalVisitedA == 0 || hospitalVisitedB == 0 || hospitalVisitedC == 0 || hospitalVisitedD == 0 || hospitalVisitedE == 0 :\r\n                    playerCount > 3 ? hospitalVisitedA == \"\" || hospitalVisitedB == \"\" || hospitalVisitedC == \"\" || hospitalVisitedD == \"\" || hospitalVisitedA == 0 || hospitalVisitedB == 0 || hospitalVisitedC == 0 || hospitalVisitedD == 0 :\r\n                    playerCount > 2 ? hospitalVisitedA == \"\" || hospitalVisitedB == \"\" || hospitalVisitedC == \"\" || hospitalVisitedA == 0 || hospitalVisitedB == 0 || hospitalVisitedC == 0 : hospitalVisitedA == \"\" || hospitalVisitedB == \"\" || hospitalVisitedA == 0 || hospitalVisitedB == 0)"
+        if: '!(playerCount > 3 ? hospitalVisitedA == "" || hospitalVisitedB == "" || hospitalVisitedC == "" || hospitalVisitedD == "" || hospitalVisitedA == 0 || hospitalVisitedB == 0 || hospitalVisitedC == 0 || hospitalVisitedD == 0 : playerCount > 2 ? hospitalVisitedA == "" || hospitalVisitedB == "" || hospitalVisitedC == "" || hospitalVisitedA == 0 || hospitalVisitedB == 0 || hospitalVisitedC == 0 : hospitalVisitedA == "" || hospitalVisitedB == "" || hospitalVisitedA == 0 || hospitalVisitedB == 0)'
         then:
         # ../.source/TheCostofDisease_Eng_v10.cs:15041
         - type: 'text'
-          # ../en-US.restext:1298 | "Dr. {playerNameA} Jr. mus..."
+          # ../en-US.restext:1112 | "Dr. {playerNameA} Jr. mus..."
           value: 'restext://HospitalNegative_Directive_LoseVPAndEstateUpgrade_A'
     else:
     # ../.source/TheCostofDisease_Eng_v10.cs:14968
     - type: 'link'
-      # ../en-US.restext:38 | "Click here to continue..."
+      # ../en-US.restext:36 | "Click here to continue..."
       label: 'restext://Click_HereToContinue'
       target: 'NoHospitalCons' # ./00235-NoHospitalCons.mws.yaml
       snapshot: true

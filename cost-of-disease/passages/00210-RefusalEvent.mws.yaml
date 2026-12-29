@@ -2,13 +2,13 @@
 ---
 format: 'mws/0.6'
 passage_id: 'RefusalEvent'
-# ../en-US.restext:1890 | "An Illuminating Conversation"
+# ../en-US.restext:1595 | "An Illuminating Conversation"
 title: 'restext://RefusalEvent_Title'
 layout: 'narration'
 nodes:
 # ../.source/TheCostofDisease_Eng_v10.cs:23737
 - type: 'text'
-  # ../en-US.restext:1891 | "As the black carriage app..."
+  # ../en-US.restext:1596 | "As the black carriage app..."
   value: 'restext://RefusalEvent_Narrative'
 # ../.source/TheCostofDisease_Eng_v10.cs:23738
 - type: 'assign'
@@ -19,7 +19,7 @@ nodes:
   style: 'paragraph'
 # ../.source/TheCostofDisease_Eng_v10.cs:23743
 - type: 'text'
-  # ../en-US.restext:1892 | "**I introduced myself as:**"
+  # ../en-US.restext:1597 | "**I introduced myself as:**"
   value: 'restext://RefusalEvent_Prompt'
 # ../.source/TheCostofDisease_Eng_v10.cs:23745
 - type: 'break'
@@ -158,31 +158,3 @@ nodes:
   - type: 'break'
 # ../.source/TheCostofDisease_Eng_v10.cs:23768
 - type: 'break'
-# ../.source/TheCostofDisease_Eng_v10.cs:23769
-- type: 'conditional'
-  if: 'playerCount > 4'
-  then:
-  # ../.source/TheCostofDisease_Eng_v10.cs:23772
-  - type: 'link'
-    label: '{playerNameE}'
-    snapshot: true
-    onclick:
-    # ../.source/TheCostofDisease_Eng_v10.cs:23849
-    - type: 'conditional'
-      if: '!joinedFactionE'
-      then:
-      # ../.source/TheCostofDisease_Eng_v10.cs:23851
-      - type: 'assign'
-        var: 'secretMeetingPlayerName'
-        expr: 'playerNameE'
-      # ../.source/TheCostofDisease_Eng_v10.cs:23852
-      - type: 'goto'
-        target: 'RefusalReveal' # ./00183-RefusalReveal.mws.yaml
-      else:
-      # ../.source/TheCostofDisease_Eng_v10.cs:23856
-      - type: 'assign'
-        var: 'secretMeetingPlayerName'
-        expr: 'playerNameE'
-      # ../.source/TheCostofDisease_Eng_v10.cs:23857
-      - type: 'goto'
-        target: 'JoinedAlready' # ./00211-JoinedAlready.mws.yaml
