@@ -404,6 +404,60 @@ tests:
   steps:
   - expect: { shows: [Gen2_Martial_R2_AfternoonTea_04_Destroy_Directive_AngryMob_FourOrMorePlayers], hides: [Gen2_Martial_R2_AfternoonTea_04_Destroy_Directive_AngryMob_TwoOrThreePlayers] }
 
+- name: 'Tea destroys the Outpost, and the Barracks still stands: its service is still checked'
+  start: Gen2_Martial_R2_AfternoonTea_04_Destroy
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    round: 8
+    sabotagedBuilding1: 'laborersUnion'
+    destroyedBuildingCount: 1
+    afternoonTeaTarget: 'outpost'
+    winningFaction: 'unifiedMonarchists'
+    winningFactionCrest: 'shield'
+    losingFaction: 'separatists'
+    losingFactionCrest: 'sickle'
+  steps:
+  - accept: Click_ToContinue
+  - expect: { passage: Gen2_Martial_R2_BarracksService, shows: [Narrative_DistressedMonarchyMilitaryService] }
+  - accept: Click_ToContinue
+  - expect: { passage: Gen2_Martial_R2_EndOfRound }
+
+- name: 'Tea destroys the Barracks: there is no service to check'
+  start: Gen2_Martial_R2_AfternoonTea_04_Destroy
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    round: 8
+    afternoonTeaTarget: 'barracks'
+    winningFaction: 'unifiedMonarchists'
+    winningFactionCrest: 'shield'
+    losingFaction: 'separatists'
+    losingFactionCrest: 'sickle'
+  steps:
+  - accept: Click_ToContinue
+  - expect: { passage: Gen2_Martial_R2_EndOfRound }
+
+- name: 'Tea destroys the Outpost after the Barracks: there is no service to check'
+  start: Gen2_Martial_R2_AfternoonTea_04_Destroy
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    round: 8
+    sabotagedBuilding1: 'barracks'
+    destroyedBuildingCount: 1
+    afternoonTeaTarget: 'outpost'
+    winningFaction: 'unifiedMonarchists'
+    winningFactionCrest: 'shield'
+    losingFaction: 'separatists'
+    losingFactionCrest: 'sickle'
+  steps:
+  - accept: Click_ToContinue
+  - expect: { passage: Gen2_Martial_R2_EndOfRound }
+
 - name: 'Voluntary quartering is followed by the bribe'
   start: Gen2_Martial_R2_Quartering_01_Request
   vars:

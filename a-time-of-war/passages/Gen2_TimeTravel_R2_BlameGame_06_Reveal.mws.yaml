@@ -65,9 +65,17 @@ nodes:
     okay: 'restext://UIButton_Close'
     snapshot: true
     header:
-    - type: 'image'
-      asset: 'image://setup/S3_SeparatistToken'
-      style: 'setup-image'
+    # The flag that lies face up: buyers flip to the winning side.
+    - type: 'conditional'
+      if: 'winningFaction == "separatists"'
+      then:
+      - type: 'image'
+        asset: 'image://setup/S3_FlagSeparatists'
+        style: 'setup-image'
+      else:
+      - type: 'image'
+        asset: 'image://setup/S3_FlagUnitfiedMonarchists'
+        style: 'setup-image'
     content:
     - type: 'break'
     - type: 'conditional'
