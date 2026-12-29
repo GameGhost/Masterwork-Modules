@@ -21,6 +21,44 @@ self-contained scenario rather than another layout demo. Each layout demo links 
 showcase; the showcase's own last link continues into the real scoring flow
 (`Scoring_01_ScoreEntry.mws.yaml` etc.), which is itself part of the catalog.
 
+## Naming passages
+
+A passage's file is `<PassageId>.mws.yaml`. The general rules for IDs, chains, player letters and seed
+keys are in the naming convention linked below. This is the pattern a *My Father's Work* scenario fills
+them with:
+
+```text
+<Part>_<Path>_<Round>_<Name>
+```
+
+| Segment | Values |
+|---|---|
+| **Part** | `Gen1`, `Gen2` or `Gen3`; `Intro` for the scenario's introduction and prologue; `Ending`; `Shared` for a passage reached from more than one generation |
+| **Path** | The generation's path, such as `Hospital`. A generation with a single thread uses that thread's name (`Fever`). A passage reached from more than one path of its generation uses `Shared` |
+| **Round** | `R1` to `R3`, only for a passage reached in a single round. A generation's intro, played before its first hub, is `R1` |
+| **Name** | What the passage is. A round's hub is `Hub`. The script's suffixes (`b`, `c`, `c2`) become real names |
+
+A segment that doesn't apply is left out: a passage reached in several rounds has no round, and `Intro`
+and `Ending` passages have neither path nor round. The ID never names the scenario.
+
+| Script's name | Passage ID | Why |
+|---|---|---|
+| `Hospital2` | `Gen2_Hospital_R2_Hub` | The second round's hub on Generation 2's Hospital path |
+| `TakeSides` | `Gen1_TakeSides_R1_Hub` | The first round's hub in Generation 1 |
+
+- **A chain** is `<Chain>_<NN>_<Step>` after the segments above, and steps at the same depth share a
+  number: `…_Duel_01_Rules`, `…_Duel_02_Denounce`, `…_Duel_03_Accept`, `…_Duel_03_Decline`.
+- **A passage per player** ends in the player letter, `_A` to `_D`.
+- **A seed key** is `<PassageId>_<What>`: `Demo_Well` picks its line with `Demo_Well_Flavor`.
+- **A next-passage variable** follows its passage: `Ending_Start` reads `Ending_Start_next`.
+
+This module isn't a scenario, so its own parts are `Showcase` and `Demo`. The passages every module
+shares are the `Setup` and `Scoring` chains, `Intro_Preparations` and `Ending_Start`.
+
+`scripts/draft-passage-names.cs` drafts the part, path and round of a scenario's passages from the way
+play reaches them, and flags the ones to place by hand. The names are frozen once a module is released,
+since saves hold them.
+
 ## Naming keys and variables
 
 Restext keys and variable names follow the naming convention in Masterwork's
