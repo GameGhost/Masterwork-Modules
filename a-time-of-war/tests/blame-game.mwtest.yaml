@@ -1,0 +1,272 @@
+# Passage tests for the blame game: each player in turn stays silent or blames another, and the one with the
+# most votes is blamed.
+# The format is in docs/passage-tests.md in the code repo; run them with `ModulePacker test`.
+format: 'mwtest/0.1'
+tests:
+- name: 'Two players: one accuses, and the silent one is blamed'
+  start: Gen2_TimeTravel_R2_BlameGame_03_Interrogation_A
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+  steps:
+  - expect:
+      shows: [{ key: Storybook_HandDeviceToPlayer, with: { player: 'A' } }]
+  - follow: Choice_YesIDoWhyAsk
+  - expect:
+      vars: { blameVoteTurn: 1 }
+      offers: [{ key: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame, with: { player: 'B' } }]
+      hides: [{ key: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame, with: { player: 'A' } }]
+  - follow: { key: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame, with: { player: 'B' } }
+  - expect: { passage: Gen2_TimeTravel_R2_BlameGame_03_Interrogation_B, shows: [{ key: Storybook_HandDeviceToPlayer, with: { player: 'B' } }] }
+  - follow: Choice_YesIDoWhyAsk
+  - expect:
+      vars: { blameVoteTurn: 2 }
+      offers: [{ key: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame, with: { player: 'A' } }]
+      hides: [{ key: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame, with: { player: 'B' } }]
+  - follow: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_StaySilent
+  - expect: { passage: Gen2_TimeTravel_R2_BlameGame_06_Reveal, vars: { blamedPlayer: 'B', blameOutcome: 1 } }
+  - follow: Click_ToContinue
+  - expect:
+      passage: Gen2_TimeTravel_R2_BlameGame_07_OneBlamed
+      shows: [Gen2_TimeTravel_R2_BlameGame_07_OneBlamed_Narrative_02, Gen2_TimeTravel_R2_BlameGame_07_OneBlamed_Directive]
+
+- name: 'Two players accuse each other, so nobody is singled out'
+  start: Gen2_TimeTravel_R2_BlameGame_03_Interrogation_A
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+  steps:
+  - expect:
+      shows: [{ key: Storybook_HandDeviceToPlayer, with: { player: 'A' } }]
+  - follow: Choice_YesIDoWhyAsk
+  - expect:
+      vars: { blameVoteTurn: 1 }
+      offers: [{ key: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame, with: { player: 'B' } }]
+      hides: [{ key: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame, with: { player: 'A' } }]
+  - follow: { key: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame, with: { player: 'B' } }
+  - expect: { passage: Gen2_TimeTravel_R2_BlameGame_03_Interrogation_B, shows: [{ key: Storybook_HandDeviceToPlayer, with: { player: 'B' } }] }
+  - follow: Choice_YesIDoWhyAsk
+  - expect:
+      vars: { blameVoteTurn: 2 }
+      offers: [{ key: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame, with: { player: 'A' } }]
+      hides: [{ key: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame, with: { player: 'B' } }]
+  - follow: { key: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame, with: { player: 'A' } }
+  - expect: { passage: Gen2_TimeTravel_R2_BlameGame_06_Reveal, vars: { blamedPlayer: '', blameOutcome: 0 } }
+  - follow: Click_ToContinue
+  - expect:
+      passage: Gen2_TimeTravel_R2_BlameGame_07_NoneSingledOut
+      hides: [{ key: Gen2_TimeTravel_R2_BlameGame_07_NoneSingledOut_Directive_RemainedSilent, with: { player: 'A' } }, { key: Gen2_TimeTravel_R2_BlameGame_07_NoneSingledOut_Directive_RemainedSilent, with: { player: 'B' } }]
+
+- name: 'Two players both stay silent'
+  start: Gen2_TimeTravel_R2_BlameGame_03_Interrogation_A
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+  steps:
+  - expect:
+      shows: [{ key: Storybook_HandDeviceToPlayer, with: { player: 'A' } }]
+  - follow: Choice_YesIDoWhyAsk
+  - expect:
+      vars: { blameVoteTurn: 1 }
+      offers: [{ key: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame, with: { player: 'B' } }]
+      hides: [{ key: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame, with: { player: 'A' } }]
+  - follow: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_StaySilent
+  - expect: { passage: Gen2_TimeTravel_R2_BlameGame_03_Interrogation_B, shows: [{ key: Storybook_HandDeviceToPlayer, with: { player: 'B' } }] }
+  - follow: Choice_YesIDoWhyAsk
+  - expect:
+      vars: { blameVoteTurn: 2 }
+      offers: [{ key: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame, with: { player: 'A' } }]
+      hides: [{ key: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame, with: { player: 'B' } }]
+  - follow: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_StaySilent
+  - expect: { passage: Gen2_TimeTravel_R2_BlameGame_06_Reveal, vars: { blamedPlayer: '', blameOutcome: 2 } }
+  - follow: Click_ToContinue
+  - expect: { passage: Gen2_TimeTravel_R3_Hub }
+
+- name: 'Three players: two votes against one'
+  start: Gen2_TimeTravel_R2_BlameGame_03_Interrogation_A
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+  steps:
+  - expect:
+      shows: [{ key: Storybook_HandDeviceToPlayer, with: { player: 'A' } }]
+  - follow: Choice_YesIDoWhyAsk
+  - expect:
+      vars: { blameVoteTurn: 1 }
+      offers: [{ key: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame, with: { player: 'B' } }, { key: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame, with: { player: 'C' } }]
+      hides: [{ key: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame, with: { player: 'A' } }]
+  - follow: { key: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame, with: { player: 'C' } }
+  - expect: { passage: Gen2_TimeTravel_R2_BlameGame_03_Interrogation_B, shows: [{ key: Storybook_HandDeviceToPlayer, with: { player: 'B' } }] }
+  - follow: Choice_YesIDoWhyAsk
+  - expect:
+      vars: { blameVoteTurn: 2 }
+      offers: [{ key: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame, with: { player: 'A' } }, { key: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame, with: { player: 'C' } }]
+      hides: [{ key: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame, with: { player: 'B' } }]
+  - follow: { key: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame, with: { player: 'C' } }
+  - expect: { passage: Gen2_TimeTravel_R2_BlameGame_03_Interrogation_C, shows: [{ key: Storybook_HandDeviceToPlayer, with: { player: 'C' } }] }
+  - follow: Choice_YesIDoWhyAsk
+  - expect:
+      vars: { blameVoteTurn: 3 }
+      offers: [{ key: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame, with: { player: 'A' } }, { key: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame, with: { player: 'B' } }]
+      hides: [{ key: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame, with: { player: 'C' } }]
+  - follow: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_StaySilent
+  - expect: { passage: Gen2_TimeTravel_R2_BlameGame_06_Reveal, vars: { blamedPlayer: 'C', blameOutcome: 1 } }
+  - follow: Click_ToContinue
+  - expect:
+      passage: Gen2_TimeTravel_R2_BlameGame_07_OneBlamed
+      shows: [Gen2_TimeTravel_R2_BlameGame_07_OneBlamed_Narrative_02, Gen2_TimeTravel_R2_BlameGame_07_OneBlamed_Directive]
+
+- name: 'Three players: a tie, and only the silent player loses a resource'
+  start: Gen2_TimeTravel_R2_BlameGame_03_Interrogation_A
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+  steps:
+  - expect:
+      shows: [{ key: Storybook_HandDeviceToPlayer, with: { player: 'A' } }]
+  - follow: Choice_YesIDoWhyAsk
+  - expect:
+      vars: { blameVoteTurn: 1 }
+      offers: [{ key: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame, with: { player: 'B' } }, { key: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame, with: { player: 'C' } }]
+      hides: [{ key: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame, with: { player: 'A' } }]
+  - follow: { key: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame, with: { player: 'B' } }
+  - expect: { passage: Gen2_TimeTravel_R2_BlameGame_03_Interrogation_B, shows: [{ key: Storybook_HandDeviceToPlayer, with: { player: 'B' } }] }
+  - follow: Choice_YesIDoWhyAsk
+  - expect:
+      vars: { blameVoteTurn: 2 }
+      offers: [{ key: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame, with: { player: 'A' } }, { key: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame, with: { player: 'C' } }]
+      hides: [{ key: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame, with: { player: 'B' } }]
+  - follow: { key: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame, with: { player: 'A' } }
+  - expect: { passage: Gen2_TimeTravel_R2_BlameGame_03_Interrogation_C, shows: [{ key: Storybook_HandDeviceToPlayer, with: { player: 'C' } }] }
+  - follow: Choice_YesIDoWhyAsk
+  - expect:
+      vars: { blameVoteTurn: 3 }
+      offers: [{ key: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame, with: { player: 'A' } }, { key: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame, with: { player: 'B' } }]
+      hides: [{ key: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame, with: { player: 'C' } }]
+  - follow: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_StaySilent
+  - expect: { passage: Gen2_TimeTravel_R2_BlameGame_06_Reveal, vars: { blamedPlayer: '', blameOutcome: 0 } }
+  - follow: Click_ToContinue
+  - expect:
+      passage: Gen2_TimeTravel_R2_BlameGame_07_NoneSingledOut
+      shows: [{ key: Gen2_TimeTravel_R2_BlameGame_07_NoneSingledOut_Directive_RemainedSilent, with: { player: 'C' } }]
+      hides: [{ key: Gen2_TimeTravel_R2_BlameGame_07_NoneSingledOut_Directive_RemainedSilent, with: { player: 'A' } }, { key: Gen2_TimeTravel_R2_BlameGame_07_NoneSingledOut_Directive_RemainedSilent, with: { player: 'B' } }]
+
+- name: 'Four players: the most votes win over a single one'
+  start: Gen2_TimeTravel_R2_BlameGame_03_Interrogation_A
+  vars:
+    playerCount: 4
+    players: ['A', 'B', 'C', 'D']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
+  steps:
+  - expect:
+      shows: [{ key: Storybook_HandDeviceToPlayer, with: { player: 'A' } }]
+  - follow: Choice_YesIDoWhyAsk
+  - expect:
+      vars: { blameVoteTurn: 1 }
+      offers: [{ key: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame, with: { player: 'B' } }, { key: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame, with: { player: 'C' } }, { key: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame, with: { player: 'D' } }]
+      hides: [{ key: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame, with: { player: 'A' } }]
+  - follow: { key: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame, with: { player: 'D' } }
+  - expect: { passage: Gen2_TimeTravel_R2_BlameGame_03_Interrogation_B, shows: [{ key: Storybook_HandDeviceToPlayer, with: { player: 'B' } }] }
+  - follow: Choice_YesIDoWhyAsk
+  - expect:
+      vars: { blameVoteTurn: 2 }
+      offers: [{ key: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame, with: { player: 'A' } }, { key: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame, with: { player: 'C' } }, { key: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame, with: { player: 'D' } }]
+      hides: [{ key: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame, with: { player: 'B' } }]
+  - follow: { key: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame, with: { player: 'D' } }
+  - expect: { passage: Gen2_TimeTravel_R2_BlameGame_03_Interrogation_C, shows: [{ key: Storybook_HandDeviceToPlayer, with: { player: 'C' } }] }
+  - follow: Choice_YesIDoWhyAsk
+  - expect:
+      vars: { blameVoteTurn: 3 }
+      offers: [{ key: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame, with: { player: 'A' } }, { key: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame, with: { player: 'B' } }, { key: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame, with: { player: 'D' } }]
+      hides: [{ key: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame, with: { player: 'C' } }]
+  - follow: { key: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame, with: { player: 'B' } }
+  - expect: { passage: Gen2_TimeTravel_R2_BlameGame_03_Interrogation_D, shows: [{ key: Storybook_HandDeviceToPlayer, with: { player: 'D' } }] }
+  - follow: Choice_YesIDoWhyAsk
+  - expect:
+      vars: { blameVoteTurn: 4 }
+      offers: [{ key: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame, with: { player: 'A' } }, { key: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame, with: { player: 'B' } }, { key: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame, with: { player: 'C' } }]
+      hides: [{ key: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame, with: { player: 'D' } }]
+  - follow: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_StaySilent
+  - expect: { passage: Gen2_TimeTravel_R2_BlameGame_06_Reveal, vars: { blamedPlayer: 'D', blameOutcome: 1 } }
+  - follow: Click_ToContinue
+  - expect:
+      passage: Gen2_TimeTravel_R2_BlameGame_07_OneBlamed
+      shows: [Gen2_TimeTravel_R2_BlameGame_07_OneBlamed_Narrative_02, Gen2_TimeTravel_R2_BlameGame_07_OneBlamed_Directive]
+
+- name: 'Four players: a tie between two, with two silent'
+  start: Gen2_TimeTravel_R2_BlameGame_03_Interrogation_A
+  vars:
+    playerCount: 4
+    players: ['A', 'B', 'C', 'D']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
+  steps:
+  - expect:
+      shows: [{ key: Storybook_HandDeviceToPlayer, with: { player: 'A' } }]
+  - follow: Choice_YesIDoWhyAsk
+  - expect:
+      vars: { blameVoteTurn: 1 }
+      offers: [{ key: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame, with: { player: 'B' } }, { key: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame, with: { player: 'C' } }, { key: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame, with: { player: 'D' } }]
+      hides: [{ key: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame, with: { player: 'A' } }]
+  - follow: { key: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame, with: { player: 'B' } }
+  - expect: { passage: Gen2_TimeTravel_R2_BlameGame_03_Interrogation_B, shows: [{ key: Storybook_HandDeviceToPlayer, with: { player: 'B' } }] }
+  - follow: Choice_YesIDoWhyAsk
+  - expect:
+      vars: { blameVoteTurn: 2 }
+      offers: [{ key: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame, with: { player: 'A' } }, { key: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame, with: { player: 'C' } }, { key: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame, with: { player: 'D' } }]
+      hides: [{ key: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame, with: { player: 'B' } }]
+  - follow: { key: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame, with: { player: 'A' } }
+  - expect: { passage: Gen2_TimeTravel_R2_BlameGame_03_Interrogation_C, shows: [{ key: Storybook_HandDeviceToPlayer, with: { player: 'C' } }] }
+  - follow: Choice_YesIDoWhyAsk
+  - expect:
+      vars: { blameVoteTurn: 3 }
+      offers: [{ key: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame, with: { player: 'A' } }, { key: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame, with: { player: 'B' } }, { key: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame, with: { player: 'D' } }]
+      hides: [{ key: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame, with: { player: 'C' } }]
+  - follow: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_StaySilent
+  - expect: { passage: Gen2_TimeTravel_R2_BlameGame_03_Interrogation_D, shows: [{ key: Storybook_HandDeviceToPlayer, with: { player: 'D' } }] }
+  - follow: Choice_YesIDoWhyAsk
+  - expect:
+      vars: { blameVoteTurn: 4 }
+      offers: [{ key: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame, with: { player: 'A' } }, { key: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame, with: { player: 'B' } }, { key: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame, with: { player: 'C' } }]
+      hides: [{ key: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame, with: { player: 'D' } }]
+  - follow: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_StaySilent
+  - expect: { passage: Gen2_TimeTravel_R2_BlameGame_06_Reveal, vars: { blamedPlayer: '', blameOutcome: 0 } }
+  - follow: Click_ToContinue
+  - expect:
+      passage: Gen2_TimeTravel_R2_BlameGame_07_NoneSingledOut
+      shows: [{ key: Gen2_TimeTravel_R2_BlameGame_07_NoneSingledOut_Directive_RemainedSilent, with: { player: 'C' } }, { key: Gen2_TimeTravel_R2_BlameGame_07_NoneSingledOut_Directive_RemainedSilent, with: { player: 'D' } }]
+      hides: [{ key: Gen2_TimeTravel_R2_BlameGame_07_NoneSingledOut_Directive_RemainedSilent, with: { player: 'A' } }, { key: Gen2_TimeTravel_R2_BlameGame_07_NoneSingledOut_Directive_RemainedSilent, with: { player: 'B' } }]
+
+- name: 'One player bought a flag, and the blamed player follows'
+  start: Gen2_TimeTravel_R2_BlameGame_06_Reveal
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    flagPurchaseCount: 1
+    blameVoteCount: { A: 2, C: 1 }
+  steps:
+  - expect:
+      shows: [Gen2_TimeTravel_R2_BlameGame_06_Reveal_Directive_OneFlagBuyer]
+      hides: [Gen2_TimeTravel_R2_BlameGame_06_Reveal_Directive_SeveralFlagBuyers]
+  - accept: Click_ToContinue
+  - expect: { passage: Gen2_TimeTravel_R2_BlameGame_07_OneBlamed, vars: { blamedPlayer: 'A', blameOutcome: 1 } }
+
+- name: 'Several players bought a flag, and the blamed player follows'
+  start: Gen2_TimeTravel_R2_BlameGame_06_Reveal
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    flagPurchaseCount: 2
+    blameVoteCount: { A: 2, C: 1 }
+  steps:
+  - expect:
+      shows: [Gen2_TimeTravel_R2_BlameGame_06_Reveal_Directive_SeveralFlagBuyers]
+      hides: [Gen2_TimeTravel_R2_BlameGame_06_Reveal_Directive_OneFlagBuyer]
+  - accept: Click_ToContinue
+  - expect: { passage: Gen2_TimeTravel_R2_BlameGame_07_OneBlamed, vars: { blamedPlayer: 'A', blameOutcome: 1 } }

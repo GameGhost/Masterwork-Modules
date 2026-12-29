@@ -2,9 +2,9 @@
 ---
 format: 'mws/0.6'
 passage_id: 'Gen1_TakeSides_R1_Hub'
-# ../en-US.restext:271 | "TAKING SIDES"
+# ../en-US.restext:267 | "TAKING SIDES"
 title: 'restext://Title_TakingSidesCaps'
-# ../en-US.restext:246 | "Early Years"
+# ../en-US.restext:242 | "Early Years"
 subtitle: 'restext://Title_EarlyYears'
 tags:
 - 'HUB'
@@ -21,7 +21,7 @@ nodes:
   # The source drew the tracker space and start player inside the setup popup, so every hub visit
   # before the first Town Hall visit showed new ones. They're drawn once now, on the first visit.
   - type: 'conditional'
-    if: 'startPlayerName == ""'
+    if: 'startPlayer == ""'
     then:
     # ../.source/ATimeofWar_Eng_v8.cs:1537
     - type: 'switch'
@@ -33,34 +33,26 @@ nodes:
         - type: 'assign'
           var: 'suspicionMarkerSpace'
           expr: 'rand_between(4, 6, "Gen1_TakeSides_R1_Hub_SuspicionMarkerSpaceTwoPlayers")'
-        # ../.source/ATimeofWar_Eng_v8.cs:1567
-        - type: 'assign'
-          var: 'startPlayerName'
-          expr: '[playerNameA, playerNameB].shuffled("Gen1_TakeSides_R1_Hub_StartPlayerNameTwoPlayers")[0]'
       - match: 3
         nodes:
         # ../.source/ATimeofWar_Eng_v8.cs:1543
         - type: 'assign'
           var: 'suspicionMarkerSpace'
           expr: 'rand_between(6, 8, "Gen1_TakeSides_R1_Hub_SuspicionMarkerSpaceThreePlayers")'
-        # ../.source/ATimeofWar_Eng_v8.cs:1571
-        - type: 'assign'
-          var: 'startPlayerName'
-          expr: '[playerNameA, playerNameB, playerNameC].shuffled("Gen1_TakeSides_R1_Hub_StartPlayerNameThreePlayers")[0]'
       - match: 4
         nodes:
         # ../.source/ATimeofWar_Eng_v8.cs:1547
         - type: 'assign'
           var: 'suspicionMarkerSpace'
           expr: 'rand_between(7, 9, "Gen1_TakeSides_R1_Hub_SuspicionMarkerSpaceFourPlayers")'
-        # ../.source/ATimeofWar_Eng_v8.cs:1575
-        - type: 'assign'
-          var: 'startPlayerName'
-          expr: '[playerNameA, playerNameB, playerNameC, playerNameD].shuffled("Gen1_TakeSides_R1_Hub_StartPlayerNameFourPlayers")[0]'
+    # ../.source/ATimeofWar_Eng_v8.cs:1565
+    - type: 'assign'
+      var: 'startPlayer'
+      expr: 'players.shuffled("Gen1_TakeSides_R1_Hub_StartPlayer")[0]'
   # ../.source/ATimeofWar_Eng_v8.cs:1499
   - type: 'popup'
     layout: 'setup'
-    # ../en-US.restext:281 | "Accept"
+    # ../en-US.restext:277 | "Accept"
     okay: 'restext://UIButton_Accept'
     header:
     # ../.source/ATimeofWar_Eng_v8.cs:1503
@@ -70,39 +62,34 @@ nodes:
     content:
     # ../.source/ATimeofWar_Eng_v8.cs:1505
     - type: 'text'
-      # ../en-US.restext:312 | "Turn to the **A Time of W..."
+      # ../en-US.restext:308 | "Turn to the **A Time of W..."
       value: 'restext://Gen1_TakeSides_R1_Hub_Directive_01'
-    - type: 'let'
-      var: '_rnd_startPlayerName'
-      expr: 'startPlayerName'
     # ../.source/ATimeofWar_Eng_v8.cs:1532
     - type: 'break'
       style: 'paragraph'
     - type: 'text'
-      # ../en-US.restext:313 | "Place the Suspicion Marke..."
+      # ../en-US.restext:309 | "Place the Suspicion Marke..."
       value: 'restext://Gen1_TakeSides_R1_Hub_Directive_02'
-      lets:
-      - '_rnd_startPlayerName'
 # ../.source/ATimeofWar_Eng_v8.cs:1589
 - type: 'section'
-  # ../en-US.restext:165 | "{icon:storybooktoken} **T..."
+  # ../en-US.restext:164 | "{icon:storybooktoken} **T..."
   title: 'restext://Heading_StorybookToken_TownHallPoliticalRumblings'
   style: 'hub-card'
   content:
   # ../.source/ATimeofWar_Eng_v8.cs:1599
   - type: 'text'
-    # ../en-US.restext:111 | "When you visit the Town H..."
+    # ../en-US.restext:110 | "When you visit the Town H..."
     value: 'restext://Directive_VisitTownHallTradeKnowledgeCube'
   # ../.source/ATimeofWar_Eng_v8.cs:1607
   - type: 'break'
     style: 'paragraph'
   # ../.source/ATimeofWar_Eng_v8.cs:1609
   - type: 'text'
-    # ../en-US.restext:104 | "In addition, you will spe..."
+    # ../en-US.restext:103 | "In addition, you will spe..."
     value: 'restext://Directive_SpeakPeoplePoliticalClimate_Fragment'
   # ../.source/ATimeofWar_Eng_v8.cs:1611
   - type: 'link'
-    # ../en-US.restext:48 | "Click here whenever you v..."
+    # ../en-US.restext:47 | "Click here whenever you v..."
     label: 'restext://Click_WheneverVisitTownHall'
     target: 'Gen1_TakeSides_TownHall_01_Visit' # ./Gen1_TakeSides_TownHall_01_Visit.mws.yaml
     snapshot: true
@@ -111,13 +98,13 @@ nodes:
   style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:1617
 - type: 'section'
-  # ../en-US.restext:158 | "**Second Round - Pledge o..."
+  # ../en-US.restext:157 | "**Second Round - Pledge o..."
   title: 'restext://Heading_SecondRoundPledgeOfSupport'
   style: 'hub-card'
   content:
   # ../.source/ATimeofWar_Eng_v8.cs:1625
   - type: 'text'
-    # ../en-US.restext:314 | "The village is at a cross..."
+    # ../en-US.restext:310 | "The village is at a cross..."
     value: 'restext://Gen1_TakeSides_R1_Hub_Directive_03'
   # ../.source/ATimeofWar_Eng_v8.cs:1627
   - type: 'break'
@@ -125,10 +112,10 @@ nodes:
   # ../.source/ATimeofWar_Eng_v8.cs:1631
   - type: 'popup'
     layout: 'end_of_round'
-    # ../en-US.restext:31 | "Click here at the end of ..."
+    # ../en-US.restext:30 | "Click here at the end of ..."
     label: 'restext://Click_EndRound_NextRound'
     target: 'Gen1_TakeSides_R1_VillageMeeting_01_Announcement' # ./Gen1_TakeSides_R1_VillageMeeting_01_Announcement.mws.yaml
-    # ../en-US.restext:285 | "End of Round"
+    # ../en-US.restext:281 | "End of Round"
     okay: 'restext://UIButton_EndOfRound'
     onclose:
     - type: 'assign'
@@ -137,10 +124,10 @@ nodes:
     snapshot: true
     content:
     - type: 'text'
-      # ../en-US.restext:315 | "The Early Years of the Fi..."
+      # ../en-US.restext:311 | "The Early Years of the Fi..."
       value: 'restext://Gen1_TakeSides_R1_Hub_Directive_04'
     - type: 'break'
       style: 'paragraph'
     - type: 'text'
-      # ../en-US.restext:231 | "Then, perform all Start o..."
+      # ../en-US.restext:230 | "Then, perform all Start o..."
       value: 'restext://Round_StartMiddleYears_Rule'

@@ -1,0 +1,77 @@
+# Passage tests for the vote on the time machine's schematics.
+# The format is in docs/passage-tests.md in the code repo; run them with `ModulePacker test`.
+format: 'mwtest/0.1'
+tests:
+- name: 'Two players vote, and one releases the schematics'
+  start: Gen3_Paradox_R1_TimeMachineVote_02_Ballot_A
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+  steps:
+  - expect: { passage: Gen3_Paradox_R1_TimeMachineVote_02_Ballot_A, shows: [{ key: Storybook_HandDeviceToPlayer, with: { player: 'A' } }] }
+  - follow: Choice_ReleaseTimeMachineSchematics
+  - expect: { passage: Gen3_Paradox_R1_TimeMachineVote_02_Ballot_B, shows: [{ key: Storybook_HandDeviceToPlayer, with: { player: 'B' } }] }
+  - follow: Choice_FocusUtopianKeepHidden
+  - expect:
+      passage: Gen3_Paradox_R1_TimeMachineVote_03_Result
+      vars: { schematicsReleaseCount: 1, releasedSchematics: { A: true, B: false, C: false, D: false } }
+      shows: [{ key: Gen3_Paradox_R1_TimeMachineVote_03_Result_Directive_Gain3VP, with: { player: 'A' } }, { key: Gen3_Paradox_R1_TimeMachineVote_03_Result_Directive_DrawUtopianExperiment, with: { player: 'B' } }]
+      hides: [Gen3_Paradox_R1_TimeMachineVote_03_Result_Directive_GainCompulsion, { key: Gen3_Paradox_R1_TimeMachineVote_03_Result_Directive_DrawUtopianExperiment, with: { player: 'A' } }]
+
+- name: 'Three players vote, and two release the schematics'
+  start: Gen3_Paradox_R1_TimeMachineVote_02_Ballot_A
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+  steps:
+  - expect: { passage: Gen3_Paradox_R1_TimeMachineVote_02_Ballot_A, shows: [{ key: Storybook_HandDeviceToPlayer, with: { player: 'A' } }] }
+  - follow: Choice_ReleaseTimeMachineSchematics
+  - expect: { passage: Gen3_Paradox_R1_TimeMachineVote_02_Ballot_B, shows: [{ key: Storybook_HandDeviceToPlayer, with: { player: 'B' } }] }
+  - follow: Choice_ReleaseTimeMachineSchematics
+  - expect: { passage: Gen3_Paradox_R1_TimeMachineVote_02_Ballot_C, shows: [{ key: Storybook_HandDeviceToPlayer, with: { player: 'C' } }] }
+  - follow: Choice_FocusUtopianKeepHidden
+  - expect:
+      passage: Gen3_Paradox_R1_TimeMachineVote_03_Result
+      vars: { schematicsReleaseCount: 2, releasedSchematics: { A: true, B: true, C: false, D: false } }
+      shows: [{ key: Gen3_Paradox_R1_TimeMachineVote_03_Result_Directive_GainCompulsion, with: { player: 'A' } }, { key: Gen3_Paradox_R1_TimeMachineVote_03_Result_Directive_GainCompulsion, with: { player: 'B' } }, { key: Gen3_Paradox_R1_TimeMachineVote_03_Result_Directive_DrawUtopianExperiment, with: { player: 'C' } }]
+      hides: [Gen3_Paradox_R1_TimeMachineVote_03_Result_Directive_Gain3VP, { key: Gen3_Paradox_R1_TimeMachineVote_03_Result_Directive_DrawUtopianExperiment, with: { player: 'A' } }, { key: Gen3_Paradox_R1_TimeMachineVote_03_Result_Directive_DrawUtopianExperiment, with: { player: 'B' } }]
+
+- name: 'Four players vote, and one releases the schematics'
+  start: Gen3_Paradox_R1_TimeMachineVote_02_Ballot_A
+  vars:
+    playerCount: 4
+    players: ['A', 'B', 'C', 'D']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
+  steps:
+  - expect: { passage: Gen3_Paradox_R1_TimeMachineVote_02_Ballot_A, shows: [{ key: Storybook_HandDeviceToPlayer, with: { player: 'A' } }] }
+  - follow: Choice_FocusUtopianKeepHidden
+  - expect: { passage: Gen3_Paradox_R1_TimeMachineVote_02_Ballot_B, shows: [{ key: Storybook_HandDeviceToPlayer, with: { player: 'B' } }] }
+  - follow: Choice_FocusUtopianKeepHidden
+  - expect: { passage: Gen3_Paradox_R1_TimeMachineVote_02_Ballot_C, shows: [{ key: Storybook_HandDeviceToPlayer, with: { player: 'C' } }] }
+  - follow: Choice_FocusUtopianKeepHidden
+  - expect: { passage: Gen3_Paradox_R1_TimeMachineVote_02_Ballot_D, shows: [{ key: Storybook_HandDeviceToPlayer, with: { player: 'D' } }] }
+  - follow: Choice_ReleaseTimeMachineSchematics
+  - expect:
+      passage: Gen3_Paradox_R1_TimeMachineVote_03_Result
+      vars: { schematicsReleaseCount: 1, releasedSchematics: { A: false, B: false, C: false, D: true } }
+      shows: [{ key: Gen3_Paradox_R1_TimeMachineVote_03_Result_Directive_Gain3VP, with: { player: 'D' } }, { key: Gen3_Paradox_R1_TimeMachineVote_03_Result_Directive_DrawUtopianExperiment, with: { player: 'A' } }, { key: Gen3_Paradox_R1_TimeMachineVote_03_Result_Directive_DrawUtopianExperiment, with: { player: 'B' } }, { key: Gen3_Paradox_R1_TimeMachineVote_03_Result_Directive_DrawUtopianExperiment, with: { player: 'C' } }]
+      hides: [Gen3_Paradox_R1_TimeMachineVote_03_Result_Directive_GainCompulsion, { key: Gen3_Paradox_R1_TimeMachineVote_03_Result_Directive_DrawUtopianExperiment, with: { player: 'D' } }]
+
+- name: 'Two players vote, and nobody releases the schematics'
+  start: Gen3_Paradox_R1_TimeMachineVote_02_Ballot_A
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+  steps:
+  - expect: { passage: Gen3_Paradox_R1_TimeMachineVote_02_Ballot_A, shows: [{ key: Storybook_HandDeviceToPlayer, with: { player: 'A' } }] }
+  - follow: Choice_FocusUtopianKeepHidden
+  - expect: { passage: Gen3_Paradox_R1_TimeMachineVote_02_Ballot_B, shows: [{ key: Storybook_HandDeviceToPlayer, with: { player: 'B' } }] }
+  - follow: Choice_FocusUtopianKeepHidden
+  - expect:
+      passage: Gen3_Paradox_R1_TimeMachineVote_03_Result
+      vars: { schematicsReleaseCount: 0, releasedSchematics: { A: false, B: false, C: false, D: false } }
+      shows: [{ key: Gen3_Paradox_R1_TimeMachineVote_03_Result_Directive_DrawUtopianExperiment, with: { player: 'A' } }, { key: Gen3_Paradox_R1_TimeMachineVote_03_Result_Directive_DrawUtopianExperiment, with: { player: 'B' } }]
+      hides: [Gen3_Paradox_R1_TimeMachineVote_03_Result_Directive_Gain3VP]

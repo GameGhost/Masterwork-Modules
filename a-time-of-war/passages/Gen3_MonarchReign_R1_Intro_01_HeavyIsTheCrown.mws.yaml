@@ -2,9 +2,9 @@
 ---
 format: 'mws/0.6'
 passage_id: 'Gen3_MonarchReign_R1_Intro_01_HeavyIsTheCrown'
-# ../en-US.restext:559 | "Heavy is the Crown"
+# ../en-US.restext:555 | "Heavy is the Crown"
 title: 'restext://Gen3_MonarchReign_R1_Intro_01_HeavyIsTheCrown_Title'
-# ../en-US.restext:251 | "GENERATION III"
+# ../en-US.restext:247 | "GENERATION III"
 subtitle: 'restext://Title_GenerationIII'
 tags:
 - 'INTRO'
@@ -12,41 +12,41 @@ layout: 'introduction'
 nodes:
 - type: 'audio_track'
   asset: 'audio://vo/monarchreignintro'
-  # ../en-US.restext:559 | "Heavy is the Crown"
+  # ../en-US.restext:555 | "Heavy is the Crown"
   title: 'restext://Gen3_MonarchReign_R1_Intro_01_HeavyIsTheCrown_Title'
   autoplay: true
   bgm_behavior: 'pause'
 # ../.source/ATimeofWar_Eng_v8.cs:5528
 - type: 'text'
-  # ../en-US.restext:560 | "Influence is gained in tw..."
+  # ../en-US.restext:556 | "Influence is gained in tw..."
   value: 'restext://Gen3_MonarchReign_R1_Intro_01_HeavyIsTheCrown_Narrative_01'
 # ../.source/ATimeofWar_Eng_v8.cs:5531
 - type: 'break'
   style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:5533
 - type: 'text'
-  # ../en-US.restext:561 | "The voracious objections ..."
+  # ../en-US.restext:557 | "The voracious objections ..."
   value: 'restext://Gen3_MonarchReign_R1_Intro_01_HeavyIsTheCrown_Narrative_02'
 # ../.source/ATimeofWar_Eng_v8.cs:5534
 - type: 'break'
   style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:5536
 - type: 'text'
-  # ../en-US.restext:562 | "By this time, our family'..."
+  # ../en-US.restext:558 | "By this time, our family'..."
   value: 'restext://Gen3_MonarchReign_R1_Intro_01_HeavyIsTheCrown_Narrative_03'
 # ../.source/ATimeofWar_Eng_v8.cs:5537
 - type: 'break'
   style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:5539
 - type: 'text'
-  # ../en-US.restext:563 | "I was excited at the prop..."
+  # ../en-US.restext:559 | "I was excited at the prop..."
   value: 'restext://Gen3_MonarchReign_R1_Intro_01_HeavyIsTheCrown_Narrative_04'
 # ../.source/ATimeofWar_Eng_v8.cs:5540
 - type: 'break'
   style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:5542
 - type: 'link'
-  # ../en-US.restext:28 | "Click to continue..."
+  # ../en-US.restext:27 | "Click to continue..."
   label: 'restext://Click_ToContinue'
   target: 'Gen3_MonarchReign_R1_Intro_02_SuspiciousBarn' # ./Gen3_MonarchReign_R1_Intro_02_SuspiciousBarn.mws.yaml
   snapshot: true
@@ -70,7 +70,7 @@ nodes:
   expr: 'rand_between(5, 8, "Gen3_MonarchReign_R1_Intro_01_HeavyIsTheCrown_DecreeBonusVP")'
 # ../.source/ATimeofWar_Eng_v8.cs:5558
 - type: 'conditional'
-  # ../en-US.restext:278 | "Unified Monarchists"
+  # ../en-US.restext:274 | "Unified Monarchists"
   if: 'losingFaction == "restext://Faction_UnifiedMonarchists"'
   then:
   # ../.source/ATimeofWar_Eng_v8.cs:5560
@@ -100,38 +100,16 @@ nodes:
       var: 'statueAdvisorEventThreshold'
       expr: 'rand_between(4, 6, "Gen3_MonarchReign_R1_Intro_01_HeavyIsTheCrown_StatueAdvisorEventThresholdFourPlayers")'
 # ../.source/ATimeofWar_Eng_v8.cs:5578
-- type: 'assign'
-  var: 'benevolentDecreeCountA'
-  expr: '0'
-# ../.source/ATimeofWar_Eng_v8.cs:5579
-- type: 'assign'
-  var: 'benevolentDecreeCountB'
-  expr: '0'
-# ../.source/ATimeofWar_Eng_v8.cs:5580
-- type: 'assign'
-  var: 'benevolentDecreeCountC'
-  expr: '0'
-# ../.source/ATimeofWar_Eng_v8.cs:5581
-- type: 'assign'
-  var: 'benevolentDecreeCountD'
-  expr: '0'
-# ../.source/ATimeofWar_Eng_v8.cs:5583
-- type: 'assign'
-  var: 'ironFistDecreeCountA'
-  expr: '0'
-# ../.source/ATimeofWar_Eng_v8.cs:5584
-- type: 'assign'
-  var: 'ironFistDecreeCountB'
-  expr: '0'
-# ../.source/ATimeofWar_Eng_v8.cs:5585
-- type: 'assign'
-  var: 'ironFistDecreeCountC'
-  expr: '0'
-# ../.source/ATimeofWar_Eng_v8.cs:5586
-- type: 'assign'
-  var: 'ironFistDecreeCountD'
-  expr: '0'
-# ../.source/ATimeofWar_Eng_v8.cs:5588
+- type: 'foreach'
+  var: 'player'
+  in: 'players'
+  do:
+  - type: 'assign'
+    var: 'benevolentDecreeCount[player]'
+    expr: '0'
+  - type: 'assign'
+    var: 'ironFistDecreeCount[player]'
+    expr: '0'
 - type: 'assign'
   var: 'advisorEventCount'
   expr: '0'

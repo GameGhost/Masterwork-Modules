@@ -9,49 +9,28 @@ nodes:
   var: 'townHallEventTurnCount'
   expr: 'townHallEventTurnCount + 1'
 # ../.source/ATimeofWar_Eng_v8.cs:13041
-- type: 'switch'
-  on: 'townHallEventTurnCount'
-  cases:
-  - match: 1
-    nodes:
-    # ../.source/ATimeofWar_Eng_v8.cs:13043
-    - type: 'let'
-      var: '_rnd_townHallEventPlayerName'
-      expr: 'playerNameA'
-  - match: 2
-    nodes:
-    # ../.source/ATimeofWar_Eng_v8.cs:13047
-    - type: 'let'
-      var: '_rnd_townHallEventPlayerName'
-      expr: 'playerNameB'
-  - match: 3
-    nodes:
-    # ../.source/ATimeofWar_Eng_v8.cs:13051
-    - type: 'let'
-      var: '_rnd_townHallEventPlayerName'
-      expr: 'playerNameC'
-  - match: 4
-    nodes:
-    # ../.source/ATimeofWar_Eng_v8.cs:13055
-    - type: 'let'
-      var: '_rnd_townHallEventPlayerName'
-      expr: 'playerNameD'
-  default:
+- type: 'conditional'
+  if: 'townHallEventTurnCount <= players.count()'
+  then:
+  - type: 'let'
+    var: 'townHallPlayer'
+    expr: 'players[townHallEventTurnCount - 1]'
+  else:
   # ../.source/ATimeofWar_Eng_v8.cs:13063
   - type: 'goto'
     target: 'Gen1_TakeSides_R1_VillageMeeting_03_InvestmentAnnounced' # ./Gen1_TakeSides_R1_VillageMeeting_03_InvestmentAnnounced.mws.yaml
 # ../.source/ATimeofWar_Eng_v8.cs:13039
 - type: 'text'
-  # ../en-US.restext:911 | "**Carefully hand this Sto..."
+  # ../en-US.restext:901 | "**Carefully hand this Sto..."
   value: 'restext://Gen1_TakeSides_R1_VillageMeeting_02_Conversation_Directive'
   lets:
-  - '_rnd_townHallEventPlayerName'
+  - 'townHallPlayer'
 # ../.source/ATimeofWar_Eng_v8.cs:13066
 - type: 'break'
   style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:13068
 - type: 'text'
-  # ../en-US.restext:912 | "I decided to converse with:"
+  # ../en-US.restext:902 | "I decided to converse with:"
   value: 'restext://Gen1_TakeSides_R1_VillageMeeting_02_Conversation_Prompt'
 # ../.source/ATimeofWar_Eng_v8.cs:13071
 - type: 'assign'
@@ -104,7 +83,7 @@ nodes:
     nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:13089
     - type: 'link'
-      # ../en-US.restext:198 | "A guard dressed in milita..."
+      # ../en-US.restext:197 | "A guard dressed in milita..."
       label: 'restext://Narrative_GuardMilitaryRegalia'
       target: 'Gen1_TakeSides_TownHall_02_Guard' # ./Gen1_TakeSides_TownHall_02_Guard.mws.yaml
       snapshot: true
@@ -112,7 +91,7 @@ nodes:
     nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:13093
     - type: 'link'
-      # ../en-US.restext:192 | "A distinguished gentleman..."
+      # ../en-US.restext:191 | "A distinguished gentleman..."
       label: 'restext://Narrative_DistinguishedGentlemanStage'
       target: 'Gen1_TakeSides_TownHall_02_Gentleman' # ./Gen1_TakeSides_TownHall_02_Gentleman.mws.yaml
       snapshot: true
@@ -120,7 +99,7 @@ nodes:
     nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:13097
     - type: 'link'
-      # ../en-US.restext:205 | "A somber elderly woman si..."
+      # ../en-US.restext:204 | "A somber elderly woman si..."
       label: 'restext://Narrative_SomberElderlyWoman'
       target: 'Gen1_TakeSides_TownHall_02_ElderlyWoman' # ./Gen1_TakeSides_TownHall_02_ElderlyWoman.mws.yaml
       snapshot: true
@@ -128,7 +107,7 @@ nodes:
     nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:13101
     - type: 'link'
-      # ../en-US.restext:206 | "A spirited group of conce..."
+      # ../en-US.restext:205 | "A spirited group of conce..."
       label: 'restext://Narrative_SpiritedGroupCitizens'
       target: 'Gen1_TakeSides_TownHall_02_Protesters' # ./Gen1_TakeSides_TownHall_02_Protesters.mws.yaml
       snapshot: true
@@ -136,14 +115,14 @@ nodes:
     nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:13106
     - type: 'link'
-      # ../en-US.restext:190 | "A conservatively dressed ..."
+      # ../en-US.restext:189 | "A conservatively dressed ..."
       label: 'restext://Narrative_ConservativelyDressedWoman'
       target: 'Gen1_TakeSides_TownHall_02_MayorsAssistant' # ./Gen1_TakeSides_TownHall_02_MayorsAssistant.mws.yaml
       snapshot: true
   default:
   # ../.source/ATimeofWar_Eng_v8.cs:13110
   - type: 'link'
-    # ../en-US.restext:199 | "A hunched figure with a b..."
+    # ../en-US.restext:198 | "A hunched figure with a b..."
     label: 'restext://Narrative_HunchedFigureBrokenTooth'
     target: 'Gen1_TakeSides_TownHall_02_HunchedFigure' # ./Gen1_TakeSides_TownHall_02_HunchedFigure.mws.yaml
     snapshot: true
@@ -158,7 +137,7 @@ nodes:
     nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:13117
     - type: 'link'
-      # ../en-US.restext:198 | "A guard dressed in milita..."
+      # ../en-US.restext:197 | "A guard dressed in milita..."
       label: 'restext://Narrative_GuardMilitaryRegalia'
       target: 'Gen1_TakeSides_TownHall_02_Guard' # ./Gen1_TakeSides_TownHall_02_Guard.mws.yaml
       snapshot: true
@@ -166,7 +145,7 @@ nodes:
     nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:13121
     - type: 'link'
-      # ../en-US.restext:192 | "A distinguished gentleman..."
+      # ../en-US.restext:191 | "A distinguished gentleman..."
       label: 'restext://Narrative_DistinguishedGentlemanStage'
       target: 'Gen1_TakeSides_TownHall_02_Gentleman' # ./Gen1_TakeSides_TownHall_02_Gentleman.mws.yaml
       snapshot: true
@@ -174,7 +153,7 @@ nodes:
     nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:13125
     - type: 'link'
-      # ../en-US.restext:205 | "A somber elderly woman si..."
+      # ../en-US.restext:204 | "A somber elderly woman si..."
       label: 'restext://Narrative_SomberElderlyWoman'
       target: 'Gen1_TakeSides_TownHall_02_ElderlyWoman' # ./Gen1_TakeSides_TownHall_02_ElderlyWoman.mws.yaml
       snapshot: true
@@ -182,7 +161,7 @@ nodes:
     nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:13129
     - type: 'link'
-      # ../en-US.restext:206 | "A spirited group of conce..."
+      # ../en-US.restext:205 | "A spirited group of conce..."
       label: 'restext://Narrative_SpiritedGroupCitizens'
       target: 'Gen1_TakeSides_TownHall_02_Protesters' # ./Gen1_TakeSides_TownHall_02_Protesters.mws.yaml
       snapshot: true
@@ -190,14 +169,14 @@ nodes:
     nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:13133
     - type: 'link'
-      # ../en-US.restext:199 | "A hunched figure with a b..."
+      # ../en-US.restext:198 | "A hunched figure with a b..."
       label: 'restext://Narrative_HunchedFigureBrokenTooth'
       target: 'Gen1_TakeSides_TownHall_02_HunchedFigure' # ./Gen1_TakeSides_TownHall_02_HunchedFigure.mws.yaml
       snapshot: true
   default:
   # ../.source/ATimeofWar_Eng_v8.cs:13139
   - type: 'link'
-    # ../en-US.restext:190 | "A conservatively dressed ..."
+    # ../en-US.restext:189 | "A conservatively dressed ..."
     label: 'restext://Narrative_ConservativelyDressedWoman'
     target: 'Gen1_TakeSides_TownHall_02_MayorsAssistant' # ./Gen1_TakeSides_TownHall_02_MayorsAssistant.mws.yaml
     snapshot: true

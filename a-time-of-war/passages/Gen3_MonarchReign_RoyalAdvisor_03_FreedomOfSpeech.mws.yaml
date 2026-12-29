@@ -8,42 +8,42 @@ layout: 'narration'
 nodes:
 # ../.source/ATimeofWar_Eng_v8.cs:27776
 - type: 'text'
-  # ../en-US.restext:241 | "**Carefully hand the Stor..."
+  # ../en-US.restext:237 | "**Carefully hand the Stor..."
   value: 'restext://Storybook_HandToReigntemp_ReadAloud'
 # ../.source/ATimeofWar_Eng_v8.cs:27780
 - type: 'break'
   style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:27784
 - type: 'text'
-  # ../en-US.restext:1976 | "**Freedom of Speech**"
+  # ../en-US.restext:1947 | "**Freedom of Speech**"
   value: 'restext://Gen3_MonarchReign_RoyalAdvisor_03_FreedomOfSpeech_Heading'
 # ../.source/ATimeofWar_Eng_v8.cs:27786
 - type: 'break'
   style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:27788
 - type: 'text'
-  # ../en-US.restext:1977 | "Civil war and the bloodsh..."
+  # ../en-US.restext:1948 | "Civil war and the bloodsh..."
   value: 'restext://Gen3_MonarchReign_RoyalAdvisor_03_FreedomOfSpeech_Narrative_01'
 # ../.source/ATimeofWar_Eng_v8.cs:27789
 - type: 'break'
   style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:27791
 - type: 'text'
-  # ../en-US.restext:1978 | "The advisor was tasked wi..."
+  # ../en-US.restext:1949 | "The advisor was tasked wi..."
   value: 'restext://Gen3_MonarchReign_RoyalAdvisor_03_FreedomOfSpeech_Narrative_02'
 # ../.source/ATimeofWar_Eng_v8.cs:27792
 - type: 'break'
   style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:27796
 - type: 'text'
-  # ../en-US.restext:131 | "**The choice was clear to..."
+  # ../en-US.restext:130 | "**The choice was clear to..."
   value: 'restext://Heading_ChoiceWasClear_IChose'
 # ../.source/ATimeofWar_Eng_v8.cs:27798
 - type: 'break'
   style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:27801
 - type: 'link'
-  # ../en-US.restext:1979 | "Allow Demonstrations. "
+  # ../en-US.restext:1950 | "Allow Demonstrations. "
   label: 'restext://Gen3_MonarchReign_RoyalAdvisor_03_FreedomOfSpeech_Choice_Benevolent'
   target: 'Gen3_MonarchReign_RoyalAdvisor_04_FreedomOfSpeechResult' # ./Gen3_MonarchReign_RoyalAdvisor_04_FreedomOfSpeechResult.mws.yaml
   snapshot: true
@@ -53,47 +53,19 @@ nodes:
     var: 'advisorChoice'
     expr: '1'
   # ../.source/ATimeofWar_Eng_v8.cs:27817
-  - type: 'conditional'
-    if: 'reigningPlayerName == playerNameA'
-    then:
-    # ../.source/ATimeofWar_Eng_v8.cs:27819
-    - type: 'assign'
-      var: 'benevolentDecreeCountA'
-      expr: 'benevolentDecreeCountA + 1'
-  # ../.source/ATimeofWar_Eng_v8.cs:27821
-  - type: 'conditional'
-    if: 'reigningPlayerName == playerNameB'
-    then:
-    # ../.source/ATimeofWar_Eng_v8.cs:27823
-    - type: 'assign'
-      var: 'benevolentDecreeCountB'
-      expr: 'benevolentDecreeCountB + 1'
-  # ../.source/ATimeofWar_Eng_v8.cs:27825
-  - type: 'conditional'
-    if: 'reigningPlayerName == playerNameC'
-    then:
-    # ../.source/ATimeofWar_Eng_v8.cs:27827
-    - type: 'assign'
-      var: 'benevolentDecreeCountC'
-      expr: 'benevolentDecreeCountC + 1'
-  # ../.source/ATimeofWar_Eng_v8.cs:27829
-  - type: 'conditional'
-    if: 'reigningPlayerName == playerNameD'
-    then:
-    # ../.source/ATimeofWar_Eng_v8.cs:27831
-    - type: 'assign'
-      var: 'benevolentDecreeCountD'
-      expr: 'benevolentDecreeCountD + 1'
+  - type: 'assign'
+    var: 'benevolentDecreeCount[reigningPlayer]'
+    expr: 'benevolentDecreeCount[reigningPlayer] + 1'
 # ../.source/ATimeofWar_Eng_v8.cs:27802
 - type: 'text'
-  # ../en-US.restext:1980 | "_This will result in: {cr..."
+  # ../en-US.restext:1951 | "_This will result in: {cr..."
   value: 'restext://Gen3_MonarchReign_RoyalAdvisor_03_FreedomOfSpeech_Directive_BenevolentResult'
 # ../.source/ATimeofWar_Eng_v8.cs:27804
 - type: 'break'
   style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:27807
 - type: 'link'
-  # ../en-US.restext:1981 | "Crack Down."
+  # ../en-US.restext:1952 | "Crack Down."
   label: 'restext://Gen3_MonarchReign_RoyalAdvisor_03_FreedomOfSpeech_Choice_IronFist'
   target: 'Gen3_MonarchReign_RoyalAdvisor_04_FreedomOfSpeechResult' # ./Gen3_MonarchReign_RoyalAdvisor_04_FreedomOfSpeechResult.mws.yaml
   snapshot: true
@@ -103,38 +75,10 @@ nodes:
     var: 'advisorChoice'
     expr: '2'
   # ../.source/ATimeofWar_Eng_v8.cs:27844
-  - type: 'conditional'
-    if: 'reigningPlayerName == playerNameA'
-    then:
-    # ../.source/ATimeofWar_Eng_v8.cs:27846
-    - type: 'assign'
-      var: 'ironFistDecreeCountA'
-      expr: 'ironFistDecreeCountA + 1'
-  # ../.source/ATimeofWar_Eng_v8.cs:27848
-  - type: 'conditional'
-    if: 'reigningPlayerName == playerNameB'
-    then:
-    # ../.source/ATimeofWar_Eng_v8.cs:27850
-    - type: 'assign'
-      var: 'ironFistDecreeCountB'
-      expr: 'ironFistDecreeCountB + 1'
-  # ../.source/ATimeofWar_Eng_v8.cs:27852
-  - type: 'conditional'
-    if: 'reigningPlayerName == playerNameC'
-    then:
-    # ../.source/ATimeofWar_Eng_v8.cs:27854
-    - type: 'assign'
-      var: 'ironFistDecreeCountC'
-      expr: 'ironFistDecreeCountC + 1'
-  # ../.source/ATimeofWar_Eng_v8.cs:27856
-  - type: 'conditional'
-    if: 'reigningPlayerName == playerNameD'
-    then:
-    # ../.source/ATimeofWar_Eng_v8.cs:27858
-    - type: 'assign'
-      var: 'ironFistDecreeCountD'
-      expr: 'ironFistDecreeCountD + 1'
+  - type: 'assign'
+    var: 'ironFistDecreeCount[reigningPlayer]'
+    expr: 'ironFistDecreeCount[reigningPlayer] + 1'
 # ../.source/ATimeofWar_Eng_v8.cs:27808
 - type: 'text'
-  # ../en-US.restext:1982 | "_This will result in: {cr..."
+  # ../en-US.restext:1953 | "_This will result in: {cr..."
   value: 'restext://Gen3_MonarchReign_RoyalAdvisor_03_FreedomOfSpeech_Directive_IronFistResult'

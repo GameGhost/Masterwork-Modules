@@ -1,40 +1,32 @@
 # Masterwork-authored onboarding passage (not extractor output) — see CLAUDE.md in the repo root.
 # Near-duplicate of the original ATOW-Preparations passage (.source/), minus the assigns that pulled
 # the player names, player count and town name from app-injected `global:` values — the preceding
-# Setup_0x passages already set all of those directly through play. The playerCountText derivation
-# (switch on playerCount) is kept since it's a real derived value, not a global-sourced one.
+# Setup_0x passages already set all of those directly through play.
 # Continues to the original, unmodified Intro_01_Foreword — the existing module content takes over from
 # there.
 ---
 format: 'mws/0.6'
 passage_id: 'Intro_Preparations'
-# ../en-US.restext:1799 | "Preparations"
+# ../en-US.restext:1770 | "Preparations"
 title: 'restext://Preparations_Title'
 layout: 'narration'
 nodes:
-- type: 'switch'
-  on: 'playerCount'
-  cases:
-  - match: 2
-    nodes:
-    - type: 'assign'
-      var: 'playerCountText'
-      # ../en-US.restext:217 | "two"
-      expr: '"restext://Number_Two_Lower"'
-  - match: 3
-    nodes:
-    - type: 'assign'
-      var: 'playerCountText'
-      # ../en-US.restext:216 | "three"
-      expr: '"restext://Number_Three_Lower"'
-  - match: 4
-    nodes:
-    - type: 'assign'
-      var: 'playerCountText'
-      # ../en-US.restext:215 | "four"
-      expr: '"restext://Number_Four_Lower"'
+- type: 'let'
+  var: 'playerCountText'
+  # ../en-US.restext:216 | Number_Two_Lower | "two"
+  # ../en-US.restext:215 | Number_Three_Lower | "three"
+  # ../en-US.restext:214 | Number_Four_Lower | "four"
+  expr: 'playerCount == 2 ? "restext://Number_Two_Lower" : playerCount == 3 ? "restext://Number_Three_Lower" : "restext://Number_Four_Lower"'
+# titledName is what the royal advisor calls each player: their name, until one of them takes a title.
+- type: 'foreach'
+  var: 'player'
+  in: 'players'
+  do:
+  - type: 'assign'
+    var: 'titledName[player]'
+    expr: 'playerName[player]'
 - type: 'text'
-  # ../en-US.restext:1800 | "Complete the standard set..."
+  # ../en-US.restext:1771 | "Complete the standard set..."
   value: 'restext://Preparations_Directive_StandardSetup'
 - type: 'break'
   style: 'paragraph'
@@ -44,12 +36,12 @@ nodes:
   align: 'center'
 - type: 'break'
 - type: 'text'
-  # ../en-US.restext:1801 | "Then, retrieve the **A Ti..."
+  # ../en-US.restext:1772 | "Then, retrieve the **A Ti..."
   value: 'restext://Preparations_Directive_ScenarioBox'
 - type: 'break'
   style: 'paragraph'
 - type: 'link'
-  # ../en-US.restext:27 | "Click here to continue..."
+  # ../en-US.restext:26 | "Click here to continue..."
   label: 'restext://Click_HereToContinue'
   target: 'Intro_01_Foreword' # ./Intro_01_Foreword.mws.yaml
   snapshot: true
