@@ -599,10 +599,10 @@ body {
 /* Bracket-wrapped inline links (§1.6) — brown on any parchment surface. Covers both plain `link`
    nodes (.mws-link) and click-triggered popups (.mws-popup-trigger — a separate class, not
    .mws-link, per RenderedPopupView.razor) so a popup trigger reads identically to a regular link.
-   Real examples of the latter inside narration exist already: Showcase_Popup_RevealCountdown.
+   Real examples of the latter inside narration exist already: Showcase_Countdown.
    mws.yaml's "Start the Reveal" popup renders as a .mws-popup-trigger button inline in narration
    content (the setup/end_of_round/end_of_generation/prompt/choice popup demos moved onto
-   Example_Entry itself, a hub_early passage, so they exercise the blue hub bracket rule below
+   Showcase_Entry itself, a hub_early passage, so they exercise the blue hub bracket rule below
    instead — see that block's own comment).
    Brackets are ::before/::after pseudo-elements (bracket-brown-{left,right}.png, own aspect ratio
    53:92 ≈ 0.42:1 preserved via background-size: 100% 100% on a box already cut to that ratio) —
@@ -1962,7 +1962,7 @@ body {
 /* ── countdown_instructions / countdown_action popups (replace the bespoke voting/bidding
    component) ─ Module-09/10A/10B: ONE continuous-looking parchment note stays on screen the whole
    time — instructions never disappear or change. Built as a genuinely NESTED popup (see
-   Showcase_Popup_RevealCountdown.mws.yaml's own comment for why this needs no engine change):
+   Showcase_Countdown.mws.yaml's own comment for why this needs no engine change):
    countdown_instructions is the OUTER note; countdown_action is nested directly in its content and
    supplies the dark countdown pill + invisible full-screen Okay button. */
 
@@ -2071,7 +2071,7 @@ body {
 }
 
 /* Four real, restext-backed text nodes (style-countdown-3/-2/-1/-reveal — see
-   Showcase_Popup_RevealCountdown.mws.yaml), not a single CSS `content`-cycling pseudo-element (the
+   Showcase_Countdown.mws.yaml), not a single CSS `content`-cycling pseudo-element (the
    earlier cut, reverted): REVEAL needs to be localizable, and a value baked directly into
    style.css never can be — same reason a real Cradle extraction would restext this uniformly
    regardless of content (see en-US.restext's own Countdown_* comment). All four stack in the exact
@@ -2291,7 +2291,7 @@ body {
     z-index: 1001;
 }
 
-/* ── score_panel (ScoreEntry / TieBreaker1 / TieBreaker2) ──────────────────
+/* ── score_panel (Scoring_01_ScoreEntry / Scoring_02_TieBreaker1 / Scoring_03_TieBreaker2) ──────────────────
  * Real assets throughout, replacing the earlier flat-gradient placeholder pass: leather_purple.png
  * background (layout chrome, style-layer-bg — see the .mws-image.style-layer-bg/::after rules
  * above, now shared with this layout), the same main.png outer frame as every other bordered
@@ -2898,7 +2898,7 @@ body {
  * the viewport corner like score_panel's own help trigger above, not the content flow, so it stays
  * reachable regardless of scroll position (Module-13B's own "scrolled to bottom" screenshot shows
  * it in the exact same spot as 13A's "scrolled to top" one). Works for either a `link` or a
- * (auto-display or label-triggered) `popup` — VarEndingsPassage uses it on the popup that shows
+ * (auto-display or label-triggered) `popup` — Ending_Start uses it on the popup that shows
  * the game_complete unlock. right/bottom in px — see score_panel's own help-trigger comment for
  * why every fixed-position edge offset in this file matches the outer border's own px units
  * instead of rem. */

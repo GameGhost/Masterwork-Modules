@@ -1,0 +1,67 @@
+# Rename batch 24: the template's passages and the ones every scenario shares with it
+# (Masterwork-Modules#127). Applied to all four modules at once with `ModulePacker rename`
+# (docs/renames.md in the code repo). The pattern is in the template's README, "Naming passages".
+passages:
+  # Synced from the template. The setup IDs already follow the convention: only their files change,
+  # losing a leading "_".
+  Setup_01_PlayerCountSelect: Setup_01_PlayerCountSelect
+  Setup_02_PlayerNameIntro: Setup_02_PlayerNameIntro
+  Setup_03_PlayerNameA: Setup_03_PlayerNameA
+  Setup_04_PlayerNameB: Setup_04_PlayerNameB
+  Setup_05_PlayerNameC: Setup_05_PlayerNameC
+  Setup_06_PlayerNameD: Setup_06_PlayerNameD
+  Setup_07_TownNameEntry: Setup_07_TownNameEntry
+  ScoreEntry: Scoring_01_ScoreEntry
+  TieBreaker1: Scoring_02_TieBreaker1
+  TieBreaker2: Scoring_03_TieBreaker2
+  Ranking: Scoring_04_Ranking
+
+  # Each module's own, linked to by the template's passages.
+  00_Preparations: Intro_Preparations     # Intro, not Setup_08: it isn't synced, and sync owns Setup_ keys
+  VarEndingsPassage: Ending_Start         # where the ending begins, after the ranking
+
+  # The template's own. Each takes the name its keys already start with.
+  Example_Entry: Showcase_Entry
+  Showcase_Hub_Early: Showcase_HubEarly
+  Showcase_Hub_Middle: Showcase_HubMiddle
+  Showcase_Hub_Late: Showcase_HubLate
+  Showcase_Narration_Short: Showcase_NarrationShort
+  Showcase_Narration_Long: Showcase_NarrationLong
+  Showcase_Popup_Reveal: Showcase_Reveal
+  Showcase_Popup_RevealCountdown: Showcase_Countdown
+
+variables:
+  VarEndingsPassage_next: Ending_Start_next
+
+# The showcase passages' keys, now that each starts with its passage's ID and so needs a role word.
+keys:
+  Showcase_Entry_Intro: Showcase_Entry_Narrative_Intro
+  Showcase_Entry_Continue: Showcase_Entry_Click_Continue
+  Showcase_HubEarly_HospitalBody: Showcase_HubEarly_Narrative_Hospital
+  Showcase_HubEarly_LibraryBody: Showcase_HubEarly_Narrative_Library
+  Showcase_HubMiddle_AngryMobBody: Showcase_HubMiddle_Narrative_AngryMob
+  Showcase_HubMiddle_BuildHospitalBody: Showcase_HubMiddle_Narrative_BuildHospital
+  Showcase_HubMiddle_SecondRoundEventBody: Showcase_HubMiddle_Narrative_SecondRoundEvent
+  Showcase_HubLate_AngryMobBody: Showcase_HubLate_Narrative_AngryMob
+  Showcase_HubLate_BuildHospitalBody: Showcase_HubLate_Narrative_BuildHospital
+  Showcase_HubLate_LibraryBody: Showcase_HubLate_Narrative_Library
+  Showcase_HubLate_MayorsOfficeBody: Showcase_HubLate_Narrative_MayorsOffice
+  Showcase_HubLate_ReliefBody: Showcase_HubLate_Narrative_Relief
+  Showcase_NarrationShort_Body_Fog: Showcase_NarrationShort_Narrative_Fog
+  Showcase_NarrationShort_Body_Unremarkable: Showcase_NarrationShort_Narrative_Unremarkable
+  Showcase_Reveal_Label: Showcase_Reveal_Click_Reveal
+  Showcase_Reveal_Recall: Showcase_Reveal_Narrative_Recall
+  Showcase_Reveal_Accustomed: Showcase_Reveal_Narrative_Accustomed
+  Showcase_Reveal_Evening: Showcase_Reveal_Narrative_Evening
+  Showcase_Reveal_Representative: Showcase_Reveal_Narrative_Representative
+  Showcase_Reveal_Choose: Showcase_Reveal_Directive_Choose
+  Showcase_Reveal_Or: Showcase_Reveal_Directive_Or
+  Showcase_Reveal_Accept: Showcase_Reveal_Choice_Accept
+  Showcase_Reveal_AcceptNote: Showcase_Reveal_Directive_Accept
+  Showcase_Reveal_Refuse: Showcase_Reveal_Choice_Refuse
+  Showcase_Reveal_RefuseNote: Showcase_Reveal_Directive_Refuse
+  Showcase_Countdown_Intro: Showcase_Countdown_Narrative_Intro
+  Showcase_Countdown_Label: Showcase_Countdown_Click_Start
+  Showcase_Countdown_Body_Start: Showcase_Countdown_Directive_Start
+  Showcase_Countdown_Body_Reveal: Showcase_Countdown_Directive_Reveal
+  Showcase_Countdown_StartBidding: Showcase_Countdown_Button_StartBidding

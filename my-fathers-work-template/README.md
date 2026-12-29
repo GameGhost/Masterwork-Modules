@@ -25,8 +25,8 @@ showcase; the showcase's own last link continues into the real scoring flow
 
 Restext keys and variable names follow the naming convention in Masterwork's
 [`docs/naming-convention.md`](https://github.com/GameGhost/Masterwork/blob/main/docs/naming-convention.md).
-Packing checks them: this module's project file, `my-fathers-work-template.mwproj`, sets the five
-naming checks to `error`, so a key or variable that breaks the convention stops the pack. The word
+Packing checks them: this module's project file, `my-fathers-work-template.mwproj`, sets the naming
+checks to `error`, so a name that breaks the convention stops the pack. The word
 choices the convention leaves open, such as `playerCount` or `townName`, are in this repo's
 `renames/vocabulary.md`.
 
@@ -34,20 +34,20 @@ choices the convention leaves open, such as `playerCount` or `townName`, are in 
 
 | Layout | Demo passage(s) | Reference |
 |---|---|---|
-| `narration` | `Showcase_Narration_Short`, `Showcase_Narration_Long` | Parchment scroll, title bar, round-tracker footer. The long variant is the scroll-behavior test |
+| `narration` | `Showcase_NarrationShort`, `Showcase_NarrationLong` | Parchment scroll, title bar, round-tracker footer. The long variant is the scroll-behavior test |
 | `introduction` | `Showcase_Introduction` | Same shape as `narration`, distinct border accent |
 | `event` | `Showcase_Event` | Full-bleed dramatic passage, no card frame |
-| `hub_early` / `hub_middle` / `hub_late` | `Showcase_Hub_Early` (2 cards), `Showcase_Hub_Middle` (3 cards), `Showcase_Hub_Late` (5 cards — scroll test) | Vertical stack of bordered `section` cards; border color is the only difference between the three (green/amber/red) |
-| `player_setup` | The real `_Setup_0N_*.mws.yaml` passages | Not separately demoed — already exercised by normal play. One shared, template-only layout for player-count/name/town-entry chrome (00_Preparations, the "get ready to play" bridge passage, uses `narration` instead — confirmed against the real reference screenshot, not a separate layout). Named `player_setup`, not `setup` — that name is reserved for the real popup below |
-| `note` / `note_clear` (popup) | `_Setup_0N_*` passages' own popups | Torn-paper note — the one popup layout that was already fully styled before this module existed |
+| `hub_early` / `hub_middle` / `hub_late` | `Showcase_HubEarly` (2 cards), `Showcase_HubMiddle` (3 cards), `Showcase_HubLate` (5 cards — scroll test) | Vertical stack of bordered `section` cards; border color is the only difference between the three (green/amber/red) |
+| `player_setup` | The real `Setup_0N_*.mws.yaml` passages | Not separately demoed — already exercised by normal play. One shared, template-only layout for player-count/name/town-entry chrome (Intro_Preparations, the "get ready to play" bridge passage, uses `narration` instead — confirmed against the real reference screenshot, not a separate layout). Named `player_setup`, not `setup` — that name is reserved for the real popup below |
+| `note` / `note_clear` (popup) | `Setup_0N_*` passages' own popups | Torn-paper note — the one popup layout that was already fully styled before this module existed |
 | `setup` (popup) | Layout Showcase hub's own "Setup" pair | The real, widely-used-across-modules instructional icon popup — brought across from `cost-of-disease`, not template-specific, so this layout_id has to stay exactly `setup` (reference: Module-04). Modernized this round to the current border-image/fixed-footer/font-size-reset approach every other popup here uses |
 | `end_of_round` / `end_of_generation` (popups) | Layout Showcase hub's own pairs | Parchment note with a clock-icon title, single Confirm — the two layouts share identical sizing (reference: Module-08/12) |
 | `prompt` (popup) | Layout Showcase hub's own pair | Bracket-cornered card + a fixed-size numeric input (reference: Module-11) |
 | `choice` (popup) | Layout Showcase hub's own trigger | Downgraded from a bespoke radio-select dialog to a generic bordered popup (reference: General-Standalone-Select-Dialog) — its real job is exercising the checkbox input style scoring needs |
-| `countdown_instructions` / `countdown_action` (popups, nested) | `Showcase_Popup_RevealCountdown` | Replaces the reference app's bespoke bidding/voting component — see below. Kept as its own demo passage since the nesting needs room a hub-inlined trigger doesn't have |
+| `countdown_instructions` / `countdown_action` (popups, nested) | `Showcase_Countdown` | Replaces the reference app's bespoke bidding/voting component — see below. Kept as its own demo passage since the nesting needs room a hub-inlined trigger doesn't have |
 | `score_panel` | `Scoring_01_ScoreEntry`, `Scoring_02_TieBreaker1`, `Scoring_03_TieBreaker2` | Purple leather background, parchment score card, section-wrapped highlighted rows |
 | `ranking` | `Scoring_04_Ranking` | Leather background, `panel_ranking.png` table with baked-in row dividers |
-| `game_complete` (popup) | `02_Ending`'s own popup | Pinned collage image + text + real close-button okay |
+| `game_complete` (popup) | `Ending_Start`'s own popup | Pinned collage image + text + real close-button okay |
 
 `voting`/`bidding` are intentionally absent — the engine renders those two names through a bespoke
 `VotingPopupContent` component (see `RenderedPopupView.razor`), so no `layouts/` chrome or module
@@ -60,11 +60,11 @@ The reference app's `ViewBiddingSystem` (Module-09/10A/10B) is ONE continuous-lo
 note the whole time — the instructions text never disappears or changes; only a small dark
 countdown pill appears over the button once clicked. An earlier pass tried to fake this with two
 separate popups chained via a self-navigating passage (matching the pattern
-`_Setup_03_PlayerNameA.mws.yaml` uses for a different reason) — it worked, but looked like two
+`Setup_03_PlayerNameA.mws.yaml` uses for a different reason) — it worked, but looked like two
 distinct popups swapping, not one continuous note, because the two stages had different content
 and the close/reopen was a real (if fast) unmount/remount.
 
-`Showcase_Popup_RevealCountdown.mws.yaml` now does this with a real **nested popup** instead: a
+`Showcase_Countdown.mws.yaml` now does this with a real **nested popup** instead: a
 `type: popup` node sitting directly inside another popup's own `content:` list. This isn't
 special-cased anywhere — it falls out of the engine already treating node lists uniformly:
 - `PassageYamlParser.BuildNode` is a single recursive dispatcher; nothing stops a `content:` list
@@ -96,7 +96,7 @@ segment since text can't meaningfully cross-fade) flips it to `pointer-events: a
 keep in sync with JavaScript or an engine timer — both animations share one fixed duration.
 
 Verified via a scratch xUnit harness driving `GameSession` directly (find the outer popup on
-`Showcase_Popup_RevealCountdown`, find the inner nested inside its own `Actions`, accept it,
+`Showcase_Countdown`, find the inner nested inside its own `Actions`, accept it,
 confirm it navigates) — passes. Visual confirmation against the real reference screenshots still
 needs a real browser pass (`dotnet run --project src/Masterwork.App.Web`) — the CSS above is a
 first cut, not yet screenshot-verified.
@@ -120,7 +120,7 @@ the layout catalog exercises *visual* chrome, this exercises MWS *logic and expr
 - Both popup shapes on `Demo_SurveyResult`: a generic no-layout popup, and the real 2-part vote
   pattern (an outer `countdown_instructions` popup — pure instructional container, no okay/cancel
   of its own — holding an inner `countdown_action` popup directly in its own content). This is the
-  same nested-popup mechanism `Showcase_Popup_RevealCountdown` demonstrates for bidding; see
+  same nested-popup mechanism `Showcase_Countdown` demonstrates for bidding; see
   "Replacing voting/bidding" above — `voting`/`bidding` themselves are retired, no longer
   engine-special-cased, so this is the *only* correct way to build a reveal-countdown interaction
   now.
@@ -128,7 +128,7 @@ the layout catalog exercises *visual* chrome, this exercises MWS *logic and expr
 - An intentionally-unresolved `{icon:...}` reference on `Demo_Hub` (shown as the engine's own
   fallback icon).
 - A real terminal passage (`Demo_Ending`, reached only once `demoWellVisitCount >= 3`) mirroring
-  `02_Ending.mws.yaml`'s own real-ending pattern exactly: `narration` with title *and* subtitle, a
+  `Ending_Start.mws.yaml`'s own real-ending pattern exactly: `narration` with title *and* subtitle, a
   `game_complete` popup carrying the assign-driven ending name, and an Okay resolving to the
   `app::gameover` sentinel target — this genuinely ends the playthrough (deletes the autosave,
   returns to the main menu), the same as any real scenario's true ending.
@@ -152,7 +152,7 @@ two existing breakpoints (`min-width: 48rem` / mobile) — no new ones were adde
 ## Keeping the scenarios in step
 
 Every scenario holds a copy of the 11 setup and scoring passages (`Setup_01_PlayerCountSelect` to
-`Setup_07_TownNameEntry`, `ScoreEntry`, `TieBreaker1`, `TieBreaker2` and `Ranking`), tagged `template`
+`Setup_07_TownNameEntry`, and `Scoring_01_ScoreEntry` to `Scoring_04_Ranking`), tagged `template`
 here and there, with their strings and variables. Edit and translate them only here, then sync:
 
 ```powershell
@@ -163,7 +163,7 @@ here and there, with their strings and variables. Edit and translate them only h
 Commit the template's edit and the synced copies together. The scenarios make no local changes to
 these passages: if one needs something different, the template gains a variable, or a link to a
 passage the scenario owns. Two passages they link to are each scenario's own, so their IDs must
-match in every module: `00_Preparations` (after setup) and `VarEndingsPassage` (after the ranking).
+match in every module: `Intro_Preparations` (after setup) and `Ending_Start` (after the ranking).
 
 Styles, fonts, shared icons and images, and the `layouts/` live in `mwf-common-assets/`, a real
 `.mwassets` asset pack every module depends on through its manifest's `dependencies:`, so none of

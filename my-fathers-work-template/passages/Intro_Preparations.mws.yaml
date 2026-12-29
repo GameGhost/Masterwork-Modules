@@ -1,0 +1,56 @@
+# Masterwork-authored onboarding passage (not extractor output) — see Modules/cost-of-disease/README.md.
+# Near-duplicate of passages/00222-Preparations-TCOD.mws.yaml, minus the assigns that pulled
+# playerNameA-D/playerCount/townName from app-injected `global:` values — the preceding Setup_0x passages
+# already set all of those directly through play. The playerCountText derivation (switch on playerCount) is
+# kept since it's a real derived value, not a global-sourced one. Continues to the original,
+# unmodified Preface-TCOD — the existing module content takes over from there.
+#
+# layout: 'narration', not 'setup_scenario' — confirmed against the real reference screenshot:
+# visually identical to any
+# other narration passage (same border/parchment/progress-bar chrome, "I-1" shown in the footer),
+# just with a slightly larger title. `setup_scenario` is a real, distinct layout id elsewhere (see
+# cost-of-disease/layouts/setup_scenario.mws.yaml) but was never the right one for this specific
+# passage — VIEW-REQUIREMENTS.md's own narration entry already said as much. _ProgressRound is
+# hardcoded to 0 (roundNum = min(0 + 1, 9) = 1, matching the reference screenshot's own footer)
+# rather than derived from demoRound like the Showcase_* narration demos — this passage is
+# reached before Showcase_Entry ever initializes that variable, upstream of the round selector
+# entirely.
+#
+# Also doubles as the one live example of `image` node `size`/`align` (format spec §6) — the
+# reference screenshot shows the scenario box art centered and modestly sized mid-paragraph;
+# RenderedImageView.razor previously dropped both fields when rendering (fixed in the code repo
+# this session, see docs/mws-format-latest.md's own field descriptions — the extractor and format
+# reader already handled them correctly, only the final render step didn't).
+---
+format: 'mws/0.6'
+passage_id: 'Intro_Preparations'
+# ../en-US.restext:87 | "Preparations"
+title: 'restext://Preparations_Title'
+layout: 'narration'
+nodes:
+- type: 'assign'
+  var: '_ProgressRound'
+  expr: '0'
+- type: 'text'
+  # ../en-US.restext:88 | "Complete the standard set..."
+  value: 'restext://Preparations_Body_StandardSetup'
+- type: 'break'
+  style: 'paragraph'
+- type: 'image'
+  asset: 'image://_demo/scenariobox3d_disease'
+  size: '200'
+  align: 'center'
+  # ../en-US.restext:89 | "The Cost of Disease scena..."
+  title: 'restext://Preparations_BoxImage'
+- type: 'break'
+  style: 'paragraph'
+- type: 'text'
+  # ../en-US.restext:90 | "Then retrieve the scenari..."
+  value: 'restext://Preparations_Body_ScenarioBox'
+- type: 'break'
+  style: 'paragraph'
+- type: 'link'
+  # ../en-US.restext:91 | "Click here to continue..."
+  label: 'restext://Preparations_Continue'
+  target: 'Showcase_Entry'
+  snapshot: true
