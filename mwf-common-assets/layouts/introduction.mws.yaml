@@ -10,8 +10,8 @@ header:
 # while playing round 9, reaching 9 only once round 9's hub has been left). min(..., 9) clamps
 # post-game narration (rendered once _ProgressRound reaches 9) to a full bar instead of an
 # out-of-range 10th case the switch below has no match for. A module whose own progress tracking
-# uses a different variable name overrides this file with its own patched copy instead (see
-# scripts/apply-template.ps1 -ProgressVariable) -- none of the three official scenarios need to.
+# uses a different variable name needs its own copy of this file in its layouts/ instead -- none of
+# the three official scenarios do.
 - type: 'let'
   var: 'roundNum'
   expr: 'min(_ProgressRound + 1, 9)'
