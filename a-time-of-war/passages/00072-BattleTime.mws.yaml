@@ -2,18 +2,13 @@
 ---
 format: 'mws/0.6'
 passage_id: 'BattleTime'
-# ../en-US.restext:801 | "Glory and Recognition"
+# ../en-US.restext:734 | "Glory and Recognition"
 title: 'restext://BattleTime_Title'
 layout: 'narration'
 nodes:
 # ../.source/ATimeofWar_Eng_v8.cs:9769
 - type: 'conditional'
   conditions:
-  - if: 'playerCount > 4'
-    then:
-    - type: 'let'
-      var: '_rnd_battlePlayerName'
-      expr: '[playerNameA, playerNameB, playerNameC, playerNameD, playerNameE].shuffled("BattleTime_0")[0]'
   - if: 'playerCount > 3'
     then:
     - type: 'let'
@@ -31,9 +26,9 @@ nodes:
 # ../.source/ATimeofWar_Eng_v8.cs:9772
 - type: 'let'
   var: '_rnd_battleBoast'
-  # ../en-US.restext:802 | BattleTime_BattleBoast_1 | "I alone deserved recognit..."
-  # ../en-US.restext:803 | BattleTime_BattleBoast_2 | "The fate of the world res..."
-  # ../en-US.restext:804 | BattleTime_BattleBoast_3 | "Fame meant little to me i..."
+  # ../en-US.restext:735 | BattleTime_BattleBoast_1 | "I alone deserved recognit..."
+  # ../en-US.restext:736 | BattleTime_BattleBoast_2 | "The fate of the world res..."
+  # ../en-US.restext:737 | BattleTime_BattleBoast_3 | "Fame meant little to me i..."
   expr: '["restext://BattleTime_BattleBoast_1", "restext://BattleTime_BattleBoast_2", "restext://BattleTime_BattleBoast_3"].shuffled("BattleTime_4")[0]'
 # ../.source/ATimeofWar_Eng_v8.cs:9772
 - type: 'text'
@@ -45,41 +40,41 @@ nodes:
   style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:9777
 - type: 'text'
-  # ../en-US.restext:179 | "**To Battle**"
+  # ../en-US.restext:177 | "**To Battle**"
   value: 'restext://Heading_ToBattle'
 # ../.source/ATimeofWar_Eng_v8.cs:9779
 - type: 'break'
 # ../.source/ATimeofWar_Eng_v8.cs:9780
 - type: 'text'
-  # ../en-US.restext:805 | "All players take all thei..."
+  # ../en-US.restext:738 | "All players take all thei..."
   value: 'restext://BattleTime_Directive_01'
 # ../.source/ATimeofWar_Eng_v8.cs:9784
 - type: 'break'
   style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:9786
 - type: 'text'
-  # ../en-US.restext:806 | "The player(s) who reveale..."
+  # ../en-US.restext:739 | "The player(s) who reveale..."
   value: 'restext://BattleTime_Directive_02'
 # ../.source/ATimeofWar_Eng_v8.cs:9796
 - type: 'break'
   style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:9798
 - type: 'text'
-  # ../en-US.restext:99 | "This process is then repe..."
+  # ../en-US.restext:98 | "This process is then repe..."
   value: 'restext://Directive_RepeatOccultCubeNextSquare'
 # ../.source/ATimeofWar_Eng_v8.cs:9800
 - type: 'break'
   style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:9804
 - type: 'text'
-  # ../en-US.restext:103 | "_You must reveal at least..."
+  # ../en-US.restext:102 | "_You must reveal at least..."
   value: 'restext://Directive_RevealAtLeast1TokenForPoints'
 # ../.source/ATimeofWar_Eng_v8.cs:9807
 - type: 'break'
   style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:9809
 - type: 'link'
-  # ../en-US.restext:807 | "Click to begin the battle..."
+  # ../en-US.restext:740 | "Click to begin the battle..."
   label: 'restext://BattleTime_Click'
   target: 'BattleCompleteReturn' # ./00236-BattleCompleteReturn.mws.yaml
   snapshot: true

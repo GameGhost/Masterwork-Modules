@@ -6,21 +6,21 @@ layout: 'narration'
 nodes:
 # ../.source/ATimeofWar_Eng_v8.cs:19424
 - type: 'text'
-  # ../en-US.restext:1614 | "**This and the subsequent..."
+  # ../en-US.restext:1306 | "**This and the subsequent..."
   value: 'restext://DuelResolution1_Directive'
 # ../.source/ATimeofWar_Eng_v8.cs:19426
 - type: 'break'
   style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:19430
 - type: 'text'
-  # ../en-US.restext:1615 | "**The Bloody Business**"
+  # ../en-US.restext:1307 | "**The Bloody Business**"
   value: 'restext://DuelResolution1_Heading'
 # ../.source/ATimeofWar_Eng_v8.cs:19432
 - type: 'break'
   style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:19434
 - type: 'text'
-  # ../en-US.restext:1616 | "As quick as the sun rose ..."
+  # ../en-US.restext:1308 | "As quick as the sun rose ..."
   value: 'restext://DuelResolution1_Narrative_DuelMorning'
 # ../.source/ATimeofWar_Eng_v8.cs:19438
 - type: 'break'
@@ -32,19 +32,19 @@ nodes:
   then:
   # ../.source/ATimeofWar_Eng_v8.cs:19442
   - type: 'text'
-    # ../en-US.restext:1618 | "I opened the hatch on my ..."
+    # ../en-US.restext:1310 | "I opened the hatch on my ..."
     value: 'restext://DuelResolution1_Narrative_Science'
   else:
   # ../.source/ATimeofWar_Eng_v8.cs:19448
   - type: 'text'
-    # ../en-US.restext:1617 | "I once again checked the ..."
+    # ../en-US.restext:1309 | "I once again checked the ..."
     value: 'restext://DuelResolution1_Narrative_Pistols'
 # ../.source/ATimeofWar_Eng_v8.cs:19450
 - type: 'break'
   style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:19452
 - type: 'link'
-  # ../en-US.restext:1619 | "Click to begin the duel..."
+  # ../en-US.restext:1311 | "Click to begin the duel..."
   label: 'restext://DuelResolution1_Click'
   target: 'DuelResolution1a' # ./00183-DuelResolution1a.mws.yaml
   snapshot: true
@@ -56,10 +56,10 @@ nodes:
   # ../.source/ATimeofWar_Eng_v8.cs:19456
   - type: 'assign'
     var: 'duelScience'
-    # ../en-US.restext:118 | Focus_Engineering | "Engineering"
-    # ../en-US.restext:117 | Focus_Chemistry | "Chemistry"
-    # ../en-US.restext:116 | Focus_Biology | "Biology"
-    # ../en-US.restext:1620 | Focus_Occult | "Occult"
+    # ../en-US.restext:117 | Focus_Engineering | "Engineering"
+    # ../en-US.restext:116 | Focus_Chemistry | "Chemistry"
+    # ../en-US.restext:115 | Focus_Biology | "Biology"
+    # ../en-US.restext:1312 | Focus_Occult | "Occult"
     expr: '["restext://Focus_Engineering", "restext://Focus_Chemistry", "restext://Focus_Biology", "restext://Focus_Occult"].shuffled("DuelResolution1_0")[0]'
   else:
   # ../.source/ATimeofWar_Eng_v8.cs:19460
@@ -70,10 +70,6 @@ nodes:
   - type: 'conditional'
     if: 'duelShot < 3'
     then:
-    # ../.source/ATimeofWar_Eng_v8.cs:19463
-    - type: 'assign'
-      var: 'duelWinnerName'
-      expr: 'sabotagedPlayerName'
     # ../.source/ATimeofWar_Eng_v8.cs:19464
     - type: 'assign'
       var: 'duelLoserName'
@@ -82,10 +78,6 @@ nodes:
   - type: 'conditional'
     if: 'duelShot > 2'
     then:
-    # ../.source/ATimeofWar_Eng_v8.cs:19468
-    - type: 'assign'
-      var: 'duelWinnerName'
-      expr: 'saboteurName'
     # ../.source/ATimeofWar_Eng_v8.cs:19469
     - type: 'assign'
       var: 'duelLoserName'
