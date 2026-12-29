@@ -5,6 +5,11 @@ The original authors' notes on the symposium, Yellow Fever and immortality, in t
 
 ## The symposium, Yellow Fever and immortality
 
+Passages: [`Gen2_Hospital_ThirtyFiveVP`](../passages/Gen2_Hospital_ThirtyFiveVP.mws.yaml),
+[`Gen2_Hospital_YellowFeverCure_02_PublishOrPatent`](../passages/Gen2_Hospital_YellowFeverCure_02_PublishOrPatent.mws.yaml),
+[`Gen2_Hospital_R1_Intro_03_SymposiumFieldSelect`](../passages/Gen2_Hospital_R1_Intro_03_SymposiumFieldSelect.mws.yaml),
+[`Gen2_Hospital_R2_Symposium_03_Result`](../passages/Gen2_Hospital_R2_Symposium_03_Result.mws.yaml)
+
 - Choose 35VP negative - last place player
 - Introduce Yellow Fever Innoculation - must be tested on someone
 - Charity/Mayor? choose 3 Sciences for symposium.
@@ -21,6 +26,8 @@ Maybe move up the Panacea and Yellow Fever cures.
 
 ### Symposium speeches
 
+Passages: [`Gen2_Hospital_R2_Symposium_02_Lectures`](../passages/Gen2_Hospital_R2_Symposium_02_Lectures.mws.yaml)
+
 Could potentially write a short excerpt from each Symposium speech. This could also be based on how effective
 the players were.
 
@@ -32,6 +39,9 @@ the players were.
 > and bacterial cultures. By the end, [unfinished]
 
 ### Immortality
+
+Passages: [`Gen2_Hospital_Infinity_01_PlayerSelect`](../passages/Gen2_Hospital_Infinity_01_PlayerSelect.mws.yaml),
+[`Gen2_Hospital_R1_OvercomingDeath`](../passages/Gen2_Hospital_R1_OvercomingDeath.mws.yaml)
 
 Also, now that this side deals with finding the secret to immortality. Eternal life.
 

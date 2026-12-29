@@ -4,6 +4,11 @@ The original authors' notes on Generation III when the University wasn't built, 
 
 ## Barventures
 
+Passages: [`Gen3_NoUniversity_Barventure_Visit`](../passages/Gen3_NoUniversity_Barventure_Visit.mws.yaml),
+[`Gen3_NoUniversity_R1_Intro_05_NewMasterwork`](../passages/Gen3_NoUniversity_R1_Intro_05_NewMasterwork.mws.yaml),
+[`Gen3_NoUniversity_R2_ElectricityVote_01_Proposal`](../passages/Gen3_NoUniversity_R2_ElectricityVote_01_Proposal.mws.yaml),
+[`Gen3_NoUniversity_CurseOfKnowledge`](../passages/Gen3_NoUniversity_CurseOfKnowledge.mws.yaml)
+
 - MASTERWORK REMOVED
 - Immortality reward
 - (Panacea return)

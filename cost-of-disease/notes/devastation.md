@@ -5,6 +5,9 @@ in [brackets] were added where the script had code or broke off.
 
 ## The secret war
 
+Passages: [`Gen2_Devastation_R1_ReturnToCivility`](../passages/Gen2_Devastation_R1_ReturnToCivility.mws.yaml),
+[`Gen2_Devastation_HereditaryDiseaseTreated`](../passages/Gen2_Devastation_HereditaryDiseaseTreated.mws.yaml)
+
 The Fight over the TRUE followers of St. Hubertus. -Wolves or Hunters-
 
 At start of Generation, one faction is randomly assigned EVIL and one is assigned GOOD.
@@ -12,6 +15,11 @@ At start of Generation, one faction is randomly assigned EVIL and one is assigne
 Hereditary Diseases assigned to players due to the town not building a Hospital.
 
 ### Letters
+
+Passages: [`Gen2_Devastation_R1_Intro_03_LetterCards`](../passages/Gen2_Devastation_R1_Intro_03_LetterCards.mws.yaml),
+[`Gen2_Devastation_R1_SecretMeeting_01_Invitation`](../passages/Gen2_Devastation_R1_SecretMeeting_01_Invitation.mws.yaml),
+[`Gen2_Devastation_R1_SecretMeeting_05_Failed`](../passages/Gen2_Devastation_R1_SecretMeeting_05_Failed.mws.yaml),
+[`Gen2_Devastation_StableHand_01_SignIn`](../passages/Gen2_Devastation_StableHand_01_SignIn.mws.yaml)
 
 - Player receives an assigned letter numbered 1-6.
 - Each letter has a password and a meeting place on the reverse side.
@@ -35,6 +43,10 @@ Go back and be more SPECIFIC on the gains for each group. Can even make them var
 
 ### Buildings
 
+Passages: [`Gen2_Devastation_Investigation_01_SignIn`](../passages/Gen2_Devastation_Investigation_01_SignIn.mws.yaml),
+[`Gen2_Devastation_Investigation_02_Discovery_A`](../passages/Gen2_Devastation_Investigation_02_Discovery_A.mws.yaml),
+[`Gen2_Devastation_R3_GenerationEnd_01_InvestigationResults`](../passages/Gen2_Devastation_R3_GenerationEnd_01_InvestigationResults.mws.yaml)
+
 - The game assigns three Buildings to be built randomly.
 - One of those buildings is either the Bank or Library GUARANTEED.
 - The game keeps track of whether players, once a place has been investigated, decide to conceal or reveal
@@ -47,6 +59,8 @@ Warehouse, Pet Store.]
 
 ### Event GOOD/BAD
 
+Passages: [`Gen2_Devastation_R2_AlternativeCure`](../passages/Gen2_Devastation_R2_AlternativeCure.mws.yaml)
+
 - GOOD - [left blank]
 - BAD - Cure for a price.
 - already cured? Gain any knowledge.
@@ -54,6 +68,8 @@ Warehouse, Pet Store.]
 Mind control
 
 ### End
+
+Passages: [`Gen2_Devastation_R3_GenerationEnd_02_MostInvestigations`](../passages/Gen2_Devastation_R3_GenerationEnd_02_MostInvestigations.mws.yaml)
 
 The player that investigates the most times receives a bonus/negative.
 
