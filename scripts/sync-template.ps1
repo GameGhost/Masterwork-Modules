@@ -19,7 +19,7 @@
       template-scoring.yaml. Another declaration of one of their variables is removed, so each
       variable is declared once.
 
-    00_Preparations (after setup) and VarEndingsPassage (after the ranking) belong to each scenario.
+    Intro_Preparations (after setup) and Ending_Start (after the ranking) belong to each scenario.
     Template passages link to them, so their IDs must be the same in every module.
 
     A sync also fails on what it can't settle: a shared key with a different value, a locale the

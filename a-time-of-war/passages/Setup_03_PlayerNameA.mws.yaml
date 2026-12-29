@@ -1,0 +1,65 @@
+# Masterwork-authored onboarding passage (not extractor output) — see CLAUDE.md in the repo root.
+# Self-navigating link (target is this same passage_id — precedented by the extracted EnvPasscode
+# passage) re-renders once playerNameA is set, switching from the input branch to the greeting branch.
+# The input's "required" behavior is implicit: the link stays disabled until playerNameA has a value.
+---
+format: 'mws/0.6'
+passage_id: 'Setup_03_PlayerNameA'
+tags:
+- 'template'
+- 'setup'
+layout: 'player_setup'
+# Setup-passage background music — see Setup_01_PlayerCountSelect's own comment.
+audio:
+  music: 'audio://bgm/setup_theme'
+nodes:
+- type: 'conditional'
+  if: 'playerNameA == ""'
+  then:
+  - type: 'text'
+    # ../en-US.restext:2116 | "Carefully pass the storyb..."
+    value: '{icon:alert} **restext://Setup_PassBook_A**'
+    style: 'setup-alert'
+  - type: 'break'
+    style: 'paragraph'
+  - type: 'text'
+    # ../en-US.restext:2112 | "Player A - Please enter y..."
+    value: 'restext://Setup_NameEntry_Label_A'
+    style: 'setup-input-label'
+  - type: 'input'
+    var: 'playerNameA'
+    style: 'setup-input'
+  - type: 'link'
+    # ../en-US.restext:2085 | "Continue"
+    label: 'restext://Common_Continue'
+    style: 'btn-brown'
+    target: 'Setup_03_PlayerNameA'
+    snapshot: false
+  # Torn-parchment note popup (screenshot: Setup-04) — auto-displays once playerNameA is set, replacing
+  # this passage's own re-render of the input branch above.
+  else:
+  - type: 'popup'
+    layout: 'note_clear'
+    content:
+    - type: 'let'
+      var: 'nameGreeting'
+      # ../en-US.restext:2108 | Setup_Greeting_Welcome | "Welcome to My Father's Work,"
+      # ../en-US.restext:2109 | Setup_Greeting_GreetingsAndWelcome | "Greetings and welcome to ..."
+      # ../en-US.restext:2110 | Setup_Greeting_Delighted | "We are delighted to recei..."
+      # ../en-US.restext:2111 | Setup_Greeting_DearSibling | "Welcome, dear sibling,"
+      expr: '["restext://Setup_Greeting_Welcome", "restext://Setup_Greeting_GreetingsAndWelcome", "restext://Setup_Greeting_Delighted", "restext://Setup_Greeting_DearSibling"].shuffled("Setup_03_PlayerNameA_Greeting")[0]'
+    - type: 'text'
+      value: '{nameGreeting}'
+    - type: 'break'
+    - type: 'text'
+      value: '{playerNameA}'
+      style: 'text-xl'
+    - type: 'break'
+      style: 'paragraph'
+    - type: 'text'
+      # ../en-US.restext:2132 | "Our warmest regards."
+      value: 'restext://Setup_WarmRegards'
+    # ../en-US.restext:2085 | "Continue"
+    okay: 'restext://Common_Continue'
+    target: 'Setup_04_PlayerNameB'
+    snapshot: false

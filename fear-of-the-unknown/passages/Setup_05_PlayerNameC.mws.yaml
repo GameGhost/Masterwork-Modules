@@ -1,0 +1,62 @@
+# Masterwork-authored onboarding passage (not extractor output) — see CLAUDE.md in the repo root.
+# Same self-navigating input pattern as Setup_03_PlayerNameA. After the greeting, a game with four
+# players goes on to the last name.
+---
+format: 'mws/0.6'
+passage_id: 'Setup_05_PlayerNameC'
+tags:
+- 'template'
+- 'setup'
+layout: 'player_setup'
+# Setup-passage background music — see Setup_01_PlayerCountSelect's own comment.
+audio:
+  music: 'audio://bgm/setup_theme'
+nodes:
+- type: 'conditional'
+  if: 'playerNameC == ""'
+  then:
+  - type: 'text'
+    # ../en-US.restext:2522 | "Carefully pass the storyb..."
+    value: '{icon:alert} **restext://Setup_PassBook_C**'
+    style: 'setup-alert'
+  - type: 'break'
+    style: 'paragraph'
+  - type: 'text'
+    # ../en-US.restext:2518 | "Player C - Please enter y..."
+    value: 'restext://Setup_NameEntry_Label_C'
+    style: 'setup-input-label'
+  - type: 'input'
+    var: 'playerNameC'
+    style: 'setup-input'
+  - type: 'link'
+    # ../en-US.restext:2489 | "Continue"
+    label: 'restext://Common_Continue'
+    style: 'btn-brown'
+    target: 'Setup_05_PlayerNameC'
+    snapshot: false
+  else:
+  - type: 'popup'
+    layout: 'note_clear'
+    content:
+    - type: 'let'
+      var: 'nameGreeting'
+      # ../en-US.restext:2512 | Setup_Greeting_Welcome | "Welcome to My Father's Work,"
+      # ../en-US.restext:2513 | Setup_Greeting_GreetingsAndWelcome | "Greetings and welcome to ..."
+      # ../en-US.restext:2514 | Setup_Greeting_Delighted | "We are delighted to recei..."
+      # ../en-US.restext:2515 | Setup_Greeting_DearSibling | "Welcome, dear sibling,"
+      expr: '["restext://Setup_Greeting_Welcome", "restext://Setup_Greeting_GreetingsAndWelcome", "restext://Setup_Greeting_Delighted", "restext://Setup_Greeting_DearSibling"].shuffled("Setup_05_PlayerNameC_Greeting")[0]'
+    - type: 'text'
+      value: '{nameGreeting}'
+    - type: 'break'
+    - type: 'text'
+      value: '{playerNameC}'
+      style: 'text-xl'
+    - type: 'break'
+      style: 'paragraph'
+    - type: 'text'
+      # ../en-US.restext:2536 | "Our warmest regards."
+      value: 'restext://Setup_WarmRegards'
+    # ../en-US.restext:2489 | "Continue"
+    okay: 'restext://Common_Continue'
+    target: '${playerCount > 3 ? "Setup_06_PlayerNameD" : "Setup_07_TownNameEntry"}'
+    snapshot: false

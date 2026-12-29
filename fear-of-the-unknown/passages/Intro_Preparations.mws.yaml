@@ -1,0 +1,55 @@
+# Masterwork-authored onboarding passage (not extractor output) — see CLAUDE.md in the repo root.
+# Near-duplicate of the original ScenarioBox-FOTU passage (.source/), minus the assigns that pulled
+# the player names, player count and town name from app-injected `global:` values — the preceding
+# Setup_0x passages already set all of those directly through play. The playerCountText derivation
+# (switch on playerCount) is kept since it's a real derived value, not a global-sourced one.
+# Continues to the original, unmodified Prologue-FOTU — the existing module content takes over from
+# there.
+---
+format: 'mws/0.6'
+passage_id: 'Intro_Preparations'
+# ../en-US.restext:335 | "Preparations"
+title: 'restext://Title_Preparations'
+layout: 'narration'
+nodes:
+- type: 'switch'
+  on: 'playerCount'
+  cases:
+  - match: 2
+    nodes:
+    - type: 'assign'
+      var: 'playerCountText'
+      # ../en-US.restext:264 | "two"
+      expr: '"restext://Number_Two_Lower"'
+  - match: 3
+    nodes:
+    - type: 'assign'
+      var: 'playerCountText'
+      # ../en-US.restext:263 | "three"
+      expr: '"restext://Number_Three_Lower"'
+  - match: 4
+    nodes:
+    - type: 'assign'
+      var: 'playerCountText'
+      # ../en-US.restext:262 | "four"
+      expr: '"restext://Number_Four_Lower"'
+- type: 'text'
+  # ../en-US.restext:1375 | "Complete the standard set..."
+  value: 'restext://Preparations_Directive_StandardSetup'
+- type: 'break'
+  style: 'paragraph'
+- type: 'image'
+  asset: 'image://scenarioboxflat_fear'
+  size: '200'
+  align: 'center'
+- type: 'break'
+- type: 'text'
+  # ../en-US.restext:1376 | "Then, retrieve the **Fear..."
+  value: 'restext://Preparations_Directive_ScenarioBox'
+- type: 'break'
+  style: 'paragraph'
+- type: 'link'
+  # ../en-US.restext:28 | "Click here to continue..."
+  label: 'restext://Click_HereToContinue'
+  target: 'Prologue-FOTU' # ./00182-Prologue-FOTU.mws.yaml
+  snapshot: true
