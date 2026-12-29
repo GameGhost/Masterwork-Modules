@@ -455,7 +455,7 @@ row names the batch that made it.
 |---|---|---|---|
 | A count ends in `Count`. | `playerCount`, `demoWellVisitCount`, `estateUpgradeCountA` | | 01 |
 | A value that is another value written out in words ends in `Text`. | `playerCountText` ("three") | | 01 |
-| A player's name is `playerName` and the letter. | `playerNameA` to `playerNameE` | `name` alone could be the town's or a character's. | 01 |
+| A player's name is `playerName` and the letter, until a module identifies players by letter (#131). | `playerNameA` to `playerNameE` | `name` alone could be the town's or a character's. | 01 |
 | A value every player has is one map by player letter, with a singular name, and its key goes in brackets. A role a player holds is a player letter, without `Name`. | `playerName["A"]` (was `playerNameA`), `score`, `masterworkCompleted`, `winner` (was `winnerName`) | Read as "the score of player A". The players are identified by letter (#115). | #131 |
 | The players who can still win, or who share the win, are `leaders`. | `leaders` (was `winnerA` to `winnerD`) | One of them is only the `winner` when the tie-breaks leave nobody else. | #131 |
 | The town's name is `townName`. | `townName` | | 01 |
@@ -481,7 +481,7 @@ row names the batch that made it.
 | A scenario's title, as a string, is `Scenario_` and the title. | `Scenario_TheCostOfDisease` | | 02 |
 | Where copies of a passage in different modules give one key different roles, it takes the role that keeps one run valid in every copy. | `Scoring_Directive_04`: a rule in Cost of Disease, the Masterwork's name heading the rule in the other two | A key is renamed the same way in every module. | 02 |
 | Keys of the deprecated Cradle onboarding and title passages keep their names: `Start2`, `TITLE_SCREEN`, `StoryBook`, `PlayerNameIntro`, `NameEntryA` to `NameEntryE`, `NameEntryTownConfirm`. A scenario's batch skips its other passages of that flow too. | `Start2_003`, `TITLE_SCREEN_002` | The template's setup passages replaced them and nothing live reaches them. The module logic review (Masterwork-Modules#35) removes them, and a key there can mean different strings in different scenarios, which one rename can't name. | 02 |
-| A variable that holds a player's name ends in `Name`. | `blamedPlayerName` (was `blame`), `saboteurName`, `statuePlayerName` | Extends batch 01's `playerName` and `winnerName`: `blame` or `heat` alone doesn't say the value is a name. | 03 |
+| A variable that holds a player's name ends in `Name`. One that holds a player letter doesn't (#131). | `blamedPlayerName` (was `blame`), `saboteurName`, `statuePlayerName`; since batch 29 `blamedPlayer`, `saboteur`, `statuePlayer` | Extends batch 01's `playerName` and `winnerName`: `blame` or `heat` alone doesn't say the value is a name. | 03 |
 | A flag that lets a hub skip its setup popup when play returns to it is the hub and `SetupShown`. A family of hubs takes the year's digit last. | `timeTravelEarlySetupShown` (was `pg13`), `generationThreeSetupShown` (was `gen3pg`), `worldConquestSetupShown1` (was `pea1`) | | 03 |
 | A flag that guards a passage's one-time start effects is what starts and `Started`, not the passage ID. | `martialLawStarted` (was `Martial1`), `monarchReignStarted` | | 03 |
 | A number an outcome is compared against ends in `Threshold`, or `Limit` when it caps a count. | `resistanceVictoryThreshold`, `paradoxTokenThreshold`, `timeShiftLimit`, `weaponTokenLimit` | | 03 |
@@ -650,3 +650,5 @@ row names the batch that made it.
 | A piece of text included in other passages is named for what it is, without a chain. | `Shared_DateText`, `Shared_JournalHeading`, `Shared_LetterHeading` | | 27 |
 | Passages every path of a generation plays between a path's own intro and its first hub are a chain of their own on `Shared`, so a path's `Intro` numbers skip them. | `Gen2_Shared_R1_Obsession_01_Relapse`, between `Gen2_Foreign_R1_Intro_02` and `_03` | | 27 |
 | A set of numbered questions keeps the script's numbers. | `Gen3_Liberal_AsylumVisit_AsylumQuestion1` | A question is drawn, so its number is no step. | 27 |
+| Of a set of strings that differ only in a player's name, the `_A` key loses its letter and serves every player, with the name read from `playerName[player]`. | `Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame` (was `_Blame_A` to `_D`) | The loop over `players` supplies the letter (#115). | 29 |
+| Where a role can be nobody, the let that holds the name or its stand-in is the role and `Text`. | `winnerText`, `decreeBonusWinnerText` | As with `playerCountText`: the value written out in words. | 29 |
