@@ -92,22 +92,6 @@ nodes:
     value: 'restext://BattleIntro_Narrative_Combatant_D'
     lets:
     - '_rpl_introWarriorNameD'
-- type: 'conditional'
-  if: 'playerCount >= 5 && (agilityE > 0 || strengthE > 0 || lifeE > 0)'
-  then:
-  - type: 'assign'
-    var: 'standingWarriors'
-    expr: '[..standingWarriors, "E"]'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:26000
-  - type: 'let'
-    var: '_rpl_introWarriorNameE'
-    expr: 'warriorNameE.replace("_5", "")'
-  - type: 'break'
-  - type: 'text'
-    # ../en-US.restext:1951 | "{playerNameE}'s {_rpl_int..."
-    value: 'restext://BattleIntro_Narrative_Combatant_E'
-    lets:
-    - '_rpl_introWarriorNameE'
 - type: 'break'
 - type: 'break'
 # ../.source/FearoftheUnknown_Eng_v15.cs:26006
