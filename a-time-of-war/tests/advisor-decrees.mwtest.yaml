@@ -1,0 +1,528 @@
+# Passage tests for the royal advisor's draw: which event comes up, which can come up again, and what each ruling
+# would do.
+# The format is in docs/passage-tests.md in the code repo; run them with `ModulePacker test`.
+format: 'mwtest/0.1'
+tests:
+- name: 'The advisor brings Dilemma, which can come up again'
+  start: Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    reigningPlayer: 'A'
+    titledName: { A: 'Ada', B: 'Ben' }
+    advisorEventCount: 1
+  draws:
+    Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_AdvisorEvents: ['dilemma', 'drifters', 'huntingGrounds', 'freedomOfSpeech', 'spiritualism', 'recognition', 'weaponTechnology']
+  steps:
+  - expect:
+      passage: Gen3_MonarchReign_RoyalAdvisor_03_Dilemma
+      vars: { advisorEventCount: 2, advisorEventSeen: { dilemma: false } }
+
+- name: 'The advisor brings Drifters, which won''t come up again'
+  start: Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    reigningPlayer: 'A'
+    titledName: { A: 'Ada', B: 'Ben' }
+    advisorEventCount: 1
+  draws:
+    Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_AdvisorEvents: ['drifters', 'dilemma', 'huntingGrounds', 'freedomOfSpeech', 'spiritualism', 'recognition', 'weaponTechnology']
+  steps:
+  - expect:
+      passage: Gen3_MonarchReign_RoyalAdvisor_03_Drifters
+      vars: { advisorEventCount: 2, advisorEventSeen: { drifters: true } }
+
+- name: 'The advisor brings HuntingGrounds, which won''t come up again'
+  start: Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    reigningPlayer: 'A'
+    titledName: { A: 'Ada', B: 'Ben' }
+    advisorEventCount: 1
+  draws:
+    Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_AdvisorEvents: ['huntingGrounds', 'dilemma', 'drifters', 'freedomOfSpeech', 'spiritualism', 'recognition', 'weaponTechnology']
+  steps:
+  - expect:
+      passage: Gen3_MonarchReign_RoyalAdvisor_03_HuntingGrounds
+      vars: { advisorEventCount: 2, advisorEventSeen: { huntingGrounds: true } }
+
+- name: 'The advisor brings FreedomOfSpeech, which won''t come up again'
+  start: Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    reigningPlayer: 'A'
+    titledName: { A: 'Ada', B: 'Ben' }
+    advisorEventCount: 1
+  draws:
+    Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_AdvisorEvents: ['freedomOfSpeech', 'dilemma', 'drifters', 'huntingGrounds', 'spiritualism', 'recognition', 'weaponTechnology']
+  steps:
+  - expect:
+      passage: Gen3_MonarchReign_RoyalAdvisor_03_FreedomOfSpeech
+      vars: { advisorEventCount: 2, advisorEventSeen: { freedomOfSpeech: true } }
+
+- name: 'The advisor brings Spiritualism, which won''t come up again'
+  start: Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    reigningPlayer: 'A'
+    titledName: { A: 'Ada', B: 'Ben' }
+    advisorEventCount: 1
+  draws:
+    Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_AdvisorEvents: ['spiritualism', 'dilemma', 'drifters', 'huntingGrounds', 'freedomOfSpeech', 'recognition', 'weaponTechnology']
+  steps:
+  - expect:
+      passage: Gen3_MonarchReign_RoyalAdvisor_03_Spiritualism
+      vars: { advisorEventCount: 2, advisorEventSeen: { spiritualism: true } }
+
+- name: 'The advisor brings Recognition, which won''t come up again'
+  start: Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    reigningPlayer: 'A'
+    titledName: { A: 'Ada', B: 'Ben' }
+    advisorEventCount: 1
+  draws:
+    Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_AdvisorEvents: ['recognition', 'dilemma', 'drifters', 'huntingGrounds', 'freedomOfSpeech', 'spiritualism', 'weaponTechnology']
+  steps:
+  - expect:
+      passage: Gen3_MonarchReign_RoyalAdvisor_03_Recognition
+      vars: { advisorEventCount: 2, advisorEventSeen: { recognition: true } }
+
+- name: 'The advisor brings WeaponTechnology, which won''t come up again'
+  start: Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    reigningPlayer: 'A'
+    titledName: { A: 'Ada', B: 'Ben' }
+    advisorEventCount: 1
+  draws:
+    Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_AdvisorEvents: ['weaponTechnology', 'dilemma', 'drifters', 'huntingGrounds', 'freedomOfSpeech', 'spiritualism', 'recognition']
+  steps:
+  - expect:
+      passage: Gen3_MonarchReign_RoyalAdvisor_03_WeaponTechnology
+      vars: { advisorEventCount: 2, advisorEventSeen: { weaponTechnology: true } }
+
+- name: 'Events already seen are left out of the draw'
+  start: Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    reigningPlayer: 'A'
+    titledName: { A: 'Ada', B: 'Ben' }
+    advisorEventSeen: { drifters: true, huntingGrounds: true, freedomOfSpeech: true, spiritualism: true }
+  draws:
+    Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_AdvisorEvents: ['recognition', 'dilemma', 'weaponTechnology']
+  steps:
+  - expect: { passage: Gen3_MonarchReign_RoyalAdvisor_03_Recognition }
+
+- name: 'With every other event seen, the dilemma comes up again'
+  start: Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    reigningPlayer: 'A'
+    titledName: { A: 'Ada', B: 'Ben' }
+    advisorEventSeen: { drifters: true, huntingGrounds: true, freedomOfSpeech: true, spiritualism: true, recognition: true, weaponTechnology: true }
+  steps:
+  - expect: { passage: Gen3_MonarchReign_RoyalAdvisor_03_Dilemma, vars: { advisorEventSeen: { dilemma: false } } }
+
+- name: 'A benevolent ruling gives gainMoney, and an iron fist gainTwoKnowledge'
+  start: Gen3_MonarchReign_RoyalAdvisor_03_Dilemma
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    reigningPlayer: 'A'
+    titledName: { A: 'Ada', B: 'Ben' }
+    decree: { benevolentEffect: 'gainMoney', ironFistEffect: 'gainTwoKnowledge', ironFistMovesCrown: true }
+    round: 16
+  steps:
+  - expect:
+      shows: [Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_1, Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_8, Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_Directive_MoveCrownRight_Fragment]
+      hides: [Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_Directive_MoveCrownLeft_Fragment]
+  - follow: Gen3_MonarchReign_RoyalAdvisor_03_Dilemma_Choice_IronFist
+  - expect:
+      vars: { decree: { ruling: 'ironFist' } }
+      shows: [Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_8, Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_Directive_MoveCrownRight_Fragment]
+
+- name: 'A benevolent ruling gives searchExperimentDeck, and an iron fist discountedEstateUpgrade'
+  start: Gen3_MonarchReign_RoyalAdvisor_03_Dilemma
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    reigningPlayer: 'A'
+    titledName: { A: 'Ada', B: 'Ben' }
+    decree: { benevolentEffect: 'searchExperimentDeck', ironFistEffect: 'discountedEstateUpgrade', benevolentMovesCrown: true }
+    round: 16
+  steps:
+  - expect:
+      shows: [Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_2, Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_9, Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_Directive_MoveCrownLeft_Fragment]
+      hides: [Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_Directive_MoveCrownRight_Fragment]
+  - follow: Gen3_MonarchReign_RoyalAdvisor_03_Dilemma_Choice_Benevolent
+  - expect:
+      vars: { decree: { ruling: 'benevolent' } }
+      shows: [Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_2, Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_Directive_MoveCrownLeft_Fragment]
+
+- name: 'A benevolent ruling gives gainIngredients, and an iron fist recordKnowledge'
+  start: Gen3_MonarchReign_RoyalAdvisor_03_Dilemma
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    reigningPlayer: 'A'
+    titledName: { A: 'Ada', B: 'Ben' }
+    decree: { benevolentEffect: 'gainIngredients', ironFistEffect: 'recordKnowledge', ironFistMovesCrown: true }
+    round: 16
+  steps:
+  - expect:
+      shows: [Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_3, Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_10, Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_Directive_MoveCrownRight_Fragment]
+      hides: [Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_Directive_MoveCrownLeft_Fragment]
+  - follow: Gen3_MonarchReign_RoyalAdvisor_03_Dilemma_Choice_IronFist
+  - expect:
+      vars: { decree: { ruling: 'ironFist' } }
+      shows: [Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_10, Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_Directive_MoveCrownRight_Fragment]
+
+- name: 'A benevolent ruling gives gainCompulsions, and an iron fist gainMoneyAndIngredient'
+  start: Gen3_MonarchReign_RoyalAdvisor_03_Dilemma
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    reigningPlayer: 'A'
+    titledName: { A: 'Ada', B: 'Ben' }
+    decree: { benevolentEffect: 'gainCompulsions', ironFistEffect: 'gainMoneyAndIngredient', benevolentMovesCrown: true }
+    round: 16
+  steps:
+  - expect:
+      shows: [Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_4, Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_11, Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_Directive_MoveCrownLeft_Fragment]
+      hides: [Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_Directive_MoveCrownRight_Fragment]
+  - follow: Gen3_MonarchReign_RoyalAdvisor_03_Dilemma_Choice_Benevolent
+  - expect:
+      vars: { decree: { ruling: 'benevolent' } }
+      shows: [Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_4, Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_Directive_MoveCrownLeft_Fragment]
+
+- name: 'A benevolent ruling gives loseCreepy, and an iron fist gainMoneyAndKnowledge'
+  start: Gen3_MonarchReign_RoyalAdvisor_03_Dilemma
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    reigningPlayer: 'A'
+    titledName: { A: 'Ada', B: 'Ben' }
+    decree: { benevolentEffect: 'loseCreepy', ironFistEffect: 'gainMoneyAndKnowledge', ironFistMovesCrown: true }
+    round: 16
+  steps:
+  - expect:
+      shows: [Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_5, Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_12, Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_Directive_MoveCrownRight_Fragment]
+      hides: [Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_Directive_MoveCrownLeft_Fragment]
+  - follow: Gen3_MonarchReign_RoyalAdvisor_03_Dilemma_Choice_IronFist
+  - expect:
+      vars: { decree: { ruling: 'ironFist' } }
+      shows: [Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_12, Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_Directive_MoveCrownRight_Fragment]
+
+- name: 'A benevolent ruling gives loseInsanity, and an iron fist gainVP'
+  start: Gen3_MonarchReign_RoyalAdvisor_03_Dilemma
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    reigningPlayer: 'A'
+    titledName: { A: 'Ada', B: 'Ben' }
+    decree: { benevolentEffect: 'loseInsanity', ironFistEffect: 'gainVP', benevolentMovesCrown: true }
+    round: 16
+  steps:
+  - expect:
+      shows: [Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_6, Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_13, Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_Directive_MoveCrownLeft_Fragment]
+      hides: [Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_Directive_MoveCrownRight_Fragment]
+  - follow: Gen3_MonarchReign_RoyalAdvisor_03_Dilemma_Choice_Benevolent
+  - expect:
+      vars: { decree: { ruling: 'benevolent' } }
+      shows: [Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_6, Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_Directive_MoveCrownLeft_Fragment]
+
+- name: 'A benevolent ruling gives gainKnowledge, and an iron fist performExperiment'
+  start: Gen3_MonarchReign_RoyalAdvisor_03_Dilemma
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    reigningPlayer: 'A'
+    titledName: { A: 'Ada', B: 'Ben' }
+    decree: { benevolentEffect: 'gainKnowledge', ironFistEffect: 'performExperiment', ironFistMovesCrown: true }
+    round: 16
+  steps:
+  - expect:
+      shows: [Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_7, Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_14, Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_Directive_MoveCrownRight_Fragment]
+      hides: [Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_Directive_MoveCrownLeft_Fragment]
+  - follow: Gen3_MonarchReign_RoyalAdvisor_03_Dilemma_Choice_IronFist
+  - expect:
+      vars: { decree: { ruling: 'ironFist' } }
+      shows: [Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_14, Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_Directive_MoveCrownRight_Fragment]
+
+- name: 'A benevolent ruling gives gainTwoKnowledge, and an iron fist gainMoney'
+  start: Gen3_MonarchReign_RoyalAdvisor_03_Dilemma
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    reigningPlayer: 'A'
+    titledName: { A: 'Ada', B: 'Ben' }
+    decree: { benevolentEffect: 'gainTwoKnowledge', ironFistEffect: 'gainMoney', benevolentMovesCrown: true }
+    round: 16
+  steps:
+  - expect:
+      shows: [Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_8, Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_1, Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_Directive_MoveCrownLeft_Fragment]
+      hides: [Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_Directive_MoveCrownRight_Fragment]
+  - follow: Gen3_MonarchReign_RoyalAdvisor_03_Dilemma_Choice_Benevolent
+  - expect:
+      vars: { decree: { ruling: 'benevolent' } }
+      shows: [Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_8, Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_Directive_MoveCrownLeft_Fragment]
+
+- name: 'A benevolent ruling gives discountedEstateUpgrade, and an iron fist searchExperimentDeck'
+  start: Gen3_MonarchReign_RoyalAdvisor_03_Dilemma
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    reigningPlayer: 'A'
+    titledName: { A: 'Ada', B: 'Ben' }
+    decree: { benevolentEffect: 'discountedEstateUpgrade', ironFistEffect: 'searchExperimentDeck', ironFistMovesCrown: true }
+    round: 16
+  steps:
+  - expect:
+      shows: [Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_9, Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_2, Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_Directive_MoveCrownRight_Fragment]
+      hides: [Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_Directive_MoveCrownLeft_Fragment]
+  - follow: Gen3_MonarchReign_RoyalAdvisor_03_Dilemma_Choice_IronFist
+  - expect:
+      vars: { decree: { ruling: 'ironFist' } }
+      shows: [Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_2, Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_Directive_MoveCrownRight_Fragment]
+
+- name: 'A benevolent ruling gives recordKnowledge, and an iron fist gainIngredients'
+  start: Gen3_MonarchReign_RoyalAdvisor_03_Dilemma
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    reigningPlayer: 'A'
+    titledName: { A: 'Ada', B: 'Ben' }
+    decree: { benevolentEffect: 'recordKnowledge', ironFistEffect: 'gainIngredients', benevolentMovesCrown: true }
+    round: 16
+  steps:
+  - expect:
+      shows: [Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_10, Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_3, Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_Directive_MoveCrownLeft_Fragment]
+      hides: [Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_Directive_MoveCrownRight_Fragment]
+  - follow: Gen3_MonarchReign_RoyalAdvisor_03_Dilemma_Choice_Benevolent
+  - expect:
+      vars: { decree: { ruling: 'benevolent' } }
+      shows: [Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_10, Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_Directive_MoveCrownLeft_Fragment]
+
+- name: 'A benevolent ruling gives gainMoneyAndIngredient, and an iron fist gainCompulsions'
+  start: Gen3_MonarchReign_RoyalAdvisor_03_Dilemma
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    reigningPlayer: 'A'
+    titledName: { A: 'Ada', B: 'Ben' }
+    decree: { benevolentEffect: 'gainMoneyAndIngredient', ironFistEffect: 'gainCompulsions', ironFistMovesCrown: true }
+    round: 16
+  steps:
+  - expect:
+      shows: [Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_11, Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_4, Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_Directive_MoveCrownRight_Fragment]
+      hides: [Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_Directive_MoveCrownLeft_Fragment]
+  - follow: Gen3_MonarchReign_RoyalAdvisor_03_Dilemma_Choice_IronFist
+  - expect:
+      vars: { decree: { ruling: 'ironFist' } }
+      shows: [Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_4, Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_Directive_MoveCrownRight_Fragment]
+
+- name: 'A benevolent ruling gives gainMoneyAndKnowledge, and an iron fist loseCreepy'
+  start: Gen3_MonarchReign_RoyalAdvisor_03_Dilemma
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    reigningPlayer: 'A'
+    titledName: { A: 'Ada', B: 'Ben' }
+    decree: { benevolentEffect: 'gainMoneyAndKnowledge', ironFistEffect: 'loseCreepy', benevolentMovesCrown: true }
+    round: 16
+  steps:
+  - expect:
+      shows: [Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_12, Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_5, Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_Directive_MoveCrownLeft_Fragment]
+      hides: [Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_Directive_MoveCrownRight_Fragment]
+  - follow: Gen3_MonarchReign_RoyalAdvisor_03_Dilemma_Choice_Benevolent
+  - expect:
+      vars: { decree: { ruling: 'benevolent' } }
+      shows: [Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_12, Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_Directive_MoveCrownLeft_Fragment]
+
+- name: 'A benevolent ruling gives gainVP, and an iron fist loseInsanity'
+  start: Gen3_MonarchReign_RoyalAdvisor_03_Dilemma
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    reigningPlayer: 'A'
+    titledName: { A: 'Ada', B: 'Ben' }
+    decree: { benevolentEffect: 'gainVP', ironFistEffect: 'loseInsanity', ironFistMovesCrown: true }
+    round: 16
+  steps:
+  - expect:
+      shows: [Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_13, Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_6, Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_Directive_MoveCrownRight_Fragment]
+      hides: [Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_Directive_MoveCrownLeft_Fragment]
+  - follow: Gen3_MonarchReign_RoyalAdvisor_03_Dilemma_Choice_IronFist
+  - expect:
+      vars: { decree: { ruling: 'ironFist' } }
+      shows: [Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_6, Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_Directive_MoveCrownRight_Fragment]
+
+- name: 'A benevolent ruling gives performExperiment, and an iron fist gainKnowledge'
+  start: Gen3_MonarchReign_RoyalAdvisor_03_Dilemma
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    reigningPlayer: 'A'
+    titledName: { A: 'Ada', B: 'Ben' }
+    decree: { benevolentEffect: 'performExperiment', ironFistEffect: 'gainKnowledge', benevolentMovesCrown: true }
+    round: 16
+  steps:
+  - expect:
+      shows: [Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_14, Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_7, Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_Directive_MoveCrownLeft_Fragment]
+      hides: [Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_Directive_MoveCrownRight_Fragment]
+  - follow: Gen3_MonarchReign_RoyalAdvisor_03_Dilemma_Choice_Benevolent
+  - expect:
+      vars: { decree: { ruling: 'benevolent' } }
+      shows: [Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_14, Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_Directive_MoveCrownLeft_Fragment]
+
+- name: 'Round 1: the Self restriction with the freedom of speech ruling unset'
+  start: Gen3_MonarchReign_R1_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    reigningPlayer: 'A'
+    titledName: { A: 'Ada', B: 'Ben' }
+  steps:
+  - expect:
+      shows: [Directive_NoMonarchistFlag_OnceAction]
+      hides: [Directive_NoMonarchistFlag_CannotVisit]
+
+- name: 'Round 2: the Self restriction with the freedom of speech ruling unset'
+  start: Gen3_MonarchReign_R2_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    reigningPlayer: 'A'
+    titledName: { A: 'Ada', B: 'Ben' }
+  steps:
+  - expect:
+      shows: [Directive_NoMonarchistFlag_OnceAction]
+      hides: [Directive_NoMonarchistFlag_CannotVisit]
+
+- name: 'Round 3: the Self restriction with the freedom of speech ruling unset'
+  start: Gen3_MonarchReign_R3_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    reigningPlayer: 'A'
+    titledName: { A: 'Ada', B: 'Ben' }
+  steps:
+  - expect:
+      shows: [Directive_NoMonarchistFlag_OnceAction]
+      hides: [Directive_NoMonarchistFlag_CannotVisit]
+
+- name: 'Round 1: the Self restriction with the freedom of speech ruling iron fist'
+  start: Gen3_MonarchReign_R1_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    reigningPlayer: 'A'
+    titledName: { A: 'Ada', B: 'Ben' }
+    freedomOfSpeechRuling: 'ironFist'
+  steps:
+  - expect:
+      shows: [Directive_NoMonarchistFlag_CannotVisit]
+      hides: [Directive_NoMonarchistFlag_OnceAction]
+
+- name: 'Round 2: the Self restriction with the freedom of speech ruling iron fist'
+  start: Gen3_MonarchReign_R2_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    reigningPlayer: 'A'
+    titledName: { A: 'Ada', B: 'Ben' }
+    freedomOfSpeechRuling: 'ironFist'
+  steps:
+  - expect:
+      shows: [Directive_NoMonarchistFlag_CannotVisit]
+      hides: [Directive_NoMonarchistFlag_OnceAction]
+
+- name: 'Round 3: the Self restriction with the freedom of speech ruling iron fist'
+  start: Gen3_MonarchReign_R3_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    reigningPlayer: 'A'
+    titledName: { A: 'Ada', B: 'Ben' }
+    freedomOfSpeechRuling: 'ironFist'
+  steps:
+  - expect:
+      shows: [Directive_NoMonarchistFlag_CannotVisit]
+      hides: [Directive_NoMonarchistFlag_OnceAction]
+
+- name: 'Round 1: the Self restriction with the freedom of speech ruling benevolent'
+  start: Gen3_MonarchReign_R1_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    reigningPlayer: 'A'
+    titledName: { A: 'Ada', B: 'Ben' }
+    freedomOfSpeechRuling: 'benevolent'
+  steps:
+  - expect:
+      hides: [Directive_NoMonarchistFlag_CannotVisit, Directive_NoMonarchistFlag_OnceAction]
+
+- name: 'Round 2: the Self restriction with the freedom of speech ruling benevolent'
+  start: Gen3_MonarchReign_R2_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    reigningPlayer: 'A'
+    titledName: { A: 'Ada', B: 'Ben' }
+    freedomOfSpeechRuling: 'benevolent'
+  steps:
+  - expect:
+      hides: [Directive_NoMonarchistFlag_CannotVisit, Directive_NoMonarchistFlag_OnceAction]
+
+- name: 'Round 3: the Self restriction with the freedom of speech ruling benevolent'
+  start: Gen3_MonarchReign_R3_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    reigningPlayer: 'A'
+    titledName: { A: 'Ada', B: 'Ben' }
+    freedomOfSpeechRuling: 'benevolent'
+  steps:
+  - expect:
+      hides: [Directive_NoMonarchistFlag_CannotVisit, Directive_NoMonarchistFlag_OnceAction]

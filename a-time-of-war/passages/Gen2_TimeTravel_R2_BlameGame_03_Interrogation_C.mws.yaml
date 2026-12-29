@@ -5,11 +5,16 @@ passage_id: 'Gen2_TimeTravel_R2_BlameGame_03_Interrogation_C'
 layout: 'narration'
 nodes:
 - type: 'let'
+  var: 'winningFactionText'
+  # ../en-US.restext:273 | Faction_UnifiedMonarchists | "Unified Monarchists"
+  # ../en-US.restext:261 | Faction_Separatists | "Separatists"
+  expr: 'winningFaction == "unifiedMonarchists" ? "restext://Faction_UnifiedMonarchists" : "restext://Faction_Separatists"'
+- type: 'let'
   var: 'player'
   expr: '"C"'
 # ../.source/ATimeofWar_Eng_v8.cs:10821
 - type: 'text'
-  # ../en-US.restext:236 | "**Carefully hand this Sto..."
+  # ../en-US.restext:235 | "**Carefully hand this Sto..."
   value: 'restext://Storybook_HandDeviceToPlayer'
 # ../.source/ATimeofWar_Eng_v8.cs:10826
 - type: 'assign'
@@ -20,30 +25,32 @@ nodes:
   style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:10833
 - type: 'popup'
-  # ../en-US.restext:39 | "Once you are ready, click..."
+  # ../en-US.restext:38 | "Once you are ready, click..."
   label: 'restext://Click_RevealSecretConversation'
   layout: 'reveal'
-  # ../en-US.restext:278 | "Close"
+  # ../en-US.restext:277 | "Close"
   cancel: 'restext://UIButton_Close'
   snapshot: true
   content:
   # ../.source/ATimeofWar_Eng_v8.cs:10842
   - type: 'text'
-    # ../en-US.restext:140 | "**Interrogation**"
+    # ../en-US.restext:139 | "**Interrogation**"
     value: 'restext://Heading_Interrogation'
   # ../.source/ATimeofWar_Eng_v8.cs:10844
   - type: 'break'
   # ../.source/ATimeofWar_Eng_v8.cs:10845
   - type: 'text'
-    # ../en-US.restext:206 | "On a Sunday afternoon, I ..."
+    # ../en-US.restext:205 | "On a Sunday afternoon, I ..."
     value: 'restext://Narrative_SundayAfternoonRousedByRiflemen'
   # ../.source/ATimeofWar_Eng_v8.cs:10849
   - type: 'break'
     style: 'paragraph'
   # ../.source/ATimeofWar_Eng_v8.cs:10851
   - type: 'text'
-    # ../en-US.restext:135 | "Do you have a {winningFac..."
+    # ../en-US.restext:134 | "Do you have a {winningFac..."
     value: 'restext://Heading_DoYouHaveWinningFactionFlag'
+    lets:
+    - 'winningFactionText'
   # ../.source/ATimeofWar_Eng_v8.cs:10855
   - type: 'break'
     style: 'paragraph'

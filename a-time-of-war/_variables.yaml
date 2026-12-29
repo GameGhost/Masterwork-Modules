@@ -1,104 +1,125 @@
 ﻿---
+types:
+  faction: { values: ['separatists', 'unifiedMonarchists'] }
+  # The figurine that stands for each faction.
+  crest: { values: ['shield', 'sickle'] }
+  building: { values: ['barracks', 'laborersUnion', 'outpost'] }
+  # What the mayor's assistant can have the village invest in: the player with the most gains a bonus.
+  investment: { values: ['knowledge', 'ingredients', 'money'] }
+  townHallPerson:
+    values: ['guard', 'gentleman', 'hunchedFigure', 'protesters', 'elderlyWoman', 'mayorsAssistant']
+  # Which side of the Barracks vote a bonus goes to.
+  voteSide: { values: ['win', 'lose'] }
+  duelScience: { values: ['engineering', 'chemistry', 'biology', 'occult'] }
+  # The duel between the saboteur and the player they sabotaged.
+  duel:
+    fields:
+      type: { type: 'string', values: ['pistols', 'science'] }
+      # Drawn for a duel of science only.
+      science: 'duelScience'
+      # Unset when a duel of science is tied.
+      loser: 'player'
+      outcome: { type: 'string', values: ['death', 'wounded'] }
+  # How a monarch can rule on a decree.
+  ruling: { values: ['benevolent', 'ironFist'] }
+  advisorEvent:
+    values: ['dilemma', 'drifters', 'huntingGrounds', 'freedomOfSpeech', 'spiritualism', 'recognition', 'weaponTechnology']
+  choiceEffect:
+    values: ['gainMoney', 'searchExperimentDeck', 'gainIngredients', 'gainCompulsions', 'loseCreepy', 'loseInsanity', 'gainKnowledge', 'gainTwoKnowledge', 'discountedEstateUpgrade', 'recordKnowledge', 'gainMoneyAndIngredient', 'gainMoneyAndKnowledge', 'gainVP', 'performExperiment']
+  # The decree the royal advisor asks for: what each ruling would do, and the one the monarch chose.
+  decree:
+    fields:
+      benevolentEffect: 'choiceEffect'
+      ironFistEffect: 'choiceEffect'
+      benevolentMovesCrown: 'bool'
+      ironFistMovesCrown: 'bool'
+      ruling: 'ruling'
 variables:
   _ProgressRound: 'int'
   losingFactionCrestSpace: 'int'
-  advisorEvents: 'string_array'
+  advisorEvents: { type: 'array', itemType: 'advisorEvent' }
   advisorEventCount: 'int'
   statuePlayer: 'player'
-  consortedWithEnemy: 'string'
-  barracksPenalty: 'int'
-  barracksBuilt: 'string'
-  barracksMood: 'string'
-  decreeBonusKind: 'string'
+  consortedWithEnemy: 'bool'
+  barracksPenalty: { type: 'string', values: ['gainCreepy', 'loseIncome', 'loseVP', 'flipFlag', 'none'] }
+  barracksBuilt: 'bool'
+  barracksMood: { type: 'string', values: ['mean', 'nice'] }
+  decreeBonusKind: 'ruling'
   blamedPlayer: 'player'
-  sabotagedBuilding1: 'string'
-  sabotagedBuilding2: 'string'
-  bribeSucceeded: 'string'
+  sabotagedBuilding1: 'building'
+  sabotagedBuilding2: 'building'
+  bribeSucceeded: 'bool'
   flagPurchaseCount: 'int'
-  choiceEffectText1: 'string'
-  choiceEffectText2: 'string'
   statueAdvisorEventThreshold: 'int'
   timeShiftPage: 'int'
   blameVoteTurn: 'int'
   oldManVisitCount: 'int'
-  winningFactionCrest: 'string'
+  winningFactionCrest: 'crest'
   crownConsequenceCount: 'int'
-  crownMoveLeftText: 'string'
-  crownMoveRightText: 'string'
   decreeBonusVP: 'int'
   advancedWeaponryThreshold: 'int'
   paradoxTokenThreshold: 'int'
-  duelLoser: 'player'
-  duelOutcome: 'int'
-  duelScience: 'string'
-  duelShot: 'int'
-  duelType: 'string'
-  warPathGenerationThreeReached: 'string'
+  duel: 'duel'
+  warPathGenerationThreeReached: 'bool'
   Ending_Start_next: 'string'
-  losingFactionCrest: 'string'
-  choiceEffect1: 'string'
-  choiceEffect2: 'string'
-  generationThreeSetupShown: 'int'
-  choiceEffects: 'string_array'
+  losingFactionCrest: 'crest'
+  decree: 'decree'
+  generationThreeSetupShown: 'bool'
+  choiceEffects: { type: 'array', itemType: 'choiceEffect' }
   giantMasterworkCount: 'int'
-  competitiveBonusOption1: 'string'
-  competitiveBonusOption2: 'string'
-  competitiveBonus: 'int'
-  competitiveBonusOptions: 'string_array'
+  competitiveBonusOption1: 'investment'
+  competitiveBonusOption2: 'investment'
+  competitiveBonus: 'investment'
+  competitiveBonusOptions: { type: 'array', itemType: 'investment' }
   armedPlayer: 'player'
-  messengerOfferAccepted: 'int'
-  blameOutcome: 'int'
+  messengerOfferAccepted: 'bool'
+  blameOutcome: { type: 'string', values: ['oneBlamed', 'allSilent', 'noneSingledOut'] }
   martialLawSetupShownCount: 'int'
-  martialLawStarted: 'int'
-  weaponsBonusClaimed: 'int'
-  greatGrandfathersMasterworkCompleted: 'string'
-  militaryBribeCost: 'string'
-  monarchistBonusSide: 'string'
-  monarchReignStarted: 'int'
-  monarchistBarracksIncentive3: 'string'
+  martialLawStarted: 'bool'
+  weaponsBonusClaimed: 'bool'
+  greatGrandfathersMasterworkCompleted: 'bool'
+  militaryBribeCost: 'int'
+  monarchistBonusSide: 'voteSide'
+  monarchReignStarted: 'bool'
+  monarchistBarracksIncentive3: { type: 'string', values: ['none', 'gainMoney'] }
   decreeBonusWinner: 'player'
   newMeatName: 'string'
   newMeatName_submitted: 'bool'
-  townHallEventActive: 'int'
-  firstCrownConsequenceApplied: 'int'
-  townHallPerson1: 'string'
-  townHallPerson2: 'string'
-  commemorativeStatueBuilt: 'string'
+  townHallEventActive: 'bool'
+  firstCrownConsequenceApplied: 'bool'
+  townHallPerson1: 'townHallPerson'
+  townHallPerson2: 'townHallPerson'
+  commemorativeStatueBuilt: 'bool'
   Gen3_Paradox_R1_GiantMasterwork_next: 'string'
-  worldConquestSetupShown1: 'int'
-  worldConquestSetupShown2: 'int'
-  worldConquestSetupShown3: 'int'
-  peaceEventOutcome: 'int'
-  worldConquestStarted: 'int'
+  worldConquestSetupShown1: 'bool'
+  worldConquestSetupShown2: 'bool'
+  worldConquestSetupShown3: 'bool'
+  peaceEventOutcome: { type: 'string', values: ['gasWithheld', 'gasReleased'] }
+  worldConquestStarted: 'bool'
   peaceEventYesCount: 'int'
-  timeTravelEarlySetupShown: 'int'
-  timeTravelLateSetupShown: 'int'
-  timeTravelGenerationThreeSetupShown: 'int'
+  timeTravelEarlySetupShown: 'bool'
+  timeTravelLateSetupShown: 'bool'
+  timeTravelGenerationThreeSetupShown: 'bool'
   blameVoteCount: { type: 'map', keyType: 'player', itemType: 'int' }
   ironFistDecreeCount: { type: 'map', keyType: 'player', itemType: 'int' }
   benevolentDecreeCount: { type: 'map', keyType: 'player', itemType: 'int' }
   releasedSchematics: { type: 'map', keyType: 'player', itemType: 'bool' }
   saboteur: 'player'
-  quarteringEnforced: 'string'
-  advisorEventSeen2: 'int'
-  advisorEventSeen3: 'int'
-  advisorEventSeen4: 'int'
-  advisorEventSeen6: 'int'
-  advisorEventSeen7: 'int'
-  advisorEventSeen8: 'int'
-  advisorChoice: 'int'
-  advisorEvent: 'string'
-  crackedDownOnDemonstrations: 'string'
+  quarteringEnforced: 'bool'
+  advisorEventSeen: { type: 'map', keyType: 'advisorEvent', itemType: 'bool' }
+  advisorEvent: 'advisorEvent'
+  # How the monarch ruled on demonstrations. Unset until the advisor has asked.
+  freedomOfSpeechRuling: 'ruling'
   reigningPlayer: 'player'
   schematicsReleaseCount: 'int'
   Gen2_Martial_R3_GenerationEnd_02_ChooseSides_next: 'string'
   round: 'int'
   reignIntroVisitCount: 'int'
   townHallVisitCount: 'int'
-  townHallPeople: 'string_array'
-  guardVisited: 'string'
-  gentlemanVisited: 'string'
-  mayorsAssistantVisited: 'string'
+  townHallPeople: { type: 'array', itemType: 'townHallPerson' }
+  guardVisited: 'bool'
+  gentlemanVisited: 'bool'
+  mayorsAssistantVisited: 'bool'
   Gen1_TakeSides_TownHall_02_Guard_next: 'string'
   Gen1_TakeSides_TownHall_02_Gentleman_next: 'string'
   Gen1_TakeSides_TownHall_02_ElderlyWoman_next: 'string'
@@ -107,35 +128,35 @@ variables:
   sabotagedPlayer: 'player'
   sabotagePage: 'int'
   timeShiftCount: 'int'
-  separatistBonusSide: 'string'
-  largestBribeBonus: 'int'
-  separatistBarracksIncentive1: 'string'
-  separatistBarracksIncentive2: 'string'
-  separatistBarracksIncentive3: 'string'
+  separatistBonusSide: 'voteSide'
+  largestBribeRewarded: 'bool'
+  separatistBarracksIncentive1: { type: 'string', values: ['loseCreepy', 'gainVP'] }
+  separatistBarracksIncentive2: { type: 'string', values: ['gainKnowledge', 'buyCaretaker'] }
+  separatistBarracksIncentive3: { type: 'string', values: ['gainCaretaker', 'gainKnowledgeAndVP'] }
   statueVisitor: 'player'
   remainedSilent: { type: 'map', keyType: 'player', itemType: 'bool' }
-  timeShiftsStopped: 'string'
-  allegianceChanged: 'string'
-  afternoonTeaTarget: 'string'
+  timeShiftsStopped: 'bool'
+  allegianceChanged: 'bool'
+  afternoonTeaTarget: 'building'
   peaceWeaponTokenCount: 'int'
   townHallEventTurnCount: 'int'
-  paradoxOutcome: 'int'
+  paradoxOutcome: { type: 'string', values: ['surgeOfProductivity', 'clarityOfPurpose', 'noneLeftBehind', 'futureNotes', 'trustAndBenevolence', 'returnToSuspicion', 'targeted', 'utterCatastrophe'] }
   regalTitle: 'string'
   titledName: { type: 'map', keyType: 'player', itemType: 'string' }
-  timeMachineMasterworkInPlay: 'string'
-  timeMachineRepairCountText: 'string'
-  timeMachineRepaired: 'string'
+  timeMachineMasterworkInPlay: 'bool'
+  timeMachineRepairCount: 'int'
+  timeMachineRepaired: 'bool'
   timeShiftLimit: 'int'
   suspicionMarkerSpace: 'int'
   Gen2_TimeTravel_R3_GenerationEnd_03_BarracksPenalty_next: 'string'
-  paradoxicalMendingRewardClaimed: 'int'
-  timeShiftPages: 'string_array'
-  generationTwoPath: 'int'
+  paradoxicalMendingRewardClaimed: 'bool'
+  timeShiftPages: { type: 'array', itemType: 'int' }
+  generationTwoPath: { type: 'string', values: ['timeTravel', 'martialLaw'] }
   destroyedBuildingCount: 'int'
   resistanceVictoryThreshold: 'int'
-  losingFaction: 'string'
+  losingFaction: 'faction'
   Gen3_Warning_R1_Intro_01_ModernFuture_next: 'string'
-  secondBuildingDestroyed: 'int'
-  winningFaction: 'string'
-  weaponReward: 'string'
+  secondBuildingDestroyed: 'bool'
+  winningFaction: 'faction'
+  weaponReward: { type: 'string', values: ['money', 'vp'] }
   weaponTokenLimit: 'int'

@@ -1,0 +1,293 @@
+# Passage tests for the duel: who loses, whether they die, and what a duel of science is about.
+# The format is in docs/passage-tests.md in the code repo; run them with `ModulePacker test`.
+format: 'mwtest/0.1'
+tests:
+- name: 'Pistols, shot 1: the saboteur dies'
+  start: Gen2_Martial_Duel_04_Meeting
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    saboteur: 'A'
+    sabotagedPlayer: 'B'
+    round: 7
+    duel: { type: 'pistols' }
+  draws:
+    Gen2_Martial_Duel_04_Meeting_DuelShot: 1
+    Gen2_Martial_Duel_07_Outcome_DuelOutcome: 1
+  steps:
+  - expect: { vars: { duel: { loser: 'A' } }, shows: [Gen2_Martial_Duel_04_Meeting_Narrative_Pistols] }
+  - follow: Gen2_Martial_Duel_04_Meeting_Click
+  - expect: { shows: [Gen2_Martial_Duel_05_MomentOfTruth_Title_Pistols] }
+  - follow: Click_ToContinue
+  - expect:
+      vars: { duel: { outcome: 'death' } }
+      shows: [Gen2_Martial_Duel_07_Outcome_Title_Death, Gen2_Martial_Duel_07_Outcome_Narrative_Death_Pistols_Fragment, Gen2_Martial_Duel_07_Outcome_Directive_01]
+      hides: [Gen2_Martial_Duel_07_Outcome_Directive_04]
+
+- name: 'Pistols, shot 2: the saboteur is wounded'
+  start: Gen2_Martial_Duel_04_Meeting
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    saboteur: 'A'
+    sabotagedPlayer: 'B'
+    round: 7
+    duel: { type: 'pistols' }
+  draws:
+    Gen2_Martial_Duel_04_Meeting_DuelShot: 2
+    Gen2_Martial_Duel_07_Outcome_DuelOutcome: 2
+  steps:
+  - expect: { vars: { duel: { loser: 'A' } }, shows: [Gen2_Martial_Duel_04_Meeting_Narrative_Pistols] }
+  - follow: Gen2_Martial_Duel_04_Meeting_Click
+  - expect: { shows: [Gen2_Martial_Duel_05_MomentOfTruth_Title_Pistols] }
+  - follow: Click_ToContinue
+  - expect:
+      vars: { duel: { outcome: 'wounded' } }
+      shows: [Gen2_Martial_Duel_07_Outcome_Title_WoundedPride, Gen2_Martial_Duel_07_Outcome_Narrative_Wounded_Pistols_Fragment, Gen2_Martial_Duel_07_Outcome_Directive_04]
+      hides: [Gen2_Martial_Duel_07_Outcome_Directive_01]
+
+- name: 'Pistols, shot 3: the sabotaged player is wounded'
+  start: Gen2_Martial_Duel_04_Meeting
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    saboteur: 'A'
+    sabotagedPlayer: 'B'
+    round: 7
+    duel: { type: 'pistols' }
+  draws:
+    Gen2_Martial_Duel_04_Meeting_DuelShot: 3
+    Gen2_Martial_Duel_07_Outcome_DuelOutcome: 5
+  steps:
+  - expect: { vars: { duel: { loser: 'B' } }, shows: [Gen2_Martial_Duel_04_Meeting_Narrative_Pistols] }
+  - follow: Gen2_Martial_Duel_04_Meeting_Click
+  - expect: { shows: [Gen2_Martial_Duel_05_MomentOfTruth_Title_Pistols] }
+  - follow: Click_ToContinue
+  - expect:
+      vars: { duel: { outcome: 'wounded' } }
+      shows: [Gen2_Martial_Duel_07_Outcome_Title_WoundedPride, Gen2_Martial_Duel_07_Outcome_Narrative_Wounded_Pistols_Fragment, Gen2_Martial_Duel_07_Outcome_Directive_04]
+      hides: [Gen2_Martial_Duel_07_Outcome_Directive_01]
+
+- name: 'Pistols, shot 5: the sabotaged player dies'
+  start: Gen2_Martial_Duel_04_Meeting
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    saboteur: 'A'
+    sabotagedPlayer: 'B'
+    round: 7
+    duel: { type: 'pistols' }
+  draws:
+    Gen2_Martial_Duel_04_Meeting_DuelShot: 5
+    Gen2_Martial_Duel_07_Outcome_DuelOutcome: 1
+  steps:
+  - expect: { vars: { duel: { loser: 'B' } }, shows: [Gen2_Martial_Duel_04_Meeting_Narrative_Pistols] }
+  - follow: Gen2_Martial_Duel_04_Meeting_Click
+  - expect: { shows: [Gen2_Martial_Duel_05_MomentOfTruth_Title_Pistols] }
+  - follow: Click_ToContinue
+  - expect:
+      vars: { duel: { outcome: 'death' } }
+      shows: [Gen2_Martial_Duel_07_Outcome_Title_Death, Gen2_Martial_Duel_07_Outcome_Narrative_Death_Pistols_Fragment, Gen2_Martial_Duel_07_Outcome_Directive_01]
+      hides: [Gen2_Martial_Duel_07_Outcome_Directive_04]
+
+- name: 'A duel of Engineering: the loser dies'
+  start: Gen2_Martial_Duel_04_Meeting
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    saboteur: 'A'
+    sabotagedPlayer: 'B'
+    round: 7
+    duel: { type: 'science' }
+  draws:
+    Gen2_Martial_Duel_04_Meeting_DuelScience: ['engineering', 'chemistry', 'biology', 'occult']
+    Gen2_Martial_Duel_07_Outcome_DuelOutcome: 1
+  steps:
+  - follow: Gen2_Martial_Duel_04_Meeting_Click
+  - expect: { shows: [Focus_Engineering, Gen2_Martial_Duel_05_MomentOfTruth_Narrative_Science] }
+  - accept: Click_ToContinue
+  - expect: { shows: [Gen2_Martial_Duel_06_ScienceResult_Prompt] }
+  - follow: Gen2_Martial_Duel_06_ScienceResult_Choice_SabotagedPlayer
+  - expect:
+      vars: { duel: { loser: 'A' } }
+      shows: [Gen2_Martial_Duel_07_Outcome_Narrative_Death_Engineering_Fragment]
+
+- name: 'A duel of Engineering: the loser is wounded'
+  start: Gen2_Martial_Duel_04_Meeting
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    saboteur: 'A'
+    sabotagedPlayer: 'B'
+    round: 7
+    duel: { type: 'science' }
+  draws:
+    Gen2_Martial_Duel_04_Meeting_DuelScience: ['engineering', 'chemistry', 'biology', 'occult']
+    Gen2_Martial_Duel_07_Outcome_DuelOutcome: 2
+  steps:
+  - follow: Gen2_Martial_Duel_04_Meeting_Click
+  - expect: { shows: [Focus_Engineering, Gen2_Martial_Duel_05_MomentOfTruth_Narrative_Science] }
+  - accept: Click_ToContinue
+  - expect: { shows: [Gen2_Martial_Duel_06_ScienceResult_Prompt] }
+  - follow: Gen2_Martial_Duel_06_ScienceResult_Choice_SabotagedPlayer
+  - expect:
+      vars: { duel: { loser: 'A' } }
+      shows: [Gen2_Martial_Duel_07_Outcome_Narrative_Wounded_Engineering_Fragment]
+
+- name: 'A duel of Chemistry: the loser dies'
+  start: Gen2_Martial_Duel_04_Meeting
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    saboteur: 'A'
+    sabotagedPlayer: 'B'
+    round: 7
+    duel: { type: 'science' }
+  draws:
+    Gen2_Martial_Duel_04_Meeting_DuelScience: ['chemistry', 'engineering', 'biology', 'occult']
+    Gen2_Martial_Duel_07_Outcome_DuelOutcome: 1
+  steps:
+  - follow: Gen2_Martial_Duel_04_Meeting_Click
+  - expect: { shows: [Focus_Chemistry, Gen2_Martial_Duel_05_MomentOfTruth_Narrative_Science] }
+  - accept: Click_ToContinue
+  - expect: { shows: [Gen2_Martial_Duel_06_ScienceResult_Prompt] }
+  - follow: Gen2_Martial_Duel_06_ScienceResult_Choice_SabotagedPlayer
+  - expect:
+      vars: { duel: { loser: 'A' } }
+      shows: [Gen2_Martial_Duel_07_Outcome_Narrative_Death_Chemistry_Fragment]
+
+- name: 'A duel of Chemistry: the loser is wounded'
+  start: Gen2_Martial_Duel_04_Meeting
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    saboteur: 'A'
+    sabotagedPlayer: 'B'
+    round: 7
+    duel: { type: 'science' }
+  draws:
+    Gen2_Martial_Duel_04_Meeting_DuelScience: ['chemistry', 'engineering', 'biology', 'occult']
+    Gen2_Martial_Duel_07_Outcome_DuelOutcome: 2
+  steps:
+  - follow: Gen2_Martial_Duel_04_Meeting_Click
+  - expect: { shows: [Focus_Chemistry, Gen2_Martial_Duel_05_MomentOfTruth_Narrative_Science] }
+  - accept: Click_ToContinue
+  - expect: { shows: [Gen2_Martial_Duel_06_ScienceResult_Prompt] }
+  - follow: Gen2_Martial_Duel_06_ScienceResult_Choice_SabotagedPlayer
+  - expect:
+      vars: { duel: { loser: 'A' } }
+      shows: [Gen2_Martial_Duel_07_Outcome_Narrative_Wounded_Chemistry_Fragment]
+
+- name: 'A duel of Biology: the loser dies'
+  start: Gen2_Martial_Duel_04_Meeting
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    saboteur: 'A'
+    sabotagedPlayer: 'B'
+    round: 7
+    duel: { type: 'science' }
+  draws:
+    Gen2_Martial_Duel_04_Meeting_DuelScience: ['biology', 'engineering', 'chemistry', 'occult']
+    Gen2_Martial_Duel_07_Outcome_DuelOutcome: 1
+  steps:
+  - follow: Gen2_Martial_Duel_04_Meeting_Click
+  - expect: { shows: [Focus_Biology, Gen2_Martial_Duel_05_MomentOfTruth_Narrative_Science] }
+  - accept: Click_ToContinue
+  - expect: { shows: [Gen2_Martial_Duel_06_ScienceResult_Prompt] }
+  - follow: Gen2_Martial_Duel_06_ScienceResult_Choice_Saboteur
+  - expect:
+      vars: { duel: { loser: 'B' } }
+      shows: [Gen2_Martial_Duel_07_Outcome_Narrative_Death_Biology_Fragment]
+
+- name: 'A duel of Biology: the loser is wounded'
+  start: Gen2_Martial_Duel_04_Meeting
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    saboteur: 'A'
+    sabotagedPlayer: 'B'
+    round: 7
+    duel: { type: 'science' }
+  draws:
+    Gen2_Martial_Duel_04_Meeting_DuelScience: ['biology', 'engineering', 'chemistry', 'occult']
+    Gen2_Martial_Duel_07_Outcome_DuelOutcome: 2
+  steps:
+  - follow: Gen2_Martial_Duel_04_Meeting_Click
+  - expect: { shows: [Focus_Biology, Gen2_Martial_Duel_05_MomentOfTruth_Narrative_Science] }
+  - accept: Click_ToContinue
+  - expect: { shows: [Gen2_Martial_Duel_06_ScienceResult_Prompt] }
+  - follow: Gen2_Martial_Duel_06_ScienceResult_Choice_Saboteur
+  - expect:
+      vars: { duel: { loser: 'B' } }
+      shows: [Gen2_Martial_Duel_07_Outcome_Narrative_Wounded_Biology_Fragment]
+
+- name: 'A duel of Occult: the loser dies'
+  start: Gen2_Martial_Duel_04_Meeting
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    saboteur: 'A'
+    sabotagedPlayer: 'B'
+    round: 7
+    duel: { type: 'science' }
+  draws:
+    Gen2_Martial_Duel_04_Meeting_DuelScience: ['occult', 'engineering', 'chemistry', 'biology']
+    Gen2_Martial_Duel_07_Outcome_DuelOutcome: 1
+  steps:
+  - follow: Gen2_Martial_Duel_04_Meeting_Click
+  - expect: { shows: [Focus_Occult, Gen2_Martial_Duel_05_MomentOfTruth_Narrative_Science] }
+  - accept: Click_ToContinue
+  - expect: { shows: [Gen2_Martial_Duel_06_ScienceResult_Prompt] }
+  - follow: Gen2_Martial_Duel_06_ScienceResult_Choice_Saboteur
+  - expect:
+      vars: { duel: { loser: 'B' } }
+      shows: [Gen2_Martial_Duel_07_Outcome_Narrative_Death_Occult_Fragment]
+
+- name: 'A duel of Occult: the loser is wounded'
+  start: Gen2_Martial_Duel_04_Meeting
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    saboteur: 'A'
+    sabotagedPlayer: 'B'
+    round: 7
+    duel: { type: 'science' }
+  draws:
+    Gen2_Martial_Duel_04_Meeting_DuelScience: ['occult', 'engineering', 'chemistry', 'biology']
+    Gen2_Martial_Duel_07_Outcome_DuelOutcome: 2
+  steps:
+  - follow: Gen2_Martial_Duel_04_Meeting_Click
+  - expect: { shows: [Focus_Occult, Gen2_Martial_Duel_05_MomentOfTruth_Narrative_Science] }
+  - accept: Click_ToContinue
+  - expect: { shows: [Gen2_Martial_Duel_06_ScienceResult_Prompt] }
+  - follow: Gen2_Martial_Duel_06_ScienceResult_Choice_Saboteur
+  - expect:
+      vars: { duel: { loser: 'B' } }
+      shows: [Gen2_Martial_Duel_07_Outcome_Narrative_Wounded_Occult_Fragment]
+
+- name: 'A tied duel of science has no loser'
+  start: Gen2_Martial_Duel_06_ScienceResult
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    saboteur: 'A'
+    sabotagedPlayer: 'B'
+    round: 7
+    duel: { type: 'science', science: 'occult', loser: 'A' }
+  steps:
+  - follow: Gen2_Martial_Duel_06_ScienceResult_Choice_Tied
+  - expect: { passage: Gen2_Martial_Duel_07_ScienceTie, vars: { duel: { loser: '' } }, shows: [Gen2_Martial_Duel_07_ScienceTie_Narrative] }

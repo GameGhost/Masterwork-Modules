@@ -6,79 +6,91 @@ tags:
 - 'revised'
 layout: 'narration'
 nodes:
+- type: 'let'
+  var: 'crownMoveLeftText'
+  # ../en-US.restext:1819 | "Move the Crown token \"1 ..."
+  expr: 'decree.benevolentMovesCrown ? "restext://Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_Directive_MoveCrownLeft_Fragment" : ""'
+- type: 'let'
+  var: 'crownMoveRightText'
+  # ../en-US.restext:1820 | "Move the Crown token \"1 ..."
+  expr: 'decree.ironFistMovesCrown ? "restext://Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_Directive_MoveCrownRight_Fragment" : ""'
 # ../.source/ATimeofWar_Eng_v8.cs:27776
 - type: 'text'
-  # ../en-US.restext:237 | "**Carefully hand the Stor..."
+  # ../en-US.restext:236 | "**Carefully hand the Stor..."
   value: 'restext://Storybook_HandToReigntemp_ReadAloud'
 # ../.source/ATimeofWar_Eng_v8.cs:27780
 - type: 'break'
   style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:27784
 - type: 'text'
-  # ../en-US.restext:1947 | "**Freedom of Speech**"
+  # ../en-US.restext:1946 | "**Freedom of Speech**"
   value: 'restext://Gen3_MonarchReign_RoyalAdvisor_03_FreedomOfSpeech_Heading'
 # ../.source/ATimeofWar_Eng_v8.cs:27786
 - type: 'break'
   style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:27788
 - type: 'text'
-  # ../en-US.restext:1948 | "Civil war and the bloodsh..."
+  # ../en-US.restext:1947 | "Civil war and the bloodsh..."
   value: 'restext://Gen3_MonarchReign_RoyalAdvisor_03_FreedomOfSpeech_Narrative_01'
 # ../.source/ATimeofWar_Eng_v8.cs:27789
 - type: 'break'
   style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:27791
 - type: 'text'
-  # ../en-US.restext:1949 | "The advisor was tasked wi..."
+  # ../en-US.restext:1948 | "The advisor was tasked wi..."
   value: 'restext://Gen3_MonarchReign_RoyalAdvisor_03_FreedomOfSpeech_Narrative_02'
 # ../.source/ATimeofWar_Eng_v8.cs:27792
 - type: 'break'
   style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:27796
 - type: 'text'
-  # ../en-US.restext:130 | "**The choice was clear to..."
+  # ../en-US.restext:129 | "**The choice was clear to..."
   value: 'restext://Heading_ChoiceWasClear_IChose'
 # ../.source/ATimeofWar_Eng_v8.cs:27798
 - type: 'break'
   style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:27801
 - type: 'link'
-  # ../en-US.restext:1950 | "Allow Demonstrations. "
+  # ../en-US.restext:1949 | "Allow Demonstrations. "
   label: 'restext://Gen3_MonarchReign_RoyalAdvisor_03_FreedomOfSpeech_Choice_Benevolent'
   target: 'Gen3_MonarchReign_RoyalAdvisor_04_FreedomOfSpeechResult' # ./Gen3_MonarchReign_RoyalAdvisor_04_FreedomOfSpeechResult.mws.yaml
   snapshot: true
   onclick:
   # ../.source/ATimeofWar_Eng_v8.cs:27816
   - type: 'assign'
-    var: 'advisorChoice'
-    expr: '1'
+    var: 'decree.ruling'
+    expr: '"benevolent"'
   # ../.source/ATimeofWar_Eng_v8.cs:27817
   - type: 'assign'
     var: 'benevolentDecreeCount[reigningPlayer]'
     expr: 'benevolentDecreeCount[reigningPlayer] + 1'
 # ../.source/ATimeofWar_Eng_v8.cs:27802
 - type: 'text'
-  # ../en-US.restext:1951 | "_This will result in: {cr..."
+  # ../en-US.restext:1950 | "_This will result in: {cr..."
   value: 'restext://Gen3_MonarchReign_RoyalAdvisor_03_FreedomOfSpeech_Directive_BenevolentResult'
+  lets:
+  - 'crownMoveLeftText'
 # ../.source/ATimeofWar_Eng_v8.cs:27804
 - type: 'break'
   style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:27807
 - type: 'link'
-  # ../en-US.restext:1952 | "Crack Down."
+  # ../en-US.restext:1951 | "Crack Down."
   label: 'restext://Gen3_MonarchReign_RoyalAdvisor_03_FreedomOfSpeech_Choice_IronFist'
   target: 'Gen3_MonarchReign_RoyalAdvisor_04_FreedomOfSpeechResult' # ./Gen3_MonarchReign_RoyalAdvisor_04_FreedomOfSpeechResult.mws.yaml
   snapshot: true
   onclick:
   # ../.source/ATimeofWar_Eng_v8.cs:27843
   - type: 'assign'
-    var: 'advisorChoice'
-    expr: '2'
+    var: 'decree.ruling'
+    expr: '"ironFist"'
   # ../.source/ATimeofWar_Eng_v8.cs:27844
   - type: 'assign'
     var: 'ironFistDecreeCount[reigningPlayer]'
     expr: 'ironFistDecreeCount[reigningPlayer] + 1'
 # ../.source/ATimeofWar_Eng_v8.cs:27808
 - type: 'text'
-  # ../en-US.restext:1953 | "_This will result in: {cr..."
+  # ../en-US.restext:1952 | "_This will result in: {cr..."
   value: 'restext://Gen3_MonarchReign_RoyalAdvisor_03_FreedomOfSpeech_Directive_IronFistResult'
+  lets:
+  - 'crownMoveRightText'

@@ -6,79 +6,91 @@ tags:
 - 'revised'
 layout: 'narration'
 nodes:
+- type: 'let'
+  var: 'crownMoveLeftText'
+  # ../en-US.restext:1819 | "Move the Crown token \"1 ..."
+  expr: 'decree.benevolentMovesCrown ? "restext://Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_Directive_MoveCrownLeft_Fragment" : ""'
+- type: 'let'
+  var: 'crownMoveRightText'
+  # ../en-US.restext:1820 | "Move the Crown token \"1 ..."
+  expr: 'decree.ironFistMovesCrown ? "restext://Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_Directive_MoveCrownRight_Fragment" : ""'
 # ../.source/ATimeofWar_Eng_v8.cs:28197
 - type: 'text'
-  # ../en-US.restext:237 | "**Carefully hand the Stor..."
+  # ../en-US.restext:236 | "**Carefully hand the Stor..."
   value: 'restext://Storybook_HandToReigntemp_ReadAloud'
 # ../.source/ATimeofWar_Eng_v8.cs:28201
 - type: 'break'
   style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:28205
 - type: 'text'
-  # ../en-US.restext:1983 | "**Weapon Technology**"
+  # ../en-US.restext:1982 | "**Weapon Technology**"
   value: 'restext://Gen3_MonarchReign_RoyalAdvisor_03_WeaponTechnology_Heading'
 # ../.source/ATimeofWar_Eng_v8.cs:28207
 - type: 'break'
   style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:28209
 - type: 'text'
-  # ../en-US.restext:1984 | "The war had taken its tol..."
+  # ../en-US.restext:1983 | "The war had taken its tol..."
   value: 'restext://Gen3_MonarchReign_RoyalAdvisor_03_WeaponTechnology_Narrative_01'
 # ../.source/ATimeofWar_Eng_v8.cs:28210
 - type: 'break'
   style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:28212
 - type: 'text'
-  # ../en-US.restext:1985 | "The question had little s..."
+  # ../en-US.restext:1984 | "The question had little s..."
   value: 'restext://Gen3_MonarchReign_RoyalAdvisor_03_WeaponTechnology_Narrative_02'
 # ../.source/ATimeofWar_Eng_v8.cs:28214
 - type: 'break'
   style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:28218
 - type: 'text'
-  # ../en-US.restext:1986 | "**The choice was obvious ..."
+  # ../en-US.restext:1985 | "**The choice was obvious ..."
   value: 'restext://Gen3_MonarchReign_RoyalAdvisor_03_WeaponTechnology_Prompt'
 # ../.source/ATimeofWar_Eng_v8.cs:28220
 - type: 'break'
   style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:28223
 - type: 'link'
-  # ../en-US.restext:1987 | "Legalize their sale."
+  # ../en-US.restext:1986 | "Legalize their sale."
   label: 'restext://Gen3_MonarchReign_RoyalAdvisor_03_WeaponTechnology_Choice_Benevolent'
   target: 'Gen3_MonarchReign_RoyalAdvisor_04_WeaponTechnologyResult' # ./Gen3_MonarchReign_RoyalAdvisor_04_WeaponTechnologyResult.mws.yaml
   snapshot: true
   onclick:
   # ../.source/ATimeofWar_Eng_v8.cs:28240
   - type: 'assign'
-    var: 'advisorChoice'
-    expr: '1'
+    var: 'decree.ruling'
+    expr: '"benevolent"'
   # ../.source/ATimeofWar_Eng_v8.cs:28241
   - type: 'assign'
     var: 'benevolentDecreeCount[reigningPlayer]'
     expr: 'benevolentDecreeCount[reigningPlayer] + 1'
 # ../.source/ATimeofWar_Eng_v8.cs:28224
 - type: 'text'
-  # ../en-US.restext:1988 | "_This will result in: {cr..."
+  # ../en-US.restext:1987 | "_This will result in: {cr..."
   value: 'restext://Gen3_MonarchReign_RoyalAdvisor_03_WeaponTechnology_Directive_BenevolentResult'
+  lets:
+  - 'crownMoveLeftText'
 # ../.source/ATimeofWar_Eng_v8.cs:28227
 - type: 'break'
   style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:28230
 - type: 'link'
-  # ../en-US.restext:1989 | "Restrict their sale."
+  # ../en-US.restext:1988 | "Restrict their sale."
   label: 'restext://Gen3_MonarchReign_RoyalAdvisor_03_WeaponTechnology_Choice_IronFist'
   target: 'Gen3_MonarchReign_RoyalAdvisor_04_WeaponTechnologyResult' # ./Gen3_MonarchReign_RoyalAdvisor_04_WeaponTechnologyResult.mws.yaml
   snapshot: true
   onclick:
   # ../.source/ATimeofWar_Eng_v8.cs:28267
   - type: 'assign'
-    var: 'advisorChoice'
-    expr: '2'
+    var: 'decree.ruling'
+    expr: '"ironFist"'
   # ../.source/ATimeofWar_Eng_v8.cs:28268
   - type: 'assign'
     var: 'ironFistDecreeCount[reigningPlayer]'
     expr: 'ironFistDecreeCount[reigningPlayer] + 1'
 # ../.source/ATimeofWar_Eng_v8.cs:28231
 - type: 'text'
-  # ../en-US.restext:1990 | "_This will result in: {cr..."
+  # ../en-US.restext:1989 | "_This will result in: {cr..."
   value: 'restext://Gen3_MonarchReign_RoyalAdvisor_03_WeaponTechnology_Directive_IronFistResult'
+  lets:
+  - 'crownMoveRightText'

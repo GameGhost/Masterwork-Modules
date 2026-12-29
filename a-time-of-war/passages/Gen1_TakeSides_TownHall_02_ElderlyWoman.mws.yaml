@@ -6,66 +6,66 @@ layout: 'narration'
 nodes:
 # ../.source/ATimeofWar_Eng_v8.cs:2354
 - type: 'text'
-  # ../en-US.restext:238 | "**Carefully pick up this ..."
+  # ../en-US.restext:237 | "**Carefully pick up this ..."
   value: 'restext://Storybook_PickUpDevicePrivate'
 # ../.source/ATimeofWar_Eng_v8.cs:2357
 - type: 'break'
   style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:2362
 - type: 'popup'
-  # ../en-US.restext:39 | "Once you are ready, click..."
+  # ../en-US.restext:38 | "Once you are ready, click..."
   label: 'restext://Click_RevealSecretConversation'
   layout: 'reveal'
-  # ../en-US.restext:278 | "Close"
+  # ../en-US.restext:277 | "Close"
   cancel: 'restext://UIButton_Close'
   snapshot: true
   content:
   # ../.source/ATimeofWar_Eng_v8.cs:2378
   - type: 'text'
-    # ../en-US.restext:359 | "The older woman smiled as..."
+    # ../en-US.restext:358 | "The older woman smiled as..."
     value: 'restext://Gen1_TakeSides_TownHall_02_ElderlyWoman_Narrative_01'
   # ../.source/ATimeofWar_Eng_v8.cs:2380
   - type: 'break'
     style: 'paragraph'
   # ../.source/ATimeofWar_Eng_v8.cs:2382
   - type: 'text'
-    # ../en-US.restext:360 | "\"The rumor is that the U..."
+    # ../en-US.restext:359 | "\"The rumor is that the U..."
     value: 'restext://Gen1_TakeSides_TownHall_02_ElderlyWoman_Narrative_02'
   # ../.source/ATimeofWar_Eng_v8.cs:2384
   - type: 'break'
     style: 'paragraph'
   # ../.source/ATimeofWar_Eng_v8.cs:2386
   - type: 'text'
-    # ../en-US.restext:361 | "I was able to interpret h..."
+    # ../en-US.restext:360 | "I was able to interpret h..."
     value: 'restext://Gen1_TakeSides_TownHall_02_ElderlyWoman_Narrative_03'
   # ../.source/ATimeofWar_Eng_v8.cs:2392
   - type: 'break'
     style: 'paragraph'
   # ../.source/ATimeofWar_Eng_v8.cs:2394
   - type: 'conditional'
-    if: 'generationTwoPath == 2'
+    if: 'generationTwoPath == "martialLaw"'
     then:
     # ../.source/ATimeofWar_Eng_v8.cs:2396
     - type: 'conditional'
-      if: 'quarteringEnforced == "yes"'
+      if: 'quarteringEnforced'
       then:
       # ../.source/ATimeofWar_Eng_v8.cs:2398
       - type: 'text'
-        # ../en-US.restext:362 | "She continued, \"And if t..."
+        # ../en-US.restext:361 | "She continued, \"And if t..."
         value: 'restext://Gen1_TakeSides_TownHall_02_ElderlyWoman_Narrative_04'
       # ../.source/ATimeofWar_Eng_v8.cs:2405
       - type: 'break'
         style: 'paragraph'
   # ../.source/ATimeofWar_Eng_v8.cs:2410
   - type: 'link'
-    # ../en-US.restext:32 | "When you have finished re..."
+    # ../en-US.restext:31 | "When you have finished re..."
     label: 'restext://Click_FinishedReadingContinue'
     target: '${Gen1_TakeSides_TownHall_02_ElderlyWoman_next}'
     snapshot: true
     onclick:
     # ../.source/ATimeofWar_Eng_v8.cs:2424
     - type: 'conditional'
-      if: 'Gen1_TakeSides_TownHall_02_ElderlyWoman_next == "" || Gen1_TakeSides_TownHall_02_ElderlyWoman_next == 0'
+      if: 'Gen1_TakeSides_TownHall_02_ElderlyWoman_next == ""'
       then:
       # ../.source/ATimeofWar_Eng_v8.cs:2426
       - type: 'assign'
@@ -75,15 +75,13 @@ nodes:
 - type: 'switch'
   on: 'winningFaction'
   cases:
-  # ../en-US.restext:262 | "Separatists"
-  - match: 'restext://Faction_Separatists'
+  - match: 'separatists'
     nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:2366
     - type: 'assign'
       var: 'monarchistBonusSide'
       expr: '"lose"'
-  # ../en-US.restext:274 | "Unified Monarchists"
-  - match: 'restext://Faction_UnifiedMonarchists'
+  - match: 'unifiedMonarchists'
     nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:2370
     - type: 'assign'

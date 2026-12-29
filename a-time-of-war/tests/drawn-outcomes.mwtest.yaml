@@ -1,0 +1,291 @@
+# Passage tests for the drawn outcomes that decide where the story goes: the path into Generation II, the new paradox,
+# the time machine's repairs and the bonus for the largest bribe.
+# The format is in docs/passage-tests.md in the code repo; run them with `ModulePacker test`.
+format: 'mwtest/0.1'
+tests:
+- name: 'The draw leads to the time travel path'
+  start: Intro_02_FathersJournal
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    townName: 'Ashford'
+  draws:
+    Intro_02_FathersJournal_GenerationTwoPath: 0
+  steps:
+  - expect: { vars: { generationTwoPath: 'timeTravel' } }
+
+- name: 'The draw leads to martial law'
+  start: Intro_02_FathersJournal
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    townName: 'Ashford'
+  draws:
+    Intro_02_FathersJournal_GenerationTwoPath: 1
+  steps:
+  - expect: { vars: { generationTwoPath: 'martialLaw' } }
+
+- name: 'A village called Paradox always travels in time'
+  start: Intro_02_FathersJournal
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    townName: 'Para dox'
+  draws:
+    Intro_02_FathersJournal_GenerationTwoPath: 1
+  steps:
+  - expect: { vars: { generationTwoPath: 'timeTravel' } }
+
+- name: 'A village called Destruction always falls under martial law'
+  start: Intro_02_FathersJournal
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    townName: 'destruction'
+  draws:
+    Intro_02_FathersJournal_GenerationTwoPath: 0
+  steps:
+  - expect: { vars: { generationTwoPath: 'martialLaw' } }
+
+- name: 'New paradox: SurgeOfProductivity'
+  start: Gen3_Paradox_R2_NewParadox_01_Trigger
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+  draws:
+    Gen3_Paradox_R2_NewParadox_01_Trigger_ParadoxOutcome: 0
+  steps:
+  - follow: Gen3_Paradox_R2_NewParadox_01_Trigger_Click
+  - expect:
+      vars: { paradoxOutcome: 'surgeOfProductivity' }
+      shows: [Gen3_Paradox_R2_NewParadox_02_Outcome_Title_SurgeOfProductivity, Gen3_Paradox_R2_NewParadox_02_Outcome_Narrative_01, Gen3_Paradox_R2_NewParadox_02_Outcome_Directive_01]
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Paradox_R3_Hub }
+
+- name: 'New paradox: ClarityOfPurpose'
+  start: Gen3_Paradox_R2_NewParadox_01_Trigger
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+  draws:
+    Gen3_Paradox_R2_NewParadox_01_Trigger_ParadoxOutcome: 1
+  steps:
+  - follow: Gen3_Paradox_R2_NewParadox_01_Trigger_Click
+  - expect:
+      vars: { paradoxOutcome: 'clarityOfPurpose' }
+      shows: [Gen3_Paradox_R2_NewParadox_02_Outcome_Title_ClarityOfPurpose, Gen3_Paradox_R2_NewParadox_02_Outcome_Narrative_03, Gen3_Paradox_R2_NewParadox_02_Outcome_Directive_02]
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Paradox_R3_Hub }
+
+- name: 'New paradox: NoneLeftBehind'
+  start: Gen3_Paradox_R2_NewParadox_01_Trigger
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+  draws:
+    Gen3_Paradox_R2_NewParadox_01_Trigger_ParadoxOutcome: 2
+  steps:
+  - follow: Gen3_Paradox_R2_NewParadox_01_Trigger_Click
+  - expect:
+      vars: { paradoxOutcome: 'noneLeftBehind' }
+      shows: [Gen3_Paradox_R2_NewParadox_02_Outcome_Title_NoneLeftBehind, Gen3_Paradox_R2_NewParadox_02_Outcome_Narrative_05, Gen3_Paradox_R2_NewParadox_02_Outcome_Directive_03]
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Paradox_R3_Hub }
+
+- name: 'New paradox: FutureNotes'
+  start: Gen3_Paradox_R2_NewParadox_01_Trigger
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+  draws:
+    Gen3_Paradox_R2_NewParadox_01_Trigger_ParadoxOutcome: 3
+  steps:
+  - follow: Gen3_Paradox_R2_NewParadox_01_Trigger_Click
+  - expect:
+      vars: { paradoxOutcome: 'futureNotes' }
+      shows: [Gen3_Paradox_R2_NewParadox_02_Outcome_Title_FutureNotes, Gen3_Paradox_R2_NewParadox_02_Outcome_Narrative_08, Gen3_Paradox_R2_NewParadox_02_Outcome_Directive_04]
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Paradox_R3_Hub }
+
+- name: 'New paradox: TrustAndBenevolence'
+  start: Gen3_Paradox_R2_NewParadox_01_Trigger
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+  draws:
+    Gen3_Paradox_R2_NewParadox_01_Trigger_ParadoxOutcome: 4
+  steps:
+  - follow: Gen3_Paradox_R2_NewParadox_01_Trigger_Click
+  - expect:
+      vars: { paradoxOutcome: 'trustAndBenevolence' }
+      shows: [Gen3_Paradox_R2_NewParadox_02_Outcome_Title_TrustAndBenevolence, Gen3_Paradox_R2_NewParadox_02_Outcome_Narrative_11, Gen3_Paradox_R2_NewParadox_02_Outcome_Directive_05]
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Paradox_R3_Hub }
+
+- name: 'New paradox: ReturnToSuspicion'
+  start: Gen3_Paradox_R2_NewParadox_01_Trigger
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+  draws:
+    Gen3_Paradox_R2_NewParadox_01_Trigger_ParadoxOutcome: 5
+  steps:
+  - follow: Gen3_Paradox_R2_NewParadox_01_Trigger_Click
+  - expect:
+      vars: { paradoxOutcome: 'returnToSuspicion' }
+      shows: [Gen3_Paradox_R2_NewParadox_02_Outcome_Title_ReturnToSuspicion, Gen3_Paradox_R2_NewParadox_02_Outcome_Narrative_13, Gen3_Paradox_R2_NewParadox_02_Outcome_Directive_06]
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Paradox_R3_HubAfterDisaster }
+
+- name: 'New paradox: Targeted'
+  start: Gen3_Paradox_R2_NewParadox_01_Trigger
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+  draws:
+    Gen3_Paradox_R2_NewParadox_01_Trigger_ParadoxOutcome: 6
+  steps:
+  - follow: Gen3_Paradox_R2_NewParadox_01_Trigger_Click
+  - expect:
+      vars: { paradoxOutcome: 'targeted' }
+      shows: [Gen3_Paradox_R2_NewParadox_02_Outcome_Title_Targeted, Gen3_Paradox_R2_NewParadox_02_Outcome_Narrative_16, Gen3_Paradox_R2_NewParadox_02_Outcome_Directive_08]
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Paradox_R3_Hub }
+
+- name: 'New paradox: UtterCatastrophe'
+  start: Gen3_Paradox_R2_NewParadox_01_Trigger
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+  draws:
+    Gen3_Paradox_R2_NewParadox_01_Trigger_ParadoxOutcome: 7
+  steps:
+  - follow: Gen3_Paradox_R2_NewParadox_01_Trigger_Click
+  - expect:
+      vars: { paradoxOutcome: 'utterCatastrophe' }
+      shows: [Gen3_Paradox_R2_NewParadox_02_Outcome_Title_UtterCatastrophe, Gen3_Paradox_R2_NewParadox_02_Outcome_Narrative_19, Gen3_Paradox_R2_NewParadox_02_Outcome_Directive_09]
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Paradox_R3_HubAfterDisaster }
+
+- name: 'Only an utter catastrophe leaves no monument'
+  start: Gen3_Paradox_R3_GenerationEnd_02_InMemoriam
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    paradoxOutcome: 'utterCatastrophe'
+  steps:
+  - expect: { shows: [Gen3_Paradox_R3_GenerationEnd_02_InMemoriam_Title_NoMonument], hides: [Gen3_Paradox_R3_GenerationEnd_02_InMemoriam_Title_MonumentBuilt] }
+
+- name: 'Any other paradox leaves a monument'
+  start: Gen3_Paradox_R3_GenerationEnd_02_InMemoriam
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    paradoxOutcome: 'returnToSuspicion'
+  steps:
+  - expect: { shows: [Gen3_Paradox_R3_GenerationEnd_02_InMemoriam_Title_MonumentBuilt], hides: [Gen3_Paradox_R3_GenerationEnd_02_InMemoriam_Title_NoMonument] }
+
+- name: 'A game with no new paradox leaves a monument'
+  start: Gen3_Paradox_R3_GenerationEnd_02_InMemoriam
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    paradoxOutcome: ''
+  steps:
+  - expect: { shows: [Gen3_Paradox_R3_GenerationEnd_02_InMemoriam_Title_MonumentBuilt], hides: [Gen3_Paradox_R3_GenerationEnd_02_InMemoriam_Title_NoMonument] }
+
+- name: 'The rusty time machine, with 0 repaired'
+  start: Gen2_TimeTravel_R3_GenerationEnd_04_TimeMachineCheck
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+  steps:
+  - follow: Gen2_TimeTravel_R3_GenerationEnd_04_TimeMachineCheck_Choice_Zero
+  - expect:
+      vars: { timeMachineRepairCount: 0 }
+      shows: [Gen2_TimeTravel_R3_GenerationEnd_05_RustyTimeMachine_Narrative_01]
+      hides: [Gen2_TimeTravel_R3_GenerationEnd_05_RustyTimeMachine_Narrative_03]
+
+- name: 'The rusty time machine, with 1 repaired'
+  start: Gen2_TimeTravel_R3_GenerationEnd_04_TimeMachineCheck
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+  steps:
+  - follow: Gen2_TimeTravel_R3_GenerationEnd_04_TimeMachineCheck_Choice_One
+  - expect:
+      vars: { timeMachineRepairCount: 1 }
+      shows: [Gen2_TimeTravel_R3_GenerationEnd_05_RustyTimeMachine_Narrative_03, TimeMachineRepairCount_One]
+      hides: [Gen2_TimeTravel_R3_GenerationEnd_05_RustyTimeMachine_Narrative_01]
+
+- name: 'The rusty time machine, with 2 repaired'
+  start: Gen2_TimeTravel_R3_GenerationEnd_04_TimeMachineCheck
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+  steps:
+  - follow: Gen2_TimeTravel_R3_GenerationEnd_04_TimeMachineCheck_Choice_Two
+  - expect:
+      vars: { timeMachineRepairCount: 2 }
+      shows: [Gen2_TimeTravel_R3_GenerationEnd_05_RustyTimeMachine_Narrative_03, TimeMachineRepairCount_Two]
+      hides: [Gen2_TimeTravel_R3_GenerationEnd_05_RustyTimeMachine_Narrative_01]
+
+- name: 'Drawing 1 for the largest bribe''s reward gives false'
+  start: Gen2_Martial_R1_Intro_01_Separatists
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+  draws:
+    Gen2_Martial_R1_Intro_01_Separatists_LargestBribeBonus: 1
+  steps:
+  - expect: { vars: { largestBribeRewarded: false } }
+
+- name: 'Drawing 2 for the largest bribe''s reward gives true'
+  start: Gen2_Martial_R1_Intro_01_Separatists
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+  draws:
+    Gen2_Martial_R1_Intro_01_Separatists_LargestBribeBonus: 2
+  steps:
+  - expect: { vars: { largestBribeRewarded: true } }
+
+- name: 'A successful bribe, with the largest one rewarded: true'
+  start: Gen2_Martial_R2_MilitaryBribe_04_Success
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    largestBribeRewarded: true
+  steps:
+  - expect: { shows: [Gen2_Martial_R2_MilitaryBribe_04_Success_Directive_01] }
+
+- name: 'A successful bribe, with the largest one rewarded: false'
+  start: Gen2_Martial_R2_MilitaryBribe_04_Success
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    largestBribeRewarded: false
+  steps:
+  - expect: { hides: [Gen2_Martial_R2_MilitaryBribe_04_Success_Directive_01] }

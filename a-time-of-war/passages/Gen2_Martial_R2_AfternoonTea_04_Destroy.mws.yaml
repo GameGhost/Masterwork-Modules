@@ -2,14 +2,18 @@
 ---
 format: 'mws/0.6'
 passage_id: 'Gen2_Martial_R2_AfternoonTea_04_Destroy'
-# ../en-US.restext:1224 | "A Destructive Success"
+# ../en-US.restext:1223 | "A Destructive Success"
 title: 'restext://Gen2_Martial_R2_AfternoonTea_04_Destroy_Title'
 layout: 'narration'
 nodes:
+- type: 'let'
+  var: 'afternoonTeaTargetText'
+  # ../en-US.restext:258 | Building_Outpost | "Outpost"
+  # ../en-US.restext:238 | Building_Barracks | "Barracks"
+  expr: 'afternoonTeaTarget == "outpost" ? "restext://Building_Outpost" : "restext://Building_Barracks"'
 # ../.source/ATimeofWar_Eng_v8.cs:18659
 - type: 'conditional'
-  # ../en-US.restext:259 | "Outpost"
-  if: 'afternoonTeaTarget == "restext://Building_Outpost"'
+  if: 'afternoonTeaTarget == "outpost"'
   then:
   # ../.source/ATimeofWar_Eng_v8.cs:18661
   - type: 'assign'
@@ -19,13 +23,11 @@ nodes:
   # Laborer's Union went earlier, as in Gen2_Martial_R2_Sabotage_01_SecondOffer.
   - type: 'assign'
     var: 'sabotagePage'
-    # ../en-US.restext:1167 | "Laborer's Union"
-    expr: 'sabotagedBuilding1 == "restext://Building_LaborersUnion" ? 7 : 8'
+    expr: 'sabotagedBuilding1 == "laborersUnion" ? 7 : 8'
   # Not in the source: record the destroyed Outpost, as Gen2_Martial_R2_Sabotage_01_SecondOffer does.
   - type: 'assign'
     var: 'sabotagedBuilding2'
-    # ../en-US.restext:259 | "Outpost"
-    expr: '"restext://Building_Outpost"'
+    expr: '"outpost"'
   else:
   # ../.source/ATimeofWar_Eng_v8.cs:18666
   - type: 'assign'
@@ -39,27 +41,27 @@ nodes:
   # treating it as standing.
   - type: 'assign'
     var: 'sabotagedBuilding1'
-    # ../en-US.restext:239 | "Barracks"
-    expr: '"restext://Building_Barracks"'
+    expr: '"barracks"'
 # Not in the source: like the other sabotage confirmations, have the Late setup name the page.
 - type: 'assign'
   var: 'secondBuildingDestroyed'
-  expr: '1'
+  expr: 'true'
 # ../.source/ATimeofWar_Eng_v8.cs:18670
 - type: 'text'
-  # ../en-US.restext:1225 | "The {afternoonTeaTarget} ..."
+  # ../en-US.restext:1224 | "The {afternoonTeaTargetTe..."
   value: 'restext://Gen2_Martial_R2_AfternoonTea_04_Destroy_Narrative_01'
+  lets:
+  - 'afternoonTeaTargetText'
 # ../.source/ATimeofWar_Eng_v8.cs:18677
 - type: 'break'
   style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:18679
 - type: 'conditional'
-  # ../en-US.restext:239 | "Barracks"
-  if: 'afternoonTeaTarget == "restext://Building_Barracks"'
+  if: 'afternoonTeaTarget == "barracks"'
   then:
   # ../.source/ATimeofWar_Eng_v8.cs:18681
   - type: 'text'
-    # ../en-US.restext:1226 | "With minimal casualties, ..."
+    # ../en-US.restext:1225 | "With minimal casualties, ..."
     value: 'restext://Gen2_Martial_R2_AfternoonTea_04_Destroy_Narrative_02'
   # ../.source/ATimeofWar_Eng_v8.cs:18683
   - type: 'break'
@@ -70,10 +72,10 @@ nodes:
 # ../.source/ATimeofWar_Eng_v8.cs:18690
 - type: 'popup'
   layout: 'setup'
-  # ../en-US.restext:27 | "Click to continue..."
+  # ../en-US.restext:26 | "Click to continue..."
   label: 'restext://Click_ToContinue'
   target: 'Gen2_Martial_R2_EndOfRound' # ./Gen2_Martial_R2_EndOfRound.mws.yaml
-  # ../en-US.restext:278 | "Close"
+  # ../en-US.restext:277 | "Close"
   okay: 'restext://UIButton_Close'
   snapshot: true
   header:
@@ -89,20 +91,20 @@ nodes:
       then:
       # ../.source/ATimeofWar_Eng_v8.cs:18707
       - type: 'text'
-        # ../en-US.restext:1227 | "Move the {icon:angrymob_i..."
+        # ../en-US.restext:1226 | "Move the {icon:angrymob_i..."
         value: 'restext://Gen2_Martial_R2_AfternoonTea_04_Destroy_Directive_AngryMob_TwoOrThreePlayers'
     - if: 'playerCount > 3'
       then:
       # ../.source/ATimeofWar_Eng_v8.cs:18707
       - type: 'text'
-        # ../en-US.restext:1228 | "Move the {icon:angrymob_i..."
+        # ../en-US.restext:1227 | "Move the {icon:angrymob_i..."
         value: 'restext://Gen2_Martial_R2_AfternoonTea_04_Destroy_Directive_AngryMob_FourOrMorePlayers'
   # ../.source/ATimeofWar_Eng_v8.cs:18724
   - type: 'break'
     style: 'paragraph'
   # ../.source/ATimeofWar_Eng_v8.cs:18726
   - type: 'text'
-    # ../en-US.restext:1229 | "All players must discard ..."
+    # ../en-US.restext:1228 | "All players must discard ..."
     value: 'restext://Gen2_Martial_R2_AfternoonTea_04_Destroy_Directive_01'
   # ../.source/ATimeofWar_Eng_v8.cs:18727
   - type: 'break'
@@ -113,5 +115,5 @@ nodes:
     then:
     # ../.source/ATimeofWar_Eng_v8.cs:18731
     - type: 'text'
-      # ../en-US.restext:1230 | "All players who voted **N..."
+      # ../en-US.restext:1229 | "All players who voted **N..."
       value: 'restext://Gen2_Martial_R2_AfternoonTea_04_Destroy_Directive_02'

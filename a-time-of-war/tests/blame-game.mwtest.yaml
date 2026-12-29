@@ -25,7 +25,7 @@ tests:
       offers: [{ key: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame, with: { player: 'A' } }]
       hides: [{ key: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame, with: { player: 'B' } }]
   - follow: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_StaySilent
-  - expect: { passage: Gen2_TimeTravel_R2_BlameGame_06_Reveal, vars: { blamedPlayer: 'B', blameOutcome: 1 } }
+  - expect: { passage: Gen2_TimeTravel_R2_BlameGame_06_Reveal, vars: { blamedPlayer: 'B', blameOutcome: 'oneBlamed' } }
   - follow: Click_ToContinue
   - expect:
       passage: Gen2_TimeTravel_R2_BlameGame_07_OneBlamed
@@ -53,7 +53,7 @@ tests:
       offers: [{ key: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame, with: { player: 'A' } }]
       hides: [{ key: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame, with: { player: 'B' } }]
   - follow: { key: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame, with: { player: 'A' } }
-  - expect: { passage: Gen2_TimeTravel_R2_BlameGame_06_Reveal, vars: { blamedPlayer: '', blameOutcome: 0 } }
+  - expect: { passage: Gen2_TimeTravel_R2_BlameGame_06_Reveal, vars: { blamedPlayer: '', blameOutcome: 'noneSingledOut' } }
   - follow: Click_ToContinue
   - expect:
       passage: Gen2_TimeTravel_R2_BlameGame_07_NoneSingledOut
@@ -81,7 +81,7 @@ tests:
       offers: [{ key: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame, with: { player: 'A' } }]
       hides: [{ key: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame, with: { player: 'B' } }]
   - follow: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_StaySilent
-  - expect: { passage: Gen2_TimeTravel_R2_BlameGame_06_Reveal, vars: { blamedPlayer: '', blameOutcome: 2 } }
+  - expect: { passage: Gen2_TimeTravel_R2_BlameGame_06_Reveal, vars: { blamedPlayer: '', blameOutcome: 'allSilent' } }
   - follow: Click_ToContinue
   - expect: { passage: Gen2_TimeTravel_R3_Hub }
 
@@ -114,7 +114,7 @@ tests:
       offers: [{ key: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame, with: { player: 'A' } }, { key: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame, with: { player: 'B' } }]
       hides: [{ key: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame, with: { player: 'C' } }]
   - follow: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_StaySilent
-  - expect: { passage: Gen2_TimeTravel_R2_BlameGame_06_Reveal, vars: { blamedPlayer: 'C', blameOutcome: 1 } }
+  - expect: { passage: Gen2_TimeTravel_R2_BlameGame_06_Reveal, vars: { blamedPlayer: 'C', blameOutcome: 'oneBlamed' } }
   - follow: Click_ToContinue
   - expect:
       passage: Gen2_TimeTravel_R2_BlameGame_07_OneBlamed
@@ -149,7 +149,7 @@ tests:
       offers: [{ key: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame, with: { player: 'A' } }, { key: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame, with: { player: 'B' } }]
       hides: [{ key: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame, with: { player: 'C' } }]
   - follow: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_StaySilent
-  - expect: { passage: Gen2_TimeTravel_R2_BlameGame_06_Reveal, vars: { blamedPlayer: '', blameOutcome: 0 } }
+  - expect: { passage: Gen2_TimeTravel_R2_BlameGame_06_Reveal, vars: { blamedPlayer: '', blameOutcome: 'noneSingledOut' } }
   - follow: Click_ToContinue
   - expect:
       passage: Gen2_TimeTravel_R2_BlameGame_07_NoneSingledOut
@@ -192,7 +192,7 @@ tests:
       offers: [{ key: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame, with: { player: 'A' } }, { key: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame, with: { player: 'B' } }, { key: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame, with: { player: 'C' } }]
       hides: [{ key: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame, with: { player: 'D' } }]
   - follow: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_StaySilent
-  - expect: { passage: Gen2_TimeTravel_R2_BlameGame_06_Reveal, vars: { blamedPlayer: 'D', blameOutcome: 1 } }
+  - expect: { passage: Gen2_TimeTravel_R2_BlameGame_06_Reveal, vars: { blamedPlayer: 'D', blameOutcome: 'oneBlamed' } }
   - follow: Click_ToContinue
   - expect:
       passage: Gen2_TimeTravel_R2_BlameGame_07_OneBlamed
@@ -234,7 +234,7 @@ tests:
       offers: [{ key: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame, with: { player: 'A' } }, { key: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame, with: { player: 'B' } }, { key: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame, with: { player: 'C' } }]
       hides: [{ key: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame, with: { player: 'D' } }]
   - follow: Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_StaySilent
-  - expect: { passage: Gen2_TimeTravel_R2_BlameGame_06_Reveal, vars: { blamedPlayer: '', blameOutcome: 0 } }
+  - expect: { passage: Gen2_TimeTravel_R2_BlameGame_06_Reveal, vars: { blamedPlayer: '', blameOutcome: 'noneSingledOut' } }
   - follow: Click_ToContinue
   - expect:
       passage: Gen2_TimeTravel_R2_BlameGame_07_NoneSingledOut
@@ -254,7 +254,7 @@ tests:
       shows: [Gen2_TimeTravel_R2_BlameGame_06_Reveal_Directive_OneFlagBuyer]
       hides: [Gen2_TimeTravel_R2_BlameGame_06_Reveal_Directive_SeveralFlagBuyers]
   - accept: Click_ToContinue
-  - expect: { passage: Gen2_TimeTravel_R2_BlameGame_07_OneBlamed, vars: { blamedPlayer: 'A', blameOutcome: 1 } }
+  - expect: { passage: Gen2_TimeTravel_R2_BlameGame_07_OneBlamed, vars: { blamedPlayer: 'A', blameOutcome: 'oneBlamed' } }
 
 - name: 'Several players bought a flag, and the blamed player follows'
   start: Gen2_TimeTravel_R2_BlameGame_06_Reveal
@@ -269,4 +269,4 @@ tests:
       shows: [Gen2_TimeTravel_R2_BlameGame_06_Reveal_Directive_SeveralFlagBuyers]
       hides: [Gen2_TimeTravel_R2_BlameGame_06_Reveal_Directive_OneFlagBuyer]
   - accept: Click_ToContinue
-  - expect: { passage: Gen2_TimeTravel_R2_BlameGame_07_OneBlamed, vars: { blamedPlayer: 'A', blameOutcome: 1 } }
+  - expect: { passage: Gen2_TimeTravel_R2_BlameGame_07_OneBlamed, vars: { blamedPlayer: 'A', blameOutcome: 'oneBlamed' } }

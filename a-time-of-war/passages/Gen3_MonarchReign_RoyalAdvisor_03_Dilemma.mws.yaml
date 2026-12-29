@@ -6,38 +6,80 @@ tags:
 - 'revised'
 layout: 'narration'
 nodes:
+- type: 'let'
+  var: 'benevolentEffectText'
+  # ../en-US.restext:1805 | Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_1 | "Gain $3"
+  # ../en-US.restext:1806 | Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_2 | "Search the Experiment dec..."
+  # ../en-US.restext:1807 | Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_3 | "Gain 2 Ingredients."
+  # ../en-US.restext:1808 | Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_4 | "Gain 2 Compulsion cards."
+  # ../en-US.restext:1809 | Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_5 | "Lose 2 {icon:creepy_icon} ."
+  # ../en-US.restext:1810 | Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_6 | "Lose 2 {icon:insanity_icon} ."
+  # ../en-US.restext:1811 | Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_7 | "Gain 1 Knowledge of your ..."
+  # ../en-US.restext:1812 | Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_8 | "Gain 2 Knowledge of your ..."
+  # ../en-US.restext:1813 | Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_9 | "Gain an Estate Upgrade fo..."
+  # ../en-US.restext:1814 | Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_10 | "Immediately take a Record..."
+  # ../en-US.restext:1815 | Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_11 | "Gain $1 and Gain 1 Ingredient."
+  # ../en-US.restext:1816 | Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_12 | "Gain $1 and Gain 1 Knowle..."
+  # ../en-US.restext:1817 | Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_13 | "Gain 3VP."
+  # ../en-US.restext:1818 | Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_14 | "Immediately take a Perfor..."
+  expr: 'decree.benevolentEffect == "gainMoney" ? "restext://Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_1" : decree.benevolentEffect == "searchExperimentDeck" ? "restext://Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_2" : decree.benevolentEffect == "gainIngredients" ? "restext://Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_3" : decree.benevolentEffect == "gainCompulsions" ? "restext://Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_4" : decree.benevolentEffect == "loseCreepy" ? "restext://Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_5" : decree.benevolentEffect == "loseInsanity" ? "restext://Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_6" : decree.benevolentEffect == "gainKnowledge" ? "restext://Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_7" : decree.benevolentEffect == "gainTwoKnowledge" ? "restext://Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_8" : decree.benevolentEffect == "discountedEstateUpgrade" ? "restext://Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_9" : decree.benevolentEffect == "recordKnowledge" ? "restext://Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_10" : decree.benevolentEffect == "gainMoneyAndIngredient" ? "restext://Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_11" : decree.benevolentEffect == "gainMoneyAndKnowledge" ? "restext://Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_12" : decree.benevolentEffect == "gainVP" ? "restext://Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_13" : "restext://Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_14"'
+- type: 'let'
+  var: 'ironFistEffectText'
+  # ../en-US.restext:1805 | Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_1 | "Gain $3"
+  # ../en-US.restext:1806 | Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_2 | "Search the Experiment dec..."
+  # ../en-US.restext:1807 | Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_3 | "Gain 2 Ingredients."
+  # ../en-US.restext:1808 | Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_4 | "Gain 2 Compulsion cards."
+  # ../en-US.restext:1809 | Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_5 | "Lose 2 {icon:creepy_icon} ."
+  # ../en-US.restext:1810 | Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_6 | "Lose 2 {icon:insanity_icon} ."
+  # ../en-US.restext:1811 | Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_7 | "Gain 1 Knowledge of your ..."
+  # ../en-US.restext:1812 | Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_8 | "Gain 2 Knowledge of your ..."
+  # ../en-US.restext:1813 | Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_9 | "Gain an Estate Upgrade fo..."
+  # ../en-US.restext:1814 | Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_10 | "Immediately take a Record..."
+  # ../en-US.restext:1815 | Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_11 | "Gain $1 and Gain 1 Ingredient."
+  # ../en-US.restext:1816 | Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_12 | "Gain $1 and Gain 1 Knowle..."
+  # ../en-US.restext:1817 | Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_13 | "Gain 3VP."
+  # ../en-US.restext:1818 | Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_14 | "Immediately take a Perfor..."
+  expr: 'decree.ironFistEffect == "gainMoney" ? "restext://Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_1" : decree.ironFistEffect == "searchExperimentDeck" ? "restext://Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_2" : decree.ironFistEffect == "gainIngredients" ? "restext://Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_3" : decree.ironFistEffect == "gainCompulsions" ? "restext://Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_4" : decree.ironFistEffect == "loseCreepy" ? "restext://Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_5" : decree.ironFistEffect == "loseInsanity" ? "restext://Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_6" : decree.ironFistEffect == "gainKnowledge" ? "restext://Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_7" : decree.ironFistEffect == "gainTwoKnowledge" ? "restext://Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_8" : decree.ironFistEffect == "discountedEstateUpgrade" ? "restext://Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_9" : decree.ironFistEffect == "recordKnowledge" ? "restext://Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_10" : decree.ironFistEffect == "gainMoneyAndIngredient" ? "restext://Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_11" : decree.ironFistEffect == "gainMoneyAndKnowledge" ? "restext://Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_12" : decree.ironFistEffect == "gainVP" ? "restext://Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_13" : "restext://Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_14"'
+- type: 'let'
+  var: 'crownMoveLeftText'
+  # ../en-US.restext:1819 | "Move the Crown token \"1 ..."
+  expr: 'decree.benevolentMovesCrown ? "restext://Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_Directive_MoveCrownLeft_Fragment" : ""'
+- type: 'let'
+  var: 'crownMoveRightText'
+  # ../en-US.restext:1820 | "Move the Crown token \"1 ..."
+  expr: 'decree.ironFistMovesCrown ? "restext://Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_Directive_MoveCrownRight_Fragment" : ""'
 # ../.source/ATimeofWar_Eng_v8.cs:27489
 - type: 'text'
-  # ../en-US.restext:237 | "**Carefully hand the Stor..."
+  # ../en-US.restext:236 | "**Carefully hand the Stor..."
   value: 'restext://Storybook_HandToReigntemp_ReadAloud'
 # ../.source/ATimeofWar_Eng_v8.cs:27498
 - type: 'let'
   var: '_rnd_dilemmaTitle'
-  # ../en-US.restext:1918 | Gen3_MonarchReign_RoyalAdvisor_03_Dilemma_DilemmaTitle_1 | "Decision"
-  # ../en-US.restext:1919 | Gen3_MonarchReign_RoyalAdvisor_03_Dilemma_DilemmaTitle_2 | "Dilemma"
-  # ../en-US.restext:1920 | Gen3_MonarchReign_RoyalAdvisor_03_Dilemma_DilemmaTitle_3 | "Conundrum"
+  # ../en-US.restext:1917 | Gen3_MonarchReign_RoyalAdvisor_03_Dilemma_DilemmaTitle_1 | "Decision"
+  # ../en-US.restext:1918 | Gen3_MonarchReign_RoyalAdvisor_03_Dilemma_DilemmaTitle_2 | "Dilemma"
+  # ../en-US.restext:1919 | Gen3_MonarchReign_RoyalAdvisor_03_Dilemma_DilemmaTitle_3 | "Conundrum"
   expr: '["restext://Gen3_MonarchReign_RoyalAdvisor_03_Dilemma_DilemmaTitle_1", "restext://Gen3_MonarchReign_RoyalAdvisor_03_Dilemma_DilemmaTitle_2", "restext://Gen3_MonarchReign_RoyalAdvisor_03_Dilemma_DilemmaTitle_3"].shuffled("Gen3_MonarchReign_RoyalAdvisor_03_Dilemma_DilemmaTitle")[0]'
 # ../.source/ATimeofWar_Eng_v8.cs:27493
 - type: 'break'
   style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:27497
 - type: 'text'
-  # ../en-US.restext:1921 | "**Royal {_rnd_dilemmaTitle}**"
+  # ../en-US.restext:1920 | "**Royal {_rnd_dilemmaTitle}**"
   value: 'restext://Gen3_MonarchReign_RoyalAdvisor_03_Dilemma_Heading'
   lets:
   - '_rnd_dilemmaTitle'
 # ../.source/ATimeofWar_Eng_v8.cs:27501
 - type: 'let'
   var: '_rnd_dinnerOpening'
-  # ../en-US.restext:1922 | Gen3_MonarchReign_RoyalAdvisor_03_Dilemma_DinnerOpening_1 | "After a brief dinner,"
-  # ../en-US.restext:1923 | Gen3_MonarchReign_RoyalAdvisor_03_Dilemma_DinnerOpening_2 | "With some rejuvenating sp..."
-  # ../en-US.restext:1924 | Gen3_MonarchReign_RoyalAdvisor_03_Dilemma_DinnerOpening_3 | "I easily ingratiated myse..."
+  # ../en-US.restext:1921 | Gen3_MonarchReign_RoyalAdvisor_03_Dilemma_DinnerOpening_1 | "After a brief dinner,"
+  # ../en-US.restext:1922 | Gen3_MonarchReign_RoyalAdvisor_03_Dilemma_DinnerOpening_2 | "With some rejuvenating sp..."
+  # ../en-US.restext:1923 | Gen3_MonarchReign_RoyalAdvisor_03_Dilemma_DinnerOpening_3 | "I easily ingratiated myse..."
   expr: '["restext://Gen3_MonarchReign_RoyalAdvisor_03_Dilemma_DinnerOpening_1", "restext://Gen3_MonarchReign_RoyalAdvisor_03_Dilemma_DinnerOpening_2", "restext://Gen3_MonarchReign_RoyalAdvisor_03_Dilemma_DinnerOpening_3"].shuffled("Gen3_MonarchReign_RoyalAdvisor_03_Dilemma_DinnerOpening")[0]'
 # ../.source/ATimeofWar_Eng_v8.cs:27500
 - type: 'break'
 # ../.source/ATimeofWar_Eng_v8.cs:27501
 - type: 'text'
-  # ../en-US.restext:1925 | "{_rnd_dinnerOpening} the ..."
+  # ../en-US.restext:1924 | "{_rnd_dinnerOpening} the ..."
   value: 'restext://Gen3_MonarchReign_RoyalAdvisor_03_Dilemma_Narrative_01'
   lets:
   - '_rnd_dinnerOpening'
@@ -46,56 +88,62 @@ nodes:
   style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:27509
 - type: 'text'
-  # ../en-US.restext:1926 | "It was only proper that m..."
+  # ../en-US.restext:1925 | "It was only proper that m..."
   value: 'restext://Gen3_MonarchReign_RoyalAdvisor_03_Dilemma_Narrative_02'
 # ../.source/ATimeofWar_Eng_v8.cs:27510
 - type: 'break'
   style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:27514
 - type: 'text'
-  # ../en-US.restext:129 | "**The choice became clear..."
+  # ../en-US.restext:128 | "**The choice became clear..."
   value: 'restext://Heading_ChoiceBecameClearAfterDeliberation'
 # ../.source/ATimeofWar_Eng_v8.cs:27516
 - type: 'break'
   style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:27519
 - type: 'link'
-  # ../en-US.restext:1927 | "I took the side of the people."
+  # ../en-US.restext:1926 | "I took the side of the people."
   label: 'restext://Gen3_MonarchReign_RoyalAdvisor_03_Dilemma_Choice_Benevolent'
   target: 'Gen3_MonarchReign_RoyalAdvisor_04_DilemmaResult' # ./Gen3_MonarchReign_RoyalAdvisor_04_DilemmaResult.mws.yaml
   snapshot: true
   onclick:
   # ../.source/ATimeofWar_Eng_v8.cs:27531
   - type: 'assign'
-    var: 'advisorChoice'
-    expr: '1'
+    var: 'decree.ruling'
+    expr: '"benevolent"'
   # ../.source/ATimeofWar_Eng_v8.cs:27532
   - type: 'assign'
     var: 'benevolentDecreeCount[reigningPlayer]'
     expr: 'benevolentDecreeCount[reigningPlayer] + 1'
 # ../.source/ATimeofWar_Eng_v8.cs:27520
 - type: 'text'
-  # ../en-US.restext:1928 | " This will result in: {cr..."
+  # ../en-US.restext:1927 | " This will result in: {cr..."
   value: 'restext://Gen3_MonarchReign_RoyalAdvisor_03_Dilemma_Directive_BenevolentResult'
+  lets:
+  - 'benevolentEffectText'
+  - 'crownMoveLeftText'
 # ../.source/ATimeofWar_Eng_v8.cs:27521
 - type: 'break'
   style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:27524
 - type: 'link'
-  # ../en-US.restext:1929 | "To hell with the people."
+  # ../en-US.restext:1928 | "To hell with the people."
   label: 'restext://Gen3_MonarchReign_RoyalAdvisor_03_Dilemma_Choice_IronFist'
   target: 'Gen3_MonarchReign_RoyalAdvisor_04_DilemmaResult' # ./Gen3_MonarchReign_RoyalAdvisor_04_DilemmaResult.mws.yaml
   snapshot: true
   onclick:
   # ../.source/ATimeofWar_Eng_v8.cs:27558
   - type: 'assign'
-    var: 'advisorChoice'
-    expr: '2'
+    var: 'decree.ruling'
+    expr: '"ironFist"'
   # ../.source/ATimeofWar_Eng_v8.cs:27559
   - type: 'assign'
     var: 'ironFistDecreeCount[reigningPlayer]'
     expr: 'ironFistDecreeCount[reigningPlayer] + 1'
 # ../.source/ATimeofWar_Eng_v8.cs:27525
 - type: 'text'
-  # ../en-US.restext:1930 | " This will result in: {cr..."
+  # ../en-US.restext:1929 | " This will result in: {cr..."
   value: 'restext://Gen3_MonarchReign_RoyalAdvisor_03_Dilemma_Directive_IronFistResult'
+  lets:
+  - 'ironFistEffectText'
+  - 'crownMoveRightText'

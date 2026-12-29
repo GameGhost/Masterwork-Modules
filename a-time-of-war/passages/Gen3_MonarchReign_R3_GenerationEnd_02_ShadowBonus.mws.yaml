@@ -2,20 +2,20 @@
 ---
 format: 'mws/0.6'
 passage_id: 'Gen3_MonarchReign_R3_GenerationEnd_02_ShadowBonus'
-# ../en-US.restext:1644 | "Royal Advisor"
+# ../en-US.restext:1643 | "Royal Advisor"
 title: 'restext://Gen3_MonarchReign_R3_GenerationEnd_02_ShadowBonus_Title'
 layout: 'narration'
 nodes:
 # ../.source/ATimeofWar_Eng_v8.cs:24323
 - type: 'text'
-  # ../en-US.restext:1645 | "The player(s) closest to ..."
+  # ../en-US.restext:1644 | "The player(s) closest to ..."
   value: 'restext://Gen3_MonarchReign_R3_GenerationEnd_02_ShadowBonus_Directive'
 # ../.source/ATimeofWar_Eng_v8.cs:24339
 - type: 'break'
   style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:24341
 - type: 'link'
-  # ../en-US.restext:27 | "Click to continue..."
+  # ../en-US.restext:26 | "Click to continue..."
   label: 'restext://Click_ToContinue'
   target: 'Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus' # ./Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus.mws.yaml
   snapshot: true
@@ -24,7 +24,7 @@ nodes:
 # source compared players B and C only with the players after them, so a tie could still name a winner.
 - type: 'let'
   var: 'mostDecreesCount'
-  expr: 'decreeBonusKind == "good" ? max(benevolentDecreeCount["A"], benevolentDecreeCount["B"], benevolentDecreeCount["C"], benevolentDecreeCount["D"]) : max(ironFistDecreeCount["A"], ironFistDecreeCount["B"], ironFistDecreeCount["C"], ironFistDecreeCount["D"])'
+  expr: 'decreeBonusKind == "benevolent" ? max(benevolentDecreeCount["A"], benevolentDecreeCount["B"], benevolentDecreeCount["C"], benevolentDecreeCount["D"]) : max(ironFistDecreeCount["A"], ironFistDecreeCount["B"], ironFistDecreeCount["C"], ironFistDecreeCount["D"])'
 - type: 'let'
   var: 'mostDecreesPlayers'
   expr: '[]'
@@ -33,7 +33,7 @@ nodes:
   in: 'players'
   do:
   - type: 'conditional'
-    if: '(decreeBonusKind == "good" ? benevolentDecreeCount[player] : ironFistDecreeCount[player]) == mostDecreesCount'
+    if: '(decreeBonusKind == "benevolent" ? benevolentDecreeCount[player] : ironFistDecreeCount[player]) == mostDecreesCount'
     then:
     - type: 'let'
       var: 'mostDecreesPlayers'
