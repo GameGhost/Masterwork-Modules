@@ -61,23 +61,13 @@ nodes:
   - type: 'link'
     # ../en-US.restext:12 | "Focus on Utopian Experime..."
     label: 'restext://Choice_FocusUtopianKeepHidden'
+    target: '${playerCount > 2 ? "Gen3_Paradox_R1_TimeMachineVote_02_Ballot_C" : "Gen3_Paradox_R1_TimeMachineVote_03_Result"}' # ./Gen3_Paradox_R1_TimeMachineVote_02_Ballot_C.mws.yaml, ./Gen3_Paradox_R1_TimeMachineVote_03_Result.mws.yaml
     snapshot: true
     onclick:
     # ../.source/ATimeofWar_Eng_v8.cs:22995
     - type: 'assign'
       var: 'releasedSchematics[player]'
       expr: 'false'
-    # ../.source/ATimeofWar_Eng_v8.cs:22996
-    - type: 'conditional'
-      if: 'playerCount > 2'
-      then:
-      # ../.source/ATimeofWar_Eng_v8.cs:22998
-      - type: 'goto'
-        target: 'Gen3_Paradox_R1_TimeMachineVote_02_Ballot_C' # ./Gen3_Paradox_R1_TimeMachineVote_02_Ballot_C.mws.yaml
-      else:
-      # ../.source/ATimeofWar_Eng_v8.cs:23002
-      - type: 'goto'
-        target: 'Gen3_Paradox_R1_TimeMachineVote_03_Result' # ./Gen3_Paradox_R1_TimeMachineVote_03_Result.mws.yaml
   # ../.source/ATimeofWar_Eng_v8.cs:23056
   - type: 'break'
     style: 'paragraph'
@@ -85,6 +75,7 @@ nodes:
   - type: 'link'
     # ../en-US.restext:16 | "Release the Time Machine ..."
     label: 'restext://Choice_ReleaseTimeMachineSchematics'
+    target: '${playerCount > 2 ? "Gen3_Paradox_R1_TimeMachineVote_02_Ballot_C" : "Gen3_Paradox_R1_TimeMachineVote_03_Result"}' # ./Gen3_Paradox_R1_TimeMachineVote_02_Ballot_C.mws.yaml, ./Gen3_Paradox_R1_TimeMachineVote_03_Result.mws.yaml
     snapshot: true
     onclick:
     # ../.source/ATimeofWar_Eng_v8.cs:23009
@@ -95,14 +86,3 @@ nodes:
     - type: 'assign'
       var: 'schematicsReleaseCount'
       expr: 'schematicsReleaseCount + 1'
-    # ../.source/ATimeofWar_Eng_v8.cs:23011
-    - type: 'conditional'
-      if: 'playerCount > 2'
-      then:
-      # ../.source/ATimeofWar_Eng_v8.cs:23013
-      - type: 'goto'
-        target: 'Gen3_Paradox_R1_TimeMachineVote_02_Ballot_C' # ./Gen3_Paradox_R1_TimeMachineVote_02_Ballot_C.mws.yaml
-      else:
-      # ../.source/ATimeofWar_Eng_v8.cs:23017
-      - type: 'goto'
-        target: 'Gen3_Paradox_R1_TimeMachineVote_03_Result' # ./Gen3_Paradox_R1_TimeMachineVote_03_Result.mws.yaml

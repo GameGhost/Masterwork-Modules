@@ -69,9 +69,8 @@ tests:
   - follow: Click_ToContinue
   - expect:
       passage: Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus
-      vars: { decreeBonusWinner: 'B' }
-      shows: [{ key: Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus_Directive_IronFistDecrees, with: { player: 'A' } }, { key: Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus_Directive_IronFistDecrees, with: { player: 'B' } }, Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus_Directive_WinnerGainsVP]
-      hides: [Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus_Directive_BenevolentDecrees, DecreeBonusWinner_TiedNoPlayer]
+      shows: [{ key: Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus_Directive_IronFistDecrees, with: { player: 'A' } }, { key: Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus_Directive_IronFistDecrees, with: { player: 'B' } }, { key: Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus_Directive_WinnerGainsVP, with: { decreeBonusWinner: 'B' } }]
+      hides: [Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus_Directive_BenevolentDecrees, Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus_Directive_TieGainsNothing]
 
 - name: 'Three players: a tie for the most decrees gives the bonus to nobody'
   start: Gen3_MonarchReign_R3_GenerationEnd_02_ShadowBonus
@@ -86,8 +85,7 @@ tests:
   - follow: Click_ToContinue
   - expect:
       passage: Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus
-      vars: { decreeBonusWinner: '' }
-      shows: [{ key: Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus_Directive_BenevolentDecrees, with: { player: 'A' } }, { key: Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus_Directive_BenevolentDecrees, with: { player: 'B' } }, { key: Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus_Directive_BenevolentDecrees, with: { player: 'C' } }, Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus_Directive_WinnerGainsVP, DecreeBonusWinner_TiedNoPlayer]
+      shows: [{ key: Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus_Directive_BenevolentDecrees, with: { player: 'A' } }, { key: Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus_Directive_BenevolentDecrees, with: { player: 'B' } }, { key: Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus_Directive_BenevolentDecrees, with: { player: 'C' } }, Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus_Directive_TieGainsNothing]
       hides: [Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus_Directive_IronFistDecrees]
 
 - name: 'Three players: the most iron fist decrees take the bonus'
@@ -103,9 +101,8 @@ tests:
   - follow: Click_ToContinue
   - expect:
       passage: Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus
-      vars: { decreeBonusWinner: 'C' }
-      shows: [{ key: Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus_Directive_IronFistDecrees, with: { player: 'A' } }, { key: Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus_Directive_IronFistDecrees, with: { player: 'B' } }, { key: Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus_Directive_IronFistDecrees, with: { player: 'C' } }, Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus_Directive_WinnerGainsVP]
-      hides: [Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus_Directive_BenevolentDecrees, DecreeBonusWinner_TiedNoPlayer]
+      shows: [{ key: Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus_Directive_IronFistDecrees, with: { player: 'A' } }, { key: Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus_Directive_IronFistDecrees, with: { player: 'B' } }, { key: Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus_Directive_IronFistDecrees, with: { player: 'C' } }, { key: Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus_Directive_WinnerGainsVP, with: { decreeBonusWinner: 'C' } }]
+      hides: [Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus_Directive_BenevolentDecrees, Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus_Directive_TieGainsNothing]
 
 - name: 'Four players: the most benevolent decrees take the bonus'
   start: Gen3_MonarchReign_R3_GenerationEnd_02_ShadowBonus
@@ -120,9 +117,8 @@ tests:
   - follow: Click_ToContinue
   - expect:
       passage: Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus
-      vars: { decreeBonusWinner: 'D' }
-      shows: [{ key: Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus_Directive_BenevolentDecrees, with: { player: 'A' } }, { key: Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus_Directive_BenevolentDecrees, with: { player: 'B' } }, { key: Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus_Directive_BenevolentDecrees, with: { player: 'C' } }, { key: Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus_Directive_BenevolentDecrees, with: { player: 'D' } }, Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus_Directive_WinnerGainsVP]
-      hides: [Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus_Directive_IronFistDecrees, DecreeBonusWinner_TiedNoPlayer]
+      shows: [{ key: Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus_Directive_BenevolentDecrees, with: { player: 'A' } }, { key: Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus_Directive_BenevolentDecrees, with: { player: 'B' } }, { key: Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus_Directive_BenevolentDecrees, with: { player: 'C' } }, { key: Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus_Directive_BenevolentDecrees, with: { player: 'D' } }, { key: Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus_Directive_WinnerGainsVP, with: { decreeBonusWinner: 'D' } }]
+      hides: [Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus_Directive_IronFistDecrees, Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus_Directive_TieGainsNothing]
 
 - name: 'The advisor uses the title a player chose, and only for that player'
   start: Gen3_MonarchReign_RoyalAdvisor_03_Recognition

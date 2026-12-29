@@ -19,20 +19,9 @@ nodes:
 # ../.source/ATimeofWar_Eng_v8.cs:23804
 - type: 'break'
   style: 'paragraph'
-# ../.source/ATimeofWar_Eng_v8.cs:23806
-- type: 'conditional'
-  if: 'round == 19'
-  then:
-  # ../.source/ATimeofWar_Eng_v8.cs:23808
-  - type: 'link'
-    # ../en-US.restext:1562 | "Click to move to the next..."
-    label: 'restext://Gen3_Peace_Battle_02_Complete_Click'
-    target: 'Gen3_Peace_R2_Hub' # ./Gen3_Peace_R2_Hub.mws.yaml
-    snapshot: true
-  else:
-  # ../.source/ATimeofWar_Eng_v8.cs:23813
-  - type: 'link'
-    # ../en-US.restext:1562 | "Click to move to the next..."
-    label: 'restext://Gen3_Peace_Battle_02_Complete_Click'
-    target: 'Gen3_Peace_R3_Hub' # ./Gen3_Peace_R3_Hub.mws.yaml
-    snapshot: true
+# ../.source/ATimeofWar_Eng_v8.cs:23808
+- type: 'link'
+  # ../en-US.restext:1562 | "Click to move to the next..."
+  label: 'restext://Gen3_Peace_Battle_02_Complete_Click'
+  target: '${round == 19 ? "Gen3_Peace_R2_Hub" : "Gen3_Peace_R3_Hub"}' # ./Gen3_Peace_R2_Hub.mws.yaml, ./Gen3_Peace_R3_Hub.mws.yaml
+  snapshot: true

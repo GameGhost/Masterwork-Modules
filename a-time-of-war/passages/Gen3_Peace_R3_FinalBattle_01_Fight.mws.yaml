@@ -47,45 +47,29 @@ nodes:
 # ../.source/ATimeofWar_Eng_v8.cs:10375
 - type: 'break'
   style: 'paragraph'
-# ../.source/ATimeofWar_Eng_v8.cs:10377
-- type: 'conditional'
-  if: 'peaceEventOutcome == "gasWithheld"'
-  then:
-  # ../.source/ATimeofWar_Eng_v8.cs:10382
-  - type: 'popup'
-    layout: 'setup'
-    # ../en-US.restext:25 | "Click to continue..."
-    label: 'restext://Click_ToContinue'
-    target: 'Gen3_Peace_R3_FinalBattle_02_Complete' # ./Gen3_Peace_R3_FinalBattle_02_Complete.mws.yaml
-    # ../en-US.restext:274 | "Close"
-    okay: 'restext://UIButton_Close'
-    snapshot: true
-    header:
-    # ../.source/ATimeofWar_Eng_v8.cs:10408
-    - type: 'image'
-      asset: 'image://setup/S3_WorldConquest'
-      style: 'setup-image'
-    content:
+# ../.source/ATimeofWar_Eng_v8.cs:10382
+- type: 'popup'
+  layout: 'setup'
+  # ../en-US.restext:25 | "Click to continue..."
+  label: 'restext://Click_ToContinue'
+  target: 'Gen3_Peace_R3_FinalBattle_02_Complete' # ./Gen3_Peace_R3_FinalBattle_02_Complete.mws.yaml
+  # ../en-US.restext:274 | "Close"
+  okay: 'restext://UIButton_Close'
+  snapshot: true
+  header:
+  # ../.source/ATimeofWar_Eng_v8.cs:10408
+  - type: 'image'
+    asset: 'image://setup/S3_WorldConquest'
+    style: 'setup-image'
+  content:
+  - type: 'conditional'
+    if: 'peaceEventOutcome == "gasWithheld"'
+    then:
     # ../.source/ATimeofWar_Eng_v8.cs:10410
     - type: 'text'
       # ../en-US.restext:748 | "The Battle card remains w..."
       value: 'restext://Gen3_Peace_R3_FinalBattle_01_Fight_Directive_BattleCardStays'
-  else:
-  # ../.source/ATimeofWar_Eng_v8.cs:10390
-  - type: 'popup'
-    layout: 'setup'
-    # ../en-US.restext:25 | "Click to continue..."
-    label: 'restext://Click_ToContinue'
-    target: 'Gen3_Peace_R3_FinalBattle_02_Complete' # ./Gen3_Peace_R3_FinalBattle_02_Complete.mws.yaml
-    # ../en-US.restext:274 | "Close"
-    okay: 'restext://UIButton_Close'
-    snapshot: true
-    header:
-    # ../.source/ATimeofWar_Eng_v8.cs:10437
-    - type: 'image'
-      asset: 'image://setup/S3_WorldConquest'
-      style: 'setup-image'
-    content:
+    else:
     # ../.source/ATimeofWar_Eng_v8.cs:10439
     - type: 'text'
       # ../en-US.restext:747 | "Turn the Battle card to t..."

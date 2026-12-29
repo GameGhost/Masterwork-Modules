@@ -25,7 +25,7 @@ nodes:
   layout: 'setup'
   # ../en-US.restext:25 | "Click to continue..."
   label: 'restext://Click_ToContinue'
-  target: '${oldManVisitCount > 0 ? Gen3_Paradox_R1_GiantMasterwork_next : "Gen3_Paradox_R1_TimeMachineVote_01_Proposal"}' # ./Gen3_Paradox_R1_TimeMachineVote_01_Proposal.mws.yaml
+  target: '${oldManVisitCount == 0 ? "Gen3_Paradox_R1_TimeMachineVote_01_Proposal" : ["Gen3_Paradox_R1_WoodenFigureKey", "Gen3_Paradox_R1_WoodenFigureArtist"].shuffled("Gen3_Paradox_R1_GiantMasterwork_Next")[0]}' # ./Gen3_Paradox_R1_TimeMachineVote_01_Proposal.mws.yaml, ./Gen3_Paradox_R1_WoodenFigureKey.mws.yaml, ./Gen3_Paradox_R1_WoodenFigureArtist.mws.yaml
   # ../en-US.restext:274 | "Close"
   okay: 'restext://UIButton_Close'
   snapshot: true
@@ -35,21 +35,6 @@ nodes:
     asset: 'image://setup/S3_GiantMW'
     style: 'setup-image'
   content:
-  # ../.source/ATimeofWar_Eng_v8.cs:11938
-  - type: 'conditional'
-    if: 'oldManVisitCount > 0'
-    then:
-    # ../.source/ATimeofWar_Eng_v8.cs:11940
-    - type: 'conditional'
-      if: 'Gen3_Paradox_R1_GiantMasterwork_next == ""'
-      then:
-      # ../.source/ATimeofWar_Eng_v8.cs:11942
-      - type: 'assign'
-        var: 'Gen3_Paradox_R1_GiantMasterwork_next'
-        expr: '["Gen3_Paradox_R1_WoodenFigureKey", "Gen3_Paradox_R1_WoodenFigureArtist"].shuffled("Gen3_Paradox_R1_GiantMasterwork_Next")[0]'
-    else: []
-  # ../.source/ATimeofWar_Eng_v8.cs:11961
-  - type: 'break'
   # ../.source/ATimeofWar_Eng_v8.cs:11962
   - type: 'text'
     # ../en-US.restext:818 | "Retrieve the **Giant Mast..."

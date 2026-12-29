@@ -240,13 +240,13 @@ tests:
   steps:
   - expect:
       vars: { peaceWeaponTokenCount: 2 }
-      shows: [Reward_TwoWeaponTokens]
+      shows: [Directive_EachPlayerCollects2WeaponTokens]
   - follow: Click_ExplanationOfWar
   - follow: Click_Return
   - expect:
       passage: Gen3_Peace_R2_Hub
       vars: { peaceWeaponTokenCount: 2 }
-      hides: [Reward_TwoWeaponTokens]
+      hides: [Directive_EachPlayerCollects2WeaponTokens]
 
 - name: 'Peace, round 3: the tokens drawn in round 2 are handed out again, once'
   start: Gen3_Peace_R3_Hub
@@ -258,13 +258,13 @@ tests:
   steps:
   - expect:
       vars: { peaceWeaponTokenCount: 2 }
-      shows: [Reward_TwoWeaponTokens]
+      shows: [Directive_EachPlayerCollects2WeaponTokens]
   - follow: Click_ExplanationOfWar
   - follow: Click_Return
   - expect:
       passage: Gen3_Peace_R3_Hub
       vars: { peaceWeaponTokenCount: 2 }
-      hides: [Reward_TwoWeaponTokens]
+      hides: [Directive_EachPlayerCollects2WeaponTokens]
 
 - name: 'Monarch''s Reign, round 1'
   start: Gen3_MonarchReign_R1_Hub
@@ -339,12 +339,12 @@ tests:
     playerName: { A: 'Ada', B: 'Ben' }
   steps:
   - expect:
-      shows: [Gen3_Warning_R3_HubAfterStasis_Directive_01]
+      shows: [Directive_TurnToPageSixteen]
   - follow: Click_ToPacifyTimestream
   - accept: Click_ToContinue
   - expect:
       passage: Gen3_Warning_R3_HubAfterStasis
-      hides: [Gen3_Warning_R3_HubAfterStasis_Directive_01]
+      hides: [Directive_TurnToPageSixteen]
 
 - name: 'Warning after the stasis, round 3: page 16 is already open when the Masterwork is complete'
   start: Gen3_Warning_R3_HubAfterStasis
@@ -354,4 +354,4 @@ tests:
     playerName: { A: 'Ada', B: 'Ben' }
     greatGrandfathersMasterworkCompleted: true
   steps:
-  - expect: { hides: [Gen3_Warning_R3_HubAfterStasis_Directive_01] }
+  - expect: { hides: [Directive_TurnToPageSixteen] }

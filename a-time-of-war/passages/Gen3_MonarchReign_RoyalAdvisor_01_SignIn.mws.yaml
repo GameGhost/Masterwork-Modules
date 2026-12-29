@@ -6,9 +6,10 @@ passage_id: 'Gen3_MonarchReign_RoyalAdvisor_01_SignIn'
 title: 'restext://Gen3_MonarchReign_RoyalAdvisor_01_SignIn_Title'
 layout: 'narration'
 nodes:
+# The source counted no visits here, so the first-visit text always showed.
 # ../.source/ATimeofWar_Eng_v8.cs:14984
 - type: 'conditional'
-  if: 'reignIntroVisitCount == 0'
+  if: 'advisorEventCount == 0'
   then:
   # ../.source/ATimeofWar_Eng_v8.cs:14986
   - type: 'text'
@@ -19,10 +20,6 @@ nodes:
   - type: 'text'
     # ../en-US.restext:994 | "The royal advisor had ant..."
     value: 'restext://Gen3_MonarchReign_RoyalAdvisor_01_SignIn_Narrative_LaterVisit'
-# Not in the source, which never counted visits, so the first-visit text always showed.
-- type: 'assign'
-  var: 'reignIntroVisitCount'
-  expr: 'reignIntroVisitCount + 1'
 # ../.source/ATimeofWar_Eng_v8.cs:14994
 - type: 'break'
   style: 'paragraph'

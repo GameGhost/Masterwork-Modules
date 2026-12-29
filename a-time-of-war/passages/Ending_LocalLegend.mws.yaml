@@ -25,24 +25,19 @@ nodes:
   value: 'restext://Ending_LocalLegend_Narrative_02'
 # ../.source/ATimeofWar_Eng_v8.cs:25511
 - type: 'conditional'
-  if: 'peaceEventYesCount == 1'
-  then:
-  # ../.source/ATimeofWar_Eng_v8.cs:25513
-  - type: 'conditional'
-    if: 'peaceEventOutcome == "gasReleased"'
+  conditions:
+  - if: 'peaceEventOutcome == "gasReleased"'
     then:
     # ../.source/ATimeofWar_Eng_v8.cs:25515
     - type: 'text'
       # ../en-US.restext:1732 | "I can only hope those los..."
       value: 'restext://Ending_LocalLegend_Narrative_GasReleased'
-    else:
+  - if: 'peaceEventYesCount == 1'
+    then:
     # ../.source/ATimeofWar_Eng_v8.cs:25520
     - type: 'text'
       # ../en-US.restext:1731 | "While practical in theory..."
       value: 'restext://Ending_LocalLegend_Narrative_NewMeat'
-  # ../.source/ATimeofWar_Eng_v8.cs:25524
-  - type: 'break'
-    style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:25527
 - type: 'break'
   style: 'paragraph'

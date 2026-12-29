@@ -32,25 +32,17 @@ nodes:
       asset: 'image://setup/S3_WeaponToken'
       style: 'setup-image'
     content:
-    # ../.source/ATimeofWar_Eng_v8.cs:6294
-    - type: 'text'
-      # ../en-US.restext:68 | "Each player collects "
-      value: 'restext://Directive_EachPlayerCollects_Fragment'
     # ../.source/ATimeofWar_Eng_v8.cs:6297
     - type: 'conditional'
-      conditions:
-      - if: 'peaceWeaponTokenCount == 1'
-        then:
-        # ../.source/ATimeofWar_Eng_v8.cs:6299
-        - type: 'text'
-          # ../en-US.restext:227 | "**1 {icon:s3_weapontoken}..."
-          value: 'restext://Reward_OneWeaponToken'
-      - if: 'peaceWeaponTokenCount == 2'
-        then:
-        # ../.source/ATimeofWar_Eng_v8.cs:6305
-        - type: 'text'
-          # ../en-US.restext:228 | "**2 {icon:s3_weapontoken}..."
-          value: 'restext://Reward_TwoWeaponTokens'
+      if: 'peaceWeaponTokenCount == 1'
+      then:
+      # ../.source/ATimeofWar_Eng_v8.cs:6299
+      - type: 'text'
+        value: 'restext://Directive_EachPlayerCollects1WeaponToken'
+      else:
+      # ../.source/ATimeofWar_Eng_v8.cs:6305
+      - type: 'text'
+        value: 'restext://Directive_EachPlayerCollects2WeaponTokens'
     # ../.source/ATimeofWar_Eng_v8.cs:6310
     - type: 'conditional'
       if: 'destroyedBuildingCount >= 2'

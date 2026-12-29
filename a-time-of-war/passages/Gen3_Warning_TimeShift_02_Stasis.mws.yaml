@@ -31,18 +31,8 @@ nodes:
 # ../.source/ATimeofWar_Eng_v8.cs:7508
 - type: 'break'
   style: 'paragraph'
-# ../.source/ATimeofWar_Eng_v8.cs:7512
-- type: 'conditional'
-  if: 'round == 14'
-  then:
-  - type: 'link'
-    # ../en-US.restext:25 | "Click to continue..."
-    label: 'restext://Click_ToContinue'
-    target: 'Gen3_Warning_R2_HubAfterStasis' # ./Gen3_Warning_R2_HubAfterStasis.mws.yaml
-    snapshot: true
-  else:
-  - type: 'link'
-    # ../en-US.restext:25 | "Click to continue..."
-    label: 'restext://Click_ToContinue'
-    target: 'Gen3_Warning_R3_HubAfterStasis' # ./Gen3_Warning_R3_HubAfterStasis.mws.yaml
-    snapshot: true
+- type: 'link'
+  # ../en-US.restext:25 | "Click to continue..."
+  label: 'restext://Click_ToContinue'
+  target: '${round == 14 ? "Gen3_Warning_R2_HubAfterStasis" : "Gen3_Warning_R3_HubAfterStasis"}' # ./Gen3_Warning_R2_HubAfterStasis.mws.yaml, ./Gen3_Warning_R3_HubAfterStasis.mws.yaml
+  snapshot: true

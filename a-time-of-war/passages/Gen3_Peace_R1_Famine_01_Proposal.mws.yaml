@@ -34,20 +34,9 @@ nodes:
 # ../.source/ATimeofWar_Eng_v8.cs:18531
 - type: 'break'
   style: 'paragraph'
-# ../.source/ATimeofWar_Eng_v8.cs:18533
-- type: 'conditional'
-  if: 'playerCount == 2'
-  then:
-  # ../.source/ATimeofWar_Eng_v8.cs:18535
-  - type: 'link'
-    # ../en-US.restext:25 | "Click to continue..."
-    label: 'restext://Click_ToContinue'
-    target: 'Gen3_Peace_R1_Famine_02_Bid' # ./Gen3_Peace_R1_Famine_02_Bid.mws.yaml
-    snapshot: true
-  else:
-  # ../.source/ATimeofWar_Eng_v8.cs:18539
-  - type: 'link'
-    # ../en-US.restext:25 | "Click to continue..."
-    label: 'restext://Click_ToContinue'
-    target: 'Gen3_Peace_R1_Famine_02_Vote' # ./Gen3_Peace_R1_Famine_02_Vote.mws.yaml
-    snapshot: true
+# ../.source/ATimeofWar_Eng_v8.cs:18535
+- type: 'link'
+  # ../en-US.restext:25 | "Click to continue..."
+  label: 'restext://Click_ToContinue'
+  target: '${playerCount == 2 ? "Gen3_Peace_R1_Famine_02_Bid" : "Gen3_Peace_R1_Famine_02_Vote"}' # ./Gen3_Peace_R1_Famine_02_Bid.mws.yaml, ./Gen3_Peace_R1_Famine_02_Vote.mws.yaml
+  snapshot: true

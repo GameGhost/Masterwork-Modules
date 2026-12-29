@@ -16,7 +16,7 @@ nodes:
   expr: '18'
 # ../.source/ATimeofWar_Eng_v8.cs:9278
 - type: 'conditional'
-  if: 'commemorativeStatueBuilt'
+  if: 'statuePlayer != ""'
   then:
   # ../.source/ATimeofWar_Eng_v8.cs:9282
   - type: 'section'
@@ -115,27 +115,17 @@ nodes:
   title: 'restext://Heading_MostDecrees'
   style: 'hub-card'
   content:
-  # ../.source/ATimeofWar_Eng_v8.cs:9413
-  - type: 'text'
-    # ../en-US.restext:91 | "The player who makes the most "
-    value: 'restext://Directive_PlayerWhoMakesTheMost_Fragment'
   # ../.source/ATimeofWar_Eng_v8.cs:9416
   - type: 'conditional'
     if: 'decreeBonusKind == "benevolent"'
     then:
     # ../.source/ATimeofWar_Eng_v8.cs:9418
     - type: 'text'
-      # ../en-US.restext:9 | "**benevolent**"
-      value: 'restext://Directive_Benevolent_Fragment'
+      value: 'restext://Reward_MostBenevolentDecreesGainDecreeBonusVP'
     else:
     # ../.source/ATimeofWar_Eng_v8.cs:9423
     - type: 'text'
-      # ../en-US.restext:13 | "**iron fist**"
-      value: 'restext://Directive_IronFist_Fragment'
-  # ../.source/ATimeofWar_Eng_v8.cs:9426
-  - type: 'text'
-    # ../en-US.restext:216 | " decrees will gain **{dec..."
-    value: 'restext://Reward_DecreesGainDecreeBonusVP_Fragment'
+      value: 'restext://Reward_MostIronFistDecreesGainDecreeBonusVP'
 # ../.source/ATimeofWar_Eng_v8.cs:9437
 - type: 'break'
   style: 'paragraph'
@@ -162,29 +152,18 @@ nodes:
   - type: 'text'
     # ../en-US.restext:86 | "If a player ever overlaps..."
     value: 'restext://Directive_OverlapsExceedsCrownToken_Fragment'
-  # ../.source/ATimeofWar_Eng_v8.cs:9484
-  - type: 'conditional'
-    if: '!firstCrownConsequenceApplied'
-    then:
-    # ../.source/ATimeofWar_Eng_v8.cs:9486
-    - type: 'link'
-      # ../en-US.restext:32 | "click here for the negati..."
-      label: 'restext://Click_HereForNegativeConsequence'
-      target: 'Gen3_MonarchReign_FirstCrownConsequence' # ./Gen3_MonarchReign_FirstCrownConsequence.mws.yaml
-      snapshot: true
-    else:
-    # ../.source/ATimeofWar_Eng_v8.cs:9491
-    - type: 'link'
-      # ../en-US.restext:32 | "click here for the negati..."
-      label: 'restext://Click_HereForNegativeConsequence'
-      target: 'Gen3_MonarchReign_LaterCrownConsequence' # ./Gen3_MonarchReign_LaterCrownConsequence.mws.yaml
-      snapshot: true
+  # ../.source/ATimeofWar_Eng_v8.cs:9486
+  - type: 'link'
+    # ../en-US.restext:32 | "click here for the negati..."
+    label: 'restext://Click_HereForNegativeConsequence'
+    target: '${crownConsequenceCount == 0 ? "Gen3_MonarchReign_FirstCrownConsequence" : "Gen3_MonarchReign_LaterCrownConsequence"}' # ./Gen3_MonarchReign_FirstCrownConsequence.mws.yaml, ./Gen3_MonarchReign_LaterCrownConsequence.mws.yaml
+    snapshot: true
 # ../.source/ATimeofWar_Eng_v8.cs:9494
 - type: 'break'
   style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:9496
 - type: 'conditional'
-  if: 'firstCrownConsequenceApplied'
+  if: 'crownConsequenceCount > 0'
   then:
   # ../.source/ATimeofWar_Eng_v8.cs:9500
   - type: 'section'

@@ -25,28 +25,21 @@ nodes:
   title: 'restext://Heading_ScienceAtAnyCost'
   style: 'hub-card'
   content:
-  # ../.source/ATimeofWar_Eng_v8.cs:9843
-  - type: 'text'
-    # ../en-US.restext:77 | "Ignore any {icon:angrymob..."
-    value: 'restext://Directive_IgnoreMobIconsLosingFactionCrestStays_Fragment'
-    lets:
-    - 'losingFactionCrestText'
   # ../.source/ATimeofWar_Eng_v8.cs:9859
   - type: 'conditional'
     if: 'winningFaction == "unifiedMonarchists"'
     then:
     # ../.source/ATimeofWar_Eng_v8.cs:9861
     - type: 'text'
-      # ../en-US.restext:218 | "**they may immediately bu..."
-      value: 'restext://Reward_MayBuildVanityEstateUpgrade'
+      value: 'restext://Directive_IgnoreMobIconsLosingFactionCrestStays_BuildVanityEstateUpgrade'
+      lets:
+      - 'losingFactionCrestText'
     else:
     # ../.source/ATimeofWar_Eng_v8.cs:9865
     - type: 'text'
-      # ../en-US.restext:219 | "**they may immediately ta..."
-      value: 'restext://Reward_MayTakePerformExperimentAction'
-  # ../.source/ATimeofWar_Eng_v8.cs:9868
-  - type: 'text'
-    value: '.'
+      value: 'restext://Directive_IgnoreMobIconsLosingFactionCrestStays_TakePerformExperimentAction'
+      lets:
+      - 'losingFactionCrestText'
 # ../.source/ATimeofWar_Eng_v8.cs:9870
 - type: 'break'
   style: 'paragraph'
@@ -111,66 +104,33 @@ nodes:
     then:
     # ../.source/ATimeofWar_Eng_v8.cs:9949
     - type: 'text'
-      # ../en-US.restext:149 | "**The player who has move..."
-      value: 'restext://Heading_PlayerFurthestOnInsanityTrack'
+      value: 'restext://Directive_InMemoriam_FurthestOnInsanityTrack'
     else:
     # ../.source/ATimeofWar_Eng_v8.cs:9958
     - type: 'text'
-      # ../en-US.restext:150 | "**The player with the mos..."
-      value: 'restext://Heading_PlayerMostUtopianExperiments'
-  # ../.source/ATimeofWar_Eng_v8.cs:9961
-  - type: 'text'
-    # ../en-US.restext:730 | " at the end of the Genera..."
-    value: 'restext://Gen3_Paradox_R2_Hub_Directive_Fragment'
+      value: 'restext://Directive_InMemoriam_MostUtopianExperiments'
   # ../.source/ATimeofWar_Eng_v8.cs:9968
   - type: 'break'
     style: 'paragraph'
-  # ../.source/ATimeofWar_Eng_v8.cs:9971
-  - type: 'conditional'
-    if: 'schematicsReleaseCount >= 1'
-    then:
-    # ../.source/ATimeofWar_Eng_v8.cs:9974
-    - type: 'popup'
-      layout: 'end_of_round'
-      # ../en-US.restext:28 | "Click here at the end of ..."
-      label: 'restext://Click_EndRound_NextRound'
-      target: 'Gen3_Paradox_R2_NewParadox_01_Trigger' # ./Gen3_Paradox_R2_NewParadox_01_Trigger.mws.yaml
-      # ../en-US.restext:277 | "End of Round"
-      okay: 'restext://UIButton_EndOfRound'
-      onclose:
-      - type: 'assign'
-        var: '_ProgressRound'
-        expr: '8'
-      snapshot: true
-      content:
-      - type: 'text'
-        # ../en-US.restext:223 | "The Middle Years of the T..."
-        value: 'restext://Round_GenerationIII_MiddleEnded'
-      - type: 'break'
-        style: 'paragraph'
-      - type: 'text'
-        # ../en-US.restext:225 | "Then, perform all Start o..."
-        value: 'restext://Round_StartLateYears_Rule'
-    else:
-    # ../.source/ATimeofWar_Eng_v8.cs:9981
-    - type: 'popup'
-      layout: 'end_of_round'
-      # ../en-US.restext:28 | "Click here at the end of ..."
-      label: 'restext://Click_EndRound_NextRound'
-      target: 'Gen3_Paradox_R3_Hub' # ./Gen3_Paradox_R3_Hub.mws.yaml
-      # ../en-US.restext:277 | "End of Round"
-      okay: 'restext://UIButton_EndOfRound'
-      onclose:
-      - type: 'assign'
-        var: '_ProgressRound'
-        expr: '8'
-      snapshot: true
-      content:
-      - type: 'text'
-        # ../en-US.restext:223 | "The Middle Years of the T..."
-        value: 'restext://Round_GenerationIII_MiddleEnded'
-      - type: 'break'
-        style: 'paragraph'
-      - type: 'text'
-        # ../en-US.restext:225 | "Then, perform all Start o..."
-        value: 'restext://Round_StartLateYears_Rule'
+  # ../.source/ATimeofWar_Eng_v8.cs:9974
+  - type: 'popup'
+    layout: 'end_of_round'
+    # ../en-US.restext:28 | "Click here at the end of ..."
+    label: 'restext://Click_EndRound_NextRound'
+    target: '${schematicsReleaseCount >= 1 ? "Gen3_Paradox_R2_NewParadox_01_Trigger" : "Gen3_Paradox_R3_Hub"}' # ./Gen3_Paradox_R2_NewParadox_01_Trigger.mws.yaml, ./Gen3_Paradox_R3_Hub.mws.yaml
+    # ../en-US.restext:277 | "End of Round"
+    okay: 'restext://UIButton_EndOfRound'
+    onclose:
+    - type: 'assign'
+      var: '_ProgressRound'
+      expr: '8'
+    snapshot: true
+    content:
+    - type: 'text'
+      # ../en-US.restext:223 | "The Middle Years of the T..."
+      value: 'restext://Round_GenerationIII_MiddleEnded'
+    - type: 'break'
+      style: 'paragraph'
+    - type: 'text'
+      # ../en-US.restext:225 | "Then, perform all Start o..."
+      value: 'restext://Round_StartLateYears_Rule'

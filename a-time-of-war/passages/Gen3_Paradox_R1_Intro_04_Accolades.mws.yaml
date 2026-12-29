@@ -40,6 +40,9 @@ nodes:
     asset: 'image://setup/AngryMob_Icon'
     style: 'setup-image'
   content:
+  - type: 'let'
+    var: 'losingFactionCrestSpace'
+    expr: 'rand_between(12, 13, "Gen3_Paradox_R1_Intro_04_Accolades_LosingFactionCrestSpace")'
   # ../.source/ATimeofWar_Eng_v8.cs:20904
   - type: 'text'
     # ../en-US.restext:1404 | "Remove the Suspicion Mark..."
@@ -49,25 +52,18 @@ nodes:
   # ../.source/ATimeofWar_Eng_v8.cs:20923
   - type: 'break'
     style: 'paragraph'
-  # ../.source/ATimeofWar_Eng_v8.cs:20925
-  - type: 'text'
-    # ../en-US.restext:75 | "The first time a player's..."
-    value: 'restext://Directive_FirstTimeReachesLosingFactionCrest_Fragment'
-    lets:
-    - 'losingFactionCrestText'
   # ../.source/ATimeofWar_Eng_v8.cs:20934
   - type: 'conditional'
     if: 'winningFaction == "unifiedMonarchists"'
     then:
     # ../.source/ATimeofWar_Eng_v8.cs:20936
     - type: 'text'
-      # ../en-US.restext:218 | "**they may immediately bu..."
-      value: 'restext://Reward_MayBuildVanityEstateUpgrade'
+      value: 'restext://Directive_FirstTimeReachesLosingFactionCrest_BuildVanityEstateUpgrade'
+      lets:
+      - 'losingFactionCrestText'
     else:
     # ../.source/ATimeofWar_Eng_v8.cs:20940
     - type: 'text'
-      # ../en-US.restext:219 | "**they may immediately ta..."
-      value: 'restext://Reward_MayTakePerformExperimentAction'
-  # ../.source/ATimeofWar_Eng_v8.cs:20943
-  - type: 'text'
-    value: '.'
+      value: 'restext://Directive_FirstTimeReachesLosingFactionCrest_TakePerformExperimentAction'
+      lets:
+      - 'losingFactionCrestText'

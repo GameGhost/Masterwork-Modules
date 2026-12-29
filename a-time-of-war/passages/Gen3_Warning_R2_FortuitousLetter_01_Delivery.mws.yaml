@@ -46,36 +46,17 @@ nodes:
     value: 'restext://Gen3_Warning_R2_FortuitousLetter_01_Delivery_Prompt'
   # ../.source/ATimeofWar_Eng_v8.cs:12359
   - type: 'break'
-  # ../.source/ATimeofWar_Eng_v8.cs:12360
-  - type: 'conditional'
-    if: 'losingFaction == "separatists"'
-    then:
-    # ../.source/ATimeofWar_Eng_v8.cs:12362
-    - type: 'link'
-      # ../en-US.restext:19 | "Separatists."
-      label: 'restext://Choice_SeparatistsPeriod'
-      target: 'Gen3_Warning_R2_FortuitousLetter_02_UndergroundContacts' # ./Gen3_Warning_R2_FortuitousLetter_02_UndergroundContacts.mws.yaml
-      snapshot: true
-    # ../.source/ATimeofWar_Eng_v8.cs:12363
-    - type: 'break'
-    # ../.source/ATimeofWar_Eng_v8.cs:12364
-    - type: 'link'
-      # ../en-US.restext:21 | "Unified Monarchists."
-      label: 'restext://Choice_UnifiedMonarchistsPeriod'
-      target: 'Gen3_Warning_R2_FortuitousLetter_02_NoConsequence' # ./Gen3_Warning_R2_FortuitousLetter_02_NoConsequence.mws.yaml
-      snapshot: true
-    else:
-    # ../.source/ATimeofWar_Eng_v8.cs:12368
-    - type: 'link'
-      # ../en-US.restext:21 | "Unified Monarchists."
-      label: 'restext://Choice_UnifiedMonarchistsPeriod'
-      target: 'Gen3_Warning_R2_FortuitousLetter_02_UndergroundContacts' # ./Gen3_Warning_R2_FortuitousLetter_02_UndergroundContacts.mws.yaml
-      snapshot: true
-    # ../.source/ATimeofWar_Eng_v8.cs:12369
-    - type: 'break'
-    # ../.source/ATimeofWar_Eng_v8.cs:12370
-    - type: 'link'
-      # ../en-US.restext:19 | "Separatists."
-      label: 'restext://Choice_SeparatistsPeriod'
-      target: 'Gen3_Warning_R2_FortuitousLetter_02_NoConsequence' # ./Gen3_Warning_R2_FortuitousLetter_02_NoConsequence.mws.yaml
-      snapshot: true
+  # ../.source/ATimeofWar_Eng_v8.cs:12362
+  - type: 'link'
+    # ../en-US.restext:19 | "Separatists."
+    label: 'restext://Choice_SeparatistsPeriod'
+    target: '${losingFaction == "separatists" ? "Gen3_Warning_R2_FortuitousLetter_02_UndergroundContacts" : "Gen3_Warning_R2_FortuitousLetter_02_NoConsequence"}' # ./Gen3_Warning_R2_FortuitousLetter_02_UndergroundContacts.mws.yaml, ./Gen3_Warning_R2_FortuitousLetter_02_NoConsequence.mws.yaml
+    snapshot: true
+  # ../.source/ATimeofWar_Eng_v8.cs:12363
+  - type: 'break'
+  # ../.source/ATimeofWar_Eng_v8.cs:12364
+  - type: 'link'
+    # ../en-US.restext:21 | "Unified Monarchists."
+    label: 'restext://Choice_UnifiedMonarchistsPeriod'
+    target: '${losingFaction == "unifiedMonarchists" ? "Gen3_Warning_R2_FortuitousLetter_02_UndergroundContacts" : "Gen3_Warning_R2_FortuitousLetter_02_NoConsequence"}' # ./Gen3_Warning_R2_FortuitousLetter_02_UndergroundContacts.mws.yaml, ./Gen3_Warning_R2_FortuitousLetter_02_NoConsequence.mws.yaml
+    snapshot: true

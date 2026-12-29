@@ -57,28 +57,21 @@ nodes:
   title: 'restext://Heading_ScienceAtAnyCost'
   style: 'hub-card'
   content:
-  # ../.source/ATimeofWar_Eng_v8.cs:4353
-  - type: 'text'
-    # ../en-US.restext:77 | "Ignore any {icon:angrymob..."
-    value: 'restext://Directive_IgnoreMobIconsLosingFactionCrestStays_Fragment'
-    lets:
-    - 'losingFactionCrestText'
   # ../.source/ATimeofWar_Eng_v8.cs:4369
   - type: 'conditional'
     if: 'winningFaction == "unifiedMonarchists"'
     then:
     # ../.source/ATimeofWar_Eng_v8.cs:4371
     - type: 'text'
-      # ../en-US.restext:218 | "**they may immediately bu..."
-      value: 'restext://Reward_MayBuildVanityEstateUpgrade'
+      value: 'restext://Directive_IgnoreMobIconsLosingFactionCrestStays_BuildVanityEstateUpgrade'
+      lets:
+      - 'losingFactionCrestText'
     else:
     # ../.source/ATimeofWar_Eng_v8.cs:4376
     - type: 'text'
-      # ../en-US.restext:219 | "**they may immediately ta..."
-      value: 'restext://Reward_MayTakePerformExperimentAction'
-  # ../.source/ATimeofWar_Eng_v8.cs:4379
-  - type: 'text'
-    value: '.'
+      value: 'restext://Directive_IgnoreMobIconsLosingFactionCrestStays_TakePerformExperimentAction'
+      lets:
+      - 'losingFactionCrestText'
 # ../.source/ATimeofWar_Eng_v8.cs:4381
 - type: 'break'
   style: 'paragraph'

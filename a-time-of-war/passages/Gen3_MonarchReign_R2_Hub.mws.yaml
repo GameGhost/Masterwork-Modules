@@ -69,27 +69,17 @@ nodes:
   title: 'restext://Heading_MostDecrees'
   style: 'hub-card'
   content:
-  # ../.source/ATimeofWar_Eng_v8.cs:9089
-  - type: 'text'
-    # ../en-US.restext:91 | "The player who makes the most "
-    value: 'restext://Directive_PlayerWhoMakesTheMost_Fragment'
   # ../.source/ATimeofWar_Eng_v8.cs:9092
   - type: 'conditional'
     if: 'decreeBonusKind == "benevolent"'
     then:
     # ../.source/ATimeofWar_Eng_v8.cs:9094
     - type: 'text'
-      # ../en-US.restext:9 | "**benevolent**"
-      value: 'restext://Directive_Benevolent_Fragment'
+      value: 'restext://Reward_MostBenevolentDecreesGainDecreeBonusVP'
     else:
     # ../.source/ATimeofWar_Eng_v8.cs:9099
     - type: 'text'
-      # ../en-US.restext:13 | "**iron fist**"
-      value: 'restext://Directive_IronFist_Fragment'
-  # ../.source/ATimeofWar_Eng_v8.cs:9102
-  - type: 'text'
-    # ../en-US.restext:216 | " decrees will gain **{dec..."
-    value: 'restext://Reward_DecreesGainDecreeBonusVP_Fragment'
+      value: 'restext://Reward_MostIronFistDecreesGainDecreeBonusVP'
 # ../.source/ATimeofWar_Eng_v8.cs:9116
 - type: 'break'
   style: 'paragraph'
@@ -116,29 +106,18 @@ nodes:
   - type: 'text'
     # ../en-US.restext:86 | "If a player ever overlaps..."
     value: 'restext://Directive_OverlapsExceedsCrownToken_Fragment'
-  # ../.source/ATimeofWar_Eng_v8.cs:9162
-  - type: 'conditional'
-    if: '!firstCrownConsequenceApplied'
-    then:
-    # ../.source/ATimeofWar_Eng_v8.cs:9164
-    - type: 'link'
-      # ../en-US.restext:32 | "click here for the negati..."
-      label: 'restext://Click_HereForNegativeConsequence'
-      target: 'Gen3_MonarchReign_FirstCrownConsequence' # ./Gen3_MonarchReign_FirstCrownConsequence.mws.yaml
-      snapshot: true
-    else:
-    # ../.source/ATimeofWar_Eng_v8.cs:9169
-    - type: 'link'
-      # ../en-US.restext:32 | "click here for the negati..."
-      label: 'restext://Click_HereForNegativeConsequence'
-      target: 'Gen3_MonarchReign_LaterCrownConsequence' # ./Gen3_MonarchReign_LaterCrownConsequence.mws.yaml
-      snapshot: true
+  # ../.source/ATimeofWar_Eng_v8.cs:9164
+  - type: 'link'
+    # ../en-US.restext:32 | "click here for the negati..."
+    label: 'restext://Click_HereForNegativeConsequence'
+    target: '${crownConsequenceCount == 0 ? "Gen3_MonarchReign_FirstCrownConsequence" : "Gen3_MonarchReign_LaterCrownConsequence"}' # ./Gen3_MonarchReign_FirstCrownConsequence.mws.yaml, ./Gen3_MonarchReign_LaterCrownConsequence.mws.yaml
+    snapshot: true
 # ../.source/ATimeofWar_Eng_v8.cs:9172
 - type: 'break'
   style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:9174
 - type: 'conditional'
-  if: 'firstCrownConsequenceApplied'
+  if: 'crownConsequenceCount > 0'
   then:
   # ../.source/ATimeofWar_Eng_v8.cs:9179
   - type: 'section'
@@ -193,7 +172,7 @@ nodes:
     layout: 'end_of_round'
     # ../en-US.restext:28 | "Click here at the end of ..."
     label: 'restext://Click_EndRound_NextRound'
-    target: '${advisorEventCount >= statueAdvisorEventThreshold ? "Gen3_MonarchReign_R2_CommemorativeStatue_01_Announcement" : "Gen3_MonarchReign_R3_Hub"}' # ./Gen3_MonarchReign_R2_CommemorativeStatue_01_Announcement.mws.yaml, ./Gen3_MonarchReign_R3_Hub.mws.yaml
+    target: '${advisorEventCount >= rand_between(playerCount, playerCount + 2, "Gen3_MonarchReign_R2_Hub_StatueAdvisorEventThreshold") ? "Gen3_MonarchReign_R2_CommemorativeStatue_01_Announcement" : "Gen3_MonarchReign_R3_Hub"}' # ./Gen3_MonarchReign_R2_CommemorativeStatue_01_Announcement.mws.yaml, ./Gen3_MonarchReign_R3_Hub.mws.yaml
     # ../en-US.restext:277 | "End of Round"
     okay: 'restext://UIButton_EndOfRound'
     onclose:

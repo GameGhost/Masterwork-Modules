@@ -1,0 +1,322 @@
+# Passage tests for Monarch's Reign, the war path's other Generation III: the introduction, the hubs, the crown's
+# consequences, the statue and the ending. The royal advisor has tests of his own.
+# The format is in docs/passage-tests.md in the code repo; run them with `ModulePacker test`.
+format: 'mwtest/0.1'
+tests:
+- name: 'The Unified Monarchists lost and a player had consorted with them: the Suspicious Barn is flipped'
+  start: Gen3_MonarchReign_R1_Intro_02_SuspiciousBarn
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    losingFaction: 'unifiedMonarchists'
+    consortedWithEnemy: true
+  steps:
+  - expect: { shows: [Gen3_MonarchReign_R1_Intro_02_SuspiciousBarn_Directive] }
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_MonarchReign_R1_Intro_04_RoyalDecrees }
+
+- name: 'Nobody had consorted with the Unified Monarchists: the barn is left alone'
+  start: Gen3_MonarchReign_R1_Intro_02_SuspiciousBarn
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    losingFaction: 'unifiedMonarchists'
+  steps:
+  - expect: { passage: Gen3_MonarchReign_R1_Intro_04_RoyalDecrees }
+
+- name: 'A player had consorted with the winning side: the barn is left alone'
+  start: Gen3_MonarchReign_R1_Intro_02_SuspiciousBarn
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    losingFaction: 'separatists'
+    consortedWithEnemy: true
+  steps:
+  - expect: { passage: Gen3_MonarchReign_R1_Intro_04_RoyalDecrees }
+
+- name: 'The Crown token starts one space to the left of the Suspicion Marker'
+  start: Gen3_MonarchReign_R1_Intro_05_CrownToken
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    suspicionMarkerSpace: 7
+  steps:
+  - expect: { vars: { suspicionMarkerSpace: 6 }, shows: [Gen3_MonarchReign_R1_Intro_05_CrownToken_Directive_01] }
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_MonarchReign_R1_Hub }
+
+- name: 'Round 1 ends with the end of round popup, then the ruling style'
+  start: Gen3_MonarchReign_R1_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    oldManVisitCount: 0
+  steps:
+  - expect: { shows: [Round_GenerationIII_EarlyEnded, Round_StartMiddleYears_Rule] }
+  - accept: Click_EndRound_NextRound
+  - expect: { passage: Gen3_MonarchReign_R1_RulingStyle_01_Duty, vars: { _ProgressRound: 7 } }
+
+- name: 'Round 1 ends with one wooden figure: it burns, then the ruling style'
+  start: Gen3_MonarchReign_R1_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    oldManVisitCount: 1
+  steps:
+  - accept: Click_EndRound_NextRound
+  - expect: { passage: Gen3_MonarchReign_R1_WoodenFigures, shows: [Gen3_MonarchReign_R1_WoodenFigures_Directive_OneFigure], hides: [Gen3_MonarchReign_R1_WoodenFigures_Directive_SeveralFigures] }
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_MonarchReign_R1_RulingStyle_01_Duty }
+
+- name: 'Round 1 ends with two wooden figures: they come alive, then the ruling style'
+  start: Gen3_MonarchReign_R1_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    oldManVisitCount: 2
+  steps:
+  - accept: Click_EndRound_NextRound
+  - expect: { passage: Gen3_MonarchReign_R1_WoodenFigures, shows: [Gen3_MonarchReign_R1_WoodenFigures_Directive_SeveralFigures], hides: [Gen3_MonarchReign_R1_WoodenFigures_Directive_OneFigure] }
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_MonarchReign_R1_RulingStyle_01_Duty }
+
+- name: 'Two players bid for the ruling style, and the bonus drawn there is the one the hub promises'
+  start: Gen3_MonarchReign_R1_RulingStyle_01_Duty
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+  draws:
+    Gen3_MonarchReign_R1_RulingStyle_02_Bid_DecreeBonusVP: [6, 8]
+  steps:
+  - follow: Click_ToContinue
+  - expect: { passage: Gen3_MonarchReign_R1_RulingStyle_02_Bid, vars: { decreeBonusVP: 6 }, shows: [Gen3_MonarchReign_R1_RulingStyle_02_Bid_Directive_04] }
+  - accept: Bidding_StartButton
+  - follow: Gen3_MonarchReign_R1_RulingStyle_03_BidResult_Choice_Benevolence
+  - expect: { passage: Gen3_MonarchReign_R2_Hub, vars: { decreeBonusVP: 6 }, shows: [Reward_MostBenevolentDecreesGainDecreeBonusVP], hides: [Reward_MostIronFistDecreesGainDecreeBonusVP] }
+
+- name: 'Three players vote for the ruling style, and the bonus drawn there is the one the hub promises'
+  start: Gen3_MonarchReign_R1_RulingStyle_01_Duty
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+  draws:
+    Gen3_MonarchReign_R1_RulingStyle_02_Vote_DecreeBonusVP: [7, 5]
+  steps:
+  - follow: Click_ToContinue
+  - expect: { passage: Gen3_MonarchReign_R1_RulingStyle_02_Vote, vars: { decreeBonusVP: 7 }, shows: [Gen3_MonarchReign_R1_RulingStyle_02_Vote_Directive_03] }
+  - accept: Voting_StartButton
+  - follow: Gen3_MonarchReign_R1_RulingStyle_03_VoteResult_Choice_IronFist
+  - expect: { passage: Gen3_MonarchReign_R2_Hub, vars: { decreeBonusVP: 7 }, shows: [Reward_MostIronFistDecreesGainDecreeBonusVP], hides: [Reward_MostBenevolentDecreesGainDecreeBonusVP] }
+
+- name: 'Round 1: the first player to reach the crown pays more than the next, and the Royal Eye stays open'
+  start: Gen3_MonarchReign_R1_Hub
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+  steps:
+  - expect: { hides: [Heading_RoyalEye] }
+  - follow: Click_HereForNegativeConsequence
+  - expect: { passage: Gen3_MonarchReign_FirstCrownConsequence }
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_MonarchReign_R1_Hub, vars: { crownConsequenceCount: 1 }, shows: [Heading_RoyalEye] }
+  - follow: Click_HereForNegativeConsequence
+  - expect: { passage: Gen3_MonarchReign_LaterCrownConsequence }
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_MonarchReign_R1_Hub, vars: { crownConsequenceCount: 2 } }
+
+- name: 'Round 2: the first player to reach the crown pays more than the next, and the Royal Eye stays open'
+  start: Gen3_MonarchReign_R2_Hub
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+  steps:
+  - expect: { hides: [Heading_RoyalEye] }
+  - follow: Click_HereForNegativeConsequence
+  - expect: { passage: Gen3_MonarchReign_FirstCrownConsequence }
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_MonarchReign_R2_Hub, vars: { crownConsequenceCount: 1 }, shows: [Heading_RoyalEye] }
+  - follow: Click_HereForNegativeConsequence
+  - expect: { passage: Gen3_MonarchReign_LaterCrownConsequence }
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_MonarchReign_R2_Hub, vars: { crownConsequenceCount: 2 } }
+
+- name: 'Round 3: the first player to reach the crown pays more than the next, and the Royal Eye stays open'
+  start: Gen3_MonarchReign_R3_Hub
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+  steps:
+  - expect: { hides: [Heading_RoyalEye] }
+  - follow: Click_HereForNegativeConsequence
+  - expect: { passage: Gen3_MonarchReign_FirstCrownConsequence }
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_MonarchReign_R3_Hub, vars: { crownConsequenceCount: 1 }, shows: [Heading_RoyalEye] }
+  - follow: Click_HereForNegativeConsequence
+  - expect: { passage: Gen3_MonarchReign_LaterCrownConsequence }
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_MonarchReign_R3_Hub, vars: { crownConsequenceCount: 2 } }
+
+- name: 'As many royal decrees as the draw asks for: round 2 ends with a statue'
+  start: Gen3_MonarchReign_R2_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    advisorEventCount: 3
+  draws:
+    Gen3_MonarchReign_R2_Hub_StatueAdvisorEventThreshold: 3
+  steps:
+  - accept: Click_EndRound_NextRound
+  - expect: { passage: Gen3_MonarchReign_R2_CommemorativeStatue_01_Announcement }
+  - follow: Click_ToContinue
+  - accept: Bidding_StartButton
+  - follow: { target: 'Gen3_MonarchReign_R2_CommemorativeStatue_04_Result', with: { player: 'B' } }
+  - accept: UIButton_Accept
+  - expect: { passage: Gen3_MonarchReign_R3_Hub, vars: { statuePlayer: 'B' }, shows: [Gen3_MonarchReign_R3_Hub_Heading_CommemorativeStatue] }
+
+- name: 'Fewer royal decrees than the draw asks for: round 2 ends without a statue'
+  start: Gen3_MonarchReign_R2_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    advisorEventCount: 3
+  draws:
+    Gen3_MonarchReign_R2_Hub_StatueAdvisorEventThreshold: 4
+  steps:
+  - accept: Click_EndRound_NextRound
+  - expect: { passage: Gen3_MonarchReign_R3_Hub, hides: [Gen3_MonarchReign_R3_Hub_Heading_CommemorativeStatue] }
+
+- name: 'Four players need more royal decrees for a statue'
+  start: Gen3_MonarchReign_R2_Hub
+  vars:
+    playerCount: 4
+    players: ['A', 'B', 'C', 'D']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
+    advisorEventCount: 5
+  draws:
+    Gen3_MonarchReign_R2_Hub_StatueAdvisorEventThreshold: 6
+  steps:
+  - accept: Click_EndRound_NextRound
+  - expect: { passage: Gen3_MonarchReign_R3_Hub, hides: [Gen3_MonarchReign_R3_Hub_Heading_CommemorativeStatue] }
+
+- name: 'The statue inspires the player it shows'
+  start: Gen3_MonarchReign_R3_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    statuePlayer: 'B'
+  steps:
+  - follow: Gen3_MonarchReign_R3_Hub_Click_CommemorativeStatue
+  - follow: { target: '${player == statuePlayer ? "Gen3_MonarchReign_R3_StatueVisit_02_OwnStatue" : "Gen3_MonarchReign_R3_StatueVisit_02_RivalStatue"}', with: { player: 'B' } }
+  - expect: { passage: Gen3_MonarchReign_R3_StatueVisit_02_OwnStatue }
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_MonarchReign_R3_Hub }
+
+- name: 'The statue enrages any other player'
+  start: Gen3_MonarchReign_R3_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    statuePlayer: 'B'
+  steps:
+  - follow: Gen3_MonarchReign_R3_Hub_Click_CommemorativeStatue
+  - follow: { target: '${player == statuePlayer ? "Gen3_MonarchReign_R3_StatueVisit_02_OwnStatue" : "Gen3_MonarchReign_R3_StatueVisit_02_RivalStatue"}', with: { player: 'A' } }
+  - expect: { passage: Gen3_MonarchReign_R3_StatueVisit_02_RivalStatue }
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_MonarchReign_R3_Hub }
+
+- name: 'Two players, 0 of them noticed by the crown: royal praise'
+  start: Gen3_MonarchReign_R3_GenerationEnd_02_ShadowBonus
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    crownConsequenceCount: 0
+  steps:
+  - expect: { vars: { Ending_Start_next: 'Ending_RoyalPraise' } }
+
+- name: 'Two players, 1 of them noticed by the crown: the scales tip'
+  start: Gen3_MonarchReign_R3_GenerationEnd_02_ShadowBonus
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    crownConsequenceCount: 1
+  steps:
+  - expect: { vars: { Ending_Start_next: 'Ending_TippingTheScales' } }
+
+- name: 'Three players, 1 of them noticed by the crown: royal praise'
+  start: Gen3_MonarchReign_R3_GenerationEnd_02_ShadowBonus
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    crownConsequenceCount: 1
+  steps:
+  - expect: { vars: { Ending_Start_next: 'Ending_RoyalPraise' } }
+
+- name: 'Three players, 2 of them noticed by the crown: the scales tip'
+  start: Gen3_MonarchReign_R3_GenerationEnd_02_ShadowBonus
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    crownConsequenceCount: 2
+  steps:
+  - expect: { vars: { Ending_Start_next: 'Ending_TippingTheScales' } }
+
+- name: 'Four players, 2 of them noticed by the crown: royal praise'
+  start: Gen3_MonarchReign_R3_GenerationEnd_02_ShadowBonus
+  vars:
+    playerCount: 4
+    players: ['A', 'B', 'C', 'D']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
+    crownConsequenceCount: 2
+  steps:
+  - expect: { vars: { Ending_Start_next: 'Ending_RoyalPraise' } }
+
+- name: 'Four players, 3 of them noticed by the crown: the scales tip'
+  start: Gen3_MonarchReign_R3_GenerationEnd_02_ShadowBonus
+  vars:
+    playerCount: 4
+    players: ['A', 'B', 'C', 'D']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
+    crownConsequenceCount: 3
+  steps:
+  - expect: { vars: { Ending_Start_next: 'Ending_TippingTheScales' } }
+
+- name: 'The royal advisor is met for the first time'
+  start: Gen3_MonarchReign_RoyalAdvisor_01_SignIn
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    titledName: { A: 'Ada', B: 'Ben' }
+  steps:
+  - expect: { shows: [Gen3_MonarchReign_RoyalAdvisor_01_SignIn_Narrative_FirstVisit], hides: [Gen3_MonarchReign_RoyalAdvisor_01_SignIn_Narrative_LaterVisit] }
+
+- name: 'The royal advisor expects a later visit'
+  start: Gen3_MonarchReign_RoyalAdvisor_01_SignIn
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    titledName: { A: 'Ada', B: 'Ben' }
+    advisorEventCount: 1
+  steps:
+  - expect: { shows: [Gen3_MonarchReign_RoyalAdvisor_01_SignIn_Narrative_LaterVisit], hides: [Gen3_MonarchReign_RoyalAdvisor_01_SignIn_Narrative_FirstVisit] }

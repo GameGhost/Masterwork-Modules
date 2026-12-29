@@ -1,0 +1,257 @@
+# Passage tests for Warning, Generation III after a warning about time travel: the introduction, the time shifts, the
+# stasis they end in, and the ending.
+# The format is in docs/passage-tests.md in the code repo; run them with `ModulePacker test`.
+format: 'mwtest/0.1'
+tests:
+- name: 'Nobody has a wooden figure: the story goes on'
+  start: Gen3_Warning_R1_Intro_01_ModernFuture
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    oldManVisitCount: 0
+  steps:
+  - expect: { vars: { Ending_Start_next: 'Ending_TimelineUnbound' } }
+  - follow: Click_ToContinue
+  - expect: { passage: Gen3_Warning_R1_Intro_04_FateOfTheWar }
+
+- name: 'A wooden figure can bring good fortune'
+  start: Gen3_Warning_R1_Intro_01_ModernFuture
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    oldManVisitCount: 1
+  draws:
+    Gen3_Warning_R1_Intro_01_ModernFuture_Next: ['Gen3_Warning_R1_Intro_02_GoodFortune', 'Gen3_Warning_R1_Intro_02_IllFortune']
+  steps:
+  - follow: Click_ToContinue
+  - expect: { passage: Gen3_Warning_R1_Intro_02_GoodFortune }
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Warning_R1_Intro_04_FateOfTheWar }
+
+- name: 'A wooden figure can bring ill fortune'
+  start: Gen3_Warning_R1_Intro_01_ModernFuture
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    oldManVisitCount: 1
+  draws:
+    Gen3_Warning_R1_Intro_01_ModernFuture_Next: ['Gen3_Warning_R1_Intro_02_IllFortune', 'Gen3_Warning_R1_Intro_02_GoodFortune']
+  steps:
+  - follow: Click_ToContinue
+  - expect: { passage: Gen3_Warning_R1_Intro_02_IllFortune }
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Warning_R1_Intro_04_FateOfTheWar }
+
+- name: 'The journal tells of the Separatists'' victory'
+  start: Gen3_Warning_R1_Intro_04_FateOfTheWar
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winningFaction: 'separatists'
+  steps:
+  - expect: { shows: [Gen3_Warning_R1_Intro_04_FateOfTheWar_Narrative_SeparatistsWon], hides: [Gen3_Warning_R1_Intro_04_FateOfTheWar_Narrative_UnifiedMonarchistsWon] }
+
+- name: 'The journal tells of the Unified Monarchists'' victory'
+  start: Gen3_Warning_R1_Intro_04_FateOfTheWar
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winningFaction: 'unifiedMonarchists'
+  steps:
+  - expect: { shows: [Gen3_Warning_R1_Intro_04_FateOfTheWar_Narrative_UnifiedMonarchistsWon], hides: [Gen3_Warning_R1_Intro_04_FateOfTheWar_Narrative_SeparatistsWon] }
+
+- name: 'Two players: one other scientist arrives'
+  start: Gen3_Warning_R1_TimeTravelers_01_Arrival
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+  steps:
+  - expect: { shows: [Gen3_Warning_R1_TimeTravelers_01_Arrival_Narrative_AnotherScientist], hides: [Gen3_Warning_R1_TimeTravelers_01_Arrival_Narrative_TwoOtherScientists, Gen3_Warning_R1_TimeTravelers_01_Arrival_Narrative_ThreeOtherScientists] }
+
+- name: 'Three players: two other scientists arrive'
+  start: Gen3_Warning_R1_TimeTravelers_01_Arrival
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+  steps:
+  - expect: { shows: [Gen3_Warning_R1_TimeTravelers_01_Arrival_Narrative_TwoOtherScientists], hides: [Gen3_Warning_R1_TimeTravelers_01_Arrival_Narrative_AnotherScientist, Gen3_Warning_R1_TimeTravelers_01_Arrival_Narrative_ThreeOtherScientists] }
+
+- name: 'Four players: three other scientists arrive'
+  start: Gen3_Warning_R1_TimeTravelers_01_Arrival
+  vars:
+    playerCount: 4
+    players: ['A', 'B', 'C', 'D']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
+  steps:
+  - expect: { shows: [Gen3_Warning_R1_TimeTravelers_01_Arrival_Narrative_ThreeOtherScientists], hides: [Gen3_Warning_R1_TimeTravelers_01_Arrival_Narrative_AnotherScientist, Gen3_Warning_R1_TimeTravelers_01_Arrival_Narrative_TwoOtherScientists] }
+
+- name: 'Two players: the time shifts before the stasis are the draw less 3'
+  start: Gen3_Warning_R1_TimeTravelers_02_FirstTimeShift
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+  draws:
+    Gen3_Warning_R1_TimeTravelers_02_FirstTimeShift_TimeShiftPage: 19
+    Gen3_Warning_R1_TimeTravelers_02_FirstTimeShift_TimeShiftLimit: 6
+  steps:
+  - expect: { vars: { timeShiftPage: 19, timeShiftLimit: 3 } }
+
+- name: 'Three players: the time shifts before the stasis are the draw less 2'
+  start: Gen3_Warning_R1_TimeTravelers_02_FirstTimeShift
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+  draws:
+    Gen3_Warning_R1_TimeTravelers_02_FirstTimeShift_TimeShiftLimit: 10
+  steps:
+  - expect: { vars: { timeShiftLimit: 8 } }
+
+- name: 'Four players: the time shifts before the stasis are the draw less 1'
+  start: Gen3_Warning_R1_TimeTravelers_02_FirstTimeShift
+  vars:
+    playerCount: 4
+    players: ['A', 'B', 'C', 'D']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
+  draws:
+    Gen3_Warning_R1_TimeTravelers_02_FirstTimeShift_TimeShiftLimit: 10
+  steps:
+  - expect: { vars: { timeShiftLimit: 9 } }
+
+- name: 'Each time shift counts, and goes to another page than the last'
+  start: Gen3_Warning_R2_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    timeShiftPage: 18
+    timeShiftLimit: 5
+  draws:
+    Gen3_Warning_TimeShift_01_Shift_TimeShiftPage: [[20, 17, 19, 21, 22], [18, 17, 19, 21, 22]]
+  steps:
+  - accept: UIButton_Accept
+  - follow: Click_ToChangeTheWorld
+  - expect: { passage: Gen3_Warning_TimeShift_01_Shift, vars: { timeShiftCount: 1 } }
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Warning_R2_Hub, vars: { timeShiftPage: 20 }, shows: [Directive_TurnToTimeShiftPage, Heading_BigBrother] }
+  - accept: UIButton_Accept
+  - follow: Click_ToChangeTheWorld
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Warning_R2_Hub, vars: { timeShiftCount: 2, timeShiftPage: 18 } }
+
+- name: 'The last time shift of round 2 ends in stasis, and the Masterwork stabilizes the timeline'
+  start: Gen3_Warning_R2_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    timeShiftPage: 18
+    timeShiftCount: 4
+    timeShiftLimit: 5
+  steps:
+  - follow: Click_ToChangeTheWorld
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Warning_TimeShift_02_Stasis, vars: { timeShiftsStopped: true } }
+  - follow: Click_ToContinue
+  - expect: { passage: Gen3_Warning_R2_HubAfterStasis, shows: [Directive_TurnToPageSixteen] }
+  - follow: Click_ToPacifyTimestream
+  - expect: { passage: Gen3_Warning_TimelineStabilized, vars: { Ending_Start_next: 'Ending_WrinkleWithinTime' } }
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Warning_R2_HubAfterStasis, hides: [Gen3_Warning_R2_HubAfterStasis_Directive] }
+
+- name: 'The last time shift of round 3 ends in stasis'
+  start: Gen3_Warning_R3_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    timeShiftPage: 18
+    timeShiftCount: 4
+    timeShiftLimit: 5
+  steps:
+  - follow: Click_ToChangeTheWorld
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Warning_TimeShift_02_Stasis }
+  - follow: Click_ToContinue
+  - expect: { passage: Gen3_Warning_R3_HubAfterStasis }
+
+- name: 'The end of round 2 is a time shift too'
+  start: Gen3_Warning_R2_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    timeShiftPage: 18
+    timeShiftCount: 1
+    timeShiftLimit: 5
+  draws:
+    Gen3_Warning_R2_NaturalTimeShift_TimeShiftPage: [22, 17, 19, 20, 21]
+  steps:
+  - accept: Gen3_Warning_R2_Hub_Button
+  - expect: { passage: Gen3_Warning_R2_NaturalTimeShift, vars: { timeShiftCount: 2 } }
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Warning_R3_Hub, vars: { timeShiftPage: 22 } }
+
+- name: 'The gentleman was met in Generation I: his letter comes between rounds 2 and 3'
+  start: Gen3_Warning_R2_NaturalTimeShift
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    timeShiftPage: 18
+    gentlemanVisited: true
+  steps:
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Warning_R2_FortuitousLetter_01_Delivery }
+
+- name: 'The letter, with the Separatists defeated: answering "Separatists" brings the letter''s contacts'
+  start: Gen3_Warning_R2_FortuitousLetter_01_Delivery
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    losingFaction: 'separatists'
+  steps:
+  - follow: Choice_SeparatistsPeriod
+  - expect: { passage: Gen3_Warning_R2_FortuitousLetter_02_UndergroundContacts }
+
+- name: 'The letter, with the Separatists defeated: answering "Unified Monarchists" has no consequence'
+  start: Gen3_Warning_R2_FortuitousLetter_01_Delivery
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    losingFaction: 'separatists'
+  steps:
+  - follow: Choice_UnifiedMonarchistsPeriod
+  - expect: { passage: Gen3_Warning_R2_FortuitousLetter_02_NoConsequence }
+
+- name: 'The letter, with the Unified Monarchists defeated: answering "Unified Monarchists" brings the letter''s contacts'
+  start: Gen3_Warning_R2_FortuitousLetter_01_Delivery
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    losingFaction: 'unifiedMonarchists'
+  steps:
+  - follow: Choice_UnifiedMonarchistsPeriod
+  - expect: { passage: Gen3_Warning_R2_FortuitousLetter_02_UndergroundContacts }
+
+- name: 'The letter, with the Unified Monarchists defeated: answering "Separatists" has no consequence'
+  start: Gen3_Warning_R2_FortuitousLetter_01_Delivery
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    losingFaction: 'unifiedMonarchists'
+  steps:
+  - follow: Choice_SeparatistsPeriod
+  - expect: { passage: Gen3_Warning_R2_FortuitousLetter_02_NoConsequence }

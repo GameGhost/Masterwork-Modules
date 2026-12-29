@@ -25,28 +25,21 @@ nodes:
   title: 'restext://Heading_ScienceAtAnyCost'
   style: 'hub-card'
   content:
-  # ../.source/ATimeofWar_Eng_v8.cs:10186
-  - type: 'text'
-    # ../en-US.restext:77 | "Ignore any {icon:angrymob..."
-    value: 'restext://Directive_IgnoreMobIconsLosingFactionCrestStays_Fragment'
-    lets:
-    - 'losingFactionCrestText'
   # ../.source/ATimeofWar_Eng_v8.cs:10202
   - type: 'conditional'
     if: 'winningFaction == "unifiedMonarchists"'
     then:
     # ../.source/ATimeofWar_Eng_v8.cs:10204
     - type: 'text'
-      # ../en-US.restext:218 | "**they may immediately bu..."
-      value: 'restext://Reward_MayBuildVanityEstateUpgrade'
+      value: 'restext://Directive_IgnoreMobIconsLosingFactionCrestStays_BuildVanityEstateUpgrade'
+      lets:
+      - 'losingFactionCrestText'
     else:
     # ../.source/ATimeofWar_Eng_v8.cs:10208
     - type: 'text'
-      # ../en-US.restext:219 | "**they may immediately ta..."
-      value: 'restext://Reward_MayTakePerformExperimentAction'
-  # ../.source/ATimeofWar_Eng_v8.cs:10211
-  - type: 'text'
-    value: '.'
+      value: 'restext://Directive_IgnoreMobIconsLosingFactionCrestStays_TakePerformExperimentAction'
+      lets:
+      - 'losingFactionCrestText'
 # ../.source/ATimeofWar_Eng_v8.cs:10213
 - type: 'break'
   style: 'paragraph'
@@ -111,17 +104,11 @@ nodes:
     then:
     # ../.source/ATimeofWar_Eng_v8.cs:10290
     - type: 'text'
-      # ../en-US.restext:149 | "**The player who has move..."
-      value: 'restext://Heading_PlayerFurthestOnInsanityTrack'
+      value: 'restext://Directive_InMemoriam_FurthestOnInsanityTrack'
     else:
     # ../.source/ATimeofWar_Eng_v8.cs:10299
     - type: 'text'
-      # ../en-US.restext:150 | "**The player with the mos..."
-      value: 'restext://Heading_PlayerMostUtopianExperiments'
-  # ../.source/ATimeofWar_Eng_v8.cs:10302
-  - type: 'text'
-    # ../en-US.restext:217 | " at the end of the Genera..."
-    value: 'restext://Reward_EndGenerationGainTile_Fragment'
+      value: 'restext://Directive_InMemoriam_MostUtopianExperiments'
   # ../.source/ATimeofWar_Eng_v8.cs:10308
   - type: 'break'
     style: 'paragraph'

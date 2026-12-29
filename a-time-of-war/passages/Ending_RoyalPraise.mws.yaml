@@ -19,93 +19,59 @@ nodes:
 # ../.source/ATimeofWar_Eng_v8.cs:25210
 - type: 'break'
   style: 'paragraph'
-# ../.source/ATimeofWar_Eng_v8.cs:25212
-- type: 'text'
-  # ../en-US.restext:1689 | "The royalty were pleased ..."
-  value: 'restext://Ending_RoyalPraise_Narrative_RoyaltyPleased_Fragment'
 # ../.source/ATimeofWar_Eng_v8.cs:25214
 - type: 'conditional'
-  if: 'barracksBuilt'
-  then:
-  # ../.source/ATimeofWar_Eng_v8.cs:25216
-  - type: 'conditional'
-    if: 'warPathGenerationThreeReached'
+  conditions:
+  - if: 'barracksBuilt && losingFaction == "unifiedMonarchists"'
     then:
     # ../.source/ATimeofWar_Eng_v8.cs:25218
     - type: 'text'
-      # ../en-US.restext:1693 | "supported the establishme..."
-      value: 'restext://Ending_RoyalPraise_Narrative_SupportedStronghold_Fragment'
-    else:
+      value: 'restext://Ending_RoyalPraise_Narrative_SupportedStronghold'
+  - if: 'barracksBuilt'
+    then:
     # ../.source/ATimeofWar_Eng_v8.cs:25223
     - type: 'text'
-      # ../en-US.restext:1692 | "supported the building of..."
-      value: 'restext://Ending_RoyalPraise_Narrative_SupportedRoyalBarracks_Fragment'
-  else:
-  # ../.source/ATimeofWar_Eng_v8.cs:25228
-  - type: 'conditional'
-    if: 'warPathGenerationThreeReached'
+      value: 'restext://Ending_RoyalPraise_Narrative_SupportedRoyalBarracks'
+  - if: 'losingFaction == "unifiedMonarchists"'
     then:
     # ../.source/ATimeofWar_Eng_v8.cs:25230
     - type: 'text'
-      # ../en-US.restext:1691 | "could not in good conscie..."
-      value: 'restext://Ending_RoyalPraise_Narrative_RefusedWrongSideBarracks_Fragment'
-    else:
-    # ../.source/ATimeofWar_Eng_v8.cs:25235
-    - type: 'text'
-      # ../en-US.restext:1690 | "were against the move to ..."
-      value: 'restext://Ending_RoyalPraise_Narrative_AgainstCostlyBarracks_Fragment'
-# ../.source/ATimeofWar_Eng_v8.cs:25239
-- type: 'text'
-  value: ' '
+      value: 'restext://Ending_RoyalPraise_Narrative_RefusedWrongSideBarracks'
+  else:
+  # ../.source/ATimeofWar_Eng_v8.cs:25235
+  - type: 'text'
+    value: 'restext://Ending_RoyalPraise_Narrative_AgainstCostlyBarracks'
 # ../.source/ATimeofWar_Eng_v8.cs:25240
 - type: 'break'
   style: 'paragraph'
-# ../.source/ATimeofWar_Eng_v8.cs:25242
-- type: 'text'
-  # ../en-US.restext:1694 | "They remained loyal from ..."
-  value: 'restext://Ending_RoyalPraise_Narrative_RemainedLoyal_Fragment'
 # ../.source/ATimeofWar_Eng_v8.cs:25243
 - type: 'conditional'
-  if: 'warPathGenerationThreeReached'
+  if: 'losingFaction == "unifiedMonarchists"'
   then:
   # ../.source/ATimeofWar_Eng_v8.cs:25245
   - type: 'text'
-    # ../en-US.restext:1696 | "inspire a successful rebe..."
-    value: 'restext://Ending_RoyalPraise_Narrative_InspireRebellion_Fragment'
+    value: 'restext://Ending_RoyalPraise_Narrative_InspireRebellion'
   else:
   # ../.source/ATimeofWar_Eng_v8.cs:25249
   - type: 'text'
-    # ../en-US.restext:1695 | "retain power with no comp..."
-    value: 'restext://Ending_RoyalPraise_Narrative_RetainPower_Fragment'
-# ../.source/ATimeofWar_Eng_v8.cs:25251
-- type: 'text'
-  # ../en-US.restext:1697 | " And when the situation r..."
-  value: 'restext://Ending_RoyalPraise_Narrative_PersuasiveTactics_Fragment'
-# ../.source/ATimeofWar_Eng_v8.cs:25253
+    value: 'restext://Ending_RoyalPraise_Narrative_RetainPower'
+# ../.source/ATimeofWar_Eng_v8.cs:25255
 - type: 'conditional'
-  if: 'warPathGenerationThreeReached'
-  then:
-  # ../.source/ATimeofWar_Eng_v8.cs:25255
-  - type: 'conditional'
-    if: 'destroyedBuildingCount > 0'
+  conditions:
+  - if: 'losingFaction != "unifiedMonarchists"'
     then:
     # ../.source/ATimeofWar_Eng_v8.cs:25257
     - type: 'text'
-      # ../en-US.restext:1700 | "used destructive tools to..."
-      value: 'restext://Ending_RoyalPraise_Narrative_OrchestrateSabotage_Fragment'
-    else:
+      value: 'restext://Ending_RoyalPraise_Narrative_NeverFaltered'
+  - if: 'destroyedBuildingCount > 0'
+    then:
     # ../.source/ATimeofWar_Eng_v8.cs:25264
     - type: 'text'
-      # ../en-US.restext:1699 | "negotiated a peaceful tra..."
-      value: 'restext://Ending_RoyalPraise_Narrative_PeacefulTransition_Fragment'
+      value: 'restext://Ending_RoyalPraise_Narrative_OrchestrateSabotage'
   else:
   # ../.source/ATimeofWar_Eng_v8.cs:25270
   - type: 'text'
-    # ../en-US.restext:1698 | "never faltered. Their out..."
-    value: 'restext://Ending_RoyalPraise_Narrative_NeverFaltered_Fragment'
-# ../.source/ATimeofWar_Eng_v8.cs:25273
-- type: 'text'
-  value: ' '
+    value: 'restext://Ending_RoyalPraise_Narrative_PeacefulTransition'
 # ../.source/ATimeofWar_Eng_v8.cs:25274
 - type: 'conditional'
   if: 'decreeBonusKind == "benevolent"'

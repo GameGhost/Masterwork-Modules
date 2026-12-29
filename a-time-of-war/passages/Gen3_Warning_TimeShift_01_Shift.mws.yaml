@@ -6,9 +6,12 @@ passage_id: 'Gen3_Warning_TimeShift_01_Shift'
 title: 'restext://Title_TimeShifts'
 layout: 'narration'
 nodes:
+- type: 'assign'
+  var: 'timeShiftCount'
+  expr: 'timeShiftCount + 1'
 # ../.source/ATimeofWar_Eng_v8.cs:6967
 - type: 'let'
-  var: '_rnd_timeShiftVP'
+  var: '_rnd_timeShiftScene'
   # ../en-US.restext:623 | Gen3_Warning_TimeShift_01_Shift_TimeShiftScene_1 | "I could see a rift - a sh..."
   # ../en-US.restext:624 | Gen3_Warning_TimeShift_01_Shift_TimeShiftScene_2 | "After conducting my busin..."
   # ../en-US.restext:625 | Gen3_Warning_TimeShift_01_Shift_TimeShiftScene_3 | "A bolt of lightning carve..."
@@ -16,57 +19,9 @@ nodes:
   expr: '["restext://Gen3_Warning_TimeShift_01_Shift_TimeShiftScene_1", "restext://Gen3_Warning_TimeShift_01_Shift_TimeShiftScene_2", "restext://Gen3_Warning_TimeShift_01_Shift_TimeShiftScene_3", "restext://Gen3_Warning_TimeShift_01_Shift_TimeShiftScene_4"].shuffled("Gen3_Warning_TimeShift_01_Shift_TimeShiftScene")[0]'
 # ../.source/ATimeofWar_Eng_v8.cs:6967
 - type: 'text'
-  value: '{_rnd_timeShiftVP}'
+  value: '{_rnd_timeShiftScene}'
   lets:
-  - '_rnd_timeShiftVP'
-# ../.source/ATimeofWar_Eng_v8.cs:6973
-- type: 'assign'
-  var: 'timeShiftPages'
-  expr: '[17, 18, 19, 20, 21, 22]'
-# ../.source/ATimeofWar_Eng_v8.cs:6974
-- type: 'switch'
-  on: 'timeShiftPage'
-  cases:
-  - match: 17
-    nodes:
-    # ../.source/ATimeofWar_Eng_v8.cs:6976
-    - type: 'assign'
-      var: 'timeShiftPages'
-      expr: 'timeShiftPages.except(17)'
-  - match: 18
-    nodes:
-    # ../.source/ATimeofWar_Eng_v8.cs:6980
-    - type: 'assign'
-      var: 'timeShiftPages'
-      expr: 'timeShiftPages.except(18)'
-  - match: 19
-    nodes:
-    # ../.source/ATimeofWar_Eng_v8.cs:6984
-    - type: 'assign'
-      var: 'timeShiftPages'
-      expr: 'timeShiftPages.except(19)'
-  - match: 20
-    nodes:
-    # ../.source/ATimeofWar_Eng_v8.cs:6988
-    - type: 'assign'
-      var: 'timeShiftPages'
-      expr: 'timeShiftPages.except(20)'
-  - match: 21
-    nodes:
-    # ../.source/ATimeofWar_Eng_v8.cs:6992
-    - type: 'assign'
-      var: 'timeShiftPages'
-      expr: 'timeShiftPages.except(21)'
-  - match: 22
-    nodes:
-    # ../.source/ATimeofWar_Eng_v8.cs:6996
-    - type: 'assign'
-      var: 'timeShiftPages'
-      expr: 'timeShiftPages.except(22)'
-# ../.source/ATimeofWar_Eng_v8.cs:6998
-- type: 'assign'
-  var: 'timeShiftPages'
-  expr: 'timeShiftPages.shuffled("Gen3_Warning_TimeShift_01_Shift_TimeShiftPages")'
+  - '_rnd_timeShiftScene'
 # ../.source/ATimeofWar_Eng_v8.cs:6972
 - type: 'break'
   style: 'paragraph'
@@ -95,7 +50,7 @@ nodes:
   # ../.source/ATimeofWar_Eng_v8.cs:7036
   - type: 'assign'
     var: 'timeShiftPage'
-    expr: 'timeShiftPages[0]'
+    expr: '[17, 18, 19, 20, 21, 22].except(timeShiftPage).shuffled("Gen3_Warning_TimeShift_01_Shift_TimeShiftPage")[0]'
   # ../.source/ATimeofWar_Eng_v8.cs:7060
   - type: 'break'
     style: 'paragraph'

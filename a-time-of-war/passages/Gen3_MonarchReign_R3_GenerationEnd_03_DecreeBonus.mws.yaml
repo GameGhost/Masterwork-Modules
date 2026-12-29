@@ -7,27 +7,17 @@ passage_id: 'Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus'
 title: '{decreeBonusKind == "benevolent" ? "restext://Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus_Title_Benevolent" : "restext://Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus_Title_IronFist"}'
 layout: 'narration'
 nodes:
-# ../.source/ATimeofWar_Eng_v8.cs:15211
-- type: 'text'
-  # ../en-US.restext:1001 | "The player with the most "
-  value: 'restext://Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus_Directive_PlayerWithMost_Fragment'
 # ../.source/ATimeofWar_Eng_v8.cs:15212
 - type: 'conditional'
   if: 'decreeBonusKind == "benevolent"'
   then:
   # ../.source/ATimeofWar_Eng_v8.cs:15216
   - type: 'text'
-    # ../en-US.restext:1003 | "**Benevolent**"
-    value: 'restext://Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus_Directive_Benevolent_Fragment'
+    value: 'restext://Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus_Directive_MostBenevolent'
   else:
   # ../.source/ATimeofWar_Eng_v8.cs:15223
   - type: 'text'
-    # ../en-US.restext:1002 | "**Iron Fist**"
-    value: 'restext://Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus_Directive_IronFist_Fragment'
-# ../.source/ATimeofWar_Eng_v8.cs:15226
-- type: 'text'
-  # ../en-US.restext:1004 | " decrees will now receive..."
-  value: 'restext://Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus_Directive_DecreesReceiveBonus_Fragment'
+    value: 'restext://Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus_Directive_MostIronFist'
 # ../.source/ATimeofWar_Eng_v8.cs:15232
 - type: 'break'
   style: 'paragraph'
@@ -49,10 +39,24 @@ nodes:
   - type: 'break'
 - type: 'break'
   style: 'paragraph'
+# The player with the most decrees of the winning kind takes the bonus, and a tie gives it to nobody. The
+# source compared players B and C only with the players after them, so a tie could still name a winner.
 - type: 'let'
-  var: 'decreeBonusWinnerText'
-  # ../en-US.restext:1613 | "Multiple players are tied..."
-  expr: 'decreeBonusWinner == "" ? "restext://DecreeBonusWinner_TiedNoPlayer" : playerName[decreeBonusWinner]'
+  var: 'mostDecreesCount'
+  expr: 'decreeBonusKind == "benevolent" ? max(benevolentDecreeCount["A"], benevolentDecreeCount["B"], benevolentDecreeCount["C"], benevolentDecreeCount["D"]) : max(ironFistDecreeCount["A"], ironFistDecreeCount["B"], ironFistDecreeCount["C"], ironFistDecreeCount["D"])'
+- type: 'let'
+  var: 'mostDecreesPlayers'
+  expr: '[]'
+- type: 'foreach'
+  var: 'player'
+  in: 'players'
+  do:
+  - type: 'conditional'
+    if: '(decreeBonusKind == "benevolent" ? benevolentDecreeCount[player] : ironFistDecreeCount[player]) == mostDecreesCount'
+    then:
+    - type: 'let'
+      var: 'mostDecreesPlayers'
+      expr: '[..mostDecreesPlayers, player]'
 # ../.source/ATimeofWar_Eng_v8.cs:15312
 - type: 'popup'
   layout: 'setup'
@@ -68,7 +72,18 @@ nodes:
     asset: 'image://setup/ScoreTrackMarker'
     style: 'setup-image'
   content:
-  # ../.source/ATimeofWar_Eng_v8.cs:15330
-  - type: 'text'
-    # ../en-US.restext:1008 | "{decreeBonusWinnerText} g..."
-    value: 'restext://Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus_Directive_WinnerGainsVP'
+  - type: 'conditional'
+    if: 'mostDecreesPlayers.count() == 1'
+    then:
+    - type: 'let'
+      var: 'decreeBonusWinner'
+      expr: 'mostDecreesPlayers[0]'
+    # ../.source/ATimeofWar_Eng_v8.cs:15330
+    - type: 'text'
+      # ../en-US.restext:1008 | "{decreeBonusWinnerText} g..."
+      value: 'restext://Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus_Directive_WinnerGainsVP'
+      lets:
+      - 'decreeBonusWinner'
+    else:
+    - type: 'text'
+      value: 'restext://Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus_Directive_TieGainsNothing'

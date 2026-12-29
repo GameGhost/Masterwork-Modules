@@ -27,20 +27,8 @@ nodes:
 # ../.source/ATimeofWar_Eng_v8.cs:15389
 - type: 'break'
   style: 'paragraph'
-# ../.source/ATimeofWar_Eng_v8.cs:15391
-- type: 'conditional'
-  if: 'playerCount == 2'
-  then:
-  # ../.source/ATimeofWar_Eng_v8.cs:15393
-  - type: 'link'
-    # ../en-US.restext:24 | "Click here to continue..."
-    label: 'restext://Click_HereToContinue'
-    target: 'Gen3_MonarchReign_R1_RulingStyle_02_Bid' # ./Gen3_MonarchReign_R1_RulingStyle_02_Bid.mws.yaml
-    snapshot: true
-  else:
-  # ../.source/ATimeofWar_Eng_v8.cs:15397
-  - type: 'link'
-    # ../en-US.restext:24 | "Click here to continue..."
-    label: 'restext://Click_HereToContinue'
-    target: 'Gen3_MonarchReign_R1_RulingStyle_02_Vote' # ./Gen3_MonarchReign_R1_RulingStyle_02_Vote.mws.yaml
-    snapshot: true
+# ../.source/ATimeofWar_Eng_v8.cs:15393
+- type: 'link'
+  label: 'restext://Click_ToContinue'
+  target: '${playerCount == 2 ? "Gen3_MonarchReign_R1_RulingStyle_02_Bid" : "Gen3_MonarchReign_R1_RulingStyle_02_Vote"}' # ./Gen3_MonarchReign_R1_RulingStyle_02_Bid.mws.yaml, ./Gen3_MonarchReign_R1_RulingStyle_02_Vote.mws.yaml
+  snapshot: true

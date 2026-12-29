@@ -10,11 +10,14 @@ passage_id: 'Gen3_Paradox_R2_NewParadox_02_Outcome'
 # ../en-US.restext:1067 | Gen3_Paradox_R2_NewParadox_02_Outcome_Title_ReturnToSuspicion | "A Return to Suspicion"
 # ../en-US.restext:1068 | Gen3_Paradox_R2_NewParadox_02_Outcome_Title_Targeted | "Targeted"
 # ../en-US.restext:1069 | Gen3_Paradox_R2_NewParadox_02_Outcome_Title_UtterCatastrophe | "Utter Catastrophe"
-title: '{paradoxOutcome == "surgeOfProductivity" ? "restext://Gen3_Paradox_R2_NewParadox_02_Outcome_Title_SurgeOfProductivity" : paradoxOutcome == "clarityOfPurpose" ? "restext://Gen3_Paradox_R2_NewParadox_02_Outcome_Title_ClarityOfPurpose" : paradoxOutcome == "noneLeftBehind" ? "restext://Gen3_Paradox_R2_NewParadox_02_Outcome_Title_NoneLeftBehind" : paradoxOutcome == "futureNotes" ? "restext://Gen3_Paradox_R2_NewParadox_02_Outcome_Title_FutureNotes" : paradoxOutcome == "trustAndBenevolence" ? "restext://Gen3_Paradox_R2_NewParadox_02_Outcome_Title_TrustAndBenevolence" : paradoxOutcome == "returnToSuspicion" ? "restext://Gen3_Paradox_R2_NewParadox_02_Outcome_Title_ReturnToSuspicion" : paradoxOutcome == "targeted" ? "restext://Gen3_Paradox_R2_NewParadox_02_Outcome_Title_Targeted" : paradoxOutcome == "utterCatastrophe" ? "restext://Gen3_Paradox_R2_NewParadox_02_Outcome_Title_UtterCatastrophe" : ""}'
+title: '{paradoxOutcome == "surgeOfProductivity" ? "restext://Gen3_Paradox_R2_NewParadox_02_Outcome_Title_SurgeOfProductivity" : paradoxOutcome == "clarityOfPurpose" ? "restext://Gen3_Paradox_R2_NewParadox_02_Outcome_Title_ClarityOfPurpose" : paradoxOutcome == "noneLeftBehind" ? "restext://Gen3_Paradox_R2_NewParadox_02_Outcome_Title_NoneLeftBehind" : paradoxOutcome == "futureNotes" ? "restext://Gen3_Paradox_R2_NewParadox_02_Outcome_Title_FutureNotes" : paradoxOutcome == "trustAndBenevolence" ? "restext://Gen3_Paradox_R2_NewParadox_02_Outcome_Title_TrustAndBenevolence" : paradoxOutcome == "returnToSuspicion" ? "restext://Gen3_Paradox_R2_NewParadox_02_Outcome_Title_ReturnToSuspicion" : paradoxOutcome == "targeted" ? "restext://Gen3_Paradox_R2_NewParadox_02_Outcome_Title_Targeted" : "restext://Gen3_Paradox_R2_NewParadox_02_Outcome_Title_UtterCatastrophe"}'
 tags:
 - 'Incomplete'
 layout: 'narration'
 nodes:
+- type: 'assign'
+  var: 'paradoxOutcome'
+  expr: '["surgeOfProductivity", "clarityOfPurpose", "noneLeftBehind", "futureNotes", "trustAndBenevolence", "returnToSuspicion", "targeted", "utterCatastrophe"][rand_between(0, 7, "Gen3_Paradox_R2_NewParadox_02_Outcome_ParadoxOutcome")]'
 - type: 'let'
   var: 'losingFactionCrestText'
   # ../en-US.restext:292 | Crest_Sickle | "Sickle"
@@ -195,7 +198,7 @@ nodes:
   layout: 'setup'
   # ../en-US.restext:25 | "Click to continue..."
   label: 'restext://Click_ToContinue'
-  target: '${paradoxOutcome == "returnToSuspicion" ? "Gen3_Paradox_R3_HubAfterDisaster" : paradoxOutcome == "utterCatastrophe" ? "Gen3_Paradox_R3_HubAfterDisaster" : "Gen3_Paradox_R3_Hub"}' # ./Gen3_Paradox_R3_HubAfterDisaster.mws.yaml, ./Gen3_Paradox_R3_Hub.mws.yaml
+  target: '${paradoxOutcome == "returnToSuspicion" || paradoxOutcome == "utterCatastrophe" ? "Gen3_Paradox_R3_HubAfterDisaster" : "Gen3_Paradox_R3_Hub"}' # ./Gen3_Paradox_R3_HubAfterDisaster.mws.yaml, ./Gen3_Paradox_R3_Hub.mws.yaml
   # ../en-US.restext:274 | "Close"
   okay: 'restext://UIButton_Close'
   snapshot: true

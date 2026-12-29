@@ -30,31 +30,20 @@ nodes:
     title: 'restext://Heading_ScienceAtAnyCost'
     style: 'hub-card'
     content:
-    # ../.source/ATimeofWar_Eng_v8.cs:27292
-    - type: 'text'
-      # ../en-US.restext:77 | "Ignore any {icon:angrymob..."
-      value: 'restext://Directive_IgnoreMobIconsLosingFactionCrestStays_Fragment'
-      lets:
-      - 'losingFactionCrestText'
-    # ../.source/ATimeofWar_Eng_v8.cs:27305
-    - type: 'switch'
-      on: 'winningFaction'
-      cases:
-      - match: 'unifiedMonarchists'
-        nodes:
-        # ../.source/ATimeofWar_Eng_v8.cs:27307
-        - type: 'text'
-          # ../en-US.restext:218 | "**they may immediately bu..."
-          value: 'restext://Reward_MayBuildVanityEstateUpgrade'
-      - match: 'separatists'
-        nodes:
-        # ../.source/ATimeofWar_Eng_v8.cs:27311
-        - type: 'text'
-          # ../en-US.restext:219 | "**they may immediately ta..."
-          value: 'restext://Reward_MayTakePerformExperimentAction'
-    # ../.source/ATimeofWar_Eng_v8.cs:27314
-    - type: 'text'
-      value: '.'
+    - type: 'conditional'
+      if: 'winningFaction == "unifiedMonarchists"'
+      then:
+      # ../.source/ATimeofWar_Eng_v8.cs:27292
+      - type: 'text'
+        value: 'restext://Directive_IgnoreMobIconsLosingFactionCrestStays_BuildVanityEstateUpgrade'
+        lets:
+        - 'losingFactionCrestText'
+      else:
+      # ../.source/ATimeofWar_Eng_v8.cs:27314
+      - type: 'text'
+        value: 'restext://Directive_IgnoreMobIconsLosingFactionCrestStays_TakePerformExperimentAction'
+        lets:
+        - 'losingFactionCrestText'
   # ../.source/ATimeofWar_Eng_v8.cs:27316
   - type: 'break'
     style: 'paragraph'
@@ -123,8 +112,7 @@ nodes:
     style: 'paragraph'
   # ../.source/ATimeofWar_Eng_v8.cs:27413
   - type: 'section'
-    # ../en-US.restext:1881 | "{icon:storybooktoken}**Un..."
-    title: 'restext://Gen3_Paradox_R3_HubAfterDisaster_Heading_University'
+    title: 'restext://Heading_StorybookToken_University'
     style: 'hub-card'
     content:
     # ../.source/ATimeofWar_Eng_v8.cs:27422
@@ -150,23 +138,9 @@ nodes:
     - type: 'text'
       # ../en-US.restext:192 | "With our brand of ethical..."
       value: 'restext://Narrative_EthicallyDubiousScienceMemorial'
-    # ../.source/ATimeofWar_Eng_v8.cs:27439
-    - type: 'conditional'
-      if: 'schematicsReleaseCount >= 1'
-      then:
-      # ../.source/ATimeofWar_Eng_v8.cs:27443
-      - type: 'text'
-        # ../en-US.restext:149 | "**The player who has move..."
-        value: 'restext://Heading_PlayerFurthestOnInsanityTrack'
-      else:
-      # ../.source/ATimeofWar_Eng_v8.cs:27452
-      - type: 'text'
-        # ../en-US.restext:150 | "**The player with the mos..."
-        value: 'restext://Heading_PlayerMostUtopianExperiments'
-    # ../.source/ATimeofWar_Eng_v8.cs:27455
+    # ../.source/ATimeofWar_Eng_v8.cs:27443
     - type: 'text'
-      # ../en-US.restext:217 | " at the end of the Genera..."
-      value: 'restext://Reward_EndGenerationGainTile_Fragment'
+      value: 'restext://Directive_InMemoriam_FurthestOnInsanityTrack'
   # ../.source/ATimeofWar_Eng_v8.cs:27463
   - type: 'break'
     style: 'paragraph'

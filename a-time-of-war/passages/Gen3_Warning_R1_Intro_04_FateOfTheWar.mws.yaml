@@ -6,11 +6,6 @@ passage_id: 'Gen3_Warning_R1_Intro_04_FateOfTheWar'
 title: 'restext://Gen3_Warning_R1_Intro_04_FateOfTheWar_Title'
 layout: 'narration'
 nodes:
-- type: 'let'
-  var: 'winningFactionText'
-  # ../en-US.restext:270 | Faction_UnifiedMonarchists | "Unified Monarchists"
-  # ../en-US.restext:258 | Faction_Separatists | "Separatists"
-  expr: 'winningFaction == "unifiedMonarchists" ? "restext://Faction_UnifiedMonarchists" : "restext://Faction_Separatists"'
 # ../.source/ATimeofWar_Eng_v8.cs:21055
 - type: 'text'
   # ../en-US.restext:1414 | "As a brief consideration ..."
@@ -18,20 +13,13 @@ nodes:
 # ../.source/ATimeofWar_Eng_v8.cs:21058
 - type: 'break'
   style: 'paragraph'
-# ../.source/ATimeofWar_Eng_v8.cs:21060
-- type: 'text'
-  # ../en-US.restext:1415 | "Though details about this..."
-  value: 'restext://Gen3_Warning_R1_Intro_04_FateOfTheWar_Narrative_DetailsSparse_Fragment'
 # ../.source/ATimeofWar_Eng_v8.cs:21062
 - type: 'conditional'
   if: 'winningFaction == "separatists"'
   then:
   # ../.source/ATimeofWar_Eng_v8.cs:21064
   - type: 'text'
-    # ../en-US.restext:1418 | "the {winningFactionText} ..."
-    value: 'restext://Gen3_Warning_R1_Intro_04_FateOfTheWar_Narrative_SeparatistsWon_Fragment'
-    lets:
-    - 'winningFactionText'
+    value: 'restext://Gen3_Warning_R1_Intro_04_FateOfTheWar_Narrative_SeparatistsWon'
   # ../.source/ATimeofWar_Eng_v8.cs:21069
   - type: 'break'
     style: 'paragraph'
@@ -42,10 +30,7 @@ nodes:
   else:
   # ../.source/ATimeofWar_Eng_v8.cs:21077
   - type: 'text'
-    # ../en-US.restext:1416 | "the {winningFactionText} ..."
-    value: 'restext://Gen3_Warning_R1_Intro_04_FateOfTheWar_Narrative_UnifiedMonarchistsWon_Fragment'
-    lets:
-    - 'winningFactionText'
+    value: 'restext://Gen3_Warning_R1_Intro_04_FateOfTheWar_Narrative_UnifiedMonarchistsWon'
   # ../.source/ATimeofWar_Eng_v8.cs:21082
   - type: 'break'
     style: 'paragraph'
@@ -62,6 +47,3 @@ nodes:
   label: 'restext://Click_ToContinue'
   target: 'Gen3_Warning_R1_Intro_05_UtopianExperiments' # ./Gen3_Warning_R1_Intro_05_UtopianExperiments.mws.yaml
   snapshot: true
-# ../.source/ATimeofWar_Eng_v8.cs:21091
-- type: 'text'
-  value: ' '

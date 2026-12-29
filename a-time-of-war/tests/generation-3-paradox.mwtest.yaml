@@ -1,0 +1,361 @@
+# Passage tests for Paradox, Generation III after time travel went unpunished: the defeated faction's crest, the giant
+# Masterworks, the hubs and the ending. The vote on the schematics and the new paradoxes have tests of their own.
+# The format is in docs/passage-tests.md in the code repo; run them with `ModulePacker test`.
+format: 'mwtest/0.1'
+tests:
+- name: 'The Unified Monarchists won: reaching the crest earns a Vanity Estate Upgrade'
+  start: Gen3_Paradox_R1_Intro_04_Accolades
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winningFaction: 'unifiedMonarchists'
+    losingFaction: 'separatists'
+    losingFactionCrest: 'sickle'
+  draws:
+    Gen3_Paradox_R1_Intro_04_Accolades_LosingFactionCrestSpace: 13
+  steps:
+  - expect: { shows: [{ key: Gen3_Paradox_R1_Intro_04_Accolades_Directive, with: { losingFactionCrestSpace: 13 } }, Directive_FirstTimeReachesLosingFactionCrest_BuildVanityEstateUpgrade], hides: [Directive_FirstTimeReachesLosingFactionCrest_TakePerformExperimentAction] }
+
+- name: 'The Separatists won: reaching the crest earns an experiment'
+  start: Gen3_Paradox_R1_Intro_05_LegacyOfIntrigue
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winningFaction: 'separatists'
+    losingFaction: 'unifiedMonarchists'
+    losingFactionCrest: 'shield'
+  draws:
+    Gen3_Paradox_R1_Intro_05_LegacyOfIntrigue_LosingFactionCrestSpace: 12
+  steps:
+  - expect: { shows: [{ key: Gen3_Paradox_R1_Intro_05_LegacyOfIntrigue_Directive, with: { losingFactionCrestSpace: 12 } }, Directive_FirstTimeReachesLosingFactionCrest_TakePerformExperimentAction], hides: [Directive_FirstTimeReachesLosingFactionCrest_BuildVanityEstateUpgrade] }
+
+- name: 'Round 1 under the Unified Monarchists: the crest''s reward is a Vanity Estate Upgrade'
+  start: Gen3_Paradox_R1_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winningFaction: 'unifiedMonarchists'
+    losingFaction: 'separatists'
+    losingFactionCrest: 'sickle'
+  steps:
+  - expect: { shows: [Directive_IgnoreMobIconsLosingFactionCrestStays_BuildVanityEstateUpgrade], hides: [Directive_IgnoreMobIconsLosingFactionCrestStays_TakePerformExperimentAction] }
+
+- name: 'Round 1 under the Separatists: the crest''s reward is an experiment'
+  start: Gen3_Paradox_R1_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winningFaction: 'separatists'
+    losingFaction: 'unifiedMonarchists'
+    losingFactionCrest: 'shield'
+  steps:
+  - expect: { shows: [Directive_IgnoreMobIconsLosingFactionCrestStays_TakePerformExperimentAction], hides: [Directive_IgnoreMobIconsLosingFactionCrestStays_BuildVanityEstateUpgrade] }
+
+- name: 'Round 2 under the Unified Monarchists: the crest''s reward is a Vanity Estate Upgrade'
+  start: Gen3_Paradox_R2_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winningFaction: 'unifiedMonarchists'
+    losingFaction: 'separatists'
+    losingFactionCrest: 'sickle'
+  steps:
+  - expect: { shows: [Directive_IgnoreMobIconsLosingFactionCrestStays_BuildVanityEstateUpgrade], hides: [Directive_IgnoreMobIconsLosingFactionCrestStays_TakePerformExperimentAction] }
+
+- name: 'Round 2 under the Separatists: the crest''s reward is an experiment'
+  start: Gen3_Paradox_R2_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winningFaction: 'separatists'
+    losingFaction: 'unifiedMonarchists'
+    losingFactionCrest: 'shield'
+  steps:
+  - expect: { shows: [Directive_IgnoreMobIconsLosingFactionCrestStays_TakePerformExperimentAction], hides: [Directive_IgnoreMobIconsLosingFactionCrestStays_BuildVanityEstateUpgrade] }
+
+- name: 'Round 3 under the Unified Monarchists: the crest''s reward is a Vanity Estate Upgrade'
+  start: Gen3_Paradox_R3_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winningFaction: 'unifiedMonarchists'
+    losingFaction: 'separatists'
+    losingFactionCrest: 'sickle'
+  steps:
+  - expect: { shows: [Directive_IgnoreMobIconsLosingFactionCrestStays_BuildVanityEstateUpgrade], hides: [Directive_IgnoreMobIconsLosingFactionCrestStays_TakePerformExperimentAction] }
+
+- name: 'Round 3 under the Separatists: the crest''s reward is an experiment'
+  start: Gen3_Paradox_R3_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winningFaction: 'separatists'
+    losingFaction: 'unifiedMonarchists'
+    losingFactionCrest: 'shield'
+  steps:
+  - expect: { shows: [Directive_IgnoreMobIconsLosingFactionCrestStays_TakePerformExperimentAction], hides: [Directive_IgnoreMobIconsLosingFactionCrestStays_BuildVanityEstateUpgrade] }
+
+- name: 'Nobody has a wooden figure: the giant Masterworks lead to the time machine'
+  start: Gen3_Paradox_R1_GiantMasterwork
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    oldManVisitCount: 0
+  steps:
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Paradox_R1_TimeMachineVote_01_Proposal }
+
+- name: 'A wooden figure can turn out to be a key'
+  start: Gen3_Paradox_R1_GiantMasterwork
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    oldManVisitCount: 1
+  draws:
+    Gen3_Paradox_R1_GiantMasterwork_Next: ['Gen3_Paradox_R1_WoodenFigureKey', 'Gen3_Paradox_R1_WoodenFigureArtist']
+  steps:
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Paradox_R1_WoodenFigureKey }
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Paradox_R1_TimeMachineVote_01_Proposal }
+
+- name: 'A wooden figure can bring its artist'
+  start: Gen3_Paradox_R1_GiantMasterwork
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    oldManVisitCount: 1
+  draws:
+    Gen3_Paradox_R1_GiantMasterwork_Next: ['Gen3_Paradox_R1_WoodenFigureArtist', 'Gen3_Paradox_R1_WoodenFigureKey']
+  steps:
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Paradox_R1_WoodenFigureArtist }
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Paradox_R1_TimeMachineVote_01_Proposal }
+
+- name: 'The schematics were kept: In Memoriam goes by Utopian Experiments, and no paradox follows round 2'
+  start: Gen3_Paradox_R2_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winningFaction: 'separatists'
+    losingFaction: 'unifiedMonarchists'
+    losingFactionCrest: 'shield'
+    schematicsReleaseCount: 0
+  steps:
+  - expect: { shows: [Directive_InMemoriam_MostUtopianExperiments], hides: [Directive_InMemoriam_FurthestOnInsanityTrack] }
+  - accept: Click_EndRound_NextRound
+  - expect: { passage: Gen3_Paradox_R3_Hub, vars: { _ProgressRound: 8 }, shows: [Directive_InMemoriam_MostUtopianExperiments] }
+
+- name: 'The schematics were released: In Memoriam goes by insanity, and round 2 ends in a new paradox'
+  start: Gen3_Paradox_R2_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winningFaction: 'separatists'
+    losingFaction: 'unifiedMonarchists'
+    losingFactionCrest: 'shield'
+    schematicsReleaseCount: 1
+  steps:
+  - expect: { shows: [Directive_InMemoriam_FurthestOnInsanityTrack], hides: [Directive_InMemoriam_MostUtopianExperiments] }
+  - accept: Click_EndRound_NextRound
+  - expect: { passage: Gen3_Paradox_R2_NewParadox_01_Trigger, vars: { _ProgressRound: 8 } }
+
+- name: 'The University''s rules return to round 1'
+  start: Gen3_Paradox_R1_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winningFaction: 'separatists'
+    losingFaction: 'unifiedMonarchists'
+    losingFactionCrest: 'shield'
+  steps:
+  - follow: Click_HereForDetailedExplanation
+  - follow: Click_Return
+  - expect: { passage: Gen3_Paradox_R1_Hub }
+
+- name: 'The University''s rules return to round 2'
+  start: Gen3_Paradox_R2_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winningFaction: 'separatists'
+    losingFaction: 'unifiedMonarchists'
+    losingFactionCrest: 'shield'
+  steps:
+  - follow: Click_HereForDetailedExplanation
+  - follow: Click_Return
+  - expect: { passage: Gen3_Paradox_R2_Hub }
+
+- name: 'The University''s rules return to round 3'
+  start: Gen3_Paradox_R3_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winningFaction: 'separatists'
+    losingFaction: 'unifiedMonarchists'
+    losingFactionCrest: 'shield'
+  steps:
+  - follow: Click_HereForDetailedExplanation
+  - follow: Click_Return
+  - expect: { passage: Gen3_Paradox_R3_Hub }
+
+- name: 'After a return to suspicion, the University''s rules return to the round with the Angry Mob'
+  start: Gen3_Paradox_R3_HubAfterDisaster
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winningFaction: 'separatists'
+    losingFaction: 'unifiedMonarchists'
+    losingFactionCrest: 'shield'
+    schematicsReleaseCount: 1
+    paradoxOutcome: 'returnToSuspicion'
+  steps:
+  - expect: { shows: [Gen3_Paradox_R3_HubAfterDisaster_Heading_AngryMobReturn, Directive_InMemoriam_FurthestOnInsanityTrack] }
+  - follow: Click_HereForDetailedExplanation
+  - follow: Click_Return
+  - expect: { passage: Gen3_Paradox_R3_HubAfterDisaster, shows: [Gen3_Paradox_R3_HubAfterDisaster_Heading_AngryMobReturn] }
+
+- name: 'The University''s rules return to the warning''s round 1'
+  start: Gen3_Warning_R1_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+  steps:
+  - follow: Click_HereForDetailedExplanation
+  - follow: Click_Return
+  - expect: { passage: Gen3_Warning_R1_Hub }
+
+- name: 'Two players kept the schematics: one giant Masterwork is a success'
+  start: Gen3_Paradox_R3_GenerationEnd_02_InMemoriam
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    giantMasterworkCount: 1
+    schematicsReleaseCount: 0
+  steps:
+  - expect: { vars: { Ending_Start_next: 'Ending_GiantSuccess' } }
+
+- name: 'Two players kept the schematics: no giant Masterwork is a failure'
+  start: Gen3_Paradox_R3_GenerationEnd_02_InMemoriam
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    giantMasterworkCount: 0
+    schematicsReleaseCount: 0
+  steps:
+  - expect: { vars: { Ending_Start_next: 'Ending_BehindTheCurve' } }
+
+- name: 'Two players, one released the schematics: one giant Masterwork is a failure'
+  start: Gen3_Paradox_R3_GenerationEnd_02_InMemoriam
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    giantMasterworkCount: 1
+    schematicsReleaseCount: 1
+    paradoxOutcome: 'futureNotes'
+  steps:
+  - expect: { vars: { Ending_Start_next: 'Ending_BehindTheCurve' } }
+
+- name: 'Two players, one released the schematics: two giant Masterworks are a success'
+  start: Gen3_Paradox_R3_GenerationEnd_02_InMemoriam
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    giantMasterworkCount: 2
+    schematicsReleaseCount: 1
+    paradoxOutcome: 'futureNotes'
+  steps:
+  - expect: { vars: { Ending_Start_next: 'Ending_GiantSuccess' } }
+
+- name: 'Two players, one released the schematics to utter catastrophe: one giant Masterwork is a success'
+  start: Gen3_Paradox_R3_GenerationEnd_02_InMemoriam
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    giantMasterworkCount: 1
+    schematicsReleaseCount: 1
+    paradoxOutcome: 'utterCatastrophe'
+  steps:
+  - expect: { vars: { Ending_Start_next: 'Ending_GiantSuccess' } }
+
+- name: 'Three players kept the schematics: two giant Masterworks are a success'
+  start: Gen3_Paradox_R3_GenerationEnd_02_InMemoriam
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    giantMasterworkCount: 2
+    schematicsReleaseCount: 0
+  steps:
+  - expect: { vars: { Ending_Start_next: 'Ending_GiantSuccess' } }
+
+- name: 'Three players, two released the schematics: two giant Masterworks are a failure'
+  start: Gen3_Paradox_R3_GenerationEnd_02_InMemoriam
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    giantMasterworkCount: 2
+    schematicsReleaseCount: 2
+    paradoxOutcome: 'targeted'
+  steps:
+  - expect: { vars: { Ending_Start_next: 'Ending_BehindTheCurve' } }
+
+- name: 'Four players kept the schematics: three giant Masterworks are a success'
+  start: Gen3_Paradox_R3_GenerationEnd_02_InMemoriam
+  vars:
+    playerCount: 4
+    players: ['A', 'B', 'C', 'D']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
+    giantMasterworkCount: 3
+    schematicsReleaseCount: 0
+  steps:
+  - expect: { vars: { Ending_Start_next: 'Ending_GiantSuccess' } }
+
+- name: 'Four players, one released the schematics: three giant Masterworks are a failure'
+  start: Gen3_Paradox_R3_GenerationEnd_02_InMemoriam
+  vars:
+    playerCount: 4
+    players: ['A', 'B', 'C', 'D']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
+    giantMasterworkCount: 3
+    schematicsReleaseCount: 1
+    paradoxOutcome: 'futureNotes'
+  steps:
+  - expect: { vars: { Ending_Start_next: 'Ending_BehindTheCurve' } }
+
+- name: 'Four players, one released the schematics: four giant Masterworks are a success'
+  start: Gen3_Paradox_R3_GenerationEnd_02_InMemoriam
+  vars:
+    playerCount: 4
+    players: ['A', 'B', 'C', 'D']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
+    giantMasterworkCount: 4
+    schematicsReleaseCount: 1
+    paradoxOutcome: 'futureNotes'
+  steps:
+  - expect: { vars: { Ending_Start_next: 'Ending_GiantSuccess' } }

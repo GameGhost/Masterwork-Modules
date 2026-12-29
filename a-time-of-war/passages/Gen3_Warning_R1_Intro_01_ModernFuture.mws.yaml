@@ -63,78 +63,13 @@ nodes:
   value: 'restext://Narrative_GrimRealizationStrengthenedWill'
 # ../.source/ATimeofWar_Eng_v8.cs:6657
 - type: 'break'
-# ../.source/ATimeofWar_Eng_v8.cs:6658
-- type: 'text'
-  value: ' '
 # ../.source/ATimeofWar_Eng_v8.cs:6660
 - type: 'assign'
-  var: 'timeShiftLimit'
-  expr: 'rand_between(6, 10, "Gen3_Warning_R1_Intro_01_ModernFuture_TimeShiftLimit")'
-# ../.source/ATimeofWar_Eng_v8.cs:6661
-- type: 'switch'
-  on: 'playerCount'
-  cases:
-  - match: 4
-    nodes:
-    # ../.source/ATimeofWar_Eng_v8.cs:6663
-    - type: 'assign'
-      var: 'timeShiftLimit'
-      expr: 'timeShiftLimit - 1'
-  - match: 3
-    nodes:
-    # ../.source/ATimeofWar_Eng_v8.cs:6667
-    - type: 'assign'
-      var: 'timeShiftLimit'
-      expr: 'timeShiftLimit - 2'
-  - match: 2
-    nodes:
-    # ../.source/ATimeofWar_Eng_v8.cs:6671
-    - type: 'assign'
-      var: 'timeShiftLimit'
-      expr: 'timeShiftLimit - 3'
-# ../.source/ATimeofWar_Eng_v8.cs:6673
-- type: 'assign'
-  var: 'timeShiftCount'
-  expr: '0'
-# ../.source/ATimeofWar_Eng_v8.cs:6674
-- type: 'assign'
-  var: 'timeShiftsStopped'
-  expr: 'false'
-# ../.source/ATimeofWar_Eng_v8.cs:6675
-- type: 'assign'
   var: 'Ending_Start_next'
-  expr: '"Ending_TimelineUnbound"' # ./Ending_TimelineUnbound.mws.yaml
-# ../.source/ATimeofWar_Eng_v8.cs:6676
-- type: 'assign'
-  var: 'greatGrandfathersMasterworkCompleted'
-  expr: 'false'
-# ../.source/ATimeofWar_Eng_v8.cs:6659
-- type: 'break'
-# ../.source/ATimeofWar_Eng_v8.cs:6677
-- type: 'conditional'
-  if: 'oldManVisitCount >= 1'
-  then:
-  # ../.source/ATimeofWar_Eng_v8.cs:6680
-  - type: 'link'
-    # ../en-US.restext:25 | "Click to continue..."
-    label: 'restext://Click_ToContinue'
-    target: '${Gen3_Warning_R1_Intro_01_ModernFuture_next}'
-    snapshot: true
-    onclick:
-    # ../.source/ATimeofWar_Eng_v8.cs:6696
-    - type: 'conditional'
-      if: 'Gen3_Warning_R1_Intro_01_ModernFuture_next == ""'
-      then:
-      # ../.source/ATimeofWar_Eng_v8.cs:6698
-      - type: 'assign'
-        var: 'Gen3_Warning_R1_Intro_01_ModernFuture_next'
-        expr: '["Gen3_Warning_R1_Intro_02_GoodFortune", "Gen3_Warning_R1_Intro_02_IllFortune"].shuffled("Gen3_Warning_R1_Intro_01_ModernFuture_Next")[0]'
-  else:
-  # ../.source/ATimeofWar_Eng_v8.cs:6684
-  - type: 'link'
-    # ../en-US.restext:25 | "Click to continue..."
-    label: 'restext://Click_ToContinue'
-    target: 'Gen3_Warning_R1_Intro_03_GiftOfSilence' # ./Gen3_Warning_R1_Intro_03_GiftOfSilence.mws.yaml
-    snapshot: true
-# ../.source/ATimeofWar_Eng_v8.cs:6686
-- type: 'break'
+  expr: '"Ending_TimelineUnbound"'
+# ../.source/ATimeofWar_Eng_v8.cs:6680
+- type: 'link'
+  # ../en-US.restext:25 | "Click to continue..."
+  label: 'restext://Click_ToContinue'
+  target: '${oldManVisitCount == 0 ? "Gen3_Warning_R1_Intro_03_GiftOfSilence" : ["Gen3_Warning_R1_Intro_02_GoodFortune", "Gen3_Warning_R1_Intro_02_IllFortune"].shuffled("Gen3_Warning_R1_Intro_01_ModernFuture_Next")[0]}' # ./Gen3_Warning_R1_Intro_03_GiftOfSilence.mws.yaml, ./Gen3_Warning_R1_Intro_02_GoodFortune.mws.yaml, ./Gen3_Warning_R1_Intro_02_IllFortune.mws.yaml
+  snapshot: true

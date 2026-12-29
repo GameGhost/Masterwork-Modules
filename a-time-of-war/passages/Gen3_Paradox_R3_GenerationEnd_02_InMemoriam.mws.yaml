@@ -2,23 +2,13 @@
 ---
 format: 'mws/0.6'
 passage_id: 'Gen3_Paradox_R3_GenerationEnd_02_InMemoriam'
-# ../en-US.restext:733 | Gen3_Paradox_R3_GenerationEnd_02_InMemoriam_Title_MonumentBuilt | "Monument to Progress"
-# ../en-US.restext:734 | Gen3_Paradox_R3_GenerationEnd_02_InMemoriam_Title_NoMonument | "Rebuilding"
-title: '{paradoxOutcome != "utterCatastrophe" ? "restext://Gen3_Paradox_R3_GenerationEnd_02_InMemoriam_Title_MonumentBuilt" : paradoxOutcome == "utterCatastrophe" ? "restext://Gen3_Paradox_R3_GenerationEnd_02_InMemoriam_Title_NoMonument" : ""}'
+title: '{paradoxOutcome != "utterCatastrophe" ? "restext://Gen3_Paradox_R3_GenerationEnd_02_InMemoriam_Title_MonumentBuilt" : "restext://Gen3_Paradox_R3_GenerationEnd_02_InMemoriam_Title_NoMonument"}'
 layout: 'narration'
 nodes:
 # ../.source/ATimeofWar_Eng_v8.cs:10012
 - type: 'conditional'
   if: 'paradoxOutcome != "utterCatastrophe"'
   then:
-  # ../.source/ATimeofWar_Eng_v8.cs:10019
-  - type: 'conditional'
-    if: 'schematicsReleaseCount >= 1'
-    then:
-    # ../.source/ATimeofWar_Eng_v8.cs:10021
-    - type: 'assign'
-      var: 'giantMasterworkCount'
-      expr: 'giantMasterworkCount - 1'
   # ../.source/ATimeofWar_Eng_v8.cs:10024
   - type: 'text'
     # ../en-US.restext:735 | "The town offered a token ..."
@@ -58,10 +48,7 @@ nodes:
     - type: 'text'
       # ../en-US.restext:738 | " _If there is a tie, the ..."
       value: 'restext://Gen3_Paradox_R3_GenerationEnd_02_InMemoriam_Directive_Tie'
-# ../.source/ATimeofWar_Eng_v8.cs:10033
-- type: 'conditional'
-  if: 'paradoxOutcome == "utterCatastrophe"'
-  then:
+  else:
   # ../.source/ATimeofWar_Eng_v8.cs:10039
   - type: 'break'
     style: 'paragraph'
@@ -85,52 +72,8 @@ nodes:
     label: 'restext://Click_ToContinue'
     target: 'Gen3_Shared_R3_FinalScoring' # ./Gen3_Shared_R3_FinalScoring.mws.yaml
     snapshot: true
-# ../.source/ATimeofWar_Eng_v8.cs:10056
-- type: 'switch'
-  on: 'playerCount'
-  cases:
-  - match: 2
-    nodes:
-    # ../.source/ATimeofWar_Eng_v8.cs:10058
-    - type: 'conditional'
-      if: 'giantMasterworkCount >= 1'
-      then:
-      # ../.source/ATimeofWar_Eng_v8.cs:10060
-      - type: 'assign'
-        var: 'Ending_Start_next'
-        expr: '"Ending_GiantSuccess"' # ./Ending_GiantSuccess.mws.yaml
-      else:
-      # ../.source/ATimeofWar_Eng_v8.cs:10064
-      - type: 'assign'
-        var: 'Ending_Start_next'
-        expr: '"Ending_BehindTheCurve"' # ./Ending_BehindTheCurve.mws.yaml
-  - match: 3
-    nodes:
-    # ../.source/ATimeofWar_Eng_v8.cs:10069
-    - type: 'conditional'
-      if: 'giantMasterworkCount >= 2'
-      then:
-      # ../.source/ATimeofWar_Eng_v8.cs:10071
-      - type: 'assign'
-        var: 'Ending_Start_next'
-        expr: '"Ending_GiantSuccess"' # ./Ending_GiantSuccess.mws.yaml
-      else:
-      # ../.source/ATimeofWar_Eng_v8.cs:10075
-      - type: 'assign'
-        var: 'Ending_Start_next'
-        expr: '"Ending_BehindTheCurve"' # ./Ending_BehindTheCurve.mws.yaml
-  - match: 4
-    nodes:
-    # ../.source/ATimeofWar_Eng_v8.cs:10080
-    - type: 'conditional'
-      if: 'giantMasterworkCount >= 3'
-      then:
-      # ../.source/ATimeofWar_Eng_v8.cs:10082
-      - type: 'assign'
-        var: 'Ending_Start_next'
-        expr: '"Ending_GiantSuccess"' # ./Ending_GiantSuccess.mws.yaml
-      else:
-      # ../.source/ATimeofWar_Eng_v8.cs:10086
-      - type: 'assign'
-        var: 'Ending_Start_next'
-        expr: '"Ending_BehindTheCurve"' # ./Ending_BehindTheCurve.mws.yaml
+# Every player but one must have finished, or every player if the schematics got out and the town still stands.
+# ../.source/ATimeofWar_Eng_v8.cs:10060
+- type: 'assign'
+  var: 'Ending_Start_next'
+  expr: 'giantMasterworkCount >= (schematicsReleaseCount >= 1 && paradoxOutcome != "utterCatastrophe" ? playerCount : playerCount - 1) ? "Ending_GiantSuccess" : "Ending_BehindTheCurve"'

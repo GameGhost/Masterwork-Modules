@@ -35,16 +35,7 @@ nodes:
   label: 'restext://Gen3_Peace_R3_FinalBattle_02_Complete_Click'
   target: 'Gen3_Shared_R3_FinalScoring' # ./Gen3_Shared_R3_FinalScoring.mws.yaml
   snapshot: true
-# ../.source/ATimeofWar_Eng_v8.cs:24296
-- type: 'conditional'
-  if: 'peaceEventYesCount == 2'
-  then:
-  # ../.source/ATimeofWar_Eng_v8.cs:24298
-  - type: 'assign'
-    var: 'Ending_Start_next'
-    expr: '"Ending_HistoryOfAppliedSciences"' # ./Ending_HistoryOfAppliedSciences.mws.yaml
-  else:
-  # ../.source/ATimeofWar_Eng_v8.cs:24302
-  - type: 'assign'
-    var: 'Ending_Start_next'
-    expr: '"Ending_LocalLegend"' # ./Ending_LocalLegend.mws.yaml
+# ../.source/ATimeofWar_Eng_v8.cs:24298
+- type: 'assign'
+  var: 'Ending_Start_next'
+  expr: 'peaceEventYesCount == 2 ? "Ending_HistoryOfAppliedSciences" : "Ending_LocalLegend"'

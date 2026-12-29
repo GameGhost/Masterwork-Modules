@@ -14,6 +14,10 @@ nodes:
 - type: 'assign'
   var: 'timeShiftPage'
   expr: 'rand_between(17, 22, "Gen3_Warning_R1_TimeTravelers_02_FirstTimeShift_TimeShiftPage")'
+# The more players, the more time shifts before stasis.
+- type: 'assign'
+  var: 'timeShiftLimit'
+  expr: 'rand_between(6, 10, "Gen3_Warning_R1_TimeTravelers_02_FirstTimeShift_TimeShiftLimit") - (5 - playerCount)'
 # ../.source/ATimeofWar_Eng_v8.cs:7109
 - type: 'break'
   style: 'paragraph'

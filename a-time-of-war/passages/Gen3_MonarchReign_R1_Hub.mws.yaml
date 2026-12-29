@@ -131,29 +131,18 @@ nodes:
   - type: 'text'
     # ../en-US.restext:86 | "If a player ever overlaps..."
     value: 'restext://Directive_OverlapsExceedsCrownToken_Fragment'
-  # ../.source/ATimeofWar_Eng_v8.cs:5840
-  - type: 'conditional'
-    if: '!firstCrownConsequenceApplied'
-    then:
-    # ../.source/ATimeofWar_Eng_v8.cs:5842
-    - type: 'link'
-      # ../en-US.restext:32 | "click here for the negati..."
-      label: 'restext://Click_HereForNegativeConsequence'
-      target: 'Gen3_MonarchReign_FirstCrownConsequence' # ./Gen3_MonarchReign_FirstCrownConsequence.mws.yaml
-      snapshot: true
-    else:
-    # ../.source/ATimeofWar_Eng_v8.cs:5846
-    - type: 'link'
-      # ../en-US.restext:32 | "click here for the negati..."
-      label: 'restext://Click_HereForNegativeConsequence'
-      target: 'Gen3_MonarchReign_LaterCrownConsequence' # ./Gen3_MonarchReign_LaterCrownConsequence.mws.yaml
-      snapshot: true
+  # ../.source/ATimeofWar_Eng_v8.cs:5842
+  - type: 'link'
+    # ../en-US.restext:32 | "click here for the negati..."
+    label: 'restext://Click_HereForNegativeConsequence'
+    target: '${crownConsequenceCount == 0 ? "Gen3_MonarchReign_FirstCrownConsequence" : "Gen3_MonarchReign_LaterCrownConsequence"}' # ./Gen3_MonarchReign_FirstCrownConsequence.mws.yaml, ./Gen3_MonarchReign_LaterCrownConsequence.mws.yaml
+    snapshot: true
 # ../.source/ATimeofWar_Eng_v8.cs:5849
 - type: 'break'
   style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:5851
 - type: 'conditional'
-  if: 'firstCrownConsequenceApplied'
+  if: 'crownConsequenceCount > 0'
   then:
   # ../.source/ATimeofWar_Eng_v8.cs:5856
   - type: 'section'
@@ -163,8 +152,7 @@ nodes:
     content:
     # ../.source/ATimeofWar_Eng_v8.cs:5864
     - type: 'text'
-      # ../en-US.restext:565 | "Any player with a {icon:c..."
-      value: 'restext://Gen3_MonarchReign_R1_Hub_Directive_03'
+      value: 'restext://Directive_CreepyMarkerOnScoreTrackLose1VP'
   # ../.source/ATimeofWar_Eng_v8.cs:5875
   - type: 'break'
     style: 'paragraph'
@@ -203,18 +191,22 @@ nodes:
 - type: 'section'
   style: 'hub-card'
   content:
-  # ../.source/ATimeofWar_Eng_v8.cs:5924
-  - type: 'link'
+  - type: 'popup'
+    layout: 'end_of_round'
     # ../en-US.restext:28 | "Click here at the end of ..."
     label: 'restext://Click_EndRound_NextRound'
-    target: '${psn}'
-    snapshot: true
-    onclick:
-    # ../.source/ATimeofWar_Eng_v8.cs:5933
-    - type: 'let'
-      var: 'psn'
-      expr: 'oldManVisitCount == 0 ? ("Gen3_MonarchReign_R1_RulingStyle_01_Duty") : ("Gen3_MonarchReign_R1_WoodenFigures")'
+    target: '${oldManVisitCount == 0 ? "Gen3_MonarchReign_R1_RulingStyle_01_Duty" : "Gen3_MonarchReign_R1_WoodenFigures"}' # ./Gen3_MonarchReign_R1_RulingStyle_01_Duty.mws.yaml, ./Gen3_MonarchReign_R1_WoodenFigures.mws.yaml
+    okay: 'restext://UIButton_EndOfRound'
+    onclose:
     # ../.source/ATimeofWar_Eng_v8.cs:5934
     - type: 'assign'
       var: '_ProgressRound'
       expr: '7'
+    snapshot: true
+    content:
+    - type: 'text'
+      value: 'restext://Round_GenerationIII_EarlyEnded'
+    - type: 'break'
+      style: 'paragraph'
+    - type: 'text'
+      value: 'restext://Round_StartMiddleYears_Rule'

@@ -8,17 +8,7 @@ layout: 'narration'
 nodes:
 # ../.source/ATimeofWar_Eng_v8.cs:22817
 - type: 'text'
-  # ../en-US.restext:1536 | "When you visit this location, "
-  value: 'restext://Gen3_Shared_UniversityRules_Directive_WhenYouVisit_Fragment'
-# ../.source/ATimeofWar_Eng_v8.cs:22818-22832 added "pay $1 to" only in Paradox rounds 10-12, so from
-# the Warning hubs it read "gain 1 Caretaker" while the hub said "pay $1 to gain a Caretaker".
-- type: 'text'
-  # ../en-US.restext:1537 | "pay $1 to "
-  value: 'restext://Gen3_Shared_UniversityRules_Directive_Pay1_Fragment'
-# ../.source/ATimeofWar_Eng_v8.cs:22834
-- type: 'text'
-  # ../en-US.restext:1538 | "gain 1 Caretaker piece of..."
-  value: 'restext://Gen3_Shared_UniversityRules_Directive_GainCaretaker_Fragment'
+  value: 'restext://Gen3_Shared_UniversityRules_Directive_VisitPay1GainCaretaker'
 # ../.source/ATimeofWar_Eng_v8.cs:22835
 - type: 'break'
   style: 'paragraph'
@@ -29,38 +19,10 @@ nodes:
 # ../.source/ATimeofWar_Eng_v8.cs:22853
 - type: 'break'
   style: 'paragraph'
-# ../.source/ATimeofWar_Eng_v8.cs:22856
-- type: 'switch'
-  on: 'round'
-  cases:
-  - match: 10
-    nodes:
-    # ../.source/ATimeofWar_Eng_v8.cs:22858
-    - type: 'link'
-      # ../en-US.restext:36 | "Click to return..."
-      label: 'restext://Click_Return'
-      target: 'Gen3_Paradox_R1_Hub' # ./Gen3_Paradox_R1_Hub.mws.yaml
-      snapshot: true
-  - match: 11
-    nodes:
-    # ../.source/ATimeofWar_Eng_v8.cs:22862
-    - type: 'link'
-      # ../en-US.restext:36 | "Click to return..."
-      label: 'restext://Click_Return'
-      target: 'Gen3_Paradox_R2_Hub' # ./Gen3_Paradox_R2_Hub.mws.yaml
-      snapshot: true
-  - match: 12
-    nodes:
-    # ../.source/ATimeofWar_Eng_v8.cs:22866
-    - type: 'link'
-      # ../en-US.restext:36 | "Click to return..."
-      label: 'restext://Click_Return'
-      target: 'Gen3_Paradox_R3_Hub' # ./Gen3_Paradox_R3_Hub.mws.yaml
-      snapshot: true
-  default:
-  # ../.source/ATimeofWar_Eng_v8.cs:22870
-  - type: 'link'
-    # ../en-US.restext:36 | "Click to return..."
-    label: 'restext://Click_Return'
-    target: 'Gen3_Warning_R1_Hub' # ./Gen3_Warning_R1_Hub.mws.yaml
-    snapshot: true
+# The source always went back to the usual hub in round 12, which undid a return to suspicion.
+# ../.source/ATimeofWar_Eng_v8.cs:22858
+- type: 'link'
+  # ../en-US.restext:36 | "Click to return..."
+  label: 'restext://Click_Return'
+  target: '${round == 10 ? "Gen3_Paradox_R1_Hub" : round == 11 ? "Gen3_Paradox_R2_Hub" : round == 12 ? (paradoxOutcome == "returnToSuspicion" ? "Gen3_Paradox_R3_HubAfterDisaster" : "Gen3_Paradox_R3_Hub") : "Gen3_Warning_R1_Hub"}' # ./Gen3_Paradox_R1_Hub.mws.yaml, ./Gen3_Paradox_R2_Hub.mws.yaml, ./Gen3_Paradox_R3_HubAfterDisaster.mws.yaml, ./Gen3_Paradox_R3_Hub.mws.yaml, ./Gen3_Warning_R1_Hub.mws.yaml
+  snapshot: true
