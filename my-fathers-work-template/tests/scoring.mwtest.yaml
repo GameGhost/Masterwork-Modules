@@ -1,0 +1,102 @@
+# Passage tests for the scoring passages. The places shown say who shares one: a shared 2nd place
+# shows 1st, 2nd and 4th, and no 3rd. The format is in docs/passage-tests.md in the code repo; run
+# them with `ModulePacker test`.
+format: 'mwtest/0.1'
+tests:
+- name: 'One top score wins, and players tied for 2nd share the place'
+  start: Scoring_01_ScoreEntry
+  vars:
+    players: ['A', 'B', 'C', 'D']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
+  steps:
+  - input: { score: { A: 40, B: 57, C: 40, D: 31 } }
+  - follow: Common_Continue
+  - expect:
+      passage: Scoring_04_Ranking
+      vars: { winner: 'B', leaders: ['B'] }
+      shows: [FinalScoring_Rank_1st, FinalScoring_Rank_2nd, FinalScoring_Rank_4th]
+      hides: [FinalScoring_Rank_3rd]
+
+- name: 'Players tied for 3rd share the place'
+  start: Scoring_01_ScoreEntry
+  vars:
+    players: ['A', 'B', 'C', 'D']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
+  steps:
+  - input: { score: { A: 57, B: 44, C: 31, D: 31 } }
+  - follow: Common_Continue
+  - expect:
+      passage: Scoring_04_Ranking
+      vars: { winner: 'A' }
+      shows: [FinalScoring_Rank_1st, FinalScoring_Rank_2nd, FinalScoring_Rank_3rd]
+      hides: [FinalScoring_Rank_4th]
+
+- name: 'Players still tied after both tie-breaks share 1st place, and nobody is the winner'
+  start: Scoring_01_ScoreEntry
+  vars:
+    players: ['A', 'B', 'C', 'D']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
+  steps:
+  - input: { score: { A: 50, B: 50, C: 44, D: 31 } }
+  - follow: Common_Continue
+  - expect: { passage: Scoring_02_TieBreaker1 }
+  # Nobody completed their Masterwork, so the tie stays.
+  - follow: Common_Continue
+  - expect: { passage: Scoring_03_TieBreaker2 }
+  - input: { estateUpgradeCount: { A: 3, B: 3 } }
+  - follow: Common_Continue
+  - expect:
+      passage: Scoring_04_Ranking
+      vars: { winner: '', leaders: ['A', 'B'] }
+      shows: [FinalScoring_Rank_1st, FinalScoring_Rank_3rd, FinalScoring_Rank_4th]
+      hides: [FinalScoring_Rank_2nd]
+
+- name: 'A three-way tie is won on a tie-break, and the other two share 2nd place'
+  start: Scoring_01_ScoreEntry
+  vars:
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+  steps:
+  - input: { score: { A: 50, B: 50, C: 50 } }
+  - follow: Common_Continue
+  - expect:
+      passage: Scoring_02_TieBreaker1
+      vars: { leaders: ['A', 'B', 'C'] }
+  - input: { masterworkCompleted: { A: true, B: true } }
+  - follow: Common_Continue
+  - expect:
+      passage: Scoring_03_TieBreaker2
+      vars: { winner: '', leaders: ['A', 'B'] }
+  - input: { estateUpgradeCount: { A: 2, B: 5 } }
+  - follow: Common_Continue
+  - expect:
+      passage: Scoring_04_Ranking
+      vars: { winner: 'B', leaders: ['B'] }
+      shows: [FinalScoring_Rank_1st, FinalScoring_Rank_2nd]
+      hides: [FinalScoring_Rank_3rd]
+
+- name: 'The only tied player to complete their Masterwork wins at once'
+  start: Scoring_01_ScoreEntry
+  vars:
+    playerName: { A: 'Ada', B: 'Ben' }
+  steps:
+  - input: { score: { A: 50, B: 50 } }
+  - follow: Common_Continue
+  - input: { masterworkCompleted: { B: true } }
+  - follow: Common_Continue
+  - expect:
+      passage: Scoring_04_Ranking
+      vars: { winner: 'B' }
+
+- name: 'With two players, one with no points is 2nd, and nobody else is ranked'
+  start: Scoring_01_ScoreEntry
+  vars:
+    playerName: { A: 'Ada', B: 'Ben' }
+  steps:
+  - input: { score: { A: 12, B: 0 } }
+  - follow: Common_Continue
+  - expect:
+      passage: Scoring_04_Ranking
+      vars: { winner: 'A' }
+      shows: [FinalScoring_Rank_1st, FinalScoring_Rank_2nd]
+      hides: [FinalScoring_Rank_3rd, FinalScoring_Rank_4th]

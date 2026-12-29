@@ -1,0 +1,67 @@
+# Passage tests for the setup passages. The format is in docs/passage-tests.md in the code repo; run
+# them with `ModulePacker test`.
+format: 'mwtest/0.1'
+tests:
+- name: 'Three players enter their names, and the players are the letters in play'
+  start: Setup_01_PlayerCountSelect
+  steps:
+  - follow: Setup_PlayerCount_Three
+  - expect:
+      passage: Setup_02_PlayerNameIntro
+      vars: { playerCount: 3, players: ['A', 'B', 'C'] }
+      shows: [{ key: Setup_PlayerIntro_Body_Inheritance, with: { playerCountText: 'restext://Number_Three_Lower' } }]
+  - accept: Common_Continue
+  - input: { playerName: { A: 'Ada' } }
+  - follow: Common_Continue
+  - accept: Common_Continue
+  - input: { playerName: { B: 'Ben' } }
+  - follow: Common_Continue
+  - accept: Common_Continue
+  - expect: { passage: Setup_05_PlayerNameC }
+  - input: { playerName: { C: 'Cora' } }
+  - follow: Common_Continue
+  - accept: Common_Continue
+  - expect:
+      passage: Setup_07_TownNameEntry
+      vars: { playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: '' } }
+
+- name: 'A name already taken is asked for again, whatever its capitals and spaces'
+  start: Setup_04_PlayerNameB
+  vars:
+    playerName: { A: 'Mary Ann' }
+  steps:
+  - expect: { hides: [Setup_NameEntry_NameTaken] }
+  - input: { playerName: { B: ' maryANN ' } }
+  - follow: Common_Continue
+  - expect:
+      passage: Setup_04_PlayerNameB
+      shows: [Setup_NameEntry_NameTaken, Setup_NameEntry_Label_B]
+      hides: [Setup_WarmRegards]
+  - input: { playerName: { B: 'Mary' } }
+  - follow: Common_Continue
+  - expect:
+      vars: { playerName: { A: 'Mary Ann', B: 'Mary' } }
+      shows: [Setup_WarmRegards]
+      hides: [Setup_NameEntry_NameTaken, Setup_NameEntry_Label_B]
+  - accept: Common_Continue
+  - expect: { passage: Setup_07_TownNameEntry }
+
+- name: "The fourth player can't take any of the other three names"
+  start: Setup_06_PlayerNameD
+  vars:
+    playerCount: 4
+    players: ['A', 'B', 'C', 'D']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+  steps:
+  - input: { playerName: { D: 'ada' } }
+  - follow: Common_Continue
+  - expect: { shows: [Setup_NameEntry_NameTaken] }
+  - input: { playerName: { D: 'BEN' } }
+  - follow: Common_Continue
+  - expect: { shows: [Setup_NameEntry_NameTaken] }
+  - input: { playerName: { D: 'Co ra' } }
+  - follow: Common_Continue
+  - expect: { shows: [Setup_NameEntry_NameTaken] }
+  - input: { playerName: { D: 'Dov' } }
+  - follow: Common_Continue
+  - expect: { hides: [Setup_NameEntry_NameTaken], shows: [Setup_WarmRegards] }

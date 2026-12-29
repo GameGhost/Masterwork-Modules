@@ -1,6 +1,7 @@
 # Masterwork-authored onboarding passage (not extractor output) — see CLAUDE.md in the repo root.
-# Same self-navigating input pattern as Setup_03_PlayerNameA. After the greeting, a game with more
-# than two players goes on to the next name.
+# Same self-navigating input pattern as Setup_03_PlayerNameA. A name an earlier player has, ignoring
+# capitals and spaces, brings back the input branch with a message instead of the greeting. After the
+# greeting, a game with more than two players goes on to the next name.
 ---
 format: 'mws/0.6'
 passage_id: 'Setup_04_PlayerNameB'
@@ -12,8 +13,14 @@ layout: 'player_setup'
 audio:
   music: 'audio://bgm/setup_theme'
 nodes:
+- type: 'let'
+  var: 'enteredName'
+  expr: 'playerName["B"].toLower().replace(" ", "")'
+- type: 'let'
+  var: 'nameTaken'
+  expr: 'playerName["B"] != "" && (enteredName == playerName["A"].toLower().replace(" ", ""))'
 - type: 'conditional'
-  if: 'playerNameB == ""'
+  if: 'playerName["B"] == "" || nameTaken'
   then:
   - type: 'text'
     # ../en-US.restext:36 | "Carefully pass the storyb..."
@@ -21,12 +28,19 @@ nodes:
     style: 'setup-alert'
   - type: 'break'
     style: 'paragraph'
+  - type: 'conditional'
+    if: 'nameTaken'
+    then:
+    - type: 'text'
+      # ../en-US.restext:44 | "That name is already take..."
+      value: 'restext://Setup_NameEntry_NameTaken'
+      style: 'setup-input-label'
   - type: 'text'
     # ../en-US.restext:41 | "Player B - Please enter y..."
     value: 'restext://Setup_NameEntry_Label_B'
     style: 'setup-input-label'
   - type: 'input'
-    var: 'playerNameB'
+    var: 'playerName["B"]'
     style: 'setup-input'
   - type: 'link'
     # ../en-US.restext:20 | "Continue"
@@ -34,29 +48,47 @@ nodes:
     style: 'btn-brown'
     target: 'Setup_04_PlayerNameB'
     snapshot: false
+    onclick:
+    # Transitional (Masterwork-Modules#156): for scenario passages that don't use player letters yet.
+    - type: 'assign'
+      var: 'playerNameB'
+      expr: 'playerName["B"]'
+  # Torn-parchment note popup (screenshot: Setup-04) — auto-displays once the name is accepted, replacing
+  # this passage's own re-render of the input branch above.
   else:
   - type: 'popup'
     layout: 'note_clear'
     content:
     - type: 'let'
       var: 'nameGreeting'
-      # ../en-US.restext:45 | Setup_Greeting_Welcome | "Welcome to My Father's Work,"
-      # ../en-US.restext:46 | Setup_Greeting_GreetingsAndWelcome | "Greetings and welcome to ..."
-      # ../en-US.restext:47 | Setup_Greeting_Delighted | "We are delighted to recei..."
-      # ../en-US.restext:48 | Setup_Greeting_DearSibling | "Welcome, dear sibling,"
+      # ../en-US.restext:52 | Setup_Greeting_Welcome | "Welcome to My Father's Work,"
+      # ../en-US.restext:53 | Setup_Greeting_GreetingsAndWelcome | "Greetings and welcome to ..."
+      # ../en-US.restext:54 | Setup_Greeting_Delighted | "We are delighted to recei..."
+      # ../en-US.restext:55 | Setup_Greeting_DearSibling | "Welcome, dear sibling,"
       expr: '["restext://Setup_Greeting_Welcome", "restext://Setup_Greeting_GreetingsAndWelcome", "restext://Setup_Greeting_Delighted", "restext://Setup_Greeting_DearSibling"].shuffled("Setup_04_PlayerNameB_Greeting")[0]'
     - type: 'text'
       value: '{nameGreeting}'
     - type: 'break'
     - type: 'text'
-      value: '{playerNameB}'
+      value: '{playerName["B"]}'
       style: 'text-xl'
     - type: 'break'
       style: 'paragraph'
     - type: 'text'
-      # ../en-US.restext:49 | "Our warmest regards."
+      # ../en-US.restext:56 | "Our warmest regards."
       value: 'restext://Setup_WarmRegards'
     # ../en-US.restext:20 | "Continue"
     okay: 'restext://Common_Continue'
-    target: '${playerCount > 2 ? "Setup_05_PlayerNameC" : "Setup_07_TownNameEntry"}'
-    snapshot: false
+    # Each screen is a timeline entry. The town name's label is its own title.
+    onclose:
+    - type: 'conditional'
+      if: 'players.count() > 2'
+      then:
+      - type: 'goto'
+        target: 'Setup_05_PlayerNameC'
+        # ../en-US.restext:49 | "Player C's name"
+        snapshot: 'restext://Setup_04_PlayerNameB_Timeline'
+      else:
+      - type: 'goto'
+        target: 'Setup_07_TownNameEntry'
+        snapshot: true

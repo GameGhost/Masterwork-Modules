@@ -2,7 +2,7 @@
 # ViewScoreEntry UI (Assets/Scripts/UI/ViewScoreEntry.cs), reached via Gen3_Shared_R3_FinalScoring's
 # ChangeView(ViewController.instance.scoreEntry) link, now extracted as a plain navigation link
 # to this fixed passage id (see PassageBodyVisitor's ChangeView handling). Gathers each player's
-# final score into the existing (previously dead) scoreA-D session variables, then routes
+# final score into `score`, sets `leaders` to everyone on the top score, then routes
 # straight to Scoring_04_Ranking if there's a single top score, or Scoring_02_TieBreaker1 if two or more players are
 # tied for it — matching ViewScoreEntry.OnContinueButton's own branch. See the reference
 # screenshots this and Scoring_02_TieBreaker1/Scoring_03_TieBreaker2 (sharing the score_panel
@@ -45,51 +45,19 @@ nodes:
       # ../en-US.restext:2497 | "Score"
       value: 'restext://FinalScoring_Entry_HeaderScore'
       style: 'score-heading'
-  - type: 'section'
-    style: 'score-row'
-    content:
-    - type: 'text'
-      value: '{playerNameA}'
-      style: 'player-label'
-    - type: 'input'
-      style: 'score-input'
-      var: 'scoreA'
-      min: 0
-  - type: 'section'
-    style: 'score-row'
-    content:
-    - type: 'text'
-      value: '{playerNameB}'
-      style: 'player-label'
-    - type: 'input'
-      style: 'score-input'
-      var: 'scoreB'
-      min: 0
-  - type: 'conditional'
-    if: 'playerCount >= 3'
-    then:
+  - type: 'foreach'
+    var: 'player'
+    in: 'players'
+    do:
     - type: 'section'
       style: 'score-row'
       content:
       - type: 'text'
-        value: '{playerNameC}'
+        value: '{playerName[player]}'
         style: 'player-label'
       - type: 'input'
         style: 'score-input'
-        var: 'scoreC'
-        min: 0
-  - type: 'conditional'
-    if: 'playerCount >= 4'
-    then:
-    - type: 'section'
-      style: 'score-row'
-      content:
-      - type: 'text'
-        value: '{playerNameD}'
-        style: 'player-label'
-      - type: 'input'
-        style: 'score-input'
-        var: 'scoreD'
+        var: 'score[player]'
         min: 0
 - type: 'link'
   # ../en-US.restext:2489 | "Continue"
@@ -98,45 +66,25 @@ nodes:
   onclick:
   - type: 'let'
     var: 'maxScore'
-    expr: 'max(scoreA, scoreB, scoreC, scoreD)'
+    expr: 'max(score["A"], score["B"], score["C"], score["D"])'
+  - type: 'assign'
+    var: 'leaders'
+    expr: '[]'
+  - type: 'foreach'
+    var: 'player'
+    in: 'players'
+    do:
+    - type: 'conditional'
+      if: 'score[player] == maxScore'
+      then:
+      - type: 'assign'
+        var: 'leaders'
+        expr: '[..leaders, player]'
+  - type: 'assign'
+    var: 'winner'
+    expr: 'leaders.count() == 1 ? leaders[0] : ""'
   - type: 'conditional'
-    if: 'scoreA == maxScore'
-    then:
-    - type: 'assign'
-      var: 'winnerA'
-      expr: 'true'
-    - type: 'assign'
-      var: 'winnerCount'
-      expr: 'winnerCount + 1'
-  - type: 'conditional'
-    if: 'scoreB == maxScore'
-    then:
-    - type: 'assign'
-      var: 'winnerB'
-      expr: 'true'
-    - type: 'assign'
-      var: 'winnerCount'
-      expr: 'winnerCount + 1'
-  - type: 'conditional'
-    if: 'playerCount >= 3 && scoreC == maxScore'
-    then:
-    - type: 'assign'
-      var: 'winnerC'
-      expr: 'true'
-    - type: 'assign'
-      var: 'winnerCount'
-      expr: 'winnerCount + 1'
-  - type: 'conditional'
-    if: 'playerCount >= 4 && scoreD == maxScore'
-    then:
-    - type: 'assign'
-      var: 'winnerD'
-      expr: 'true'
-    - type: 'assign'
-      var: 'winnerCount'
-      expr: 'winnerCount + 1'
-  - type: 'conditional'
-    if: 'winnerCount == 1'
+    if: 'winner != ""'
     then:
     - type: 'goto'
       target: 'Scoring_04_Ranking'

@@ -6,13 +6,16 @@ captures:
   start: Setup_01_PlayerCountSelect
 - name: 'Player name, with its greeting open'
   start: Setup_03_PlayerNameA
-  vars: { playerNameA: 'Ada' }
+  vars: { playerName: { A: 'Ada' } }
+- name: 'Player name already taken'
+  start: Setup_04_PlayerNameB
+  vars: { playerName: { A: 'Ada', B: 'ada' } }
 - name: 'Town name, with its note open'
   start: Setup_07_TownNameEntry
-  vars: { playerNameA: 'Ada', playerNameB: 'Ben', townName: 'Ashford' }
+  vars: { playerName: { A: 'Ada', B: 'Ben' }, townName: 'Ashford' }
 - name: 'Preparations'
   start: Intro_Preparations
-  vars: { playerNameA: 'Ada', playerNameB: 'Ben', townName: 'Ashford' }
+  vars: { playerName: { A: 'Ada', B: 'Ben' }, townName: 'Ashford' }
 - name: 'Layout showcase'
   start: Showcase_Entry
   vars: { demoRound: 1 }
@@ -40,10 +43,10 @@ captures:
   vars: { demoRound: 9 }
 - name: 'Score entry, four players'
   start: Scoring_01_ScoreEntry
-  vars: { playerCount: 4, playerNameA: 'Ada', playerNameB: 'Ben', playerNameC: 'Cora', playerNameD: 'Dov' }
-- name: 'Ranking, four players'
+  vars: { playerCount: 4, players: ['A', 'B', 'C', 'D'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' } }
+- name: 'Ranking, four players, two of them sharing 2nd place'
   start: Scoring_04_Ranking
-  vars: { playerCount: 4, playerNameA: 'Ada', playerNameB: 'Ben', playerNameC: 'Cora', playerNameD: 'Dov', scoreA: 41, scoreB: 57, scoreC: 38, scoreD: 44, winnerB: true, winnerCount: 1 }
+  vars: { playerCount: 4, players: ['A', 'B', 'C', 'D'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }, score: { A: 41, B: 57, C: 41, D: 38 }, leaders: ['B'], winner: 'B' }
 - name: 'Ending, with its popup open'
   start: Demo_Ending
   vars: { townName: 'Ashford', demoWellVisitCount: 3 }

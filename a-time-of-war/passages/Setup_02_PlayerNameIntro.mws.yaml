@@ -12,27 +12,12 @@ layout: 'player_setup'
 audio:
   music: 'audio://bgm/setup_theme'
 nodes:
-- type: 'switch'
-  on: 'playerCount'
-  cases:
-  - match: 2
-    nodes:
-    - type: 'assign'
-      var: 'playerCountText'
-      # ../en-US.restext:217 | "two"
-      expr: '"restext://Number_Two_Lower"'
-  - match: 3
-    nodes:
-    - type: 'assign'
-      var: 'playerCountText'
-      # ../en-US.restext:216 | "three"
-      expr: '"restext://Number_Three_Lower"'
-  - match: 4
-    nodes:
-    - type: 'assign'
-      var: 'playerCountText'
-      # ../en-US.restext:215 | "four"
-      expr: '"restext://Number_Four_Lower"'
+- type: 'let'
+  var: 'playerCountText'
+  # ../en-US.restext:217 | Number_Two_Lower | "two"
+  # ../en-US.restext:216 | Number_Three_Lower | "three"
+  # ../en-US.restext:215 | Number_Four_Lower | "four"
+  expr: 'playerCount == 2 ? "restext://Number_Two_Lower" : playerCount == 3 ? "restext://Number_Three_Lower" : "restext://Number_Four_Lower"'
 # Torn-parchment note popup (screenshot: Setup-02) — auto-displays (no `label`) over the empty
 # `setup`-layout passage beneath it, matching Module-04B's "auto-show over empty passage" pattern.
 - type: 'popup'
@@ -49,4 +34,5 @@ nodes:
   # ../en-US.restext:2085 | "Continue"
   okay: 'restext://Common_Continue'
   target: 'Setup_03_PlayerNameA'
-  snapshot: false
+  # ../en-US.restext:2134 | "Player A's name"
+  snapshot: 'restext://Setup_02_PlayerNameIntro_Timeline'

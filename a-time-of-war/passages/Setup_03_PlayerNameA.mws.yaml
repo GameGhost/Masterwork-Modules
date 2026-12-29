@@ -1,7 +1,9 @@
 # Masterwork-authored onboarding passage (not extractor output) — see CLAUDE.md in the repo root.
 # Self-navigating link (target is this same passage_id — precedented by the extracted Gen2_Devastation_R1_SecretMeeting_02_PasswordEntry
-# passage) re-renders once playerNameA is set, switching from the input branch to the greeting branch.
-# The input's "required" behavior is implicit: the link stays disabled until playerNameA has a value.
+# passage) re-renders once the name is set, switching from the input branch to the greeting branch.
+# The input's "required" behavior is implicit: the link stays disabled until the input has a value.
+# Arriving here is a timeline entry, and the self-navigation isn't, so stepping back from the next
+# name screen returns to this one with the name not yet entered.
 ---
 format: 'mws/0.6'
 passage_id: 'Setup_03_PlayerNameA'
@@ -14,7 +16,7 @@ audio:
   music: 'audio://bgm/setup_theme'
 nodes:
 - type: 'conditional'
-  if: 'playerNameA == ""'
+  if: 'playerName["A"] == ""'
   then:
   - type: 'text'
     # ../en-US.restext:2116 | "Carefully pass the storyb..."
@@ -27,7 +29,7 @@ nodes:
     value: 'restext://Setup_NameEntry_Label_A'
     style: 'setup-input-label'
   - type: 'input'
-    var: 'playerNameA'
+    var: 'playerName["A"]'
     style: 'setup-input'
   - type: 'link'
     # ../en-US.restext:2085 | "Continue"
@@ -35,7 +37,12 @@ nodes:
     style: 'btn-brown'
     target: 'Setup_03_PlayerNameA'
     snapshot: false
-  # Torn-parchment note popup (screenshot: Setup-04) — auto-displays once playerNameA is set, replacing
+    onclick:
+    # Transitional (Masterwork-Modules#156): for scenario passages that don't use player letters yet.
+    - type: 'assign'
+      var: 'playerNameA'
+      expr: 'playerName["A"]'
+  # Torn-parchment note popup (screenshot: Setup-04) — auto-displays once the name is accepted, replacing
   # this passage's own re-render of the input branch above.
   else:
   - type: 'popup'
@@ -52,7 +59,7 @@ nodes:
       value: '{nameGreeting}'
     - type: 'break'
     - type: 'text'
-      value: '{playerNameA}'
+      value: '{playerName["A"]}'
       style: 'text-xl'
     - type: 'break'
       style: 'paragraph'
@@ -62,4 +69,5 @@ nodes:
     # ../en-US.restext:2085 | "Continue"
     okay: 'restext://Common_Continue'
     target: 'Setup_04_PlayerNameB'
-    snapshot: false
+    # ../en-US.restext:2135 | "Player B's name"
+    snapshot: 'restext://Setup_03_PlayerNameA_Timeline'
