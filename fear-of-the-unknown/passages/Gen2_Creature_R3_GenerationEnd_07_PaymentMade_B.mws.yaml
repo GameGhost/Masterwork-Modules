@@ -1,0 +1,53 @@
+﻿# ../.source/FearoftheUnknown_Eng_v15.cs:19854
+---
+format: 'mws/0.6'
+passage_id: 'Gen2_Creature_R3_GenerationEnd_07_PaymentMade_B'
+# ../en-US.restext:344 | "The Count's Payment Received"
+title: 'restext://Title_TheCountsPaymentReceived'
+tags:
+- 'format'
+layout: 'narration'
+nodes:
+# ../.source/FearoftheUnknown_Eng_v15.cs:19864
+- type: 'text'
+  # ../en-US.restext:163 | "**Journal of {playerNameB..."
+  value: 'restext://Heading_Journal_1892_OfPlayer_B'
+# ../.source/FearoftheUnknown_Eng_v15.cs:19873
+- type: 'break'
+  style: 'paragraph'
+# ../.source/FearoftheUnknown_Eng_v15.cs:19875
+- type: 'text'
+  # ../en-US.restext:246 | "The men were pleased with..."
+  value: 'restext://Narrative_MenPleasedGenerousDecision'
+# ../.source/FearoftheUnknown_Eng_v15.cs:19879
+- type: 'break'
+  style: 'paragraph'
+# ../.source/FearoftheUnknown_Eng_v15.cs:19883
+- type: 'popup'
+  layout: 'setup'
+  # ../en-US.restext:29 | "Click to continue..."
+  label: 'restext://Click_ToContinue'
+  target: '${playerCount > 2 ? "Gen2_Creature_R3_GenerationEnd_06_PaymentDemand_C" : playerCount == 2 ? "Gen2_Creature_R3_GenerationEnd_08_FateDraw" : ""}' # ./Gen2_Creature_R3_GenerationEnd_06_PaymentDemand_C.mws.yaml, ./Gen2_Creature_R3_GenerationEnd_08_FateDraw.mws.yaml
+  # ../en-US.restext:357 | "Close"
+  okay: 'restext://UIButton_Close'
+  snapshot: true
+  header:
+  # ../.source/FearoftheUnknown_Eng_v15.cs:19921
+  - type: 'image'
+    asset: 'image://setup/Money_Icon'
+    style: 'setup-image'
+  content:
+  # ../.source/FearoftheUnknown_Eng_v15.cs:19904
+  - type: 'text'
+    value: '	'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:19905
+  - type: 'break'
+    style: 'paragraph'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:19926
+  - type: 'text'
+    # ../en-US.restext:105 | "**Immediately pay ${busin..."
+    value: 'restext://Directive_PayBusinessmanDebtToSupply_B'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:19932
+  - type: 'assign'
+    var: 'businessmanDebtB'
+    expr: '0'

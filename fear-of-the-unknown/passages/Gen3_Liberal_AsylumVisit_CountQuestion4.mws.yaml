@@ -1,0 +1,63 @@
+﻿# ../.source/FearoftheUnknown_Eng_v15.cs:37318
+# include_passage target — spliced into other passages' bodies at render time; never displays its own title
+---
+format: 'mws/0.6'
+passage_id: 'Gen3_Liberal_AsylumVisit_CountQuestion4'
+tags:
+- 'revised'
+layout: 'narration'
+nodes:
+# ../.source/FearoftheUnknown_Eng_v15.cs:37322
+- type: 'text'
+  # ../en-US.restext:2426 | "**Are you mentally ill?**"
+  value: 'restext://Gen3_Liberal_AsylumVisit_CountQuestion4_Prompt'
+# ../.source/FearoftheUnknown_Eng_v15.cs:37324
+- type: 'break'
+  style: 'paragraph'
+# ../.source/FearoftheUnknown_Eng_v15.cs:37327
+- type: 'link'
+  # ../en-US.restext:27 | "Yes."
+  label: 'restext://Choice_Yes_Period'
+  target: 'Gen3_Liberal_AsylumVisit_05_Assessment' # ./Gen3_Liberal_AsylumVisit_05_Assessment.mws.yaml
+  snapshot: true
+  onclick:
+  # ../.source/FearoftheUnknown_Eng_v15.cs:37342
+  - type: 'assign'
+    var: 'assessmentScore'
+    expr: 'assessmentScore + 1'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:37343
+  - type: 'assign'
+    var: 'assessmentQuestionCurrent'
+    expr: 'assessmentQuestionCurrent + 1'
+# ../.source/FearoftheUnknown_Eng_v15.cs:37328
+- type: 'break'
+  style: 'paragraph'
+# ../.source/FearoftheUnknown_Eng_v15.cs:37331
+- type: 'link'
+  # ../en-US.restext:24 | "No."
+  label: 'restext://Choice_No_Period'
+  target: 'Gen3_Liberal_AsylumVisit_05_Assessment' # ./Gen3_Liberal_AsylumVisit_05_Assessment.mws.yaml
+  snapshot: true
+  onclick:
+  # ../.source/FearoftheUnknown_Eng_v15.cs:37350
+  - type: 'assign'
+    var: 'assessmentScore'
+    expr: 'assessmentScore - 1'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:37351
+  - type: 'assign'
+    var: 'assessmentQuestionCurrent'
+    expr: 'assessmentQuestionCurrent + 1'
+# ../.source/FearoftheUnknown_Eng_v15.cs:37332
+- type: 'break'
+  style: 'paragraph'
+# ../.source/FearoftheUnknown_Eng_v15.cs:37335
+- type: 'link'
+  # ../en-US.restext:2427 | "Perhaps."
+  label: 'restext://Gen3_Liberal_AsylumVisit_CountQuestion4_Choice_Perhaps'
+  target: 'Gen3_Liberal_AsylumVisit_05_Assessment' # ./Gen3_Liberal_AsylumVisit_05_Assessment.mws.yaml
+  snapshot: true
+  onclick:
+  # ../.source/FearoftheUnknown_Eng_v15.cs:37358
+  - type: 'assign'
+    var: 'assessmentQuestionCurrent'
+    expr: 'assessmentQuestionCurrent + 1'

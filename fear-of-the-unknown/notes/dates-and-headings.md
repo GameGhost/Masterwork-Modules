@@ -5,6 +5,10 @@ their own words. Words in [brackets] were added where the script had code.
 
 ## Years and headings by generation
 
+Passages: [`Shared_DateText`](../passages/Shared_DateText.mws.yaml),
+[`Shared_JournalHeading`](../passages/Shared_JournalHeading.mws.yaml),
+[`Shared_LetterHeading`](../passages/Shared_LetterHeading.mws.yaml)
+
 Unless I figure out an alternative, the (cont.) notes, will just have to be **Journal Entry - (cont.)** or
 **Journal Entry - [player's name] (cont.)** with name being instead the temp code needed. This will have to be
 copy-pasted in some situations to alter it.

@@ -5,6 +5,9 @@ code.
 
 ## When the Witch escapes
 
+Passages: [`Gen2_Foreign_R2_WitchHunt_04_CurseContinues`](../passages/Gen2_Foreign_R2_WitchHunt_04_CurseContinues.mws.yaml),
+[`Gen2_Foreign_R3_GenerationEnd_02_WitchHuntFate`](../passages/Gen2_Foreign_R3_GenerationEnd_02_WitchHuntFate.mws.yaml)
+
 Add Resolution of some sort: [one if the Butcher was killed, one if the Blacksmith was]
 
 Resolution for Witch Escaping?

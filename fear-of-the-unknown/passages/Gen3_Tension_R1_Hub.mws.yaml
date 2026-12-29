@@ -1,0 +1,178 @@
+﻿# ../.source/FearoftheUnknown_Eng_v15.cs:3865
+---
+format: 'mws/0.6'
+passage_id: 'Gen3_Tension_R1_Hub'
+# ../en-US.restext:521 | "Tensions Increase in Peac..."
+title: 'restext://Gen3_Tension_R1_Hub_Title'
+# ../en-US.restext:316 | "Early Years"
+subtitle: 'restext://Title_EarlyYears'
+tags:
+- 'HUB'
+layout: 'hub_early'
+nodes:
+# ../.source/FearoftheUnknown_Eng_v15.cs:3872
+- type: 'assign'
+  var: 'round'
+  expr: '13'
+# ../.source/FearoftheUnknown_Eng_v15.cs:3874
+- type: 'conditional'
+  if: '!tensionConfirmed'
+  then:
+  # ../.source/FearoftheUnknown_Eng_v15.cs:3878
+  - type: 'popup'
+    layout: 'setup'
+    # ../en-US.restext:356 | "Accept"
+    okay: 'restext://UIButton_Accept'
+    header:
+    # ../.source/FearoftheUnknown_Eng_v15.cs:3882
+    - type: 'image'
+      asset: 'image://setup/S2_EstateUpgradeBACK'
+      style: 'setup-image'
+    content:
+    # ../.source/FearoftheUnknown_Eng_v15.cs:3884
+    - type: 'text'
+      # ../en-US.restext:522 | "Turn to page **19** of th..."
+      value: 'restext://Gen3_Tension_R1_Hub_Directive_01'
+    # ../.source/FearoftheUnknown_Eng_v15.cs:3890
+    - type: 'conditional'
+      if: 'wallBuilt == "yes"'
+      then:
+      # ../.source/FearoftheUnknown_Eng_v15.cs:3892
+      - type: 'text'
+        # ../en-US.restext:523 | "Return all bricks to the box. "
+        value: 'restext://Gen3_Tension_R1_Hub_Directive_02'
+    # ../.source/FearoftheUnknown_Eng_v15.cs:3894
+    - type: 'text'
+      # ../en-US.restext:524 | "Retrieve the **Cabinet of..."
+      value: 'restext://Gen3_Tension_R1_Hub_Directive_03'
+    # ../.source/FearoftheUnknown_Eng_v15.cs:3900
+    - type: 'break'
+    # ../.source/FearoftheUnknown_Eng_v15.cs:3901
+    - type: 'conditional'
+      if: 'playerCount == 3'
+      then:
+      # ../.source/FearoftheUnknown_Eng_v15.cs:3903
+      - type: 'text'
+        # ../en-US.restext:65 | "Then, since this is a 3 p..."
+        value: 'restext://Directive_3Player_PassMarker'
+      # ../.source/FearoftheUnknown_Eng_v15.cs:3904
+      - type: 'break'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:3911
+  - type: 'section'
+    # ../en-US.restext:195 | "**Special Rule**"
+    title: 'restext://Heading_SpecialRule'
+    style: 'hub-card'
+    content:
+    # ../.source/FearoftheUnknown_Eng_v15.cs:3919
+    - type: 'text'
+      # ../en-US.restext:525 | "Visiting any location wit..."
+      value: 'restext://Gen3_Tension_R1_Hub_Directive_SpecialRule'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:3937
+  - type: 'break'
+    style: 'paragraph'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:3941
+  - type: 'section'
+    # ../en-US.restext:526 | "{icon:storybooktoken}**Sp..."
+    title: 'restext://Gen3_Tension_R1_Hub_Heading_SpecialEventResolution'
+    style: 'hub-card'
+    content:
+    # ../.source/FearoftheUnknown_Eng_v15.cs:3951
+    - type: 'text'
+      # ../en-US.restext:527 | "If the {icon:angrymob_ico..."
+      value: 'restext://Gen3_Tension_R1_Hub_Directive_SpecialEventResolution_Fragment'
+    # ../.source/FearoftheUnknown_Eng_v15.cs:3956
+    - type: 'link'
+      # ../en-US.restext:528 | "click here to resolve the..."
+      label: 'restext://Gen3_Tension_R1_Hub_Click_SpecialEventResolution'
+      target: 'Gen3_Tension_R1_TownMeeting_01_CalmBeforeTheTempest' # ./Gen3_Tension_R1_TownMeeting_01_CalmBeforeTheTempest.mws.yaml
+      snapshot: true
+# ../.source/FearoftheUnknown_Eng_v15.cs:3959
+- type: 'break'
+  style: 'paragraph'
+# ../.source/FearoftheUnknown_Eng_v15.cs:3961
+- type: 'conditional'
+  if: 'wallBuilt == "no"'
+  then:
+  # ../.source/FearoftheUnknown_Eng_v15.cs:3965
+  - type: 'section'
+    # ../en-US.restext:184 | "**Plot Expansion**"
+    title: 'restext://Heading_PlotExpansion'
+    style: 'hub-card'
+    content:
+    # ../.source/FearoftheUnknown_Eng_v15.cs:3974
+    - type: 'text'
+      # ../en-US.restext:72 | "Bricks can now be used to..."
+      value: 'restext://Directive_BricksExpandEstatePlot'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:3978
+  - type: 'break'
+    style: 'paragraph'
+# ../.source/FearoftheUnknown_Eng_v15.cs:3984
+- type: 'section'
+  # ../en-US.restext:181 | "**Occult Experimentation**"
+  title: 'restext://Heading_OccultExperimentation'
+  style: 'hub-card'
+  content:
+  # ../.source/FearoftheUnknown_Eng_v15.cs:3992
+  - type: 'text'
+    # ../en-US.restext:276 | "At the End of the Generat..."
+    value: 'restext://Reward_MostOccultExperiments_CabinetOfCuriosities'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:4005
+  - type: 'conditional'
+    if: 'playerCount >= 4'
+    then:
+    # ../.source/FearoftheUnknown_Eng_v15.cs:4007
+    - type: 'text'
+      # ../en-US.restext:279 | "The player with the secon..."
+      value: 'restext://Reward_SecondMostExperiments_With'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:4009
+  - type: 'text'
+    # ../en-US.restext:126 | " _Ties are broken by the ..."
+    value: 'restext://Directive_TieBreak_LowestVP_Fragment'
+# ../.source/FearoftheUnknown_Eng_v15.cs:4015
+- type: 'break'
+  style: 'paragraph'
+# ../.source/FearoftheUnknown_Eng_v15.cs:4019
+- type: 'section'
+  # ../en-US.restext:216 | "**The Church**"
+  title: 'restext://Heading_TheChurch'
+  style: 'hub-card'
+  content:
+  # ../.source/FearoftheUnknown_Eng_v15.cs:4027
+  - type: 'link'
+    # ../en-US.restext:36 | "Click here"
+    label: 'restext://Click_Here_Capitalized'
+    target: 'Shared_ChurchRules' # ./Shared_ChurchRules.mws.yaml
+    snapshot: true
+  # ../.source/FearoftheUnknown_Eng_v15.cs:4028
+  - type: 'text'
+    # ../en-US.restext:75 | " for an explanation of th..."
+    value: 'restext://Directive_ChurchExplanation_Fragment'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:4032
+  - type: 'break'
+    style: 'paragraph'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:4042
+  - type: 'popup'
+    layout: 'end_of_round'
+    # ../en-US.restext:35 | "Click here at the end of ..."
+    label: 'restext://Click_EndRound_NextRound'
+    target: '${tensionConfirmed == 0 ? "Gen3_Tension_R1_TownMeeting_01_CalmBeforeTheTempest" : "Gen3_Tension_R1_TownMeeting_02_Comeuppance"}' # ./Gen3_Tension_R1_TownMeeting_01_CalmBeforeTheTempest.mws.yaml, ./Gen3_Tension_R1_TownMeeting_02_Comeuppance.mws.yaml
+    # ../en-US.restext:361 | "End of Round"
+    okay: 'restext://UIButton_EndOfRound'
+    onclose:
+    - type: 'assign'
+      var: '_ProgressRound'
+      expr: '7'
+    # Gen3_Tension_R1_TownMeeting_01_CalmBeforeTheTempest tells reaching the end of the round from an overtake during it by this.
+    - type: 'assign'
+      var: 'tensionRoundEnded'
+      expr: '1'
+    snapshot: true
+    content:
+    - type: 'text'
+      # ../en-US.restext:281 | "The Early Years of the Th..."
+      value: 'restext://Round_GenerationIII_EarlyEnded'
+    - type: 'break'
+      style: 'paragraph'
+    - type: 'text'
+      # ../en-US.restext:288 | "Then, perform all Start o..."
+      value: 'restext://Round_StartMiddleYears_Rule'

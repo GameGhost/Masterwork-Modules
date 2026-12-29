@@ -22,6 +22,9 @@ This will result in a free Servant from Lost at the start of every round.
 
 ### The meeting
 
+Passages: [`Gen2_Creature_CountMeeting_01_SignIn`](../passages/Gen2_Creature_CountMeeting_01_SignIn.mws.yaml),
+[`Gen2_Creature_CountMeeting_02_Proposal`](../passages/Gen2_Creature_CountMeeting_02_Proposal.mws.yaml)
+
 Description of home and meeting.
 
 > "It is so difficult these days to procure good servants, am I correct? There was once a time where a man could
@@ -36,6 +39,9 @@ Description of home and meeting.
 **Draw a Compulsion card** _(do not move on the Sanity Track)_**.**
 
 ### The cure
+
+Passages: [`Gen2_Creature_CountMeeting_06_CureQuestion`](../passages/Gen2_Creature_CountMeeting_06_CureQuestion.mws.yaml),
+[`Gen2_Creature_R3_GenerationEnd_04_CureRequest`](../passages/Gen2_Creature_R3_GenerationEnd_04_CureRequest.mws.yaml)
 
 Storybook token: Asks the player for assistance in secret. Cure the visiting Count of his affliction.
 
@@ -55,6 +61,8 @@ Would you like to offer a cure to the Count for his affliction?
 
 #### Cure Yes
 
+Passages: [`Gen2_Creature_R3_GenerationEnd_05_CureGiven`](../passages/Gen2_Creature_R3_GenerationEnd_05_CureGiven.mws.yaml)
+
 > "Thank you for what you have brought me. Upon being confronted with the reality of the situation, I must confess
 > that the thought fills me with both trepidation and comfort."
 
@@ -68,11 +76,16 @@ Offers the BLESSING of STRIGOI. A Maladjustment card.
 
 #### Cure No
 
+Passages: [`Gen2_Creature_R3_GenerationEnd_05_CureDenied`](../passages/Gen2_Creature_R3_GenerationEnd_05_CureDenied.mws.yaml)
+
 > "Perhaps it is for the best."
 
 (Count appears in the next Generation.)
 
 ### The next Generation
+
+Passages: [`Gen3_Privatized_R1_Intro_06_CountsInvestment`](../passages/Gen3_Privatized_R1_Intro_06_CountsInvestment.mws.yaml),
+[`Gen3_Liberal_AsylumVisit_06_CountAssessmentResults`](../passages/Gen3_Liberal_AsylumVisit_06_CountAssessmentResults.mws.yaml)
 
 Count Mad Max
 
@@ -88,6 +101,8 @@ Count Asylum
 Original: [`WhatifWampyre`](../.source/FearoftheUnknown_Eng_v15.cs#L22615)
 
 ## After the donations
+
+Passages: [`Gen2_Creature_R3_GenerationEnd_03_ContributionTotals`](../passages/Gen2_Creature_R3_GenerationEnd_03_ContributionTotals.mws.yaml)
 
 [If the Count was given more money than the Asylum:]
 
@@ -114,6 +129,9 @@ BLOODSMITH
 - [If they cured him:] thanks to the [player]
 
 ### House
+
+Passages: [`Gen3_Privatized_R1_Intro_05_HouseOnTheHill`](../passages/Gen3_Privatized_R1_Intro_05_HouseOnTheHill.mws.yaml),
+[`Gen3_Liberal_R1_Intro_02_HouseOnTheHill`](../passages/Gen3_Liberal_R1_Intro_02_HouseOnTheHill.mws.yaml)
 
 [The owner] gains **The House on the Hill** tile and places it face-up near their Estate.
 

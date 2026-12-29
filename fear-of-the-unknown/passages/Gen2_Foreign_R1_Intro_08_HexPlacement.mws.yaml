@@ -1,0 +1,63 @@
+﻿# ../.source/FearoftheUnknown_Eng_v15.cs:9029
+---
+format: 'mws/0.6'
+passage_id: 'Gen2_Foreign_R1_Intro_08_HexPlacement'
+layout: 'narration'
+nodes:
+# ../.source/FearoftheUnknown_Eng_v15.cs:9031
+# ../.source/FearoftheUnknown_Eng_v15.cs:9032
+- type: 'conditional'
+  conditions:
+  - if: 'witchName == playerNameA'
+    then:
+    # ../.source/FearoftheUnknown_Eng_v15.cs:9034
+    - type: 'assign'
+      var: 'firstHexedLocation'
+      expr: 'firstHexLocationA'
+  - if: 'witchName == playerNameB'
+    then:
+    # ../.source/FearoftheUnknown_Eng_v15.cs:9038
+    - type: 'assign'
+      var: 'firstHexedLocation'
+      expr: 'firstHexLocationB'
+  - if: 'witchName == playerNameC'
+    then:
+    # ../.source/FearoftheUnknown_Eng_v15.cs:9042
+    - type: 'assign'
+      var: 'firstHexedLocation'
+      expr: 'firstHexLocationC'
+  - if: 'witchName == playerNameD'
+    then:
+    # ../.source/FearoftheUnknown_Eng_v15.cs:9046
+    - type: 'assign'
+      var: 'firstHexedLocation'
+      expr: 'firstHexLocationD'
+  - if: 'witchName == apprenticeSuspect'
+    then:
+    # ../.source/FearoftheUnknown_Eng_v15.cs:9054
+    - type: 'assign'
+      var: 'firstHexedLocation'
+      expr: 'apprenticeFirstHexLocation'
+- type: 'popup'
+  layout: 'setup'
+  header:
+  # ../.source/FearoftheUnknown_Eng_v15.cs:9063
+  - type: 'image'
+    asset: 'image://setup/S2_WitchHexToken'
+    style: 'setup-image'
+  content:
+  # ../.source/FearoftheUnknown_Eng_v15.cs:9065
+  - type: 'text'
+    # ../en-US.restext:735 | "Retrieve the **Witch's He..."
+    value: 'restext://Gen2_Foreign_R1_Intro_08_HexPlacement_Directive_01'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:9074
+  - type: 'break'
+    style: 'paragraph'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:9076
+  - type: 'text'
+    # ../en-US.restext:736 | "Place the **Witch's Hex**..."
+    value: 'restext://Gen2_Foreign_R1_Intro_08_HexPlacement_Directive_02'
+  # ../en-US.restext:356 | "Accept"
+  okay: 'restext://UIButton_Accept'
+  target: 'Gen2_Foreign_R1_Hub' # ./Gen2_Foreign_R1_Hub.mws.yaml
+  snapshot: true

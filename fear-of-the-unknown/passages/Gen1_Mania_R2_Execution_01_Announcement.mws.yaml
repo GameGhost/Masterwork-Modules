@@ -1,0 +1,97 @@
+﻿# ../.source/FearoftheUnknown_Eng_v15.cs:2062
+---
+format: 'mws/0.6'
+passage_id: 'Gen1_Mania_R2_Execution_01_Announcement'
+# ../en-US.restext:393 | "A Public Execution?"
+title: 'restext://Gen1_Mania_R2_Execution_01_Announcement_Title'
+layout: 'narration'
+nodes:
+# ../.source/FearoftheUnknown_Eng_v15.cs:2069
+- type: 'assign'
+  var: 'witchHuntSetupShown'
+  expr: '0'
+# ../.source/FearoftheUnknown_Eng_v15.cs:2074
+- type: 'switch'
+  on: 'playerCount'
+  cases:
+  - match: 2
+    nodes:
+    # ../.source/FearoftheUnknown_Eng_v15.cs:2076
+    - type: 'assign'
+      var: 'drawnPlayerName'
+      expr: '[playerNameA, playerNameB].shuffled("Gen1_Mania_R2_Execution_01_Announcement_DrawnPlayerNameTwoPlayers")[0]'
+  - match: 3
+    nodes:
+    # ../.source/FearoftheUnknown_Eng_v15.cs:2080
+    - type: 'assign'
+      var: 'drawnPlayerName'
+      expr: '[playerNameA, playerNameB, playerNameC].shuffled("Gen1_Mania_R2_Execution_01_Announcement_DrawnPlayerNameThreePlayers")[0]'
+  - match: 4
+    nodes:
+    # ../.source/FearoftheUnknown_Eng_v15.cs:2084
+    - type: 'assign'
+      var: 'drawnPlayerName'
+      expr: '[playerNameA, playerNameB, playerNameC, playerNameD].shuffled("Gen1_Mania_R2_Execution_01_Announcement_DrawnPlayerNameFourPlayers")[0]'
+# ../.source/FearoftheUnknown_Eng_v15.cs:2090
+- type: 'assign'
+  var: 'featuredPlayerName'
+  expr: 'drawnPlayerName'
+# ../.source/FearoftheUnknown_Eng_v15.cs:2091
+- type: 'text'
+  # ../en-US.restext:394 | "**{featuredPlayerName}'s ..."
+  value: 'restext://Gen1_Mania_R2_Execution_01_Announcement_Heading'
+# ../.source/FearoftheUnknown_Eng_v15.cs:2098
+- type: 'break'
+  style: 'paragraph'
+# ../.source/FearoftheUnknown_Eng_v15.cs:2100
+- type: 'text'
+  # ../en-US.restext:395 | "It is nearing midnight no..."
+  value: 'restext://Gen1_Mania_R2_Execution_01_Announcement_Narrative_01'
+# ../.source/FearoftheUnknown_Eng_v15.cs:2101
+- type: 'break'
+  style: 'paragraph'
+# ../.source/FearoftheUnknown_Eng_v15.cs:2103
+- type: 'text'
+  # ../en-US.restext:396 | "It began over supper with..."
+  value: 'restext://Gen1_Mania_R2_Execution_01_Announcement_Narrative_02'
+# ../.source/FearoftheUnknown_Eng_v15.cs:2118
+- type: 'break'
+  style: 'paragraph'
+# ../.source/FearoftheUnknown_Eng_v15.cs:2120
+- type: 'text'
+  # ../en-US.restext:397 | "As we investigated the co..."
+  value: 'restext://Gen1_Mania_R2_Execution_01_Announcement_Narrative_03'
+# ../.source/FearoftheUnknown_Eng_v15.cs:2129
+- type: 'break'
+  style: 'paragraph'
+# ../.source/FearoftheUnknown_Eng_v15.cs:2131
+- type: 'text'
+  # ../en-US.restext:398 | "The **Butcher** was press..."
+  value: 'restext://Gen1_Mania_R2_Execution_01_Announcement_Narrative_04'
+# ../.source/FearoftheUnknown_Eng_v15.cs:2139
+- type: 'break'
+  style: 'paragraph'
+# ../.source/FearoftheUnknown_Eng_v15.cs:2141
+- type: 'text'
+  # ../en-US.restext:399 | "There was no way to slake..."
+  value: 'restext://Gen1_Mania_R2_Execution_01_Announcement_Narrative_05'
+# ../.source/FearoftheUnknown_Eng_v15.cs:2143
+- type: 'break'
+  style: 'paragraph'
+# ../.source/FearoftheUnknown_Eng_v15.cs:2145
+- type: 'conditional'
+  if: 'playerCount == 2'
+  then:
+  # ../.source/FearoftheUnknown_Eng_v15.cs:2147
+  - type: 'link'
+    # ../en-US.restext:29 | "Click to continue..."
+    label: 'restext://Click_ToContinue'
+    target: 'Gen1_Mania_R2_Execution_02_Bid' # ./Gen1_Mania_R2_Execution_02_Bid.mws.yaml
+    snapshot: true
+  else:
+  # ../.source/FearoftheUnknown_Eng_v15.cs:2151
+  - type: 'link'
+    # ../en-US.restext:29 | "Click to continue..."
+    label: 'restext://Click_ToContinue'
+    target: 'Gen1_Mania_R2_Execution_02_Vote' # ./Gen1_Mania_R2_Execution_02_Vote.mws.yaml
+    snapshot: true

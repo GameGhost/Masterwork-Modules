@@ -1,0 +1,85 @@
+﻿# ../.source/FearoftheUnknown_Eng_v15.cs:19691
+---
+format: 'mws/0.6'
+passage_id: 'Gen2_Creature_R3_GenerationEnd_06_PaymentDemand_B'
+tags:
+- 'question'
+layout: 'narration'
+nodes:
+# ../.source/FearoftheUnknown_Eng_v15.cs:19693
+- type: 'conditional'
+  if: 'businessmanDebtB == 0'
+  then:
+  # ../.source/FearoftheUnknown_Eng_v15.cs:19695
+  - type: 'conditional'
+    if: 'playerCount > 2'
+    then:
+    # ../.source/FearoftheUnknown_Eng_v15.cs:19697
+    - type: 'goto'
+      target: 'Gen2_Creature_R3_GenerationEnd_06_PaymentDemand_C' # ./Gen2_Creature_R3_GenerationEnd_06_PaymentDemand_C.mws.yaml
+  # ../.source/FearoftheUnknown_Eng_v15.cs:19699
+  - type: 'conditional'
+    if: 'playerCount == 2'
+    then:
+    # ../.source/FearoftheUnknown_Eng_v15.cs:19701
+    - type: 'goto'
+      target: 'Gen2_Creature_R3_GenerationEnd_08_FateDraw' # ./Gen2_Creature_R3_GenerationEnd_08_FateDraw.mws.yaml
+# ../.source/FearoftheUnknown_Eng_v15.cs:19707
+- type: 'text'
+  # ../en-US.restext:297 | "**Carefully hand this Sto..."
+  value: 'restext://Storybook_HandDeviceToPlayer_B'
+# ../.source/FearoftheUnknown_Eng_v15.cs:19712
+- type: 'break'
+  style: 'paragraph'
+# ../.source/FearoftheUnknown_Eng_v15.cs:19718
+- type: 'popup'
+  # ../en-US.restext:53 | "Once you are ready, click..."
+  label: 'restext://Click_RevealSecretConversation'
+  layout: 'reveal'
+  # ../en-US.restext:357 | "Close"
+  cancel: 'restext://UIButton_Close'
+  snapshot: true
+  content:
+  # ../.source/FearoftheUnknown_Eng_v15.cs:19732
+  - type: 'text'
+    # ../en-US.restext:155 | "**Collection Day**"
+    value: 'restext://Heading_CollectionDay'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:19734
+  - type: 'break'
+    style: 'paragraph'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:19738
+  - type: 'text'
+    # ../en-US.restext:163 | "**Journal of {playerNameB..."
+    value: 'restext://Heading_Journal_1892_OfPlayer_B'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:19747
+  - type: 'break'
+    style: 'paragraph'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:19749
+  - type: 'text'
+    # ../en-US.restext:234 | "My final days of respite ..."
+    value: 'restext://Narrative_FinalDaysOfRespite'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:19752
+  - type: 'break'
+    style: 'paragraph'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:19754
+  - type: 'text'
+    # ../en-US.restext:1291 | "One of them began to spea..."
+    value: 'restext://Gen2_Creature_R3_GenerationEnd_06_PaymentDemand_B_Narrative'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:19758
+  - type: 'break'
+    style: 'paragraph'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:19761
+  - type: 'link'
+    # ../en-US.restext:26 | "Yes, I will pay the entir..."
+    label: 'restext://Choice_YesWillPayEntireAmount'
+    target: 'Gen2_Creature_R3_GenerationEnd_07_PaymentMade_B' # ./Gen2_Creature_R3_GenerationEnd_07_PaymentMade_B.mws.yaml
+    snapshot: true
+  # ../.source/FearoftheUnknown_Eng_v15.cs:19762
+  - type: 'break'
+    style: 'paragraph'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:19764
+  - type: 'link'
+    # ../en-US.restext:23 | "No, I will not pay. (You ..."
+    label: 'restext://Choice_NoWillNotPay_CannotAfford'
+    target: 'Gen2_Creature_R3_GenerationEnd_07_PaymentRefused_B' # ./Gen2_Creature_R3_GenerationEnd_07_PaymentRefused_B.mws.yaml
+    snapshot: true

@@ -1,0 +1,114 @@
+﻿# ../.source/FearoftheUnknown_Eng_v15.cs:14227
+---
+format: 'mws/0.6'
+passage_id: 'Gen3_Tension_R1_Intro_05_WitchReconciliation'
+# ../en-US.restext:1053 | "Reconciliation"
+title: 'restext://Gen3_Tension_R1_Intro_05_WitchReconciliation_Title'
+tags:
+- 'format'
+layout: 'narration'
+nodes:
+# ../.source/FearoftheUnknown_Eng_v15.cs:14229
+- type: 'conditional'
+  if: 'witchHuntOutcome == 1'
+  then:
+  # ../.source/FearoftheUnknown_Eng_v15.cs:14231
+  - type: 'conditional'
+    if: 'witchName == apprenticeSuspect'
+    then:
+    # ../.source/FearoftheUnknown_Eng_v15.cs:14233
+    - type: 'goto'
+      target: 'Gen3_Tension_R1_Intro_06_SupportOfOthers' # ./Gen3_Tension_R1_Intro_06_SupportOfOthers.mws.yaml
+    else:
+    # ../.source/FearoftheUnknown_Eng_v15.cs:14245
+    - type: 'text'
+      # ../en-US.restext:167 | "**Journal of {witchName} ..."
+      value: 'restext://Heading_JournalOfWitch_DateUnknown'
+    # ../.source/FearoftheUnknown_Eng_v15.cs:14254
+    - type: 'break'
+      style: 'paragraph'
+    # ../.source/FearoftheUnknown_Eng_v15.cs:14256
+    - type: 'text'
+      # ../en-US.restext:1054 | "The townsfolk feel a kins..."
+      value: 'restext://Gen3_Tension_R1_Intro_05_WitchReconciliation_Narrative_01'
+    # ../.source/FearoftheUnknown_Eng_v15.cs:14259
+    - type: 'conditional'
+      if: 'witchName == playerNameA'
+      then:
+      # ../.source/FearoftheUnknown_Eng_v15.cs:14261
+      - type: 'conditional'
+        if: 'familyPlotGainedA == "yes"'
+        then:
+        # ../.source/FearoftheUnknown_Eng_v15.cs:14263
+        - type: 'text'
+          # ../en-US.restext:1055 | "A brief visit to their gr..."
+          value: 'restext://Gen3_Tension_R1_Intro_05_WitchReconciliation_Narrative_02'
+    # ../.source/FearoftheUnknown_Eng_v15.cs:14267
+    - type: 'conditional'
+      if: 'witchName == playerNameB'
+      then:
+      # ../.source/FearoftheUnknown_Eng_v15.cs:14269
+      - type: 'conditional'
+        if: 'familyPlotGainedB == "yes"'
+        then:
+        # ../.source/FearoftheUnknown_Eng_v15.cs:14271
+        - type: 'text'
+          # ../en-US.restext:1055 | "A brief visit to their gr..."
+          value: 'restext://Gen3_Tension_R1_Intro_05_WitchReconciliation_Narrative_02'
+    # ../.source/FearoftheUnknown_Eng_v15.cs:14275
+    - type: 'conditional'
+      if: 'witchName == playerNameC'
+      then:
+      # ../.source/FearoftheUnknown_Eng_v15.cs:14277
+      - type: 'conditional'
+        if: 'familyPlotGainedC == "yes"'
+        then:
+        # ../.source/FearoftheUnknown_Eng_v15.cs:14279
+        - type: 'text'
+          # ../en-US.restext:1055 | "A brief visit to their gr..."
+          value: 'restext://Gen3_Tension_R1_Intro_05_WitchReconciliation_Narrative_02'
+    # ../.source/FearoftheUnknown_Eng_v15.cs:14283
+    - type: 'conditional'
+      if: 'witchName == playerNameD'
+      then:
+      # ../.source/FearoftheUnknown_Eng_v15.cs:14285
+      - type: 'conditional'
+        if: 'familyPlotGainedD == "yes"'
+        then:
+        # ../.source/FearoftheUnknown_Eng_v15.cs:14287
+        - type: 'text'
+          # ../en-US.restext:1055 | "A brief visit to their gr..."
+          value: 'restext://Gen3_Tension_R1_Intro_05_WitchReconciliation_Narrative_02'
+    # ../.source/FearoftheUnknown_Eng_v15.cs:14299
+    - type: 'break'
+      style: 'paragraph'
+    # ../.source/FearoftheUnknown_Eng_v15.cs:14301
+    - type: 'text'
+      # ../en-US.restext:1056 | "Yet, it would be unwise o..."
+      value: 'restext://Gen3_Tension_R1_Intro_05_WitchReconciliation_Narrative_03'
+    # ../.source/FearoftheUnknown_Eng_v15.cs:14304
+    - type: 'break'
+      style: 'paragraph'
+    # ../.source/FearoftheUnknown_Eng_v15.cs:14308
+    - type: 'popup'
+      layout: 'setup'
+      # ../en-US.restext:29 | "Click to continue..."
+      label: 'restext://Click_ToContinue'
+      target: 'Gen3_Tension_R1_Intro_06_SupportOfOthers' # ./Gen3_Tension_R1_Intro_06_SupportOfOthers.mws.yaml
+      # ../en-US.restext:357 | "Close"
+      okay: 'restext://UIButton_Close'
+      snapshot: true
+      header:
+      # ../.source/FearoftheUnknown_Eng_v15.cs:14329
+      - type: 'image'
+        asset: 'image://setup/GainServantFromLost'
+        style: 'setup-image'
+      content:
+      # ../.source/FearoftheUnknown_Eng_v15.cs:14332
+      - type: 'text'
+        # ../en-US.restext:1057 | "{witchName} gains a Serva..."
+        value: 'restext://Gen3_Tension_R1_Intro_05_WitchReconciliation_Directive'
+  else:
+  # ../.source/FearoftheUnknown_Eng_v15.cs:14313
+  - type: 'goto'
+    target: 'Gen3_Tension_R1_Intro_06_SupportOfOthers' # ./Gen3_Tension_R1_Intro_06_SupportOfOthers.mws.yaml

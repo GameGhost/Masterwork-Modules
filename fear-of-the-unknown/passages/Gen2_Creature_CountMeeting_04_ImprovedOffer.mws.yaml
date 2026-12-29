@@ -1,0 +1,82 @@
+﻿# ../.source/FearoftheUnknown_Eng_v15.cs:19003
+---
+format: 'mws/0.6'
+passage_id: 'Gen2_Creature_CountMeeting_04_ImprovedOffer'
+# ../en-US.restext:1258 | "An Improved Deal"
+title: 'restext://Gen2_Creature_CountMeeting_04_ImprovedOffer_Title'
+layout: 'narration'
+nodes:
+# ../.source/FearoftheUnknown_Eng_v15.cs:19013
+- type: 'text'
+  # ../en-US.restext:160 | "**Journal Entry of {busin..."
+  value: 'restext://Heading_JournalEntryOfBusinessmanMeetingPlayer_Continued'
+# ../.source/FearoftheUnknown_Eng_v15.cs:19026
+- type: 'let'
+  var: '_rnd_businessmanBargainLine'
+  # ../en-US.restext:1259 | Gen2_Creature_CountMeeting_04_ImprovedOffer_BusinessmanBargainLine_1 | "Well, it appears you have..."
+  # ../en-US.restext:1260 | Gen2_Creature_CountMeeting_04_ImprovedOffer_BusinessmanBargainLine_2 | "I was wise to contact you..."
+  expr: '["restext://Gen2_Creature_CountMeeting_04_ImprovedOffer_BusinessmanBargainLine_1", "restext://Gen2_Creature_CountMeeting_04_ImprovedOffer_BusinessmanBargainLine_2"].shuffled("Gen2_Creature_CountMeeting_04_ImprovedOffer_BusinessmanBargainLine")[0]'
+# ../.source/FearoftheUnknown_Eng_v15.cs:19022
+- type: 'break'
+  style: 'paragraph'
+# ../.source/FearoftheUnknown_Eng_v15.cs:19024
+- type: 'text'
+  # ../en-US.restext:1261 | "\"Ahh, a shrewd negotiato..."
+  value: 'restext://Gen2_Creature_CountMeeting_04_ImprovedOffer_Narrative_01'
+  lets:
+  - '_rnd_businessmanBargainLine'
+# ../.source/FearoftheUnknown_Eng_v15.cs:19030
+- type: 'break'
+  style: 'paragraph'
+# ../.source/FearoftheUnknown_Eng_v15.cs:19034
+- type: 'text'
+  # ../en-US.restext:1262 | "_If I decide to accept th..."
+  value: 'restext://Gen2_Creature_CountMeeting_04_ImprovedOffer_Narrative_02'
+# ../.source/FearoftheUnknown_Eng_v15.cs:19044
+- type: 'assign'
+  var: 'businessmanBargained'
+  expr: '1'
+# ../.source/FearoftheUnknown_Eng_v15.cs:19045
+- type: 'assign'
+  var: 'creatureSetupShown'
+  expr: '1'
+# ../.source/FearoftheUnknown_Eng_v15.cs:19042
+- type: 'break'
+  style: 'paragraph'
+# ../.source/FearoftheUnknown_Eng_v15.cs:19047
+- type: 'conditional'
+  conditions:
+  - if: 'businessmanMeetingPlayerName == playerNameA'
+    then:
+    - type: 'link'
+      # ../en-US.restext:29 | "Click to continue..."
+      label: 'restext://Click_ToContinue'
+      target: 'Gen2_Creature_CountMeeting_03_Offer_A' # ./Gen2_Creature_CountMeeting_03_Offer_A.mws.yaml
+      snapshot: true
+  - if: 'businessmanMeetingPlayerName == playerNameB'
+    then:
+    - type: 'link'
+      # ../en-US.restext:29 | "Click to continue..."
+      label: 'restext://Click_ToContinue'
+      target: 'Gen2_Creature_CountMeeting_03_Offer_B' # ./Gen2_Creature_CountMeeting_03_Offer_B.mws.yaml
+      snapshot: true
+  - if: 'businessmanMeetingPlayerName == playerNameC'
+    then:
+    - type: 'link'
+      # ../en-US.restext:29 | "Click to continue..."
+      label: 'restext://Click_ToContinue'
+      target: 'Gen2_Creature_CountMeeting_03_Offer_C' # ./Gen2_Creature_CountMeeting_03_Offer_C.mws.yaml
+      snapshot: true
+  - if: 'businessmanMeetingPlayerName == playerNameD'
+    then:
+    - type: 'link'
+      # ../en-US.restext:29 | "Click to continue..."
+      label: 'restext://Click_ToContinue'
+      target: 'Gen2_Creature_CountMeeting_03_Offer_D' # ./Gen2_Creature_CountMeeting_03_Offer_D.mws.yaml
+      snapshot: true
+  else:
+  - type: 'link'
+    # ../en-US.restext:29 | "Click to continue..."
+    label: 'restext://Click_ToContinue'
+    target: 'Gen2_Creature_CountMeeting_03_Offer_A' # ./Gen2_Creature_CountMeeting_03_Offer_A.mws.yaml
+    snapshot: true

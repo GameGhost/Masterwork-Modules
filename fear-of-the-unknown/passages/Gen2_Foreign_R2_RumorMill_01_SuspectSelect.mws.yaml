@@ -1,0 +1,165 @@
+﻿# ../.source/FearoftheUnknown_Eng_v15.cs:10776
+---
+format: 'mws/0.6'
+passage_id: 'Gen2_Foreign_R2_RumorMill_01_SuspectSelect'
+# ../en-US.restext:337 | "Rumor Mill"
+title: 'restext://Title_RumorMill'
+layout: 'narration'
+nodes:
+# ../.source/FearoftheUnknown_Eng_v15.cs:10792
+- type: 'let'
+  var: '_rnd_secondReportMonth'
+  # ../en-US.restext:12 | Calendar_January | "January"
+  # ../en-US.restext:11 | Calendar_February | "February"
+  # ../en-US.restext:15 | Calendar_March | "March"
+  # ../en-US.restext:8 | Calendar_April | "April"
+  # ../en-US.restext:16 | Calendar_May | "May"
+  # ../en-US.restext:14 | Calendar_June | "June"
+  # ../en-US.restext:13 | Calendar_July | "July"
+  # ../en-US.restext:9 | Calendar_August | "August"
+  # ../en-US.restext:19 | Calendar_September | "September"
+  # ../en-US.restext:18 | Calendar_October | "October"
+  # ../en-US.restext:17 | Calendar_November | "November"
+  # ../en-US.restext:10 | Calendar_December | "December"
+  expr: '["restext://Calendar_January", "restext://Calendar_February", "restext://Calendar_March", "restext://Calendar_April", "restext://Calendar_May", "restext://Calendar_June", "restext://Calendar_July", "restext://Calendar_August", "restext://Calendar_September", "restext://Calendar_October", "restext://Calendar_November", "restext://Calendar_December"].shuffled("Gen2_Foreign_R2_RumorMill_01_SuspectSelect_SecondReportMonth")[0]'
+# ../.source/FearoftheUnknown_Eng_v15.cs:10794
+- type: 'let'
+  var: '_rnd_secondReportDay'
+  expr: 'rand_between(1, 29, "Gen2_Foreign_R2_RumorMill_01_SuspectSelect_SecondReportDay")'
+# ../.source/FearoftheUnknown_Eng_v15.cs:10786
+- type: 'text'
+  # ../en-US.restext:815 | "**Newsprint - {newspaperN..."
+  value: 'restext://Gen2_Foreign_R2_RumorMill_01_SuspectSelect_Heading_Opening_Fragment'
+  lets:
+  - '_rnd_secondReportMonth'
+  - '_rnd_secondReportDay'
+# ../.source/FearoftheUnknown_Eng_v15.cs:10796
+- type: 'conditional'
+  if: 'round == 4'
+  then:
+  # ../.source/FearoftheUnknown_Eng_v15.cs:10798
+  - type: 'let'
+    var: '_rnd_secondReportYearEarly'
+    expr: 'rand_between(863, 871, "Gen2_Foreign_R2_RumorMill_01_SuspectSelect_SecondReportYearEarly")'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:10798
+  - type: 'text'
+    # ../en-US.restext:817 | "_{_rnd_secondReportYearEarly}_"
+    value: 'restext://Gen2_Foreign_R2_RumorMill_01_SuspectSelect_Heading_YearEarly_Fragment'
+    lets:
+    - '_rnd_secondReportYearEarly'
+  else:
+  # ../.source/FearoftheUnknown_Eng_v15.cs:10803
+  - type: 'let'
+    var: '_rnd_secondReportYearLate'
+    expr: 'rand_between(872, 880, "Gen2_Foreign_R2_RumorMill_01_SuspectSelect_SecondReportYearLate")'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:10803
+  - type: 'text'
+    # ../en-US.restext:816 | "_{_rnd_secondReportYearLate}_"
+    value: 'restext://Gen2_Foreign_R2_RumorMill_01_SuspectSelect_Heading_YearLate_Fragment'
+    lets:
+    - '_rnd_secondReportYearLate'
+# ../.source/FearoftheUnknown_Eng_v15.cs:10805
+- type: 'text'
+  value: '_._'
+# ../.source/FearoftheUnknown_Eng_v15.cs:10811
+- type: 'let'
+  var: '_rnd_collapsedPasserby'
+  # ../en-US.restext:818 | Gen2_Foreign_R2_RumorMill_01_SuspectSelect_CollapsedPasserby_1 | "gentleman"
+  # ../en-US.restext:819 | Gen2_Foreign_R2_RumorMill_01_SuspectSelect_CollapsedPasserby_2 | "gentlewoman"
+  expr: '["restext://Gen2_Foreign_R2_RumorMill_01_SuspectSelect_CollapsedPasserby_1", "restext://Gen2_Foreign_R2_RumorMill_01_SuspectSelect_CollapsedPasserby_2"].shuffled("Gen2_Foreign_R2_RumorMill_01_SuspectSelect_CollapsedPasserby")[0]'
+# ../.source/FearoftheUnknown_Eng_v15.cs:10808
+- type: 'break'
+  style: 'paragraph'
+# ../.source/FearoftheUnknown_Eng_v15.cs:10810
+- type: 'text'
+  # ../en-US.restext:820 | "Yesterday morning, a {_rn..."
+  value: 'restext://Gen2_Foreign_R2_RumorMill_01_SuspectSelect_Narrative_01'
+  lets:
+  - '_rnd_collapsedPasserby'
+# ../.source/FearoftheUnknown_Eng_v15.cs:10818
+- type: 'break'
+  style: 'paragraph'
+# ../.source/FearoftheUnknown_Eng_v15.cs:10820
+- type: 'text'
+  # ../en-US.restext:821 | "Our representatives have ..."
+  value: 'restext://Gen2_Foreign_R2_RumorMill_01_SuspectSelect_Narrative_02'
+# ../.source/FearoftheUnknown_Eng_v15.cs:10822
+- type: 'break'
+  style: 'paragraph'
+# ../.source/FearoftheUnknown_Eng_v15.cs:10826
+- type: 'text'
+  # ../en-US.restext:158 | "**I decided to investigate:**"
+  value: 'restext://Prompt_IDecidedToInvestigate'
+# ../.source/FearoftheUnknown_Eng_v15.cs:10828
+- type: 'break'
+  style: 'paragraph'
+# ../.source/FearoftheUnknown_Eng_v15.cs:10831
+- type: 'link'
+  label: '{playerNameA}'
+  target: 'Gen2_Foreign_R2_RumorMill_02_Rumor' # ./Gen2_Foreign_R2_RumorMill_02_Rumor.mws.yaml
+  snapshot: true
+  onclick:
+  # ../.source/FearoftheUnknown_Eng_v15.cs:10865
+  - type: 'assign'
+    var: 'investigatedSuspect'
+    expr: '1'
+# ../.source/FearoftheUnknown_Eng_v15.cs:10832
+- type: 'break'
+# ../.source/FearoftheUnknown_Eng_v15.cs:10834
+- type: 'link'
+  label: '{playerNameB}'
+  target: 'Gen2_Foreign_R2_RumorMill_02_Rumor' # ./Gen2_Foreign_R2_RumorMill_02_Rumor.mws.yaml
+  snapshot: true
+  onclick:
+  # ../.source/FearoftheUnknown_Eng_v15.cs:10872
+  - type: 'assign'
+    var: 'investigatedSuspect'
+    expr: '2'
+# ../.source/FearoftheUnknown_Eng_v15.cs:10835
+- type: 'break'
+# ../.source/FearoftheUnknown_Eng_v15.cs:10836
+- type: 'conditional'
+  if: 'playerCount > 2'
+  then:
+  # ../.source/FearoftheUnknown_Eng_v15.cs:10839
+  - type: 'link'
+    label: '{playerNameC}'
+    target: 'Gen2_Foreign_R2_RumorMill_02_Rumor' # ./Gen2_Foreign_R2_RumorMill_02_Rumor.mws.yaml
+    snapshot: true
+    onclick:
+    # ../.source/FearoftheUnknown_Eng_v15.cs:10879
+    - type: 'assign'
+      var: 'investigatedSuspect'
+      expr: '3'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:10840
+  - type: 'break'
+# ../.source/FearoftheUnknown_Eng_v15.cs:10842
+- type: 'conditional'
+  if: 'playerCount > 3'
+  then:
+  # ../.source/FearoftheUnknown_Eng_v15.cs:10845
+  - type: 'link'
+    label: '{playerNameD}'
+    target: 'Gen2_Foreign_R2_RumorMill_02_Rumor' # ./Gen2_Foreign_R2_RumorMill_02_Rumor.mws.yaml
+    snapshot: true
+    onclick:
+    # ../.source/FearoftheUnknown_Eng_v15.cs:10886
+    - type: 'assign'
+      var: 'investigatedSuspect'
+      expr: '4'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:10846
+  - type: 'break'
+# ../.source/FearoftheUnknown_Eng_v15.cs:10854
+- type: 'conditional'
+  if: 'playerCount <= 3'
+  then:
+  # ../.source/FearoftheUnknown_Eng_v15.cs:10857
+  - type: 'link'
+    label: '{apprenticeSuspect}'
+    target: 'Gen2_Foreign_R2_RumorMill_02_Rumor' # ./Gen2_Foreign_R2_RumorMill_02_Rumor.mws.yaml
+    snapshot: true
+    onclick:
+    # ../.source/FearoftheUnknown_Eng_v15.cs:10899
+    - type: 'assign'
+      var: 'investigatedSuspect'
+      expr: '6'

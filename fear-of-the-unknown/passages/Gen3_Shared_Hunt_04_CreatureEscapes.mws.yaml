@@ -1,0 +1,122 @@
+﻿# ../.source/FearoftheUnknown_Eng_v15.cs:8256
+---
+format: 'mws/0.6'
+passage_id: 'Gen3_Shared_Hunt_04_CreatureEscapes'
+# ../en-US.restext:720 | "The Creature Escapes"
+title: 'restext://Gen3_Shared_Hunt_04_CreatureEscapes_Title'
+layout: 'narration'
+nodes:
+# ../.source/FearoftheUnknown_Eng_v15.cs:8266
+- type: 'text'
+  # ../en-US.restext:721 | "**Journal of** _name ille..."
+  value: 'restext://Gen3_Shared_Hunt_04_CreatureEscapes_Heading'
+# ../.source/FearoftheUnknown_Eng_v15.cs:8278
+- type: 'break'
+  style: 'paragraph'
+# ../.source/FearoftheUnknown_Eng_v15.cs:8280
+- type: 'text'
+  # ../en-US.restext:722 | "I saw the silhouette of t..."
+  value: 'restext://Gen3_Shared_Hunt_04_CreatureEscapes_Narrative_01'
+# ../.source/FearoftheUnknown_Eng_v15.cs:8283
+- type: 'break'
+  style: 'paragraph'
+# ../.source/FearoftheUnknown_Eng_v15.cs:8285
+- type: 'text'
+  # ../en-US.restext:723 | "I reached for my pistol, ..."
+  value: 'restext://Gen3_Shared_Hunt_04_CreatureEscapes_Narrative_02'
+# ../.source/FearoftheUnknown_Eng_v15.cs:8286
+- type: 'break'
+  style: 'paragraph'
+# ../.source/FearoftheUnknown_Eng_v15.cs:8288
+- type: 'conditional'
+  # No expedition follows round 16, or round 21, the last one.
+  if: 'round == 16 || round == 21'
+  then:
+  # ../.source/FearoftheUnknown_Eng_v15.cs:8292
+  - type: 'popup'
+    layout: 'setup'
+    # ../en-US.restext:29 | "Click to continue..."
+    label: 'restext://Click_ToContinue'
+    target: '${round == 16 ? "Gen3_Privatized_R1_HostileTakeover_01_Takeover" : round == 19 ? "Gen3_Liberal_R1_AsylumProgram_01_Aid" : round == 20 ? Gen3_Shared_Hunt_04_CreatureEscapes_next : "Gen3_Liberal_R3_GenerationEnd_01_MenagerieAward"}' # ./Gen3_Privatized_R1_HostileTakeover_01_Takeover.mws.yaml, ./Gen3_Liberal_R1_AsylumProgram_01_Aid.mws.yaml, ./Gen3_Liberal_R3_GenerationEnd_01_MenagerieAward.mws.yaml
+    # ../en-US.restext:357 | "Close"
+    okay: 'restext://UIButton_Close'
+    snapshot: true
+    header:
+    # ../.source/FearoftheUnknown_Eng_v15.cs:8366
+    - type: 'image'
+      asset: 'image://setup/S2_HuntTokenFRONT'
+      style: 'setup-image'
+    content:
+    # ../.source/FearoftheUnknown_Eng_v15.cs:8331
+    - type: 'switch'
+      on: 'round'
+      cases:
+      - match: 16
+        nodes: []
+      - match: 19
+        nodes: []
+      - match: 20
+        nodes:
+        # ../.source/FearoftheUnknown_Eng_v15.cs:8345
+        - type: 'conditional'
+          if: 'Gen3_Shared_Hunt_04_CreatureEscapes_next == "" || Gen3_Shared_Hunt_04_CreatureEscapes_next == 0'
+          then:
+          # ../.source/FearoftheUnknown_Eng_v15.cs:8347
+          - type: 'assign'
+            var: 'Gen3_Shared_Hunt_04_CreatureEscapes_next'
+            expr: '["Gen3_Liberal_R2_EconomicStimulus_01_Proposal", "Gen3_Liberal_R2_DeathAndTaxes_01_Levy"].shuffled("Gen3_Shared_Hunt_04_CreatureEscapes_NextLastHunt")[0]'
+      default: []
+    # ../.source/FearoftheUnknown_Eng_v15.cs:8367
+    - type: 'break'
+    # ../.source/FearoftheUnknown_Eng_v15.cs:8368
+    - type: 'text'
+      # ../en-US.restext:726 | "Collect and return all Hu..."
+      value: 'restext://Gen3_Shared_Hunt_04_CreatureEscapes_Directive_01'
+  else:
+  # ../.source/FearoftheUnknown_Eng_v15.cs:8298
+  - type: 'popup'
+    layout: 'setup'
+    # ../en-US.restext:29 | "Click to continue..."
+    label: 'restext://Click_ToContinue'
+    target: '${round == 16 ? "Gen3_Privatized_R1_HostileTakeover_01_Takeover" : round == 19 ? "Gen3_Liberal_R1_AsylumProgram_01_Aid" : round == 20 ? Gen3_Shared_Hunt_04_CreatureEscapes_next : "Gen3_Liberal_R3_GenerationEnd_01_MenagerieAward"}' # ./Gen3_Privatized_R1_HostileTakeover_01_Takeover.mws.yaml, ./Gen3_Liberal_R1_AsylumProgram_01_Aid.mws.yaml, ./Gen3_Liberal_R3_GenerationEnd_01_MenagerieAward.mws.yaml
+    # ../en-US.restext:357 | "Close"
+    okay: 'restext://UIButton_Close'
+    snapshot: true
+    header:
+    # ../.source/FearoftheUnknown_Eng_v15.cs:8444
+    - type: 'image'
+      asset: 'image://setup/S2_HuntTokenFRONT'
+      style: 'setup-image'
+    content:
+    # ../.source/FearoftheUnknown_Eng_v15.cs:8408
+    - type: 'switch'
+      on: 'round'
+      cases:
+      - match: 16
+        nodes: []
+      - match: 19
+        nodes: []
+      - match: 20
+        nodes:
+        # ../.source/FearoftheUnknown_Eng_v15.cs:8422
+        - type: 'conditional'
+          if: 'Gen3_Shared_Hunt_04_CreatureEscapes_next == "" || Gen3_Shared_Hunt_04_CreatureEscapes_next == 0'
+          then:
+          # ../.source/FearoftheUnknown_Eng_v15.cs:8424
+          - type: 'assign'
+            var: 'Gen3_Shared_Hunt_04_CreatureEscapes_next'
+            expr: '["Gen3_Liberal_R2_EconomicStimulus_01_Proposal", "Gen3_Liberal_R2_DeathAndTaxes_01_Levy"].shuffled("Gen3_Shared_Hunt_04_CreatureEscapes_Next")[0]'
+      default: []
+    # ../.source/FearoftheUnknown_Eng_v15.cs:8445
+    - type: 'break'
+    # ../.source/FearoftheUnknown_Eng_v15.cs:8446
+    - type: 'text'
+      # ../en-US.restext:724 | "Collect all Hunt tokens {..."
+      value: 'restext://Gen3_Shared_Hunt_04_CreatureEscapes_Directive_02'
+    # ../.source/FearoftheUnknown_Eng_v15.cs:8449
+    - type: 'break'
+      style: 'paragraph'
+    # ../.source/FearoftheUnknown_Eng_v15.cs:8451
+    - type: 'text'
+      # ../en-US.restext:725 | "Shuffle them and randomly..."
+      value: 'restext://Gen3_Shared_Hunt_04_CreatureEscapes_Directive_03'

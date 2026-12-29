@@ -3,21 +3,19 @@ format: 'mwproj/0.1'
 checks:
   # Correctness checks: packing stops on a finding.
   undeclared-variable: error
+  duplicate-seed-key: error
   # Warnings until this module's variables hold choice values rather than text, and declare their types.
   variable-type: warning
   stored-text: warning
-  # A warning until Liberal2's two draws get seed keys of their own.
-  duplicate-seed-key: warning
   compare-by-key:
     severity: error
     options:
       # Literals in logic that equal a restext value but don't compare displayed text.
       literals:
-      - 'Isolation'  # passage id: several hubs and Caravancheck link to the Isolation passage
-      - 'A'  # player letter: which player's warrior, in the battle (BattleIntro to BattleEnd)
-      - 'B'  # player letter: which player's warrior, in the battle (BattleIntro to BattleEnd)
-      - 'C'  # player letter: which player's warrior, in the battle (BattleIntro to BattleEnd)
-      - 'D'  # player letter: which player's warrior, in the battle (BattleIntro to BattleEnd)
+      - 'A'  # player letter: which player's warrior, in the battle (Gen3_Privatized_R3_GenerationEnd_09 to _12)
+      - 'B'  # player letter: which player's warrior, in the battle (Gen3_Privatized_R3_GenerationEnd_09 to _12)
+      - 'C'  # player letter: which player's warrior, in the battle (Gen3_Privatized_R3_GenerationEnd_09 to _12)
+      - 'D'  # player letter: which player's warrior, in the battle (Gen3_Privatized_R3_GenerationEnd_09 to _12)
   # Naming checks (docs/naming-convention.md in the code repo): the scenario's names follow the
   # convention (renames/14-fotu-variables.yaml to 19-fotu-keys-5.yaml), so packing stops on a
   # finding here too.
@@ -26,6 +24,6 @@ checks:
   run-numbering: error
   variable-camel-case: error
   variable-type-marker: error
-  # Warnings until this module's passages and their files are renamed to the convention.
-  passage-id-key-form: warning
-  passage-file-name: warning
+  # The passages and their files follow the convention (renames/27-fotu-passages.yaml).
+  passage-id-key-form: error
+  passage-file-name: error

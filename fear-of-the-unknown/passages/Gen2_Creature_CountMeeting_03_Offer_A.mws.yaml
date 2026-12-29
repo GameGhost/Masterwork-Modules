@@ -1,0 +1,200 @@
+﻿# ../.source/FearoftheUnknown_Eng_v15.cs:18011
+---
+format: 'mws/0.6'
+passage_id: 'Gen2_Creature_CountMeeting_03_Offer_A'
+layout: 'narration'
+nodes:
+# ../.source/FearoftheUnknown_Eng_v15.cs:18016
+- type: 'text'
+  # ../en-US.restext:304 | "**Carefully pick up this ..."
+  value: 'restext://Storybook_PickUpDevicePrivate'
+# ../.source/FearoftheUnknown_Eng_v15.cs:18019
+- type: 'break'
+  style: 'paragraph'
+# ../.source/FearoftheUnknown_Eng_v15.cs:18025
+- type: 'popup'
+  # ../en-US.restext:53 | "Once you are ready, click..."
+  label: 'restext://Click_RevealSecretConversation'
+  layout: 'reveal'
+  # ../en-US.restext:357 | "Close"
+  cancel: 'restext://UIButton_Close'
+  snapshot: true
+  content:
+  # ../.source/FearoftheUnknown_Eng_v15.cs:18068
+  - type: 'text'
+    # ../en-US.restext:144 | "**A Sly Investment**"
+    value: 'restext://Heading_ASlyInvestment'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:18070
+  - type: 'break'
+    style: 'paragraph'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:18074
+  - type: 'text'
+    # ../en-US.restext:160 | "**Journal Entry of {busin..."
+    value: 'restext://Heading_JournalEntryOfBusinessmanMeetingPlayer_Continued'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:18085
+  - type: 'let'
+    var: '_rnd_businessmanMannerA'
+    # ../en-US.restext:235 | Narrative_FineHairsOnPalm | "I could distinctly see fi..."
+    # ../en-US.restext:242 | Narrative_LeanedForwardCoarseWhisper | "He leaned forward, speaki..."
+    expr: '["restext://Narrative_FineHairsOnPalm", "restext://Narrative_LeanedForwardCoarseWhisper"].shuffled("Gen2_Creature_CountMeeting_03_Offer_A_BusinessmanMannerA")[0]'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:18083
+  - type: 'break'
+    style: 'paragraph'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:18085
+  - type: 'text'
+    # ../en-US.restext:1214 | "{_rnd_businessmanMannerA}..."
+    value: 'restext://Gen2_Creature_CountMeeting_03_Offer_A_Narrative'
+    lets:
+    - '_rnd_businessmanMannerA'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:18100
+  - type: 'break'
+    style: 'paragraph'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:18102
+  - type: 'conditional'
+    if: 'businessmanBargained == 1'
+    then:
+    # ../.source/FearoftheUnknown_Eng_v15.cs:18104
+    - type: 'text'
+      # ../en-US.restext:244 | "The man smiled once again..."
+      value: 'restext://Narrative_ManSmiledSecondTime'
+    # ../.source/FearoftheUnknown_Eng_v15.cs:18105
+    - type: 'break'
+      style: 'paragraph'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:18108
+  - type: 'text'
+    # ../en-US.restext:236 | "\"**For $1**, you have my..."
+    value: 'restext://Narrative_ForOneDollarNewServant'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:18121
+  - type: 'break'
+    style: 'paragraph'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:18123
+  - type: 'conditional'
+    if: 'ballAndChainSoldCount < 2'
+    then:
+    # ../.source/FearoftheUnknown_Eng_v15.cs:18125
+    - type: 'text'
+      # ../en-US.restext:238 | "**\"For $2**, I will guar..."
+      value: 'restext://Narrative_ForTwoDollarsBallChain'
+    # ../.source/FearoftheUnknown_Eng_v15.cs:18136
+    - type: 'break'
+      style: 'paragraph'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:18139
+  - type: 'conditional'
+    if: '!houseOnTheHillOwnerName'
+    then:
+    # ../.source/FearoftheUnknown_Eng_v15.cs:18141
+    - type: 'text'
+      # ../en-US.restext:237 | "**\"For $3**, I will offe..."
+      value: 'restext://Narrative_ForThreeDollarsDeed'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:18153
+  - type: 'break'
+    style: 'paragraph'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:18155
+  - type: 'text'
+    # ../en-US.restext:248 | "I was admittedly not impr..."
+    value: 'restext://Narrative_NotImpressedByOffer'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:18157
+  - type: 'break'
+    style: 'paragraph'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:18161
+  - type: 'text'
+    # ../en-US.restext:157 | "**How much would you like..."
+    value: 'restext://Prompt_HowMuchInvest'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:18163
+  - type: 'break'
+    style: 'paragraph'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:18165
+  - type: 'conditional'
+    if: '!houseOnTheHillOwnerName'
+    then:
+    # ../.source/FearoftheUnknown_Eng_v15.cs:18168
+    - type: 'link'
+      # ../en-US.restext:138 | "$3."
+      label: 'restext://Choice_ThreeDollars'
+      target: 'Gen2_Creature_CountMeeting_05_Accepted' # ./Gen2_Creature_CountMeeting_05_Accepted.mws.yaml
+      snapshot: true
+      onclick:
+      # ../.source/FearoftheUnknown_Eng_v15.cs:18032
+      - type: 'assign'
+        var: 'businessmanDebtA'
+        expr: 'businessmanDebtA + 3'
+      # ../.source/FearoftheUnknown_Eng_v15.cs:18033
+      - type: 'assign'
+        var: 'houseOnTheHillOwnerName'
+        expr: 'playerNameA'
+    # ../.source/FearoftheUnknown_Eng_v15.cs:18169
+    - type: 'break'
+      style: 'paragraph'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:18172
+  - type: 'conditional'
+    if: 'ballAndChainSoldCount < 2'
+    then:
+    # ../.source/FearoftheUnknown_Eng_v15.cs:18175
+    - type: 'link'
+      # ../en-US.restext:139 | "$2."
+      label: 'restext://Choice_TwoDollars'
+      target: 'Gen2_Creature_CountMeeting_05_Accepted' # ./Gen2_Creature_CountMeeting_05_Accepted.mws.yaml
+      snapshot: true
+      onclick:
+      # ../.source/FearoftheUnknown_Eng_v15.cs:18040
+      - type: 'assign'
+        var: 'businessmanDebtA'
+        expr: 'businessmanDebtA + 2'
+      # ../.source/FearoftheUnknown_Eng_v15.cs:18041
+      - type: 'assign'
+        var: 'ballAndChainBought'
+        expr: '1'
+      # ../.source/FearoftheUnknown_Eng_v15.cs:18042
+      - type: 'assign'
+        var: 'ballAndChainSoldCount'
+        expr: 'ballAndChainSoldCount + 1'
+    # ../.source/FearoftheUnknown_Eng_v15.cs:18176
+    - type: 'break'
+      style: 'paragraph'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:18180
+  - type: 'link'
+    # ../en-US.restext:137 | "$1."
+    label: 'restext://Choice_OneDollar'
+    target: 'Gen2_Creature_CountMeeting_05_Accepted' # ./Gen2_Creature_CountMeeting_05_Accepted.mws.yaml
+    snapshot: true
+    onclick:
+    # ../.source/FearoftheUnknown_Eng_v15.cs:18049
+    - type: 'assign'
+      var: 'businessmanDebtA'
+      expr: 'businessmanDebtA + 1'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:18181
+  - type: 'break'
+    style: 'paragraph'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:18183
+  - type: 'switch'
+    on: 'businessmanBargained'
+    cases:
+    - match: 0
+      nodes:
+      # ../.source/FearoftheUnknown_Eng_v15.cs:18186
+      - type: 'link'
+        # ../en-US.restext:25 | "I'm not convinced."
+        label: 'restext://Choice_NotConvinced'
+        target: '${Gen2_Creature_CountMeeting_03_Offer_A_next}'
+        snapshot: true
+        onclick:
+        # ../.source/FearoftheUnknown_Eng_v15.cs:18056
+        - type: 'conditional'
+          if: 'Gen2_Creature_CountMeeting_03_Offer_A_next == "" || Gen2_Creature_CountMeeting_03_Offer_A_next == 0'
+          then:
+          # ../.source/FearoftheUnknown_Eng_v15.cs:18058
+          - type: 'assign'
+            var: 'Gen2_Creature_CountMeeting_03_Offer_A_next'
+            expr: '["Gen2_Creature_CountMeeting_04_ImprovedOffer", "Gen2_Creature_CountMeeting_05_Declined"].shuffled("Gen2_Creature_CountMeeting_03_Offer_A_Next")[0]'
+      # ../.source/FearoftheUnknown_Eng_v15.cs:18187
+      - type: 'text'
+        # ../en-US.restext:91 | "_This option will provide..."
+        value: 'restext://Directive_FiftyPercentChanceImproveDeal'
+    - match: 1
+      nodes:
+      # ../.source/FearoftheUnknown_Eng_v15.cs:18191
+      - type: 'link'
+        # ../en-US.restext:20 | "I will pass."
+        label: 'restext://Choice_IWillPass'
+        target: 'Gen2_Creature_CountMeeting_05_Declined' # ./Gen2_Creature_CountMeeting_05_Declined.mws.yaml
+        snapshot: true
