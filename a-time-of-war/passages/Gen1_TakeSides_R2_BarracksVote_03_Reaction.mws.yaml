@@ -60,56 +60,51 @@ nodes:
     asset: 'image://setup/S3_SeparatistToken'
     style: 'setup-image'
   content:
+  # Each faction's supporters back opposite sides of the vote, so a side gets one bonus at most.
   # ../.source/ATimeofWar_Eng_v8.cs:3460
-  - type: 'text'
-    # ../en-US.restext:440 | "All players who voted to ..."
-    value: 'restext://Gen1_TakeSides_R2_BarracksVote_03_Reaction_Directive_01'
-    lets:
-    - 'winningFactionText'
-  # ../.source/ATimeofWar_Eng_v8.cs:3464
   - type: 'conditional'
-    if: 'separatistBonusSide == "win"'
-    then:
-    # ../.source/ATimeofWar_Eng_v8.cs:3466
+    conditions:
+    - if: 'separatistBonusSide == "win"'
+      then:
+      # ../.source/ATimeofWar_Eng_v8.cs:3466
+      - type: 'text'
+        value: 'restext://Gen1_TakeSides_R2_BarracksVote_03_Reaction_Directive_VotedFor_Gain2VP'
+        lets:
+        - 'winningFactionText'
+    - if: 'monarchistBonusSide == "win"'
+      then:
+      # ../.source/ATimeofWar_Eng_v8.cs:3474
+      - type: 'text'
+        value: 'restext://Gen1_TakeSides_R2_BarracksVote_03_Reaction_Directive_VotedFor_Gain2Resources'
+        lets:
+        - 'winningFactionText'
+    else:
     - type: 'text'
-      # ../en-US.restext:441 | " and **gain 2VP**"
-      value: 'restext://Gen1_TakeSides_R2_BarracksVote_03_Reaction_Directive_AndGain2VP_Fragment'
-  # ../.source/ATimeofWar_Eng_v8.cs:3472
-  - type: 'conditional'
-    if: 'monarchistBonusSide == "win"'
-    then:
-    # ../.source/ATimeofWar_Eng_v8.cs:3474
-    - type: 'text'
-      # ../en-US.restext:442 | " and **gain 2 Resources o..."
-      value: 'restext://Gen1_TakeSides_R2_BarracksVote_03_Reaction_Directive_AndGain2Resources_Fragment'
-  # ../.source/ATimeofWar_Eng_v8.cs:3480
-  - type: 'text'
-    value: '.'
+      value: 'restext://Gen1_TakeSides_R2_BarracksVote_03_Reaction_Directive_VotedFor'
+      lets:
+      - 'winningFactionText'
   # ../.source/ATimeofWar_Eng_v8.cs:3481
   - type: 'break'
     style: 'paragraph'
   # ../.source/ATimeofWar_Eng_v8.cs:3489
-  - type: 'text'
-    # ../en-US.restext:443 | "All players who voted aga..."
-    value: 'restext://Gen1_TakeSides_R2_BarracksVote_03_Reaction_Directive_02'
-    lets:
-    - 'losingFactionText'
-  # ../.source/ATimeofWar_Eng_v8.cs:3494
   - type: 'conditional'
-    if: 'monarchistBonusSide == "lose"'
-    then:
-    # ../.source/ATimeofWar_Eng_v8.cs:3496
+    conditions:
+    - if: 'separatistBonusSide == "lose"'
+      then:
+      # ../.source/ATimeofWar_Eng_v8.cs:3504
+      - type: 'text'
+        value: 'restext://Gen1_TakeSides_R2_BarracksVote_03_Reaction_Directive_VotedAgainst_Gain2VP'
+        lets:
+        - 'losingFactionText'
+    - if: 'monarchistBonusSide == "lose"'
+      then:
+      # ../.source/ATimeofWar_Eng_v8.cs:3496
+      - type: 'text'
+        value: 'restext://Gen1_TakeSides_R2_BarracksVote_03_Reaction_Directive_VotedAgainst_Gain2Resources'
+        lets:
+        - 'losingFactionText'
+    else:
     - type: 'text'
-      # ../en-US.restext:442 | " and **gain 2 Resources o..."
-      value: 'restext://Gen1_TakeSides_R2_BarracksVote_03_Reaction_Directive_AndGain2Resources_Fragment'
-  # ../.source/ATimeofWar_Eng_v8.cs:3502
-  - type: 'conditional'
-    if: 'separatistBonusSide == "lose"'
-    then:
-    # ../.source/ATimeofWar_Eng_v8.cs:3504
-    - type: 'text'
-      # ../en-US.restext:441 | " and **gain 2VP**"
-      value: 'restext://Gen1_TakeSides_R2_BarracksVote_03_Reaction_Directive_AndGain2VP_Fragment'
-  # ../.source/ATimeofWar_Eng_v8.cs:3510
-  - type: 'text'
-    value: '.'
+      value: 'restext://Gen1_TakeSides_R2_BarracksVote_03_Reaction_Directive_VotedAgainst'
+      lets:
+      - 'losingFactionText'

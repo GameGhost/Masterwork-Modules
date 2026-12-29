@@ -1,0 +1,82 @@
+# Passage tests for the Barracks vote in round 2 of Generation 1: which players gain a bonus, from the sides that the
+# elderly woman and the protesters asked for at the Town Hall.
+# In French the text without a bonus also matches the ones with a bonus, so the tests check only that the right bonus
+# shows and the others do not.
+# The format is in docs/passage-tests.md in the code repo; run them with `ModulePacker test`.
+format: 'mwtest/0.1'
+tests:
+- name: 'Voting for a Barracks builds it'
+  start: Gen1_TakeSides_R2_BarracksVote_02_Result
+  steps:
+  - follow: Gen1_TakeSides_R2_BarracksVote_02_Result_Choice_YAY
+  - expect:
+      passage: Gen1_TakeSides_R2_BarracksVote_03_Reaction
+      vars: { barracksBuilt: true }
+      shows: [Gen1_TakeSides_R2_BarracksVote_03_Reaction_Narrative_01]
+      hides: [Gen1_TakeSides_R2_BarracksVote_03_Reaction_Narrative_02]
+
+- name: 'Voting against a Barracks does not'
+  start: Gen1_TakeSides_R2_BarracksVote_02_Result
+  steps:
+  - follow: Gen1_TakeSides_R2_BarracksVote_02_Result_Choice_NAY
+  - expect:
+      passage: Gen1_TakeSides_R2_BarracksVote_03_Reaction
+      vars: { barracksBuilt: false }
+      shows: [Gen1_TakeSides_R2_BarracksVote_03_Reaction_Narrative_02]
+      hides: [Gen1_TakeSides_R2_BarracksVote_03_Reaction_Narrative_01]
+
+- name: 'With neither the elderly woman nor the protesters met, both sides only gain a Flag token'
+  start: Gen1_TakeSides_R2_BarracksVote_03_Reaction
+  vars: { winningFaction: 'separatists', losingFaction: 'unifiedMonarchists' }
+  steps:
+  - expect:
+      shows: [Gen1_TakeSides_R2_BarracksVote_03_Reaction_Directive_VotedFor, Gen1_TakeSides_R2_BarracksVote_03_Reaction_Directive_VotedAgainst]
+      hides: [Gen1_TakeSides_R2_BarracksVote_03_Reaction_Directive_VotedFor_Gain2VP, Gen1_TakeSides_R2_BarracksVote_03_Reaction_Directive_VotedFor_Gain2Resources, Gen1_TakeSides_R2_BarracksVote_03_Reaction_Directive_VotedAgainst_Gain2VP, Gen1_TakeSides_R2_BarracksVote_03_Reaction_Directive_VotedAgainst_Gain2Resources]
+
+- name: 'Protesters met, Separatists winning: 2VP for voting for the Barracks'
+  start: Gen1_TakeSides_R2_BarracksVote_03_Reaction
+  vars: { winningFaction: 'separatists', losingFaction: 'unifiedMonarchists', separatistBonusSide: 'win' }
+  steps:
+  - expect:
+      shows: [Gen1_TakeSides_R2_BarracksVote_03_Reaction_Directive_VotedFor_Gain2VP, Gen1_TakeSides_R2_BarracksVote_03_Reaction_Directive_VotedAgainst]
+      hides: [Gen1_TakeSides_R2_BarracksVote_03_Reaction_Directive_VotedFor_Gain2Resources, Gen1_TakeSides_R2_BarracksVote_03_Reaction_Directive_VotedAgainst_Gain2VP, Gen1_TakeSides_R2_BarracksVote_03_Reaction_Directive_VotedAgainst_Gain2Resources]
+
+- name: 'Protesters met, Monarchists winning: 2VP for voting against it'
+  start: Gen1_TakeSides_R2_BarracksVote_03_Reaction
+  vars: { winningFaction: 'unifiedMonarchists', losingFaction: 'separatists', separatistBonusSide: 'lose' }
+  steps:
+  - expect:
+      shows: [Gen1_TakeSides_R2_BarracksVote_03_Reaction_Directive_VotedFor, Gen1_TakeSides_R2_BarracksVote_03_Reaction_Directive_VotedAgainst_Gain2VP]
+      hides: [Gen1_TakeSides_R2_BarracksVote_03_Reaction_Directive_VotedFor_Gain2VP, Gen1_TakeSides_R2_BarracksVote_03_Reaction_Directive_VotedFor_Gain2Resources, Gen1_TakeSides_R2_BarracksVote_03_Reaction_Directive_VotedAgainst_Gain2Resources]
+
+- name: 'Elderly woman met, Monarchists winning: 2 Resources for voting for the Barracks'
+  start: Gen1_TakeSides_R2_BarracksVote_03_Reaction
+  vars: { winningFaction: 'unifiedMonarchists', losingFaction: 'separatists', monarchistBonusSide: 'win' }
+  steps:
+  - expect:
+      shows: [Gen1_TakeSides_R2_BarracksVote_03_Reaction_Directive_VotedFor_Gain2Resources, Gen1_TakeSides_R2_BarracksVote_03_Reaction_Directive_VotedAgainst]
+      hides: [Gen1_TakeSides_R2_BarracksVote_03_Reaction_Directive_VotedFor_Gain2VP, Gen1_TakeSides_R2_BarracksVote_03_Reaction_Directive_VotedAgainst_Gain2VP, Gen1_TakeSides_R2_BarracksVote_03_Reaction_Directive_VotedAgainst_Gain2Resources]
+
+- name: 'Elderly woman met, Separatists winning: 2 Resources for voting against it'
+  start: Gen1_TakeSides_R2_BarracksVote_03_Reaction
+  vars: { winningFaction: 'separatists', losingFaction: 'unifiedMonarchists', monarchistBonusSide: 'lose' }
+  steps:
+  - expect:
+      shows: [Gen1_TakeSides_R2_BarracksVote_03_Reaction_Directive_VotedFor, Gen1_TakeSides_R2_BarracksVote_03_Reaction_Directive_VotedAgainst_Gain2Resources]
+      hides: [Gen1_TakeSides_R2_BarracksVote_03_Reaction_Directive_VotedFor_Gain2VP, Gen1_TakeSides_R2_BarracksVote_03_Reaction_Directive_VotedFor_Gain2Resources, Gen1_TakeSides_R2_BarracksVote_03_Reaction_Directive_VotedAgainst_Gain2VP]
+
+- name: 'Both met, Separatists winning: 2VP for, 2 Resources against'
+  start: Gen1_TakeSides_R2_BarracksVote_03_Reaction
+  vars: { winningFaction: 'separatists', losingFaction: 'unifiedMonarchists', separatistBonusSide: 'win', monarchistBonusSide: 'lose' }
+  steps:
+  - expect:
+      shows: [Gen1_TakeSides_R2_BarracksVote_03_Reaction_Directive_VotedFor_Gain2VP, Gen1_TakeSides_R2_BarracksVote_03_Reaction_Directive_VotedAgainst_Gain2Resources]
+      hides: [Gen1_TakeSides_R2_BarracksVote_03_Reaction_Directive_VotedFor_Gain2Resources, Gen1_TakeSides_R2_BarracksVote_03_Reaction_Directive_VotedAgainst_Gain2VP]
+
+- name: 'Both met, Monarchists winning: 2 Resources for, 2VP against'
+  start: Gen1_TakeSides_R2_BarracksVote_03_Reaction
+  vars: { winningFaction: 'unifiedMonarchists', losingFaction: 'separatists', separatistBonusSide: 'lose', monarchistBonusSide: 'win' }
+  steps:
+  - expect:
+      shows: [Gen1_TakeSides_R2_BarracksVote_03_Reaction_Directive_VotedFor_Gain2Resources, Gen1_TakeSides_R2_BarracksVote_03_Reaction_Directive_VotedAgainst_Gain2VP]
+      hides: [Gen1_TakeSides_R2_BarracksVote_03_Reaction_Directive_VotedFor_Gain2VP, Gen1_TakeSides_R2_BarracksVote_03_Reaction_Directive_VotedAgainst_Gain2Resources]
