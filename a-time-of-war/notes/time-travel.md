@@ -5,6 +5,11 @@ where the script had code.
 
 ## Open questions
 
+Passages: [`Gen3_Warning_R1_Intro_02_GoodFortune`](../passages/Gen3_Warning_R1_Intro_02_GoodFortune.mws.yaml),
+[`Gen3_Warning_R1_Intro_02_IllFortune`](../passages/Gen3_Warning_R1_Intro_02_IllFortune.mws.yaml),
+[`Gen3_Shared_ChurchRules`](../passages/Gen3_Shared_ChurchRules.mws.yaml),
+[`Gen2_TimeTravel_ParadoxRules`](../passages/Gen2_TimeTravel_ParadoxRules.mws.yaml)
+
 Not really sure about the 50/50 negative Wooden token effect. Seems bland.
 
 Potential STUCK issue if player gains too much Creepy and has no Church to visit. Perhaps make the Creepy
@@ -19,6 +24,9 @@ Storybook token from 1st Gen - resolve, gained by most
 Potential add on: MAY Trade in Advanced Ingredients.
 
 ### Once the timeline is restored
+
+Passages: [`Gen3_Warning_TimelineStabilized`](../passages/Gen3_Warning_TimelineStabilized.mws.yaml),
+[`Gen3_Warning_R3_HubAfterStasis`](../passages/Gen3_Warning_R3_HubAfterStasis.mws.yaml)
 
 [If the Unified Monarchists won:] **A Country Unified**
 

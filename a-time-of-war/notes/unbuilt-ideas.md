@@ -5,6 +5,9 @@ another form. Words in [brackets] were added where the script had code.
 
 ## Story, map and Outpost
 
+Passages: [`Gen2_Martial_OutpostRules`](../passages/Gen2_Martial_OutpostRules.mws.yaml),
+[`Gen1_TakeSides_TownHall_02_HunchedFigure`](../passages/Gen1_TakeSides_TownHall_02_HunchedFigure.mws.yaml)
+
 Domination or Ethics
 
 Placing a piece to take a piece doesn't work. + $1
