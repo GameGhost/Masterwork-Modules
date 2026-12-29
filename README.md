@@ -50,5 +50,5 @@ in the Masterwork repo for the full format spec.
 
 ## More detail
 
-See `CLAUDE.md` at this repo's root for the full repo layout, extraction commands, module-override
-mechanics, and `.mwm` bundling details.
+See `CLAUDE.md` at this repo's root for the full repo layout, extraction commands, template
+passages, mechanical changes, and `.mwm` bundling details.

@@ -220,8 +220,8 @@ string keeps the origin its input had:
 | missing, with a prior draft | `<origin>, revised` |
 | missing | `agent` |
 
-Keys from `en-US.overrides.restext` go to `<locale>.overrides.restext`, so each file checks cleanly
-against its English. Keys used only in dev-note passages are left alone.
+If a module has an `en-US.overrides.restext` (none here does), its keys go to
+`<locale>.overrides.restext`, so each file checks cleanly against its English. Keys used only in dev-note passages are left alone.
 
 **App:** `AppStrings.<locale>.resx`, changed values rewritten in place and missing keys added. Resx
 has no origin comments.

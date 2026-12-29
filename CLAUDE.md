@@ -48,7 +48,7 @@ Masterwork-Modules/
 
 ## Licensing
 
-Module content in this repo (passages, overrides, layout chrome, per-module assets, manifests) is
+Module content in this repo (passages, layout chrome, per-module assets, manifests) is
 project-internal — original MWS content, even though it was derived by running the extractor
 against Renegade Game Studios' own Cradle source. The one exception is each module's own
 `.source/*.cs` file — the canonical Cradle source extraction reads from. That file comes from RGS's
@@ -67,23 +67,21 @@ Each module directory (e.g. `cost-of-disease/`) follows the same shape:
 
 | Path | Owner | Purpose |
 |---|---|---|
-| `manifest.yaml` | hand-maintained | Module id/title/description, thumbnail, player count/playtime, entry passage, `passages`/`passages_override` path overrides, `style` stylesheet reference |
-| `passages/` | extracted, then hand-maintained | One `{NNN}-{PassageId}.mws.yaml` per passage. Fix or change an extracted passage here, in place, so the change shows as a plain diff against the extracted text. Don't copy it into `passages-override/` |
-| `passages-override/` | hand-maintained | `.mws.yaml` files applied after `passages/` at module load time (`ModuleLoader.LoadFromDirectory`) — a matching `passage_id` replaces the extracted version, a new one is simply added. Holds the hand-authored passages with no extracted equivalent (the `_Setup_*`/`_Scoring_*` flows, endings) and the replacements made before extraction was frozen. Nothing re-checks these against the current MWS format version, so they can drift stale |
-| `layouts/` | hand-authored | Layout-chrome files (`layouts/{layout_id}.mws.yaml`) rendered around passages/popups sharing that `layout` value — see `docs/mws-format-latest.md` §8 in the code repo. Normally **absent entirely** — every shared layout (`choice`, `note`, `prompt`, `ranking`, the score/setup popups, `narration`/`introduction`/`hub_early`/`hub_middle`/`hub_late` with roundNum already derived from `_ProgressRound`, ...) lives in `mwf-common-assets/layouts/` instead, reached via this module's own `dependencies:` entry. A file only appears here if this module's own `--progress-map` extraction assigns a *different* progress variable name than the shared default (see `scripts/apply-template.ps1 -ProgressVariable`) — none of the three official scenarios currently need this |
-| `variables/` | hand-authored | Zero or more `.yaml` files declaring session variables the module needs that aren't discovered by extraction (e.g. bookkeeping variables for hand-authored passages) — same `variables:` schema as `_variables.yaml`, loaded after it with the same add/override-by-key semantics as `passages-override/`. See `docs/mws-format-latest.md` §9 in the code repo |
+| `manifest.yaml` | hand-maintained | Module id/title/description, thumbnail, player count/playtime, entry passage, `style` stylesheet reference |
+| `passages/` | extracted, then hand-maintained | One `.mws.yaml` per passage: `{NNN}-{PassageId}` for an extracted one, and the hand-authored ones (setup, scoring, `00_Preparations`). Fix or change a passage here, in place, so the change shows as a plain diff. The ones tagged `template` are copies: edit them only in the template (see Template passages below) |
+| `layouts/` | hand-authored | Layout-chrome files (`layouts/{layout_id}.mws.yaml`) rendered around passages/popups sharing that `layout` value — see `docs/mws-format-latest.md` §8 in the code repo. Normally **absent entirely** — every shared layout (`choice`, `note`, `prompt`, `ranking`, the score/setup popups, `narration`/`introduction`/`hub_early`/`hub_middle`/`hub_late` with roundNum already derived from `_ProgressRound`, ...) lives in `mwf-common-assets/layouts/` instead, reached via this module's own `dependencies:` entry. A file only appears here if this module's own `--progress-map` extraction assigns a *different* progress variable name than the shared default — none of the three official scenarios currently need this |
+| `variables/` | hand-authored | Zero or more `.yaml` files declaring session variables beyond the extracted ones, in `_variables.yaml`'s format. In a scenario, `template-players.yaml` and `template-scoring.yaml` are copies of the template's `players.yaml` and `scoring.yaml` (see Template passages below). Declare each variable once: the loader lets a later file replace an earlier declaration without a word. See `docs/mws-format-latest.md` §9 in the code repo |
 | `assets/` | hand-authored | This module's own scenario-specific content only — module-specific icons/images, `images/setup/`. No narration: an official scenario's VO is in its voice pack (see Bundling), and a file directly under `assets/audio/vo/` is never played. `style.css`, `fonts/`, shared icons/images, and `audio/sfx`/`audio/bgm` all moved to `mwf-common-assets/assets/` — the app only emits structural `layout-{value}`/`style-{value}` CSS class hooks, everything they actually look like lives in whichever of these two places actually has the file |
 | `tests/` | hand-authored | Passage tests (`*.mwtest.yaml`): scripted checks of the module's logic, run in every locale by `ModulePacker test <module-dir> mwf-common-assets`. A change to a module's logic adds or updates one in the same PR; a text-only change doesn't. The format is in `docs/passage-tests.md` in the code repo, and `my-fathers-work-template/tests/demo.mwtest.yaml` is a sample. Never packaged |
 | `_variables.yaml` | extracted, then hand-maintained | All session variables discovered during extraction, with inferred types/defaults |
-| `en-US.restext` | extracted | Extracted English strings (`Key=Value`). The official French was reconciled against it exactly as extracted (Masterwork-Modules#13). If it is edited later, a fresh English extraction no longer reproduces it, and a `reconcile` re-run's output has to be reviewed by hand against `fr.restext` |
-| `en-US.overrides.restext` | hand-maintained | English strings added or replaced by hand, on top of `en-US.restext` |
-| `{locale}.restext`, `{locale}.overrides.restext` | translate-verify-owned | Translated strings, each with a `# origin:` comment. Started by `Masterwork.Extractor reconcile` (official French) or by hand (a community translation), then rewritten wholesale by `tools/translate-verify` (see Translation below) |
+| `en-US.restext` | extracted, then hand-maintained | English strings (`Key=Value`). The official French was reconciled against the extracted file (Masterwork-Modules#13). It has been edited since, so a fresh English extraction no longer reproduces it, and a `reconcile` re-run's output has to be reviewed by hand against `fr.restext` |
+| `{locale}.restext` | translate-verify-owned | Translated strings, each with a `# origin:` comment. Started by `Masterwork.Extractor reconcile` (official French) or by hand (a community translation), then rewritten wholesale by `tools/translate-verify` (see Translation below) |
 | `.source/terms.{locale}.yaml` | generated, then hand-reviewed | The scenario terms, mined once by `tools/translate-verify` from its existing translation |
 | `.source/drafts.{locale}.json` | hand-maintained (optional) | Earlier translations from another source (the Unity app's French, say), with their origin; revised for strings the locale file lacks |
 | `.source/_reconcile-report.{locale}.md`, `.source/_translate-report.{locale}.md` | generated | Reconciliation and translate-verify reports. A package's strings outside restext (manifest metadata, stylesheet labels) have their own report: `_translate-report.{locale}.manifest.md` beside a restext report, else `_translate-report.{locale}.md`. An asset pack keeps its report in `.source/` too |
 | `{module}.mwproj` | hand-maintained | The project file: which module checks packing and `ModulePacker check` run, and how strictly (`docs/module-project.md` in the code repo). The correctness checks `undeclared-variable` and `compare-by-key` (the logic lint) are at `error`. `variable-type` and `stored-text` are at `warning` until a module's variables declare their types and hold choice values rather than text; the template is already at `error` for `variable-type`. The passage checks `passage-id-key-form` and `passage-file-name` are at `warning` until the passages are renamed, and so is `duplicate-seed-key` in Fear of the Unknown, whose `"?"` is used twice. The five key and variable naming checks are at `error`, since the rename batches (`renames/`) finished every module; a new module starts them at `warning`, so their counts track its renames still to do. Passages never reached in play (authors' notes, and the deprecated Cradle onboarding and title passages the template replaced) suppress the three key checks, so their keys keep their numbers. The logic lint's `literals:` option lists literals in logic that equal a restext value without comparing displayed text, such as passage ids, each with a trailing `#` comment giving its reason. A passage exempts itself from a check with `suppress:`, again with a comment saying why. Never packaged |
 | `.source/*.cs` | extraction input | The canonical Cradle complete-class C# source this module is extracted from — from RGS's community-resources release, see Licensing above and `NOTICE.md` |
-| `.source/en-US.common.restext` | hand-maintained | Curated `Key=Value` file giving *stable* names to strings that would otherwise get an auto-renumbered `Common_NNN` id (fed to `--common-restext`). Any override passage referencing a Common string should use one of these curated names. Lives in `.source/` because, like the Cradle source itself, it's an extraction *input*, not output — but unlike the `.cs` file it's hand-maintained, original content |
+| `.source/en-US.common.restext` | hand-maintained | Curated `Key=Value` file giving *stable* names to strings that would otherwise get an auto-renumbered `Common_NNN` id (fed to `--common-restext`). Any hand-authored passage referencing a Common string should use one of these curated names. Lives in `.source/` because, like the Cradle source itself, it's an extraction *input*, not output — but unlike the `.cs` file it's hand-maintained, original content |
 
 Extraction only ever writes `passages/`, `_variables.yaml`, and `en-US.restext`, and all three are
 hand-edited now, so a re-run would overwrite real changes.
@@ -108,7 +106,7 @@ $audiomap    = "<Masterwork-Modules>/audio-map.json"
 $modules     = "<Masterwork-Modules>"
 
 # The Cost of Disease — passages go into the module's passages/ subfolder; _variables.yaml and
-# en-US.restext go into the module root, next to manifest.yaml and passages-override/.
+# en-US.restext go into the module root, next to manifest.yaml.
 # --common-restext gives stable IDs to Common strings (cost-of-disease/.source/en-US.common.restext);
 # --progress-map gives hub_early/hub_middle/hub_late layout overrides + end_of_round popups at the
 # reference app's real progress-bar checkpoints (progress-map.json, see below); --audio-map
@@ -163,14 +161,59 @@ popup/variable — the extractor logs a warning for every `CheckProgress` call s
 
 ### Module overrides
 
-`passages-override/` is applied at **module load time** (see the Module Layout table above). It
-holds the hand-authored passages that have no extracted counterpart, and the replacements made
-while re-extraction was still routine. Since the freeze, a change to an extracted passage, a bug fix
-included, is made in `passages/` directly, so it shows up as a plain diff. Folding the older
-replacements back into `passages/` is part of GameGhost/Masterwork#16. Keep overrides in **current
-MWS format** (matching `mws-format-latest.md` in the code repo); when the format advances, update
-overrides before the next module load. See `docs/extractor.md` § Module Overrides (code repo) for
-the full mechanism.
+The format lets a module keep replacement passages in a `passages-override/` folder and replacement
+strings in `{locale}.overrides.restext`. No module here has either: they were folded into `passages/`
+and the main restext (#123), since extraction is frozen and nothing overwrites those files any more.
+Don't add them back. Edit the passage or the string itself.
+
+---
+
+## Template passages
+
+The 11 setup and scoring passages (`Setup_01_PlayerCountSelect` to `Setup_07_TownNameEntry`,
+`ScoreEntry`, `TieBreaker1`, `TieBreaker2`, `Ranking`) are the template's. Each scenario holds a copy,
+with its strings (`Setup_*`, `FinalScoring_*`, in every locale) and its variables
+(`variables/template-*.yaml`). They carry the tag `template`, and `setup` or `scoring`.
+
+- **Edit a `template`-tagged passage only in `my-fathers-work-template`**, its logic, text, translation
+  and variables alike, then run `scripts/sync-template.ps1`. The edit and the synced copies are one
+  commit, mechanical or intent by what the edit does. Review it in the template.
+- **The scenarios make no local changes.** If one needs something different, the template gains a
+  variable, or a link to a passage the scenario owns.
+- **`scripts/sync-template.ps1 -Check`** changes nothing and fails on any difference. `repack.ps1` runs
+  it before packing a scenario.
+- **A key the passages share with others** (`Common_Close`) is added where it's missing and never
+  overwritten. A different value is reported, to be settled by hand.
+- **`00_Preparations` and `VarEndingsPassage` belong to each scenario.** Template passages link to them,
+  so rename them in all four modules together.
+- A translate-verify run on a scenario covers these strings too. If it changes one, make the change in
+  the template instead and sync.
+
+---
+
+## Mechanical changes
+
+A **mechanical change** is one no player can see: renames, deleting what no game can reach, moving
+text between files, regenerating previews, comments. Everything else is an **intent change**, and the
+two never share a commit.
+
+Before committing a mechanical change, run
+
+```powershell
+.\scripts\verify-mechanical.ps1               # the uncommitted changes, against HEAD
+.\scripts\verify-mechanical.ps1 origin/main   # the whole branch
+```
+
+It records every module as it was at the base commit, in a temporary worktree, and replays the traces
+on the working tree with the rename maps added to `renames/` since. Every module must replay
+identically. **Quote its result in the pull request**, and name any difference the ticket expects. It
+isn't a CI gate. It takes about a minute.
+
+- A walk is compared only up to its first difference, so an expected one hides what comes after it.
+  Undo it temporarily, or write it into the recorded trace, and replay again to see the rest.
+- Rename and delete passages, keys and variables with a map in `renames/` and `ModulePacker rename`
+  (`docs/renames.md` in the code repo). A new seed key moves its draws, so it's an intent change.
+- After anything that moves restext lines, run `ModulePacker previews` on the module.
 
 ---
 
@@ -181,7 +224,7 @@ the full mechanism.
 parameter/example reference) is the normal way to invoke it from this repo:
 
 - **module** (default) — `ModulePackage.WriteToBytes(moduleDir)` bundles a module folder's
-  `passages/`, `passages-override/`, `layouts/`, `variables/`, `assets/`, `manifest.yaml`,
+  `passages/`, `layouts/`, `variables/`, `assets/`, `manifest.yaml`,
   `_variables.yaml`, and `{locale}.restext` files into a `.mwm` (excluding `.source/`, a root
   `README.md`, the `.mwproj` and the passage tests, none of which belongs in a distributable bundle). It runs the
   module's checks first (also in **standalone** mode): warnings print as one count per check, and an
@@ -191,7 +234,7 @@ parameter/example reference) is the normal way to invoke it from this repo:
   as declared — this is what a real release ships. `ModulePackage.ReadFromBytes(bytes)` is the
   inverse, returning a `ModulePackageContents` record the app loads via `ModuleLoader.LoadFromSources`.
 - **asset** — `AssetPackPackage.WriteToBytes(sourceDir)` bundles an asset-pack directory (no
-  passages/passage-overrides, so its shape is narrower: `manifest.yaml`, an optional
+  passages, so its shape is narrower: `manifest.yaml`, an optional
   `_variables.yaml`, root-level `{locale}.restext` files, and `layouts/`/`assets/`) into a
   `.mwassets`.
 - **standalone** — `ModulePackage.WriteStandaloneToBytes(moduleDir, assetPackDirs)` packs a module
@@ -246,7 +289,7 @@ asset pack is installed too (or use **standalone** mode instead); until then `Mo
 `tools/translate-verify/translate-verify.ps1` is the agent translate-and-verify pass for any locale:
 forward drafts, blind back-translation and a judge, with `checktranslation` (code repo)
 between stages; each agent call covers a group of passages. It rewrites a scenario's
-`{locale}.restext`/`{locale}.overrides.restext` with `# origin:` comments and writes
+`{locale}.restext` with `# origin:` comments and writes
 `.source/_translate-report.{locale}.md`. Its prompts and code are language-neutral: everything
 specific to one language is in the shared terms and style guide beside it (`terms.{locale}.yaml`,
 `style.{locale}.md`; French (`fr`) exists today), and each scenario's terms are mined into
