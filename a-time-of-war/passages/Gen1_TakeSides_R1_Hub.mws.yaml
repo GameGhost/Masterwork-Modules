@@ -21,7 +21,7 @@ nodes:
   # The source drew the tracker space and start player inside the setup popup, so every hub visit
   # before the first Town Hall visit showed new ones. They're drawn once now, on the first visit.
   - type: 'conditional'
-    if: 'startPlayerName == ""'
+    if: 'startPlayer == ""'
     then:
     # ../.source/ATimeofWar_Eng_v8.cs:1537
     - type: 'switch'
@@ -35,7 +35,7 @@ nodes:
           expr: 'rand_between(4, 6, "Gen1_TakeSides_R1_Hub_SuspicionMarkerSpaceTwoPlayers")'
         # ../.source/ATimeofWar_Eng_v8.cs:1567
         - type: 'assign'
-          var: 'startPlayerName'
+          var: 'startPlayer'
           expr: '[playerNameA, playerNameB].shuffled("Gen1_TakeSides_R1_Hub_StartPlayerNameTwoPlayers")[0]'
       - match: 3
         nodes:
@@ -45,7 +45,7 @@ nodes:
           expr: 'rand_between(6, 8, "Gen1_TakeSides_R1_Hub_SuspicionMarkerSpaceThreePlayers")'
         # ../.source/ATimeofWar_Eng_v8.cs:1571
         - type: 'assign'
-          var: 'startPlayerName'
+          var: 'startPlayer'
           expr: '[playerNameA, playerNameB, playerNameC].shuffled("Gen1_TakeSides_R1_Hub_StartPlayerNameThreePlayers")[0]'
       - match: 4
         nodes:
@@ -55,7 +55,7 @@ nodes:
           expr: 'rand_between(7, 9, "Gen1_TakeSides_R1_Hub_SuspicionMarkerSpaceFourPlayers")'
         # ../.source/ATimeofWar_Eng_v8.cs:1575
         - type: 'assign'
-          var: 'startPlayerName'
+          var: 'startPlayer'
           expr: '[playerNameA, playerNameB, playerNameC, playerNameD].shuffled("Gen1_TakeSides_R1_Hub_StartPlayerNameFourPlayers")[0]'
   # ../.source/ATimeofWar_Eng_v8.cs:1499
   - type: 'popup'
@@ -74,7 +74,7 @@ nodes:
       value: 'restext://Gen1_TakeSides_R1_Hub_Directive_01'
     - type: 'let'
       var: '_rnd_startPlayerName'
-      expr: 'startPlayerName'
+      expr: 'startPlayer'
     # ../.source/ATimeofWar_Eng_v8.cs:1532
     - type: 'break'
       style: 'paragraph'
