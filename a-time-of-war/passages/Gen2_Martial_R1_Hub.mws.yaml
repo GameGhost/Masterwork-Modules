@@ -10,16 +10,6 @@ tags:
 - 'HUB'
 layout: 'hub_early'
 nodes:
-- type: 'let'
-  var: 'losingFactionText'
-  # ../en-US.restext:273 | Faction_UnifiedMonarchists | "Unified Monarchists"
-  # ../en-US.restext:261 | Faction_Separatists | "Separatists"
-  expr: 'losingFaction == "unifiedMonarchists" ? "restext://Faction_UnifiedMonarchists" : "restext://Faction_Separatists"'
-- type: 'let'
-  var: 'separatistIncentiveText'
-  # ../en-US.restext:1329 | Gen2_Martial_R1_Intro_03_AdvancedWeaponry_SeparatistBarracksIncentive1_1 | "you may gain 1 Servant fr..."
-  # ../en-US.restext:1330 | Gen2_Martial_R1_Intro_03_AdvancedWeaponry_SeparatistBarracksIncentive1_2 | "you may gain 1 Servant fr..."
-  expr: 'separatistBarracksIncentive1 == "loseCreepy" ? "restext://Gen2_Martial_R1_Intro_03_AdvancedWeaponry_SeparatistBarracksIncentive1_1" : "restext://Gen2_Martial_R1_Intro_03_AdvancedWeaponry_SeparatistBarracksIncentive1_2"'
 # ../.source/ATimeofWar_Eng_v8.cs:3631
 - type: 'assign'
   var: 'round'
@@ -49,6 +39,9 @@ nodes:
     - type: 'assign'
       var: 'suspicionMarkerSpace'
       expr: 'suspicionMarkerSpace - _rnd_suspicionMarkerShift'
+    - type: 'assign'
+      var: 'separatistBarracksIncentive1'
+      expr: '["loseCreepy", "gainVP"].shuffled("Gen2_Martial_R1_Hub_SeparatistBarracksIncentive")[0]'
   # ../.source/ATimeofWar_Eng_v8.cs:3638
   - type: 'popup'
     layout: 'setup'
@@ -63,17 +56,11 @@ nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:3644
     - type: 'text'
       # ../en-US.restext:452 | "Turn to page **4** of the..."
-      value: 'restext://Gen2_Martial_R1_Hub_Directive_01'
+      value: 'restext://Gen2_Martial_R1_Hub_Directive'
     # ../.source/ATimeofWar_Eng_v8.cs:3655
     - type: 'break'
-    # ../.source/ATimeofWar_Eng_v8.cs:3656
     - type: 'text'
-      # ../en-US.restext:90 | "Place the Suspicion Marke..."
-      value: 'restext://Directive_PlaceSuspicionMarker_Lead'
-    # ../.source/ATimeofWar_Eng_v8.cs:3671
-    - type: 'text'
-      # ../en-US.restext:105 | "**{suspicionMarkerSpace}*..."
-      value: 'restext://Directive_TrackerAndMobMarkerLeft'
+      value: 'restext://Directive_PlaceSuspicionAndMobMarkers'
     # ../.source/ATimeofWar_Eng_v8.cs:3676
     - type: 'conditional'
       if: 'playerCount == 3'
@@ -90,31 +77,14 @@ nodes:
   title: 'restext://Heading_TurnTheTide'
   style: 'hub-card'
   content:
-  # ../.source/ATimeofWar_Eng_v8.cs:3696
-  - type: 'text'
-    # ../en-US.restext:453 | "The {losingFactionText} a..."
-    value: 'restext://Gen2_Martial_R1_Hub_Directive_02'
-    lets:
-    - 'losingFactionText'
-  # ../.source/ATimeofWar_Eng_v8.cs:3711
   - type: 'conditional'
     if: 'losingFaction == "separatists"'
     then:
-    # ../.source/ATimeofWar_Eng_v8.cs:3715
     - type: 'text'
-      # ../en-US.restext:455 | "**gain a Knowledge of you..."
-      value: 'restext://Gen2_Martial_R1_Hub_Directive_GainKnowledge'
+      value: 'restext://Directive_TurnTheTide_Separatists'
     else:
-    # ../.source/ATimeofWar_Eng_v8.cs:3723
     - type: 'text'
-      # ../en-US.restext:454 | "**gain $2 from the supply** "
-      value: 'restext://Gen2_Martial_R1_Hub_Directive_GainMoney'
-  # ../.source/ATimeofWar_Eng_v8.cs:3727
-  - type: 'text'
-    # ../en-US.restext:456 | "as a gift from the {losin..."
-    value: 'restext://Gen2_Martial_R1_Hub_Directive_03'
-    lets:
-    - 'losingFactionText'
+      value: 'restext://Directive_TurnTheTide_UnifiedMonarchists'
 # ../.source/ATimeofWar_Eng_v8.cs:3731
 - type: 'break'
   style: 'paragraph'
@@ -141,53 +111,38 @@ nodes:
   # ../.source/ATimeofWar_Eng_v8.cs:3755
   - type: 'break'
     style: 'paragraph'
-# ../.source/ATimeofWar_Eng_v8.cs:3758
-- type: 'switch'
-  on: 'winningFaction'
-  cases:
-  - match: 'unifiedMonarchists'
-    nodes:
-    # ../.source/ATimeofWar_Eng_v8.cs:3762
-    - type: 'section'
-      # ../en-US.restext:143 | "**Military Demands - Barr..."
-      title: 'restext://Heading_MilitaryDemandsBarracks'
-      style: 'hub-card'
-      content:
-      # ../.source/ATimeofWar_Eng_v8.cs:3770
-      - type: 'text'
-        # ../en-US.restext:77 | "The Monarchy demands a co..."
-        value: 'restext://Directive_MonarchyDemandsServiceBarracksPenalty'
-      # ../.source/ATimeofWar_Eng_v8.cs:3774
-      - type: 'break'
-        style: 'paragraph'
-      # ../.source/ATimeofWar_Eng_v8.cs:3776
-      - type: 'text'
-        # ../en-US.restext:89 | "When placing a piece on t..."
-        value: 'restext://Directive_PlaceOnBarracksNoBonus'
-  - match: 'separatists'
-    nodes:
-    # ../.source/ATimeofWar_Eng_v8.cs:3788
-    - type: 'section'
-      # ../en-US.restext:144 | "**Military Incentive - Ba..."
-      title: 'restext://Heading_MilitaryIncentiveBarracks'
-      style: 'hub-card'
-      content:
-      # ../.source/ATimeofWar_Eng_v8.cs:3796
-      - type: 'text'
-        # ../en-US.restext:101 | "The Separatists urge citi..."
-        value: 'restext://Directive_SeparatistsUrgeRallyReward'
-      # ../.source/ATimeofWar_Eng_v8.cs:3799
-      - type: 'break'
-        style: 'paragraph'
-      # ../.source/ATimeofWar_Eng_v8.cs:3801
-      - type: 'text'
-        # ../en-US.restext:457 | "When placing a piece on t..."
-        value: 'restext://Gen2_Martial_R1_Hub_Directive_04'
-        lets:
-        - 'separatistIncentiveText'
-    # ../.source/ATimeofWar_Eng_v8.cs:3807
+- type: 'conditional'
+  if: 'winningFaction == "unifiedMonarchists"'
+  then:
+  - type: 'section'
+    title: 'restext://Heading_MilitaryDemandsBarracks'
+    style: 'hub-card'
+    content:
+    - type: 'text'
+      value: 'restext://Directive_MonarchyDemandsServiceBarracksPenalty'
     - type: 'break'
       style: 'paragraph'
+    - type: 'text'
+      value: 'restext://Directive_PlaceOnBarracksNoBonus'
+  else:
+  - type: 'section'
+    title: 'restext://Heading_MilitaryIncentiveBarracks'
+    style: 'hub-card'
+    content:
+    - type: 'text'
+      value: 'restext://Directive_SeparatistsUrgeRallyReward'
+    - type: 'break'
+      style: 'paragraph'
+    - type: 'conditional'
+      if: 'separatistBarracksIncentive1 == "loseCreepy"'
+      then:
+      - type: 'text'
+        value: 'restext://Gen2_Martial_R1_Hub_Directive_SeparatistIncentive_LoseCreepy'
+      else:
+      - type: 'text'
+        value: 'restext://Gen2_Martial_R1_Hub_Directive_SeparatistIncentive_GainVP'
+- type: 'break'
+  style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:3814
 - type: 'section'
   # ../en-US.restext:148 | "**Outpost**"

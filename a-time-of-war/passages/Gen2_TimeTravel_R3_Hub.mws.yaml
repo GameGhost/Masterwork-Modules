@@ -144,52 +144,20 @@ nodes:
 - type: 'section'
   style: 'hub-card'
   content:
-  # ../.source/ATimeofWar_Eng_v8.cs:3159
-  - type: 'conditional'
-    if: 'blameOutcome == "allSilent"'
-    then:
-    # ../.source/ATimeofWar_Eng_v8.cs:3163
-    - type: 'popup'
-      layout: 'end_of_round'
-      # ../en-US.restext:42 | "Click here to determine t..."
-      label: 'restext://Click_ToDetermineFateOfTown'
-      target: 'Gen2_TimeTravel_R3_GenerationEnd_01_SilenceReward' # ./Gen2_TimeTravel_R3_GenerationEnd_01_SilenceReward.mws.yaml
-      # ../en-US.restext:280 | "End of Round"
-      okay: 'restext://UIButton_EndOfRound'
-      onclose:
-      - type: 'assign'
-        var: '_ProgressRound'
-        expr: '6'
-      snapshot: true
-      content:
-      - type: 'text'
-        # ../en-US.restext:227 | "The Late Years of the Sec..."
-        value: 'restext://Round_GenerationII_LateEnded'
-      - type: 'break'
-        style: 'paragraph'
-      - type: 'text'
-        # ../en-US.restext:223 | "Perform any End of Round ..."
-        value: 'restext://Round_EndOfRoundActions_Rule'
-    else:
-    # ../.source/ATimeofWar_Eng_v8.cs:3169
-    - type: 'popup'
-      layout: 'end_of_round'
-      # ../en-US.restext:42 | "Click here to determine t..."
-      label: 'restext://Click_ToDetermineFateOfTown'
-      target: 'Gen2_TimeTravel_R3_GenerationEnd_02_ParadoxBonus' # ./Gen2_TimeTravel_R3_GenerationEnd_02_ParadoxBonus.mws.yaml
-      # ../en-US.restext:280 | "End of Round"
-      okay: 'restext://UIButton_EndOfRound'
-      onclose:
-      - type: 'assign'
-        var: '_ProgressRound'
-        expr: '6'
-      snapshot: true
-      content:
-      - type: 'text'
-        # ../en-US.restext:227 | "The Late Years of the Sec..."
-        value: 'restext://Round_GenerationII_LateEnded'
-      - type: 'break'
-        style: 'paragraph'
-      - type: 'text'
-        # ../en-US.restext:223 | "Perform any End of Round ..."
-        value: 'restext://Round_EndOfRoundActions_Rule'
+  - type: 'popup'
+    layout: 'end_of_round'
+    label: 'restext://Click_ToDetermineFateOfTown'
+    target: '${blameOutcome == "allSilent" ? "Gen2_TimeTravel_R3_GenerationEnd_01_SilenceReward" : "Gen2_TimeTravel_R3_GenerationEnd_02_ParadoxBonus"}' # ./Gen2_TimeTravel_R3_GenerationEnd_01_SilenceReward.mws.yaml, ./Gen2_TimeTravel_R3_GenerationEnd_02_ParadoxBonus.mws.yaml
+    okay: 'restext://UIButton_EndOfRound'
+    snapshot: true
+    onclose:
+    - type: 'assign'
+      var: '_ProgressRound'
+      expr: '6'
+    content:
+    - type: 'text'
+      value: 'restext://Round_GenerationII_LateEnded'
+    - type: 'break'
+      style: 'paragraph'
+    - type: 'text'
+      value: 'restext://Round_EndOfRoundActions_Rule'

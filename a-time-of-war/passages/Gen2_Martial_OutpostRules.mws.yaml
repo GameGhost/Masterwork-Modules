@@ -32,30 +32,7 @@ nodes:
 # ../.source/ATimeofWar_Eng_v8.cs:22521
 - type: 'break'
   style: 'paragraph'
-# ../.source/ATimeofWar_Eng_v8.cs:22523
-- type: 'switch'
-  on: 'round'
-  cases:
-  - match: 7
-    nodes:
-    # ../.source/ATimeofWar_Eng_v8.cs:22526
-    - type: 'link'
-      # ../en-US.restext:37 | "Click to return..."
-      label: 'restext://Click_Return'
-      target: 'Gen2_Martial_R1_Hub' # ./Gen2_Martial_R1_Hub.mws.yaml
-      snapshot: true
-  - match: 8
-    nodes:
-    # ../.source/ATimeofWar_Eng_v8.cs:22531
-    - type: 'link'
-      # ../en-US.restext:37 | "Click to return..."
-      label: 'restext://Click_Return'
-      target: 'Gen2_Martial_R2_Hub' # ./Gen2_Martial_R2_Hub.mws.yaml
-      snapshot: true
-  default:
-  # ../.source/ATimeofWar_Eng_v8.cs:22536
-  - type: 'link'
-    # ../en-US.restext:37 | "Click to return..."
-    label: 'restext://Click_Return'
-    target: 'Gen2_Martial_R3_Hub' # ./Gen2_Martial_R3_Hub.mws.yaml
-    snapshot: true
+- type: 'link'
+  label: 'restext://Click_Return'
+  target: '${round == 7 ? "Gen2_Martial_R1_Hub" : round == 8 ? "Gen2_Martial_R2_Hub" : "Gen2_Martial_R3_Hub"}' # ./Gen2_Martial_R1_Hub.mws.yaml, ./Gen2_Martial_R2_Hub.mws.yaml, ./Gen2_Martial_R3_Hub.mws.yaml
+  snapshot: true

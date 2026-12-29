@@ -2,45 +2,25 @@
 ---
 format: 'mws/0.6'
 passage_id: 'Gen2_TimeTravel_R3_GenerationEnd_03_BarracksPenalty'
-# ../en-US.restext:1345 | "Barracks Penalty"
 title: 'restext://Gen2_TimeTravel_R3_GenerationEnd_03_BarracksPenalty_Title'
 layout: 'narration'
 nodes:
-# ../.source/ATimeofWar_Eng_v8.cs:20003
+- type: 'let'
+  var: '_rnd_nextPassage'
+  expr: '["Gen2_TimeTravel_R3_GenerationEnd_04_ParadoxCount", "Gen2_TimeTravel_R3_GenerationEnd_04_TimeMachineCheck"].shuffled("Gen2_TimeTravel_R3_GenerationEnd_03_BarracksPenalty_Next")[0]'
+# barracksBuilt is the first timeline's vote. The second one went the other way, so the Barracks stand
+# in Generation II only when they were not built in Generation I.
 - type: 'conditional'
   if: '!barracksBuilt'
   then:
-  # ../.source/ATimeofWar_Eng_v8.cs:20010
   - type: 'text'
-    # ../en-US.restext:1346 | "Any player that does **no..."
     value: 'restext://Gen2_TimeTravel_R3_GenerationEnd_03_BarracksPenalty_Directive'
-  # ../.source/ATimeofWar_Eng_v8.cs:20021
   - type: 'break'
     style: 'paragraph'
-  # ../.source/ATimeofWar_Eng_v8.cs:20024
   - type: 'link'
-    # ../en-US.restext:26 | "Click to continue..."
     label: 'restext://Click_ToContinue'
-    target: '${Gen2_TimeTravel_R3_GenerationEnd_03_BarracksPenalty_next}'
+    target: '${_rnd_nextPassage}'
     snapshot: true
-    onclick:
-    # ../.source/ATimeofWar_Eng_v8.cs:20041
-    - type: 'conditional'
-      if: 'Gen2_TimeTravel_R3_GenerationEnd_03_BarracksPenalty_next == ""'
-      then:
-      # ../.source/ATimeofWar_Eng_v8.cs:20043
-      - type: 'assign'
-        var: 'Gen2_TimeTravel_R3_GenerationEnd_03_BarracksPenalty_next'
-        expr: '["Gen2_TimeTravel_R3_GenerationEnd_04_ParadoxCount", "Gen2_TimeTravel_R3_GenerationEnd_04_TimeMachineCheck"].shuffled("Gen2_TimeTravel_R3_GenerationEnd_03_BarracksPenalty_NextNoBarracks")[0]'
   else:
-  # ../.source/ATimeofWar_Eng_v8.cs:20028
-  - type: 'conditional'
-    if: 'Gen2_TimeTravel_R3_GenerationEnd_03_BarracksPenalty_next == ""'
-    then:
-    # ../.source/ATimeofWar_Eng_v8.cs:20030
-    - type: 'assign'
-      var: 'Gen2_TimeTravel_R3_GenerationEnd_03_BarracksPenalty_next'
-      expr: '["Gen2_TimeTravel_R3_GenerationEnd_04_ParadoxCount", "Gen2_TimeTravel_R3_GenerationEnd_04_TimeMachineCheck"].shuffled("Gen2_TimeTravel_R3_GenerationEnd_03_BarracksPenalty_NextBarracksBuilt")[0]'
-  # ../.source/ATimeofWar_Eng_v8.cs:20032
   - type: 'goto'
-    target: '${Gen2_TimeTravel_R3_GenerationEnd_03_BarracksPenalty_next}'
+    target: '${_rnd_nextPassage}'

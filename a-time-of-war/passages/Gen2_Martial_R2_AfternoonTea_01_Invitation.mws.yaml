@@ -6,19 +6,9 @@ passage_id: 'Gen2_Martial_R2_AfternoonTea_01_Invitation'
 title: 'restext://Gen2_Martial_R2_AfternoonTea_01_Invitation_Title'
 layout: 'narration'
 nodes:
-# ../.source/ATimeofWar_Eng_v8.cs:14924
-- type: 'conditional'
-  if: 'sabotagedBuilding1 == ""'
-  then:
-  # ../.source/ATimeofWar_Eng_v8.cs:14926
-  - type: 'assign'
-    var: 'afternoonTeaTarget'
-    expr: '"barracks"'
-  else:
-  # ../.source/ATimeofWar_Eng_v8.cs:14930
-  - type: 'assign'
-    var: 'afternoonTeaTarget'
-    expr: '"outpost"'
+- type: 'assign'
+  var: 'afternoonTeaTarget'
+  expr: 'sabotagedBuilding1 == "" ? "barracks" : "outpost"'
 - type: 'let'
   var: 'afternoonTeaTargetText'
   # ../en-US.restext:258 | Building_Outpost | "Outpost"
@@ -54,20 +44,7 @@ nodes:
 # ../.source/ATimeofWar_Eng_v8.cs:14953
 - type: 'break'
   style: 'paragraph'
-# ../.source/ATimeofWar_Eng_v8.cs:14955
-- type: 'conditional'
-  if: 'playerCount == 2'
-  then:
-  # ../.source/ATimeofWar_Eng_v8.cs:14957
-  - type: 'link'
-    # ../en-US.restext:26 | "Click to continue..."
-    label: 'restext://Click_ToContinue'
-    target: 'Gen2_Martial_R2_AfternoonTea_02_Bid' # ./Gen2_Martial_R2_AfternoonTea_02_Bid.mws.yaml
-    snapshot: true
-  else:
-  # ../.source/ATimeofWar_Eng_v8.cs:14961
-  - type: 'link'
-    # ../en-US.restext:26 | "Click to continue..."
-    label: 'restext://Click_ToContinue'
-    target: 'Gen2_Martial_R2_AfternoonTea_02_Vote' # ./Gen2_Martial_R2_AfternoonTea_02_Vote.mws.yaml
-    snapshot: true
+- type: 'link'
+  label: 'restext://Click_ToContinue'
+  target: '${playerCount == 2 ? "Gen2_Martial_R2_AfternoonTea_02_Bid" : "Gen2_Martial_R2_AfternoonTea_02_Vote"}' # ./Gen2_Martial_R2_AfternoonTea_02_Bid.mws.yaml, ./Gen2_Martial_R2_AfternoonTea_02_Vote.mws.yaml
+  snapshot: true

@@ -20,40 +20,12 @@ nodes:
 # ../.source/ATimeofWar_Eng_v8.cs:20270
 - type: 'break'
   style: 'paragraph'
-# ../.source/ATimeofWar_Eng_v8.cs:20274
 - type: 'text'
-  value: '{icon:s3_paradoxtoken}'
-# ../.source/ATimeofWar_Eng_v8.cs:20275
-- type: 'text'
-  # ../en-US.restext:1369 | " _tokens are meant to be ..."
-  value: 'restext://Gen2_TimeTravel_ParadoxRules_Directive_TokensInfinite_Fragment'
+  value: 'restext://Gen2_TimeTravel_ParadoxRules_Directive_03'
 # ../.source/ATimeofWar_Eng_v8.cs:20279
 - type: 'break'
   style: 'paragraph'
-# ../.source/ATimeofWar_Eng_v8.cs:20281
-- type: 'switch'
-  on: 'round'
-  cases:
-  - match: 4
-    nodes:
-    # ../.source/ATimeofWar_Eng_v8.cs:20284
-    - type: 'link'
-      # ../en-US.restext:26 | "Click to continue..."
-      label: 'restext://Click_ToContinue'
-      target: 'Gen2_TimeTravel_R1_Hub' # ./Gen2_TimeTravel_R1_Hub.mws.yaml
-      snapshot: true
-  - match: 5
-    nodes:
-    # ../.source/ATimeofWar_Eng_v8.cs:20288
-    - type: 'link'
-      # ../en-US.restext:26 | "Click to continue..."
-      label: 'restext://Click_ToContinue'
-      target: 'Gen2_TimeTravel_R2_Hub' # ./Gen2_TimeTravel_R2_Hub.mws.yaml
-      snapshot: true
-  default:
-  # ../.source/ATimeofWar_Eng_v8.cs:20294
-  - type: 'link'
-    # ../en-US.restext:26 | "Click to continue..."
-    label: 'restext://Click_ToContinue'
-    target: 'Gen2_TimeTravel_R3_Hub' # ./Gen2_TimeTravel_R3_Hub.mws.yaml
-    snapshot: true
+- type: 'link'
+  label: 'restext://Click_ToContinue'
+  target: '${round == 4 ? "Gen2_TimeTravel_R1_Hub" : round == 5 ? "Gen2_TimeTravel_R2_Hub" : "Gen2_TimeTravel_R3_Hub"}' # ./Gen2_TimeTravel_R1_Hub.mws.yaml, ./Gen2_TimeTravel_R2_Hub.mws.yaml, ./Gen2_TimeTravel_R3_Hub.mws.yaml
+  snapshot: true

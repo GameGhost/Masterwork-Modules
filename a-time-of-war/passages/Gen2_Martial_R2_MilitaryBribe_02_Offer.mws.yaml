@@ -23,28 +23,10 @@ nodes:
 - type: 'text'
   # ../en-US.restext:1887 | "Once all players are read..."
   value: 'restext://Gen2_Martial_R2_MilitaryBribe_02_Offer_Directive_02'
-# ../.source/ATimeofWar_Eng_v8.cs:27085
-- type: 'switch'
-  on: 'playerCount'
-  cases:
-  - match: 2
-    nodes:
-    # ../.source/ATimeofWar_Eng_v8.cs:27087
-    - type: 'assign'
-      var: 'militaryBribeCost'
-      expr: 'rand_between(0, 2, "Gen2_Martial_R2_MilitaryBribe_02_Offer_MilitaryBribeCostTwoPlayers") + 1'
-  - match: 3
-    nodes:
-    # ../.source/ATimeofWar_Eng_v8.cs:27091
-    - type: 'assign'
-      var: 'militaryBribeCost'
-      expr: 'rand_between(0, 4, "Gen2_Martial_R2_MilitaryBribe_02_Offer_MilitaryBribeCostThreePlayers") + 2'
-  - match: 4
-    nodes:
-    # ../.source/ATimeofWar_Eng_v8.cs:27095
-    - type: 'assign'
-      var: 'militaryBribeCost'
-      expr: 'rand_between(1, 4, "Gen2_Martial_R2_MilitaryBribe_02_Offer_MilitaryBribeCostFourPlayers") + 2'
+# $1 to $3 with two players, $2 to $6 with three and $3 to $6 with four.
+- type: 'assign'
+  var: 'militaryBribeCost'
+  expr: 'rand_between(playerCount - 1, playerCount == 2 ? 3 : 6, "Gen2_Martial_R2_MilitaryBribe_02_Offer_MilitaryBribeCost")'
 # ../.source/ATimeofWar_Eng_v8.cs:27079
 - type: 'break'
   style: 'paragraph'

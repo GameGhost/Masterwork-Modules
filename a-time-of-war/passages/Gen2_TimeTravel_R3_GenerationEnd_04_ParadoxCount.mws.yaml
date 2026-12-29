@@ -8,28 +8,10 @@ tags:
 - 'END'
 layout: 'narration'
 nodes:
-# ../.source/ATimeofWar_Eng_v8.cs:3214
-- type: 'switch'
-  on: 'playerCount'
-  cases:
-  - match: 2
-    nodes:
-    # ../.source/ATimeofWar_Eng_v8.cs:3216
-    - type: 'assign'
-      var: 'paradoxTokenThreshold'
-      expr: 'rand_between(1, 3, "Gen2_TimeTravel_R3_GenerationEnd_04_ParadoxCount_ParadoxTokenThresholdTwoPlayers")'
-  - match: 3
-    nodes:
-    # ../.source/ATimeofWar_Eng_v8.cs:3220
-    - type: 'assign'
-      var: 'paradoxTokenThreshold'
-      expr: 'rand_between(2, 4, "Gen2_TimeTravel_R3_GenerationEnd_04_ParadoxCount_ParadoxTokenThresholdThreePlayers")'
-  - match: 4
-    nodes:
-    # ../.source/ATimeofWar_Eng_v8.cs:3224
-    - type: 'assign'
-      var: 'paradoxTokenThreshold'
-      expr: 'rand_between(3, 5, "Gen2_TimeTravel_R3_GenerationEnd_04_ParadoxCount_ParadoxTokenThresholdFourPlayers")'
+# One to three tokens with two players, and one more for each further player.
+- type: 'let'
+  var: '_rnd_paradoxTokenThreshold'
+  expr: 'rand_between(playerCount - 1, playerCount + 1, "Gen2_TimeTravel_R3_GenerationEnd_04_ParadoxCount_ParadoxTokenThreshold")'
 # ../.source/ATimeofWar_Eng_v8.cs:3231
 - type: 'popup'
   layout: 'end_of_generation'
@@ -60,10 +42,12 @@ nodes:
 - type: 'text'
   # ../en-US.restext:416 | "If the number is **{parad..."
   value: 'restext://Gen2_TimeTravel_R3_GenerationEnd_04_ParadoxCount_Directive_02'
+  lets:
+  - '_rnd_paradoxTokenThreshold'
 # ../.source/ATimeofWar_Eng_v8.cs:3254
 - type: 'link'
   # ../en-US.restext:417 | "Click here to continue"
-  label: 'restext://Gen2_TimeTravel_R3_GenerationEnd_04_ParadoxCount_Click'
+  label: 'restext://Click_ToContinue'
   target: 'Gen3_Warning_R1_Intro_01_ModernFuture' # ./Gen3_Warning_R1_Intro_01_ModernFuture.mws.yaml
   snapshot: true
 # ../.source/ATimeofWar_Eng_v8.cs:3255
@@ -76,6 +60,6 @@ nodes:
 # ../.source/ATimeofWar_Eng_v8.cs:3261
 - type: 'link'
   # ../en-US.restext:25 | "Click here to continue..."
-  label: 'restext://Click_HereToContinue'
+  label: 'restext://Click_ToContinue'
   target: 'Gen2_TimeTravel_R3_GenerationEnd_05_TimeParadoxCards' # ./Gen2_TimeTravel_R3_GenerationEnd_05_TimeParadoxCards.mws.yaml
   snapshot: true

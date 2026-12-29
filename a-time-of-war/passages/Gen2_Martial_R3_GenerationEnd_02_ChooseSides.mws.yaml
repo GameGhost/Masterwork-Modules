@@ -28,39 +28,14 @@ nodes:
 # ../.source/ATimeofWar_Eng_v8.cs:5360
 - type: 'text'
   # ../en-US.restext:544 | "In turn order, each playe..."
-  value: 'restext://Gen2_Martial_R3_GenerationEnd_02_ChooseSides_Directive_01'
+  value: 'restext://Gen2_Martial_R3_GenerationEnd_02_ChooseSides_Directive'
   lets:
   - '_rnd_advancedWeaponryRequirement'
 # ../.source/ATimeofWar_Eng_v8.cs:5367
 - type: 'break'
   style: 'paragraph'
-# ../.source/ATimeofWar_Eng_v8.cs:5369
-- type: 'text'
-  # ../en-US.restext:545 | "Once all players have chosen, "
-  value: 'restext://Gen2_Martial_R3_GenerationEnd_02_ChooseSides_Directive_02'
-# ../.source/ATimeofWar_Eng_v8.cs:5370
-- type: 'conditional'
-  if: 'messengerOfferAccepted'
-  then:
-  # ../.source/ATimeofWar_Eng_v8.cs:5372
-  - type: 'link'
-    # ../en-US.restext:25 | "Click here to continue..."
-    label: 'restext://Click_HereToContinue'
-    target: 'Gen2_Martial_R3_GenerationEnd_03_BuildingsDestroyed' # ./Gen2_Martial_R3_GenerationEnd_03_BuildingsDestroyed.mws.yaml
-    snapshot: true
-  else:
-  # ../.source/ATimeofWar_Eng_v8.cs:5377
-  - type: 'link'
-    # ../en-US.restext:25 | "Click here to continue..."
-    label: 'restext://Click_HereToContinue'
-    target: '${Gen2_Martial_R3_GenerationEnd_02_ChooseSides_next}'
-    snapshot: true
-    onclick:
-    # ../.source/ATimeofWar_Eng_v8.cs:5385
-    - type: 'conditional'
-      if: 'Gen2_Martial_R3_GenerationEnd_02_ChooseSides_next == ""'
-      then:
-      # ../.source/ATimeofWar_Eng_v8.cs:5387
-      - type: 'assign'
-        var: 'Gen2_Martial_R3_GenerationEnd_02_ChooseSides_next'
-        expr: '["Gen2_Martial_R3_GenerationEnd_03_BuildingsDestroyed", "Gen2_Martial_R3_GenerationEnd_03_FlagCount", "Gen2_Martial_R3_GenerationEnd_03_WeaponryCount"].shuffled("Gen2_Martial_R3_GenerationEnd_02_ChooseSides_Next")[0]'
+- type: 'link'
+  label: 'restext://Gen2_Martial_R3_GenerationEnd_02_ChooseSides_Click'
+  # The letter told its reader that the destroyed buildings decide the war.
+  target: '${messengerOfferAccepted ? "Gen2_Martial_R3_GenerationEnd_03_BuildingsDestroyed" : ["Gen2_Martial_R3_GenerationEnd_03_BuildingsDestroyed", "Gen2_Martial_R3_GenerationEnd_03_FlagCount", "Gen2_Martial_R3_GenerationEnd_03_WeaponryCount"].shuffled("Gen2_Martial_R3_GenerationEnd_02_ChooseSides_Next")[0]}'
+  snapshot: true

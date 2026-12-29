@@ -47,50 +47,16 @@ nodes:
   # ../.source/ATimeofWar_Eng_v8.cs:3566
   - type: 'break'
     style: 'paragraph'
-  # ../.source/ATimeofWar_Eng_v8.cs:3568
-  - type: 'conditional'
-    if: 'winningFaction == "separatists"'
-    then:
-    # ../.source/ATimeofWar_Eng_v8.cs:3579
-    - type: 'link'
-      # ../en-US.restext:20 | "Separatists."
-      label: 'restext://Choice_SeparatistsPeriod'
-      target: 'Gen2_Martial_R1_Messenger_02_Letter' # ./Gen2_Martial_R1_Messenger_02_Letter.mws.yaml
-      snapshot: true
-    # ../.source/ATimeofWar_Eng_v8.cs:3580
-    - type: 'break'
-      style: 'paragraph'
-    # ../.source/ATimeofWar_Eng_v8.cs:3582
-    - type: 'link'
-      # ../en-US.restext:22 | "Unified Monarchists."
-      label: 'restext://Choice_UnifiedMonarchistsPeriod'
-      target: 'Gen2_Martial_R1_Messenger_02_Dismissed' # ./Gen2_Martial_R1_Messenger_02_Dismissed.mws.yaml
-      snapshot: true
-    else:
-    # ../.source/ATimeofWar_Eng_v8.cs:3596
-    - type: 'link'
-      # ../en-US.restext:22 | "Unified Monarchists."
-      label: 'restext://Choice_UnifiedMonarchistsPeriod'
-      target: 'Gen2_Martial_R1_Messenger_02_Letter' # ./Gen2_Martial_R1_Messenger_02_Letter.mws.yaml
-      snapshot: true
-    # ../.source/ATimeofWar_Eng_v8.cs:3597
-    - type: 'break'
-      style: 'paragraph'
-    # ../.source/ATimeofWar_Eng_v8.cs:3599
-    - type: 'link'
-      # ../en-US.restext:20 | "Separatists."
-      label: 'restext://Choice_SeparatistsPeriod'
-      target: 'Gen2_Martial_R1_Messenger_02_Dismissed' # ./Gen2_Martial_R1_Messenger_02_Dismissed.mws.yaml
-      snapshot: true
+  - type: 'link'
+    label: 'restext://Choice_SeparatistsPeriod'
+    target: '${winningFaction == "separatists" ? "Gen2_Martial_R1_Messenger_02_Letter" : "Gen2_Martial_R1_Messenger_02_Dismissed"}' # ./Gen2_Martial_R1_Messenger_02_Letter.mws.yaml, ./Gen2_Martial_R1_Messenger_02_Dismissed.mws.yaml
+    snapshot: true
+  - type: 'break'
+    style: 'paragraph'
+  - type: 'link'
+    label: 'restext://Choice_UnifiedMonarchistsPeriod'
+    target: '${winningFaction == "unifiedMonarchists" ? "Gen2_Martial_R1_Messenger_02_Letter" : "Gen2_Martial_R1_Messenger_02_Dismissed"}' # ./Gen2_Martial_R1_Messenger_02_Letter.mws.yaml, ./Gen2_Martial_R1_Messenger_02_Dismissed.mws.yaml
+    snapshot: true
   else:
-  # ../.source/ATimeofWar_Eng_v8.cs:3606
-  - type: 'conditional'
-    if: 'winningFaction == "unifiedMonarchists"'
-    then:
-    # ../.source/ATimeofWar_Eng_v8.cs:3607
-    - type: 'goto'
-      target: 'Gen2_Martial_R1_BarracksService' # ./Gen2_Martial_R1_BarracksService.mws.yaml
-    else:
-    # ../.source/ATimeofWar_Eng_v8.cs:3609
-    - type: 'goto'
-      target: 'Gen2_Martial_SabotageAftermath_01_Damage' # ./Gen2_Martial_SabotageAftermath_01_Damage.mws.yaml
+  - type: 'goto'
+    target: 'Gen2_Martial_R1_BarracksService' # ./Gen2_Martial_R1_BarracksService.mws.yaml

@@ -61,35 +61,15 @@ nodes:
   # ../.source/ATimeofWar_Eng_v8.cs:21811
   - type: 'break'
     style: 'paragraph'
-  # ../.source/ATimeofWar_Eng_v8.cs:21814
   - type: 'link'
-    # ../en-US.restext:1483 | "I chose to sabotage the '..."
     label: 'restext://Gen2_Martial_R2_Sabotage_01_SecondOffer_Choice_SabotageOutpost'
+    target: 'Gen2_Martial_R2_Sabotage_02_SecondBuildingChosen' # ./Gen2_Martial_R2_Sabotage_02_SecondBuildingChosen.mws.yaml
     snapshot: true
     onclick:
-    # ../.source/ATimeofWar_Eng_v8.cs:21775
+    # The Village Chronicle has a page for each pair of destroyed buildings.
     - type: 'assign'
-      var: 'sabotagedBuilding2'
-      expr: '"outpost"'
-    # ../.source/ATimeofWar_Eng_v8.cs:21776
-    - type: 'conditional'
-      if: 'sabotagedBuilding1 == "barracks"'
-      then:
-      # ../.source/ATimeofWar_Eng_v8.cs:21778
-      - type: 'assign'
-        var: 'sabotagePage'
-        expr: '8'
-      # ../.source/ATimeofWar_Eng_v8.cs:21779
-      - type: 'goto'
-        target: 'Gen2_Martial_R2_Sabotage_02_SecondBuildingChosen' # ./Gen2_Martial_R2_Sabotage_02_SecondBuildingChosen.mws.yaml
-      else:
-      # ../.source/ATimeofWar_Eng_v8.cs:21783
-      - type: 'assign'
-        var: 'sabotagePage'
-        expr: '7'
-      # ../.source/ATimeofWar_Eng_v8.cs:21784
-      - type: 'goto'
-        target: 'Gen2_Martial_R2_Sabotage_02_SecondBuildingChosen' # ./Gen2_Martial_R2_Sabotage_02_SecondBuildingChosen.mws.yaml
+      var: 'sabotagePage'
+      expr: 'sabotagedBuilding1 == "barracks" ? 8 : 7'
   # ../.source/ATimeofWar_Eng_v8.cs:21815
   - type: 'break'
     style: 'paragraph'

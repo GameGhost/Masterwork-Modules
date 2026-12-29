@@ -46,45 +46,7 @@ nodes:
   - type: 'text'
     # ../en-US.restext:1328 | "Each player then draws an..."
     value: 'restext://Gen2_Martial_R1_Intro_03_AdvancedWeaponry_Directive_02'
-# ../.source/ATimeofWar_Eng_v8.cs:19806
-- type: 'assign'
-  var: 'separatistBarracksIncentive1'
-  expr: '["loseCreepy", "gainVP"].shuffled("Gen2_Martial_R1_Intro_03_AdvancedWeaponry_SeparatistBarracksIncentive1")[0]'
-# ../.source/ATimeofWar_Eng_v8.cs:19807
-- type: 'assign'
-  var: 'separatistBarracksIncentive2'
-  expr: '["gainKnowledge", "buyCaretaker"].shuffled("Gen2_Martial_R1_Intro_03_AdvancedWeaponry_SeparatistBarracksIncentive2")[0]'
-# ../.source/ATimeofWar_Eng_v8.cs:19808
-- type: 'assign'
-  var: 'separatistBarracksIncentive3'
-  expr: '["gainCaretaker", "gainKnowledgeAndVP"].shuffled("Gen2_Martial_R1_Intro_03_AdvancedWeaponry_SeparatistBarracksIncentive3")[0]'
-# ../.source/ATimeofWar_Eng_v8.cs:19809
-- type: 'assign'
-  var: 'monarchistBarracksIncentive3'
-  expr: '["none", "gainMoney"].shuffled("Gen2_Martial_R1_Intro_03_AdvancedWeaponry_MonarchistBarracksIncentive3")[0]'
 # ../.source/ATimeofWar_Eng_v8.cs:19810
 - type: 'assign'
   var: 'resistanceVictoryThreshold'
   expr: 'rand_between(1, 2, "Gen2_Martial_R1_Intro_03_AdvancedWeaponry_ResistanceVictoryThreshold")'
-# ../.source/ATimeofWar_Eng_v8.cs:19811
-- type: 'switch'
-  on: 'playerCount'
-  cases:
-  - match: 2
-    nodes:
-    # ../.source/ATimeofWar_Eng_v8.cs:19813
-    - type: 'assign'
-      var: 'advancedWeaponryThreshold'
-      expr: 'rand_between(2, 4, "Gen2_Martial_R1_Intro_03_AdvancedWeaponry_AdvancedWeaponryThresholdTwoPlayers")'
-  - match: 3
-    nodes:
-    # ../.source/ATimeofWar_Eng_v8.cs:19817
-    - type: 'assign'
-      var: 'advancedWeaponryThreshold'
-      expr: 'rand_between(3, 5, "Gen2_Martial_R1_Intro_03_AdvancedWeaponry_AdvancedWeaponryThresholdThreePlayers")'
-  - match: 4
-    nodes:
-    # ../.source/ATimeofWar_Eng_v8.cs:19821
-    - type: 'assign'
-      var: 'advancedWeaponryThreshold'
-      expr: 'rand_between(4, 6, "Gen2_Martial_R1_Intro_03_AdvancedWeaponry_AdvancedWeaponryThresholdFourPlayers")'

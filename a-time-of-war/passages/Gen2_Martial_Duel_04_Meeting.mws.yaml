@@ -47,16 +47,3 @@ nodes:
   label: 'restext://Gen2_Martial_Duel_04_Meeting_Click'
   target: 'Gen2_Martial_Duel_05_MomentOfTruth' # ./Gen2_Martial_Duel_05_MomentOfTruth.mws.yaml
   snapshot: true
-# ../.source/ATimeofWar_Eng_v8.cs:19454
-- type: 'conditional'
-  if: 'duel.type == "science"'
-  then:
-  # ../.source/ATimeofWar_Eng_v8.cs:19456
-  - type: 'assign'
-    var: 'duel.science'
-    expr: '["engineering", "chemistry", "biology", "occult"].shuffled("Gen2_Martial_Duel_04_Meeting_DuelScience")[0]'
-  else:
-  # ../.source/ATimeofWar_Eng_v8.cs:19460
-  - type: 'assign'
-    var: 'duel.loser'
-    expr: 'rand_between(1, 5, "Gen2_Martial_Duel_04_Meeting_DuelShot") < 3 ? saboteur : sabotagedPlayer'

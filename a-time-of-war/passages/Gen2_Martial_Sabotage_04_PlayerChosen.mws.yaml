@@ -13,20 +13,7 @@ nodes:
 # ../.source/ATimeofWar_Eng_v8.cs:22033
 - type: 'break'
   style: 'paragraph'
-# ../.source/ATimeofWar_Eng_v8.cs:22035
-- type: 'conditional'
-  if: 'round == 7'
-  then:
-  # ../.source/ATimeofWar_Eng_v8.cs:22037
-  - type: 'link'
-    # ../en-US.restext:26 | "Click to continue..."
-    label: 'restext://Click_ToContinue'
-    target: 'Gen2_Martial_R1_Messenger_01_Arrival' # ./Gen2_Martial_R1_Messenger_01_Arrival.mws.yaml
-    snapshot: true
-  else:
-  # ../.source/ATimeofWar_Eng_v8.cs:22041
-  - type: 'link'
-    # ../en-US.restext:26 | "Click to continue..."
-    label: 'restext://Click_ToContinue'
-    target: 'Gen2_Martial_R2_Quartering_01_Request' # ./Gen2_Martial_R2_Quartering_01_Request.mws.yaml
-    snapshot: true
+- type: 'link'
+  label: 'restext://Click_ToContinue'
+  target: '${round == 7 ? "Gen2_Martial_R1_Messenger_01_Arrival" : "Gen2_Martial_R2_Quartering_01_Request"}' # ./Gen2_Martial_R1_Messenger_01_Arrival.mws.yaml, ./Gen2_Martial_R2_Quartering_01_Request.mws.yaml
+  snapshot: true

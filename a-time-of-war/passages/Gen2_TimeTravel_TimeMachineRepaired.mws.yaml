@@ -24,20 +24,7 @@ nodes:
 # ../.source/ATimeofWar_Eng_v8.cs:20330
 - type: 'break'
   style: 'paragraph'
-# ../.source/ATimeofWar_Eng_v8.cs:20332
-- type: 'conditional'
-  if: 'round == 5'
-  then:
-  # ../.source/ATimeofWar_Eng_v8.cs:20334
-  - type: 'link'
-    # ../en-US.restext:26 | "Click to continue..."
-    label: 'restext://Click_ToContinue'
-    target: 'Gen2_TimeTravel_R2_Hub' # ./Gen2_TimeTravel_R2_Hub.mws.yaml
-    snapshot: true
-  else:
-  # ../.source/ATimeofWar_Eng_v8.cs:20339
-  - type: 'link'
-    # ../en-US.restext:26 | "Click to continue..."
-    label: 'restext://Click_ToContinue'
-    target: 'Gen2_TimeTravel_R3_Hub' # ./Gen2_TimeTravel_R3_Hub.mws.yaml
-    snapshot: true
+- type: 'link'
+  label: 'restext://Click_ToContinue'
+  target: '${round == 5 ? "Gen2_TimeTravel_R2_Hub" : "Gen2_TimeTravel_R3_Hub"}' # ./Gen2_TimeTravel_R2_Hub.mws.yaml, ./Gen2_TimeTravel_R3_Hub.mws.yaml
+  snapshot: true

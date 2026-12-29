@@ -24,10 +24,6 @@ nodes:
   - type: 'assign'
     var: 'sabotagePage'
     expr: 'sabotagedBuilding1 == "laborersUnion" ? 7 : 8'
-  # Not in the source: record the destroyed Outpost, as Gen2_Martial_R2_Sabotage_01_SecondOffer does.
-  - type: 'assign'
-    var: 'sabotagedBuilding2'
-    expr: '"outpost"'
   else:
   # ../.source/ATimeofWar_Eng_v8.cs:18666
   - type: 'assign'
@@ -52,21 +48,16 @@ nodes:
   value: 'restext://Gen2_Martial_R2_AfternoonTea_04_Destroy_Narrative_01'
   lets:
   - 'afternoonTeaTargetText'
-# ../.source/ATimeofWar_Eng_v8.cs:18677
-- type: 'break'
-  style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:18679
 - type: 'conditional'
   if: 'afternoonTeaTarget == "barracks"'
   then:
+  - type: 'break'
+    style: 'paragraph'
   # ../.source/ATimeofWar_Eng_v8.cs:18681
   - type: 'text'
     # ../en-US.restext:1224 | "With minimal casualties, ..."
     value: 'restext://Gen2_Martial_R2_AfternoonTea_04_Destroy_Narrative_02'
-  # ../.source/ATimeofWar_Eng_v8.cs:18683
-  - type: 'break'
-    style: 'paragraph'
-# ../.source/ATimeofWar_Eng_v8.cs:18686
 - type: 'break'
   style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:18690
@@ -84,21 +75,14 @@ nodes:
     asset: 'image://setup/AngryMob_Icon'
     style: 'setup-image'
   content:
-  # ../.source/ATimeofWar_Eng_v8.cs:18707
   - type: 'conditional'
-    conditions:
-    - if: 'playerCount < 4'
-      then:
-      # ../.source/ATimeofWar_Eng_v8.cs:18707
-      - type: 'text'
-        # ../en-US.restext:1225 | "Move the {icon:angrymob_i..."
-        value: 'restext://Gen2_Martial_R2_AfternoonTea_04_Destroy_Directive_AngryMob_TwoOrThreePlayers'
-    - if: 'playerCount > 3'
-      then:
-      # ../.source/ATimeofWar_Eng_v8.cs:18707
-      - type: 'text'
-        # ../en-US.restext:1226 | "Move the {icon:angrymob_i..."
-        value: 'restext://Gen2_Martial_R2_AfternoonTea_04_Destroy_Directive_AngryMob_FourOrMorePlayers'
+    if: 'playerCount < 4'
+    then:
+    - type: 'text'
+      value: 'restext://Gen2_Martial_R2_AfternoonTea_04_Destroy_Directive_AngryMob_TwoOrThreePlayers'
+    else:
+    - type: 'text'
+      value: 'restext://Gen2_Martial_R2_AfternoonTea_04_Destroy_Directive_AngryMob_FourOrMorePlayers'
   # ../.source/ATimeofWar_Eng_v8.cs:18724
   - type: 'break'
     style: 'paragraph'
@@ -106,13 +90,12 @@ nodes:
   - type: 'text'
     # ../en-US.restext:1227 | "All players must discard ..."
     value: 'restext://Gen2_Martial_R2_AfternoonTea_04_Destroy_Directive_01'
-  # ../.source/ATimeofWar_Eng_v8.cs:18727
-  - type: 'break'
-    style: 'paragraph'
   # ../.source/ATimeofWar_Eng_v8.cs:18729
   - type: 'conditional'
     if: 'playerCount > 2'
     then:
+    - type: 'break'
+      style: 'paragraph'
     # ../.source/ATimeofWar_Eng_v8.cs:18731
     - type: 'text'
       # ../en-US.restext:1228 | "All players who voted **N..."

@@ -47,13 +47,13 @@ tests:
   steps:
   - expect:
       vars: { suspicionMarkerSpace: 4, martialLawStarted: true }
-      shows: [Gen2_Martial_R1_Hub_Directive_01, Directive_TrackerAndMobMarkerLeft]
+      shows: [Gen2_Martial_R1_Hub_Directive, Directive_PlaceSuspicionAndMobMarkers]
   - follow: Click_HereForOutpostExplanation
   - follow: Click_Return
   - expect:
       passage: Gen2_Martial_R1_Hub
       vars: { suspicionMarkerSpace: 4, martialLawStarted: true }
-      hides: [Gen2_Martial_R1_Hub_Directive_01, Directive_TrackerAndMobMarkerLeft]
+      hides: [Gen2_Martial_R1_Hub_Directive, Directive_PlaceSuspicionAndMobMarkers]
 
 - name: 'Martial Law, round 1: a draw of 0 leaves the Suspicion Marker, and it stays there'
   start: Gen2_Martial_R1_Hub
@@ -71,13 +71,13 @@ tests:
   steps:
   - expect:
       vars: { suspicionMarkerSpace: 5 }
-      shows: [Gen2_Martial_R1_Hub_Directive_01, Directive_TrackerAndMobMarkerLeft]
+      shows: [Gen2_Martial_R1_Hub_Directive, Directive_PlaceSuspicionAndMobMarkers]
   - follow: Click_HereForOutpostExplanation
   - follow: Click_Return
   - expect:
       passage: Gen2_Martial_R1_Hub
       vars: { suspicionMarkerSpace: 5 }
-      hides: [Gen2_Martial_R1_Hub_Directive_01, Directive_TrackerAndMobMarkerLeft]
+      hides: [Gen2_Martial_R1_Hub_Directive, Directive_PlaceSuspicionAndMobMarkers]
 
 - name: 'Martial Law, round 1: under the Monarchists the Suspicion Marker moves one space, once'
   start: Gen2_Martial_R1_Hub
@@ -93,14 +93,14 @@ tests:
   steps:
   - expect:
       vars: { suspicionMarkerSpace: 6 }
-      shows: [Gen2_Martial_R1_Hub_Directive_01, Directive_TrackerAndMobMarkerLeft]
+      shows: [Gen2_Martial_R1_Hub_Directive, Directive_PlaceSuspicionAndMobMarkers]
   - follow: Click_ClicksHereSpecialBonus_Typo
   - follow: { target: 'Gen2_Martial_WeaponsBonus_02_Reward', with: { player: 'B' } }
   - accept: Click_ToContinue
   - expect:
       passage: Gen2_Martial_R1_Hub
       vars: { suspicionMarkerSpace: 6 }
-      hides: [Gen2_Martial_R1_Hub_Directive_01, Directive_TrackerAndMobMarkerLeft]
+      hides: [Gen2_Martial_R1_Hub_Directive, Directive_PlaceSuspicionAndMobMarkers]
 
 - name: 'Martial Law, round 2: the last round''s target is cleared, and the destroyed building''s page shows once'
   start: Gen2_Martial_R2_Hub
@@ -203,13 +203,13 @@ tests:
   steps:
   - expect:
       vars: { suspicionMarkerSpace: 6 }
-      shows: [Gen3_Peace_R1_Hub_Directive_01, Directive_TrackerAndMobMarkerLeft]
+      shows: [Gen3_Peace_R1_Hub_Directive_01, Directive_PlaceSuspicionAndMobMarkers]
   - follow: Click_ExplanationOfWar
   - follow: Click_Return
   - expect:
       passage: Gen3_Peace_R1_Hub
       vars: { suspicionMarkerSpace: 6 }
-      hides: [Gen3_Peace_R1_Hub_Directive_01, Directive_TrackerAndMobMarkerLeft]
+      hides: [Gen3_Peace_R1_Hub_Directive_01, Directive_PlaceSuspicionAndMobMarkers]
 
 - name: 'Peace, round 1: the Suspicion Marker moves once with 4 players'
   start: Gen3_Peace_R1_Hub
@@ -221,13 +221,13 @@ tests:
   steps:
   - expect:
       vars: { suspicionMarkerSpace: 7 }
-      shows: [Gen3_Peace_R1_Hub_Directive_01, Directive_TrackerAndMobMarkerLeft]
+      shows: [Gen3_Peace_R1_Hub_Directive_01, Directive_PlaceSuspicionAndMobMarkers]
   - follow: Click_ExplanationOfWar
   - follow: Click_Return
   - expect:
       passage: Gen3_Peace_R1_Hub
       vars: { suspicionMarkerSpace: 7 }
-      hides: [Gen3_Peace_R1_Hub_Directive_01, Directive_TrackerAndMobMarkerLeft]
+      hides: [Gen3_Peace_R1_Hub_Directive_01, Directive_PlaceSuspicionAndMobMarkers]
 
 - name: 'Peace, round 2: the number of weapon tokens is drawn once'
   start: Gen3_Peace_R2_Hub

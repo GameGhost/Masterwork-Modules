@@ -15,11 +15,6 @@ nodes:
   # ../en-US.restext:273 | Faction_UnifiedMonarchists | "Unified Monarchists"
   # ../en-US.restext:261 | Faction_Separatists | "Separatists"
   expr: 'losingFaction == "unifiedMonarchists" ? "restext://Faction_UnifiedMonarchists" : "restext://Faction_Separatists"'
-- type: 'let'
-  var: 'separatistIncentiveText'
-  # ../en-US.restext:1331 | Gen2_Martial_R1_Intro_03_AdvancedWeaponry_SeparatistBarracksIncentive2_1 | "you may gain 1 Servant fr..."
-  # ../en-US.restext:1332 | Gen2_Martial_R1_Intro_03_AdvancedWeaponry_SeparatistBarracksIncentive2_2 | "you may pay $1 to gain 1 ..."
-  expr: 'separatistBarracksIncentive2 == "gainKnowledge" ? "restext://Gen2_Martial_R1_Intro_03_AdvancedWeaponry_SeparatistBarracksIncentive2_1" : "restext://Gen2_Martial_R1_Intro_03_AdvancedWeaponry_SeparatistBarracksIncentive2_2"'
 # ../.source/ATimeofWar_Eng_v8.cs:3861
 - type: 'assign'
   var: 'round'
@@ -35,6 +30,12 @@ nodes:
   - type: 'assign'
     var: 'sabotagedPlayer'
     expr: '""'
+  - type: 'conditional'
+    if: 'winningFaction == "separatists"'
+    then:
+    - type: 'assign'
+      var: 'separatistBarracksIncentive2'
+      expr: '["gainKnowledge", "buyCaretaker"].shuffled("Gen2_Martial_R2_Hub_SeparatistBarracksIncentive")[0]'
   # ../.source/ATimeofWar_Eng_v8.cs:3866
   - type: 'conditional'
     if: 'destroyedBuildingCount == 1'
@@ -62,31 +63,14 @@ nodes:
   title: 'restext://Heading_TurnTheTide'
   style: 'hub-card'
   content:
-  # ../.source/ATimeofWar_Eng_v8.cs:3899
-  - type: 'text'
-    # ../en-US.restext:111 | "The {losingFactionText} a..."
-    value: 'restext://Directive_LosingFactionDesperateAdvancedWeaponry_Fragment'
-    lets:
-    - 'losingFactionText'
-  # ../.source/ATimeofWar_Eng_v8.cs:3908
   - type: 'conditional'
     if: 'losingFaction == "separatists"'
     then:
-    # ../.source/ATimeofWar_Eng_v8.cs:3912
     - type: 'text'
-      # ../en-US.restext:220 | "**gain a Knowledge of you..."
-      value: 'restext://Reward_GainKnowledgeChoiceFromSupply'
+      value: 'restext://Directive_TurnTheTide_Separatists'
     else:
-    # ../.source/ATimeofWar_Eng_v8.cs:3919
     - type: 'text'
-      # ../en-US.restext:219 | "**gain $2 from the supply**"
-      value: 'restext://Reward_Gain2FromSupply'
-  # ../.source/ATimeofWar_Eng_v8.cs:3922
-  - type: 'text'
-    # ../en-US.restext:55 | " as a gift from the {losi..."
-    value: 'restext://Directive_AsGiftFromLosingFaction_Fragment'
-    lets:
-    - 'losingFactionText'
+      value: 'restext://Directive_TurnTheTide_UnifiedMonarchists'
 # ../.source/ATimeofWar_Eng_v8.cs:3927
 - type: 'break'
   style: 'paragraph'
@@ -113,61 +97,41 @@ nodes:
   # ../.source/ATimeofWar_Eng_v8.cs:3951
   - type: 'break'
     style: 'paragraph'
-# ../.source/ATimeofWar_Eng_v8.cs:3954
-- type: 'switch'
-  on: 'winningFaction'
-  cases:
-  - match: 'unifiedMonarchists'
-    nodes:
-    # ../.source/ATimeofWar_Eng_v8.cs:3956
-    - type: 'conditional'
-      if: 'sabotagedBuilding1 != "barracks"'
-      then:
-      # ../.source/ATimeofWar_Eng_v8.cs:3960
-      - type: 'section'
-        # ../en-US.restext:143 | "**Military Demands - Barr..."
-        title: 'restext://Heading_MilitaryDemandsBarracks'
-        style: 'hub-card'
-        content:
-        # ../.source/ATimeofWar_Eng_v8.cs:3968
+- type: 'conditional'
+  if: 'sabotagedBuilding1 != "barracks"'
+  then:
+  - type: 'conditional'
+    if: 'winningFaction == "unifiedMonarchists"'
+    then:
+    - type: 'section'
+      title: 'restext://Heading_MilitaryDemandsBarracks'
+      style: 'hub-card'
+      content:
+      - type: 'text'
+        value: 'restext://Directive_MonarchyDemandsServiceBarracksPenalty'
+      - type: 'break'
+        style: 'paragraph'
+      - type: 'text'
+        value: 'restext://Directive_PlaceOnBarracksNoBonus'
+    else:
+    - type: 'section'
+      title: 'restext://Gen2_Martial_R2_Hub_Heading'
+      style: 'hub-card'
+      content:
+      - type: 'text'
+        value: 'restext://Directive_SeparatistsUrgeRallyReward'
+      - type: 'break'
+        style: 'paragraph'
+      - type: 'conditional'
+        if: 'separatistBarracksIncentive2 == "gainKnowledge"'
+        then:
         - type: 'text'
-          # ../en-US.restext:460 | "The Monarchy demands a co..."
-          value: 'restext://Gen2_Martial_R2_Hub_Directive_01'
-        # ../.source/ATimeofWar_Eng_v8.cs:3972
-        - type: 'break'
-          style: 'paragraph'
-        # ../.source/ATimeofWar_Eng_v8.cs:3974
+          value: 'restext://Gen2_Martial_R2_Hub_Directive_SeparatistIncentive_GainKnowledge'
+        else:
         - type: 'text'
-          # ../en-US.restext:89 | "When placing a piece on t..."
-          value: 'restext://Directive_PlaceOnBarracksNoBonus'
-  - match: 'separatists'
-    nodes:
-    # ../.source/ATimeofWar_Eng_v8.cs:3985
-    - type: 'conditional'
-      if: 'sabotagedBuilding1 != "barracks"'
-      then:
-      # ../.source/ATimeofWar_Eng_v8.cs:3989
-      - type: 'section'
-        # ../en-US.restext:461 | "**NEW Incentive - Barracks**"
-        title: 'restext://Gen2_Martial_R2_Hub_Heading'
-        style: 'hub-card'
-        content:
-        # ../.source/ATimeofWar_Eng_v8.cs:3997
-        - type: 'text'
-          # ../en-US.restext:101 | "The Separatists urge citi..."
-          value: 'restext://Directive_SeparatistsUrgeRallyReward'
-        # ../.source/ATimeofWar_Eng_v8.cs:4000
-        - type: 'break'
-          style: 'paragraph'
-        # ../.source/ATimeofWar_Eng_v8.cs:4002
-        - type: 'text'
-          # ../en-US.restext:462 | "When placing a piece on t..."
-          value: 'restext://Gen2_Martial_R2_Hub_Directive_02'
-          lets:
-          - 'separatistIncentiveText'
-    # ../.source/ATimeofWar_Eng_v8.cs:4009
-    - type: 'break'
-      style: 'paragraph'
+          value: 'restext://Gen2_Martial_R2_Hub_Directive_SeparatistIncentive_BuyCaretaker'
+  - type: 'break'
+    style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:4017
 - type: 'section'
   # ../en-US.restext:148 | "**Outpost**"
@@ -192,7 +156,7 @@ nodes:
     layout: 'end_of_generation'
     # ../en-US.restext:29 | "Click here at the end of ..."
     label: 'restext://Click_EndRound_NextRound'
-    target: '${winningFaction == "unifiedMonarchists" ? (gentlemanVisited ? ("Gen2_Martial_R2_FortuitousLetter_01_Delivery") : ("Gen2_Martial_R2_AfternoonTea_01_Invitation")) : (destroyedBuildingCount == 1 ? ("Gen2_Martial_R2_Sabotage_01_SecondOffer") : ("Gen2_Martial_R2_Sabotage_01_Offer"))}' # ./Gen2_Martial_R2_FortuitousLetter_01_Delivery.mws.yaml, ./Gen2_Martial_R2_AfternoonTea_01_Invitation.mws.yaml, ./Gen2_Martial_R2_Sabotage_01_SecondOffer.mws.yaml, ./Gen2_Martial_R2_Sabotage_01_Offer.mws.yaml
+    target: '${winningFaction == "unifiedMonarchists" ? (gentlemanVisited ? "Gen2_Martial_R2_FortuitousLetter_01_Delivery" : "Gen2_Martial_R2_AfternoonTea_01_Invitation") : (destroyedBuildingCount == 1 ? "Gen2_Martial_R2_Sabotage_01_SecondOffer" : "Gen2_Martial_R2_Sabotage_01_Offer")}' # ./Gen2_Martial_R2_FortuitousLetter_01_Delivery.mws.yaml, ./Gen2_Martial_R2_AfternoonTea_01_Invitation.mws.yaml, ./Gen2_Martial_R2_Sabotage_01_SecondOffer.mws.yaml, ./Gen2_Martial_R2_Sabotage_01_Offer.mws.yaml
     # ../en-US.restext:277 | "Close"
     okay: 'restext://UIButton_Close'
     snapshot: true
@@ -207,31 +171,3 @@ nodes:
     - type: 'text'
       # ../en-US.restext:64 | "Do NOT perform the End of..."
       value: 'restext://Directive_DoNotPerformEndOfRoundYet'
-    - type: 'conditional'
-      if: 'winningFaction == "unifiedMonarchists"'
-      then:
-      - type: 'conditional'
-        if: 'gentlemanVisited'
-        then:
-        - type: 'let'
-          var: 'passageName'
-          expr: '"Gen2_Martial_R2_FortuitousLetter_01_Delivery"'
-        else:
-        - type: 'let'
-          var: 'passageName'
-          expr: '"Gen2_Martial_R2_AfternoonTea_01_Invitation"'
-      else:
-      - type: 'conditional'
-        if: 'destroyedBuildingCount == 1'
-        then:
-        - type: 'let'
-          var: 'passageName'
-          expr: '"Gen2_Martial_R2_Sabotage_01_SecondOffer"'
-        else:
-        - type: 'let'
-          var: 'passageName'
-          expr: '"Gen2_Martial_R2_Sabotage_01_Offer"'
-    # ../.source/ATimeofWar_Eng_v8.cs:4043
-    - type: 'let'
-      var: 'passage'
-      expr: 'winningFaction == "unifiedMonarchists" ? (gentlemanVisited ? ("Gen2_Martial_R2_FortuitousLetter_01_Delivery") : ("Gen2_Martial_R2_AfternoonTea_01_Invitation")) : (destroyedBuildingCount == 1 ? ("Gen2_Martial_R2_Sabotage_01_SecondOffer") : ("Gen2_Martial_R2_Sabotage_01_Offer"))'

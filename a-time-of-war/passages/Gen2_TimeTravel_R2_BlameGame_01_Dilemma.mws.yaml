@@ -27,20 +27,7 @@ nodes:
 # ../.source/ATimeofWar_Eng_v8.cs:6599
 - type: 'break'
   style: 'paragraph'
-# ../.source/ATimeofWar_Eng_v8.cs:6601
-- type: 'conditional'
-  if: 'playerCount == 2'
-  then:
-  # ../.source/ATimeofWar_Eng_v8.cs:6603
-  - type: 'link'
-    # ../en-US.restext:26 | "Click to continue..."
-    label: 'restext://Click_ToContinue'
-    target: 'Gen2_TimeTravel_R2_BlameGame_02_TwoPlayerRules' # ./Gen2_TimeTravel_R2_BlameGame_02_TwoPlayerRules.mws.yaml
-    snapshot: true
-  else:
-  # ../.source/ATimeofWar_Eng_v8.cs:6607
-  - type: 'link'
-    # ../en-US.restext:26 | "Click to continue..."
-    label: 'restext://Click_ToContinue'
-    target: 'Gen2_TimeTravel_R2_BlameGame_03_Interrogation_A' # ./Gen2_TimeTravel_R2_BlameGame_03_Interrogation_A.mws.yaml
-    snapshot: true
+- type: 'link'
+  label: 'restext://Click_ToContinue'
+  target: '${playerCount == 2 ? "Gen2_TimeTravel_R2_BlameGame_02_TwoPlayerRules" : "Gen2_TimeTravel_R2_BlameGame_03_Interrogation_A"}' # ./Gen2_TimeTravel_R2_BlameGame_02_TwoPlayerRules.mws.yaml, ./Gen2_TimeTravel_R2_BlameGame_03_Interrogation_A.mws.yaml
+  snapshot: true
