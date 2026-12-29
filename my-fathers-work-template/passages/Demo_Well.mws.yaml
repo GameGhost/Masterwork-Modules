@@ -4,7 +4,7 @@
 # Demo_Hub.mws.yaml.
 format: 'mws/0.6'
 passage_id: 'Demo_Well'
-# ../en-US.restext:234 | "The Old Well"
+# ../en-US.restext:246 | "The Old Well"
 title: 'restext://Demo_Well_Title'
 layout: 'narration'
 nodes:
@@ -13,12 +13,14 @@ nodes:
   expr: 'demoRound - 1'
 - type: 'let'
   var: 'demoWellFlavor'
-  # ../en-US.restext:235 | Demo_Well_Flavor_1 | "The water is ice cold tonight."
-  # ../en-US.restext:236 | Demo_Well_Flavor_2 | "A frog watches you from t..."
-  # ../en-US.restext:237 | Demo_Well_Flavor_3 | "The echo takes far too lo..."
+  # ../en-US.restext:247 | Demo_Well_Flavor_1 | "The water is ice cold tonight."
+  # ../en-US.restext:248 | Demo_Well_Flavor_2 | "A frog watches you from t..."
+  # ../en-US.restext:249 | Demo_Well_Flavor_3 | "The echo takes far too lo..."
   expr: '["restext://Demo_Well_Flavor_1", "restext://Demo_Well_Flavor_2", "restext://Demo_Well_Flavor_3"].shuffled("Demo_Well_Flavor")[0]'
 - type: 'text'
   value: '{demoWellFlavor}'
+- type: 'break'
+  style: 'paragraph'
 - type: 'let'
   var: 'demoEncounterRoll'
   expr: 'rand_between(1, 3, "Demo_Well_Encounter")'
@@ -28,34 +30,34 @@ nodes:
   - match: 1
     nodes:
     - type: 'text'
-      # ../en-US.restext:238 | "The bucket comes up empty..."
+      # ../en-US.restext:250 | "The bucket comes up empty..."
       value: 'restext://Demo_Well_Encounter_1'
   - match: 2
     nodes:
     - type: 'text'
-      # ../en-US.restext:239 | "A coin glints at the bott..."
+      # ../en-US.restext:251 | "A coin glints at the bott..."
       value: 'restext://Demo_Well_Encounter_2'
   - match: 3
     nodes:
     - type: 'text'
-      # ../en-US.restext:240 | "Something brushes against..."
+      # ../en-US.restext:252 | "Something brushes against..."
       value: 'restext://Demo_Well_Encounter_3'
   default:
   - type: 'text'
-    # ../en-US.restext:241 | "The well is silent today."
+    # ../en-US.restext:253 | "The well is silent today."
     value: 'restext://Demo_Well_Narrative_Silent'
 - type: 'assign'
   var: 'demoWellVisitCount'
   expr: 'demoWellVisitCount + 1'
 - type: 'checkpoint'
   id: 'demo_visited_well'
-  # ../en-US.restext:242 | "Visited the well"
+  # ../en-US.restext:254 | "Visited the well"
   display: 'restext://Checkpoint_DemoVisitedWell'
   diagnostic: 'checkpoint:demo_well'
 - type: 'break'
   style: 'paragraph'
 - type: 'link'
-  # ../en-US.restext:220 | "← Back to the square"
+  # ../en-US.restext:232 | "← Back to the square"
   label: 'restext://Demo_BackToSquare'
   target: 'Demo_Hub'
   snapshot: true

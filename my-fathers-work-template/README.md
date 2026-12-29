@@ -155,6 +155,9 @@ the layout catalog exercises *visual* chrome, this exercises MWS *logic and expr
   through `switch` (`Demo_Well`), plus a `checkpoint`.
 - An `input` field collected inside a real `prompt`-layout popup (`Demo_Survey`), rather than
   inline on the passage — matching how every other input in this module is actually presented.
+- A chain with one timeline entry: accepting the survey's popup is `snapshot: false`, so stepping back
+  from `Demo_SurveyResult` returns to `Demo_Survey`, the chain's first screen. `Demo_Rumors` is a loop
+  page: the links there and back make no entry either.
 - Both popup shapes on `Demo_SurveyResult`: a generic no-layout popup, and the real 2-part vote
   pattern (an outer `countdown_instructions` popup — pure instructional container, no okay/cancel
   of its own — holding an inner `countdown_action` popup directly in its own content). This is the
@@ -167,7 +170,7 @@ the layout catalog exercises *visual* chrome, this exercises MWS *logic and expr
   fallback icon).
 - A real terminal passage (`Demo_Ending`, reached only once `demoWellVisitCount >= 3`) mirroring
   `Ending_Start.mws.yaml`'s own real-ending pattern exactly: `narration` with title *and* subtitle, a
-  `game_complete` popup carrying the assign-driven ending name, and an Okay resolving to the
+  `game_complete` popup naming the ending from a choice value (`demoEnding`), and an Okay resolving to the
   `app::gameover` sentinel target — this genuinely ends the playthrough (deletes the autosave,
   returns to the main menu), the same as any real scenario's true ending.
 

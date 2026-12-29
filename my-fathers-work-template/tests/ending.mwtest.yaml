@@ -1,0 +1,24 @@
+# Passage tests for the ending. The format is in docs/passage-tests.md in the code repo; run them with
+# `ModulePacker test`.
+format: 'mwtest/0.1'
+tests:
+- name: 'A single winner is named, and the family is not'
+  start: Ending_Start
+  vars:
+    playerName: { A: 'Ada', B: 'Ben' }
+    leaders: ['B']
+    winner: 'B'
+  steps:
+  - expect:
+      shows: [Ending_Winner]
+      hides: [Ending_SharedGlory]
+
+- name: 'A shared win goes to the family, and counts who shares it'
+  start: Ending_Start
+  vars:
+    playerName: { A: 'Ada', B: 'Ben' }
+    leaders: ['A', 'B']
+    winner: ''
+  steps:
+  - expect:
+      shows: [{ key: Ending_SharedGlory, with: { winnerCount: 2 } }]

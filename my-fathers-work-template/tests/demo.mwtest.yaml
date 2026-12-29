@@ -35,7 +35,10 @@ tests:
       vars: { demoWellVisitCount: 3 }
       offers: [Demo_Hub_Click_Confront]
   - follow: Demo_Hub_Click_Confront
-  - expect: { passage: Demo_Ending }
+  - expect:
+      passage: Demo_Ending
+      vars: { demoEnding: 'wellDepths' }
+      shows: [{ key: Ending_Unlocked, with: { endingTitle: 'restext://DemoEnding_WellDepths' } }]
 
 - name: 'The survey stores its answer, and the vote leads back to the square'
   start: Demo_Survey
