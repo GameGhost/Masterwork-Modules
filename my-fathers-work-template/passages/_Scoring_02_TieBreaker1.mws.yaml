@@ -1,13 +1,13 @@
 # Masterwork-authored passage (not extractor output) — replaces the reference app's native
 # ViewTieBreaker UI's first round (Assets/Scripts/UI/ViewTieBreaker.cs, OnTieBreaker1/
-# OnContinueButton's isTieBreaker1 branch). Reached from _ScoreEntry.mws.yaml when 2+ players
+# OnContinueButton's isTieBreaker1 branch). Reached from ScoreEntry when 2+ players
 # share the top score. Shows only the tied players (scoreX == maxScore, computed on
-# _ScoreEntry.mws.yaml's Continue and still live as a let var), each with a self-reported
+# ScoreEntry's Continue and still live as a let var), each with a self-reported
 # "completed their Masterwork" checkbox. Zero checked -> family win; exactly one checked -> that
 # player wins outright (+1 score bump, matching ViewTieBreaker.cs); two or more checked -> a
-# second tie-break round (_TieBreaker2.mws.yaml).
+# second tie-break round (TieBreaker2).
 #
-# Each row is a `section style: 'score-row'` (same shape as _ScoreEntry.mws.yaml, see style.css's
+# Each row is a `section style: 'score-row'` (same shape as ScoreEntry, see style.css's
 # own comment) — being a real block-level element per row means the old needs_break bookkeeping
 # (a `let` flag threaded through every conditional purely to skip a leading `break` before the
 # first visible row) is gone; nothing to separate rows with anymore, sections stack on their own.
@@ -16,6 +16,9 @@ format: 'mws/0.6'
 passage_id: 'TieBreaker1'
 title: 'restext://FinalScoring_TieBreaker_Title'
 subtitle: 'restext://FinalScoring_TieBreaker1_Subtitle'
+tags:
+- 'template'
+- 'scoring'
 layout: 'score_panel'
 nodes:
 - type: 'section'
