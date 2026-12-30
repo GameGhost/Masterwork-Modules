@@ -2,7 +2,7 @@
 ---
 format: 'mws/0.6'
 passage_id: 'Gen2_Creature_CountMeeting_05_Accepted'
-# ../en-US.restext:1194 | "Thanks Are In Order"
+# ../en-US.restext:1182 | "Thanks Are In Order"
 title: 'restext://Gen2_Creature_CountMeeting_05_Accepted_Title'
 layout: 'narration'
 nodes:
@@ -15,139 +15,103 @@ nodes:
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:18810
 - type: 'text'
-  # ../en-US.restext:1195 | "The old man stood abruptl..."
+  # ../en-US.restext:1183 | "The old man stood abruptl..."
   value: 'restext://Gen2_Creature_CountMeeting_05_Accepted_Narrative_Handshake'
 # ../.source/FearoftheUnknown_Eng_v15.cs:18812
 - type: 'break'
   style: 'paragraph'
-# ../.source/FearoftheUnknown_Eng_v15.cs:18814
-- type: 'text'
-  # ../en-US.restext:1196 | "\"Thank you for your cont..."
-  value: 'restext://Gen2_Creature_CountMeeting_05_Accepted_Narrative_Opening_Fragment'
 # ../.source/FearoftheUnknown_Eng_v15.cs:18815
 - type: 'conditional'
   if: 'businessmanCureRequest == "asked"'
   then:
   # ../.source/FearoftheUnknown_Eng_v15.cs:18817
   - type: 'text'
-    # ../en-US.restext:1199 | "Now, if you'll excuse me,..."
-    value: 'restext://Gen2_Creature_CountMeeting_05_Accepted_Narrative_CureDeclined_Fragment'
+    # ../en-US.restext:1186 | "\"Thank you for your cont..."
+    value: 'restext://Gen2_Creature_CountMeeting_05_Accepted_Narrative_ThanksGoodbye'
   # ../.source/FearoftheUnknown_Eng_v15.cs:18819
   - type: 'break'
     style: 'paragraph'
   # ../.source/FearoftheUnknown_Eng_v15.cs:18821
   - type: 'text'
-    # ../en-US.restext:1200 | "I was offered a pastry an..."
+    # ../en-US.restext:1187 | "I was offered a pastry an..."
     value: 'restext://Gen2_Creature_CountMeeting_05_Accepted_Narrative_CureDeclined'
   else:
   # ../.source/FearoftheUnknown_Eng_v15.cs:18825
   - type: 'text'
-    # ../en-US.restext:1197 | "But, if you'll indulge me..."
-    value: 'restext://Gen2_Creature_CountMeeting_05_Accepted_Narrative_CureNotDeclined_Fragment'
+    # ../en-US.restext:1184 | "\"Thank you for your cont..."
+    value: 'restext://Gen2_Creature_CountMeeting_05_Accepted_Narrative_ThanksAnotherTopic'
   # ../.source/FearoftheUnknown_Eng_v15.cs:18826
   - type: 'break'
     style: 'paragraph'
   # ../.source/FearoftheUnknown_Eng_v15.cs:18828
   - type: 'text'
-    # ../en-US.restext:1198 | "The old man then smiled i..."
+    # ../en-US.restext:1185 | "The old man then smiled i..."
     value: 'restext://Gen2_Creature_CountMeeting_05_Accepted_Narrative_CureNotDeclined'
 # ../.source/FearoftheUnknown_Eng_v15.cs:18831
 - type: 'break'
   style: 'paragraph'
-# ../.source/FearoftheUnknown_Eng_v15.cs:18834
 - type: 'conditional'
   conditions:
-  - if: 'ballAndChainBought'
+  - if: 'businessmanCureRequest == ""'
     then:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:18838
-    - type: 'popup'
-      layout: 'setup'
-      # ../en-US.restext:28 | "Click to continue..."
-      label: 'restext://Click_ToContinue'
-      target: '${businessmanCureRequest == "" ? "Gen2_Creature_CountMeeting_06_CureQuestion" : round == 8 ? "Gen2_Creature_R2_Hub" : "Gen2_Creature_R3_Hub"}' # ./Gen2_Creature_CountMeeting_06_CureQuestion.mws.yaml, ./Gen2_Creature_R2_Hub.mws.yaml, ./Gen2_Creature_R3_Hub.mws.yaml
-      # ../en-US.restext:334 | "Close"
-      okay: 'restext://UIButton_Close'
-      snapshot: true
-      header:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:18879
+    - type: 'let'
+      var: 'nextPassage'
+      expr: '"Gen2_Creature_CountMeeting_06_CureQuestion"' # ./Gen2_Creature_CountMeeting_06_CureQuestion.mws.yaml
+  - if: 'round == 8'
+    then:
+    - type: 'let'
+      var: 'nextPassage'
+      expr: '"Gen2_Creature_R2_Hub"' # ./Gen2_Creature_R2_Hub.mws.yaml
+  else:
+  - type: 'let'
+    var: 'nextPassage'
+    expr: '"Gen2_Creature_R3_Hub"' # ./Gen2_Creature_R3_Hub.mws.yaml
+- type: 'conditional'
+  if: 'ballAndChainBought || businessmanBargained'
+  then:
+  # ../.source/FearoftheUnknown_Eng_v15.cs:18860
+  - type: 'popup'
+    layout: 'setup'
+    # ../en-US.restext:28 | "Click to continue..."
+    label: 'restext://Click_ToContinue'
+    target: '${nextPassage}'
+    # ../en-US.restext:333 | "Close"
+    okay: 'restext://UIButton_Close'
+    snapshot: true
+    header:
+    - type: 'conditional'
+      if: 'ballAndChainBought'
+      then:
       - type: 'image'
         asset: 'image://setup/S2_EstateUpgradeBACK'
         style: 'setup-image'
-      content:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:18881
-      - type: 'text'
-        # ../en-US.restext:1201 | "Immediately gain the **Ba..."
-        value: 'restext://Gen2_Creature_CountMeeting_05_Accepted_Directive_GainBallAndChain'
-      # ../.source/FearoftheUnknown_Eng_v15.cs:18887
-      - type: 'break'
-        style: 'paragraph'
-      # ../.source/FearoftheUnknown_Eng_v15.cs:18889
-      - type: 'conditional'
-        if: 'businessmanBargained'
-        then:
-        # ../.source/FearoftheUnknown_Eng_v15.cs:18894
-        - type: 'let'
-          var: '_rnd_investmentVP'
-          expr: 'rand_between(2, 3, "Gen2_Creature_CountMeeting_05_Accepted_InvestmentVPWithBallAndChain")'
-        # ../.source/FearoftheUnknown_Eng_v15.cs:18893
-        - type: 'text'
-          # ../en-US.restext:1202 | "**Immediately gain {_rnd_..."
-          value: 'restext://Gen2_Creature_CountMeeting_05_Accepted_Directive_GainInvestmentVP'
-          lets:
-          - '_rnd_investmentVP'
-  - if: 'businessmanBargained'
-    then:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:18844
-    - type: 'popup'
-      layout: 'setup'
-      # ../en-US.restext:28 | "Click to continue..."
-      label: 'restext://Click_ToContinue'
-      target: '${businessmanCureRequest == "" ? "Gen2_Creature_CountMeeting_06_CureQuestion" : round == 8 ? "Gen2_Creature_R2_Hub" : "Gen2_Creature_R3_Hub"}' # ./Gen2_Creature_CountMeeting_06_CureQuestion.mws.yaml, ./Gen2_Creature_R2_Hub.mws.yaml, ./Gen2_Creature_R3_Hub.mws.yaml
-      # ../en-US.restext:334 | "Close"
-      okay: 'restext://UIButton_Close'
-      snapshot: true
-      header:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:18919
+      else:
       - type: 'image'
         asset: 'image://setup/ScoreTrackMarker'
         style: 'setup-image'
-      content:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:18924
-      - type: 'let'
-        var: '_rnd_investmentVP'
-        expr: 'rand_between(2, 3, "Gen2_Creature_CountMeeting_05_Accepted_InvestmentVP")'
-      # ../.source/FearoftheUnknown_Eng_v15.cs:18923
+    content:
+    - type: 'conditional'
+      if: 'ballAndChainBought'
+      then:
       - type: 'text'
-        # ../en-US.restext:1202 | "**Immediately gain {_rnd_..."
+        # ../en-US.restext:1188 | "Immediately gain the **Ba..."
+        value: 'restext://Gen2_Creature_CountMeeting_05_Accepted_Directive_GainBallAndChain'
+      - type: 'break'
+        style: 'paragraph'
+    - type: 'conditional'
+      if: 'businessmanBargained'
+      then:
+      - type: 'let'
+        var: 'investmentVP'
+        expr: 'rand_between(2, 3, "Gen2_Creature_CountMeeting_05_Accepted_InvestmentVP")'
+      - type: 'text'
+        # ../en-US.restext:1189 | "**Immediately gain {inves..."
         value: 'restext://Gen2_Creature_CountMeeting_05_Accepted_Directive_GainInvestmentVP'
         lets:
-        - '_rnd_investmentVP'
+        - 'investmentVP'
   else:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:18848
-  - type: 'conditional'
-    if: 'businessmanCureRequest == ""'
-    then:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:18850
-    - type: 'link'
-      # ../en-US.restext:28 | "Click to continue..."
-      label: 'restext://Click_ToContinue'
-      target: 'Gen2_Creature_CountMeeting_06_CureQuestion' # ./Gen2_Creature_CountMeeting_06_CureQuestion.mws.yaml
-      snapshot: true
-    else:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:18854
-    - type: 'conditional'
-      if: 'round == 8'
-      then:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:18856
-      - type: 'link'
-        # ../en-US.restext:28 | "Click to continue..."
-        label: 'restext://Click_ToContinue'
-        target: 'Gen2_Creature_R2_Hub' # ./Gen2_Creature_R2_Hub.mws.yaml
-        snapshot: true
-      else:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:18860
-      - type: 'link'
-        # ../en-US.restext:28 | "Click to continue..."
-        label: 'restext://Click_ToContinue'
-        target: 'Gen2_Creature_R3_Hub' # ./Gen2_Creature_R3_Hub.mws.yaml
-        snapshot: true
+  - type: 'link'
+    # ../en-US.restext:28 | "Click to continue..."
+    label: 'restext://Click_ToContinue'
+    target: '${nextPassage}'
+    snapshot: true

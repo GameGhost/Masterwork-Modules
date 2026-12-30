@@ -2,96 +2,49 @@
 ---
 format: 'mws/0.6'
 passage_id: 'Gen2_Creature_R2_AsylumInvestment_03_DonorCount'
-# ../en-US.restext:1232 | "Asylum Resolution"
+# ../en-US.restext:1219 | "Asylum Resolution"
 title: 'restext://Gen2_Creature_R2_AsylumInvestment_03_DonorCount_Title'
 layout: 'narration'
 nodes:
 # ../.source/FearoftheUnknown_Eng_v15.cs:19383
 - type: 'text'
-  # ../en-US.restext:1233 | "The Institution thanked u..."
+  # ../en-US.restext:1220 | "The Institution thanked u..."
   value: 'restext://Gen2_Creature_R2_AsylumInvestment_03_DonorCount_Narrative'
 # ../.source/FearoftheUnknown_Eng_v15.cs:19385
 - type: 'break'
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:19389
 - type: 'text'
-  # ../en-US.restext:1234 | "**How many players chose ..."
+  # ../en-US.restext:1221 | "**How many players chose ..."
   value: 'restext://Gen2_Creature_R2_AsylumInvestment_03_DonorCount_Prompt'
 # ../.source/FearoftheUnknown_Eng_v15.cs:19391
 - type: 'break'
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:19394
 - type: 'link'
-  # ../en-US.restext:1235 | "None."
+  # ../en-US.restext:1222 | "None."
   label: 'restext://Gen2_Creature_R2_AsylumInvestment_03_DonorCount_Choice_None'
   target: 'Gen2_Creature_R3_Hub' # ./Gen2_Creature_R3_Hub.mws.yaml
   snapshot: true
-# ../.source/FearoftheUnknown_Eng_v15.cs:19395
-- type: 'break'
-  style: 'paragraph'
-# ../.source/FearoftheUnknown_Eng_v15.cs:19398
-- type: 'link'
-  # ../en-US.restext:1236 | "1."
-  label: 'restext://Gen2_Creature_R2_AsylumInvestment_03_DonorCount_Choice_One'
-  target: 'Gen2_Creature_R3_Hub' # ./Gen2_Creature_R3_Hub.mws.yaml
-  snapshot: true
-  onclick:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:19436
-  - type: 'assign'
-    var: 'asylumDonationTotal'
-    expr: 'asylumDonationTotal + asylumUpgradeCost'
-# ../.source/FearoftheUnknown_Eng_v15.cs:19399
-- type: 'break'
-  style: 'paragraph'
-# ../.source/FearoftheUnknown_Eng_v15.cs:19402
-- type: 'link'
-  # ../en-US.restext:1237 | "2."
-  label: 'restext://Gen2_Creature_R2_AsylumInvestment_03_DonorCount_Choice_Two'
-  target: 'Gen2_Creature_R3_Hub' # ./Gen2_Creature_R3_Hub.mws.yaml
-  snapshot: true
-  onclick:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:19443
-  - type: 'assign'
-    var: 'asylumDonationTotal'
-    expr: 'asylumDonationTotal + asylumUpgradeCost * 2'
-# ../.source/FearoftheUnknown_Eng_v15.cs:19403
-- type: 'break'
-  style: 'paragraph'
-# ../.source/FearoftheUnknown_Eng_v15.cs:19405
-- type: 'conditional'
-  if: 'playerCount > 2'
-  then:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:19408
+# One link for each number of players, up to all of them.
+- type: 'let'
+  var: 'donorCount'
+  expr: '0'
+- type: 'foreach'
+  var: 'player'
+  in: 'players'
+  do:
+  - type: 'let'
+    var: 'donorCount'
+    expr: 'donorCount + 1'
+  - type: 'break'
+    style: 'paragraph'
   - type: 'link'
-    # ../en-US.restext:1238 | "3."
-    label: 'restext://Gen2_Creature_R2_AsylumInvestment_03_DonorCount_Choice_Three'
+    # ../en-US.restext:1223 | "{donorCount}."
+    label: 'restext://Gen2_Creature_R2_AsylumInvestment_03_DonorCount_Choice_Count'
     target: 'Gen2_Creature_R3_Hub' # ./Gen2_Creature_R3_Hub.mws.yaml
     snapshot: true
     onclick:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:19450
     - type: 'assign'
       var: 'asylumDonationTotal'
-      expr: 'asylumDonationTotal + asylumUpgradeCost * 3'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:19409
-  - type: 'break'
-# ../.source/FearoftheUnknown_Eng_v15.cs:19411
-- type: 'break'
-# ../.source/FearoftheUnknown_Eng_v15.cs:19412
-- type: 'conditional'
-  if: 'playerCount > 3'
-  then:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:19415
-  - type: 'link'
-    # ../en-US.restext:1239 | "4."
-    label: 'restext://Gen2_Creature_R2_AsylumInvestment_03_DonorCount_Choice_Four'
-    target: 'Gen2_Creature_R3_Hub' # ./Gen2_Creature_R3_Hub.mws.yaml
-    snapshot: true
-    onclick:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:19457
-    - type: 'assign'
-      var: 'asylumDonationTotal'
-      expr: 'asylumDonationTotal + asylumUpgradeCost * 4'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:19416
-  - type: 'break'
-# ../.source/FearoftheUnknown_Eng_v15.cs:19418
-- type: 'break'
+      expr: 'asylumUpgradeCost * donorCount'

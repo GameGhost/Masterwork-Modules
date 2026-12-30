@@ -38,44 +38,37 @@ tests:
 
 # The draw holds each player twice and the apprentice once, so the apprentice is half as likely as a player.
 - name: 'With two players, the apprentice can be the witch'
-  start: Gen2_Foreign_R1_Intro_01_HexesAndHysteria
+  start: Gen2_Foreign_R1_Intro_08_HexPlacement
   vars:
     playerCount: 2
     players: ['A', 'B']
     playerName: { A: 'Ada', B: 'Ben' }
-    killedTownsperson: 'butcher'
   draws:
-    Gen2_Foreign_R1_Intro_01_HexesAndHysteria_Witch: ['apprentice', 'A', 'B', 'A', 'B']
-    Gen2_Foreign_R1_Intro_01_HexesAndHysteria_ApprenticeAccusedPlayer: ['B', 'A']
+    Gen2_Foreign_R1_Intro_08_HexPlacement_Witch: ['apprentice', 'A', 'B', 'A', 'B']
   steps:
-  - expect:
-      vars: { witch: 'apprentice', apprenticeSuspect: 'butchersApprentice', apprenticeAccusedPlayer: 'B' }
+  - expect: { vars: { witch: 'apprentice' } }
 
 - name: 'With three players, a player can be the witch'
-  start: Gen2_Foreign_R1_Intro_01_HexesAndHysteria
+  start: Gen2_Foreign_R1_Intro_08_HexPlacement
   vars:
     playerCount: 3
     players: ['A', 'B', 'C']
     playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
-    killedTownsperson: 'blacksmith'
   draws:
-    Gen2_Foreign_R1_Intro_01_HexesAndHysteria_Witch: ['C', 'A', 'apprentice', 'B', 'A', 'B', 'C']
-    Gen2_Foreign_R1_Intro_01_HexesAndHysteria_ApprenticeAccusedPlayer: ['C', 'A', 'B']
+    Gen2_Foreign_R1_Intro_08_HexPlacement_Witch: ['C', 'A', 'apprentice', 'B', 'A', 'B', 'C']
   steps:
-  - expect:
-      vars: { witch: 'C', apprenticeSuspect: 'blacksmithsApprentice', apprenticeAccusedPlayer: 'C' }
+  - expect: { vars: { witch: 'C' } }
 
 - name: 'With four players, the witch is always a player'
-  start: Gen2_Foreign_R1_Intro_01_HexesAndHysteria
+  start: Gen2_Foreign_R1_Intro_08_HexPlacement
   vars:
     playerCount: 4
     players: ['A', 'B', 'C', 'D']
     playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
-    killedTownsperson: 'butcher'
   draws:
-    Gen2_Foreign_R1_Intro_01_HexesAndHysteria_Witch: ['D', 'A', 'B', 'C']
+    Gen2_Foreign_R1_Intro_08_HexPlacement_Witch: ['D', 'A', 'B', 'C']
   steps:
-  - expect: { vars: { witch: 'D', apprenticeAccusedPlayer: '' } }
+  - expect: { vars: { witch: 'D' } }
 
 - name: 'With two players, the one who claimed no Obsession is given one that is left'
   start: Gen1_Mania_R3_GenerationEnd_01_ObsessionDraw
@@ -216,7 +209,7 @@ tests:
   - follow: { target: Gen2_Foreign_R1_RumorMill_02_Rumor, with: { player: 'A' } }
   - expect:
       vars: { investigatedSuspect: 'A' }
-      shows: [{ key: Gen2_Foreign_R1_RumorMill_02_Rumor_Narrative_PlayerHexing_Fragment, with: { suspectText: 'Ada', hexLocationText: 'restext://Location_Church' } }]
+      shows: [{ key: Narrative_WitnessedHexing, with: { suspectText: 'Ada', hexLocationText: 'restext://Location_Church' } }]
 
 - name: 'Three players and the apprentice can be investigated'
   start: Gen2_Foreign_R2_RumorMill_01_SuspectSelect
@@ -232,7 +225,7 @@ tests:
   - follow: { target: Gen2_Foreign_R2_RumorMill_02_Rumor, with: { player: 'B' } }
   - expect:
       vars: { investigatedSuspect: 'B' }
-      shows: [{ key: Gen2_Foreign_R2_RumorMill_02_Rumor_Narrative_PlayerHexing_Fragment, with: { suspectText: 'Ben', hexLocationText: 'restext://Location_Cemetery' } }]
+      shows: [{ key: Narrative_WitnessedHexing, with: { suspectText: 'Ben', hexLocationText: 'restext://Location_Cemetery' } }]
 
 - name: 'Investigating the apprentice tells where the apprentice is hexing'
   start: Gen2_Foreign_R1_RumorMill_02_Rumor
@@ -245,7 +238,7 @@ tests:
     investigatedSuspect: 'apprentice'
   steps:
   - expect:
-      shows: [{ key: Gen2_Foreign_R1_RumorMill_02_Rumor_Narrative_ApprenticeHexing_Fragment, with: { apprenticeText: 'restext://Townsperson_ButchersApprentice', hexLocationText: 'restext://Location_Church' } }]
+      shows: [{ key: Narrative_WitnessedHexing, with: { suspectText: 'restext://Townsperson_ButchersApprentice', hexLocationText: 'restext://Location_Church' } }]
 
 - name: 'Four players can be investigated, and no apprentice'
   start: Gen2_Foreign_R1_RumorMill_01_SuspectSelect
@@ -265,7 +258,7 @@ tests:
       hides: [Townsperson_ButchersApprentice]
   - follow: { target: Gen2_Foreign_R1_RumorMill_02_Rumor, with: { player: 'D' } }
   - expect:
-      shows: [{ key: Gen2_Foreign_R1_RumorMill_02_Rumor_Narrative_PlayerHexing_Fragment, with: { suspectText: 'Dov', hexLocationText: 'restext://Location_Church' } }]
+      shows: [{ key: Narrative_WitnessedHexing, with: { suspectText: 'Dov', hexLocationText: 'restext://Location_Church' } }]
 
 - name: 'Either of two players can hold a funeral for a Family Plot'
   start: Gen1_Mania_FamilyPlot_01_PlayerSelect

@@ -4,39 +4,30 @@ format: 'mws/0.6'
 passage_id: 'Gen2_Creature_R3_GenerationEnd_06_PaymentDemand'
 layout: 'narration'
 nodes:
-# Players who owe nothing are passed over.
-- type: 'foreach'
-  var: 'player'
-  in: 'players'
-  do:
-  - type: 'conditional'
-    if: 'businessmanDebt[player] == 0'
-    then:
-    - type: 'assign'
-      var: 'waitingPlayers'
-      expr: 'waitingPlayers.except(player)'
-# ../.source/FearoftheUnknown_Eng_v15.cs:19479
 - type: 'conditional'
   if: 'waitingPlayers.count() == 0'
   then:
+  - type: 'let'
+    var: 'nextPassage'
+    expr: '["Gen2_Creature_R3_GenerationEnd_09_MoneyTalks", "Gen2_Creature_R3_GenerationEnd_09_CreaturesAid"].shuffled("Gen2_Creature_R3_GenerationEnd_06_PaymentDemand_Next")[0]' # ./Gen2_Creature_R3_GenerationEnd_09_MoneyTalks.mws.yaml, ./Gen2_Creature_R3_GenerationEnd_09_CreaturesAid.mws.yaml
   - type: 'goto'
-    target: 'Gen2_Creature_R3_GenerationEnd_08_FateDraw' # ./Gen2_Creature_R3_GenerationEnd_08_FateDraw.mws.yaml
+    target: '${nextPassage}'
 - type: 'assign'
   var: 'deviceHolder'
   expr: 'waitingPlayers[0]'
 # ../.source/FearoftheUnknown_Eng_v15.cs:19486
 - type: 'text'
-  # ../en-US.restext:279 | "**Carefully hand this Sto..."
+  # ../en-US.restext:278 | "**Carefully hand this Sto..."
   value: 'restext://Storybook_HandDeviceToPlayer'
 # ../.source/FearoftheUnknown_Eng_v15.cs:19492
 - type: 'break'
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:19497
 - type: 'popup'
-  # ../en-US.restext:51 | "Once you are ready, click..."
+  # ../en-US.restext:49 | "Once you are ready, click..."
   label: 'restext://Click_RevealSecretConversation'
   layout: 'reveal'
-  # ../en-US.restext:334 | "Close"
+  # ../en-US.restext:333 | "Close"
   cancel: 'restext://UIButton_Close'
   snapshot: true
   content:
@@ -63,7 +54,7 @@ nodes:
     style: 'paragraph'
   # ../.source/FearoftheUnknown_Eng_v15.cs:19533
   - type: 'text'
-    # ../en-US.restext:1242 | "One of them began to spea..."
+    # ../en-US.restext:1226 | "One of them began to spea..."
     value: 'restext://Gen2_Creature_R3_GenerationEnd_06_PaymentDemand_Narrative'
   # ../.source/FearoftheUnknown_Eng_v15.cs:19537
   - type: 'break'

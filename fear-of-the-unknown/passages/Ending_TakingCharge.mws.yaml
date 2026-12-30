@@ -4,7 +4,7 @@
 ---
 format: 'mws/0.6'
 passage_id: 'Ending_TakingCharge'
-# ../en-US.restext:1826 | "Taking Charge"
+# ../en-US.restext:1810 | "Taking Charge"
 title: 'restext://Ending_TakingCharge_Title'
 layout: 'narration'
 nodes:
@@ -14,66 +14,66 @@ nodes:
   - if: 'businessmanCureRequest == "accepted"'
     then:
     - type: 'text'
-      # ../en-US.restext:1827 | "**Letter from** "
+      # ../en-US.restext:1811 | "**Letter from** "
       value: 'restext://Ending_TakingCharge_Heading_Opening_Fragment'
     - type: 'text'
-      # ../en-US.restext:1829 | "**Vlad III Dracula**"
+      # ../en-US.restext:1813 | "**Vlad III Dracula**"
       value: 'restext://Ending_TakingCharge_Heading_CureAccepted_Fragment'
     - type: 'text'
-      # ../en-US.restext:1830 | " **-** _12 November, 1924._"
+      # ../en-US.restext:1814 | " **-** _12 November, 1924._"
       value: 'restext://Ending_TakingCharge_Heading_Closing_Fragment'
   - if: 'winner == ""'
     then:
     - type: 'text'
-      # ../en-US.restext:1831 | "**Letter -** _12 November..."
+      # ../en-US.restext:1815 | "**Letter -** _12 November..."
       value: 'restext://Ending_TakingCharge_Heading_SharedWin'
   else:
   - type: 'let'
     var: 'winnerText'
     expr: 'playerName[winner]'
   - type: 'text'
-    # ../en-US.restext:1827 | "**Letter from** "
+    # ../en-US.restext:1811 | "**Letter from** "
     value: 'restext://Ending_TakingCharge_Heading_Opening_Fragment'
   - type: 'text'
-    # ../en-US.restext:1828 | "**{winnerText}**"
+    # ../en-US.restext:1812 | "**{winnerText}**"
     value: 'restext://Ending_TakingCharge_Heading_CureNotAccepted_Fragment'
   - type: 'text'
-    # ../en-US.restext:1830 | " **-** _12 November, 1924._"
+    # ../en-US.restext:1814 | " **-** _12 November, 1924._"
     value: 'restext://Ending_TakingCharge_Heading_Closing_Fragment'
 # ../.source/FearoftheUnknown_Eng_v15.cs:29652
 - type: 'break'
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:29654
 - type: 'text'
-  # ../en-US.restext:1832 | "It is my hope that this l..."
+  # ../en-US.restext:1816 | "It is my hope that this l..."
   value: 'restext://Ending_TakingCharge_Narrative_01'
 # ../.source/FearoftheUnknown_Eng_v15.cs:29658
 - type: 'break'
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:29660
 - type: 'text'
-  # ../en-US.restext:1833 | "The institution in {townN..."
+  # ../en-US.restext:1817 | "The institution in {townN..."
   value: 'restext://Ending_TakingCharge_Narrative_02'
 # ../.source/FearoftheUnknown_Eng_v15.cs:29673
 - type: 'break'
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:29675
 - type: 'text'
-  # ../en-US.restext:1834 | "Which is why I must repea..."
+  # ../en-US.restext:1818 | "Which is why I must repea..."
   value: 'restext://Ending_TakingCharge_Narrative_03'
 # ../.source/FearoftheUnknown_Eng_v15.cs:29678
 - type: 'break'
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:29680
 - type: 'text'
-  # ../en-US.restext:1835 | "The concerns you expresse..."
+  # ../en-US.restext:1819 | "The concerns you expresse..."
   value: 'restext://Ending_TakingCharge_Narrative_04'
 # ../.source/FearoftheUnknown_Eng_v15.cs:29681
 - type: 'break'
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:29683
 - type: 'text'
-  # ../en-US.restext:1836 | "But, I ask you now; why q..."
+  # ../en-US.restext:1820 | "But, I ask you now; why q..."
   value: 'restext://Ending_TakingCharge_Narrative_05'
 # ../.source/FearoftheUnknown_Eng_v15.cs:29689
 - type: 'break'
@@ -88,7 +88,7 @@ nodes:
 #   id: 'endings_discovered'
 - type: 'popup'
   layout: 'game_complete'
-  # ../en-US.restext:2363 | "The End"
+  # ../en-US.restext:2347 | "The End"
   label: 'restext://Common_TheEnd'
   style: 'btn-forward'
   header:
@@ -97,14 +97,14 @@ nodes:
   content:
   - type: 'let'
     var: 'endingTitle'
-    # ../en-US.restext:1826 | "Taking Charge"
+    # ../en-US.restext:1810 | "Taking Charge"
     expr: '"restext://Ending_TakingCharge_Title"'
   - type: 'text'
-    # ../en-US.restext:2366 | "You have unlocked **{endi..."
+    # ../en-US.restext:2350 | "You have unlocked **{endi..."
     value: 'restext://Common_YouHaveUnlockedEnding'
     style: 'popup-title'
     lets:
     - 'endingTitle'
-  # ../en-US.restext:2361 | "Close"
+  # ../en-US.restext:2345 | "Close"
   okay: 'restext://Common_Close'
   target: 'app::gameover'

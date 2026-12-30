@@ -2,19 +2,29 @@
 ---
 format: 'mws/0.6'
 passage_id: 'Gen2_Creature_R3_GenerationEnd_03_ContributionTotals'
-# ../en-US.restext:1186 | "Total Contributions"
+# ../en-US.restext:1174 | "Total Contributions"
 title: 'restext://Gen2_Creature_R3_GenerationEnd_03_ContributionTotals_Title'
 layout: 'narration'
 nodes:
+- type: 'let'
+  var: 'businessmanDonationTotal'
+  expr: '0'
+- type: 'foreach'
+  var: 'player'
+  in: 'players'
+  do:
+  - type: 'let'
+    var: 'businessmanDonationTotal'
+    expr: 'businessmanDonationTotal + businessmanDebt[player]'
 # ../.source/FearoftheUnknown_Eng_v15.cs:18739
 - type: 'text'
-  # ../en-US.restext:1187 | "The Asylum received a tot..."
+  # ../en-US.restext:1175 | "The Asylum received a tot..."
   value: 'restext://Gen2_Creature_R3_GenerationEnd_03_ContributionTotals_Narrative_AsylumTotal'
 # ../.source/FearoftheUnknown_Eng_v15.cs:18747
 - type: 'break'
 # ../.source/FearoftheUnknown_Eng_v15.cs:18748
 - type: 'text'
-  # ../en-US.restext:1188 | "The Count received a tota..."
+  # ../en-US.restext:1176 | "The Count received a tota..."
   value: 'restext://Gen2_Creature_R3_GenerationEnd_03_ContributionTotals_Narrative_CountTotal'
 # ../.source/FearoftheUnknown_Eng_v15.cs:18756
 - type: 'break'
@@ -28,9 +38,12 @@ nodes:
     - type: 'assign'
       var: 'asylumDonationTotal'
       expr: 'asylumDonationTotal + 1'
+    - type: 'assign'
+      var: 'donationOutcome'
+      expr: '"asylum"'
     # ../.source/FearoftheUnknown_Eng_v15.cs:18761
     - type: 'text'
-      # ../en-US.restext:1190 | "The funds offered were eq..."
+      # ../en-US.restext:1178 | "The funds offered were eq..."
       value: 'restext://Gen2_Creature_R3_GenerationEnd_03_ContributionTotals_Narrative_DonationsEqual'
   - if: 'businessmanDonationTotal > asylumDonationTotal'
     then:
@@ -40,7 +53,7 @@ nodes:
       expr: '"count"'
     # ../.source/FearoftheUnknown_Eng_v15.cs:18766
     - type: 'text'
-      # ../en-US.restext:1191 | "The Count will be pleased."
+      # ../en-US.restext:1179 | "The Count will be pleased."
       value: 'restext://Gen2_Creature_R3_GenerationEnd_03_ContributionTotals_Narrative_CountReceivedMore'
   else:
   # ../.source/FearoftheUnknown_Eng_v15.cs:18770
@@ -49,7 +62,7 @@ nodes:
     expr: '"asylum"'
   # ../.source/FearoftheUnknown_Eng_v15.cs:18771
   - type: 'text'
-    # ../en-US.restext:1189 | "Hopefully this support wi..."
+    # ../en-US.restext:1177 | "Hopefully this support wi..."
     value: 'restext://Gen2_Creature_R3_GenerationEnd_03_ContributionTotals_Narrative_AsylumReceivedMore'
 # ../.source/FearoftheUnknown_Eng_v15.cs:18773
 - type: 'break'

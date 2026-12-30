@@ -2,10 +2,13 @@
 ---
 format: 'mws/0.6'
 passage_id: 'Gen2_Creature_R3_GenerationEnd_01_CreatureReturns'
-# ../en-US.restext:514 | "Grandfather's Creation Returns"
+# ../en-US.restext:511 | "Grandfather's Creation Returns"
 title: 'restext://Gen2_Creature_R3_GenerationEnd_01_CreatureReturns_Title'
 layout: 'narration'
 nodes:
+- type: 'let'
+  var: 'demandedExperiment'
+  expr: '["puppy", "bride", "puppyAndBride"].shuffled("Gen2_Creature_R3_GenerationEnd_01_CreatureReturns_DemandedExperiment")[0]'
 - type: 'switch'
   on: 'demandedExperiment'
   cases:
@@ -13,47 +16,36 @@ nodes:
     nodes:
     - type: 'let'
       var: 'demandedExperimentText'
-      # ../en-US.restext:452 | "Puppy"
-      expr: '"restext://Gen2_Creature_R1_Intro_01_TowardsCivility_DemandedExperiment_1"'
+      # ../en-US.restext:450 | "Puppy"
+      expr: '"restext://DemandedExperiment_Puppy"'
   - match: 'bride'
     nodes:
     - type: 'let'
       var: 'demandedExperimentText'
-      # ../en-US.restext:453 | "Bride"
-      expr: '"restext://Gen2_Creature_R1_Intro_01_TowardsCivility_DemandedExperiment_2"'
+      # ../en-US.restext:451 | "Bride"
+      expr: '"restext://DemandedExperiment_Bride"'
   default:
   - type: 'let'
     var: 'demandedExperimentText'
-    # ../en-US.restext:454 | "Puppy and Bride"
-    expr: '"restext://Gen2_Creature_R1_Intro_01_TowardsCivility_DemandedExperiment_3"'
-# ../.source/FearoftheUnknown_Eng_v15.cs:4140
-- type: 'assign'
-  var: 'businessmanDonationTotal'
-  expr: '0'
-- type: 'foreach'
-  var: 'player'
-  in: 'players'
-  do:
-  - type: 'assign'
-    var: 'businessmanDonationTotal'
-    expr: 'businessmanDonationTotal + businessmanDebt[player]'
+    # ../en-US.restext:452 | "Puppy and Bride"
+    expr: '"restext://DemandedExperiment_PuppyAndBride"'
 # ../.source/FearoftheUnknown_Eng_v15.cs:4142
 - type: 'text'
-  # ../en-US.restext:515 | "The lumbering Creature ha..."
+  # ../en-US.restext:512 | "The lumbering Creature ha..."
   value: 'restext://Gen2_Creature_R3_GenerationEnd_01_CreatureReturns_Narrative'
 # ../.source/FearoftheUnknown_Eng_v15.cs:4144
 - type: 'break'
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:4148
 - type: 'text'
-  # ../en-US.restext:516 | "**Did we create the {dema..."
+  # ../en-US.restext:513 | "**Did we create the {dema..."
   value: 'restext://Gen2_Creature_R3_GenerationEnd_01_CreatureReturns_Prompt'
 # ../.source/FearoftheUnknown_Eng_v15.cs:4153
 - type: 'break'
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:4155
 - type: 'text'
-  # ../en-US.restext:517 | "If we **created the {dema..."
+  # ../en-US.restext:514 | "If we **created the {dema..."
   value: 'restext://Gen2_Creature_R3_GenerationEnd_01_CreatureReturns_Directive_ExperimentCreated_Fragment'
 # ../.source/FearoftheUnknown_Eng_v15.cs:4164
 - type: 'link'
@@ -71,11 +63,11 @@ nodes:
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:4167
 - type: 'text'
-  # ../en-US.restext:518 | "If we did **NOT**, "
+  # ../en-US.restext:515 | "If we did **NOT**, "
   value: 'restext://Gen2_Creature_R3_GenerationEnd_01_CreatureReturns_Directive_ExperimentNotCreated_Fragment'
 # ../.source/FearoftheUnknown_Eng_v15.cs:4174
 - type: 'link'
-  # ../en-US.restext:47 | "click here."
+  # ../en-US.restext:46 | "click here."
   label: 'restext://Click_Here_Period'
   target: 'Gen2_Creature_R3_GenerationEnd_03_ContributionTotals' # ./Gen2_Creature_R3_GenerationEnd_03_ContributionTotals.mws.yaml
   snapshot: true

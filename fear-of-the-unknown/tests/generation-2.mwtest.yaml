@@ -1,0 +1,632 @@
+# Passage tests for Generation 2 in play order: first the creature's path (Beauty and Horror), then the foreigners'
+# path (Blame it on the Foreigners), each from its introduction to the End of the Generation.
+# The format is in docs/passage-tests.md in the code repo; run them with `ModulePacker test`.
+format: 'mwtest/0.1'
+tests:
+
+# --- The creature's path ---
+
+- name: 'Creature, introduction: keeping The Creature card is remembered'
+  start: Gen2_Creature_R1_Intro_03_CreatureCardOwnerCheck
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, generationPath: 'creature' }
+  steps:
+  - follow: Choice_Yes_Period
+  - accept: Click_ToContinue
+  - expect: { passage: Gen2_Shared_R1_Obsession_01_Relapse, vars: { creatureCardKept: true } }
+
+- name: 'Creature, introduction: with nobody keeping the card, nothing is remembered'
+  start: Gen2_Creature_R1_Intro_03_CreatureCardOwnerCheck
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, generationPath: 'creature' }
+  steps:
+  - follow: Choice_No_Period
+  - expect: { passage: Gen2_Shared_R1_Obsession_01_Relapse, vars: { creatureCardKept: false } }
+
+- name: 'Creature, introduction: the Obsession rules lead to the first round'
+  start: Gen2_Shared_R1_Obsession_03_AbilityRules
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, generationPath: 'creature' }
+  steps:
+  - follow: Click_ToContinue
+  - expect: { passage: Gen2_Creature_R1_Hub }
+
+- name: 'Creature, round 1: with four players the Suspicion Marker moves 3 spaces'
+  start: Gen2_Creature_R1_Hub
+  vars: { playerCount: 4, players: ['A', 'B', 'C', 'D'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }, suspicionMarkerSpace: 5 }
+  steps:
+  - expect: { vars: { suspicionMarkerSpace: 8 } }
+
+- name: 'Creature, round 1: with three players the Suspicion Marker moves 2 spaces'
+  start: Gen2_Creature_R1_Hub
+  vars: { playerCount: 3, players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }, suspicionMarkerSpace: 5 }
+  steps:
+  - expect: { vars: { suspicionMarkerSpace: 7 }, shows: [Directive_3Player_PassMarker] }
+
+- name: 'Creature, round 1: completing the creature''s Experiment is counted, and play goes back to round 1'
+  start: Gen2_Creature_WrackedWithGuilt
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, letterWriter: 'A', round: 7 }
+  steps:
+  - accept: Click_Return
+  - expect: { passage: Gen2_Creature_R1_Hub, vars: { creatureGuiltCount: 1 } }
+
+- name: 'Creature, round 2: completing the creature''s other Experiment is counted, and play goes back to round 2'
+  start: Gen2_Creature_WrackedWithGuilt
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, letterWriter: 'A', round: 8, creatureGuiltCount: 1 }
+  steps:
+  - accept: Click_Return
+  - expect: { passage: Gen2_Creature_R2_Hub, vars: { creatureGuiltCount: 2 } }
+
+- name: 'Creature, round 3: completing the creature''s Experiment leads back to round 3'
+  start: Gen2_Creature_WrackedWithGuilt
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, letterWriter: 'A', round: 9 }
+  steps:
+  - accept: Click_Return
+  - expect: { passage: Gen2_Creature_R3_Hub, vars: { creatureGuiltCount: 1 } }
+
+# Nobody has met the Count yet, so no debt, no Ball and Chain and no House on the Hill has been stored.
+- name: 'The Count: a first investment of $3 buys the House on the Hill, and he asks for a cure'
+  start: Gen2_Creature_CountMeeting_03_Offer
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, businessmanMeetingPlayer: 'B', round: 8 }
+  steps:
+  - follow: Choice_ThreeDollars
+  - expect: { passage: Gen2_Creature_CountMeeting_05_Accepted, vars: { businessmanDebt: { B: 3 }, houseOnTheHillOwner: 'B' } }
+  - follow: Click_ToContinue
+  - expect: { passage: Gen2_Creature_CountMeeting_06_CureQuestion, vars: { businessmanCureRequest: 'asked', businessmanCurePlayer: 'B' } }
+  - accept: Click_ToContinue
+  - expect: { passage: Gen2_Creature_R2_Hub }
+
+- name: 'The Count: a player who invests $2 gains a Ball and Chain, and no VP'
+  start: Gen2_Creature_CountMeeting_03_Offer
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, businessmanMeetingPlayer: 'A', businessmanCureRequest: 'asked', round: 8 }
+  steps:
+  - follow: Choice_TwoDollars
+  - expect:
+      passage: Gen2_Creature_CountMeeting_05_Accepted
+      vars: { businessmanDebt: { A: 2 }, ballAndChainSoldCount: 1 }
+      shows: [Gen2_Creature_CountMeeting_05_Accepted_Directive_GainBallAndChain]
+      hides: [Gen2_Creature_CountMeeting_05_Accepted_Directive_GainInvestmentVP]
+  - accept: Click_ToContinue
+  - expect: { passage: Gen2_Creature_R2_Hub }
+
+- name: 'The Count: a player who bargained and invests $1 gains VP, and no Ball and Chain'
+  start: Gen2_Creature_CountMeeting_03_Offer
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, businessmanMeetingPlayer: 'A', businessmanCureRequest: 'asked', businessmanBargained: true, round: 9 }
+  draws: { Gen2_Creature_CountMeeting_05_Accepted_InvestmentVP: 3 }
+  steps:
+  - follow: Choice_OneDollar
+  - expect:
+      passage: Gen2_Creature_CountMeeting_05_Accepted
+      shows: [{ key: Gen2_Creature_CountMeeting_05_Accepted_Directive_GainInvestmentVP, with: { investmentVP: 3 } }]
+      hides: [Gen2_Creature_CountMeeting_05_Accepted_Directive_GainBallAndChain]
+  - accept: Click_ToContinue
+  - expect: { passage: Gen2_Creature_R3_Hub }
+
+- name: 'The Count: a player who bargained and invests $2 gains both, and he still asks for a cure'
+  start: Gen2_Creature_CountMeeting_03_Offer
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, businessmanMeetingPlayer: 'A', businessmanBargained: true, round: 9 }
+  draws: { Gen2_Creature_CountMeeting_05_Accepted_InvestmentVP: 2 }
+  steps:
+  - follow: Choice_TwoDollars
+  - expect:
+      shows:
+      - Gen2_Creature_CountMeeting_05_Accepted_Directive_GainBallAndChain
+      - { key: Gen2_Creature_CountMeeting_05_Accepted_Directive_GainInvestmentVP, with: { investmentVP: 2 } }
+  - accept: Click_ToContinue
+  - expect: { passage: Gen2_Creature_CountMeeting_06_CureQuestion }
+  - accept: Click_ToContinue
+  - expect: { passage: Gen2_Creature_R3_Hub }
+
+- name: 'The Asylum: with two players, up to two can donate'
+  start: Gen2_Creature_R2_AsylumInvestment_02_Donation
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, asylumProgram: 'asylumShare' }
+  draws: { Gen2_Creature_R2_AsylumInvestment_02_Donation_AsylumUpgradeCost: 2 }
+  steps:
+  - accept: Click_ToContinue
+  - expect:
+      passage: Gen2_Creature_R2_AsylumInvestment_03_DonorCount
+      vars: { asylumUpgradeCost: 2 }
+      shows: [Gen2_Creature_R2_AsylumInvestment_03_DonorCount_Choice_None, { key: Gen2_Creature_R2_AsylumInvestment_03_DonorCount_Choice_Count, with: { donorCount: 1 } }, { key: Gen2_Creature_R2_AsylumInvestment_03_DonorCount_Choice_Count, with: { donorCount: 2 } }]
+      offers: [{ target: Gen2_Creature_R3_Hub, with: { player: 'A' } }, { target: Gen2_Creature_R3_Hub, with: { player: 'B' } }]
+  - follow: { target: Gen2_Creature_R3_Hub, with: { player: 'B' } }
+  - expect: { passage: Gen2_Creature_R3_Hub, vars: { asylumDonationTotal: 4 } }
+
+- name: 'The Asylum: with four players, one of them can be the only one to donate'
+  start: Gen2_Creature_R2_AsylumInvestment_03_DonorCount
+  vars: { playerCount: 4, players: ['A', 'B', 'C', 'D'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }, asylumUpgradeCost: 2 }
+  steps:
+  - follow: { target: Gen2_Creature_R3_Hub, with: { player: 'A' } }
+  - expect: { passage: Gen2_Creature_R3_Hub, vars: { asylumDonationTotal: 2 } }
+
+- name: 'The Asylum: with four players, all four can donate'
+  start: Gen2_Creature_R2_AsylumInvestment_03_DonorCount
+  vars: { playerCount: 4, players: ['A', 'B', 'C', 'D'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }, asylumUpgradeCost: 1 }
+  steps:
+  - follow: { target: Gen2_Creature_R3_Hub, with: { player: 'D' } }
+  - expect: { passage: Gen2_Creature_R3_Hub, vars: { asylumDonationTotal: 4 } }
+
+- name: 'The Asylum: with nobody donating, it received nothing'
+  start: Gen2_Creature_R2_AsylumInvestment_03_DonorCount
+  vars: { playerCount: 3, players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }, asylumUpgradeCost: 2 }
+  steps:
+  - follow: Gen2_Creature_R2_AsylumInvestment_03_DonorCount_Choice_None
+  - expect: { passage: Gen2_Creature_R3_Hub, vars: { asylumDonationTotal: 0 } }
+
+- name: 'Creature, end: when both received the same, the asylum counts as having received more'
+  start: Gen2_Creature_R3_GenerationEnd_03_ContributionTotals
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, asylumDonationTotal: 3, businessmanDebt: { A: 1, B: 2 } }
+  steps:
+  - expect: { vars: { asylumDonationTotal: 4, donationOutcome: 'asylum' }, shows: [Gen2_Creature_R3_GenerationEnd_03_ContributionTotals_Narrative_DonationsEqual] }
+
+- name: 'Creature, end: nobody ever met the Count, so his men visit nobody, and he can move on with the money'
+  start: Gen2_Creature_R3_GenerationEnd_03_ContributionTotals
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, asylumProgram: 'laborUnion' }
+  draws: { Gen2_Creature_R3_GenerationEnd_06_PaymentDemand_Next: ['Gen2_Creature_R3_GenerationEnd_09_MoneyTalks', 'Gen2_Creature_R3_GenerationEnd_09_CreaturesAid'] }
+  steps:
+  - follow: Click_ToContinue
+  - expect: { passage: Gen2_Creature_R3_GenerationEnd_09_MoneyTalks, vars: { generationTwoOutcome: 'money' } }
+
+- name: 'Creature, end: the Count asks the player he spoke to for the cure before his men collect'
+  start: Gen2_Creature_R3_GenerationEnd_04_CureRequest
+  vars: { playerCount: 3, players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }, businessmanCurePlayer: 'A', businessmanCureRequest: 'asked', businessmanDebt: { B: 1 } }
+  steps:
+  - expect: { passage: Gen2_Creature_R3_GenerationEnd_04_CureRequest, vars: { waitingPlayers: ['B'] } }
+  - follow: Choice_No_Period
+  - follow: Click_ToContinue
+  - expect: { passage: Gen2_Creature_R3_GenerationEnd_06_PaymentDemand, vars: { deviceHolder: 'B' } }
+
+- name: 'Creature, end: with the House on the Hill unsold, its tile goes back to the box (the creature''s aid)'
+  start: Gen2_Creature_R3_GenerationEnd_09_CreaturesAid
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, asylumProgram: 'laborUnion', creatureRequestOutcome: 'met' }
+  steps:
+  - expect: { vars: { generationTwoOutcome: 'creature' }, shows: [Directive_EndGeneration_ReturnAsylumProgram, Directive_EndGeneration_ReturnHouseOnTheHill] }
+
+- name: 'Creature, end: whoever bought the House on the Hill keeps it (the creature''s aid)'
+  start: Gen2_Creature_R3_GenerationEnd_09_CreaturesAid
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, asylumProgram: 'laborUnion', creatureRequestOutcome: 'met', houseOnTheHillOwner: 'B' }
+  steps:
+  - expect: { shows: [Directive_EndGeneration_ReturnAsylumProgram], hides: [Directive_EndGeneration_ReturnHouseOnTheHill] }
+
+- name: 'Creature, end: with the House on the Hill unsold, its tile goes back to the box (money talks)'
+  start: Gen2_Creature_R3_GenerationEnd_09_MoneyTalks
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, asylumProgram: 'laborUnion', donationOutcome: 'asylum' }
+  steps:
+  - expect: { shows: [Directive_EndGeneration_ReturnAsylumProgram, Directive_EndGeneration_ReturnHouseOnTheHill] }
+
+- name: 'Creature, end: whoever bought the House on the Hill keeps it (money talks)'
+  start: Gen2_Creature_R3_GenerationEnd_09_MoneyTalks
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, asylumProgram: 'laborUnion', donationOutcome: 'count', houseOnTheHillOwner: 'A' }
+  steps:
+  - expect: { shows: [Directive_EndGeneration_ReturnAsylumProgram], hides: [Directive_EndGeneration_ReturnHouseOnTheHill] }
+
+- name: 'Creature, end: a creature that got its Experiment takes no revenge, and the asylum''s generation begins'
+  start: Gen2_Creature_R3_GenerationEnd_09_CreaturesAid
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, asylumProgram: 'laborUnion', creatureRequestOutcome: 'met', creatureGuiltCount: 1 }
+  steps:
+  - accept: UIButton_Confirm
+  - follow: Click_ToContinue
+  - expect: { passage: Gen3_Liberal_R1_Intro_01_Acceptance }
+
+- name: 'Creature, end: refused, it takes its revenge; one player helped it once and is shown compassion'
+  start: Gen2_Creature_R3_GenerationEnd_09_CreaturesAid
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, letterWriter: 'A', asylumProgram: 'laborUnion', creatureRequestOutcome: 'notMet', creatureGuiltCount: 1 }
+  steps:
+  - accept: UIButton_Confirm
+  - follow: Click_ToContinue
+  - expect: { passage: Gen2_Creature_R3_GenerationEnd_10_CreaturesRevenge }
+  - accept: Click_ToContinue
+  - expect: { passage: Gen2_Creature_R3_GenerationEnd_11_MinorCompassion }
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Privatized_R1_Intro_01_ConductingBusiness }
+
+- name: 'Creature, end: refused after the asylum received more, with nobody having helped it, there is no compassion'
+  start: Gen2_Creature_R3_GenerationEnd_09_MoneyTalks
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, letterWriter: 'A', asylumProgram: 'laborUnion', donationOutcome: 'asylum', creatureRequestOutcome: 'notMet' }
+  steps:
+  - accept: UIButton_Confirm
+  - follow: Click_ToContinue
+  - expect: { passage: Gen2_Creature_R3_GenerationEnd_10_CreaturesRevenge }
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Liberal_R1_Intro_01_Acceptance }
+
+- name: 'Creature, end: after the Count received more, his generation begins'
+  start: Gen2_Creature_R3_GenerationEnd_09_MoneyTalks
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, asylumProgram: 'laborUnion', donationOutcome: 'count', creatureRequestOutcome: 'met' }
+  steps:
+  - accept: UIButton_Confirm
+  - follow: Click_ToContinue
+  - expect: { passage: Gen3_Privatized_R1_Intro_01_ConductingBusiness }
+
+# --- The foreigners' path ---
+
+- name: 'Foreign, introduction: after the Butcher''s death, the suspect is the Butcher''s Apprentice'
+  start: Gen2_Foreign_R1_Intro_01_HexesAndHysteria
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, killedTownsperson: 'butcher' }
+  steps:
+  - expect: { vars: { apprenticeSuspect: 'butchersApprentice', generationPath: 'foreign', caravanPath: 'foreign' } }
+
+- name: 'Foreign, introduction: after the Blacksmith''s death, the suspect is the Blacksmith''s Apprentice'
+  start: Gen2_Foreign_R1_Intro_01_HexesAndHysteria
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, killedTownsperson: 'blacksmith' }
+  steps:
+  - expect: { vars: { apprenticeSuspect: 'blacksmithsApprentice' } }
+
+- name: 'Foreign, introduction: the VP of a Memorial Brick is drawn where it is first shown'
+  start: Gen2_Foreign_R1_Intro_02_StrengtheningTheTown
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' } }
+  draws: { Gen2_Foreign_R1_Intro_02_StrengtheningTheTown_MemorialBrickVP: 2 }
+  steps:
+  - expect: { vars: { memorialBrickVP: 2 } }
+
+- name: 'Foreign, introduction: the Obsession rules lead to the choice of fortune or misfortune'
+  start: Gen2_Shared_R1_Obsession_03_AbilityRules
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, generationPath: 'foreign' }
+  steps:
+  - follow: Click_ToContinue
+  - expect: { passage: Gen2_Foreign_R1_Intro_03_RevengePlotChoice }
+
+- name: 'Foreign, introduction: a choice of fortune is remembered'
+  start: Gen2_Foreign_R1_Intro_04_Fortune
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, apprenticeSuspect: 'butchersApprentice' }
+  steps:
+  - accept: Click_ToContinue
+  - expect: { passage: Gen2_Foreign_R1_Intro_05_WitchingGame, vars: { revengePlot: 'fortune' } }
+
+- name: 'Foreign, introduction: a choice of misfortune is remembered'
+  start: Gen2_Foreign_R1_Intro_04_Misfortune
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, apprenticeSuspect: 'butchersApprentice' }
+  steps:
+  - accept: Click_ToContinue
+  - expect: { passage: Gen2_Foreign_R1_Intro_05_WitchingGame, vars: { revengePlot: 'misfortune' } }
+
+- name: 'Foreign, introduction: with three players, the apprentice may be behind it all'
+  start: Gen2_Foreign_R1_Intro_06_GameOfHexes
+  vars: { playerCount: 3, players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }, townName: 'Rookford', killedTownsperson: 'butcher', apprenticeSuspect: 'butchersApprentice' }
+  steps:
+  - expect:
+      shows: [Gen2_Foreign_R1_Intro_06_GameOfHexes_Narrative_TwoOrThreePlayers, { key: Gen2_Foreign_R1_Intro_06_GameOfHexes_Narrative_HexTest_TwoOrThreePlayers, with: { apprenticeText: 'restext://Townsperson_ButchersApprentice' } }]
+      hides: [Gen2_Foreign_R1_Intro_06_GameOfHexes_Narrative_FourOrMorePlayers]
+
+- name: 'Foreign, introduction: with four players, one of them is cursed'
+  start: Gen2_Foreign_R1_Intro_06_GameOfHexes
+  vars: { playerCount: 4, players: ['A', 'B', 'C', 'D'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }, townName: 'Rookford', killedTownsperson: 'butcher', apprenticeSuspect: 'butchersApprentice' }
+  steps:
+  - expect:
+      shows: [Gen2_Foreign_R1_Intro_06_GameOfHexes_Narrative_FourOrMorePlayers, Gen2_Foreign_R1_Intro_06_GameOfHexes_Narrative_HexTest_FourOrMorePlayers]
+      hides: [Gen2_Foreign_R1_Intro_06_GameOfHexes_Narrative_TwoOrThreePlayers, Gen2_Foreign_R1_Intro_06_GameOfHexes_Narrative_HexTest_TwoOrThreePlayers]
+
+- name: 'Foreign, round 1: with two players, one Key to the City is enough'
+  start: Gen2_Foreign_R1_Hub
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, firstHexedLocation: 'laborersUnion' }
+  steps:
+  - expect: { shows: [{ key: Gen2_Foreign_R1_Hub_Directive_02, with: { playerCountText: 'restext://Number_Two_Lower' } }], hides: [Directive_3Player_PassMarker] }
+
+- name: 'Foreign, round 1: with three players, one Key to the City is enough'
+  start: Gen2_Foreign_R1_Hub
+  vars: { playerCount: 3, players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }, firstHexedLocation: 'laborersUnion' }
+  steps:
+  - expect: { shows: [{ key: Gen2_Foreign_R1_Hub_Directive_02, with: { playerCountText: 'restext://Number_Three_Lower' } }, Directive_3Player_PassMarker] }
+
+- name: 'Foreign, round 1: with the Church hexed, there are no rumors'
+  start: Gen2_Foreign_R1_Hub
+  vars: { playerCount: 4, players: ['A', 'B', 'C', 'D'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }, firstHexedLocation: 'church' }
+  steps:
+  - expect: { shows: [Gen2_Foreign_R1_Hub_Directive_RumorMill_ChurchHexed], hides: [Click_HereToSpyOnPlayer, Gen2_Foreign_R1_Hub_Directive_02] }
+
+- name: 'Foreign, round 1: the rules for the Memorial, and for the Bank and the Library, lead back to round 1'
+  start: Gen2_Foreign_R1_Hub
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, firstHexedLocation: 'laborersUnion', killedTownsperson: 'butcher' }
+  steps:
+  - expect: { offers: [Click_HereToSpyOnPlayer], hides: [Gen2_Foreign_R1_Hub_Directive_RumorMill_ChurchHexed] }
+  - follow: { target: Gen2_Foreign_TownHallRules }
+  - follow: Click_ToContinue
+  - expect: { passage: Gen2_Foreign_R1_Hub }
+  - follow: { target: Gen2_Foreign_BankAndLibraryRules }
+  - follow: Click_ToContinue
+  - expect: { passage: Gen2_Foreign_R1_Hub }
+
+- name: 'Foreign, round 2: the rules for the Bank and the Library lead back to round 2'
+  start: Gen2_Foreign_R2_Hub
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, secondHexedLocation: 'park', killedTownsperson: 'butcher' }
+  steps:
+  - expect: { shows: [Gen2_Foreign_R1_Hub_Heading_BankAndLibrary] }
+  - follow: { target: Gen2_Foreign_BankAndLibraryRules }
+  - expect: { shows: [Gen2_Foreign_BankAndLibraryRules_Directive_ButcherKilled], hides: [Gen2_Foreign_BankAndLibraryRules_Directive_BlacksmithKilled] }
+  - follow: Click_ToContinue
+  - expect: { passage: Gen2_Foreign_R2_Hub }
+
+- name: 'Foreign, round 3: the rules for the Bank and the Library lead back to round 3'
+  start: Gen2_Foreign_R3_Hub
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, witchHuntOutcome: 'innocentKilled', killedTownsperson: 'blacksmith' }
+  steps:
+  - expect: { shows: [Gen2_Foreign_R1_Hub_Heading_BankAndLibrary] }
+  - follow: { target: Gen2_Foreign_BankAndLibraryRules }
+  - expect: { shows: [Gen2_Foreign_BankAndLibraryRules_Directive_BlacksmithKilled], hides: [Gen2_Foreign_BankAndLibraryRules_Directive_ButcherKilled] }
+  - follow: Click_ToContinue
+  - expect: { passage: Gen2_Foreign_R3_Hub }
+
+- name: 'Foreign, round 1: fortune at 35VP comes once, and play goes back to round 1'
+  start: Gen2_Foreign_R1_Hub
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, firstHexedLocation: 'laborersUnion', revengePlot: 'fortune' }
+  steps:
+  - follow: Click_HereEllipsis_Lower
+  - expect: { passage: Gen2_Foreign_ThirtyFiveVP_Fortune }
+  - accept: Click_Return
+  - expect: { passage: Gen2_Foreign_R1_Hub, vars: { revengePlotResolved: true }, hides: [Heading_StorybookToken_PressingForward] }
+
+- name: 'Foreign, round 2: misfortune at 35VP comes once, and play goes back to round 2'
+  start: Gen2_Foreign_R2_Hub
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, secondHexedLocation: 'park', revengePlot: 'misfortune' }
+  steps:
+  - follow: Click_HereEllipsis_Lower
+  - expect: { passage: Gen2_Foreign_ThirtyFiveVP_Misfortune }
+  - accept: Click_Return
+  - expect: { passage: Gen2_Foreign_R2_Hub, vars: { revengePlotResolved: true }, hides: [Heading_StorybookToken_PressingForward] }
+
+- name: 'Foreign, round 3: fortune at 35VP comes once, and play goes back to round 3'
+  start: Gen2_Foreign_R3_Hub
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, witchHuntOutcome: 'innocentKilled', revengePlot: 'fortune' }
+  steps:
+  - follow: Click_HereEllipsis_Lower
+  - expect: { passage: Gen2_Foreign_ThirtyFiveVP_Fortune }
+  - accept: Click_Return
+  - expect: { passage: Gen2_Foreign_R3_Hub, vars: { revengePlotResolved: true }, hides: [Heading_StorybookToken_PressingForward] }
+
+- name: 'The Memorial: after a vote for Strength, whoever did not pay also gains Occult Knowledge'
+  start: Gen2_Foreign_R1_Memorial_03_VoteResult
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' } }
+  steps:
+  - follow: Gen2_Foreign_R1_Memorial_03_VoteResult_Choice_Strength
+  - expect:
+      shows: [Gen2_Foreign_R1_Memorial_04_VaguePromise_Narrative_WallBuilt, Gen2_Foreign_R1_Memorial_04_VaguePromise_Directive_WallBuilt_BuyBrick, Gen2_Foreign_R1_Memorial_04_VaguePromise_Directive_WallBuilt_NoBrick, Gen2_Foreign_R1_Memorial_04_VaguePromise_Directive_RomaniVisits]
+      hides: [Gen2_Foreign_R1_Memorial_04_VaguePromise_Narrative_WallNotBuilt, Gen2_Foreign_R1_Memorial_04_VaguePromise_Directive_WallNotBuilt_BuyBrick, Gen2_Foreign_R1_Memorial_04_VaguePromise_Directive_WallNotBuilt_NoBrick]
+  - accept: Click_ToContinue
+  - expect: { passage: Gen2_Foreign_R1_Hex_01_LocationSelect, vars: { waitingPlayers: ['A', 'B'] } }
+
+- name: 'The Memorial: after a vote for Acceptance, whoever did not pay gains only a Market token'
+  start: Gen2_Foreign_R1_Memorial_03_VoteResult
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' } }
+  steps:
+  - follow: Gen2_Foreign_R1_Memorial_03_VoteResult_Choice_Acceptance
+  - expect:
+      shows: [Gen2_Foreign_R1_Memorial_04_VaguePromise_Narrative_WallNotBuilt, Gen2_Foreign_R1_Memorial_04_VaguePromise_Directive_WallNotBuilt_BuyBrick, Gen2_Foreign_R1_Memorial_04_VaguePromise_Directive_WallNotBuilt_NoBrick, Gen2_Foreign_R1_Memorial_04_VaguePromise_Directive_RomaniVisits]
+      hides: [Gen2_Foreign_R1_Memorial_04_VaguePromise_Narrative_WallBuilt, Gen2_Foreign_R1_Memorial_04_VaguePromise_Directive_WallBuilt_BuyBrick, Gen2_Foreign_R1_Memorial_04_VaguePromise_Directive_WallBuilt_NoBrick]
+
+- name: 'Foreign, round 2: when the apprentice is the witch, the apprentice''s second Location is hexed'
+  start: Gen2_Foreign_R1_Hex_02_Placement
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, witch: 'apprentice', secondHexLocation: { A: 'park', B: 'park' } }
+  draws: { Gen2_Foreign_R1_Hex_02_Placement_ApprenticeSecondHexLocation: ['cemetery', 'park', 'buildersOffice'] }
+  steps:
+  - expect: { vars: { secondHexedLocation: 'cemetery' }, shows: [{ key: Gen2_Foreign_R1_Hex_02_Placement_Directive, with: { hexedLocationText: 'restext://Location_Cemetery' } }] }
+
+- name: 'Foreign, round 2: a rumor tells where the apprentice is hexing, and the Memorial''s rules lead back to round 2'
+  start: Gen2_Foreign_R2_RumorMill_02_Rumor
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, apprenticeSuspect: 'blacksmithsApprentice', apprenticeSecondHexLocation: 'buildersOffice', secondHexedLocation: 'park', investigatedSuspect: 'apprentice' }
+  steps:
+  - expect: { shows: [{ key: Narrative_WitnessedHexing, with: { suspectText: 'restext://Townsperson_BlacksmithsApprentice', hexLocationText: 'restext://Location_BuildersOffice' } }] }
+  - follow: Click_ToContinue
+  - expect: { passage: Gen2_Foreign_R2_Hub }
+  - follow: { target: Gen2_Foreign_TownHallRules }
+  - follow: Click_ToContinue
+  - expect: { passage: Gen2_Foreign_R2_Hub }
+
+- name: 'Foreign, round 3: after the witch''s death the hexed Location stays closed, and the Memorial''s rules lead back to round 3'
+  start: Gen2_Foreign_R3_Hub
+  vars: { playerCount: 4, players: ['A', 'B', 'C', 'D'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }, witchHuntOutcome: 'witchKilled' }
+  steps:
+  - expect: { shows: [Gen2_Foreign_R3_Hub_Directive_WitchingHour] }
+  - follow: { target: Gen2_Foreign_TownHallRules }
+  - follow: Click_ToContinue
+  - expect: { passage: Gen2_Foreign_R3_Hub }
+
+- name: 'Foreign, end: the generation can end with the Memorial; the unused token on space 35 is returned'
+  start: Gen2_Foreign_R3_GenerationEnd_01_PhilanthropistHonored
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, townName: 'Rookford', newspaper: 'ledger' }
+  draws:
+    Gen2_Foreign_R3_GenerationEnd_01_PhilanthropistHonored_MostBricksVP: 4
+    Gen2_Foreign_R3_GenerationEnd_01_PhilanthropistHonored_Next: ['Gen2_Foreign_R3_GenerationEnd_02_MemorialFate', 'Gen2_Foreign_R3_GenerationEnd_02_WitchHuntFate']
+    Gen2_Foreign_R3_GenerationEnd_02_MemorialFate_WallHeightTwoPlayers: 3
+  steps:
+  - expect: { shows: [{ key: Gen2_Foreign_R3_GenerationEnd_01_PhilanthropistHonored_Directive_01, with: { mostBricksVP: 4 } }] }
+  - accept: Click_ToContinue
+  - expect:
+      passage: Gen2_Foreign_R3_GenerationEnd_02_MemorialFate
+      vars: { generationTwoOutcome: 'wall', wallHeight: 3 }
+      shows: [Directive_EndGeneration_ReturnStorybookTokenOnSpaceThirtyFive, { key: Gen2_Foreign_R3_GenerationEnd_02_MemorialFate_Directive_BuildMemorialWall_Fragment, with: { wallHeight: 3 } }]
+  - accept: UIButton_Confirm
+  - follow: Gen2_Foreign_R3_GenerationEnd_02_MemorialFate_Choice_BuildMemorialWall
+  - expect: { passage: Gen3_Isolation_R1_Intro_01_IsolationAndIgnorance }
+
+- name: 'Foreign, end: with three players the wall takes 4 to 8 bricks; a used token on space 35 is not returned'
+  start: Gen2_Foreign_R3_GenerationEnd_02_MemorialFate
+  vars: { playerCount: 3, players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }, townName: 'Rookford', newspaper: 'ledger', revengePlotResolved: true }
+  draws: { Gen2_Foreign_R3_GenerationEnd_02_MemorialFate_WallHeightThreePlayers: 6 }
+  steps:
+  - expect: { vars: { wallHeight: 8 }, shows: [Directive_EndGeneration], hides: [Directive_EndGeneration_ReturnStorybookTokenOnSpaceThirtyFive] }
+  - accept: UIButton_Confirm
+  - follow: Gen2_Foreign_R3_GenerationEnd_02_MemorialFate_Choice_BuildProperMemorial
+  - expect: { passage: Gen3_Tension_R1_Intro_01_OldHabits }
+
+- name: 'Foreign, end: with four players the wall takes 6 to 9 bricks'
+  start: Gen2_Foreign_R3_GenerationEnd_02_MemorialFate
+  vars: { playerCount: 4, players: ['A', 'B', 'C', 'D'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }, townName: 'Rookford', newspaper: 'ledger' }
+  draws: { Gen2_Foreign_R3_GenerationEnd_02_MemorialFate_WallHeightFourPlayers: 3 }
+  steps:
+  - expect: { vars: { wallHeight: 6 }, shows: [{ key: Gen2_Foreign_R3_GenerationEnd_02_MemorialFate_Directive_BuildMemorialWall_Fragment, with: { wallHeight: 6 } }] }
+
+- name: 'Foreign, end: the generation can end with the witch hunt; after an innocent''s death the town isolates itself'
+  start: Gen2_Foreign_R3_GenerationEnd_01_PhilanthropistHonored
+  vars: { playerCount: 4, players: ['A', 'B', 'C', 'D'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }, townName: 'Rookford', newspaper: 'ledger', witch: 'A', innocentAccused: 'B', apprenticeSuspect: 'butchersApprentice', witchHuntOutcome: 'innocentKilled', revengePlotResolved: true }
+  draws: { Gen2_Foreign_R3_GenerationEnd_01_PhilanthropistHonored_Next: ['Gen2_Foreign_R3_GenerationEnd_02_WitchHuntFate', 'Gen2_Foreign_R3_GenerationEnd_02_MemorialFate'] }
+  steps:
+  - accept: Click_ToContinue
+  - expect:
+      passage: Gen2_Foreign_R3_GenerationEnd_02_WitchHuntFate
+      vars: { generationTwoOutcome: 'witch' }
+      shows: [Directive_EndGeneration, Gen2_Foreign_R3_GenerationEnd_02_WitchHuntFate_Narrative_04]
+      hides: [Directive_EndGeneration_ReturnStorybookTokenOnSpaceThirtyFive, Gen2_Foreign_R3_GenerationEnd_02_WitchHuntFate_Narrative_02]
+  - accept: UIButton_Confirm
+  - follow: Click_ToContinue
+  - expect: { passage: Gen3_Isolation_R1_Intro_01_IsolationAndIgnorance }
+
+- name: 'Foreign, end: after the witch''s death the town grows tense; the unused token on space 35 is returned'
+  start: Gen2_Foreign_R3_GenerationEnd_02_WitchHuntFate
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, townName: 'Rookford', newspaper: 'ledger', witch: 'A', apprenticeSuspect: 'butchersApprentice', witchHuntOutcome: 'witchKilled' }
+  steps:
+  - expect: { shows: [Directive_EndGeneration_ReturnStorybookTokenOnSpaceThirtyFive, Gen2_Foreign_R3_GenerationEnd_02_WitchHuntFate_Narrative_02], hides: [Gen2_Foreign_R3_GenerationEnd_02_WitchHuntFate_Narrative_04] }
+  - accept: UIButton_Confirm
+  - follow: Click_ToContinue
+  - expect: { passage: Gen3_Tension_R1_Intro_01_OldHabits }
+
+# Generation 2 stores nothing about the caravan's visits or the identity checks, which Generation 3 counts from zero.
+- name: 'After Generation 2: nobody has been verified yet, so the card for it is shown'
+  start: Gen3_Isolation_R1_Hub
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, generationTwoOutcome: 'wall' }
+  steps:
+  - expect: { vars: { identifiedPlayerCount: 0 }, shows: [Heading_StorybookToken_VerificationOfIdentity] }
+
+- name: 'After Generation 2: a caravan that never came is missed at the end'
+  start: Gen3_Isolation_R3_GenerationEnd_01_NeglectedByCaravan
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, townName: 'Rookford', newspaper: 'ledger' }
+  steps:
+  - expect: { vars: { caravanVisitCount: 0 }, shows: [Narrative_NewspaperRegretsNoRomaniCaravan] }
+
+# --- Which text a player count, a choice or a death shows, and where each round returns to ---
+
+- name: 'Creature, introduction: the creature''s path is remembered'
+  start: Gen2_Creature_R1_Intro_01_TowardsCivility
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' } }
+  steps:
+  - expect: { vars: { generationPath: 'creature' } }
+
+- name: 'Creature, introduction: the Relapse is about the creature'
+  start: Gen2_Shared_R1_Obsession_01_Relapse
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, generationPath: 'creature' }
+  steps:
+  - expect: { shows: [Gen2_Shared_R1_Obsession_01_Relapse_Narrative_Creature], hides: [Gen2_Shared_R1_Obsession_01_Relapse_Narrative_Foreign] }
+
+- name: 'Foreign, introduction: the Relapse is about the foreigners'
+  start: Gen2_Shared_R1_Obsession_01_Relapse
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, generationPath: 'foreign' }
+  steps:
+  - expect: { shows: [Gen2_Shared_R1_Obsession_01_Relapse_Narrative_Foreign], hides: [Gen2_Shared_R1_Obsession_01_Relapse_Narrative_Creature] }
+
+- name: 'The Count: a player he turns away in round 2 goes back to round 2'
+  start: Gen2_Creature_CountMeeting_05_Declined
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, businessmanMeetingPlayer: 'A', round: 8 }
+  steps:
+  - follow: Click_ToContinue
+  - expect: { passage: Gen2_Creature_R2_Hub }
+
+- name: 'The Count: a player he turns away in round 3 goes back to round 3'
+  start: Gen2_Creature_CountMeeting_05_Declined
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, businessmanMeetingPlayer: 'A', round: 9 }
+  steps:
+  - follow: Click_ToContinue
+  - expect: { passage: Gen2_Creature_R3_Hub }
+
+- name: 'Foreign, introduction: with three players, the apprentice is suspected too'
+  start: Gen2_Foreign_R1_Intro_05_WitchingGame
+  vars: { playerCount: 3, players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }, apprenticeSuspect: 'butchersApprentice' }
+  steps:
+  - expect: { shows: [Gen2_Foreign_R1_Intro_05_WitchingGame_Narrative_02] }
+
+- name: 'Foreign, introduction: with four players, only the players are suspected'
+  start: Gen2_Foreign_R1_Intro_05_WitchingGame
+  vars: { playerCount: 4, players: ['A', 'B', 'C', 'D'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }, apprenticeSuspect: 'butchersApprentice' }
+  steps:
+  - expect: { hides: [Gen2_Foreign_R1_Intro_05_WitchingGame_Narrative_02] }
+
+- name: 'Foreign, introduction: after the Butcher''s death, the Village Chronicle is turned to page 12'
+  start: Gen2_Foreign_R1_Intro_06_GameOfHexes
+  vars: { playerCount: 4, players: ['A', 'B', 'C', 'D'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }, townName: 'Rookford', killedTownsperson: 'butcher', apprenticeSuspect: 'butchersApprentice' }
+  steps:
+  - expect: { shows: [Gen2_Foreign_R1_Intro_06_GameOfHexes_Directive_TurnToPageTwelve], hides: [Gen2_Foreign_R1_Intro_06_GameOfHexes_Directive_TurnToPageThirteen] }
+
+- name: 'Foreign, introduction: after the Blacksmith''s death, the Village Chronicle is turned to page 13'
+  start: Gen2_Foreign_R1_Intro_06_GameOfHexes
+  vars: { playerCount: 4, players: ['A', 'B', 'C', 'D'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }, townName: 'Rookford', killedTownsperson: 'blacksmith', apprenticeSuspect: 'blacksmithsApprentice' }
+  steps:
+  - expect: { shows: [Gen2_Foreign_R1_Intro_06_GameOfHexes_Directive_TurnToPageThirteen], hides: [Gen2_Foreign_R1_Intro_06_GameOfHexes_Directive_TurnToPageTwelve] }
+
+- name: 'Foreign, round 1: misfortune at 35VP comes once, and play goes back to round 1'
+  start: Gen2_Foreign_R1_Hub
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, firstHexedLocation: 'laborersUnion', revengePlot: 'misfortune' }
+  steps:
+  - follow: Click_HereEllipsis_Lower
+  - expect: { passage: Gen2_Foreign_ThirtyFiveVP_Misfortune }
+  - accept: Click_Return
+  - expect: { passage: Gen2_Foreign_R1_Hub, vars: { revengePlotResolved: true } }
+
+- name: 'Foreign, round 2: fortune at 35VP comes once, and play goes back to round 2'
+  start: Gen2_Foreign_R2_Hub
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, secondHexedLocation: 'park', revengePlot: 'fortune' }
+  steps:
+  - follow: Click_HereEllipsis_Lower
+  - expect: { passage: Gen2_Foreign_ThirtyFiveVP_Fortune }
+  - accept: Click_Return
+  - expect: { passage: Gen2_Foreign_R2_Hub, vars: { revengePlotResolved: true } }
+
+- name: 'Foreign, round 3: misfortune at 35VP comes once, and play goes back to round 3'
+  start: Gen2_Foreign_R3_Hub
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, witchHuntOutcome: 'innocentKilled', revengePlot: 'misfortune' }
+  steps:
+  - follow: Click_HereEllipsis_Lower
+  - expect: { passage: Gen2_Foreign_ThirtyFiveVP_Misfortune }
+  - accept: Click_Return
+  - expect: { passage: Gen2_Foreign_R3_Hub, vars: { revengePlotResolved: true } }
+
+- name: 'Foreign, round 1: with three players, nothing rewards the second-most bricks'
+  start: Gen2_Foreign_R1_Hub
+  vars: { playerCount: 3, players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }, firstHexedLocation: 'laborersUnion' }
+  steps:
+  - expect: { hides: [Reward_SecondMostBricks] }
+  - follow: { target: Gen2_Foreign_TownHallRules }
+  - expect: { hides: [Reward_SecondMostBricks] }
+
+- name: 'Foreign, round 1: with four players, the hub and the rules reward the second-most bricks'
+  start: Gen2_Foreign_R1_Hub
+  vars: { playerCount: 4, players: ['A', 'B', 'C', 'D'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }, firstHexedLocation: 'laborersUnion' }
+  steps:
+  - expect: { shows: [Reward_SecondMostBricks] }
+  - follow: { target: Gen2_Foreign_TownHallRules }
+  - expect: { shows: [Reward_SecondMostBricks] }
+
+- name: 'Foreign, round 2: with three players, only the most bricks are rewarded'
+  start: Gen2_Foreign_R2_Hub
+  vars: { playerCount: 3, players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }, secondHexedLocation: 'park' }
+  steps:
+  - expect: { shows: [Reward_MostBricks_KeyToCity], hides: [Reward_SecondMostBricks] }
+
+- name: 'Foreign, round 2: with four players, the second-most bricks are rewarded too'
+  start: Gen2_Foreign_R2_Hub
+  vars: { playerCount: 4, players: ['A', 'B', 'C', 'D'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }, secondHexedLocation: 'park' }
+  steps:
+  - expect: { shows: [Reward_MostBricks_KeyToCity, Reward_SecondMostBricks] }
+
+- name: 'Foreign, round 3: with three players and the witch still free, neither the hexed Location nor the second-most bricks are mentioned'
+  start: Gen2_Foreign_R3_Hub
+  vars: { playerCount: 3, players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }, witchHuntOutcome: 'innocentKilled' }
+  steps:
+  - expect: { hides: [Gen2_Foreign_R3_Hub_Directive_WitchingHour, Reward_SecondMostBricks] }
+
+- name: 'Foreign, round 3: with four players, the second-most bricks are rewarded too'
+  start: Gen2_Foreign_R3_Hub
+  vars: { playerCount: 4, players: ['A', 'B', 'C', 'D'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }, witchHuntOutcome: 'innocentKilled' }
+  steps:
+  - expect: { shows: [Reward_SecondMostBricks] }
+
+- name: 'The witch hunt: once the apprentice is found to be the witch, the witch counts as killed'
+  start: Gen2_Foreign_R2_WitchHunt_04_CurseRemoved
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, witch: 'apprentice', apprenticeSuspect: 'butchersApprentice', featuredPlayer: 'A' }
+  steps:
+  - expect: { vars: { witchHuntOutcome: 'witchKilled' } }
+
+- name: 'Foreign, end: with three players, the second-most bricks gain nothing'
+  start: Gen2_Foreign_R3_GenerationEnd_01_PhilanthropistHonored
+  vars: { playerCount: 3, players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }, townName: 'Rookford', newspaper: 'ledger' }
+  steps:
+  - expect: { hides: [Gen2_Foreign_R3_GenerationEnd_01_PhilanthropistHonored_Directive_02] }
+
+- name: 'Foreign, end: with four players, the second-most bricks gain a reward'
+  start: Gen2_Foreign_R3_GenerationEnd_01_PhilanthropistHonored
+  vars: { playerCount: 4, players: ['A', 'B', 'C', 'D'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }, townName: 'Rookford', newspaper: 'ledger' }
+  steps:
+  - expect: { shows: [Gen2_Foreign_R3_GenerationEnd_01_PhilanthropistHonored_Directive_02] }

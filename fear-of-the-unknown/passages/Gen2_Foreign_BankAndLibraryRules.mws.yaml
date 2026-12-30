@@ -1,0 +1,70 @@
+﻿# ../.source/FearoftheUnknown_Eng_v15.cs:31272
+---
+format: 'mws/0.6'
+passage_id: 'Gen2_Foreign_BankAndLibraryRules'
+# ../en-US.restext:1929 | "Bank and Library"
+title: 'restext://Gen2_Foreign_BankAndLibraryRules_Title'
+layout: 'narration'
+nodes:
+- type: 'switch'
+  on: 'round'
+  cases:
+  - match: 4
+    nodes:
+    - type: 'let'
+      var: 'nextPassage'
+      expr: '"Gen2_Foreign_R1_Hub"' # ./Gen2_Foreign_R1_Hub.mws.yaml
+  - match: 5
+    nodes:
+    - type: 'let'
+      var: 'nextPassage'
+      expr: '"Gen2_Foreign_R2_Hub"' # ./Gen2_Foreign_R2_Hub.mws.yaml
+  default:
+  - type: 'let'
+    var: 'nextPassage'
+    expr: '"Gen2_Foreign_R3_Hub"' # ./Gen2_Foreign_R3_Hub.mws.yaml
+# ../.source/FearoftheUnknown_Eng_v15.cs:31281
+- type: 'text'
+  # ../en-US.restext:1930 | "**Bank**"
+  value: 'restext://Gen2_Foreign_BankAndLibraryRules_Heading_Bank'
+# ../.source/FearoftheUnknown_Eng_v15.cs:31283
+- type: 'break'
+# ../.source/FearoftheUnknown_Eng_v15.cs:31284
+- type: 'text'
+  # ../en-US.restext:1931 | "When you visit the Bank, ..."
+  value: 'restext://Gen2_Foreign_BankAndLibraryRules_Directive_Bank'
+# ../.source/FearoftheUnknown_Eng_v15.cs:31300
+- type: 'break'
+  style: 'paragraph'
+# ../.source/FearoftheUnknown_Eng_v15.cs:31304
+- type: 'text'
+  # ../en-US.restext:1932 | "**Library**"
+  value: 'restext://Gen2_Foreign_BankAndLibraryRules_Heading_Library'
+# ../.source/FearoftheUnknown_Eng_v15.cs:31306
+- type: 'break'
+# ../.source/FearoftheUnknown_Eng_v15.cs:31307
+- type: 'text'
+  # ../en-US.restext:1933 | "When you visit the Librar..."
+  value: 'restext://Gen2_Foreign_BankAndLibraryRules_Directive_Library'
+# ../.source/FearoftheUnknown_Eng_v15.cs:31316
+- type: 'conditional'
+  if: 'killedTownsperson == "blacksmith"'
+  then:
+  # ../.source/FearoftheUnknown_Eng_v15.cs:31318
+  - type: 'text'
+    # ../en-US.restext:1935 | "_Due to the death of the ..."
+    value: 'restext://Gen2_Foreign_BankAndLibraryRules_Directive_BlacksmithKilled'
+  else:
+  # ../.source/FearoftheUnknown_Eng_v15.cs:31323
+  - type: 'text'
+    # ../en-US.restext:1934 | "_Due to the death of the ..."
+    value: 'restext://Gen2_Foreign_BankAndLibraryRules_Directive_ButcherKilled'
+# ../.source/FearoftheUnknown_Eng_v15.cs:31326
+- type: 'break'
+  style: 'paragraph'
+# ../.source/FearoftheUnknown_Eng_v15.cs:31329
+- type: 'link'
+  # ../en-US.restext:28 | "Click to continue..."
+  label: 'restext://Click_ToContinue'
+  target: '${nextPassage}'
+  snapshot: true
