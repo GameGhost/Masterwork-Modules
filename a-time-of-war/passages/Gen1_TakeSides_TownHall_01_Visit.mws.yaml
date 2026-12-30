@@ -31,7 +31,25 @@ nodes:
 # The guard, the gentleman and the mayor's assistant can each be met only once in the game.
 - type: 'let'
   var: 'townHallPeople'
-  expr: '["hunchedFigure", "protesters", "elderlyWoman", ..guardVisited ? [] : ["guard"], ..gentlemanVisited ? [] : ["gentleman"], ..mayorsAssistantVisited ? [] : ["mayorsAssistant"]]'
+  expr: '["hunchedFigure", "protesters", "elderlyWoman"]'
+- type: 'conditional'
+  if: '!guardVisited'
+  then:
+  - type: 'let'
+    var: 'townHallPeople'
+    expr: '[..townHallPeople, "guard"]'
+- type: 'conditional'
+  if: '!gentlemanVisited'
+  then:
+  - type: 'let'
+    var: 'townHallPeople'
+    expr: '[..townHallPeople, "gentleman"]'
+- type: 'conditional'
+  if: '!mayorsAssistantVisited'
+  then:
+  - type: 'let'
+    var: 'townHallPeople'
+    expr: '[..townHallPeople, "mayorsAssistant"]'
 # ../.source/ATimeofWar_Eng_v8.cs:1681
 - type: 'let'
   var: 'offeredPeople'
