@@ -317,7 +317,7 @@ tests:
     playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
     creatureRequestOutcome: 'notMet'
   steps:
-  - expect: { shows: [Gen3_Liberal_R1_Hub_Directive_TurnToPageEleven] }
+  - expect: { shows: [Gen3_Liberal_R1_Hub_Directive_TurnToPageEleven, Directive_3Player_PassMarker] }
   - follow: { target: 'Gen3_Shared_HuntRules' }
   - follow: Click_Return
   - expect: { passage: Gen3_Liberal_R1_Hub, hides: [Gen3_Liberal_R1_Hub_Directive_TurnToPageEleven] }
@@ -330,4 +330,14 @@ tests:
     playerName: { A: 'Ada', B: 'Ben' }
     creatureRequestOutcome: 'met'
   steps:
-  - expect: { vars: { liberalR1SetupDone: true }, shows: [Gen3_Liberal_R1_Hub_Directive_TurnToPageTen] }
+  - expect: { vars: { liberalR1SetupDone: true }, shows: [Gen3_Liberal_R1_Hub_Directive_TurnToPageTen], hides: [Directive_3Player_PassMarker] }
+
+- name: 'Acceptance, round 1, three players: the marker''s extra pass, also when the creature''s request was met'
+  start: Gen3_Liberal_R1_Hub
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    creatureRequestOutcome: 'met'
+  steps:
+  - expect: { shows: [Gen3_Liberal_R1_Hub_Directive_TurnToPageTen, Directive_3Player_PassMarker] }
