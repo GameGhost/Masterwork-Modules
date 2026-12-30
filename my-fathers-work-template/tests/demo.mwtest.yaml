@@ -51,3 +51,63 @@ tests:
       shows: [Demo_SurveyResult_Narrative]
   - accept: Demo_SurveyResult_Button_RevealVotes
   - expect: { passage: Demo_Hub }
+
+# The guest book is a once-per-player event (AUTHORING.md). A `follow` without `with:` fails unless exactly one
+# name is listed, which is how these tests show that the players who have signed aren't.
+- name: 'Guest book: a player who has signed is not listed again, and the link goes once both have'
+  start: Demo_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+  steps:
+  - follow: Demo_Hub_Click_GuestBook
+  - expect:
+      passage: Demo_GuestBook_01_SignIn
+      offers: [{ target: Demo_GuestBook_02_Signed, with: { player: 'A' } }, { target: Demo_GuestBook_02_Signed, with: { player: 'B' } }]
+  - follow: { target: Demo_GuestBook_02_Signed, with: { player: 'B' } }
+  - expect:
+      passage: Demo_GuestBook_02_Signed
+      vars: { demoGuestBookSigner: 'B' }
+      shows: [Demo_GuestBook_02_Signed_Narrative]
+  - follow: Demo_BackToSquare
+  - follow: Demo_Hub_Click_GuestBook
+  - follow: { target: Demo_GuestBook_02_Signed }
+  - expect:
+      vars: { demoGuestBookSigner: 'A' }
+  - follow: Demo_BackToSquare
+  - expect:
+      passage: Demo_Hub
+      hides: [Demo_Hub_Click_GuestBook]
+
+- name: 'Guest book: with three players, the link stays until the third has signed'
+  start: Demo_Hub
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    demoGuestBookSigned: { A: true, B: true }
+  steps:
+  - follow: Demo_Hub_Click_GuestBook
+  - follow: { target: Demo_GuestBook_02_Signed }
+  - expect:
+      vars: { demoGuestBookSigner: 'C' }
+  - follow: Demo_BackToSquare
+  - expect:
+      hides: [Demo_Hub_Click_GuestBook]
+
+- name: 'Guest book: with four players, the link stays until the fourth has signed'
+  start: Demo_Hub
+  vars:
+    playerCount: 4
+    players: ['A', 'B', 'C', 'D']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
+    demoGuestBookSigned: { A: true, C: true, D: true }
+  steps:
+  - follow: Demo_Hub_Click_GuestBook
+  - follow: { target: Demo_GuestBook_02_Signed }
+  - expect:
+      vars: { demoGuestBookSigner: 'B' }
+  - follow: Demo_BackToSquare
+  - expect:
+      hides: [Demo_Hub_Click_GuestBook]

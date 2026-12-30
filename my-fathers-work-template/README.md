@@ -6,6 +6,9 @@ screenshotted in a running app before being copied into real scenario modules �
 pulled out into a shared asset-pack dependency (see the `dependencies: []` TODO in every module's
 `manifest.yaml`).
 
+**Writing a module?** [AUTHORING.md](AUTHORING.md) has the standard patterns every scenario follows, each with
+an example to copy.
+
 ## Viewing it
 
 ```powershell
@@ -144,7 +147,7 @@ actual engine change — but nesting one level deep (which is all this needs) al
 
 ## Demo Module (logic/expression showcase)
 
-`Demo_Hub.mws.yaml` and the passages it links to (`Demo_Well`, `Demo_Survey`, `Demo_SurveyResult`,
+`Demo_Hub.mws.yaml` and the passages it leads to (`Demo_Well`, `Demo_Survey`, `Demo_SurveyResult`, `Demo_GuestBook_*`,
 `Demo_Rumors`, `Demo_Ending`) are a separate, small, actually-playable scenario — not another entry
 in the layout catalog above (they reuse the plain `narration` layout throughout, aside from the
 popup layouts noted below). Reached from the Layout Showcase hub's own "Demo Module" section. Where
@@ -165,6 +168,9 @@ the layout catalog exercises *visual* chrome, this exercises MWS *logic and expr
   "Replacing voting/bidding" above — `voting`/`bidding` themselves are retired, no longer
   engine-special-cased, so this is the *only* correct way to build a reveal-countdown interaction
   now.
+- A once-per-player event, the guest book (`Demo_GuestBook_01_SignIn`, `Demo_GuestBook_02_Signed`): the
+  sign-in lists only the players who haven't signed, and the hub's link goes once everyone has. It's the
+  example for that pattern in [AUTHORING.md](AUTHORING.md#once-per-player-events).
 - A `.shuffled()` array iterated in full via `foreach` (`Demo_Rumors`).
 - An intentionally-unresolved `{icon:...}` reference on `Demo_Hub` (shown as the engine's own
   fallback icon).
