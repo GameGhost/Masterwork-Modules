@@ -140,6 +140,17 @@ tests:
   - follow: { target: Gen1_Mania_FameToken_02_Claimed, with: { player: 'B' } }
   - expect: { passage: Gen1_Mania_FameToken_02_Claimed, vars: { tenVPTokenClaimed: 1, obsessionNumber: { B: 1, A: 0 }, obsessionChosen: { B: true } } }
 
+- name: 'With two players, fame claimed after an over-achievement is an over-achievement too'
+  start: Gen1_Mania_FameToken_01_SignIn
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    obsessionTokenClaimCount: 3
+    obsessionChosen: { A: true, B: true }
+  steps:
+  - expect: { passage: Gen1_Mania_OverAchievement, vars: { tenVPTokenClaimed: 1 } }
+
 - name: 'With three players, the one who has an Obsession cannot claim knowledge'
   start: Gen1_Mania_KnowledgeToken_01_SignIn
   vars:
