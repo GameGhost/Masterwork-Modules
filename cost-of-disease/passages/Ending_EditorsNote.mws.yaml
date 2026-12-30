@@ -5,44 +5,44 @@
 ---
 format: 'mws/0.6'
 passage_id: 'Ending_EditorsNote'
-# ../en-US.restext:2007 | "Editor's note"
+# ../en-US.restext:2001 | "Editor's note"
 title: 'restext://Ending_EditorsNote_Title'
-# ../en-US.restext:2008 | "August 1923"
+# ../en-US.restext:2002 | "August 1923"
 subtitle: 'restext://Ending_EditorsNote_Subtitle'
 layout: 'narration'
 nodes:
 # ../.source/TheCostofDisease_Eng_v10.cs:32739
 - type: 'text'
-  # ../en-US.restext:2009 | "Hello Ensign,"
+  # ../en-US.restext:2003 | "Hello Ensign,"
   value: 'restext://Ending_EditorsNote_Narrative_01'
 # ../.source/TheCostofDisease_Eng_v10.cs:32740
 - type: 'break'
 # ../.source/TheCostofDisease_Eng_v10.cs:32741
 - type: 'text'
-  # ../en-US.restext:2010 | "I've looked over the manu..."
+  # ../en-US.restext:2004 | "I've looked over the manu..."
   value: 'restext://Ending_EditorsNote_Narrative_02'
 # ../.source/TheCostofDisease_Eng_v10.cs:32742
 - type: 'break'
   style: 'paragraph'
-# ../.source/TheCostofDisease_Eng_v10.cs:32744
-- type: 'text'
-  # ../en-US.restext:2011 | "If I may paraphrase: A sc..."
-  value: 'restext://Ending_EditorsNote_Narrative_Opening_Fragment'
 # ../.source/TheCostofDisease_Eng_v10.cs:32747
 - type: 'conditional'
   if: 'cureOutcome == "yellowFeverCure"'
   then:
   # ../.source/TheCostofDisease_Eng_v10.cs:32749
   - type: 'text'
-    # ../en-US.restext:2012 | "\"which is further improv..."
-    value: 'restext://Ending_EditorsNote_Narrative_YellowFeverCure_Fragment'
+    # ../en-US.restext:2006 | "If I may paraphrase: A sc..."
+    value: 'restext://Ending_EditorsNote_Narrative_Opening_YellowFeverCure'
+  else:
+  - type: 'text'
+    # ../en-US.restext:2005 | "If I may paraphrase: A sc..."
+    value: 'restext://Ending_EditorsNote_Narrative_Opening'
 # ../.source/TheCostofDisease_Eng_v10.cs:32752
 - type: 'conditional'
   if: 'symposiumOutcome == "success"'
   then:
   # ../.source/TheCostofDisease_Eng_v10.cs:32754
   - type: 'text'
-    # ../en-US.restext:2013 | "After which, they put on ..."
+    # ../en-US.restext:2007 | "After which, they put on ..."
     value: 'restext://Ending_EditorsNote_Narrative_UniversityBuilt_Fragment'
 # ../.source/TheCostofDisease_Eng_v10.cs:32757
 - type: 'conditional'
@@ -50,32 +50,32 @@ nodes:
   then:
   # ../.source/TheCostofDisease_Eng_v10.cs:32759
   - type: 'text'
-    # ../en-US.restext:2014 | "They even create an unint..."
+    # ../en-US.restext:2008 | "They even create an unint..."
     value: 'restext://Ending_EditorsNote_Narrative_UltimateDiseaseSucceeded_Fragment'
 # ../.source/TheCostofDisease_Eng_v10.cs:32762
 - type: 'text'
-  # ../en-US.restext:2015 | "Ultimately, their work is..."
+  # ../en-US.restext:2009 | "Ultimately, their work is..."
   value: 'restext://Ending_EditorsNote_Narrative_Closing_Fragment'
 # ../.source/TheCostofDisease_Eng_v10.cs:32767
 - type: 'break'
   style: 'paragraph'
 # ../.source/TheCostofDisease_Eng_v10.cs:32769
 - type: 'text'
-  # ../en-US.restext:2016 | "Recommendation - alter de..."
+  # ../en-US.restext:2010 | "Recommendation - alter de..."
   value: 'restext://Ending_EditorsNote_Narrative_03'
 # ../.source/TheCostofDisease_Eng_v10.cs:32771
 - type: 'break'
   style: 'paragraph'
 # ../.source/TheCostofDisease_Eng_v10.cs:32773
 - type: 'text'
-  # ../en-US.restext:2017 | "I look forward to seeing ..."
+  # ../en-US.restext:2011 | "I look forward to seeing ..."
   value: 'restext://Ending_EditorsNote_Narrative_04'
 # ../.source/TheCostofDisease_Eng_v10.cs:32774
 - type: 'break'
   style: 'paragraph'
 # ../.source/TheCostofDisease_Eng_v10.cs:32779
 - type: 'text'
-  # ../en-US.restext:2018 | "**THE END?**"
+  # ../en-US.restext:2012 | "**THE END?**"
   value: 'restext://Ending_EditorsNote_Heading_TheEndQuestion'
 # - type: 'record'
 #   id: 'ending_uni_good'
@@ -83,7 +83,7 @@ nodes:
 #   id: 'endings_discovered'
 - type: 'popup'
   layout: 'game_complete'
-  # ../en-US.restext:2215 | "The End"
+  # ../en-US.restext:2210 | "The End"
   label: 'restext://Common_TheEnd'
   style: 'btn-forward'
   header:
@@ -92,14 +92,14 @@ nodes:
   content:
   - type: 'let'
     var: 'endingTitle'
-    # ../en-US.restext:2007 | "Editor's note"
+    # ../en-US.restext:2001 | "Editor's note"
     expr: '"restext://Ending_EditorsNote_Title"'
   - type: 'text'
-    # ../en-US.restext:2218 | "You have unlocked **{endi..."
+    # ../en-US.restext:2213 | "You have unlocked **{endi..."
     value: 'restext://Common_YouHaveUnlockedEnding'
     style: 'popup-title'
     lets:
     - 'endingTitle'
-  # ../en-US.restext:2213 | "Close"
+  # ../en-US.restext:2208 | "Close"
   okay: 'restext://Common_Close'
   target: 'app::gameover'

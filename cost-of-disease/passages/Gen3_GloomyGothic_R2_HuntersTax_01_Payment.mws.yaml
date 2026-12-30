@@ -2,13 +2,13 @@
 ---
 format: 'mws/0.6'
 passage_id: 'Gen3_GloomyGothic_R2_HuntersTax_01_Payment'
-# ../en-US.restext:1295 | "Rising Cost of Living"
+# ../en-US.restext:1290 | "Rising Cost of Living"
 title: 'restext://Gen3_GloomyGothic_R2_HuntersTax_01_Payment_Title'
 layout: 'narration'
 nodes:
 # ../.source/TheCostofDisease_Eng_v10.cs:21975
 - type: 'text'
-  # ../en-US.restext:1296 | "While the townsfolk grumb..."
+  # ../en-US.restext:1291 | "While the townsfolk grumb..."
   value: 'restext://Gen3_GloomyGothic_R2_HuntersTax_01_Payment_Narrative'
 # ../.source/TheCostofDisease_Eng_v10.cs:21976
 - type: 'break'
@@ -16,10 +16,14 @@ nodes:
 # ../.source/TheCostofDisease_Eng_v10.cs:21980
 - type: 'popup'
   layout: 'setup'
-  # ../en-US.restext:30 | "Click to continue..."
+  # ../en-US.restext:29 | "Click to continue..."
   label: 'restext://Click_ToContinue'
-  target: '${Gen3_GloomyGothic_R2_HuntersTax_01_Payment_next}'
-  # ../en-US.restext:337 | "Close"
+  target: '${nextPassage}'
+  onclose:
+  - type: 'let'
+    var: 'nextPassage'
+    expr: '["Gen3_GloomyGothic_R2_HuntersTax_02_Pittance", "Gen3_GloomyGothic_R3_Hub"].shuffled("Gen3_GloomyGothic_R2_HuntersTax_01_Payment_Next")[0]' # ./Gen3_GloomyGothic_R2_HuntersTax_02_Pittance.mws.yaml, ./Gen3_GloomyGothic_R3_Hub.mws.yaml
+  # ../en-US.restext:335 | "Close"
   okay: 'restext://UIButton_Close'
   snapshot: true
   header:
@@ -28,24 +32,14 @@ nodes:
     asset: 'image://setup/S1_HunterToken'
     style: 'setup-image'
   content:
-  # ../.source/TheCostofDisease_Eng_v10.cs:21994
-  - type: 'conditional'
-    if: 'Gen3_GloomyGothic_R2_HuntersTax_01_Payment_next == ""'
-    then:
-    # ../.source/TheCostofDisease_Eng_v10.cs:21996
-    - type: 'assign'
-      var: 'Gen3_GloomyGothic_R2_HuntersTax_01_Payment_next'
-      expr: '["Gen3_GloomyGothic_R2_HuntersTax_02_Pittance", "Gen3_GloomyGothic_R3_Hub"].shuffled("Gen3_GloomyGothic_R2_HuntersTax_01_Payment_Next")[0]'
-  # ../.source/TheCostofDisease_Eng_v10.cs:22006
-  - type: 'break'
   # ../.source/TheCostofDisease_Eng_v10.cs:22007
   - type: 'text'
-    # ../en-US.restext:181 | "Any player that does not ..."
+    # ../en-US.restext:179 | "Any player that does not ..."
     value: 'restext://HuntersRest_PayOrLoseVP_Rule'
   # ../.source/TheCostofDisease_Eng_v10.cs:22031
   - type: 'break'
     style: 'paragraph'
   # ../.source/TheCostofDisease_Eng_v10.cs:22033
   - type: 'text'
-    # ../en-US.restext:1297 | "Alternatively, any player..."
+    # ../en-US.restext:1292 | "Alternatively, any player..."
     value: 'restext://Gen3_GloomyGothic_R2_HuntersTax_01_Payment_Directive'

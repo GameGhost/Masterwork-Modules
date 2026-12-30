@@ -12,8 +12,9 @@ nodes:
   style: 'paragraph'
 # ../.source/TheCostofDisease_Eng_v10.cs:15873
 - type: 'text'
-  # ../en-US.restext:1097 | "Then, collect your "
-  value: 'restext://Gen3_NoUniversity_MasterworkComplete_03_Reward_Directive_ThenCollect_Fragment'
+  # ../en-US.restext:1093 | "Then, collect your **Reward:**"
+  value: 'restext://Gen3_NoUniversity_MasterworkComplete_03_Reward_Directive'
+- type: 'break'
 # ../.source/TheCostofDisease_Eng_v10.cs:15874
 - type: 'include_passage'
   target: 'Gen3_NoUniversity_MasterworkComplete_RewardList' # ./Gen3_NoUniversity_MasterworkComplete_RewardList.mws.yaml
@@ -21,29 +22,26 @@ nodes:
 - type: 'break'
   style: 'paragraph'
 # ../.source/TheCostofDisease_Eng_v10.cs:15877
-- type: 'switch'
-  on: 'round'
-  cases:
-  - match: 16
-    nodes:
-    # ../.source/TheCostofDisease_Eng_v10.cs:15879
-    - type: 'link'
-      # ../en-US.restext:44 | "Click to return..."
-      label: 'restext://Click_Return'
-      target: 'Gen3_NoUniversity_R1_Hub' # ./Gen3_NoUniversity_R1_Hub.mws.yaml
-      snapshot: true
-  - match: 17
-    nodes:
-    # ../.source/TheCostofDisease_Eng_v10.cs:15883
-    - type: 'link'
-      # ../en-US.restext:44 | "Click to return..."
-      label: 'restext://Click_Return'
-      target: 'Gen3_NoUniversity_R2_Hub' # ./Gen3_NoUniversity_R2_Hub.mws.yaml
-      snapshot: true
-  default:
-  # ../.source/TheCostofDisease_Eng_v10.cs:15888
-  - type: 'link'
-    # ../en-US.restext:44 | "Click to return..."
-    label: 'restext://Click_Return'
-    target: 'Gen3_NoUniversity_R3_Hub' # ./Gen3_NoUniversity_R3_Hub.mws.yaml
-    snapshot: true
+- type: 'link'
+  # ../en-US.restext:41 | "Click to return..."
+  label: 'restext://Click_Return'
+  target: '${nextPassage}'
+  snapshot: true
+  onclick:
+  - type: 'switch'
+    on: 'round'
+    cases:
+    - match: 16
+      nodes:
+      - type: 'let'
+        var: 'nextPassage'
+        expr: '"Gen3_NoUniversity_R1_Hub"' # ./Gen3_NoUniversity_R1_Hub.mws.yaml
+    - match: 17
+      nodes:
+      - type: 'let'
+        var: 'nextPassage'
+        expr: '"Gen3_NoUniversity_R2_Hub"' # ./Gen3_NoUniversity_R2_Hub.mws.yaml
+    default:
+    - type: 'let'
+      var: 'nextPassage'
+      expr: '"Gen3_NoUniversity_R3_Hub"' # ./Gen3_NoUniversity_R3_Hub.mws.yaml

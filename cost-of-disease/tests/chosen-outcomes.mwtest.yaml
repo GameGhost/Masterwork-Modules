@@ -3,7 +3,7 @@
 format: 'mwtest/0.1'
 tests:
 - name: "The eight hunt rewards are shared out between the directions of both hunts"
-  start: Gen3_Prosperity_R1_Intro_02_HuntSetup
+  start: Gen3_Prosperity_R1_Hunt_01_Preparation
   vars:
     playerCount: 2
     players: ['A', 'B']
@@ -12,7 +12,7 @@ tests:
     joinedFaction: { A: 'wolves' }
     wolvesJoinedCount: 1
   draws:
-    Gen3_Prosperity_R1_Intro_02_HuntSetup_HuntRewards: ['money', 'gears', 'animals', 'chemicals', 'engineeringKnowledge', 'biologyKnowledge', 'chemistryKnowledge', 'occultKnowledge']
+    Gen3_Prosperity_R1_Hunt_01_Preparation_HuntRewards: ['money', 'gears', 'animals', 'chemicals', 'engineeringKnowledge', 'biologyKnowledge', 'chemistryKnowledge', 'occultKnowledge']
   steps:
   - expect:
       vars:
@@ -31,15 +31,15 @@ tests:
   steps:
   - expect:
       shows:
-      - { key: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_North, with: { huntRewardText: 'restext://HuntReward_OccultKnowledge' } }
-      - { key: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_East, with: { huntRewardText: 'restext://HuntReward_ChemistryKnowledge' } }
-      - { key: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_West, with: { huntRewardText: 'restext://HuntReward_BiologyKnowledge' } }
-      - { key: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_South, with: { huntRewardText: 'restext://HuntReward_EngineeringKnowledge' } }
+      - { key: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_North, with: { huntRewardTwo: 'restext://HuntReward_TwoOccultKnowledge' } }
+      - { key: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_East, with: { huntRewardTwo: 'restext://HuntReward_TwoChemistryKnowledge' } }
+      - { key: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_West, with: { huntRewardTwo: 'restext://HuntReward_TwoBiologyKnowledge' } }
+      - { key: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_South, with: { huntRewardTwo: 'restext://HuntReward_TwoEngineeringKnowledge' } }
   - follow: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_North
   - expect:
       passage: Gen3_Prosperity_R1_Hunt_03_Vote
       vars: { huntDirection: 'north' }
-      shows: [Gen3_Prosperity_HuntDirection_North_Narrative, { key: Gen3_Prosperity_R1_Hunt_03_Vote_Directive_02, with: { huntRewardText: 'restext://HuntReward_OccultKnowledge' } }]
+      shows: [Gen3_Prosperity_HuntDirection_North_Narrative, { key: Gen3_Prosperity_R1_Hunt_03_Vote_Directive_02, with: { huntRewardOne: 'restext://HuntReward_OneOccultKnowledge' } }]
       hides: [Gen3_Prosperity_HuntDirection_East_Narrative]
 
 - name: "Going east on the first hunt is for chemistry knowledge"
@@ -54,15 +54,15 @@ tests:
   steps:
   - expect:
       shows:
-      - { key: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_North, with: { huntRewardText: 'restext://HuntReward_OccultKnowledge' } }
-      - { key: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_East, with: { huntRewardText: 'restext://HuntReward_ChemistryKnowledge' } }
-      - { key: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_West, with: { huntRewardText: 'restext://HuntReward_BiologyKnowledge' } }
-      - { key: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_South, with: { huntRewardText: 'restext://HuntReward_EngineeringKnowledge' } }
+      - { key: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_North, with: { huntRewardTwo: 'restext://HuntReward_TwoOccultKnowledge' } }
+      - { key: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_East, with: { huntRewardTwo: 'restext://HuntReward_TwoChemistryKnowledge' } }
+      - { key: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_West, with: { huntRewardTwo: 'restext://HuntReward_TwoBiologyKnowledge' } }
+      - { key: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_South, with: { huntRewardTwo: 'restext://HuntReward_TwoEngineeringKnowledge' } }
   - follow: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_East
   - expect:
       passage: Gen3_Prosperity_R1_Hunt_03_Vote
       vars: { huntDirection: 'east' }
-      shows: [Gen3_Prosperity_HuntDirection_East_Narrative, { key: Gen3_Prosperity_R1_Hunt_03_Vote_Directive_02, with: { huntRewardText: 'restext://HuntReward_ChemistryKnowledge' } }]
+      shows: [Gen3_Prosperity_HuntDirection_East_Narrative, { key: Gen3_Prosperity_R1_Hunt_03_Vote_Directive_02, with: { huntRewardOne: 'restext://HuntReward_OneChemistryKnowledge' } }]
       hides: [Gen3_Prosperity_HuntDirection_West_Narrative]
 
 - name: "Going west on the first hunt is for biology knowledge"
@@ -77,15 +77,15 @@ tests:
   steps:
   - expect:
       shows:
-      - { key: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_North, with: { huntRewardText: 'restext://HuntReward_OccultKnowledge' } }
-      - { key: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_East, with: { huntRewardText: 'restext://HuntReward_ChemistryKnowledge' } }
-      - { key: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_West, with: { huntRewardText: 'restext://HuntReward_BiologyKnowledge' } }
-      - { key: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_South, with: { huntRewardText: 'restext://HuntReward_EngineeringKnowledge' } }
+      - { key: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_North, with: { huntRewardTwo: 'restext://HuntReward_TwoOccultKnowledge' } }
+      - { key: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_East, with: { huntRewardTwo: 'restext://HuntReward_TwoChemistryKnowledge' } }
+      - { key: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_West, with: { huntRewardTwo: 'restext://HuntReward_TwoBiologyKnowledge' } }
+      - { key: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_South, with: { huntRewardTwo: 'restext://HuntReward_TwoEngineeringKnowledge' } }
   - follow: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_West
   - expect:
       passage: Gen3_Prosperity_R1_Hunt_03_Vote
       vars: { huntDirection: 'west' }
-      shows: [Gen3_Prosperity_HuntDirection_West_Narrative, { key: Gen3_Prosperity_R1_Hunt_03_Vote_Directive_02, with: { huntRewardText: 'restext://HuntReward_BiologyKnowledge' } }]
+      shows: [Gen3_Prosperity_HuntDirection_West_Narrative, { key: Gen3_Prosperity_R1_Hunt_03_Vote_Directive_02, with: { huntRewardOne: 'restext://HuntReward_OneBiologyKnowledge' } }]
       hides: [Gen3_Prosperity_HuntDirection_South_Narrative]
 
 - name: "Going south on the first hunt is for engineering knowledge"
@@ -100,15 +100,15 @@ tests:
   steps:
   - expect:
       shows:
-      - { key: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_North, with: { huntRewardText: 'restext://HuntReward_OccultKnowledge' } }
-      - { key: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_East, with: { huntRewardText: 'restext://HuntReward_ChemistryKnowledge' } }
-      - { key: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_West, with: { huntRewardText: 'restext://HuntReward_BiologyKnowledge' } }
-      - { key: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_South, with: { huntRewardText: 'restext://HuntReward_EngineeringKnowledge' } }
+      - { key: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_North, with: { huntRewardTwo: 'restext://HuntReward_TwoOccultKnowledge' } }
+      - { key: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_East, with: { huntRewardTwo: 'restext://HuntReward_TwoChemistryKnowledge' } }
+      - { key: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_West, with: { huntRewardTwo: 'restext://HuntReward_TwoBiologyKnowledge' } }
+      - { key: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_South, with: { huntRewardTwo: 'restext://HuntReward_TwoEngineeringKnowledge' } }
   - follow: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_South
   - expect:
       passage: Gen3_Prosperity_R1_Hunt_03_Vote
       vars: { huntDirection: 'south' }
-      shows: [Gen3_Prosperity_HuntDirection_South_Narrative, { key: Gen3_Prosperity_R1_Hunt_03_Vote_Directive_02, with: { huntRewardText: 'restext://HuntReward_EngineeringKnowledge' } }]
+      shows: [Gen3_Prosperity_HuntDirection_South_Narrative, { key: Gen3_Prosperity_R1_Hunt_03_Vote_Directive_02, with: { huntRewardOne: 'restext://HuntReward_OneEngineeringKnowledge' } }]
       hides: [Gen3_Prosperity_HuntDirection_North_Narrative]
 
 - name: "Going north on the first hunt is for chemicals"
@@ -123,15 +123,15 @@ tests:
   steps:
   - expect:
       shows:
-      - { key: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_North, with: { huntRewardText: 'restext://HuntReward_Chemicals' } }
-      - { key: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_East, with: { huntRewardText: 'restext://HuntReward_Animals' } }
-      - { key: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_West, with: { huntRewardText: 'restext://HuntReward_Gears' } }
-      - { key: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_South, with: { huntRewardText: 'restext://HuntReward_Money' } }
+      - { key: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_North, with: { huntRewardTwo: 'restext://HuntReward_TwoChemicals' } }
+      - { key: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_East, with: { huntRewardTwo: 'restext://HuntReward_TwoAnimals' } }
+      - { key: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_West, with: { huntRewardTwo: 'restext://HuntReward_TwoGears' } }
+      - { key: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_South, with: { huntRewardTwo: 'restext://HuntReward_TwoDollars' } }
   - follow: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_North
   - expect:
       passage: Gen3_Prosperity_R1_Hunt_03_Vote
       vars: { huntDirection: 'north' }
-      shows: [Gen3_Prosperity_HuntDirection_North_Narrative, { key: Gen3_Prosperity_R1_Hunt_03_Vote_Directive_02, with: { huntRewardText: 'restext://HuntReward_Chemicals' } }]
+      shows: [Gen3_Prosperity_HuntDirection_North_Narrative, { key: Gen3_Prosperity_R1_Hunt_03_Vote_Directive_02, with: { huntRewardOne: 'restext://HuntReward_OneChemical' } }]
       hides: [Gen3_Prosperity_HuntDirection_East_Narrative]
 
 - name: "Going east on the first hunt is for animals"
@@ -146,15 +146,15 @@ tests:
   steps:
   - expect:
       shows:
-      - { key: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_North, with: { huntRewardText: 'restext://HuntReward_Chemicals' } }
-      - { key: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_East, with: { huntRewardText: 'restext://HuntReward_Animals' } }
-      - { key: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_West, with: { huntRewardText: 'restext://HuntReward_Gears' } }
-      - { key: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_South, with: { huntRewardText: 'restext://HuntReward_Money' } }
+      - { key: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_North, with: { huntRewardTwo: 'restext://HuntReward_TwoChemicals' } }
+      - { key: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_East, with: { huntRewardTwo: 'restext://HuntReward_TwoAnimals' } }
+      - { key: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_West, with: { huntRewardTwo: 'restext://HuntReward_TwoGears' } }
+      - { key: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_South, with: { huntRewardTwo: 'restext://HuntReward_TwoDollars' } }
   - follow: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_East
   - expect:
       passage: Gen3_Prosperity_R1_Hunt_03_Vote
       vars: { huntDirection: 'east' }
-      shows: [Gen3_Prosperity_HuntDirection_East_Narrative, { key: Gen3_Prosperity_R1_Hunt_03_Vote_Directive_02, with: { huntRewardText: 'restext://HuntReward_Animals' } }]
+      shows: [Gen3_Prosperity_HuntDirection_East_Narrative, { key: Gen3_Prosperity_R1_Hunt_03_Vote_Directive_02, with: { huntRewardOne: 'restext://HuntReward_OneAnimal' } }]
       hides: [Gen3_Prosperity_HuntDirection_West_Narrative]
 
 - name: "Going west on the first hunt is for gears"
@@ -169,15 +169,15 @@ tests:
   steps:
   - expect:
       shows:
-      - { key: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_North, with: { huntRewardText: 'restext://HuntReward_Chemicals' } }
-      - { key: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_East, with: { huntRewardText: 'restext://HuntReward_Animals' } }
-      - { key: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_West, with: { huntRewardText: 'restext://HuntReward_Gears' } }
-      - { key: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_South, with: { huntRewardText: 'restext://HuntReward_Money' } }
+      - { key: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_North, with: { huntRewardTwo: 'restext://HuntReward_TwoChemicals' } }
+      - { key: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_East, with: { huntRewardTwo: 'restext://HuntReward_TwoAnimals' } }
+      - { key: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_West, with: { huntRewardTwo: 'restext://HuntReward_TwoGears' } }
+      - { key: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_South, with: { huntRewardTwo: 'restext://HuntReward_TwoDollars' } }
   - follow: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_West
   - expect:
       passage: Gen3_Prosperity_R1_Hunt_03_Vote
       vars: { huntDirection: 'west' }
-      shows: [Gen3_Prosperity_HuntDirection_West_Narrative, { key: Gen3_Prosperity_R1_Hunt_03_Vote_Directive_02, with: { huntRewardText: 'restext://HuntReward_Gears' } }]
+      shows: [Gen3_Prosperity_HuntDirection_West_Narrative, { key: Gen3_Prosperity_R1_Hunt_03_Vote_Directive_02, with: { huntRewardOne: 'restext://HuntReward_OneGear' } }]
       hides: [Gen3_Prosperity_HuntDirection_South_Narrative]
 
 - name: "Going south on the first hunt is for money"
@@ -192,15 +192,15 @@ tests:
   steps:
   - expect:
       shows:
-      - { key: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_North, with: { huntRewardText: 'restext://HuntReward_Chemicals' } }
-      - { key: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_East, with: { huntRewardText: 'restext://HuntReward_Animals' } }
-      - { key: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_West, with: { huntRewardText: 'restext://HuntReward_Gears' } }
-      - { key: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_South, with: { huntRewardText: 'restext://HuntReward_Money' } }
+      - { key: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_North, with: { huntRewardTwo: 'restext://HuntReward_TwoChemicals' } }
+      - { key: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_East, with: { huntRewardTwo: 'restext://HuntReward_TwoAnimals' } }
+      - { key: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_West, with: { huntRewardTwo: 'restext://HuntReward_TwoGears' } }
+      - { key: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_South, with: { huntRewardTwo: 'restext://HuntReward_TwoDollars' } }
   - follow: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_South
   - expect:
       passage: Gen3_Prosperity_R1_Hunt_03_Vote
       vars: { huntDirection: 'south' }
-      shows: [Gen3_Prosperity_HuntDirection_South_Narrative, { key: Gen3_Prosperity_R1_Hunt_03_Vote_Directive_02, with: { huntRewardText: 'restext://HuntReward_Money' } }]
+      shows: [Gen3_Prosperity_HuntDirection_South_Narrative, { key: Gen3_Prosperity_R1_Hunt_03_Vote_Directive_02, with: { huntRewardOne: 'restext://HuntReward_OneDollar' } }]
       hides: [Gen3_Prosperity_HuntDirection_North_Narrative]
 
 - name: "Going north on the second hunt is for occult knowledge"
@@ -215,15 +215,15 @@ tests:
   steps:
   - expect:
       shows:
-      - { key: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_North, with: { huntRewardText: 'restext://HuntReward_OccultKnowledge' } }
-      - { key: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_East, with: { huntRewardText: 'restext://HuntReward_ChemistryKnowledge' } }
-      - { key: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_West, with: { huntRewardText: 'restext://HuntReward_BiologyKnowledge' } }
-      - { key: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_South, with: { huntRewardText: 'restext://HuntReward_EngineeringKnowledge' } }
+      - { key: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_North, with: { huntRewardTwo: 'restext://HuntReward_TwoOccultKnowledge' } }
+      - { key: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_East, with: { huntRewardTwo: 'restext://HuntReward_TwoChemistryKnowledge' } }
+      - { key: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_West, with: { huntRewardTwo: 'restext://HuntReward_TwoBiologyKnowledge' } }
+      - { key: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_South, with: { huntRewardTwo: 'restext://HuntReward_TwoEngineeringKnowledge' } }
   - follow: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_North
   - expect:
       passage: Gen3_Prosperity_R2_Hunt_03_Vote
       vars: { huntDirection: 'north' }
-      shows: [Gen3_Prosperity_HuntDirection_North_Narrative, { key: Gen3_Prosperity_R2_Hunt_03_Vote_Directive_02, with: { huntRewardText: 'restext://HuntReward_OccultKnowledge' } }]
+      shows: [Gen3_Prosperity_HuntDirection_North_Narrative, { key: Gen3_Prosperity_R2_Hunt_03_Vote_Directive_02, with: { huntRewardOne: 'restext://HuntReward_OneOccultKnowledge' } }]
       hides: [Gen3_Prosperity_HuntDirection_East_Narrative]
 
 - name: "Going east on the second hunt is for chemistry knowledge"
@@ -238,15 +238,15 @@ tests:
   steps:
   - expect:
       shows:
-      - { key: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_North, with: { huntRewardText: 'restext://HuntReward_OccultKnowledge' } }
-      - { key: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_East, with: { huntRewardText: 'restext://HuntReward_ChemistryKnowledge' } }
-      - { key: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_West, with: { huntRewardText: 'restext://HuntReward_BiologyKnowledge' } }
-      - { key: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_South, with: { huntRewardText: 'restext://HuntReward_EngineeringKnowledge' } }
+      - { key: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_North, with: { huntRewardTwo: 'restext://HuntReward_TwoOccultKnowledge' } }
+      - { key: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_East, with: { huntRewardTwo: 'restext://HuntReward_TwoChemistryKnowledge' } }
+      - { key: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_West, with: { huntRewardTwo: 'restext://HuntReward_TwoBiologyKnowledge' } }
+      - { key: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_South, with: { huntRewardTwo: 'restext://HuntReward_TwoEngineeringKnowledge' } }
   - follow: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_East
   - expect:
       passage: Gen3_Prosperity_R2_Hunt_03_Vote
       vars: { huntDirection: 'east' }
-      shows: [Gen3_Prosperity_HuntDirection_East_Narrative, { key: Gen3_Prosperity_R2_Hunt_03_Vote_Directive_02, with: { huntRewardText: 'restext://HuntReward_ChemistryKnowledge' } }]
+      shows: [Gen3_Prosperity_HuntDirection_East_Narrative, { key: Gen3_Prosperity_R2_Hunt_03_Vote_Directive_02, with: { huntRewardOne: 'restext://HuntReward_OneChemistryKnowledge' } }]
       hides: [Gen3_Prosperity_HuntDirection_West_Narrative]
 
 - name: "Going west on the second hunt is for biology knowledge"
@@ -261,15 +261,15 @@ tests:
   steps:
   - expect:
       shows:
-      - { key: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_North, with: { huntRewardText: 'restext://HuntReward_OccultKnowledge' } }
-      - { key: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_East, with: { huntRewardText: 'restext://HuntReward_ChemistryKnowledge' } }
-      - { key: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_West, with: { huntRewardText: 'restext://HuntReward_BiologyKnowledge' } }
-      - { key: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_South, with: { huntRewardText: 'restext://HuntReward_EngineeringKnowledge' } }
+      - { key: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_North, with: { huntRewardTwo: 'restext://HuntReward_TwoOccultKnowledge' } }
+      - { key: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_East, with: { huntRewardTwo: 'restext://HuntReward_TwoChemistryKnowledge' } }
+      - { key: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_West, with: { huntRewardTwo: 'restext://HuntReward_TwoBiologyKnowledge' } }
+      - { key: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_South, with: { huntRewardTwo: 'restext://HuntReward_TwoEngineeringKnowledge' } }
   - follow: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_West
   - expect:
       passage: Gen3_Prosperity_R2_Hunt_03_Vote
       vars: { huntDirection: 'west' }
-      shows: [Gen3_Prosperity_HuntDirection_West_Narrative, { key: Gen3_Prosperity_R2_Hunt_03_Vote_Directive_02, with: { huntRewardText: 'restext://HuntReward_BiologyKnowledge' } }]
+      shows: [Gen3_Prosperity_HuntDirection_West_Narrative, { key: Gen3_Prosperity_R2_Hunt_03_Vote_Directive_02, with: { huntRewardOne: 'restext://HuntReward_OneBiologyKnowledge' } }]
       hides: [Gen3_Prosperity_HuntDirection_South_Narrative]
 
 - name: "Going south on the second hunt is for engineering knowledge"
@@ -284,15 +284,15 @@ tests:
   steps:
   - expect:
       shows:
-      - { key: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_North, with: { huntRewardText: 'restext://HuntReward_OccultKnowledge' } }
-      - { key: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_East, with: { huntRewardText: 'restext://HuntReward_ChemistryKnowledge' } }
-      - { key: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_West, with: { huntRewardText: 'restext://HuntReward_BiologyKnowledge' } }
-      - { key: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_South, with: { huntRewardText: 'restext://HuntReward_EngineeringKnowledge' } }
+      - { key: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_North, with: { huntRewardTwo: 'restext://HuntReward_TwoOccultKnowledge' } }
+      - { key: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_East, with: { huntRewardTwo: 'restext://HuntReward_TwoChemistryKnowledge' } }
+      - { key: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_West, with: { huntRewardTwo: 'restext://HuntReward_TwoBiologyKnowledge' } }
+      - { key: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_South, with: { huntRewardTwo: 'restext://HuntReward_TwoEngineeringKnowledge' } }
   - follow: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_South
   - expect:
       passage: Gen3_Prosperity_R2_Hunt_03_Vote
       vars: { huntDirection: 'south' }
-      shows: [Gen3_Prosperity_HuntDirection_South_Narrative, { key: Gen3_Prosperity_R2_Hunt_03_Vote_Directive_02, with: { huntRewardText: 'restext://HuntReward_EngineeringKnowledge' } }]
+      shows: [Gen3_Prosperity_HuntDirection_South_Narrative, { key: Gen3_Prosperity_R2_Hunt_03_Vote_Directive_02, with: { huntRewardOne: 'restext://HuntReward_OneEngineeringKnowledge' } }]
       hides: [Gen3_Prosperity_HuntDirection_North_Narrative]
 
 - name: "Going north on the second hunt is for chemicals"
@@ -307,15 +307,15 @@ tests:
   steps:
   - expect:
       shows:
-      - { key: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_North, with: { huntRewardText: 'restext://HuntReward_Chemicals' } }
-      - { key: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_East, with: { huntRewardText: 'restext://HuntReward_Animals' } }
-      - { key: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_West, with: { huntRewardText: 'restext://HuntReward_Gears' } }
-      - { key: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_South, with: { huntRewardText: 'restext://HuntReward_Money' } }
+      - { key: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_North, with: { huntRewardTwo: 'restext://HuntReward_TwoChemicals' } }
+      - { key: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_East, with: { huntRewardTwo: 'restext://HuntReward_TwoAnimals' } }
+      - { key: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_West, with: { huntRewardTwo: 'restext://HuntReward_TwoGears' } }
+      - { key: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_South, with: { huntRewardTwo: 'restext://HuntReward_TwoDollars' } }
   - follow: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_North
   - expect:
       passage: Gen3_Prosperity_R2_Hunt_03_Vote
       vars: { huntDirection: 'north' }
-      shows: [Gen3_Prosperity_HuntDirection_North_Narrative, { key: Gen3_Prosperity_R2_Hunt_03_Vote_Directive_02, with: { huntRewardText: 'restext://HuntReward_Chemicals' } }]
+      shows: [Gen3_Prosperity_HuntDirection_North_Narrative, { key: Gen3_Prosperity_R2_Hunt_03_Vote_Directive_02, with: { huntRewardOne: 'restext://HuntReward_OneChemical' } }]
       hides: [Gen3_Prosperity_HuntDirection_East_Narrative]
 
 - name: "Going east on the second hunt is for animals"
@@ -330,15 +330,15 @@ tests:
   steps:
   - expect:
       shows:
-      - { key: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_North, with: { huntRewardText: 'restext://HuntReward_Chemicals' } }
-      - { key: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_East, with: { huntRewardText: 'restext://HuntReward_Animals' } }
-      - { key: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_West, with: { huntRewardText: 'restext://HuntReward_Gears' } }
-      - { key: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_South, with: { huntRewardText: 'restext://HuntReward_Money' } }
+      - { key: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_North, with: { huntRewardTwo: 'restext://HuntReward_TwoChemicals' } }
+      - { key: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_East, with: { huntRewardTwo: 'restext://HuntReward_TwoAnimals' } }
+      - { key: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_West, with: { huntRewardTwo: 'restext://HuntReward_TwoGears' } }
+      - { key: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_South, with: { huntRewardTwo: 'restext://HuntReward_TwoDollars' } }
   - follow: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_East
   - expect:
       passage: Gen3_Prosperity_R2_Hunt_03_Vote
       vars: { huntDirection: 'east' }
-      shows: [Gen3_Prosperity_HuntDirection_East_Narrative, { key: Gen3_Prosperity_R2_Hunt_03_Vote_Directive_02, with: { huntRewardText: 'restext://HuntReward_Animals' } }]
+      shows: [Gen3_Prosperity_HuntDirection_East_Narrative, { key: Gen3_Prosperity_R2_Hunt_03_Vote_Directive_02, with: { huntRewardOne: 'restext://HuntReward_OneAnimal' } }]
       hides: [Gen3_Prosperity_HuntDirection_West_Narrative]
 
 - name: "Going west on the second hunt is for gears"
@@ -353,15 +353,15 @@ tests:
   steps:
   - expect:
       shows:
-      - { key: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_North, with: { huntRewardText: 'restext://HuntReward_Chemicals' } }
-      - { key: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_East, with: { huntRewardText: 'restext://HuntReward_Animals' } }
-      - { key: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_West, with: { huntRewardText: 'restext://HuntReward_Gears' } }
-      - { key: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_South, with: { huntRewardText: 'restext://HuntReward_Money' } }
+      - { key: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_North, with: { huntRewardTwo: 'restext://HuntReward_TwoChemicals' } }
+      - { key: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_East, with: { huntRewardTwo: 'restext://HuntReward_TwoAnimals' } }
+      - { key: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_West, with: { huntRewardTwo: 'restext://HuntReward_TwoGears' } }
+      - { key: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_South, with: { huntRewardTwo: 'restext://HuntReward_TwoDollars' } }
   - follow: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_West
   - expect:
       passage: Gen3_Prosperity_R2_Hunt_03_Vote
       vars: { huntDirection: 'west' }
-      shows: [Gen3_Prosperity_HuntDirection_West_Narrative, { key: Gen3_Prosperity_R2_Hunt_03_Vote_Directive_02, with: { huntRewardText: 'restext://HuntReward_Gears' } }]
+      shows: [Gen3_Prosperity_HuntDirection_West_Narrative, { key: Gen3_Prosperity_R2_Hunt_03_Vote_Directive_02, with: { huntRewardOne: 'restext://HuntReward_OneGear' } }]
       hides: [Gen3_Prosperity_HuntDirection_South_Narrative]
 
 - name: "Going south on the second hunt is for money"
@@ -376,15 +376,15 @@ tests:
   steps:
   - expect:
       shows:
-      - { key: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_North, with: { huntRewardText: 'restext://HuntReward_Chemicals' } }
-      - { key: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_East, with: { huntRewardText: 'restext://HuntReward_Animals' } }
-      - { key: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_West, with: { huntRewardText: 'restext://HuntReward_Gears' } }
-      - { key: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_South, with: { huntRewardText: 'restext://HuntReward_Money' } }
+      - { key: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_North, with: { huntRewardTwo: 'restext://HuntReward_TwoChemicals' } }
+      - { key: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_East, with: { huntRewardTwo: 'restext://HuntReward_TwoAnimals' } }
+      - { key: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_West, with: { huntRewardTwo: 'restext://HuntReward_TwoGears' } }
+      - { key: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_South, with: { huntRewardTwo: 'restext://HuntReward_TwoDollars' } }
   - follow: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_South
   - expect:
       passage: Gen3_Prosperity_R2_Hunt_03_Vote
       vars: { huntDirection: 'south' }
-      shows: [Gen3_Prosperity_HuntDirection_South_Narrative, { key: Gen3_Prosperity_R2_Hunt_03_Vote_Directive_02, with: { huntRewardText: 'restext://HuntReward_Money' } }]
+      shows: [Gen3_Prosperity_HuntDirection_South_Narrative, { key: Gen3_Prosperity_R2_Hunt_03_Vote_Directive_02, with: { huntRewardOne: 'restext://HuntReward_OneDollar' } }]
       hides: [Gen3_Prosperity_HuntDirection_North_Narrative]
 
 - name: "The first effect of immortality can cost a servant, and is then seen"
@@ -873,6 +873,7 @@ tests:
     playerCount: 2
     players: ['A', 'B']
     playerName: { A: 'Ada', B: 'Ben' }
+    immortalScientistCount: 1
   steps:
   - accept: Click_ToContinue
   - expect:
@@ -898,6 +899,7 @@ tests:
     playerCount: 2
     players: ['A', 'B']
     playerName: { A: 'Ada', B: 'Ben' }
+    immortalScientistCount: 1
   steps:
   - accept: Click_ToContinue
   - expect:
@@ -913,7 +915,7 @@ tests:
     symposiumOutcome: 'success'
   steps:
   - expect:
-      shows: [Ending_LegacyLivesOn_Narrative_UniversityGroundbreaking_Fragment, Ending_LegacyLivesOn_Narrative_ElectricalGridBuilt]
+      shows: [Ending_LegacyLivesOn_Narrative_Proceeds_UniversityBuilt, Ending_LegacyLivesOn_Narrative_ElectricalGridBuilt]
       hides: [Ending_LegacyLivesOn_Narrative_ElectricalGridVotedDown]
 
 - name: "The last ending tells of the electrical grid that was voted down"
@@ -926,8 +928,8 @@ tests:
     electricalGridVotedDown: true
   steps:
   - expect:
-      shows: [Ending_LegacyLivesOn_Narrative_ElectricalGridVotedDown]
-      hides: [Ending_LegacyLivesOn_Narrative_UniversityGroundbreaking_Fragment, Ending_LegacyLivesOn_Narrative_ElectricalGridBuilt]
+      shows: [Ending_LegacyLivesOn_Narrative_Proceeds, Ending_LegacyLivesOn_Narrative_ElectricalGridVotedDown]
+      hides: [Ending_LegacyLivesOn_Narrative_Proceeds_UniversityBuilt, Ending_LegacyLivesOn_Narrative_ElectricalGridBuilt]
 
 - name: "The hunters win, and are evil"
   start: Gen2_Devastation_R3_GenerationEnd_05_WinningFaction
@@ -1031,7 +1033,7 @@ tests:
     masterwork: { A: { type: 'weapon', costKnowledge: 'chemistry' }, B: { type: 'robot', costKnowledge: 'biology' } }
   steps:
   - expect:
-      shows: [{ key: Gen3_NoUniversity_MasterworkRecipe_Details_Directive_Cost_Weapon, with: { costResourceText: 'restext://MasterworkCostResource_Bottle', costKnowledgeText: 'restext://Focus_Chemistry' } }]
+      shows: [{ key: Gen3_NoUniversity_MasterworkRecipe_Details_Directive_Cost_Weapon, with: { costResourceText: 'restext://MasterworkCostResource_Chemical', costKnowledgeText: 'restext://Focus_Chemistry' } }]
 
 - name: "The recipe for a masterwork of type medicine that needs biology"
   start: Gen3_NoUniversity_MasterworkRecipe_Details

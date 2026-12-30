@@ -2,41 +2,41 @@
 ---
 format: 'mws/0.6'
 passage_id: 'Gen3_Prosperity_R1_WolvesAmends_01_Message'
-# ../en-US.restext:1460 | "A Message"
+# ../en-US.restext:1454 | "A Message"
 title: 'restext://Gen3_Prosperity_R1_WolvesAmends_01_Message_Title'
 layout: 'narration'
 nodes:
 # ../.source/TheCostofDisease_Eng_v10.cs:24075
 - type: 'text'
-  # ../en-US.restext:1461 | "As the new decade began, ..."
+  # ../en-US.restext:1455 | "As the new decade began, ..."
   value: 'restext://Gen3_Prosperity_R1_WolvesAmends_01_Message_Narrative_01'
 # ../.source/TheCostofDisease_Eng_v10.cs:24076
 - type: 'break'
   style: 'paragraph'
 # ../.source/TheCostofDisease_Eng_v10.cs:24078
 - type: 'text'
-  # ../en-US.restext:1462 | "For most, however, this n..."
+  # ../en-US.restext:1456 | "For most, however, this n..."
   value: 'restext://Gen3_Prosperity_R1_WolvesAmends_01_Message_Narrative_02'
 # ../.source/TheCostofDisease_Eng_v10.cs:24081
 - type: 'break'
   style: 'paragraph'
 # ../.source/TheCostofDisease_Eng_v10.cs:24083
 - type: 'text'
-  # ../en-US.restext:1463 | "\"Our brethren; abused, s..."
+  # ../en-US.restext:1457 | "\"Our brethren; abused, s..."
   value: 'restext://Gen3_Prosperity_R1_WolvesAmends_01_Message_Narrative_03'
 # ../.source/TheCostofDisease_Eng_v10.cs:24085
 - type: 'break'
   style: 'paragraph'
 # ../.source/TheCostofDisease_Eng_v10.cs:24087
 - type: 'text'
-  # ../en-US.restext:1464 | "Most had adopted a Pythag..."
+  # ../en-US.restext:1458 | "Most had adopted a Pythag..."
   value: 'restext://Gen3_Prosperity_R1_WolvesAmends_01_Message_Narrative_04'
 # ../.source/TheCostofDisease_Eng_v10.cs:24088
 - type: 'break'
   style: 'paragraph'
 # ../.source/TheCostofDisease_Eng_v10.cs:24090
 - type: 'text'
-  # ../en-US.restext:1465 | "Yet still roiling beneath..."
+  # ../en-US.restext:1459 | "Yet still roiling beneath..."
   value: 'restext://Gen3_Prosperity_R1_WolvesAmends_01_Message_Narrative_05'
 # ../.source/TheCostofDisease_Eng_v10.cs:24092
 - type: 'break'
@@ -44,10 +44,21 @@ nodes:
 # ../.source/TheCostofDisease_Eng_v10.cs:24096
 - type: 'popup'
   layout: 'setup'
-  # ../en-US.restext:30 | "Click to continue..."
+  # ../en-US.restext:29 | "Click to continue..."
   label: 'restext://Click_ToContinue'
-  target: '${mayorsBuilding == "library" ? "Gen3_Prosperity_R1_WolvesAmends_02_LibraryMayor" : "Gen3_Prosperity_R1_WolvesAmends_03_BankMayor"}' # ./Gen3_Prosperity_R1_WolvesAmends_02_LibraryMayor.mws.yaml, ./Gen3_Prosperity_R1_WolvesAmends_03_BankMayor.mws.yaml
-  # ../en-US.restext:337 | "Close"
+  target: '${nextPassage}'
+  onclose:
+  - type: 'conditional'
+    if: 'mayorsBuilding == "library"'
+    then:
+    - type: 'let'
+      var: 'nextPassage'
+      expr: '"Gen3_Prosperity_R1_WolvesAmends_02_LibraryMayor"' # ./Gen3_Prosperity_R1_WolvesAmends_02_LibraryMayor.mws.yaml
+    else:
+    - type: 'let'
+      var: 'nextPassage'
+      expr: '"Gen3_Prosperity_R1_WolvesAmends_03_BankMayor"' # ./Gen3_Prosperity_R1_WolvesAmends_03_BankMayor.mws.yaml
+  # ../en-US.restext:335 | "Close"
   okay: 'restext://UIButton_Close'
   snapshot: true
   header:
@@ -58,5 +69,5 @@ nodes:
   content:
   # ../.source/TheCostofDisease_Eng_v10.cs:24113
   - type: 'text'
-    # ../en-US.restext:1466 | "Put a {icon:creepy_icon} ..."
+    # ../en-US.restext:1460 | "Put a {icon:creepy_icon} ..."
     value: 'restext://Gen3_Prosperity_R1_WolvesAmends_01_Message_Directive'

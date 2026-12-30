@@ -1,0 +1,1689 @@
+# Passage tests for Generation III, in play order: the university, no university, prosperity, the gloomy
+# town, then final scoring and the endings.
+# The format is in docs/passage-tests.md in the code repo; run them with `ModulePacker test`.
+format: 'mwtest/0.1'
+tests:
+# The university: its introduction, the ultimate disease and the prize.
+- name: 'An immortal parent''s gift comes before the guiding hand of science'
+  start: Gen3_University_R1_Intro_02_LegacyOfLeadership
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    mayor: 'A'
+    immortalScientistCount: 1
+    achievedImmortality: { B: true }
+  steps:
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_University_R1_Intro_03_Immortality }
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_University_R1_Intro_04_GuidingHandOfScience }
+
+- name: 'Without an immortal parent, the guiding hand of science comes next'
+  start: Gen3_University_R1_Intro_02_LegacyOfLeadership
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    mayor: 'A'
+    immortalScientistCount: 0
+  steps:
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_University_R1_Intro_04_GuidingHandOfScience }
+
+- name: 'The parade celebrates a university that was built'
+  start: Gen3_University_R1_Intro_02_LegacyOfLeadership
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    mayor: 'A'
+    symposiumOutcome: 'success'
+  steps:
+  - expect:
+      shows: [Gen3_University_R1_Intro_02_LegacyOfLeadership_Narrative_UniversityBuilt]
+      hides: [Gen3_University_R1_Intro_02_LegacyOfLeadership_Narrative_UniversityNotBuilt]
+
+- name: 'The parade celebrates a new university when the Symposium built none'
+  start: Gen3_University_R1_Intro_02_LegacyOfLeadership
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    mayor: 'A'
+    symposiumOutcome: 'failure'
+  steps:
+  - expect:
+      shows: [Gen3_University_R1_Intro_02_LegacyOfLeadership_Narrative_UniversityNotBuilt]
+      hides: [Gen3_University_R1_Intro_02_LegacyOfLeadership_Narrative_UniversityBuilt]
+
+- name: 'Only the children of immortal parents get a Caretaker back at the university'
+  start: Gen3_University_R1_Intro_03_Immortality
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    immortalScientistCount: 2
+    achievedImmortality: { A: true, C: true }
+  steps:
+  - expect:
+      shows: [{ key: Gen3_University_R1_Intro_03_Immortality_Directive_RetrieveCaretaker, with: { player: 'A' } }, { key: Gen3_University_R1_Intro_03_Immortality_Directive_RetrieveCaretaker, with: { player: 'C' } }]
+      hides: [{ key: Gen3_University_R1_Intro_03_Immortality_Directive_RetrieveCaretaker, with: { player: 'B' } }]
+
+- name: 'The bonus space can be the first of the five'
+  start: Gen3_University_R1_Intro_06_InsanitySpaceSelect
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    insanitySpaceChooser: 'B'
+  steps:
+  - follow: { key: Gen3_University_R1_Intro_06_InsanitySpaceSelect_Choice_Space, with: { space: 3 } }
+  - expect: { vars: { insanityBonusSpace: 3 } }
+
+- name: 'The bonus space can be the last of the five'
+  start: Gen3_University_R1_Intro_06_InsanitySpaceSelect
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    insanitySpaceChooser: 'B'
+  steps:
+  - follow: { key: Gen3_University_R1_Intro_06_InsanitySpaceSelect_Choice_Space, with: { space: 7 } }
+  - expect: { vars: { insanityBonusSpace: 7 } }
+
+- name: 'A mayor who is also the most charitable gets one reward for both'
+  start: Gen3_University_R1_CharityLegacy
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    mayor: 'A'
+    mostCharitablePlayer: 'A'
+  steps:
+  - expect:
+      shows: [Gen3_University_R1_CharityLegacy_Directive_MayorMostCharitable, Directive_ReturnHeartToken_Bold]
+      hides: [Gen3_University_R1_CharityLegacy_Directive_OtherPlayerMostCharitable]
+
+- name: 'Another most charitable player gets their own reward'
+  start: Gen3_University_R1_CharityLegacy
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    mayor: 'A'
+    mostCharitablePlayer: 'B'
+  steps:
+  - expect:
+      shows: [Gen3_University_R1_CharityLegacy_Directive_OtherPlayerMostCharitable, Directive_ReturnHeartToken_Bold]
+      hides: [Gen3_University_R1_CharityLegacy_Directive_MayorMostCharitable]
+
+- name: 'The vote on the ultimate disease asks for a choice, not a bid'
+  start: Gen3_University_R2_UltimateDisease_02_Vote
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+  steps:
+  - expect:
+      shows: [Voting_RevealInstructions]
+      hides: [Bidding_RevealInstructions]
+
+- name: 'A finished ultimate disease sends round 3 to its own page'
+  start: Gen3_University_R2_UltimateDisease_04_Success
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 20
+    deathEffectApplied: true
+  steps:
+  - expect: { vars: { ultimateDiseaseSucceeded: true } }
+  - accept: Click_ToContinue
+  - expect:
+      passage: Gen3_University_R3_Hub
+      shows: [Gen3_University_R3_Hub_Directive]
+
+- name: 'An abandoned ultimate disease leaves the board as it is'
+  start: Gen3_University_R2_UltimateDisease_04_Failure
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    round: 20
+    deathEffectApplied: true
+  steps:
+  - expect:
+      shows: [Gen3_University_R2_UltimateDisease_04_Failure_Directive_TwoOrThreePlayers]
+      hides: [Gen3_University_R2_UltimateDisease_04_Failure_Directive_FourOrMorePlayers]
+  - accept: Click_ToContinue
+  - expect:
+      passage: Gen3_University_R3_Hub
+      hides: [Gen3_University_R3_Hub_Directive]
+
+- name: 'Four players share the abandoned disease''s reward differently'
+  start: Gen3_University_R2_UltimateDisease_04_Failure
+  vars:
+    playerCount: 4
+    players: ['A', 'B', 'C', 'D']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
+  steps:
+  - expect:
+      shows: [Gen3_University_R2_UltimateDisease_04_Failure_Directive_FourOrMorePlayers]
+      hides: [Gen3_University_R2_UltimateDisease_04_Failure_Directive_TwoOrThreePlayers]
+
+- name: 'The university''s story ends with the editor''s note'
+  start: Gen3_University_R3_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+  steps:
+  - expect: { vars: { Ending_Start_next: 'Ending_EditorsNote' } }
+
+- name: 'The player who set the bonus space can win up to 9VP'
+  start: Gen3_University_R3_GenerationEnd_01_FinalClarity
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    insanitySpaceChooser: 'B'
+    insanityBonusSpace: 5
+  draws:
+    Gen3_University_R3_GenerationEnd_01_FinalClarity_InsanitySpaceChooserVP: 9
+  steps:
+  - expect:
+      shows: [{ key: Gen3_University_R3_GenerationEnd_01_FinalClarity_Directive_02, with: { insanitySpaceChooserVP: 9 } }]
+
+# No university: the introduction and the new Masterworks.
+- name: 'Without the university, an immortal parent''s gift comes first'
+  start: Gen3_NoUniversity_R1_Intro_02_GrudgeTowardsIntellect
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    immortalScientistCount: 1
+    achievedImmortality: { A: true }
+    panaceaChoice: 'unleash'
+  steps:
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_NoUniversity_R1_Intro_03_Immortality }
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_NoUniversity_R1_Intro_04_PanaceaAftermath }
+
+- name: 'The unleashed Panacea''s aftermath comes next when nobody was immortal'
+  start: Gen3_NoUniversity_R1_Intro_02_GrudgeTowardsIntellect
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    immortalScientistCount: 0
+    panaceaChoice: 'unleash'
+  steps:
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_NoUniversity_R1_Intro_04_PanaceaAftermath }
+
+- name: 'With neither, the new Masterworks come next'
+  start: Gen3_NoUniversity_R1_Intro_02_GrudgeTowardsIntellect
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    immortalScientistCount: 0
+    panaceaChoice: 'publish'
+  steps:
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_NoUniversity_R1_Intro_05_NewMasterwork }
+
+- name: 'Naming a Masterwork passes the turn to the next player'
+  start: Gen3_NoUniversity_R1_Intro_08_MasterworkName
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    masterworkPlayer: 'B'
+    newMasterworkPlayerNumber: 2
+    masterwork: { B: { name: 'Vera', focus: 'biology', type: 'creature', costKnowledge: 'chemistry' } }
+  steps:
+  - follow: Click_ToContinue
+  - expect:
+      passage: Gen3_NoUniversity_R1_Intro_06_MasterworkFocus
+      vars: { masterworkPlayer: 'C', newMasterworkPlayerNumber: 3 }
+
+- name: 'Naming the last Masterwork starts the Generation'
+  start: Gen3_NoUniversity_R1_Intro_08_MasterworkName
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    masterworkPlayer: 'C'
+    newMasterworkPlayerNumber: 3
+    masterwork: { C: { name: 'Vera', focus: 'biology', type: 'creature', costKnowledge: 'chemistry' } }
+  steps:
+  - follow: Click_ToContinue
+  - expect: { passage: Gen3_NoUniversity_R1_Hub }
+
+- name: 'A creature''s recipe shows its cost and its reward'
+  start: Gen3_NoUniversity_MasterworkRecipe_02_Recipe
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 16
+    masterworkPlayer: 'A'
+    masterwork: { A: { name: 'Vera', focus: 'biology', type: 'creature', costKnowledge: 'chemistry' } }
+  steps:
+  - expect:
+      shows: [{ key: Gen3_NoUniversity_MasterworkRecipe_Details_Directive_Cost_Creature, with: { costKnowledgeText: 'restext://Focus_Chemistry' } }, VP_GainTwenty, Resource_Gain1Insanity2Creepy_MoveMob, Masterwork_RequiresExperimentsNote]
+  - follow: Click_Return
+  - expect: { passage: Gen3_NoUniversity_R1_Hub }
+
+- name: 'A weapon''s recipe shows its cost and its reward'
+  start: Gen3_NoUniversity_MasterworkRecipe_02_Recipe
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 17
+    masterworkPlayer: 'A'
+    masterwork: { A: { name: 'Vera', focus: 'engineering', type: 'weapon', costKnowledge: 'biology' } }
+  steps:
+  - expect:
+      shows: [{ key: Gen3_NoUniversity_MasterworkRecipe_Details_Directive_Cost_Weapon, with: { costKnowledgeText: 'restext://Focus_Biology', costResourceText: 'restext://MasterworkCostResource_Animal' } }, VP_GainNineteen, Resource_Gain2Insanity1Creepy]
+  - follow: Click_Return
+  - expect: { passage: Gen3_NoUniversity_R2_Hub }
+
+- name: 'A ritual''s recipe shows its cost and its reward'
+  start: Gen3_NoUniversity_MasterworkRecipe_02_Recipe
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 18
+    masterworkPlayer: 'A'
+    masterwork: { A: { name: 'Vera', focus: 'occult', type: 'ritual', costKnowledge: 'engineering' } }
+  steps:
+  - expect:
+      shows: [{ key: Gen3_NoUniversity_MasterworkRecipe_Details_Directive_Cost_Ritual, with: { costKnowledgeText: 'restext://Focus_Engineering', costResourceText: 'restext://MasterworkCostResource_Gear' } }, VP_GainTwenty, Resource_Gain1Insanity2Creepy_MoveMob]
+  - follow: Click_Return
+  - expect: { passage: Gen3_NoUniversity_R3_Hub }
+
+- name: 'A Masterwork that isn''t finished yet returns to round 1'
+  start: Gen3_NoUniversity_MasterworkComplete_02_Confirm
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 16
+    masterworkPlayer: 'A'
+    masterwork: { A: { name: 'Vera', focus: 'chemistry', type: 'medicine', costKnowledge: 'biology' } }
+  steps:
+  - follow: Gen3_NoUniversity_MasterworkComplete_02_Confirm_Choice_NotCompleted
+  - expect: { passage: Gen3_NoUniversity_R1_Hub }
+
+- name: 'A Masterwork that isn''t finished yet returns to round 2'
+  start: Gen3_NoUniversity_MasterworkComplete_02_Confirm
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 17
+    masterworkPlayer: 'A'
+    masterwork: { A: { name: 'Vera', focus: 'chemistry', type: 'medicine', costKnowledge: 'biology' } }
+  steps:
+  - follow: Gen3_NoUniversity_MasterworkComplete_02_Confirm_Choice_NotCompleted
+  - expect: { passage: Gen3_NoUniversity_R2_Hub }
+
+- name: 'A Masterwork that isn''t finished yet returns to round 3'
+  start: Gen3_NoUniversity_MasterworkComplete_02_Confirm
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 18
+    masterworkPlayer: 'A'
+    masterwork: { A: { name: 'Vera', focus: 'chemistry', type: 'medicine', costKnowledge: 'biology' } }
+  steps:
+  - follow: Gen3_NoUniversity_MasterworkComplete_02_Confirm_Choice_NotCompleted
+  - expect: { passage: Gen3_NoUniversity_R3_Hub }
+
+- name: 'A finished robot pays its reward and returns to round 1'
+  start: Gen3_NoUniversity_MasterworkComplete_03_Reward
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 16
+    masterworkPlayer: 'A'
+    masterwork: { A: { name: 'Vera', focus: 'engineering', type: 'robot', costKnowledge: 'biology' } }
+  steps:
+  - expect:
+      shows: [Gen3_NoUniversity_MasterworkComplete_03_Reward_Directive, Gen3_NoUniversity_MasterworkComplete_Journal_Narrative_MasterworkCreation_Robot, VP_GainTwenty, Resource_Gain1Insanity2Creepy]
+  - follow: Click_Return
+  - expect: { passage: Gen3_NoUniversity_R1_Hub }
+
+- name: 'A finished medicine pays its reward and returns to round 2'
+  start: Gen3_NoUniversity_MasterworkComplete_03_Reward
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 17
+    masterworkPlayer: 'A'
+    masterwork: { A: { name: 'Vera', focus: 'chemistry', type: 'medicine', costKnowledge: 'biology' } }
+  steps:
+  - expect:
+      shows: [Gen3_NoUniversity_MasterworkComplete_Journal_Narrative_MasterworkCreation_Medicine, VP_GainTwentyOne, Resource_Gain2Insanity2Creepy]
+  - follow: Click_Return
+  - expect: { passage: Gen3_NoUniversity_R2_Hub }
+
+- name: 'A finished demonic creature pays its reward and returns to round 3'
+  start: Gen3_NoUniversity_MasterworkComplete_03_Reward
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 18
+    masterworkPlayer: 'A'
+    masterwork: { A: { name: 'Vera', focus: 'occult', type: 'demon', costKnowledge: 'biology' } }
+  steps:
+  - expect:
+      shows: [Gen3_NoUniversity_MasterworkComplete_Journal_Narrative_MasterworkCreation_DemonicCreature, VP_GainTwentyOne, Resource_Gain2Creepy]
+  - follow: Click_Return
+  - expect: { passage: Gen3_NoUniversity_R3_Hub }
+
+# No university: a visit to the pub.
+- name: 'An argument can be a statement in round 1'
+  start: Gen3_NoUniversity_Barventure_Visit
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 16
+  draws:
+    Gen3_NoUniversity_Barventure_Visit_Statement: ['Gen3_NoUniversity_Barventure_Argument', 'Gen3_NoUniversity_Barventure_Blacksmith', 'Gen3_NoUniversity_Barventure_Stables', 'Gen3_NoUniversity_Barventure_FortuneTeller', 'Gen3_NoUniversity_Barventure_Celebration', 'Gen3_NoUniversity_Barventure_Arson', 'Gen3_NoUniversity_Barventure_Cemetery']
+  steps:
+  - expect:
+      shows: [Gen3_NoUniversity_Barventure_Argument_Directive]
+  - follow: Click_ToContinue
+  - expect: { passage: Gen3_NoUniversity_R1_Hub }
+
+- name: 'An argument can be a statement in round 2'
+  start: Gen3_NoUniversity_Barventure_Visit
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 17
+  draws:
+    Gen3_NoUniversity_Barventure_Visit_Statement: ['Gen3_NoUniversity_Barventure_Argument', 'Gen3_NoUniversity_Barventure_Blacksmith', 'Gen3_NoUniversity_Barventure_Stables', 'Gen3_NoUniversity_Barventure_FortuneTeller', 'Gen3_NoUniversity_Barventure_Celebration', 'Gen3_NoUniversity_Barventure_Arson', 'Gen3_NoUniversity_Barventure_Cemetery']
+  steps:
+  - expect:
+      shows: [Gen3_NoUniversity_Barventure_Argument_Directive]
+  - follow: Click_ToContinue
+  - expect: { passage: Gen3_NoUniversity_R2_Hub }
+
+- name: 'Round 3 draws from the six other statements'
+  start: Gen3_NoUniversity_Barventure_Visit
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 18
+  draws:
+    Gen3_NoUniversity_Barventure_Visit_Statement: ['Gen3_NoUniversity_Barventure_Arson', 'Gen3_NoUniversity_Barventure_Blacksmith', 'Gen3_NoUniversity_Barventure_Stables', 'Gen3_NoUniversity_Barventure_FortuneTeller', 'Gen3_NoUniversity_Barventure_Celebration', 'Gen3_NoUniversity_Barventure_Cemetery']
+  steps:
+  - expect:
+      shows: [Gen3_NoUniversity_Barventure_Arson_Directive]
+  - follow: Click_ToContinue
+  - expect: { passage: Gen3_NoUniversity_R3_Hub }
+
+# The effects of immortality, between the rounds.
+- name: 'Taking a Caretaker counts as seen and ends the effects'
+  start: Gen3_Shared_ImmortalityEffect_03_CaretakerLoss
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 16
+  steps:
+  - expect: { vars: { deathEffectApplied: true, deleteriousEffectSeen: { caretakerLoss: true } } }
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_NoUniversity_R2_Hub }
+
+- name: 'Losing ingredients counts as seen'
+  start: Gen3_Shared_ImmortalityEffect_03_IngredientLoss
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 17
+  steps:
+  - expect: { vars: { deathEffectApplied: false, deleteriousEffectSeen: { ingredientLoss: true } } }
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_NoUniversity_R3_Hub }
+
+- name: 'Losing 2VP counts as seen'
+  start: Gen3_Shared_ImmortalityEffect_03_VPLoss
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 19
+  draws:
+    Gen3_Shared_ImmortalityEffect_03_VPLoss_ImmortalityVPLoss: 2
+  steps:
+  - expect:
+      shows: [{ key: Gen3_Shared_ImmortalityEffect_03_VPLoss_Directive, with: { immortalityVPLoss: 2 } }]
+      vars: { deathEffectApplied: false, deleteriousEffectSeen: { vpLoss: true } }
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_University_R2_Hub }
+
+- name: 'Losing nothing counts as seen too'
+  start: Gen3_Shared_ImmortalityEffect_03_NoEffect
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 20
+  steps:
+  - expect: { vars: { deathEffectApplied: false, deleteriousEffectSeen: { noEffect: true } } }
+  - follow: Click_ToContinue
+  - expect: { passage: Gen3_University_R3_Hub }
+
+- name: 'Once a Caretaker was taken, nothing else happens to the immortals'
+  start: Gen3_Shared_ImmortalityEffect_01_Announcement
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 17
+    deathEffectApplied: true
+    immortalScientistCount: 1
+  steps:
+  - expect: { passage: Gen3_NoUniversity_R3_Hub }
+
+# Nobody took an Immortality card in Generation 2.
+- name: 'At the university, nobody immortal means no effects after round 1'
+  start: Gen3_University_R1_CharityLegacy
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    mayor: 'A'
+    mostCharitablePlayer: 'B'
+    round: 19
+    immortalScientistCount: 0
+  steps:
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_University_R2_Hub }
+
+- name: 'At the university, an immortal scientist means effects after round 1'
+  start: Gen3_University_R1_CharityLegacy
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    mayor: 'A'
+    mostCharitablePlayer: 'B'
+    round: 19
+    immortalScientistCount: 1
+  steps:
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Shared_ImmortalityEffect_01_Announcement }
+
+- name: 'At the university, nobody immortal means no effects after round 2'
+  start: Gen3_University_R2_UltimateDisease_04_Success
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 20
+    immortalScientistCount: 0
+  steps:
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_University_R3_Hub }
+
+- name: 'At the university, an immortal scientist means effects after round 2'
+  start: Gen3_University_R2_UltimateDisease_04_Success
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 20
+    immortalScientistCount: 1
+  steps:
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Shared_ImmortalityEffect_01_Announcement }
+
+- name: 'Without a university, nobody immortal means no parent to study'
+  start: Gen3_NoUniversity_CurseOfKnowledge
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 16
+    immortalScientistCount: 0
+  steps:
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_NoUniversity_R2_Hub }
+
+- name: 'Without a university, nobody immortal means no parent to study after the Distrust in Medicine'
+  start: Gen3_NoUniversity_R1_DistrustInMedicine
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 16
+    yellowFeverCurePlayer: 'B'
+    immortalScientistCount: 0
+  steps:
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_NoUniversity_R2_Hub }
+
+- name: 'Without a university, an immortal scientist leads to the study after the Distrust in Medicine'
+  start: Gen3_NoUniversity_R1_DistrustInMedicine
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 16
+    yellowFeverCurePlayer: 'B'
+    immortalScientistCount: 1
+  steps:
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_NoUniversity_R1_ParentStudy_01_JournalEntries }
+
+- name: 'With electricity and nobody immortal, round 3 starts'
+  start: Gen3_NoUniversity_R2_ElectricityVote_04_Obtained
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 17
+    immortalScientistCount: 0
+  steps:
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_NoUniversity_R3_Hub }
+
+- name: 'Without electricity and nobody immortal, round 3 starts'
+  start: Gen3_NoUniversity_R2_ElectricityVote_04_Refused
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 17
+    immortalScientistCount: 0
+  steps:
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_NoUniversity_R3_Hub }
+
+# No university: electricity.
+- name: 'Two players bid on electricity'
+  start: Gen3_NoUniversity_R2_ElectricityVote_01_Proposal
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+  steps:
+  - follow: Click_ToContinue
+  - expect: { passage: Gen3_NoUniversity_R2_ElectricityVote_02_Bid }
+
+- name: 'Three players vote on electricity'
+  start: Gen3_NoUniversity_R2_ElectricityVote_01_Proposal
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+  steps:
+  - follow: Click_ToContinue
+  - expect: { passage: Gen3_NoUniversity_R2_ElectricityVote_02_Vote }
+
+- name: 'The vote on electricity asks for a choice, not a bid'
+  start: Gen3_NoUniversity_R2_ElectricityVote_02_Vote
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+  steps:
+  - expect:
+      shows: [Voting_RevealInstructions]
+      hides: [Bidding_RevealInstructions]
+
+- name: 'The winner of the bid can obtain electricity'
+  start: Gen3_NoUniversity_R2_ElectricityVote_03_BidResult
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+  steps:
+  - follow: Gen3_NoUniversity_R2_ElectricityVote_03_BidResult_Choice_ObtainElectricity
+  - expect: { passage: Gen3_NoUniversity_R2_ElectricityVote_04_Obtained }
+
+- name: 'The winner of the bid can refuse electricity'
+  start: Gen3_NoUniversity_R2_ElectricityVote_03_BidResult
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+  steps:
+  - follow: Gen3_NoUniversity_R2_ElectricityVote_03_BidResult_Choice_RefuseElectricity
+  - expect: { passage: Gen3_NoUniversity_R2_ElectricityVote_04_Refused }
+
+- name: 'With electricity and no Immortality card, round 3 starts'
+  start: Gen3_NoUniversity_R2_ElectricityVote_04_Obtained
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    round: 17
+    noImmortalityCards: true
+  steps:
+  - expect: { vars: { electricalGridVotedDown: false } }
+  - accept: Click_ToContinue
+  - expect:
+      passage: Gen3_NoUniversity_R3_Hub
+      shows: [Gen3_NoUniversity_R3_Hub_Directive_ElectricalGridBuilt]
+
+- name: 'With electricity and an Immortality card, its effects come first'
+  start: Gen3_NoUniversity_R2_ElectricityVote_04_Obtained
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    round: 17
+    noImmortalityCards: false
+    immortalScientistCount: 1
+  steps:
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Shared_ImmortalityEffect_01_Announcement }
+
+- name: 'Two players who bid for electricity read nothing about a vote'
+  start: Gen3_NoUniversity_R2_ElectricityVote_04_Obtained
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 17
+    noImmortalityCards: true
+  steps:
+  - expect:
+      shows: [Gen3_NoUniversity_R2_ElectricityVote_04_Obtained_Directive_TwoPlayers]
+      hides: [Gen3_NoUniversity_R2_ElectricityVote_04_Obtained_Directive_01, Gen3_NoUniversity_R2_ElectricityVote_04_Obtained_Directive_02]
+
+- name: 'Three players who voted for electricity read what their vote costs'
+  start: Gen3_NoUniversity_R2_ElectricityVote_04_Obtained
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    round: 17
+    noImmortalityCards: true
+  steps:
+  - expect:
+      shows: [Gen3_NoUniversity_R2_ElectricityVote_04_Obtained_Directive_01, Gen3_NoUniversity_R2_ElectricityVote_04_Obtained_Directive_02]
+      hides: [Gen3_NoUniversity_R2_ElectricityVote_04_Obtained_Directive_TwoPlayers]
+
+- name: 'Without electricity and no Immortality card, round 3 starts'
+  start: Gen3_NoUniversity_R2_ElectricityVote_04_Refused
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    round: 17
+    noImmortalityCards: true
+  steps:
+  - expect:
+      shows: [Gen3_NoUniversity_R2_ElectricityVote_04_Refused_Directive_ThreeOrMorePlayers]
+      vars: { electricalGridVotedDown: true }
+  - accept: Click_ToContinue
+  - expect:
+      passage: Gen3_NoUniversity_R3_Hub
+      shows: [Gen3_NoUniversity_R3_Hub_Directive_ElectricalGridVotedDown]
+
+- name: 'Without electricity but with an Immortality card, its effects come first'
+  start: Gen3_NoUniversity_R2_ElectricityVote_04_Refused
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 17
+    noImmortalityCards: false
+    immortalScientistCount: 1
+  steps:
+  - expect:
+      shows: [Gen3_NoUniversity_R2_ElectricityVote_04_Refused_Directive_TwoPlayers]
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Shared_ImmortalityEffect_01_Announcement }
+
+- name: 'A town that refused electricity gets a last attempt'
+  start: Gen3_NoUniversity_R3_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    electricalGridVotedDown: true
+  steps:
+  - expect: { vars: { Ending_Start_next: 'Ending_LegacyLivesOn' } }
+  - accept: Click_EndGeneration_FinalScoringFateOfTown
+  - expect: { passage: Gen3_NoUniversity_R3_LastAttempt }
+
+- name: 'A town with electricity goes straight to final scoring'
+  start: Gen3_NoUniversity_R3_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    electricalGridVotedDown: false
+  steps:
+  - expect: { vars: { Ending_Start_next: 'Ending_LegacyLivesOn' } }
+  - accept: Click_EndGeneration_FinalScoringFateOfTown
+  - expect: { passage: Gen3_Shared_R3_FinalScoring }
+
+# Prosperity: the introduction.
+- name: 'Good wolves lead to a Master''s Study for every player'
+  start: Gen3_Prosperity_R1_Intro_03_Forgiveness
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winningFaction: 'wolves'
+    wolvesJoinedCount: 1
+    joinedFaction: { A: 'wolves' }
+  steps:
+  - expect:
+      shows: [Gen3_Prosperity_R1_Intro_03_Forgiveness_Directive_01]
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Prosperity_R1_Intro_04_EquitableValues }
+
+- name: 'Good hunters leave only the players who joined the wolves creepier'
+  start: Gen3_Prosperity_R1_Intro_03_Forgiveness
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    winningFaction: 'hunters'
+    wolvesJoinedCount: 1
+    huntersJoinedCount: 1
+    joinedFaction: { A: 'hunters', C: 'wolves' }
+  steps:
+  - expect:
+      shows: [{ key: Gen3_Prosperity_R1_Intro_03_Forgiveness_Directive_GainCreepy, with: { player: 'C' } }]
+      hides: [{ key: Gen3_Prosperity_R1_Intro_03_Forgiveness_Directive_GainCreepy, with: { player: 'A' } }, { key: Gen3_Prosperity_R1_Intro_03_Forgiveness_Directive_GainCreepy, with: { player: 'B' } }]
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Prosperity_R1_Intro_04_EquitableValues }
+
+- name: 'Good hunters celebrate without a penalty when nobody joined the wolves'
+  start: Gen3_Prosperity_R1_Intro_03_Forgiveness
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winningFaction: 'hunters'
+    huntersJoinedCount: 1
+    joinedFaction: { A: 'hunters' }
+  steps:
+  - expect:
+      shows: [Gen3_Prosperity_R1_Intro_03_Forgiveness_Narrative_04]
+      hides: [Gen3_Prosperity_R1_Intro_03_Forgiveness_Directive_GainCreepy]
+  - follow: Click_ToContinue
+  - expect: { passage: Gen3_Prosperity_R1_Intro_04_EquitableValues }
+
+- name: 'The celebration is skipped when nobody joined a faction'
+  start: Gen3_Prosperity_R1_Intro_03_Forgiveness
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winningFaction: 'hunters'
+  steps:
+  - expect: { passage: Gen3_Prosperity_R1_Intro_04_EquitableValues }
+
+- name: 'Three players: one player catches up'
+  start: Gen3_Prosperity_R1_Intro_04_EquitableValues
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    winningFaction: 'wolves'
+  steps:
+  - expect:
+      shows: [Gen3_Prosperity_R1_Intro_04_EquitableValues_Directive_TwoOrThreePlayers]
+      hides: [Gen3_Prosperity_R1_Intro_04_EquitableValues_Directive_FourOrMorePlayers]
+
+- name: 'Four players: two players catch up'
+  start: Gen3_Prosperity_R1_Intro_04_EquitableValues
+  vars:
+    playerCount: 4
+    players: ['A', 'B', 'C', 'D']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
+    winningFaction: 'wolves'
+  steps:
+  - expect:
+      shows: [Gen3_Prosperity_R1_Intro_04_EquitableValues_Directive_FourOrMorePlayers]
+      hides: [Gen3_Prosperity_R1_Intro_04_EquitableValues_Directive_TwoOrThreePlayers]
+
+# Prosperity with the wolves: the angry mob and their amends.
+- name: 'The angry mob in round 1 costs no VP'
+  start: Gen3_Prosperity_AngryMobMessage
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 13
+    winningFaction: 'wolves'
+  steps:
+  - expect:
+      hides: [Gen3_Prosperity_AngryMobMessage_Directive_02]
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Prosperity_R1_Hub }
+
+- name: 'The angry mob in round 2 costs no VP'
+  start: Gen3_Prosperity_AngryMobMessage
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 14
+    winningFaction: 'wolves'
+  steps:
+  - expect:
+      hides: [Gen3_Prosperity_AngryMobMessage_Directive_02]
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Prosperity_R2_Hub }
+
+- name: 'The angry mob in round 3 also costs VP'
+  start: Gen3_Prosperity_AngryMobMessage
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 15
+    winningFaction: 'wolves'
+  draws:
+    Gen3_Prosperity_AngryMobMessage_AngryMobVPLoss: 3
+  steps:
+  - expect:
+      shows: [{ key: Gen3_Prosperity_AngryMobMessage_Directive_02, with: { angryMobVPLoss: 3 } }]
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Prosperity_R3_Hub }
+
+- name: 'The wolves make amends to a library mayor, then to charity'
+  start: Gen3_Prosperity_R1_WolvesAmends_01_Message
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    mayor: 'A'
+    mostCharitablePlayer: 'B'
+    mayorsBuilding: 'library'
+  steps:
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Prosperity_R1_WolvesAmends_02_LibraryMayor }
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Prosperity_R1_WolvesAmends_04_Charity }
+
+- name: 'The wolves make amends to a bank mayor, then to charity'
+  start: Gen3_Prosperity_R1_WolvesAmends_01_Message
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    mayor: 'A'
+    mostCharitablePlayer: 'B'
+    mayorsBuilding: 'bank'
+  steps:
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Prosperity_R1_WolvesAmends_03_BankMayor }
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Prosperity_R1_WolvesAmends_04_Charity }
+
+- name: 'Two players bid on the frenzy'
+  start: Gen3_Prosperity_R2_Frenzy_01_Proposal
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+  steps:
+  - follow: Click_ToContinue
+  - expect: { passage: Gen3_Prosperity_R2_Frenzy_02_Bid }
+
+- name: 'Three players vote on the frenzy'
+  start: Gen3_Prosperity_R2_Frenzy_01_Proposal
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+  steps:
+  - follow: Click_ToContinue
+  - expect: { passage: Gen3_Prosperity_R2_Frenzy_02_Vote }
+
+- name: 'Only the winner of the frenzy''s bid pays'
+  start: Gen3_Prosperity_R2_Frenzy_02_Bid
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+  steps:
+  - expect:
+      shows: [Gen3_Prosperity_R2_Frenzy_02_Bid_Directive_05, Bidding_RevealInstructions]
+      hides: [Election_WinnerPaysBid_Rule]
+
+- name: 'The vote on the frenzy asks for a choice, not a bid'
+  start: Gen3_Prosperity_R2_Frenzy_02_Vote
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+  steps:
+  - expect:
+      shows: [Voting_RevealInstructions]
+      hides: [Bidding_RevealInstructions]
+
+# Prosperity with the hunters: moon sickness and the two hunts.
+- name: 'The first moon sickness comes before the first hunt'
+  start: Gen3_Prosperity_MoonSickness
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 13
+  steps:
+  - expect:
+      shows: [Gen3_Prosperity_MoonSickness_Narrative_01]
+      hides: [Gen3_Prosperity_MoonSickness_Narrative_04]
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Prosperity_R1_Hunt_01_Preparation }
+
+- name: 'The second moon sickness comes before the mayor''s recompense'
+  start: Gen3_Prosperity_MoonSickness
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 14
+    mayor: 'A'
+  steps:
+  - expect:
+      shows: [Gen3_Prosperity_MoonSickness_Narrative_04]
+      hides: [Gen3_Prosperity_MoonSickness_Narrative_01]
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Prosperity_R2_MayorRecompense }
+
+- name: 'The good hunters'' introduction leads to forgiveness'
+  start: Gen3_Prosperity_R1_Intro_01_Hunters
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winningFaction: 'hunters'
+    wolvesJoinedCount: 1
+    joinedFaction: { B: 'wolves' }
+  steps:
+  - follow: Click_ToContinue
+  - expect: { passage: Gen3_Prosperity_R1_Intro_03_Forgiveness }
+
+- name: 'The beast of a direction stays the same for the second hunt'
+  start: Gen3_Prosperity_R2_Hunt_03_Vote
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    huntDirection: 'east'
+    secondHuntReward: { east: 'gears' }
+    huntPerspectivePlayer: 'A'
+    Gen3_Prosperity_HuntDirection_East_next: 'Gen3_Prosperity_HuntBeast_Troll'
+  steps:
+  - expect:
+      shows: [Gen3_Prosperity_HuntBeast_Troll_Narrative_01]
+      vars: { huntBeast: 'troll' }
+
+- name: 'A hunt''s costs are counted: one gear each, or two from one player'
+  start: Gen3_Prosperity_R1_Hunt_03_Vote
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    huntDirection: 'east'
+    firstHuntReward: { east: 'gears' }
+    huntPerspectivePlayer: 'A'
+    winningFaction: 'hunters'
+  steps:
+  - expect:
+      shows: [{ key: Gen3_Prosperity_R1_Hunt_03_Vote_Directive_02, with: { huntRewardOne: 'restext://HuntReward_OneGear' } }, { key: Gen3_Prosperity_R1_Hunt_03_Vote_Directive_03, with: { huntRewardTwo: 'restext://HuntReward_TwoGears' } }]
+
+- name: 'A first hunt that succeeds is counted and leads to round 2'
+  start: Gen3_Prosperity_Hunt_04_Success
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 13
+    huntBeast: 'golem'
+    winningFaction: 'hunters'
+  draws:
+    Gen3_Prosperity_Hunt_04_Success_HuntSuccessReward: ['restext://Gen3_Prosperity_Hunt_04_Success_HuntSuccessReward_2', 'restext://Gen3_Prosperity_Hunt_04_Success_HuntSuccessReward_1', 'restext://Gen3_Prosperity_Hunt_04_Success_HuntSuccessReward_3']
+  steps:
+  - expect:
+      shows: [{ key: Gen3_Prosperity_Hunt_04_Success_Directive, with: { huntSuccessReward: 'restext://Gen3_Prosperity_Hunt_04_Success_HuntSuccessReward_2' } }]
+      vars: { successfulHuntCount: 1 }
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Prosperity_R2_Hub }
+
+- name: 'A first hunt that fails leads to round 2'
+  start: Gen3_Prosperity_Hunt_04_Failure
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 13
+    huntBeast: 'golem'
+    winningFaction: 'hunters'
+  steps:
+  - expect: { vars: { successfulHuntCount: 0 } }
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Prosperity_R2_Hub }
+
+- name: 'Two hunts that succeed keep the town safe'
+  start: Gen3_Prosperity_Hunt_04_Success
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 14
+    huntBeast: 'priest'
+    successfulHuntCount: 1
+    winningFaction: 'hunters'
+  steps:
+  - accept: Click_ToContinue
+  - expect:
+      passage: Gen3_Prosperity_R2_Hunt_05_Fate
+      shows: [{ key: Gen3_Prosperity_R2_Hunt_05_Fate_Narrative_02, with: { successfulHuntsText: 'restext://Gen3_Prosperity_R2_Hunt_05_Fate_SuccessfulHunts_2' } }]
+      vars: { townOverrun: false }
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Prosperity_R3_Hub }
+
+- name: 'Two hunts that fail overrun the town'
+  start: Gen3_Prosperity_Hunt_04_Failure
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 14
+    huntBeast: 'priest'
+    successfulHuntCount: 0
+    winningFaction: 'hunters'
+  steps:
+  - accept: Click_ToContinue
+  - expect:
+      passage: Gen3_Prosperity_R2_Hunt_05_Fate
+      shows: [Gen3_Prosperity_R2_Hunt_05_Fate_Narrative_04]
+      vars: { townOverrun: true }
+  - follow: Click_ToContinue
+  - expect:
+      passage: Gen3_Prosperity_R3_HubReturnOfEvil
+      shows: [Gen3_Prosperity_R3_HubReturnOfEvil_Directive_TownOverrun_TurnToPageEighteen]
+
+- name: 'One hunt of two can be enough'
+  start: Gen3_Prosperity_R2_Hunt_05_Fate
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    successfulHuntCount: 1
+    winningFaction: 'hunters'
+  draws:
+    Gen3_Prosperity_R2_Hunt_05_Fate_HuntOutcome: ['success', 'failure']
+  steps:
+  - expect:
+      shows: [{ key: Gen3_Prosperity_R2_Hunt_05_Fate_Narrative_02, with: { successfulHuntsText: 'restext://Gen3_Prosperity_R2_Hunt_05_Fate_SuccessfulHunts_1' } }]
+      hides: [Gen3_Prosperity_R2_Hunt_05_Fate_Narrative_04]
+      vars: { townOverrun: false }
+
+- name: 'One hunt of two can be too few'
+  start: Gen3_Prosperity_R2_Hunt_05_Fate
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    successfulHuntCount: 1
+    winningFaction: 'hunters'
+  draws:
+    Gen3_Prosperity_R2_Hunt_05_Fate_HuntOutcome: ['failure', 'success']
+  steps:
+  - expect:
+      shows: [Gen3_Prosperity_R2_Hunt_05_Fate_Narrative_04]
+      hides: [Gen3_Prosperity_R2_Hunt_05_Fate_Narrative_02]
+      vars: { townOverrun: true }
+
+# Prosperity: round 3.
+- name: 'Good wolves lead to a town that finds no peace'
+  start: Gen3_Prosperity_R3_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winningFaction: 'wolves'
+  steps:
+  - expect:
+      shows: [Gen3_Prosperity_R3_Hub_Directive_ScientificAchievement]
+      vars: { Ending_Start_next: 'Ending_ThereCouldNeverBePeace' }
+  - accept: Click_EndGeneration_FinalScoring
+  - expect: { passage: Gen3_Shared_R3_FinalScoring }
+
+- name: 'Good hunters lead to a town rid of evil'
+  start: Gen3_Prosperity_R3_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winningFaction: 'hunters'
+  steps:
+  - expect:
+      shows: [Gen3_Prosperity_R3_Hub_Directive_ScientificAchievement]
+      vars: { Ending_Start_next: 'Ending_RidOfEvil' }
+  - accept: Click_EndGeneration_FinalScoring
+  - expect: { passage: Gen3_Shared_R3_FinalScoring }
+
+- name: 'An encouraged frenzy brings evil back without overrunning the town'
+  start: Gen3_Prosperity_R2_Frenzy_04_Encouraged
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winningFaction: 'wolves'
+  steps:
+  - follow: Click_ToContinue
+  - expect:
+      passage: Gen3_Prosperity_R3_HubReturnOfEvil
+      shows: [Gen3_Prosperity_R3_HubReturnOfEvil_Directive_TownNotOverrun_TurnToPageEighteen]
+      vars: { Ending_Start_next: 'Ending_SpreadOfEvil' }
+
+# Gloomy Gothic: the introduction.
+- name: 'A bank mayor meets the new rulers when some players bear a mark'
+  start: Gen3_GloomyGothic_R1_Intro_02_Consequences
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winningFaction: 'wolves'
+    mayor: 'A'
+    mayorsBuilding: 'bank'
+  steps:
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_GloomyGothic_R1_Intro_03_BankMayor }
+
+- name: 'A library mayor meets the new rulers when some players bear a mark'
+  start: Gen3_GloomyGothic_R1_Intro_02_Consequences
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winningFaction: 'wolves'
+    mayor: 'A'
+    mayorsBuilding: 'library'
+  steps:
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_GloomyGothic_R1_Intro_04_LibraryMayor }
+
+- name: 'A bank mayor meets the new rulers when every player joined them'
+  start: Gen3_GloomyGothic_R1_Intro_02_Consequences
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winningFaction: 'wolves'
+    joinedFaction: { A: 'wolves', B: 'wolves' }
+    wolvesJoinedCount: 2
+    mayor: 'A'
+    mayorsBuilding: 'bank'
+  steps:
+  - follow: Click_ToContinue
+  - expect: { passage: Gen3_GloomyGothic_R1_Intro_03_BankMayor }
+
+- name: 'A library mayor meets the new rulers when every player joined them'
+  start: Gen3_GloomyGothic_R1_Intro_02_Consequences
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winningFaction: 'hunters'
+    joinedFaction: { A: 'hunters', B: 'hunters' }
+    huntersJoinedCount: 2
+    mayor: 'A'
+    mayorsBuilding: 'library'
+  steps:
+  - follow: Click_ToContinue
+  - expect: { passage: Gen3_GloomyGothic_R1_Intro_04_LibraryMayor }
+
+- name: 'Evil wolves: the hunters'' members are helped after the bank mayor'
+  start: Gen3_GloomyGothic_R1_Intro_03_BankMayor
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    winningFaction: 'wolves'
+    joinedFaction: { A: 'wolves', C: 'hunters' }
+    huntersJoinedCount: 1
+    wolvesJoinedCount: 1
+    mayor: 'A'
+    mayorsBuilding: 'bank'
+  steps:
+  - accept: Click_ToContinue
+  - expect:
+      passage: Gen3_GloomyGothic_R1_Intro_05_LosingFactionAid
+      shows: [Gen3_GloomyGothic_R1_Intro_05_LosingFactionAid_Narrative_01, { key: Gen3_GloomyGothic_R1_Intro_05_LosingFactionAid_Directive_GainServant, with: { player: 'C' } }]
+      hides: [Gen3_GloomyGothic_R1_Intro_05_LosingFactionAid_Narrative_03, { key: Gen3_GloomyGothic_R1_Intro_05_LosingFactionAid_Directive_GainServant, with: { player: 'A' } }]
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_GloomyGothic_R1_Intro_06_WolvesLodge }
+
+- name: 'Evil wolves: without hunters'' members, the Lodge comes after the bank mayor'
+  start: Gen3_GloomyGothic_R1_Intro_03_BankMayor
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winningFaction: 'wolves'
+    mayor: 'A'
+    mayorsBuilding: 'bank'
+  steps:
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_GloomyGothic_R1_Intro_06_WolvesLodge }
+
+- name: 'Evil hunters: the wolves'' members are helped after the library mayor'
+  start: Gen3_GloomyGothic_R1_Intro_04_LibraryMayor
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winningFaction: 'hunters'
+    joinedFaction: { B: 'wolves' }
+    wolvesJoinedCount: 1
+    mayor: 'A'
+    mayorsBuilding: 'library'
+  steps:
+  - accept: Click_ToContinue
+  - expect:
+      passage: Gen3_GloomyGothic_R1_Intro_05_LosingFactionAid
+      shows: [Gen3_GloomyGothic_R1_Intro_05_LosingFactionAid_Narrative_03, { key: Gen3_GloomyGothic_R1_Intro_05_LosingFactionAid_Directive_GainServant, with: { player: 'B' } }]
+      hides: [Gen3_GloomyGothic_R1_Intro_05_LosingFactionAid_Narrative_01]
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_GloomyGothic_R1_Intro_06_HuntersLodge }
+
+- name: 'Evil hunters: without wolves'' members, the Lodge comes after the library mayor'
+  start: Gen3_GloomyGothic_R1_Intro_04_LibraryMayor
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winningFaction: 'hunters'
+    mayor: 'A'
+    mayorsBuilding: 'library'
+  steps:
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_GloomyGothic_R1_Intro_06_HuntersLodge }
+
+- name: 'Refusing charity ends with returning the Heart token'
+  start: Gen3_GloomyGothic_R1_Intro_07_CharityPenalty
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    mostCharitablePlayer: 'B'
+    winningFaction: 'hunters'
+  steps:
+  - expect:
+      shows: [Directive_ReturnHeartToken_Bold]
+
+- name: 'A legacy of charity ends with returning the Heart token'
+  start: Gen3_GloomyGothic_R1_Intro_07_CharityVial
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    mostCharitablePlayer: 'B'
+    winningFaction: 'wolves'
+  steps:
+  - expect:
+      shows: [Directive_ReturnHeartToken_Bold]
+
+- name: 'The Masterwork message returns to round 1'
+  start: Gen3_GloomyGothic_MasterworkMessage
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 10
+    winningFaction: 'wolves'
+  steps:
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_GloomyGothic_R1_Hub }
+
+- name: 'The Masterwork message returns to round 2'
+  start: Gen3_GloomyGothic_MasterworkMessage
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 11
+    winningFaction: 'wolves'
+  steps:
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_GloomyGothic_R2_Hub }
+
+- name: 'The Masterwork message returns to round 3'
+  start: Gen3_GloomyGothic_MasterworkMessage
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 12
+    winningFaction: 'wolves'
+  steps:
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_GloomyGothic_R3_Hub }
+
+# Gloomy Gothic with the hunters: doubts, taxes and the contest.
+- name: 'Two players confront the hunters without a vote'
+  start: Gen3_GloomyGothic_R1_HuntersVote_01_Doubts
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winningFaction: 'hunters'
+  draws:
+    Gen3_GloomyGothic_R1_HuntersVote_04_Confront_HuntExperimentBonusVP: 5
+  steps:
+  - follow: Click_ToContinue
+  - expect:
+      passage: Gen3_GloomyGothic_R1_HuntersVote_04_Confront
+      vars: { confrontedHunters: true }
+  - follow: Click_ToContinue
+  - expect:
+      passage: Gen3_GloomyGothic_R2_Hub
+      shows: [{ key: Gen3_GloomyGothic_R2_Hub_Directive_HighestExperimentBonus, with: { huntExperimentBonusVP: 5 } }]
+
+- name: 'Three players vote on confronting the hunters'
+  start: Gen3_GloomyGothic_R1_HuntersVote_01_Doubts
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    winningFaction: 'hunters'
+  steps:
+  - follow: Click_ToContinue
+  - expect: { passage: Gen3_GloomyGothic_R1_HuntersVote_02_Vote }
+
+- name: 'The vote on the hunters asks for a choice, not a bid'
+  start: Gen3_GloomyGothic_R1_HuntersVote_02_Vote
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    winningFaction: 'hunters'
+  steps:
+  - expect:
+      shows: [Voting_RevealInstructions]
+      hides: [Bidding_RevealInstructions]
+
+- name: 'Voting to confront the hunters starts the hunt'
+  start: Gen3_GloomyGothic_R1_HuntersVote_03_VoteResult
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    winningFaction: 'hunters'
+  steps:
+  - follow: Gen3_GloomyGothic_R1_HuntersVote_03_VoteResult_Choice_ConfrontTheHunters
+  - expect:
+      passage: Gen3_GloomyGothic_R1_HuntersVote_04_Confront
+      vars: { confrontedHunters: true }
+
+- name: 'Voting to believe the hunters keeps the peace'
+  start: Gen3_GloomyGothic_R1_HuntersVote_03_VoteResult
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    winningFaction: 'hunters'
+  steps:
+  - follow: Gen3_GloomyGothic_R1_HuntersVote_03_VoteResult_Choice_BelieveTheHunters
+  - expect:
+      passage: Gen3_GloomyGothic_R2_Hub
+      vars: { confrontedHunters: false }
+      hides: [Gen3_GloomyGothic_R2_Hub_Directive_HighestExperimentBonus]
+
+- name: 'The second tax can be called a pittance'
+  start: Gen3_GloomyGothic_R2_HuntersTax_01_Payment
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winningFaction: 'hunters'
+  draws:
+    Gen3_GloomyGothic_R2_HuntersTax_01_Payment_Next: ['Gen3_GloomyGothic_R2_HuntersTax_02_Pittance', 'Gen3_GloomyGothic_R3_Hub']
+  steps:
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_GloomyGothic_R2_HuntersTax_02_Pittance }
+
+- name: 'The second tax can be enough'
+  start: Gen3_GloomyGothic_R2_HuntersTax_01_Payment
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winningFaction: 'hunters'
+  draws:
+    Gen3_GloomyGothic_R2_HuntersTax_01_Payment_Next: ['Gen3_GloomyGothic_R3_Hub', 'Gen3_GloomyGothic_R2_HuntersTax_02_Pittance']
+  steps:
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_GloomyGothic_R3_Hub }
+
+- name: 'Four players must donate more to unleash their Experiments'
+  start: Gen3_GloomyGothic_R2_GrandContest_03_Donation
+  vars:
+    playerCount: 4
+    players: ['A', 'B', 'C', 'D']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
+    winningFaction: 'hunters'
+  draws:
+    Gen3_GloomyGothic_R2_GrandContest_03_Donation_UnleashedExperimentThresholdFourPlayers: 15
+  steps:
+  - expect: { vars: { unleashedExperimentThreshold: 15 } }
+
+- name: 'Donating Experiments to the contest isn''t a bid'
+  start: Gen3_GloomyGothic_R2_GrandContest_03_Donation
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winningFaction: 'hunters'
+  steps:
+  - expect:
+      shows: [Countdown_Instructions, Voting_RevealInstructions]
+      hides: [Bidding_Instructions, Bidding_RevealInstructions]
+
+- name: 'Donations that reach the total drive the hunters out'
+  start: Gen3_GloomyGothic_R2_GrandContest_04_Result
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winningFaction: 'hunters'
+    huntExperimentBonusVP: 4
+    unleashedExperimentThreshold: 5
+  steps:
+  - follow: Gen3_GloomyGothic_R2_GrandContest_04_Result_Choice_Success
+  - expect: { passage: Gen3_GloomyGothic_R2_GrandContest_05_Success }
+
+- name: 'Donations below the total let the hunters win'
+  start: Gen3_GloomyGothic_R2_GrandContest_04_Result
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winningFaction: 'hunters'
+    huntExperimentBonusVP: 4
+    unleashedExperimentThreshold: 5
+  steps:
+  - follow: Gen3_GloomyGothic_R2_GrandContest_04_Result_Choice_Failure
+  - expect: { passage: Gen3_GloomyGothic_R2_GrandContest_05_Failure }
+
+- name: 'Driving the hunters out leaves the town to its own destiny'
+  start: Gen3_GloomyGothic_R2_GrandContest_05_Success
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winningFaction: 'hunters'
+    huntExperimentBonusVP: 4
+  steps:
+  - expect: { vars: { hunterConfrontationWon: true } }
+  - accept: Click_ToContinue
+  - expect:
+      passage: Gen3_GloomyGothic_R3_Hub
+      vars: { Ending_Start_next: 'Ending_TheirOwnDestiny' }
+
+- name: 'Hunters who stay go on ruling the town'
+  start: Gen3_GloomyGothic_R2_GrandContest_05_Failure
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winningFaction: 'hunters'
+    huntExperimentBonusVP: 4
+  draws:
+    Gen3_GloomyGothic_R2_GrandContest_05_Failure_AngryMobShift: 3
+  steps:
+  - expect:
+      shows: [{ key: Gen3_GloomyGothic_R2_GrandContest_05_Failure_Directive_03, with: { angryMobShift: 3 } }]
+      vars: { hunterConfrontationWon: false }
+  - accept: Click_ToContinue
+  - expect:
+      passage: Gen3_GloomyGothic_R3_Hub
+      vars: { Ending_Start_next: 'Ending_OvershadowedAndExploited' }
+
+# Gloomy Gothic with the wolves: the vial.
+- name: 'The vote on the concoction asks for a choice, not a bid'
+  start: Gen3_GloomyGothic_R2_CleansingVote_01_Vote
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winningFaction: 'wolves'
+  steps:
+  - expect:
+      shows: [Voting_RevealInstructions]
+      hides: [Bidding_RevealInstructions]
+
+- name: 'The vial can cleanse the land'
+  start: Gen3_GloomyGothic_R2_CleansingVote_04_VialUse
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winningFaction: 'wolves'
+    mostCharitablePlayer: 'B'
+  steps:
+  - follow: Gen3_GloomyGothic_R2_CleansingVote_04_VialUse_Choice_Cleanse
+  - expect: { passage: Gen3_GloomyGothic_R2_CleansingVote_05_VialCleansed }
+
+- name: 'The vial can be sold'
+  start: Gen3_GloomyGothic_R2_CleansingVote_04_VialUse
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winningFaction: 'wolves'
+    mostCharitablePlayer: 'B'
+  steps:
+  - follow: Gen3_GloomyGothic_R2_CleansingVote_04_VialUse_Choice_Sell
+  - expect: { passage: Gen3_GloomyGothic_R2_CleansingVote_05_VialSold }
+
+- name: 'Selling the vial leads to the wolves'' next request'
+  start: Gen3_GloomyGothic_R2_CleansingVote_05_VialSold
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winningFaction: 'wolves'
+    mostCharitablePlayer: 'B'
+  steps:
+  - expect: { vars: { vialUsedForChange: false } }
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_GloomyGothic_R2_WolvesDonation_01_Request }
+
+- name: 'A cleansed land becomes a local legend'
+  start: Gen3_GloomyGothic_R2_CleansingVote_05_VialCleansed
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winningFaction: 'wolves'
+    mostCharitablePlayer: 'B'
+  steps:
+  - expect: { vars: { vialUsedForChange: true } }
+  - accept: Click_ToContinue
+  - expect:
+      passage: Gen3_GloomyGothic_R3_Hub
+      vars: { Ending_Start_next: 'Ending_LocalLegends' }
+
+- name: 'A sold vial lets evil spread'
+  start: Gen3_GloomyGothic_R3_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winningFaction: 'wolves'
+    vialUsedForChange: false
+  steps:
+  - expect: { vars: { Ending_Start_next: 'Ending_SpreadOfEvil' } }
+
+# Final scoring and the endings.
+- name: 'A Masterwork made with an update card is checked at final scoring'
+  start: Gen3_Shared_R3_FinalScoring
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    lycanthropicStrengthInPlay: true
+    immortalityMasterworkExperimentInPlay: false
+  steps:
+  - expect:
+      shows: [Gen3_Shared_R3_FinalScoring_Directive_04]
+      hides: [Gen3_Shared_R3_FinalScoring_Directive_05]
+
+- name: 'Without update cards, final scoring has no reminders'
+  start: Gen3_Shared_R3_FinalScoring
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+  steps:
+  - expect:
+      hides: [Gen3_Shared_R3_FinalScoring_Directive_04, Gen3_Shared_R3_FinalScoring_Directive_05]
+  - follow: Click_TabulateScores
+  - expect: { passage: Scoring_01_ScoreEntry }
+
+- name: 'The editor''s note praises a cure for Yellow Fever'
+  start: Ending_EditorsNote
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    cureOutcome: 'yellowFeverCure'
+  steps:
+  - expect:
+      shows: [Ending_EditorsNote_Narrative_Opening_YellowFeverCure]
+      hides: [Ending_EditorsNote_Narrative_Opening]
+
+- name: 'The editor''s note mentions no cure when there was none'
+  start: Ending_EditorsNote
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+  steps:
+  - expect:
+      shows: [Ending_EditorsNote_Narrative_Opening]
+      hides: [Ending_EditorsNote_Narrative_Opening_YellowFeverCure]

@@ -2,13 +2,75 @@
 ---
 format: 'mws/0.6'
 passage_id: 'Gen3_Prosperity_R1_Hunt_01_Preparation'
-# ../en-US.restext:317 | "In Preparation for the Hunt"
+# ../en-US.restext:315 | "In Preparation for the Hunt"
 title: 'restext://Title_InPreparationForTheHunt'
 layout: 'narration'
 nodes:
+- type: 'let'
+  var: 'huntRewards'
+  expr: '["occultKnowledge", "chemistryKnowledge", "biologyKnowledge", "engineeringKnowledge", "chemicals", "animals", "gears", "money"].shuffled("Gen3_Prosperity_R1_Hunt_01_Preparation_HuntRewards")'
+- type: 'assign'
+  var: 'firstHuntReward["north"]'
+  expr: 'huntRewards[0]'
+- type: 'assign'
+  var: 'firstHuntReward["east"]'
+  expr: 'huntRewards[1]'
+- type: 'assign'
+  var: 'firstHuntReward["west"]'
+  expr: 'huntRewards[2]'
+- type: 'assign'
+  var: 'firstHuntReward["south"]'
+  expr: 'huntRewards[3]'
+- type: 'assign'
+  var: 'secondHuntReward["north"]'
+  expr: 'huntRewards[4]'
+- type: 'assign'
+  var: 'secondHuntReward["east"]'
+  expr: 'huntRewards[5]'
+- type: 'assign'
+  var: 'secondHuntReward["west"]'
+  expr: 'huntRewards[6]'
+- type: 'assign'
+  var: 'secondHuntReward["south"]'
+  expr: 'huntRewards[7]'
+- type: 'let'
+  var: 'huntOrder'
+  expr: 'players.shuffled("Gen3_Prosperity_R1_Hunt_01_Preparation_HuntOrder")'
+- type: 'assign'
+  var: 'firstHuntPlayer1'
+  expr: 'huntOrder[0]'
+- type: 'assign'
+  var: 'firstHuntPlayer2'
+  expr: 'huntOrder[1]'
+- type: 'switch'
+  on: 'playerCount'
+  cases:
+  - match: 2
+    nodes:
+    - type: 'assign'
+      var: 'secondHuntPlayer1'
+      expr: 'huntOrder[0]'
+    - type: 'assign'
+      var: 'secondHuntPlayer2'
+      expr: 'huntOrder[1]'
+  - match: 3
+    nodes:
+    - type: 'assign'
+      var: 'secondHuntPlayer1'
+      expr: 'huntOrder[2]'
+    - type: 'assign'
+      var: 'secondHuntPlayer2'
+      expr: 'huntOrder[1]'
+  default:
+  - type: 'assign'
+    var: 'secondHuntPlayer1'
+    expr: 'huntOrder[2]'
+  - type: 'assign'
+    var: 'secondHuntPlayer2'
+    expr: 'huntOrder[3]'
 # ../.source/TheCostofDisease_Eng_v10.cs:33200
 - type: 'text'
-  # ../en-US.restext:2053 | "As the full moon rose aga..."
+  # ../en-US.restext:2047 | "As the full moon rose aga..."
   value: 'restext://Gen3_Prosperity_R1_Hunt_01_Preparation_Narrative'
 # ../.source/TheCostofDisease_Eng_v10.cs:33210
 - type: 'break'
@@ -16,10 +78,10 @@ nodes:
 # ../.source/TheCostofDisease_Eng_v10.cs:33214
 - type: 'popup'
   layout: 'setup'
-  # ../en-US.restext:30 | "Click to continue..."
+  # ../en-US.restext:29 | "Click to continue..."
   label: 'restext://Click_ToContinue'
   target: 'Gen3_Prosperity_R1_Hunt_02_DirectionSelect' # ./Gen3_Prosperity_R1_Hunt_02_DirectionSelect.mws.yaml
-  # ../en-US.restext:337 | "Close"
+  # ../en-US.restext:335 | "Close"
   okay: 'restext://UIButton_Close'
   snapshot: true
   header:
@@ -30,12 +92,12 @@ nodes:
   content:
   # ../.source/TheCostofDisease_Eng_v10.cs:33231
   - type: 'text'
-    # ../en-US.restext:2054 | "{playerName[firstHuntPlay..."
+    # ../en-US.restext:2048 | "{playerName[firstHuntPlay..."
     value: 'restext://Gen3_Prosperity_R1_Hunt_01_Preparation_Directive'
   # ../.source/TheCostofDisease_Eng_v10.cs:33237
   - type: 'break'
     style: 'paragraph'
   # ../.source/TheCostofDisease_Eng_v10.cs:33239
   - type: 'text'
-    # ../en-US.restext:70 | "_If a player cannot perfo..."
+    # ../en-US.restext:69 | "_If a player cannot perfo..."
     value: 'restext://Directive_CannotPerform_LoseVPGainServant'

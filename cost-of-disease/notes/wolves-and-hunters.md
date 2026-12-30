@@ -5,7 +5,7 @@ were added where the script broke off.
 
 ## The good side won: the monsters are real
 
-Passages: [`Gen3_Prosperity_R1_Intro_02_HuntSetup`](../passages/Gen3_Prosperity_R1_Intro_02_HuntSetup.mws.yaml),
+Passages: [`Gen3_Prosperity_R1_Hunt_01_Preparation`](../passages/Gen3_Prosperity_R1_Hunt_01_Preparation.mws.yaml),
 [`Gen3_Prosperity_R1_Intro_04_EquitableValues`](../passages/Gen3_Prosperity_R1_Intro_04_EquitableValues.mws.yaml)
 
 **NOTE: If we do ever add a 5th player, the HUNT on this leg is not coded for 5 players.**
