@@ -6,54 +6,45 @@ passage_id: 'Gen3_Tension_R2_Hub'
 # ../en-US.restext:282 | Title_APeaceThroughGenerations | "A Peace Through Generations"
 title: '{tensionResult == "bad" ? "restext://Title_TheEnemyOfMyFriend" : "restext://Title_APeaceThroughGenerations"}'
 # ../en-US.restext:307 | Title_MiddleYears | "Middle Years"
-# ../en-US.restext:307 | Title_MiddleYears | "Middle Years"
-subtitle: '{tensionResult == "bad" ? "restext://Title_MiddleYears" : "restext://Title_MiddleYears"}'
+subtitle: 'restext://Title_MiddleYears'
 tags:
 - 'format'
 - 'HUB'
 layout: 'hub_middle'
 nodes:
+# ../.source/FearoftheUnknown_Eng_v15.cs:6635
+- type: 'assign'
+  var: 'round'
+  expr: '14'
 - type: 'conditional'
   if: '!tensionR2SetupDone'
   then:
   - type: 'assign'
     var: 'tensionR2SetupDone'
     expr: 'true'
-  - type: 'conditional'
-    if: 'tensionResult == "bad"'
-    then:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:6482
-    - type: 'popup'
-      layout: 'setup'
-      # ../en-US.restext:332 | "Accept"
-      okay: 'restext://UIButton_Accept'
-      header:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:6486
-      - type: 'image'
-        asset: 'image://setup/VillageChronicleCover'
-        style: 'setup-image'
-      content:
+  - type: 'popup'
+    layout: 'setup'
+    # ../en-US.restext:332 | "Accept"
+    okay: 'restext://UIButton_Accept'
+    header:
+    # ../.source/FearoftheUnknown_Eng_v15.cs:6486
+    - type: 'image'
+      asset: 'image://setup/VillageChronicleCover'
+      style: 'setup-image'
+    content:
+    # ../.source/FearoftheUnknown_Eng_v15.cs:6472
+    - type: 'conditional'
+      if: 'tensionResult == "bad"'
+      then:
       # ../.source/FearoftheUnknown_Eng_v15.cs:6488
       - type: 'text'
         # ../en-US.restext:631 | "Turn to page **21** of th..."
         value: 'restext://Gen3_Tension_R2_Hub_Directive_TurnToPageTwentyOne'
-    else:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:6522
-    - type: 'popup'
-      layout: 'setup'
-      # ../en-US.restext:332 | "Accept"
-      okay: 'restext://UIButton_Accept'
-      header:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:6526
-      - type: 'image'
-        asset: 'image://setup/VillageChronicleCover'
-        style: 'setup-image'
-      content:
+      else:
       # ../.source/FearoftheUnknown_Eng_v15.cs:6528
       - type: 'text'
         # ../en-US.restext:629 | "Turn to page **20** of th..."
         value: 'restext://Gen3_Tension_R2_Hub_Directive_TurnToPageTwenty'
-# ../.source/FearoftheUnknown_Eng_v15.cs:6472
 - type: 'conditional'
   if: 'tensionResult == "bad"'
   then:
@@ -67,11 +58,11 @@ nodes:
     - type: 'text'
       # ../en-US.restext:66 | "Visiting any Location wit..."
       value: 'restext://Directive_BlackBorderMovesMobLeft'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:6511
   - type: 'break'
+    style: 'paragraph'
   else:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:6538
   # A once-per-player event (AUTHORING.md): the card goes once every player has had it.
+  # ../.source/FearoftheUnknown_Eng_v15.cs:6538
   - type: 'let'
     var: 'everyoneChose'
     expr: 'true'
@@ -103,10 +94,8 @@ nodes:
         label: 'restext://Click_Here_Period'
         target: 'Gen3_Tension_Crossroads_01_SignIn' # ./Gen3_Tension_Crossroads_01_SignIn.mws.yaml
         snapshot: true
-    # ../.source/FearoftheUnknown_Eng_v15.cs:6557
     - type: 'break'
-# ../.source/FearoftheUnknown_Eng_v15.cs:6559
-- type: 'break'
+      style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:6560
 - type: 'conditional'
   if: '!wallBuilt'
@@ -181,10 +170,8 @@ nodes:
     content:
     - type: 'include_passage'
       target: 'Shared_ChurchRules' # ./Shared_ChurchRules.mws.yaml
-# ../.source/FearoftheUnknown_Eng_v15.cs:6635
-- type: 'assign'
-  var: 'round'
-  expr: '14'
+- type: 'break'
+  style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:6638
 - type: 'section'
   style: 'hub-card'

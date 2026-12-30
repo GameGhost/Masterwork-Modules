@@ -6,6 +6,32 @@ passage_id: 'Gen3_Isolation_Verification_02_Completed'
 title: 'restext://Gen3_Isolation_Verification_02_Completed_Title'
 layout: 'narration'
 nodes:
+# ../.source/FearoftheUnknown_Eng_v15.cs:23837
+- type: 'assign'
+  var: 'identifiedPlayerCount'
+  expr: 'identifiedPlayerCount + 1'
+# ../.source/FearoftheUnknown_Eng_v15.cs:23838
+- type: 'assign'
+  var: 'identified[letterWriter]'
+  expr: 'true'
+# ../.source/FearoftheUnknown_Eng_v15.cs:23858
+- type: 'switch'
+  on: 'round'
+  cases:
+  - match: 10
+    nodes:
+    - type: 'let'
+      var: 'nextPassage'
+      expr: '"Gen3_Isolation_R1_Hub"' # ./Gen3_Isolation_R1_Hub.mws.yaml
+  - match: 11
+    nodes:
+    - type: 'let'
+      var: 'nextPassage'
+      expr: '"Gen3_Isolation_R2_Hub"' # ./Gen3_Isolation_R2_Hub.mws.yaml
+  default:
+  - type: 'let'
+    var: 'nextPassage'
+    expr: '"Gen3_Isolation_R3_Hub"' # ./Gen3_Isolation_R3_Hub.mws.yaml
 # ../.source/FearoftheUnknown_Eng_v15.cs:23805
 - type: 'text'
   # ../en-US.restext:1438 | "**Journal of {playerName[..."
@@ -55,31 +81,5 @@ nodes:
 - type: 'link'
   # ../en-US.restext:28 | "Click to continue..."
   label: 'restext://Click_ToContinue'
+  target: '${nextPassage}'
   snapshot: true
-  onclick:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:23837
-  - type: 'assign'
-    var: 'identifiedPlayerCount'
-    expr: 'identifiedPlayerCount + 1'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:23838
-  - type: 'assign'
-    var: 'identified[letterWriter]'
-    expr: 'true'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:23858
-  - type: 'switch'
-    on: 'round'
-    cases:
-    - match: 10
-      nodes:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:23860
-      - type: 'goto'
-        target: 'Gen3_Isolation_R1_Hub' # ./Gen3_Isolation_R1_Hub.mws.yaml
-    - match: 11
-      nodes:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:23864
-      - type: 'goto'
-        target: 'Gen3_Isolation_R2_Hub' # ./Gen3_Isolation_R2_Hub.mws.yaml
-    default:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:23869
-    - type: 'goto'
-      target: 'Gen3_Isolation_R3_Hub' # ./Gen3_Isolation_R3_Hub.mws.yaml

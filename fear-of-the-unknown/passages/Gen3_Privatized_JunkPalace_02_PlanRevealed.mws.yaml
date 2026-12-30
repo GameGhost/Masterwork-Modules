@@ -23,11 +23,9 @@ nodes:
 # ../.source/FearoftheUnknown_Eng_v15.cs:33639
 - type: 'break'
   style: 'paragraph'
-# ../.source/FearoftheUnknown_Eng_v15.cs:33681
-# The source's reveal link goes straight on in this case. A goto in a popup's content does nothing,
-# so this is a link in place of the popup.
+# While the Creature is still at large, there is no conversation to reveal, only the offer.
 - type: 'conditional'
-  if: '!creatureKilled && creatureRequestOutcome == "notMet"'
+  if: 'creatureRequestOutcome == "notMet" && !creatureKilled'
   then:
   # ../.source/FearoftheUnknown_Eng_v15.cs:33644
   - type: 'link'
@@ -38,97 +36,49 @@ nodes:
   else:
   # ../.source/FearoftheUnknown_Eng_v15.cs:33644
   - type: 'popup'
+    layout: 'reveal'
     # ../en-US.restext:49 | "Once you are ready, click..."
     label: 'restext://Click_RevealSecretConversation'
-    layout: 'reveal'
     # ../en-US.restext:333 | "Close"
     cancel: 'restext://UIButton_Close'
     snapshot: true
     content:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:33650
-    - type: 'conditional'
-      if: 'creatureKilled'
-      then:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:33652
-      - type: 'text'
-        # ../en-US.restext:2036 | "I was ushered into a larg..."
-        value: 'restext://Gen3_Privatized_JunkPalace_02_PlanRevealed_Narrative_Feast'
-      # ../.source/FearoftheUnknown_Eng_v15.cs:33660
-      - type: 'let'
-        var: 'feastScene'
-        # ../en-US.restext:2037 | Gen3_Privatized_JunkPalace_02_PlanRevealed_FeastScene_1 | "The misfit wasteland foll..."
-        # ../en-US.restext:2038 | Gen3_Privatized_JunkPalace_02_PlanRevealed_FeastScene_2 | "The table creaked as the ..."
-        expr: '["restext://Gen3_Privatized_JunkPalace_02_PlanRevealed_FeastScene_1", "restext://Gen3_Privatized_JunkPalace_02_PlanRevealed_FeastScene_2"].shuffled("Gen3_Privatized_JunkPalace_02_PlanRevealed_FeastSceneCreatureKilled")[0]'
-      # ../.source/FearoftheUnknown_Eng_v15.cs:33656
-      - type: 'break'
-        style: 'paragraph'
-      # ../.source/FearoftheUnknown_Eng_v15.cs:33658
-      - type: 'text'
-        # ../en-US.restext:2040 | "\"It is good that you din..."
-        value: 'restext://Gen3_Privatized_JunkPalace_02_PlanRevealed_Narrative_CreatureKilled'
-        lets:
-        - 'feastScene'
-      # ../.source/FearoftheUnknown_Eng_v15.cs:33664
-      - type: 'break'
-        style: 'paragraph'
-      # ../.source/FearoftheUnknown_Eng_v15.cs:33668
-      - type: 'text'
-        # ../en-US.restext:2041 | "**The penalty for not rea..."
-        value: 'restext://Gen3_Privatized_JunkPalace_02_PlanRevealed_Heading'
-      # ../.source/FearoftheUnknown_Eng_v15.cs:33672
-      - type: 'break'
-        style: 'paragraph'
-      # ../.source/FearoftheUnknown_Eng_v15.cs:33674
-      - type: 'text'
-        value: '{junkPalacePenaltyText}'
-      # ../.source/FearoftheUnknown_Eng_v15.cs:33675
-      - type: 'break'
-        style: 'paragraph'
-      # ../.source/FearoftheUnknown_Eng_v15.cs:33677
-      - type: 'link'
-        # ../en-US.restext:28 | "Click to continue..."
-        label: 'restext://Click_ToContinue'
-        target: 'Gen3_Privatized_JunkPalace_03_Offer' # ./Gen3_Privatized_JunkPalace_03_Offer.mws.yaml
-        snapshot: true
-      else:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:33687
-      - type: 'text'
-        # ../en-US.restext:2036 | "I was ushered into a larg..."
-        value: 'restext://Gen3_Privatized_JunkPalace_02_PlanRevealed_Narrative_Feast'
-      # ../.source/FearoftheUnknown_Eng_v15.cs:33695
-      - type: 'let'
-        var: 'feastSceneAfterWarning'
-        # ../en-US.restext:2037 | Gen3_Privatized_JunkPalace_02_PlanRevealed_FeastScene_1 | "The misfit wasteland foll..."
-        # ../en-US.restext:2038 | Gen3_Privatized_JunkPalace_02_PlanRevealed_FeastScene_2 | "The table creaked as the ..."
-        expr: '["restext://Gen3_Privatized_JunkPalace_02_PlanRevealed_FeastScene_1", "restext://Gen3_Privatized_JunkPalace_02_PlanRevealed_FeastScene_2"].shuffled("Gen3_Privatized_JunkPalace_02_PlanRevealed_FeastSceneCreatureRequestMet")[0]'
-      # ../.source/FearoftheUnknown_Eng_v15.cs:33691
-      - type: 'break'
-        style: 'paragraph'
-      # ../.source/FearoftheUnknown_Eng_v15.cs:33693
-      - type: 'text'
-        # ../en-US.restext:2039 | "\"It is good that you din..."
-        value: 'restext://Gen3_Privatized_JunkPalace_02_PlanRevealed_Narrative_CreatureRequestMet'
-        lets:
-        - 'feastSceneAfterWarning'
-      # ../.source/FearoftheUnknown_Eng_v15.cs:33699
-      - type: 'break'
-        style: 'paragraph'
-      # ../.source/FearoftheUnknown_Eng_v15.cs:33703
-      - type: 'text'
-        # ../en-US.restext:2041 | "**The penalty for not rea..."
-        value: 'restext://Gen3_Privatized_JunkPalace_02_PlanRevealed_Heading'
-      # ../.source/FearoftheUnknown_Eng_v15.cs:33707
-      - type: 'break'
-        style: 'paragraph'
-      # ../.source/FearoftheUnknown_Eng_v15.cs:33709
-      - type: 'text'
-        value: '{junkPalacePenaltyText}'
-      # ../.source/FearoftheUnknown_Eng_v15.cs:33710
-      - type: 'break'
-        style: 'paragraph'
-      # ../.source/FearoftheUnknown_Eng_v15.cs:33712
-      - type: 'link'
-        # ../en-US.restext:28 | "Click to continue..."
-        label: 'restext://Click_ToContinue'
-        target: 'Gen3_Privatized_JunkPalace_03_Offer' # ./Gen3_Privatized_JunkPalace_03_Offer.mws.yaml
-        snapshot: true
+    # ../.source/FearoftheUnknown_Eng_v15.cs:33652
+    - type: 'text'
+      # ../en-US.restext:2036 | "I was ushered into a larg..."
+      value: 'restext://Gen3_Privatized_JunkPalace_02_PlanRevealed_Narrative_Feast'
+    # ../.source/FearoftheUnknown_Eng_v15.cs:33660
+    - type: 'let'
+      var: 'feastScene'
+      expr: '["restext://Gen3_Privatized_JunkPalace_02_PlanRevealed_FeastScene_1", "restext://Gen3_Privatized_JunkPalace_02_PlanRevealed_FeastScene_2"].shuffled("Gen3_Privatized_JunkPalace_02_PlanRevealed_FeastScene")[0]'
+    # ../.source/FearoftheUnknown_Eng_v15.cs:33656
+    - type: 'break'
+      style: 'paragraph'
+    # ../.source/FearoftheUnknown_Eng_v15.cs:33658
+    - type: 'text'
+      # ../en-US.restext:2040 | "\"It is good that you din..."
+      value: 'restext://Gen3_Privatized_JunkPalace_02_PlanRevealed_Narrative_Welcome'
+      lets:
+      - 'feastScene'
+    # ../.source/FearoftheUnknown_Eng_v15.cs:33664
+    - type: 'break'
+      style: 'paragraph'
+    # ../.source/FearoftheUnknown_Eng_v15.cs:33668
+    - type: 'text'
+      # ../en-US.restext:2041 | "**The penalty for not rea..."
+      value: 'restext://Gen3_Privatized_JunkPalace_02_PlanRevealed_Heading'
+    # ../.source/FearoftheUnknown_Eng_v15.cs:33672
+    - type: 'break'
+      style: 'paragraph'
+    # ../.source/FearoftheUnknown_Eng_v15.cs:33674
+    - type: 'text'
+      value: '{junkPalacePenaltyText}'
+    # ../.source/FearoftheUnknown_Eng_v15.cs:33675
+    - type: 'break'
+      style: 'paragraph'
+    # ../.source/FearoftheUnknown_Eng_v15.cs:33677
+    - type: 'link'
+      # ../en-US.restext:28 | "Click to continue..."
+      label: 'restext://Click_ToContinue'
+      target: 'Gen3_Privatized_JunkPalace_03_Offer' # ./Gen3_Privatized_JunkPalace_03_Offer.mws.yaml
+      snapshot: true

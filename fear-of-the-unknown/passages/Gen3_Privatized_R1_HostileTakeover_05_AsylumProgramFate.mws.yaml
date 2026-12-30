@@ -32,48 +32,45 @@ nodes:
   # ../en-US.restext:316 | Warden_TheButcher | "The Butcher"
   # ../en-US.restext:524 | Warden_TheBloodsmith | "The Bloodsmith"
   expr: 'warden == "butcher" ? "restext://Warden_TheButcher" : "restext://Warden_TheBloodsmith"'
-# ../.source/FearoftheUnknown_Eng_v15.cs:30646
 - type: 'conditional'
-  if: 'donationOutcome == "asylum"'
-  then:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:30656
-  - type: 'text'
-    # ../en-US.restext:162 | "**Letter from {playerName..."
-    value: 'restext://Heading_LetterFromFeaturedPlayer_Continued'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:30664
-  - type: 'break'
-    style: 'paragraph'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:30666
-  - type: 'text'
-    # ../en-US.restext:1858 | "{wardenName} has made one..."
-    value: 'restext://Gen3_Privatized_R1_HostileTakeover_05_AsylumProgramFate_Narrative_AsylumReceivedMore'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:30674
-  - type: 'break'
-    style: 'paragraph'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:30679
-  - type: 'text'
-    # ../en-US.restext:1859 | "**{asylumProgramText} Rule**"
-    value: 'restext://Gen3_Privatized_R1_HostileTakeover_05_AsylumProgramFate_Heading'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:30682
-  - type: 'break'
-    style: 'paragraph'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:30684
-  - type: 'text'
-    # ../en-US.restext:1860 | "When a player with the {a..."
-    value: 'restext://Gen3_Privatized_R1_HostileTakeover_05_AsylumProgramFate_Directive_AsylumReceivedMore'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:30687
-  - type: 'break'
-    style: 'paragraph'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:30689
-  - type: 'link'
-    # ../en-US.restext:28 | "Click to continue..."
-    label: 'restext://Click_ToContinue'
-    target: 'Gen3_Privatized_R1_HostileTakeover_06_CountDeparts' # ./Gen3_Privatized_R1_HostileTakeover_06_CountDeparts.mws.yaml
-    snapshot: true
-  else:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:30693
-  - type: 'conditional'
-    if: 'asylumDonationTotal >= 1'
+  conditions:
+  - if: 'donationOutcome == "asylum"'
+    then:
+    # ../.source/FearoftheUnknown_Eng_v15.cs:30656
+    - type: 'text'
+      # ../en-US.restext:162 | "**Letter from {playerName..."
+      value: 'restext://Heading_LetterFromFeaturedPlayer_Continued'
+    # ../.source/FearoftheUnknown_Eng_v15.cs:30664
+    - type: 'break'
+      style: 'paragraph'
+    # ../.source/FearoftheUnknown_Eng_v15.cs:30666
+    - type: 'text'
+      # ../en-US.restext:1858 | "{wardenName} has made one..."
+      value: 'restext://Gen3_Privatized_R1_HostileTakeover_05_AsylumProgramFate_Narrative_AsylumReceivedMore'
+    # ../.source/FearoftheUnknown_Eng_v15.cs:30674
+    - type: 'break'
+      style: 'paragraph'
+    # ../.source/FearoftheUnknown_Eng_v15.cs:30679
+    - type: 'text'
+      # ../en-US.restext:1859 | "**{asylumProgramText} Rule**"
+      value: 'restext://Gen3_Privatized_R1_HostileTakeover_05_AsylumProgramFate_Heading'
+    # ../.source/FearoftheUnknown_Eng_v15.cs:30682
+    - type: 'break'
+      style: 'paragraph'
+    # ../.source/FearoftheUnknown_Eng_v15.cs:30684
+    - type: 'text'
+      # ../en-US.restext:1860 | "When a player with the {a..."
+      value: 'restext://Gen3_Privatized_R1_HostileTakeover_05_AsylumProgramFate_Directive_AsylumReceivedMore'
+    # ../.source/FearoftheUnknown_Eng_v15.cs:30687
+    - type: 'break'
+      style: 'paragraph'
+    # ../.source/FearoftheUnknown_Eng_v15.cs:30689
+    - type: 'link'
+      # ../en-US.restext:28 | "Click to continue..."
+      label: 'restext://Click_ToContinue'
+      target: 'Gen3_Privatized_R1_HostileTakeover_06_CountDeparts' # ./Gen3_Privatized_R1_HostileTakeover_06_CountDeparts.mws.yaml
+      snapshot: true
+  - if: 'asylumDonationTotal >= 1'
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:30703
     - type: 'text'
@@ -108,7 +105,7 @@ nodes:
       - type: 'text'
         # ../en-US.restext:1857 | "All players return their ..."
         value: 'restext://Gen3_Privatized_R1_HostileTakeover_05_AsylumProgramFate_Directive_CountReceivedMore'
-    else:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:30724
-    - type: 'goto'
-      target: 'Gen3_Privatized_R1_HostileTakeover_06_CountDeparts' # ./Gen3_Privatized_R1_HostileTakeover_06_CountDeparts.mws.yaml
+  else:
+  # ../.source/FearoftheUnknown_Eng_v15.cs:30724
+  - type: 'goto'
+    target: 'Gen3_Privatized_R1_HostileTakeover_06_CountDeparts' # ./Gen3_Privatized_R1_HostileTakeover_06_CountDeparts.mws.yaml

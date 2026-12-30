@@ -54,9 +54,6 @@ nodes:
     # ../en-US.restext:1925 | "This is not over. I will ..."
     value: 'restext://Ending_AngerOfTheMob_Narrative_04_SharedWin'
   else:
-  - type: 'let'
-    var: 'winnerText'
-    expr: 'playerName[winner]'
   - type: 'text'
     # ../en-US.restext:1924 | "This is not over. I will ..."
     value: 'restext://Ending_AngerOfTheMob_Narrative_04'
@@ -83,6 +80,9 @@ nodes:
   # ../en-US.restext:2347 | "The End"
   label: 'restext://Common_TheEnd'
   style: 'btn-forward'
+  target: 'app::gameover'
+  # ../en-US.restext:2345 | "Close"
+  okay: 'restext://Common_Close'
   header:
   - type: 'image'
     asset: 'image://picture_fotu_dirty'
@@ -97,6 +97,3 @@ nodes:
     style: 'popup-title'
     lets:
     - 'endingTitle'
-  # ../en-US.restext:2345 | "Close"
-  okay: 'restext://Common_Close'
-  target: 'app::gameover'

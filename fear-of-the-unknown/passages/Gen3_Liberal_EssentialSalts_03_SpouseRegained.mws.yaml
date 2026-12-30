@@ -46,9 +46,6 @@ nodes:
   - type: 'text'
     # ../en-US.restext:982 | "I embraced them, and thou..."
     value: 'restext://Gen3_Liberal_EssentialSalts_03_SpouseRegained_Narrative_03'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:13838
-  - type: 'break'
-    style: 'paragraph'
   else:
   # ../.source/FearoftheUnknown_Eng_v15.cs:13843
   - type: 'text'
@@ -68,19 +65,29 @@ nodes:
   - type: 'text'
     # ../en-US.restext:980 | "Generally though, they ar..."
     value: 'restext://Gen3_Liberal_EssentialSalts_03_SpouseRegained_Narrative_06'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:13852
-  - type: 'break'
-    style: 'paragraph'
-# ../.source/FearoftheUnknown_Eng_v15.cs:13855
+# ../.source/FearoftheUnknown_Eng_v15.cs:13852
 - type: 'break'
+  style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:13858
 - type: 'popup'
   layout: 'setup'
   # ../en-US.restext:28 | "Click to continue..."
   label: 'restext://Click_ToContinue'
-  target: '${round == 19 ? "Gen3_Liberal_R1_AsylumProgram_01_Aid" : Gen3_Liberal_EssentialSalts_03_SpouseRegained_next}' # ./Gen3_Liberal_R1_AsylumProgram_01_Aid.mws.yaml
+  target: '${nextPassage}'
   # ../en-US.restext:333 | "Close"
   okay: 'restext://UIButton_Close'
+  onclose:
+  # ../.source/FearoftheUnknown_Eng_v15.cs:13881
+  - type: 'conditional'
+    if: 'round == 19'
+    then:
+    - type: 'let'
+      var: 'nextPassage'
+      expr: '"Gen3_Liberal_R1_AsylumProgram_01_Aid"' # ./Gen3_Liberal_R1_AsylumProgram_01_Aid.mws.yaml
+    else:
+    - type: 'let'
+      var: 'nextPassage'
+      expr: '["Gen3_Liberal_R2_EconomicStimulus_01_Proposal", "Gen3_Liberal_R2_DeathAndTaxes_01_Levy"].shuffled("Gen3_Liberal_EssentialSalts_03_SpouseRegained_Next")[0]' # ./Gen3_Liberal_R2_EconomicStimulus_01_Proposal.mws.yaml, ./Gen3_Liberal_R2_DeathAndTaxes_01_Levy.mws.yaml
   snapshot: true
   header:
   # ../.source/FearoftheUnknown_Eng_v15.cs:13904
@@ -88,33 +95,16 @@ nodes:
     asset: 'image://setup/Spouse'
     style: 'setup-image'
   content:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:13881
-  - type: 'conditional'
-    if: 'round == 19'
-    then: []
-    else:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:13890
-    - type: 'conditional'
-      if: 'Gen3_Liberal_EssentialSalts_03_SpouseRegained_next == ""'
-      then:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:13892
-      - type: 'assign'
-        var: 'Gen3_Liberal_EssentialSalts_03_SpouseRegained_next'
-        expr: '["Gen3_Liberal_R2_EconomicStimulus_01_Proposal", "Gen3_Liberal_R2_DeathAndTaxes_01_Levy"].shuffled("Gen3_Liberal_EssentialSalts_03_SpouseRegained_Next")[0]'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:13905
-  - type: 'break'
-    style: 'paragraph'
   # ../.source/FearoftheUnknown_Eng_v15.cs:13907
   - type: 'text'
     # ../en-US.restext:983 | "Any player who chose to p..."
     value: 'restext://Gen3_Liberal_EssentialSalts_03_SpouseRegained_Directive_01'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:13914
-  - type: 'break'
-    style: 'paragraph'
   # ../.source/FearoftheUnknown_Eng_v15.cs:13916
   - type: 'conditional'
     if: 'resurrectionOutcome == "feral"'
     then:
+    - type: 'break'
+      style: 'paragraph'
     # ../.source/FearoftheUnknown_Eng_v15.cs:13918
     - type: 'text'
       # ../en-US.restext:984 | "They also **gain 1** {ico..."

@@ -2,157 +2,83 @@
 ---
 format: 'mws/0.6'
 passage_id: 'Gen3_Shared_R1_Obsession_02_Maladjustment'
-# ../en-US.restext:299 | Title_Isolation | "Isolation"
-# ../en-US.restext:1464 | Gen3_Shared_R1_Obsession_02_Maladjustment_Title_Tension | "Exploration"
-# ../en-US.restext:1465 | Gen3_Shared_R1_Obsession_02_Maladjustment_Title_Privatized | "Agitation"
-# ../en-US.restext:1466 | Gen3_Shared_R1_Obsession_02_Maladjustment_Title_Liberal | "A Calmer Mindset"
-title: '{generationPath == "isolation" ? "restext://Title_Isolation" : generationPath == "tension" ? "restext://Gen3_Shared_R1_Obsession_02_Maladjustment_Title_Tension" : generationPath == "privatized" ? "restext://Gen3_Shared_R1_Obsession_02_Maladjustment_Title_Privatized" : "restext://Gen3_Shared_R1_Obsession_02_Maladjustment_Title_Liberal"}'
+title: '{titleText}'
 layout: 'narration'
 nodes:
+- type: 'include_passage'
+  target: 'Shared_NextMonth' # ./Shared_NextMonth.mws.yaml
+# ../.source/FearoftheUnknown_Eng_v15.cs:25082
+- type: 'include_passage'
+  target: 'Shared_LetterHeading' # ./Shared_LetterHeading.mws.yaml
+# ../.source/FearoftheUnknown_Eng_v15.cs:25083
+- type: 'break'
+  style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:25075
 - type: 'switch'
   on: 'generationPath'
   cases:
   - match: 'isolation'
     nodes:
-    - type: 'include_passage'
-      target: 'Shared_NextMonth' # ./Shared_NextMonth.mws.yaml
-    # ../.source/FearoftheUnknown_Eng_v15.cs:25082
-    - type: 'include_passage'
-      target: 'Shared_LetterHeading' # ./Shared_LetterHeading.mws.yaml
-    # ../.source/FearoftheUnknown_Eng_v15.cs:25083
-    - type: 'break'
-      style: 'paragraph'
+    - type: 'let'
+      var: 'titleText'
+      expr: '"restext://Title_Isolation"'
     # ../.source/FearoftheUnknown_Eng_v15.cs:25085
     - type: 'text'
       # ../en-US.restext:1469 | "The xenophobic tendencies..."
       value: 'restext://Gen3_Shared_R1_Obsession_02_Maladjustment_Narrative_Isolation'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:25088
-    - type: 'break'
-      style: 'paragraph'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:25092
-    - type: 'popup'
-      layout: 'setup'
-      # ../en-US.restext:28 | "Click to continue..."
-      label: 'restext://Click_ToContinue'
-      target: 'Gen3_Shared_R1_Obsession_03_CardExchange' # ./Gen3_Shared_R1_Obsession_03_CardExchange.mws.yaml
-      # ../en-US.restext:333 | "Close"
-      okay: 'restext://UIButton_Close'
-      snapshot: true
-      header:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:25167
-      - type: 'image'
-        asset: 'image://setup/MaladjustmentBack'
-        style: 'setup-image'
-      content:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:25171
-      - type: 'text'
-        # ../en-US.restext:1470 | "**If you** _did not_ **co..."
-        value: 'restext://Gen3_Shared_R1_Obsession_02_Maladjustment_Directive_ObsessionNotCompleted'
   - match: 'tension'
     nodes:
-    - type: 'include_passage'
-      target: 'Shared_NextMonth' # ./Shared_NextMonth.mws.yaml
-    # ../.source/FearoftheUnknown_Eng_v15.cs:25101
-    - type: 'include_passage'
-      target: 'Shared_LetterHeading' # ./Shared_LetterHeading.mws.yaml
-    # ../.source/FearoftheUnknown_Eng_v15.cs:25102
-    - type: 'break'
-      style: 'paragraph'
+    - type: 'let'
+      var: 'titleText'
+      expr: '"restext://Gen3_Shared_R1_Obsession_02_Maladjustment_Title_Tension"'
     # ../.source/FearoftheUnknown_Eng_v15.cs:25104
     - type: 'text'
       # ../en-US.restext:1471 | "The push towards acceptan..."
       value: 'restext://Gen3_Shared_R1_Obsession_02_Maladjustment_Narrative_Tension'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:25107
-    - type: 'break'
-      style: 'paragraph'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:25111
-    - type: 'popup'
-      layout: 'setup'
-      # ../en-US.restext:28 | "Click to continue..."
-      label: 'restext://Click_ToContinue'
-      target: 'Gen3_Shared_R1_Obsession_03_CardExchange' # ./Gen3_Shared_R1_Obsession_03_CardExchange.mws.yaml
-      # ../en-US.restext:333 | "Close"
-      okay: 'restext://UIButton_Close'
-      snapshot: true
-      header:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:25201
-      - type: 'image'
-        asset: 'image://setup/MaladjustmentBack'
-        style: 'setup-image'
-      content:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:25205
-      - type: 'text'
-        # ../en-US.restext:1468 | "**If you completed your O..."
-        value: 'restext://Gen3_Shared_R1_Obsession_02_Maladjustment_Directive_ObsessionCompleted'
   - match: 'privatized'
     nodes:
-    - type: 'include_passage'
-      target: 'Shared_NextMonth' # ./Shared_NextMonth.mws.yaml
-    # ../.source/FearoftheUnknown_Eng_v15.cs:25120
-    - type: 'include_passage'
-      target: 'Shared_LetterHeading' # ./Shared_LetterHeading.mws.yaml
-    # ../.source/FearoftheUnknown_Eng_v15.cs:25121
-    - type: 'break'
-      style: 'paragraph'
+    - type: 'let'
+      var: 'titleText'
+      expr: '"restext://Gen3_Shared_R1_Obsession_02_Maladjustment_Title_Privatized"'
     # ../.source/FearoftheUnknown_Eng_v15.cs:25123
     - type: 'text'
       # ../en-US.restext:1472 | "With the failure of gover..."
       value: 'restext://Gen3_Shared_R1_Obsession_02_Maladjustment_Narrative_Privatized'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:25126
-    - type: 'break'
-      style: 'paragraph'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:25130
-    - type: 'popup'
-      layout: 'setup'
-      # ../en-US.restext:28 | "Click to continue..."
-      label: 'restext://Click_ToContinue'
-      target: 'Gen3_Shared_R1_Obsession_03_CardExchange' # ./Gen3_Shared_R1_Obsession_03_CardExchange.mws.yaml
-      # ../en-US.restext:333 | "Close"
-      okay: 'restext://UIButton_Close'
-      snapshot: true
-      header:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:25230
-      - type: 'image'
-        asset: 'image://setup/MaladjustmentBack'
-        style: 'setup-image'
-      content:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:25234
-      - type: 'text'
-        # ../en-US.restext:1470 | "**If you** _did not_ **co..."
-        value: 'restext://Gen3_Shared_R1_Obsession_02_Maladjustment_Directive_ObsessionNotCompleted'
   default:
-  - type: 'include_passage'
-    target: 'Shared_NextMonth' # ./Shared_NextMonth.mws.yaml
-  # ../.source/FearoftheUnknown_Eng_v15.cs:25141
-  - type: 'include_passage'
-    target: 'Shared_LetterHeading' # ./Shared_LetterHeading.mws.yaml
-  # ../.source/FearoftheUnknown_Eng_v15.cs:25142
-  - type: 'break'
-    style: 'paragraph'
+  - type: 'let'
+    var: 'titleText'
+    expr: '"restext://Gen3_Shared_R1_Obsession_02_Maladjustment_Title_Liberal"'
   # ../.source/FearoftheUnknown_Eng_v15.cs:25144
   - type: 'text'
     # ../en-US.restext:1467 | "An inclusive economy has ..."
     value: 'restext://Gen3_Shared_R1_Obsession_02_Maladjustment_Narrative_Liberal'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:25147
-  - type: 'break'
-    style: 'paragraph'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:25151
-  - type: 'popup'
-    layout: 'setup'
-    # ../en-US.restext:28 | "Click to continue..."
-    label: 'restext://Click_ToContinue'
-    target: 'Gen3_Shared_R1_Obsession_03_CardExchange' # ./Gen3_Shared_R1_Obsession_03_CardExchange.mws.yaml
-    # ../en-US.restext:333 | "Close"
-    okay: 'restext://UIButton_Close'
-    snapshot: true
-    header:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:25264
-    - type: 'image'
-      asset: 'image://setup/MaladjustmentBack'
-      style: 'setup-image'
-    content:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:25268
+# ../.source/FearoftheUnknown_Eng_v15.cs:25147
+- type: 'break'
+  style: 'paragraph'
+# ../.source/FearoftheUnknown_Eng_v15.cs:25151
+- type: 'popup'
+  layout: 'setup'
+  # ../en-US.restext:28 | "Click to continue..."
+  label: 'restext://Click_ToContinue'
+  target: 'Gen3_Shared_R1_Obsession_03_CardExchange' # ./Gen3_Shared_R1_Obsession_03_CardExchange.mws.yaml
+  # ../en-US.restext:333 | "Close"
+  okay: 'restext://UIButton_Close'
+  snapshot: true
+  header:
+  # ../.source/FearoftheUnknown_Eng_v15.cs:25264
+  - type: 'image'
+    asset: 'image://setup/MaladjustmentBack'
+    style: 'setup-image'
+  content:
+  - type: 'conditional'
+    if: 'generationPath == "isolation" || generationPath == "privatized"'
+    then:
+    # ../.source/FearoftheUnknown_Eng_v15.cs:25171
+    - type: 'text'
+      # ../en-US.restext:1470 | "**If you** _did not_ **co..."
+      value: 'restext://Gen3_Shared_R1_Obsession_02_Maladjustment_Directive_ObsessionNotCompleted'
+    else:
+    # ../.source/FearoftheUnknown_Eng_v15.cs:25205
     - type: 'text'
       # ../en-US.restext:1468 | "**If you completed your O..."
       value: 'restext://Gen3_Shared_R1_Obsession_02_Maladjustment_Directive_ObsessionCompleted'

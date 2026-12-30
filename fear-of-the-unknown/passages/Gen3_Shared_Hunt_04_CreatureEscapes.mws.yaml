@@ -27,88 +27,55 @@ nodes:
 # ../.source/FearoftheUnknown_Eng_v15.cs:8286
 - type: 'break'
   style: 'paragraph'
-# ../.source/FearoftheUnknown_Eng_v15.cs:8288
-- type: 'conditional'
+# ../.source/FearoftheUnknown_Eng_v15.cs:8292
+- type: 'popup'
+  layout: 'setup'
+  # ../en-US.restext:28 | "Click to continue..."
+  label: 'restext://Click_ToContinue'
+  target: '${nextPassage}'
+  # ../en-US.restext:333 | "Close"
+  okay: 'restext://UIButton_Close'
+  onclose:
+  # ../.source/FearoftheUnknown_Eng_v15.cs:8331
+  - type: 'switch'
+    on: 'round'
+    cases:
+    - match: 16
+      nodes:
+      - type: 'let'
+        var: 'nextPassage'
+        expr: '"Gen3_Privatized_R1_HostileTakeover_01_Takeover"' # ./Gen3_Privatized_R1_HostileTakeover_01_Takeover.mws.yaml
+    - match: 19
+      nodes:
+      - type: 'let'
+        var: 'nextPassage'
+        expr: '"Gen3_Liberal_R1_AsylumProgram_01_Aid"' # ./Gen3_Liberal_R1_AsylumProgram_01_Aid.mws.yaml
+    - match: 20
+      nodes:
+      - type: 'let'
+        var: 'nextPassage'
+        expr: '["Gen3_Liberal_R2_EconomicStimulus_01_Proposal", "Gen3_Liberal_R2_DeathAndTaxes_01_Levy"].shuffled("Gen3_Shared_Hunt_04_CreatureEscapes_Next")[0]' # ./Gen3_Liberal_R2_EconomicStimulus_01_Proposal.mws.yaml, ./Gen3_Liberal_R2_DeathAndTaxes_01_Levy.mws.yaml
+    default:
+    - type: 'let'
+      var: 'nextPassage'
+      expr: '"Gen3_Liberal_R3_GenerationEnd_01_MenagerieAward"' # ./Gen3_Liberal_R3_GenerationEnd_01_MenagerieAward.mws.yaml
+  snapshot: true
+  header:
+  # ../.source/FearoftheUnknown_Eng_v15.cs:8444
+  - type: 'image'
+    asset: 'image://setup/S2_HuntTokenFRONT'
+    style: 'setup-image'
+  content:
   # No expedition follows round 16, or round 21, the last one.
-  if: 'round == 16 || round == 21'
-  then:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:8292
-  - type: 'popup'
-    layout: 'setup'
-    # ../en-US.restext:28 | "Click to continue..."
-    label: 'restext://Click_ToContinue'
-    target: '${round == 16 ? "Gen3_Privatized_R1_HostileTakeover_01_Takeover" : round == 19 ? "Gen3_Liberal_R1_AsylumProgram_01_Aid" : round == 20 ? Gen3_Shared_Hunt_04_CreatureEscapes_next : "Gen3_Liberal_R3_GenerationEnd_01_MenagerieAward"}' # ./Gen3_Privatized_R1_HostileTakeover_01_Takeover.mws.yaml, ./Gen3_Liberal_R1_AsylumProgram_01_Aid.mws.yaml, ./Gen3_Liberal_R3_GenerationEnd_01_MenagerieAward.mws.yaml
-    # ../en-US.restext:333 | "Close"
-    okay: 'restext://UIButton_Close'
-    snapshot: true
-    header:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:8366
-    - type: 'image'
-      asset: 'image://setup/S2_HuntTokenFRONT'
-      style: 'setup-image'
-    content:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:8331
-    - type: 'switch'
-      on: 'round'
-      cases:
-      - match: 16
-        nodes: []
-      - match: 19
-        nodes: []
-      - match: 20
-        nodes:
-        # ../.source/FearoftheUnknown_Eng_v15.cs:8345
-        - type: 'conditional'
-          if: 'Gen3_Shared_Hunt_04_CreatureEscapes_next == ""'
-          then:
-          # ../.source/FearoftheUnknown_Eng_v15.cs:8347
-          - type: 'assign'
-            var: 'Gen3_Shared_Hunt_04_CreatureEscapes_next'
-            expr: '["Gen3_Liberal_R2_EconomicStimulus_01_Proposal", "Gen3_Liberal_R2_DeathAndTaxes_01_Levy"].shuffled("Gen3_Shared_Hunt_04_CreatureEscapes_NextLastHunt")[0]'
-      default: []
-    # ../.source/FearoftheUnknown_Eng_v15.cs:8367
-    - type: 'break'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:8288
+  - type: 'conditional'
+    if: 'round == 16 || round == 21'
+    then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:8368
     - type: 'text'
       # ../en-US.restext:697 | "Collect and return all Hu..."
       value: 'restext://Gen3_Shared_Hunt_04_CreatureEscapes_Directive_01'
-  else:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:8298
-  - type: 'popup'
-    layout: 'setup'
-    # ../en-US.restext:28 | "Click to continue..."
-    label: 'restext://Click_ToContinue'
-    target: '${round == 16 ? "Gen3_Privatized_R1_HostileTakeover_01_Takeover" : round == 19 ? "Gen3_Liberal_R1_AsylumProgram_01_Aid" : round == 20 ? Gen3_Shared_Hunt_04_CreatureEscapes_next : "Gen3_Liberal_R3_GenerationEnd_01_MenagerieAward"}' # ./Gen3_Privatized_R1_HostileTakeover_01_Takeover.mws.yaml, ./Gen3_Liberal_R1_AsylumProgram_01_Aid.mws.yaml, ./Gen3_Liberal_R3_GenerationEnd_01_MenagerieAward.mws.yaml
-    # ../en-US.restext:333 | "Close"
-    okay: 'restext://UIButton_Close'
-    snapshot: true
-    header:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:8444
-    - type: 'image'
-      asset: 'image://setup/S2_HuntTokenFRONT'
-      style: 'setup-image'
-    content:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:8408
-    - type: 'switch'
-      on: 'round'
-      cases:
-      - match: 16
-        nodes: []
-      - match: 19
-        nodes: []
-      - match: 20
-        nodes:
-        # ../.source/FearoftheUnknown_Eng_v15.cs:8422
-        - type: 'conditional'
-          if: 'Gen3_Shared_Hunt_04_CreatureEscapes_next == ""'
-          then:
-          # ../.source/FearoftheUnknown_Eng_v15.cs:8424
-          - type: 'assign'
-            var: 'Gen3_Shared_Hunt_04_CreatureEscapes_next'
-            expr: '["Gen3_Liberal_R2_EconomicStimulus_01_Proposal", "Gen3_Liberal_R2_DeathAndTaxes_01_Levy"].shuffled("Gen3_Shared_Hunt_04_CreatureEscapes_Next")[0]'
-      default: []
-    # ../.source/FearoftheUnknown_Eng_v15.cs:8445
-    - type: 'break'
+    else:
     # ../.source/FearoftheUnknown_Eng_v15.cs:8446
     - type: 'text'
       # ../en-US.restext:695 | "Collect all Hunt tokens {..."

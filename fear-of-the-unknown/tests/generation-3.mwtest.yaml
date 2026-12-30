@@ -1,0 +1,1050 @@
+# Passage tests for Generation 3 in play order: what every path has in common, then the Isolation, Tension, Liberal and
+# Privatized paths, each from its introduction to the End of the Generation, and the endings.
+# The format is in docs/passage-tests.md in the code repo; run them with `ModulePacker test`.
+format: 'mwtest/0.1'
+tests:
+
+# --- Every path ---
+
+- name: 'Isolation, introduction: the letter on Maladjustment, for players who didn''t complete their Obsession'
+  start: Gen3_Shared_R1_Obsession_02_Maladjustment
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, generationPath: 'isolation' }
+  steps:
+  - expect: { shows: [Title_Isolation, Gen3_Shared_R1_Obsession_02_Maladjustment_Narrative_Isolation, Gen3_Shared_R1_Obsession_02_Maladjustment_Directive_ObsessionNotCompleted], hides: [Gen3_Shared_R1_Obsession_02_Maladjustment_Directive_ObsessionCompleted] }
+
+- name: 'Tension, introduction: the letter on Maladjustment, for players who completed their Obsession'
+  start: Gen3_Shared_R1_Obsession_02_Maladjustment
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, generationPath: 'tension' }
+  steps:
+  - expect: { shows: [Gen3_Shared_R1_Obsession_02_Maladjustment_Title_Tension, Gen3_Shared_R1_Obsession_02_Maladjustment_Narrative_Tension, Gen3_Shared_R1_Obsession_02_Maladjustment_Directive_ObsessionCompleted], hides: [Gen3_Shared_R1_Obsession_02_Maladjustment_Directive_ObsessionNotCompleted] }
+
+- name: 'Privatized, introduction: the letter on Maladjustment, for players who didn''t complete their Obsession'
+  start: Gen3_Shared_R1_Obsession_02_Maladjustment
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, generationPath: 'privatized' }
+  steps:
+  - expect: { shows: [Gen3_Shared_R1_Obsession_02_Maladjustment_Title_Privatized, Gen3_Shared_R1_Obsession_02_Maladjustment_Narrative_Privatized, Gen3_Shared_R1_Obsession_02_Maladjustment_Directive_ObsessionNotCompleted], hides: [Gen3_Shared_R1_Obsession_02_Maladjustment_Directive_ObsessionCompleted] }
+
+- name: 'Liberal, introduction: the letter on Maladjustment, for players who completed their Obsession'
+  start: Gen3_Shared_R1_Obsession_02_Maladjustment
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, generationPath: 'liberal' }
+  steps:
+  - expect: { shows: [Gen3_Shared_R1_Obsession_02_Maladjustment_Title_Liberal, Gen3_Shared_R1_Obsession_02_Maladjustment_Narrative_Liberal, Gen3_Shared_R1_Obsession_02_Maladjustment_Directive_ObsessionCompleted], hides: [Gen3_Shared_R1_Obsession_02_Maladjustment_Directive_ObsessionNotCompleted] }
+
+- name: 'Introduction: only the Obsessions players have are gone through'
+  start: Gen3_Shared_R1_Obsession_03_CardExchange
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, fameObsessionPlayer: 'A', respectObsessionPlayer: 'B' }
+  steps:
+  - expect: { shows: [Gen3_Shared_R1_Obsession_03_CardExchange_Directive_Fame_Completed, Gen3_Shared_R1_Obsession_03_CardExchange_Directive_Fame_NotCompleted, Gen3_Shared_R1_Obsession_03_CardExchange_Directive_Respect_Completed, Gen3_Shared_R1_Obsession_03_CardExchange_Directive_Respect_NotCompleted], hides: [Gen3_Shared_R1_Obsession_03_CardExchange_Directive_Knowledge_Completed, Gen3_Shared_R1_Obsession_03_CardExchange_Directive_Science_Completed, Gen3_Shared_R1_Obsession_03_CardExchange_Directive_Revenge_Completed, Gen3_Shared_R1_Obsession_03_CardExchange_Directive_Entertainment_Completed] }
+
+- name: 'Isolation, introduction: the Obsession rules lead to the first round'
+  start: Gen3_Shared_R1_Obsession_04_PenaltyRules
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, generationPath: 'isolation', creatureRequestOutcome: 'met', warden: 'butcher' }
+  steps:
+  - follow: Click_ToContinue
+  - expect: { passage: Gen3_Isolation_R1_Hub }
+
+- name: 'Tension, introduction: the Obsession rules lead to the first round'
+  start: Gen3_Shared_R1_Obsession_04_PenaltyRules
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, generationPath: 'tension', creatureRequestOutcome: 'met', warden: 'butcher' }
+  steps:
+  - follow: Click_ToContinue
+  - expect: { passage: Gen3_Tension_R1_Hub }
+
+- name: 'Privatized, introduction: the Obsession rules lead to the first round'
+  start: Gen3_Shared_R1_Obsession_04_PenaltyRules
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, generationPath: 'privatized', creatureRequestOutcome: 'met', warden: 'butcher' }
+  steps:
+  - follow: Click_ToContinue
+  - expect: { passage: Gen3_Privatized_R1_Hub }
+
+- name: 'Liberal, introduction: the Obsession rules lead to the first round'
+  start: Gen3_Shared_R1_Obsession_04_PenaltyRules
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, generationPath: 'liberal', creatureRequestOutcome: 'met', warden: 'butcher' }
+  steps:
+  - follow: Click_ToContinue
+  - expect: { passage: Gen3_Liberal_R1_Hub }
+
+# --- The Isolation path ---
+
+- name: 'Isolation, introduction: a player who was the witch is recompensed'
+  start: Gen3_Isolation_R1_Intro_03_WitchRecompense
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, witchHuntOutcome: 'witchKilled', witch: 'B' }
+  steps:
+  - expect: { passage: Gen3_Isolation_R1_Intro_03_WitchRecompense, shows: [Gen3_Isolation_R1_Intro_03_WitchRecompense_Directive] }
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Isolation_R1_Intro_04_ExcellenceDistrusted }
+
+- name: 'Isolation, introduction: an apprentice who was the witch is passed over'
+  start: Gen3_Isolation_R1_Intro_03_WitchRecompense
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, witchHuntOutcome: 'witchKilled', witch: 'apprentice' }
+  steps:
+  - expect: { passage: Gen3_Isolation_R1_Intro_04_ExcellenceDistrusted }
+
+- name: 'Isolation, introduction: a witch who was never caught is passed over'
+  start: Gen3_Isolation_R1_Intro_03_WitchRecompense
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, witchHuntOutcome: 'innocentKilled', witch: 'B' }
+  steps:
+  - expect: { passage: Gen3_Isolation_R1_Intro_04_ExcellenceDistrusted }
+
+- name: 'Isolation, round 1: two players need 3 Collaboration tokens between them, and the most gains VP'
+  start: Gen3_Isolation_R1_ControlledExperiment_03_Preparations
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, smugglingExperimentField: 'biology' }
+  steps:
+  - expect: { vars: { collaborationTokenCount: 3 }, shows: [Gen3_Isolation_R1_ControlledExperiment_03_Preparations_Directive_TwoPlayers], hides: [Gen3_Isolation_R1_ControlledExperiment_03_Preparations_Directive_ThreeOrMorePlayers] }
+
+- name: 'Isolation, round 1: three players need 2, one each'
+  start: Gen3_Isolation_R1_ControlledExperiment_03_Preparations
+  vars: { playerCount: 3, players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }, smugglingExperimentField: 'biology' }
+  steps:
+  - expect: { vars: { collaborationTokenCount: 2 }, shows: [Gen3_Isolation_R1_ControlledExperiment_03_Preparations_Directive_ThreeOrMorePlayers], hides: [Gen3_Isolation_R1_ControlledExperiment_03_Preparations_Directive_TwoPlayers] }
+
+- name: 'Isolation, round 1: a verified player is remembered at once, and play goes back to round 1'
+  start: Gen3_Isolation_Verification_01_SignIn
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, round: 10 }
+  steps:
+  - follow: { target: Gen3_Isolation_Verification_02_Completed, with: { player: 'B' } }
+  - expect: { passage: Gen3_Isolation_Verification_02_Completed, vars: { identified: { A: false, B: true }, identifiedPlayerCount: 1 } }
+  - follow: Click_ToContinue
+  - expect: { passage: Gen3_Isolation_R1_Hub }
+
+- name: 'Isolation, round 2: a verified player is remembered at once, and play goes back to round 2'
+  start: Gen3_Isolation_Verification_01_SignIn
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, round: 11 }
+  steps:
+  - follow: { target: Gen3_Isolation_Verification_02_Completed, with: { player: 'B' } }
+  - expect: { passage: Gen3_Isolation_Verification_02_Completed, vars: { identified: { A: false, B: true }, identifiedPlayerCount: 1 } }
+  - follow: Click_ToContinue
+  - expect: { passage: Gen3_Isolation_R2_Hub }
+
+- name: 'Isolation, round 3: a verified player is remembered at once, and play goes back to round 3'
+  start: Gen3_Isolation_Verification_01_SignIn
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, round: 12 }
+  steps:
+  - follow: { target: Gen3_Isolation_Verification_02_Completed, with: { player: 'B' } }
+  - expect: { passage: Gen3_Isolation_Verification_02_Completed, vars: { identified: { A: false, B: true }, identifiedPlayerCount: 1 } }
+  - follow: Click_ToContinue
+  - expect: { passage: Gen3_Isolation_R3_Hub }
+
+- name: 'Isolation, round 2: the smuggling trial ends in success, and play goes back to round 2'
+  start: Gen3_Isolation_Smuggling_03_TrialResult
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, letterWriter: 'A', round: 11, trialOutcome: 'success' }
+  steps:
+  - expect: { shows: [Gen3_Isolation_Smuggling_03_TrialResult_Heading, Gen3_Isolation_Smuggling_03_TrialResult_Narrative_01] }
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Isolation_R2_Hub }
+
+- name: 'Isolation, round 2: the smuggling trial ends in a conviction, and play goes back to round 2'
+  start: Gen3_Isolation_Smuggling_03_TrialResult
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, letterWriter: 'A', round: 11, trialOutcome: 'convicted' }
+  steps:
+  - expect: { shows: [Gen3_Isolation_Smuggling_03_TrialResult_Heading, Gen3_Isolation_Smuggling_03_TrialResult_Narrative_02] }
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Isolation_R2_Hub }
+
+- name: 'Isolation, round 2: the smuggling trial ends in a dropped case, and play goes back to round 2'
+  start: Gen3_Isolation_Smuggling_03_TrialResult
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, letterWriter: 'A', round: 11, trialOutcome: 'caseDropped' }
+  steps:
+  - expect: { shows: [Gen3_Isolation_Smuggling_03_TrialResult_Heading, Gen3_Isolation_Smuggling_03_TrialResult_Narrative_04] }
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Isolation_R2_Hub }
+
+- name: 'Isolation, round 3: the smuggling trial ends in success, and play goes back to round 3'
+  start: Gen3_Isolation_Smuggling_03_TrialResult
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, letterWriter: 'A', round: 12, trialOutcome: 'success' }
+  steps:
+  - expect: { shows: [Gen3_Isolation_Smuggling_03_TrialResult_Heading, Gen3_Isolation_Smuggling_03_TrialResult_Narrative_01] }
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Isolation_R3_Hub }
+
+- name: 'Isolation, round 3: the smuggling trial ends in a conviction, and play goes back to round 3'
+  start: Gen3_Isolation_Smuggling_03_TrialResult
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, letterWriter: 'A', round: 12, trialOutcome: 'convicted' }
+  steps:
+  - expect: { shows: [Gen3_Isolation_Smuggling_03_TrialResult_Heading, Gen3_Isolation_Smuggling_03_TrialResult_Narrative_02] }
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Isolation_R3_Hub }
+
+- name: 'Isolation, round 3: the smuggling trial ends in a dropped case, and play goes back to round 3'
+  start: Gen3_Isolation_Smuggling_03_TrialResult
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, letterWriter: 'A', round: 12, trialOutcome: 'caseDropped' }
+  steps:
+  - expect: { shows: [Gen3_Isolation_Smuggling_03_TrialResult_Heading, Gen3_Isolation_Smuggling_03_TrialResult_Narrative_04] }
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Isolation_R3_Hub }
+
+- name: 'Isolation, end of round 2: two players are asked about the experiment as a pair'
+  start: Gen3_Isolation_R2_ControlledExperiment_01_CollaborationCheck
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' } }
+  steps:
+  - expect: { shows: [Gen3_Isolation_R2_ControlledExperiment_01_CollaborationCheck_Prompt_TwoPlayers], hides: [Gen3_Isolation_R2_ControlledExperiment_01_CollaborationCheck_Prompt_ThreeOrMorePlayers] }
+
+- name: 'Isolation, end of round 2: three players are asked about it as a group'
+  start: Gen3_Isolation_R2_ControlledExperiment_01_CollaborationCheck
+  vars: { playerCount: 3, players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' } }
+  steps:
+  - expect: { shows: [Gen3_Isolation_R2_ControlledExperiment_01_CollaborationCheck_Prompt_ThreeOrMorePlayers], hides: [Gen3_Isolation_R2_ControlledExperiment_01_CollaborationCheck_Prompt_TwoPlayers] }
+
+- name: 'Isolation, the experiment: with nobody verified and no prize for the most tokens, play just goes on'
+  start: Gen3_Isolation_R2_ControlledExperiment_02_TownHallDestroyed
+  vars: { playerCount: 3, players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }, newspaper: 'ledger', townName: 'Rookford' }
+  steps:
+  - expect: { hides: [Gen3_Isolation_R2_ControlledExperiment_02_TownHallDestroyed_Directive_TownHallVisitorsBonus, Gen3_Isolation_R2_ControlledExperiment_02_TownHallDestroyed_Directive_MostCollaborationTokens] }
+  - follow: Click_ToContinue
+  - expect: { passage: Gen3_Isolation_R2_ControlledExperiment_03_ExperimentNotes }
+
+- name: 'Isolation, the experiment: the rampage reaches the Bank when drawn'
+  start: Gen3_Isolation_R2_ControlledExperiment_03_ExperimentNotes
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, smugglingExperimentField: 'biology' }
+  draws:
+    Gen3_Isolation_R2_ControlledExperiment_03_ExperimentNotes_Next: ['Gen3_Isolation_R2_ControlledExperiment_04_BankDestroyed', 'Gen3_Isolation_R2_ControlledExperiment_04_BankDestroyed', 'Gen3_Isolation_R2_ControlledExperiment_05_RampageEnds']
+  steps:
+  - follow: Click_SeeExperimentRampageContinues
+  - expect: { passage: Gen3_Isolation_R2_ControlledExperiment_04_BankDestroyed }
+
+- name: 'Isolation, the experiment: the rampage ends at the Town Hall when drawn'
+  start: Gen3_Isolation_R2_ControlledExperiment_03_ExperimentNotes
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, smugglingExperimentField: 'biology' }
+  draws:
+    Gen3_Isolation_R2_ControlledExperiment_03_ExperimentNotes_Next: ['Gen3_Isolation_R2_ControlledExperiment_05_RampageEnds', 'Gen3_Isolation_R2_ControlledExperiment_04_BankDestroyed', 'Gen3_Isolation_R2_ControlledExperiment_04_BankDestroyed']
+  steps:
+  - follow: Click_SeeExperimentRampageContinues
+  - expect: { passage: Gen3_Isolation_R2_ControlledExperiment_05_RampageEnds }
+
+- name: 'Isolation, the experiment: the rampage goes on to the Library when drawn'
+  start: Gen3_Isolation_R2_ControlledExperiment_04_BankDestroyed
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, featuredPlayer: 'A', smugglingExperimentField: 'biology' }
+  draws:
+    Gen3_Isolation_R2_ControlledExperiment_04_BankDestroyed_Next: ['Gen3_Isolation_R2_ControlledExperiment_05_LibraryDestroyed', 'Gen3_Isolation_R2_ControlledExperiment_05_RampageEnds']
+  steps:
+  - follow: Click_SeeExperimentRampageContinues
+  - expect: { passage: Gen3_Isolation_R2_ControlledExperiment_05_LibraryDestroyed }
+
+- name: 'Isolation, the experiment: the rampage ends at the Bank when drawn'
+  start: Gen3_Isolation_R2_ControlledExperiment_04_BankDestroyed
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, featuredPlayer: 'A', smugglingExperimentField: 'biology' }
+  draws:
+    Gen3_Isolation_R2_ControlledExperiment_04_BankDestroyed_Next: ['Gen3_Isolation_R2_ControlledExperiment_05_RampageEnds', 'Gen3_Isolation_R2_ControlledExperiment_05_LibraryDestroyed']
+  steps:
+  - follow: Click_SeeExperimentRampageContinues
+  - expect: { passage: Gen3_Isolation_R2_ControlledExperiment_05_RampageEnds }
+
+# --- The Tension path ---
+
+- name: 'Tension, introduction: the special event starts out unresolved'
+  start: Gen3_Tension_R1_Intro_01_OldHabits
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' } }
+  steps:
+  - expect: { vars: { generationPath: 'tension', caravanPath: 'tension', tensionConfirmed: false, tensionRoundEnded: false } }
+
+- name: 'Tension, introduction: a player who was the witch is reconciled, with their Family Plot'
+  start: Gen3_Tension_R1_Intro_05_WitchReconciliation
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, witchHuntOutcome: 'witchKilled', witch: 'B', familyPlotGained: { B: true } }
+  steps:
+  - expect: { shows: [Gen3_Tension_R1_Intro_05_WitchReconciliation_Narrative_02, Gen3_Tension_R1_Intro_05_WitchReconciliation_Directive] }
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Tension_R1_Intro_06_SupportOfOthers }
+
+- name: 'Tension, introduction: a witch without a Family Plot hears nothing of one'
+  start: Gen3_Tension_R1_Intro_05_WitchReconciliation
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, witchHuntOutcome: 'witchKilled', witch: 'B', familyPlotGained: { A: true } }
+  steps:
+  - expect: { shows: [Gen3_Tension_R1_Intro_05_WitchReconciliation_Directive], hides: [Gen3_Tension_R1_Intro_05_WitchReconciliation_Narrative_02] }
+
+- name: 'Tension, introduction: an apprentice who was the witch is passed over'
+  start: Gen3_Tension_R1_Intro_05_WitchReconciliation
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, witchHuntOutcome: 'witchKilled', witch: 'apprentice' }
+  steps:
+  - expect: { passage: Gen3_Tension_R1_Intro_06_SupportOfOthers }
+
+- name: 'Tension, the town meeting: three marks against the family make a common enemy'
+  start: Gen3_Tension_R1_TownMeeting_02_Comeuppance
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, killedTownsperson: 'butcher', witchHuntOutcome: 'innocentKilled', wallBuilt: true }
+  steps:
+  - expect: { vars: { tensionResult: 'bad' } }
+  - follow: Click_ToContinue
+  - expect: { passage: Gen3_Tension_R1_TownMeeting_03_CommonEnemy }
+
+- name: 'Tension, the town meeting: so do the Butcher and the wrong witch'
+  start: Gen3_Tension_R1_TownMeeting_02_Comeuppance
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, killedTownsperson: 'butcher', witchHuntOutcome: 'innocentKilled', wallBuilt: false }
+  steps:
+  - expect: { vars: { tensionResult: 'bad' } }
+  - follow: Click_ToContinue
+  - expect: { passage: Gen3_Tension_R1_TownMeeting_03_CommonEnemy }
+
+- name: 'Tension, the town meeting: so do the Butcher and the wall'
+  start: Gen3_Tension_R1_TownMeeting_02_Comeuppance
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, killedTownsperson: 'butcher', witchHuntOutcome: 'witchKilled', wallBuilt: true }
+  steps:
+  - expect: { vars: { tensionResult: 'bad' } }
+  - follow: Click_ToContinue
+  - expect: { passage: Gen3_Tension_R1_TownMeeting_03_CommonEnemy }
+
+- name: 'Tension, the town meeting: so do the wrong witch and the wall'
+  start: Gen3_Tension_R1_TownMeeting_02_Comeuppance
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, killedTownsperson: 'blacksmith', witchHuntOutcome: 'innocentKilled', wallBuilt: true }
+  steps:
+  - expect: { vars: { tensionResult: 'bad' } }
+  - follow: Click_ToContinue
+  - expect: { passage: Gen3_Tension_R1_TownMeeting_03_CommonEnemy }
+
+- name: 'Tension, the town meeting: the Butcher alone still makes good neighbours'
+  start: Gen3_Tension_R1_TownMeeting_02_Comeuppance
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, killedTownsperson: 'butcher', witchHuntOutcome: 'witchKilled', wallBuilt: false }
+  steps:
+  - expect: { vars: { tensionResult: 'good' } }
+  - follow: Click_ToContinue
+  - expect: { passage: Gen3_Tension_R1_TownMeeting_03_GoodNeighbors }
+
+- name: 'Tension, the town meeting: so does the wrong witch alone'
+  start: Gen3_Tension_R1_TownMeeting_02_Comeuppance
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, killedTownsperson: 'blacksmith', witchHuntOutcome: 'innocentKilled', wallBuilt: false }
+  steps:
+  - expect: { vars: { tensionResult: 'good' } }
+  - follow: Click_ToContinue
+  - expect: { passage: Gen3_Tension_R1_TownMeeting_03_GoodNeighbors }
+
+- name: 'Tension, the town meeting: so does the wall alone'
+  start: Gen3_Tension_R1_TownMeeting_02_Comeuppance
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, killedTownsperson: 'blacksmith', witchHuntOutcome: 'witchKilled', wallBuilt: true }
+  steps:
+  - expect: { vars: { tensionResult: 'good' } }
+  - follow: Click_ToContinue
+  - expect: { passage: Gen3_Tension_R1_TownMeeting_03_GoodNeighbors }
+
+- name: 'Tension, the town meeting: so does nothing against the family'
+  start: Gen3_Tension_R1_TownMeeting_02_Comeuppance
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, killedTownsperson: 'blacksmith', witchHuntOutcome: 'witchKilled', wallBuilt: false }
+  steps:
+  - expect: { vars: { tensionResult: 'good' } }
+  - follow: Click_ToContinue
+  - expect: { passage: Gen3_Tension_R1_TownMeeting_03_GoodNeighbors }
+
+- name: 'Tension, round 2, town against the family: page 21, then the theft'
+  start: Gen3_Tension_R2_Hub
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, tensionResult: 'bad' }
+  steps:
+  - expect: { vars: { round: 14 }, shows: [Title_TheEnemyOfMyFriend, Gen3_Tension_R2_Hub_Directive_TurnToPageTwentyOne, Directive_BlackBorderMovesMobLeft], hides: [Gen3_Tension_R2_Hub_Directive_TurnToPageTwenty, Gen3_Tension_R2_Hub_Heading_Crossroads] }
+  - accept: Click_EndRound_NextRound
+  - expect: { passage: Gen3_Tension_R2_Theft_01_Proposal }
+
+- name: 'Tension, round 2, town at peace: page 20, and the crossroads'
+  start: Gen3_Tension_R2_Hub
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, tensionResult: 'good' }
+  steps:
+  - expect: { vars: { round: 14 }, shows: [Title_APeaceThroughGenerations, Gen3_Tension_R2_Hub_Directive_TurnToPageTwenty, Gen3_Tension_R2_Hub_Heading_Crossroads], hides: [Gen3_Tension_R2_Hub_Directive_TurnToPageTwentyOne, Directive_BlackBorderMovesMobLeft] }
+
+- name: 'Tension, round 2, the crossroads: a player who keeps their Obsession goes back to round 2'
+  start: Gen3_Tension_Crossroads_03_ObsessionKept
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, letterWriter: 'A', round: 14, tensionResult: 'good', tensionR2SetupDone: true, lastDate: { day: 4, month: 5, year: 1905 } }
+  steps:
+  - expect: { vars: { crossroadsChoice: { A: 'kept' } } }
+  - follow: Click_Return
+  - expect: { passage: Gen3_Tension_R2_Hub }
+
+- name: 'Tension, round 2, the crossroads: a player on a new path goes back to round 2'
+  start: Gen3_Tension_Crossroads_03_ObsessionRejected
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, letterWriter: 'A', round: 14, tensionResult: 'good', tensionR2SetupDone: true, lastDate: { day: 4, month: 5, year: 1905 } }
+  steps:
+  - expect: { vars: { crossroadsChoice: { A: 'newPath' } } }
+  - accept: Click_Return
+  - expect: { passage: Gen3_Tension_R2_Hub }
+
+- name: 'Tension, round 3, the crossroads: a player who keeps their Obsession goes back to round 3'
+  start: Gen3_Tension_Crossroads_03_ObsessionKept
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, letterWriter: 'A', round: 15, tensionResult: 'good', tensionR2SetupDone: true, lastDate: { day: 4, month: 5, year: 1905 } }
+  steps:
+  - expect: { vars: { crossroadsChoice: { A: 'kept' } } }
+  - follow: Click_Return
+  - expect: { passage: Gen3_Tension_R3_Hub }
+
+- name: 'Tension, round 3, the crossroads: a player on a new path goes back to round 3'
+  start: Gen3_Tension_Crossroads_03_ObsessionRejected
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, letterWriter: 'A', round: 15, tensionResult: 'good', tensionR2SetupDone: true, lastDate: { day: 4, month: 5, year: 1905 } }
+  steps:
+  - expect: { vars: { crossroadsChoice: { A: 'newPath' } } }
+  - accept: Click_Return
+  - expect: { passage: Gen3_Tension_R3_Hub }
+
+- name: 'Tension, the theft: two players bid on it'
+  start: Gen3_Tension_R2_Theft_01_Proposal
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, round: 14 }
+  steps:
+  - follow: Click_ToContinue
+  - expect: { passage: Gen3_Tension_R2_Theft_02_Bid }
+
+- name: 'Tension, the theft: three players vote on it'
+  start: Gen3_Tension_R2_Theft_01_Proposal
+  vars: { playerCount: 3, players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }, round: 14 }
+  steps:
+  - follow: Click_ToContinue
+  - expect: { passage: Gen3_Tension_R2_Theft_02_Vote }
+
+- name: 'Tension, the theft goes ahead with two players: the winner of the bid gains 1 more'
+  start: Gen3_Tension_R2_Theft_04_GoodsProcured
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, featuredPlayer: 'A', round: 14 }
+  steps:
+  - expect: { shows: [Gen3_Tension_R2_Theft_04_GoodsProcured_Directive_01, Gen3_Tension_R2_Theft_04_GoodsProcured_Directive_02], hides: [Gen3_Tension_R2_Theft_04_GoodsProcured_Directive_03] }
+
+- name: 'Tension, the theft goes ahead with three players: those who voted nay lose Insanity'
+  start: Gen3_Tension_R2_Theft_04_GoodsProcured
+  vars: { playerCount: 3, players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }, featuredPlayer: 'A', round: 14 }
+  steps:
+  - expect: { shows: [Gen3_Tension_R2_Theft_04_GoodsProcured_Directive_01, Gen3_Tension_R2_Theft_04_GoodsProcured_Directive_03], hides: [Gen3_Tension_R2_Theft_04_GoodsProcured_Directive_02] }
+
+- name: 'Tension, no theft with two players: nobody voted, so nobody gains Knowledge'
+  start: Gen3_Tension_R2_Theft_04_EthicsPrevail
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, featuredPlayer: 'A', round: 14 }
+  steps:
+  - expect: { shows: [Gen3_Tension_R2_Theft_04_EthicsPrevail_Directive_01], hides: [Gen3_Tension_R2_Theft_04_EthicsPrevail_Directive_02] }
+
+- name: 'Tension, no theft with three players: those who voted yay gain Knowledge'
+  start: Gen3_Tension_R2_Theft_04_EthicsPrevail
+  vars: { playerCount: 3, players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }, featuredPlayer: 'A', round: 14 }
+  steps:
+  - expect: { shows: [Gen3_Tension_R2_Theft_04_EthicsPrevail_Directive_01, Gen3_Tension_R2_Theft_04_EthicsPrevail_Directive_02] }
+
+# --- The Hunt, on the Liberal and Privatized paths ---
+
+- name: 'The Hunt''s rules, opened from Privatized, round 1, lead back there'
+  start: Gen3_Shared_HuntRules
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, round: 16, creatureRequestOutcome: 'notMet', generationPath: 'privatized', warden: 'butcher', privatizedStarted: true }
+  steps:
+  - follow: Click_Return
+  - expect: { passage: Gen3_Privatized_R1_Hub }
+
+- name: 'The Hunt''s rules, opened from Liberal, round 1, lead back there'
+  start: Gen3_Shared_HuntRules
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, round: 19, creatureRequestOutcome: 'notMet', generationPath: 'liberal', liberalR1SetupDone: true }
+  steps:
+  - follow: Click_Return
+  - expect: { passage: Gen3_Liberal_R1_Hub }
+
+- name: 'The Hunt''s rules, opened from Liberal, round 2, lead back there'
+  start: Gen3_Shared_HuntRules
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, round: 20, creatureRequestOutcome: 'notMet', menagerieField: 'occult' }
+  steps:
+  - follow: Click_Return
+  - expect: { passage: Gen3_Liberal_R2_Hub }
+
+- name: 'The Hunt''s rules, opened from Liberal, round 3, lead back there'
+  start: Gen3_Shared_HuntRules
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, round: 21, creatureRequestOutcome: 'notMet', menagerieField: 'occult' }
+  steps:
+  - follow: Click_Return
+  - expect: { passage: Gen3_Liberal_R3_Hub }
+
+- name: 'The Hunt in round 16: expedition one'
+  start: Gen3_Shared_Hunt_01_Clues
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, round: 16 }
+  steps:
+  - expect: { shows: [Gen3_Shared_Hunt_01_Clues_Heading_ExpeditionOne], hides: [Gen3_Shared_Hunt_01_Clues_Heading_ExpeditionTwo, Gen3_Shared_Hunt_01_Clues_Heading_ExpeditionThree] }
+
+- name: 'The Hunt in round 19: expedition one'
+  start: Gen3_Shared_Hunt_01_Clues
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, round: 19 }
+  steps:
+  - expect: { shows: [Gen3_Shared_Hunt_01_Clues_Heading_ExpeditionOne], hides: [Gen3_Shared_Hunt_01_Clues_Heading_ExpeditionTwo, Gen3_Shared_Hunt_01_Clues_Heading_ExpeditionThree] }
+
+- name: 'The Hunt in round 20: expedition two'
+  start: Gen3_Shared_Hunt_01_Clues
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, round: 20 }
+  steps:
+  - expect: { shows: [Gen3_Shared_Hunt_01_Clues_Heading_ExpeditionTwo], hides: [Gen3_Shared_Hunt_01_Clues_Heading_ExpeditionOne, Gen3_Shared_Hunt_01_Clues_Heading_ExpeditionThree] }
+
+- name: 'The Hunt in round 21: expedition three'
+  start: Gen3_Shared_Hunt_01_Clues
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, round: 21 }
+  steps:
+  - expect: { shows: [Gen3_Shared_Hunt_01_Clues_Heading_ExpeditionThree], hides: [Gen3_Shared_Hunt_01_Clues_Heading_ExpeditionOne, Gen3_Shared_Hunt_01_Clues_Heading_ExpeditionTwo] }
+
+- name: 'The Hunt in round 16: the Clues needed are drawn, 3 here'
+  start: Gen3_Shared_Hunt_03_Result
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, round: 16 }
+  draws:
+    Gen3_Shared_Hunt_03_Result_ExpeditionClueThresholdR1: 3
+  steps:
+  - expect: { shows: [{ key: Gen3_Shared_Hunt_03_Result_Directive, with: { expeditionClueThreshold: 3 } }] }
+
+- name: 'The Hunt in round 19: the Clues needed are drawn, 6 here'
+  start: Gen3_Shared_Hunt_03_Result
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, round: 19 }
+  draws:
+    Gen3_Shared_Hunt_03_Result_ExpeditionClueThresholdR1: 6
+  steps:
+  - expect: { shows: [{ key: Gen3_Shared_Hunt_03_Result_Directive, with: { expeditionClueThreshold: 6 } }] }
+
+- name: 'The Hunt in round 20: the Clues needed are drawn, 2 here'
+  start: Gen3_Shared_Hunt_03_Result
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, round: 20 }
+  draws:
+    Gen3_Shared_Hunt_03_Result_ExpeditionClueThresholdR2: 2
+  steps:
+  - expect: { shows: [{ key: Gen3_Shared_Hunt_03_Result_Directive, with: { expeditionClueThreshold: 2 } }] }
+
+- name: 'The Hunt in round 21: the Clues needed are drawn, 1 here'
+  start: Gen3_Shared_Hunt_03_Result
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, round: 21 }
+  draws:
+    Gen3_Shared_Hunt_03_Result_ExpeditionClueThresholdR3: 1
+  steps:
+  - expect: { shows: [{ key: Gen3_Shared_Hunt_03_Result_Directive, with: { expeditionClueThreshold: 1 } }] }
+
+- name: 'The Hunt in round 16: the Creature is killed, and that''s remembered at once'
+  start: Gen3_Shared_Hunt_04_CreatureKilled
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, featuredPlayer: 'A', round: 16, generationPath: 'privatized', warden: 'butcher' }
+  steps:
+  - expect: { vars: { creatureKilled: true } }
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Privatized_R1_HostileTakeover_01_Takeover }
+
+- name: 'The Hunt in round 19: the Creature is killed, and that''s remembered at once'
+  start: Gen3_Shared_Hunt_04_CreatureKilled
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, featuredPlayer: 'A', round: 19 }
+  steps:
+  - expect: { vars: { creatureKilled: true } }
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Liberal_EssentialSalts_01_PackageArrives }
+
+- name: 'The Hunt in round 20: the Creature is killed, and that''s remembered at once'
+  start: Gen3_Shared_Hunt_04_CreatureKilled
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, featuredPlayer: 'A', round: 20 }
+  steps:
+  - expect: { vars: { creatureKilled: true } }
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Liberal_EssentialSalts_01_PackageArrives }
+
+- name: 'The Hunt in round 21: the Creature is killed, and that''s remembered at once'
+  start: Gen3_Shared_Hunt_04_CreatureKilled
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, featuredPlayer: 'A', round: 21, menagerieField: 'occult' }
+  steps:
+  - expect: { vars: { creatureKilled: true } }
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Liberal_R3_GenerationEnd_01_MenagerieAward }
+
+- name: 'The Hunt in round 20: the Creature escapes, and the economic stimulus follows when drawn'
+  start: Gen3_Shared_Hunt_04_CreatureEscapes
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, featuredPlayer: 'A', round: 20 }
+  draws:
+    Gen3_Shared_Hunt_04_CreatureEscapes_Next: ['Gen3_Liberal_R2_EconomicStimulus_01_Proposal', 'Gen3_Liberal_R2_DeathAndTaxes_01_Levy']
+  steps:
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Liberal_R2_EconomicStimulus_01_Proposal }
+
+# --- The Liberal path ---
+
+- name: 'Liberal, introduction: the visits to the Asylum are counted from 0, whatever was donated in Generation 2'
+  start: Gen3_Liberal_R1_Intro_01_Acceptance
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, asylumDonationTotal: 5 }
+  steps:
+  - expect: { vars: { generationPath: 'liberal', asylumDonationTotal: 0, creatureKilled: false } }
+
+- name: 'Liberal, round 1, the Creature refused: page 11 and the Hunt tokens, then the first expedition'
+  start: Gen3_Liberal_R1_Hub
+  vars: { playerCount: 3, players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }, creatureRequestOutcome: 'notMet' }
+  steps:
+  - expect: { vars: { round: 19 }, shows: [Gen3_Liberal_R1_Hub_Directive_TurnToPageEleven, Gen3_Liberal_R1_Hub_Directive_PlaceHuntTokens, Directive_3Player_PassMarker, Heading_StorybookToken_TheHuntIsOn], hides: [Gen3_Liberal_R1_Hub_Directive_TurnToPageTen] }
+  - accept: Click_ContinueNextRound
+  - expect: { passage: Gen3_Shared_Hunt_01_Clues }
+
+- name: 'Liberal, round 1, the Creature helped: page 10, then the asylum program'
+  start: Gen3_Liberal_R1_Hub
+  vars: { playerCount: 3, players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }, creatureRequestOutcome: 'met' }
+  steps:
+  - expect: { shows: [Gen3_Liberal_R1_Hub_Directive_TurnToPageTen, Directive_3Player_PassMarker], hides: [Gen3_Liberal_R1_Hub_Directive_TurnToPageEleven, Gen3_Liberal_R1_Hub_Directive_PlaceHuntTokens, Heading_StorybookToken_TheHuntIsOn] }
+  - accept: Click_ContinueNextRound
+  - expect: { passage: Gen3_Liberal_R1_AsylumProgram_01_Aid }
+
+- name: 'Liberal, round 1, the Asylum: a discharged patient goes back to round 1'
+  start: Gen3_Liberal_AsylumVisit_03_Discharged
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, patient: 'A', round: 19, creatureRequestOutcome: 'met', menagerieField: 'occult', liberalR1SetupDone: true }
+  steps:
+  - accept: Click_Return
+  - expect: { passage: Gen3_Liberal_R1_Hub }
+
+- name: 'Liberal, round 1, the Asylum: an assessed patient goes back to round 1'
+  start: Gen3_Liberal_AsylumVisit_06_AssessmentResults
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, patient: 'A', round: 19, creatureRequestOutcome: 'met', menagerieField: 'occult', liberalR1SetupDone: true, assessmentScore: 3 }
+  steps:
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Liberal_R1_Hub }
+
+- name: 'Liberal, round 1, the Asylum: a patient the Count assessed goes back to round 1'
+  start: Gen3_Liberal_AsylumVisit_06_CountAssessmentResults
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, patient: 'A', round: 19, creatureRequestOutcome: 'met', menagerieField: 'occult', liberalR1SetupDone: true, businessmanCurePlayer: 'B', assessmentScore: 3 }
+  steps:
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Liberal_R1_Hub }
+
+- name: 'Liberal, round 2, the Asylum: a discharged patient goes back to round 2'
+  start: Gen3_Liberal_AsylumVisit_03_Discharged
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, patient: 'A', round: 20, creatureRequestOutcome: 'met', menagerieField: 'occult', liberalR1SetupDone: true }
+  steps:
+  - accept: Click_Return
+  - expect: { passage: Gen3_Liberal_R2_Hub }
+
+- name: 'Liberal, round 2, the Asylum: an assessed patient goes back to round 2'
+  start: Gen3_Liberal_AsylumVisit_06_AssessmentResults
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, patient: 'A', round: 20, creatureRequestOutcome: 'met', menagerieField: 'occult', liberalR1SetupDone: true, assessmentScore: 3 }
+  steps:
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Liberal_R2_Hub }
+
+- name: 'Liberal, round 2, the Asylum: a patient the Count assessed goes back to round 2'
+  start: Gen3_Liberal_AsylumVisit_06_CountAssessmentResults
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, patient: 'A', round: 20, creatureRequestOutcome: 'met', menagerieField: 'occult', liberalR1SetupDone: true, businessmanCurePlayer: 'B', assessmentScore: 3 }
+  steps:
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Liberal_R2_Hub }
+
+- name: 'Liberal, round 3, the Asylum: a discharged patient goes back to round 3'
+  start: Gen3_Liberal_AsylumVisit_03_Discharged
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, patient: 'A', round: 21, creatureRequestOutcome: 'met', menagerieField: 'occult', liberalR1SetupDone: true }
+  steps:
+  - accept: Click_Return
+  - expect: { passage: Gen3_Liberal_R3_Hub }
+
+- name: 'Liberal, round 3, the Asylum: an assessed patient goes back to round 3'
+  start: Gen3_Liberal_AsylumVisit_06_AssessmentResults
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, patient: 'A', round: 21, creatureRequestOutcome: 'met', menagerieField: 'occult', liberalR1SetupDone: true, assessmentScore: 3 }
+  steps:
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Liberal_R3_Hub }
+
+- name: 'Liberal, round 3, the Asylum: a patient the Count assessed goes back to round 3'
+  start: Gen3_Liberal_AsylumVisit_06_CountAssessmentResults
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, patient: 'A', round: 21, creatureRequestOutcome: 'met', menagerieField: 'occult', liberalR1SetupDone: true, businessmanCurePlayer: 'B', assessmentScore: 3 }
+  steps:
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Liberal_R3_Hub }
+
+- name: 'Liberal, the Asylum: a score of 4 means staying there for good'
+  start: Gen3_Liberal_AsylumVisit_06_AssessmentResults
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, patient: 'A', round: 19, assessmentScore: 4 }
+  steps:
+  - expect: { vars: { assessmentReport: '' }, shows: [Gen3_Liberal_AsylumVisit_06_AssessmentResults_Narrative_PermanentResidency, Gen3_Liberal_AsylumVisit_06_AssessmentResults_Directive_SelfToLost, Gen3_Liberal_AsylumVisit_06_AssessmentResults_Directive_RemoveCreepyMarker], hides: [Directive_ReturnCreepyMarkerStart] }
+
+- name: 'Liberal, the Asylum: the Count lets the player who cured him go'
+  start: Gen3_Liberal_AsylumVisit_06_CountAssessmentResults
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, patient: 'A', businessmanCurePlayer: 'A', round: 19, assessmentScore: 4 }
+  steps:
+  - expect: { shows: [Gen3_Liberal_AsylumVisit_06_CountAssessmentResults_Narrative_Thrall, Gen3_Liberal_AsylumVisit_06_CountAssessmentResults_Directive_Thrall], hides: [Gen3_Liberal_AsylumVisit_06_CountAssessmentResults_Narrative_Desirable, Gen3_Liberal_AsylumVisit_06_CountAssessmentResults_Narrative_02] }
+
+- name: 'Liberal, the Asylum: the Count finds a score of 3 desirable'
+  start: Gen3_Liberal_AsylumVisit_06_CountAssessmentResults
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, patient: 'B', businessmanCurePlayer: 'A', round: 19, assessmentScore: 3 }
+  steps:
+  - expect: { shows: [Gen3_Liberal_AsylumVisit_06_CountAssessmentResults_Narrative_Desirable, Gen3_Liberal_AsylumVisit_06_CountAssessmentResults_Directive_Desirable, Directive_ReturnCreepyMarkerStart], hides: [Gen3_Liberal_AsylumVisit_06_CountAssessmentResults_Narrative_Thrall, Gen3_Liberal_AsylumVisit_06_CountAssessmentResults_Narrative_02] }
+
+- name: 'Liberal, the Asylum: the Count finds a score of 2 undesirable'
+  start: Gen3_Liberal_AsylumVisit_06_CountAssessmentResults
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, patient: 'B', businessmanCurePlayer: 'A', round: 19, assessmentScore: 2 }
+  steps:
+  - expect: { shows: [Gen3_Liberal_AsylumVisit_06_CountAssessmentResults_Narrative_02, Gen3_Liberal_AsylumVisit_06_CountAssessmentResults_Directive_Undesirable, Directive_ReturnCreepyMarkerStart], hides: [Gen3_Liberal_AsylumVisit_06_CountAssessmentResults_Narrative_Thrall, Gen3_Liberal_AsylumVisit_06_CountAssessmentResults_Narrative_Desirable] }
+
+- name: 'Liberal, the Essential Salts: a resurrection brings back a Caretaker when drawn'
+  start: Gen3_Liberal_EssentialSalts_02_Choice
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, featuredPlayer: 'A', round: 19 }
+  draws:
+    Gen3_Liberal_EssentialSalts_02_Choice_Next: ['Gen3_Liberal_EssentialSalts_03_CaretakerGained', 'Gen3_Liberal_EssentialSalts_03_SpouseRegained']
+  steps:
+  - follow: Gen3_Liberal_EssentialSalts_02_Choice_Choice_Resurrect
+  - expect: { passage: Gen3_Liberal_EssentialSalts_03_CaretakerGained }
+
+- name: 'Liberal, the Essential Salts: a resurrection brings back the Spouse when drawn'
+  start: Gen3_Liberal_EssentialSalts_02_Choice
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, featuredPlayer: 'A', round: 19 }
+  draws:
+    Gen3_Liberal_EssentialSalts_02_Choice_Next: ['Gen3_Liberal_EssentialSalts_03_SpouseRegained', 'Gen3_Liberal_EssentialSalts_03_CaretakerGained']
+  steps:
+  - follow: Gen3_Liberal_EssentialSalts_02_Choice_Choice_Resurrect
+  - expect: { passage: Gen3_Liberal_EssentialSalts_03_SpouseRegained }
+
+- name: 'Liberal, the Essential Salts: with the Caretaker back in round 1, the asylum program follows'
+  start: Gen3_Liberal_EssentialSalts_03_CaretakerGained
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, featuredPlayer: 'A', round: 19 }
+  steps:
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Liberal_R1_AsylumProgram_01_Aid }
+
+- name: 'Liberal, the Essential Salts: with the Caretaker back in round 2, the economic stimulus follows when drawn'
+  start: Gen3_Liberal_EssentialSalts_03_CaretakerGained
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, featuredPlayer: 'A', round: 20 }
+  draws:
+    Gen3_Liberal_EssentialSalts_03_CaretakerGained_Next: ['Gen3_Liberal_R2_EconomicStimulus_01_Proposal', 'Gen3_Liberal_R2_DeathAndTaxes_01_Levy']
+  steps:
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Liberal_R2_EconomicStimulus_01_Proposal }
+
+- name: 'Liberal, the Essential Salts: with the Caretaker back in round 2, the tax follows when drawn'
+  start: Gen3_Liberal_EssentialSalts_03_CaretakerGained
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, featuredPlayer: 'A', round: 20 }
+  draws:
+    Gen3_Liberal_EssentialSalts_03_CaretakerGained_Next: ['Gen3_Liberal_R2_DeathAndTaxes_01_Levy', 'Gen3_Liberal_R2_EconomicStimulus_01_Proposal']
+  steps:
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Liberal_R2_DeathAndTaxes_01_Levy }
+
+- name: 'Liberal, the Essential Salts: with the Spouse back in round 1, the asylum program follows'
+  start: Gen3_Liberal_EssentialSalts_03_SpouseRegained
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, featuredPlayer: 'A', round: 19 }
+  steps:
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Liberal_R1_AsylumProgram_01_Aid }
+
+- name: 'Liberal, the Essential Salts: with the Spouse back in round 2, the economic stimulus follows when drawn'
+  start: Gen3_Liberal_EssentialSalts_03_SpouseRegained
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, featuredPlayer: 'A', round: 20 }
+  draws:
+    Gen3_Liberal_EssentialSalts_03_SpouseRegained_Next: ['Gen3_Liberal_R2_EconomicStimulus_01_Proposal', 'Gen3_Liberal_R2_DeathAndTaxes_01_Levy']
+  steps:
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Liberal_R2_EconomicStimulus_01_Proposal }
+
+- name: 'Liberal, the Essential Salts: with the Spouse back in round 2, the tax follows when drawn'
+  start: Gen3_Liberal_EssentialSalts_03_SpouseRegained
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, featuredPlayer: 'A', round: 20 }
+  draws:
+    Gen3_Liberal_EssentialSalts_03_SpouseRegained_Next: ['Gen3_Liberal_R2_DeathAndTaxes_01_Levy', 'Gen3_Liberal_R2_EconomicStimulus_01_Proposal']
+  steps:
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Liberal_R2_DeathAndTaxes_01_Levy }
+
+- name: 'Liberal, end of round 2, the Creature helped: the economic stimulus follows when drawn'
+  start: Gen3_Liberal_R2_Hub
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, menagerieField: 'occult', creatureRequestOutcome: 'met' }
+  draws:
+    Gen3_Liberal_R2_Hub_Next: ['Gen3_Liberal_R2_EconomicStimulus_01_Proposal', 'Gen3_Liberal_R2_DeathAndTaxes_01_Levy']
+  steps:
+  - expect: { vars: { round: 20 }, hides: [Heading_StorybookToken_TheHuntIsOn] }
+  - accept: Click_EndRound_MoveNextRound
+  - expect: { passage: Gen3_Liberal_R2_EconomicStimulus_01_Proposal }
+
+- name: 'Liberal, end of round 2, the Creature helped: the tax follows when drawn'
+  start: Gen3_Liberal_R2_Hub
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, menagerieField: 'occult', creatureRequestOutcome: 'met' }
+  draws:
+    Gen3_Liberal_R2_Hub_Next: ['Gen3_Liberal_R2_DeathAndTaxes_01_Levy', 'Gen3_Liberal_R2_EconomicStimulus_01_Proposal']
+  steps:
+  - expect: { vars: { round: 20 }, hides: [Heading_StorybookToken_TheHuntIsOn] }
+  - accept: Click_EndRound_MoveNextRound
+  - expect: { passage: Gen3_Liberal_R2_DeathAndTaxes_01_Levy }
+
+- name: 'Liberal, end of round 2, the Creature killed: the economic stimulus follows when drawn'
+  start: Gen3_Liberal_R2_Hub
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, menagerieField: 'occult', creatureRequestOutcome: 'notMet', creatureKilled: true }
+  draws:
+    Gen3_Liberal_R2_Hub_Next: ['Gen3_Liberal_R2_EconomicStimulus_01_Proposal', 'Gen3_Liberal_R2_DeathAndTaxes_01_Levy']
+  steps:
+  - expect: { vars: { round: 20 }, hides: [Heading_StorybookToken_TheHuntIsOn] }
+  - accept: Click_EndRound_MoveNextRound
+  - expect: { passage: Gen3_Liberal_R2_EconomicStimulus_01_Proposal }
+
+- name: 'Liberal, end of round 2, the Creature killed: the tax follows when drawn'
+  start: Gen3_Liberal_R2_Hub
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, menagerieField: 'occult', creatureRequestOutcome: 'notMet', creatureKilled: true }
+  draws:
+    Gen3_Liberal_R2_Hub_Next: ['Gen3_Liberal_R2_DeathAndTaxes_01_Levy', 'Gen3_Liberal_R2_EconomicStimulus_01_Proposal']
+  steps:
+  - expect: { vars: { round: 20 }, hides: [Heading_StorybookToken_TheHuntIsOn] }
+  - accept: Click_EndRound_MoveNextRound
+  - expect: { passage: Gen3_Liberal_R2_DeathAndTaxes_01_Levy }
+
+- name: 'Liberal, end of round 2, the Creature at large: the second expedition'
+  start: Gen3_Liberal_R2_Hub
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, menagerieField: 'occult', creatureRequestOutcome: 'notMet' }
+  steps:
+  - expect: { shows: [Heading_StorybookToken_TheHuntIsOn] }
+  - accept: Click_EndRound_MoveNextRound
+  - expect: { passage: Gen3_Shared_Hunt_01_Clues }
+
+- name: 'Liberal, the economic stimulus: two players bid on it'
+  start: Gen3_Liberal_R2_EconomicStimulus_01_Proposal
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, round: 20 }
+  steps:
+  - follow: Click_ToContinue
+  - expect: { passage: Gen3_Liberal_R2_EconomicStimulus_02_Bid }
+
+- name: 'Liberal, the economic stimulus: three players vote on it'
+  start: Gen3_Liberal_R2_EconomicStimulus_01_Proposal
+  vars: { playerCount: 3, players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }, round: 20 }
+  steps:
+  - follow: Click_ToContinue
+  - expect: { passage: Gen3_Liberal_R2_EconomicStimulus_02_Vote }
+
+- name: 'Liberal, the economic stimulus: with two players the bribe is $1'
+  start: Gen3_Liberal_R2_EconomicStimulus_04_Rebuke
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, featuredPlayer: 'A' }
+  steps:
+  - expect: { vars: { bribeAmount: 1 }, shows: [{ key: Gen3_Liberal_R2_EconomicStimulus_04_Rebuke_Narrative_03, with: { bribeAmount: 1 } }] }
+  - follow: Click_ToContinue
+  - expect: { passage: Gen3_Liberal_R2_EconomicStimulus_05_Bribe }
+
+- name: 'Liberal, the economic stimulus: with three players the bribe is $2'
+  start: Gen3_Liberal_R2_EconomicStimulus_04_Rebuke
+  vars: { playerCount: 3, players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }, featuredPlayer: 'A' }
+  steps:
+  - expect: { vars: { bribeAmount: 2 }, shows: [{ key: Gen3_Liberal_R2_EconomicStimulus_04_Rebuke_Narrative_03, with: { bribeAmount: 2 } }] }
+  - follow: Click_ToContinue
+  - expect: { passage: Gen3_Liberal_R2_EconomicStimulus_05_Bribe }
+
+- name: 'Liberal, the economic stimulus: with four players the bribe is $3 when drawn'
+  start: Gen3_Liberal_R2_EconomicStimulus_04_Rebuke
+  vars: { playerCount: 4, players: ['A', 'B', 'C', 'D'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }, featuredPlayer: 'A' }
+  draws:
+    Gen3_Liberal_R2_EconomicStimulus_04_Rebuke_BribeAmount: 3
+  steps:
+  - expect: { vars: { bribeAmount: 3 }, shows: [{ key: Gen3_Liberal_R2_EconomicStimulus_04_Rebuke_Narrative_03, with: { bribeAmount: 3 } }] }
+  - follow: Click_ToContinue
+  - expect: { passage: Gen3_Liberal_R2_EconomicStimulus_05_Bribe }
+
+- name: 'Liberal, the economic stimulus: the Creature pays the bribe, so the taxes chosen go ahead, though the players had offered enough'
+  start: Gen3_Liberal_R2_EconomicStimulus_06_BribeResult
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, featuredPlayer: 'A', creatureRequestOutcome: 'met', liberalEventChoice: 'taxes', asylumProgram: 'asylumShare' }
+  steps:
+  - follow: Gen3_Liberal_R2_EconomicStimulus_06_BribeResult_Choice_BribeSucceeded
+  - expect: { passage: Gen3_Liberal_R2_EconomicStimulus_07_CreatureIntervenes, vars: { bribeSucceeded: true } }
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Liberal_R2_EconomicStimulus_08_EstateTaxes, shows: [Narrative_ContributionsHoldSway], hides: [Narrative_ChagrinDemocraticProcess] }
+
+- name: 'Liberal, the economic stimulus: the Creature pays the bribe, so the cuts chosen go ahead, though the players had offered enough'
+  start: Gen3_Liberal_R2_EconomicStimulus_06_BribeResult
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, featuredPlayer: 'A', creatureRequestOutcome: 'met', liberalEventChoice: 'nationalist', asylumProgram: 'asylumShare' }
+  steps:
+  - follow: Gen3_Liberal_R2_EconomicStimulus_06_BribeResult_Choice_BribeSucceeded
+  - expect: { passage: Gen3_Liberal_R2_EconomicStimulus_07_CreatureIntervenes, vars: { bribeSucceeded: true } }
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Liberal_R2_EconomicStimulus_08_EthnicSeparatism, shows: [Narrative_ContributionsHoldSway], hides: [Narrative_ChagrinDemocraticProcess] }
+
+- name: 'Liberal, the economic stimulus: the Creature pays the bribe, so the taxes chosen go ahead, though the players offered too little'
+  start: Gen3_Liberal_R2_EconomicStimulus_06_BribeResult
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, featuredPlayer: 'A', creatureRequestOutcome: 'met', liberalEventChoice: 'taxes', asylumProgram: 'asylumShare' }
+  steps:
+  - follow: Gen3_Liberal_R2_EconomicStimulus_06_BribeResult_Choice_BribeNotMade
+  - expect: { passage: Gen3_Liberal_R2_EconomicStimulus_07_CreatureIntervenes, vars: { bribeSucceeded: true } }
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Liberal_R2_EconomicStimulus_08_EstateTaxes, shows: [Narrative_ContributionsHoldSway], hides: [Narrative_ChagrinDemocraticProcess] }
+
+- name: 'Liberal, the economic stimulus: the Creature pays the bribe, so the cuts chosen go ahead, though the players offered too little'
+  start: Gen3_Liberal_R2_EconomicStimulus_06_BribeResult
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, featuredPlayer: 'A', creatureRequestOutcome: 'met', liberalEventChoice: 'nationalist', asylumProgram: 'asylumShare' }
+  steps:
+  - follow: Gen3_Liberal_R2_EconomicStimulus_06_BribeResult_Choice_BribeNotMade
+  - expect: { passage: Gen3_Liberal_R2_EconomicStimulus_07_CreatureIntervenes, vars: { bribeSucceeded: true } }
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Liberal_R2_EconomicStimulus_08_EthnicSeparatism, shows: [Narrative_ContributionsHoldSway], hides: [Narrative_ChagrinDemocraticProcess] }
+
+- name: 'Liberal, the tax, the Creature helped: the Creature steps in'
+  start: Gen3_Liberal_R2_DeathAndTaxes_02_Payment
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, featuredPlayer: 'A', creatureRequestOutcome: 'met' }
+  steps:
+  - follow: Gen3_Liberal_R2_DeathAndTaxes_02_Payment_Click
+  - expect: { passage: Gen3_Liberal_R2_DeathAndTaxes_03_CreatureIntervenes }
+
+- name: 'Liberal, the tax, the Creature refused: the estates are seized'
+  start: Gen3_Liberal_R2_DeathAndTaxes_02_Payment
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, featuredPlayer: 'A', creatureRequestOutcome: 'notMet' }
+  steps:
+  - follow: Gen3_Liberal_R2_DeathAndTaxes_02_Payment_Click
+  - expect: { passage: Gen3_Liberal_R2_DeathAndTaxes_03_Seizure }
+
+- name: 'Liberal, end of round 3, the Creature at large: the last expedition'
+  start: Gen3_Liberal_R3_Hub
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, menagerieField: 'occult', creatureRequestOutcome: 'notMet' }
+  steps:
+  - expect: { vars: { round: 21 }, shows: [Heading_StorybookToken_TheHuntIsOn] }
+  - accept: Gen3_Liberal_R3_Hub_Button
+  - expect: { passage: Gen3_Shared_Hunt_01_Clues }
+
+- name: 'Liberal, end of round 3, the Creature killed: the End of the Generation'
+  start: Gen3_Liberal_R3_Hub
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, menagerieField: 'occult', creatureRequestOutcome: 'notMet', creatureKilled: true }
+  steps:
+  - accept: Click_EndGeneration_FinalScoringDetermineFate
+  - expect: { passage: Gen3_Liberal_R3_GenerationEnd_01_MenagerieAward }
+
+- name: 'Liberal, end of round 3, the Creature helped: the End of the Generation'
+  start: Gen3_Liberal_R3_Hub
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, menagerieField: 'occult', creatureRequestOutcome: 'met' }
+  steps:
+  - accept: Click_EndGeneration_FinalScoringDetermineFate
+  - expect: { passage: Gen3_Liberal_R3_GenerationEnd_01_MenagerieAward }
+
+- name: 'Liberal, the ending with three players: 2 visits to the Asylum lead to Committed'
+  start: Gen3_Liberal_R3_GenerationEnd_01_MenagerieAward
+  vars: { playerCount: 3, players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }, menagerieField: 'occult', asylumDonationTotal: 2 }
+  steps:
+  - expect: { vars: { Ending_Start_next: 'Ending_Committed' } }
+
+- name: 'Liberal, the ending with three players: 1 visit to the Asylum leads to Taking Charge'
+  start: Gen3_Liberal_R3_GenerationEnd_01_MenagerieAward
+  vars: { playerCount: 3, players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }, menagerieField: 'occult', asylumDonationTotal: 1 }
+  steps:
+  - expect: { vars: { Ending_Start_next: 'Ending_TakingCharge' } }
+
+- name: 'Liberal, the ending with four players: 3 visits to the Asylum lead to Committed'
+  start: Gen3_Liberal_R3_GenerationEnd_01_MenagerieAward
+  vars: { playerCount: 4, players: ['A', 'B', 'C', 'D'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }, menagerieField: 'occult', asylumDonationTotal: 3 }
+  steps:
+  - expect: { vars: { Ending_Start_next: 'Ending_Committed' } }
+
+- name: 'Liberal, the ending with four players: 2 visits to the Asylum lead to Taking Charge'
+  start: Gen3_Liberal_R3_GenerationEnd_01_MenagerieAward
+  vars: { playerCount: 4, players: ['A', 'B', 'C', 'D'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }, menagerieField: 'occult', asylumDonationTotal: 2 }
+  steps:
+  - expect: { vars: { Ending_Start_next: 'Ending_TakingCharge' } }
+
+# --- The Privatized path ---
+
+- name: 'Privatized, introduction: nobody has been rewarded for being Creepy yet'
+  start: Gen3_Privatized_R1_Intro_01_ConductingBusiness
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, killedTownsperson: 'butcher' }
+  steps:
+  - expect: { vars: { generationPath: 'privatized', creatureKilled: false, creepyRewardClaimCount: 0 } }
+
+- name: 'Privatized, end of round 1, the Creature refused: the only expedition'
+  start: Gen3_Privatized_R1_Hub
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, suspicionMarkerSpace: 8, creatureRequestOutcome: 'notMet' }
+  steps:
+  - accept: Click_EndRound_MoveNextRound
+  - expect: { passage: Gen3_Shared_Hunt_01_Clues }
+
+- name: 'Privatized, end of round 1, the Creature helped: the takeover'
+  start: Gen3_Privatized_R1_Hub
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, suspicionMarkerSpace: 8, creatureRequestOutcome: 'met' }
+  steps:
+  - accept: Click_EndRound_MoveNextRound
+  - expect: { passage: Gen3_Privatized_R1_HostileTakeover_01_Takeover }
+
+- name: 'Privatized, the Creature at large: it is mentioned in the takeover'
+  start: Gen3_Privatized_R1_HostileTakeover_02_Escape
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, featuredPlayer: 'A', warden: 'butcher', killedTownsperson: 'butcher', creatureRequestOutcome: 'notMet' }
+  steps:
+  - expect: { shows: [Gen3_Privatized_R1_HostileTakeover_02_Escape_Narrative_04] }
+
+- name: 'Privatized, round 2, the Creature at large: the abandoned Hunt is on the hub'
+  start: Gen3_Privatized_R2_Hub
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, warden: 'butcher', asylumProgram: 'laborUnion', creatureRequestOutcome: 'notMet' }
+  steps:
+  - expect: { shows: [Narrative_LandChangedHuntAbandoned] }
+
+- name: 'Privatized, round 3, the Creature at large: the abandoned Hunt is on the hub'
+  start: Gen3_Privatized_R3_Hub
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, warden: 'butcher', asylumProgram: 'laborUnion', creatureRequestOutcome: 'notMet' }
+  steps:
+  - expect: { shows: [Narrative_LandChangedHuntAbandoned] }
+
+- name: 'Privatized, the Junk Palace, the Creature at large: it is mentioned'
+  start: Gen3_Privatized_JunkPalace_04_Resolution
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, signedInPlayer: 'A', warden: 'butcher', round: 17, junkPalaceOffer: 'declined', lastDate: { day: 4, month: 5, year: 1905 }, creatureRequestOutcome: 'notMet' }
+  steps:
+  - expect: { shows: [Gen3_Privatized_JunkPalace_04_Resolution_Narrative_02] }
+
+- name: 'Privatized, the Creature killed: it isn''t mentioned in the takeover'
+  start: Gen3_Privatized_R1_HostileTakeover_02_Escape
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, featuredPlayer: 'A', warden: 'butcher', killedTownsperson: 'butcher', creatureRequestOutcome: 'notMet', creatureKilled: true }
+  steps:
+  - expect: { hides: [Gen3_Privatized_R1_HostileTakeover_02_Escape_Narrative_04] }
+
+- name: 'Privatized, round 2, the Creature killed: the abandoned Hunt isn''t on the hub'
+  start: Gen3_Privatized_R2_Hub
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, warden: 'butcher', asylumProgram: 'laborUnion', creatureRequestOutcome: 'notMet', creatureKilled: true }
+  steps:
+  - expect: { hides: [Narrative_LandChangedHuntAbandoned] }
+
+- name: 'Privatized, round 3, the Creature killed: the abandoned Hunt isn''t on the hub'
+  start: Gen3_Privatized_R3_Hub
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, warden: 'butcher', asylumProgram: 'laborUnion', creatureRequestOutcome: 'notMet', creatureKilled: true }
+  steps:
+  - expect: { hides: [Narrative_LandChangedHuntAbandoned] }
+
+- name: 'Privatized, the Junk Palace, the Creature killed: it isn''t mentioned'
+  start: Gen3_Privatized_JunkPalace_04_Resolution
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, signedInPlayer: 'A', warden: 'butcher', round: 17, junkPalaceOffer: 'declined', lastDate: { day: 4, month: 5, year: 1905 }, creatureRequestOutcome: 'notMet', creatureKilled: true }
+  steps:
+  - expect: { hides: [Gen3_Privatized_JunkPalace_04_Resolution_Narrative_02] }
+
+- name: 'Privatized, the Creature helped: it isn''t mentioned in the takeover'
+  start: Gen3_Privatized_R1_HostileTakeover_02_Escape
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, featuredPlayer: 'A', warden: 'butcher', killedTownsperson: 'butcher', creatureRequestOutcome: 'met' }
+  steps:
+  - expect: { hides: [Gen3_Privatized_R1_HostileTakeover_02_Escape_Narrative_04] }
+
+- name: 'Privatized, round 2, the Creature helped: the abandoned Hunt isn''t on the hub'
+  start: Gen3_Privatized_R2_Hub
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, warden: 'butcher', asylumProgram: 'laborUnion', creatureRequestOutcome: 'met' }
+  steps:
+  - expect: { hides: [Narrative_LandChangedHuntAbandoned] }
+
+- name: 'Privatized, round 3, the Creature helped: the abandoned Hunt isn''t on the hub'
+  start: Gen3_Privatized_R3_Hub
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, warden: 'butcher', asylumProgram: 'laborUnion', creatureRequestOutcome: 'met' }
+  steps:
+  - expect: { hides: [Narrative_LandChangedHuntAbandoned] }
+
+- name: 'Privatized, the Junk Palace, the Creature helped: it isn''t mentioned'
+  start: Gen3_Privatized_JunkPalace_04_Resolution
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, signedInPlayer: 'A', warden: 'butcher', round: 17, junkPalaceOffer: 'declined', lastDate: { day: 4, month: 5, year: 1905 }, creatureRequestOutcome: 'met' }
+  steps:
+  - expect: { hides: [Gen3_Privatized_JunkPalace_04_Resolution_Narrative_02] }
+
+- name: 'Privatized, the takeover: an Asylum that received more keeps its program'
+  start: Gen3_Privatized_R1_HostileTakeover_05_AsylumProgramFate
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, featuredPlayer: 'A', warden: 'butcher', asylumProgram: 'laborUnion', donationOutcome: 'asylum', asylumDonationTotal: 3 }
+  steps:
+  - expect: { shows: [Gen3_Privatized_R1_HostileTakeover_05_AsylumProgramFate_Title_AsylumReceivedMore, Gen3_Privatized_R1_HostileTakeover_05_AsylumProgramFate_Directive_AsylumReceivedMore] }
+  - follow: Click_ToContinue
+  - expect: { passage: Gen3_Privatized_R1_HostileTakeover_06_CountDeparts }
+
+- name: 'Privatized, the takeover: an Asylum that received less loses it'
+  start: Gen3_Privatized_R1_HostileTakeover_05_AsylumProgramFate
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, featuredPlayer: 'A', warden: 'butcher', asylumProgram: 'laborUnion', donationOutcome: 'count', asylumDonationTotal: 1 }
+  steps:
+  - expect: { shows: [Gen3_Privatized_R1_HostileTakeover_05_AsylumProgramFate_Title_CountReceivedMore, Gen3_Privatized_R1_HostileTakeover_05_AsylumProgramFate_Directive_CountReceivedMore] }
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Privatized_R1_HostileTakeover_06_CountDeparts }
+
+- name: 'Privatized, the takeover: an Asylum that received nothing had none to lose'
+  start: Gen3_Privatized_R1_HostileTakeover_05_AsylumProgramFate
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, featuredPlayer: 'A', warden: 'butcher', donationOutcome: 'count', asylumDonationTotal: 0 }
+  steps:
+  - expect: { passage: Gen3_Privatized_R1_HostileTakeover_06_CountDeparts }
+
+- name: 'Privatized, round 2: the Battledome''s rules lead back to round 2'
+  start: Gen3_Privatized_BattledomeRules
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, round: 17, warden: 'butcher', asylumProgram: 'laborUnion' }
+  steps:
+  - follow: Click_Return
+  - expect: { passage: Gen3_Privatized_R2_Hub }
+
+- name: 'Privatized, round 3: the Battledome''s rules lead back to round 3'
+  start: Gen3_Privatized_BattledomeRules
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, round: 18, warden: 'butcher', asylumProgram: 'laborUnion' }
+  steps:
+  - follow: Click_Return
+  - expect: { passage: Gen3_Privatized_R3_Hub }
+
+- name: 'Privatized, the ending with three players: 2 rewards from the warden lead to Peace in Defiance'
+  start: Gen3_Privatized_R3_GenerationEnd_09_MainEvent
+  vars: { playerCount: 3, players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }, creepyRewardClaimCount: 2, lastDate: { day: 4, month: 5, year: 1905 } }
+  steps:
+  - expect: { vars: { Ending_Start_next: 'Ending_PeaceInDefiance' } }
+
+- name: 'Privatized, the ending with three players: 1 reward from the warden leads to Warden Forever'
+  start: Gen3_Privatized_R3_GenerationEnd_09_MainEvent
+  vars: { playerCount: 3, players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }, creepyRewardClaimCount: 1, lastDate: { day: 4, month: 5, year: 1905 } }
+  steps:
+  - expect: { vars: { Ending_Start_next: 'Ending_WardenForever' } }
+
+- name: 'Privatized, the ending with four players: 3 rewards from the warden lead to Peace in Defiance'
+  start: Gen3_Privatized_R3_GenerationEnd_09_MainEvent
+  vars: { playerCount: 4, players: ['A', 'B', 'C', 'D'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }, creepyRewardClaimCount: 3, lastDate: { day: 4, month: 5, year: 1905 } }
+  steps:
+  - expect: { vars: { Ending_Start_next: 'Ending_PeaceInDefiance' } }
+
+- name: 'Privatized, the ending with four players: 2 rewards from the warden lead to Warden Forever'
+  start: Gen3_Privatized_R3_GenerationEnd_09_MainEvent
+  vars: { playerCount: 4, players: ['A', 'B', 'C', 'D'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }, creepyRewardClaimCount: 2, lastDate: { day: 4, month: 5, year: 1905 } }
+  steps:
+  - expect: { vars: { Ending_Start_next: 'Ending_WardenForever' } }

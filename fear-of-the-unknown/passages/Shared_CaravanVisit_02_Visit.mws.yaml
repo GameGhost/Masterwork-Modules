@@ -25,12 +25,57 @@ nodes:
 # ../.source/FearoftheUnknown_Eng_v15.cs:13340
 - type: 'break'
   style: 'paragraph'
+- type: 'switch'
+  on: 'caravanPath'
+  cases:
+  - match: 'foreign'
+    nodes:
+    - type: 'let'
+      var: 'nextPassage'
+      expr: '"Gen2_Foreign_R3_Hub"' # ./Gen2_Foreign_R3_Hub.mws.yaml
+  - match: 'isolation'
+    nodes:
+    - type: 'switch'
+      on: 'round'
+      cases:
+      - match: 6
+        nodes:
+        - type: 'let'
+          var: 'nextPassage'
+          expr: '"Gen3_Isolation_R1_Hub"' # ./Gen3_Isolation_R1_Hub.mws.yaml
+      - match: 10
+        nodes:
+        - type: 'let'
+          var: 'nextPassage'
+          expr: '"Gen3_Isolation_R1_ControlledExperiment_01_SmugglingOffer"' # ./Gen3_Isolation_R1_ControlledExperiment_01_SmugglingOffer.mws.yaml
+      default:
+      - type: 'let'
+        var: 'nextPassage'
+        expr: '"Gen3_Isolation_R3_Hub"' # ./Gen3_Isolation_R3_Hub.mws.yaml
+  default:
+  - type: 'switch'
+    on: 'round'
+    cases:
+    - match: 6
+      nodes:
+      - type: 'let'
+        var: 'nextPassage'
+        expr: '"Gen3_Tension_R1_Hub"' # ./Gen3_Tension_R1_Hub.mws.yaml
+    - match: 13
+      nodes:
+      - type: 'let'
+        var: 'nextPassage'
+        expr: '"Gen3_Tension_R2_Hub"' # ./Gen3_Tension_R2_Hub.mws.yaml
+    default:
+    - type: 'let'
+      var: 'nextPassage'
+      expr: '"Gen3_Tension_R3_Hub"' # ./Gen3_Tension_R3_Hub.mws.yaml
 # ../.source/FearoftheUnknown_Eng_v15.cs:13346
 - type: 'popup'
   layout: 'setup'
   # ../en-US.restext:28 | "Click to continue..."
   label: 'restext://Click_ToContinue'
-  target: '${caravanPath == "foreign" ? "Gen2_Foreign_R3_Hub" : caravanPath == "isolation" ? (round == 6 ? "Gen3_Isolation_R1_Hub" : round == 10 ? "Gen3_Isolation_R1_ControlledExperiment_01_SmugglingOffer" : "Gen3_Isolation_R3_Hub") : (round == 6 ? "Gen3_Tension_R1_Hub" : round == 13 ? "Gen3_Tension_R2_Hub" : "Gen3_Tension_R3_Hub")}' # ./Gen2_Foreign_R3_Hub.mws.yaml, ./Gen3_Isolation_R1_Hub.mws.yaml, ./Gen3_Isolation_R1_ControlledExperiment_01_SmugglingOffer.mws.yaml, ./Gen3_Isolation_R3_Hub.mws.yaml, ./Gen3_Tension_R1_Hub.mws.yaml, ./Gen3_Tension_R2_Hub.mws.yaml, ./Gen3_Tension_R3_Hub.mws.yaml
+  target: '${nextPassage}'
   # ../en-US.restext:333 | "Close"
   okay: 'restext://UIButton_Close'
   snapshot: true

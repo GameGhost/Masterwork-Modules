@@ -21,7 +21,6 @@ nodes:
   - type: 'assign'
     var: 'tensionR1SetupDone'
     expr: 'true'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:3878
   - type: 'popup'
     layout: 'setup'
     # ../en-US.restext:332 | "Accept"
@@ -92,9 +91,9 @@ nodes:
       label: 'restext://Gen3_Tension_R1_Hub_Click_SpecialEventResolution'
       target: 'Gen3_Tension_R1_TownMeeting_01_CalmBeforeTheTempest' # ./Gen3_Tension_R1_TownMeeting_01_CalmBeforeTheTempest.mws.yaml
       snapshot: true
-# ../.source/FearoftheUnknown_Eng_v15.cs:3959
-- type: 'break'
-  style: 'paragraph'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:3959
+  - type: 'break'
+    style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:3961
 - type: 'conditional'
   if: '!wallBuilt'
@@ -177,7 +176,7 @@ nodes:
     layout: 'end_of_round'
     # ../en-US.restext:34 | "Click here at the end of ..."
     label: 'restext://Click_EndRound_NextRound'
-    target: '${!tensionConfirmed ? "Gen3_Tension_R1_TownMeeting_01_CalmBeforeTheTempest" : "Gen3_Tension_R1_TownMeeting_02_Comeuppance"}' # ./Gen3_Tension_R1_TownMeeting_01_CalmBeforeTheTempest.mws.yaml, ./Gen3_Tension_R1_TownMeeting_02_Comeuppance.mws.yaml
+    target: '${tensionConfirmed ? "Gen3_Tension_R1_TownMeeting_02_Comeuppance" : "Gen3_Tension_R1_TownMeeting_01_CalmBeforeTheTempest"}' # ./Gen3_Tension_R1_TownMeeting_02_Comeuppance.mws.yaml, ./Gen3_Tension_R1_TownMeeting_01_CalmBeforeTheTempest.mws.yaml
     # ../en-US.restext:337 | "End of Round"
     okay: 'restext://UIButton_EndOfRound'
     onclose:

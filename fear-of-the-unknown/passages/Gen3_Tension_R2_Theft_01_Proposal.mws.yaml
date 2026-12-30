@@ -43,16 +43,16 @@ nodes:
 - type: 'conditional'
   if: 'playerCount == 2'
   then:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:14384
-  - type: 'link'
-    # ../en-US.restext:28 | "Click to continue..."
-    label: 'restext://Click_ToContinue'
-    target: 'Gen3_Tension_R2_Theft_02_Bid' # ./Gen3_Tension_R2_Theft_02_Bid.mws.yaml
-    snapshot: true
+  - type: 'let'
+    var: 'nextPassage'
+    expr: '"Gen3_Tension_R2_Theft_02_Bid"' # ./Gen3_Tension_R2_Theft_02_Bid.mws.yaml
   else:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:14388
-  - type: 'link'
-    # ../en-US.restext:28 | "Click to continue..."
-    label: 'restext://Click_ToContinue'
-    target: 'Gen3_Tension_R2_Theft_02_Vote' # ./Gen3_Tension_R2_Theft_02_Vote.mws.yaml
-    snapshot: true
+  - type: 'let'
+    var: 'nextPassage'
+    expr: '"Gen3_Tension_R2_Theft_02_Vote"' # ./Gen3_Tension_R2_Theft_02_Vote.mws.yaml
+# ../.source/FearoftheUnknown_Eng_v15.cs:14384
+- type: 'link'
+  # ../en-US.restext:28 | "Click to continue..."
+  label: 'restext://Click_ToContinue'
+  target: '${nextPassage}'
+  snapshot: true

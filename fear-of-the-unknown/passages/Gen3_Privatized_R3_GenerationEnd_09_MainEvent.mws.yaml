@@ -51,44 +51,34 @@ nodes:
 # ../.source/FearoftheUnknown_Eng_v15.cs:26007
 - type: 'break'
   style: 'paragraph'
+# One warrior able to fight wins without a battle, and with none there's no winner.
 # ../.source/FearoftheUnknown_Eng_v15.cs:26009
 - type: 'link'
   # ../en-US.restext:28 | "Click to continue..."
   label: 'restext://Click_ToContinue'
-  # One warrior able to fight wins without a battle, and with none there's no winner.
   target: '${standingWarriors.count() > 1 ? "Gen3_Privatized_R3_GenerationEnd_10_WarriorDraw" : "Gen3_Privatized_R3_GenerationEnd_12_BattleEnd"}' # ./Gen3_Privatized_R3_GenerationEnd_10_WarriorDraw.mws.yaml, ./Gen3_Privatized_R3_GenerationEnd_12_BattleEnd.mws.yaml
   snapshot: true
-# ../.source/FearoftheUnknown_Eng_v15.cs:26012
-- type: 'conditional'
-  if: 'playerCount <= 3'
-  then:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:26014
-  - type: 'conditional'
-    if: 'creepyRewardClaimCount >= 2'
-    then:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:26016
-    - type: 'assign'
-      var: 'Ending_Start_next'
-      expr: '"Ending_PeaceInDefiance"' # ./Ending_PeaceInDefiance.mws.yaml
-    else:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:26020
-    - type: 'assign'
-      var: 'Ending_Start_next'
-      expr: '"Ending_WardenForever"' # ./Ending_WardenForever.mws.yaml
+# The ending depends on how many players impressed the warden (Gen3_Privatized_CreepyReward_02_JunkyardScrap).
 # ../.source/FearoftheUnknown_Eng_v15.cs:26023
 - type: 'conditional'
   if: 'playerCount >= 4'
   then:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:26025
-  - type: 'conditional'
-    if: 'creepyRewardClaimCount >= 3'
-    then:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:26027
-    - type: 'assign'
-      var: 'Ending_Start_next'
-      expr: '"Ending_PeaceInDefiance"' # ./Ending_PeaceInDefiance.mws.yaml
-    else:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:26031
-    - type: 'assign'
-      var: 'Ending_Start_next'
-      expr: '"Ending_WardenForever"' # ./Ending_WardenForever.mws.yaml
+  - type: 'let'
+    var: 'claimsNeeded'
+    expr: '3'
+  else:
+  - type: 'let'
+    var: 'claimsNeeded'
+    expr: '2'
+- type: 'conditional'
+  if: 'creepyRewardClaimCount >= claimsNeeded'
+  then:
+  # ../.source/FearoftheUnknown_Eng_v15.cs:26027
+  - type: 'assign'
+    var: 'Ending_Start_next'
+    expr: '"Ending_PeaceInDefiance"' # ./Ending_PeaceInDefiance.mws.yaml
+  else:
+  # ../.source/FearoftheUnknown_Eng_v15.cs:26031
+  - type: 'assign'
+    var: 'Ending_Start_next'
+    expr: '"Ending_WardenForever"' # ./Ending_WardenForever.mws.yaml

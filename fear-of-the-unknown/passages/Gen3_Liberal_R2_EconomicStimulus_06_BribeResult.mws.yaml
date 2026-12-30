@@ -22,46 +22,41 @@ nodes:
 # ../.source/FearoftheUnknown_Eng_v15.cs:35610
 - type: 'break'
   style: 'paragraph'
+# A bribe keeps what the players chose, and without one it's left to chance. The Creature steps in before either.
 # ../.source/FearoftheUnknown_Eng_v15.cs:35613
 - type: 'link'
   # ../en-US.restext:2183 | "Click here if the bribe s..."
   label: 'restext://Gen3_Liberal_R2_EconomicStimulus_06_BribeResult_Choice_BribeSucceeded'
-  target: '__UNREACHABLE__'
+  target: '${nextPassage}'
   snapshot: true
   onclick:
   # ../.source/FearoftheUnknown_Eng_v15.cs:35624
   - type: 'assign'
     var: 'bribeSucceeded'
     expr: 'true'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:35625
   - type: 'conditional'
-    if: 'creatureRequestOutcome == "met"'
-    then:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:35627
-    - type: 'goto'
-      target: 'Gen3_Liberal_R2_EconomicStimulus_07_CreatureIntervenes' # ./Gen3_Liberal_R2_EconomicStimulus_07_CreatureIntervenes.mws.yaml
+    conditions:
+    - if: 'creatureRequestOutcome == "met"'
+      then:
+      - type: 'let'
+        var: 'nextPassage'
+        expr: '"Gen3_Liberal_R2_EconomicStimulus_07_CreatureIntervenes"' # ./Gen3_Liberal_R2_EconomicStimulus_07_CreatureIntervenes.mws.yaml
+    - if: 'liberalEventChoice == "taxes"'
+      then:
+      - type: 'let'
+        var: 'nextPassage'
+        expr: '"Gen3_Liberal_R2_EconomicStimulus_08_EstateTaxes"' # ./Gen3_Liberal_R2_EconomicStimulus_08_EstateTaxes.mws.yaml
     else:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:35631
-    - type: 'switch'
-      on: 'liberalEventChoice'
-      cases:
-      - match: 'taxes'
-        nodes:
-        # ../.source/FearoftheUnknown_Eng_v15.cs:35633
-        - type: 'goto'
-          target: 'Gen3_Liberal_R2_EconomicStimulus_08_EstateTaxes' # ./Gen3_Liberal_R2_EconomicStimulus_08_EstateTaxes.mws.yaml
-      - match: 'nationalist'
-        nodes:
-        # ../.source/FearoftheUnknown_Eng_v15.cs:35637
-        - type: 'goto'
-          target: 'Gen3_Liberal_R2_EconomicStimulus_08_EthnicSeparatism' # ./Gen3_Liberal_R2_EconomicStimulus_08_EthnicSeparatism.mws.yaml
-# ../.source/FearoftheUnknown_Eng_v15.cs:35614
+    - type: 'let'
+      var: 'nextPassage'
+      expr: '"Gen3_Liberal_R2_EconomicStimulus_08_EthnicSeparatism"' # ./Gen3_Liberal_R2_EconomicStimulus_08_EthnicSeparatism.mws.yaml
 - type: 'break'
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:35617
 - type: 'link'
   # ../en-US.restext:2184 | "Click here if the bribe c..."
   label: 'restext://Gen3_Liberal_R2_EconomicStimulus_06_BribeResult_Choice_BribeNotMade'
+  target: '${nextPassage}'
   snapshot: true
   onclick:
   # ../.source/FearoftheUnknown_Eng_v15.cs:35645
@@ -72,18 +67,10 @@ nodes:
   - type: 'conditional'
     if: 'creatureRequestOutcome == "met"'
     then:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:35648
-    - type: 'goto'
-      target: 'Gen3_Liberal_R2_EconomicStimulus_07_CreatureIntervenes' # ./Gen3_Liberal_R2_EconomicStimulus_07_CreatureIntervenes.mws.yaml
+    - type: 'let'
+      var: 'nextPassage'
+      expr: '"Gen3_Liberal_R2_EconomicStimulus_07_CreatureIntervenes"' # ./Gen3_Liberal_R2_EconomicStimulus_07_CreatureIntervenes.mws.yaml
     else:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:35652
-    - type: 'conditional'
-      if: 'Gen3_Liberal_R2_EconomicStimulus_06_BribeResult_next == ""'
-      then:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:35654
-      - type: 'assign'
-        var: 'Gen3_Liberal_R2_EconomicStimulus_06_BribeResult_next'
-        expr: '["Gen3_Liberal_R2_EconomicStimulus_08_EstateTaxes", "Gen3_Liberal_R2_EconomicStimulus_08_EthnicSeparatism"].shuffled("Gen3_Liberal_R2_EconomicStimulus_06_BribeResult_Next")[0]'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:35656
-    - type: 'goto'
-      target: '${Gen3_Liberal_R2_EconomicStimulus_06_BribeResult_next}'
+    - type: 'let'
+      var: 'nextPassage'
+      expr: '["Gen3_Liberal_R2_EconomicStimulus_08_EstateTaxes", "Gen3_Liberal_R2_EconomicStimulus_08_EthnicSeparatism"].shuffled("Gen3_Liberal_R2_EconomicStimulus_06_BribeResult_Next")[0]' # ./Gen3_Liberal_R2_EconomicStimulus_08_EstateTaxes.mws.yaml, ./Gen3_Liberal_R2_EconomicStimulus_08_EthnicSeparatism.mws.yaml

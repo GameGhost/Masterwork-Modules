@@ -46,7 +46,6 @@ nodes:
   - type: 'assign'
     var: 'privatizedR2SetupDone'
     expr: 'true'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:7310
   - type: 'popup'
     layout: 'setup'
     # ../en-US.restext:332 | "Accept"
@@ -163,27 +162,22 @@ nodes:
 # ../.source/FearoftheUnknown_Eng_v15.cs:7436
 - type: 'break'
   style: 'paragraph'
-# ../.source/FearoftheUnknown_Eng_v15.cs:7438
 - type: 'conditional'
-  if: '!creatureKilled'
+  if: 'creatureRequestOutcome == "notMet" && !creatureKilled'
   then:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:7440
-  - type: 'conditional'
-    if: 'creatureRequestOutcome == "notMet"'
-    then:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:7444
-    - type: 'section'
-      # ../en-US.restext:207 | "**The Hunt**"
-      title: 'restext://Heading_TheHunt'
-      style: 'hub-card'
-      content:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:7452
-      - type: 'text'
-        # ../en-US.restext:229 | "With the land changed, th..."
-        value: 'restext://Narrative_LandChangedHuntAbandoned'
-# ../.source/FearoftheUnknown_Eng_v15.cs:7456
-- type: 'break'
-  style: 'paragraph'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:7444
+  - type: 'section'
+    # ../en-US.restext:207 | "**The Hunt**"
+    title: 'restext://Heading_TheHunt'
+    style: 'hub-card'
+    content:
+    # ../.source/FearoftheUnknown_Eng_v15.cs:7452
+    - type: 'text'
+      # ../en-US.restext:229 | "With the land changed, th..."
+      value: 'restext://Narrative_LandChangedHuntAbandoned'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:7456
+  - type: 'break'
+    style: 'paragraph'
 - type: 'section'
   # ../en-US.restext:172 | "**Common Obsession Clarif..."
   title: 'restext://Heading_ObsessionClarifications'

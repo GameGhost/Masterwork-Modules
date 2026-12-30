@@ -19,8 +19,14 @@ nodes:
 - type: 'conditional'
   if: 'waitingPlayers.count() == 0'
   then:
-  - type: 'goto'
-    target: 'Gen3_Shared_R2_SecondPayment_03_ReturnToHub' # ./Gen3_Shared_R2_SecondPayment_03_ReturnToHub.mws.yaml
+  - type: 'conditional'
+    if: 'generationPath == "privatized"'
+    then:
+    - type: 'goto'
+      target: 'Gen3_Privatized_R3_Hub' # ./Gen3_Privatized_R3_Hub.mws.yaml
+    else:
+    - type: 'goto'
+      target: 'Gen3_Liberal_R3_Hub' # ./Gen3_Liberal_R3_Hub.mws.yaml
 - type: 'assign'
   var: 'deviceHolder'
   expr: 'waitingPlayers[0]'
@@ -33,9 +39,9 @@ nodes:
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:29822
 - type: 'popup'
+  layout: 'reveal'
   # ../en-US.restext:49 | "Once you are ready, click..."
   label: 'restext://Click_RevealSecretConversation'
-  layout: 'reveal'
   # ../en-US.restext:333 | "Close"
   cancel: 'restext://UIButton_Close'
   snapshot: true

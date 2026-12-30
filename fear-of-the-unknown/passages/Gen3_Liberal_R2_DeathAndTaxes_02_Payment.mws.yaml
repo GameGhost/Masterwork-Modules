@@ -13,22 +13,23 @@ nodes:
 # ../.source/FearoftheUnknown_Eng_v15.cs:35107
 - type: 'break'
   style: 'paragraph'
-# ../.source/FearoftheUnknown_Eng_v15.cs:35109
-- type: 'text'
-  # ../en-US.restext:2079 | "Once all players have pai..."
-  value: 'restext://Gen3_Liberal_R2_DeathAndTaxes_02_Payment_Directive_OncePaidOrRefused_Fragment'
 # ../.source/FearoftheUnknown_Eng_v15.cs:35111
 - type: 'conditional'
   if: 'creatureRequestOutcome == "met"'
   then:
-  - type: 'link'
-    # ../en-US.restext:2080 | "click here to continue..."
-    label: 'restext://Gen3_Liberal_R2_DeathAndTaxes_02_Payment_Click'
-    target: 'Gen3_Liberal_R2_DeathAndTaxes_03_CreatureIntervenes' # ./Gen3_Liberal_R2_DeathAndTaxes_03_CreatureIntervenes.mws.yaml
-    snapshot: true
+  - type: 'let'
+    var: 'nextPassage'
+    expr: '"Gen3_Liberal_R2_DeathAndTaxes_03_CreatureIntervenes"' # ./Gen3_Liberal_R2_DeathAndTaxes_03_CreatureIntervenes.mws.yaml
   else:
-  - type: 'link'
-    # ../en-US.restext:2080 | "click here to continue..."
-    label: 'restext://Gen3_Liberal_R2_DeathAndTaxes_02_Payment_Click'
-    target: 'Gen3_Liberal_R2_DeathAndTaxes_03_Seizure' # ./Gen3_Liberal_R2_DeathAndTaxes_03_Seizure.mws.yaml
-    snapshot: true
+  - type: 'let'
+    var: 'nextPassage'
+    expr: '"Gen3_Liberal_R2_DeathAndTaxes_03_Seizure"' # ./Gen3_Liberal_R2_DeathAndTaxes_03_Seizure.mws.yaml
+# ../.source/FearoftheUnknown_Eng_v15.cs:35109
+- type: 'text'
+  # ../en-US.restext:2079 | "Once all players have pai..."
+  value: 'restext://Gen3_Liberal_R2_DeathAndTaxes_02_Payment_Directive_OncePaidOrRefused_Fragment'
+- type: 'link'
+  # ../en-US.restext:2080 | "click here to continue..."
+  label: 'restext://Gen3_Liberal_R2_DeathAndTaxes_02_Payment_Click'
+  target: '${nextPassage}'
+  snapshot: true

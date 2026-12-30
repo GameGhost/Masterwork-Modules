@@ -134,14 +134,15 @@ nodes:
 - type: 'conditional'
   if: 'standingWarriors.count() < 2'
   then:
-  - type: 'link'
-    # ../en-US.restext:1552 | "Click to continue the bat..."
-    label: 'restext://Gen3_Privatized_R3_GenerationEnd_11_BattleRound_Click'
-    target: 'Gen3_Privatized_R3_GenerationEnd_12_BattleEnd' # ./Gen3_Privatized_R3_GenerationEnd_12_BattleEnd.mws.yaml
-    snapshot: true
+  - type: 'let'
+    var: 'nextPassage'
+    expr: '"Gen3_Privatized_R3_GenerationEnd_12_BattleEnd"' # ./Gen3_Privatized_R3_GenerationEnd_12_BattleEnd.mws.yaml
   else:
-  - type: 'link'
-    # ../en-US.restext:1552 | "Click to continue the bat..."
-    label: 'restext://Gen3_Privatized_R3_GenerationEnd_11_BattleRound_Click'
-    target: 'Gen3_Privatized_R3_GenerationEnd_10_WarriorDraw' # ./Gen3_Privatized_R3_GenerationEnd_10_WarriorDraw.mws.yaml
-    snapshot: true
+  - type: 'let'
+    var: 'nextPassage'
+    expr: '"Gen3_Privatized_R3_GenerationEnd_10_WarriorDraw"' # ./Gen3_Privatized_R3_GenerationEnd_10_WarriorDraw.mws.yaml
+- type: 'link'
+  # ../en-US.restext:1552 | "Click to continue the bat..."
+  label: 'restext://Gen3_Privatized_R3_GenerationEnd_11_BattleRound_Click'
+  target: '${nextPassage}'
+  snapshot: true

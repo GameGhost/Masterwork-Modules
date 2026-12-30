@@ -20,12 +20,29 @@ nodes:
 # ../.source/FearoftheUnknown_Eng_v15.cs:21011
 - type: 'break'
   style: 'paragraph'
+- type: 'switch'
+  on: 'round'
+  cases:
+  - match: 19
+    nodes:
+    - type: 'let'
+      var: 'nextPassage'
+      expr: '"Gen3_Liberal_R1_Hub"' # ./Gen3_Liberal_R1_Hub.mws.yaml
+  - match: 20
+    nodes:
+    - type: 'let'
+      var: 'nextPassage'
+      expr: '"Gen3_Liberal_R2_Hub"' # ./Gen3_Liberal_R2_Hub.mws.yaml
+  default:
+  - type: 'let'
+    var: 'nextPassage'
+    expr: '"Gen3_Liberal_R3_Hub"' # ./Gen3_Liberal_R3_Hub.mws.yaml
 # ../.source/FearoftheUnknown_Eng_v15.cs:21015
 - type: 'popup'
   layout: 'setup'
   # ../en-US.restext:47 | "Click to return..."
   label: 'restext://Click_Return'
-  target: '${round == 19 ? "Gen3_Liberal_R1_Hub" : round == 20 ? "Gen3_Liberal_R2_Hub" : "Gen3_Liberal_R3_Hub"}' # ./Gen3_Liberal_R1_Hub.mws.yaml, ./Gen3_Liberal_R2_Hub.mws.yaml, ./Gen3_Liberal_R3_Hub.mws.yaml
+  target: '${nextPassage}'
   # ../en-US.restext:333 | "Close"
   okay: 'restext://UIButton_Close'
   snapshot: true

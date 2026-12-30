@@ -34,7 +34,6 @@ nodes:
     - type: 'assign'
       var: 'suspicionMarkerSpace'
       expr: 'suspicionMarkerSpace - 1'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:4382
   - type: 'popup'
     layout: 'setup'
     # ../en-US.restext:332 | "Accept"
@@ -136,8 +135,8 @@ nodes:
       label: 'restext://Click_Here_Period'
       target: 'Gen3_Shared_HuntRules' # ./Gen3_Shared_HuntRules.mws.yaml
       snapshot: true
-# ../.source/FearoftheUnknown_Eng_v15.cs:4506
-- type: 'break'
+  - type: 'break'
+    style: 'paragraph'
 - type: 'section'
   # ../en-US.restext:172 | "**Common Obsession Clarif..."
   title: 'restext://Heading_ObsessionClarifications'
@@ -170,6 +169,7 @@ nodes:
       target: 'Shared_ChurchRules' # ./Shared_ChurchRules.mws.yaml
 - type: 'break'
   style: 'paragraph'
+# The expedition sets off now, so the Creature is still at large.
 # ../.source/FearoftheUnknown_Eng_v15.cs:4509
 - type: 'section'
   style: 'hub-card'
@@ -179,7 +179,7 @@ nodes:
     layout: 'end_of_round'
     # ../en-US.restext:33 | "Click here at the end of ..."
     label: 'restext://Click_EndRound_MoveNextRound'
-    target: '${creatureRequestOutcome == "notMet" && !creatureKilled ? "Gen3_Shared_Hunt_01_Clues" : "Gen3_Privatized_R1_HostileTakeover_01_Takeover"}' # ./Gen3_Shared_Hunt_01_Clues.mws.yaml, ./Gen3_Privatized_R1_HostileTakeover_01_Takeover.mws.yaml
+    target: '${creatureRequestOutcome == "notMet" ? "Gen3_Shared_Hunt_01_Clues" : "Gen3_Privatized_R1_HostileTakeover_01_Takeover"}' # ./Gen3_Shared_Hunt_01_Clues.mws.yaml, ./Gen3_Privatized_R1_HostileTakeover_01_Takeover.mws.yaml
     # ../en-US.restext:337 | "End of Round"
     okay: 'restext://UIButton_EndOfRound'
     onclose:

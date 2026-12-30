@@ -47,43 +47,33 @@ nodes:
 # ../.source/FearoftheUnknown_Eng_v15.cs:12312
 - type: 'break'
   style: 'paragraph'
+# The ending depends on how many visits the Asylum had (Gen3_Liberal_AsylumVisit_02_CaseFile).
+# ../.source/FearoftheUnknown_Eng_v15.cs:12328
+- type: 'conditional'
+  if: 'playerCount >= 4'
+  then:
+  - type: 'let'
+    var: 'visitsNeeded'
+    expr: '3'
+  else:
+  - type: 'let'
+    var: 'visitsNeeded'
+    expr: '2'
+- type: 'conditional'
+  if: 'asylumDonationTotal >= visitsNeeded'
+  then:
+  # ../.source/FearoftheUnknown_Eng_v15.cs:12332
+  - type: 'assign'
+    var: 'Ending_Start_next'
+    expr: '"Ending_Committed"' # ./Ending_Committed.mws.yaml
+  else:
+  # ../.source/FearoftheUnknown_Eng_v15.cs:12336
+  - type: 'assign'
+    var: 'Ending_Start_next'
+    expr: '"Ending_TakingCharge"' # ./Ending_TakingCharge.mws.yaml
 # ../.source/FearoftheUnknown_Eng_v15.cs:12314
 - type: 'link'
   # ../en-US.restext:30 | "Continue to Scoring..."
   label: 'restext://Click_ContinueToScoring'
   target: 'Gen3_Shared_R3_ObsessionResolution' # ./Gen3_Shared_R3_ObsessionResolution.mws.yaml
   snapshot: true
-# ../.source/FearoftheUnknown_Eng_v15.cs:12317
-- type: 'conditional'
-  if: 'playerCount <= 3'
-  then:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:12319
-  - type: 'conditional'
-    if: 'asylumDonationTotal >= 2'
-    then:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:12321
-    - type: 'assign'
-      var: 'Ending_Start_next'
-      expr: '"Ending_Committed"' # ./Ending_Committed.mws.yaml
-    else:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:12325
-    - type: 'assign'
-      var: 'Ending_Start_next'
-      expr: '"Ending_TakingCharge"' # ./Ending_TakingCharge.mws.yaml
-# ../.source/FearoftheUnknown_Eng_v15.cs:12328
-- type: 'conditional'
-  if: 'playerCount >= 4'
-  then:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:12330
-  - type: 'conditional'
-    if: 'asylumDonationTotal >= 3'
-    then:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:12332
-    - type: 'assign'
-      var: 'Ending_Start_next'
-      expr: '"Ending_Committed"' # ./Ending_Committed.mws.yaml
-    else:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:12336
-    - type: 'assign'
-      var: 'Ending_Start_next'
-      expr: '"Ending_TakingCharge"' # ./Ending_TakingCharge.mws.yaml

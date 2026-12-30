@@ -12,15 +12,26 @@ nodes:
 - type: 'assign'
   var: 'assessmentScore'
   expr: '0'
+# Gen3_Liberal_AsylumVisit_05_Assessment moves on to the next question, the first one included.
 # ../.source/FearoftheUnknown_Eng_v15.cs:36694
 - type: 'assign'
   var: 'assessmentQuestionCurrent'
-  expr: '1'
+  expr: '0'
+# ../.source/FearoftheUnknown_Eng_v15.cs:36699
+- type: 'conditional'
+  if: 'businessmanCureRequest == "accepted"'
+  then:
+  - type: 'assign'
+    var: 'assessmentQuestions'
+    expr: '["Gen3_Liberal_AsylumVisit_CountQuestion1", "Gen3_Liberal_AsylumVisit_CountQuestion2", "Gen3_Liberal_AsylumVisit_CountQuestion3", "Gen3_Liberal_AsylumVisit_CountQuestion4", "Gen3_Liberal_AsylumVisit_CountQuestion5", "Gen3_Liberal_AsylumVisit_CountQuestion6", "Gen3_Liberal_AsylumVisit_CountQuestion7", "Gen3_Liberal_AsylumVisit_CountQuestion8"].shuffled("Gen3_Liberal_AsylumVisit_03_AssessmentNotice_CountQuestions")' # ./Gen3_Liberal_AsylumVisit_CountQuestion1.mws.yaml, ./Gen3_Liberal_AsylumVisit_CountQuestion2.mws.yaml, ./Gen3_Liberal_AsylumVisit_CountQuestion3.mws.yaml, ./Gen3_Liberal_AsylumVisit_CountQuestion4.mws.yaml, ./Gen3_Liberal_AsylumVisit_CountQuestion5.mws.yaml, ./Gen3_Liberal_AsylumVisit_CountQuestion6.mws.yaml, ./Gen3_Liberal_AsylumVisit_CountQuestion7.mws.yaml, ./Gen3_Liberal_AsylumVisit_CountQuestion8.mws.yaml
+  else:
+  - type: 'assign'
+    var: 'assessmentQuestions'
+    expr: '["Gen3_Liberal_AsylumVisit_AsylumQuestion1", "Gen3_Liberal_AsylumVisit_AsylumQuestion2", "Gen3_Liberal_AsylumVisit_AsylumQuestion3", "Gen3_Liberal_AsylumVisit_AsylumQuestion4", "Gen3_Liberal_AsylumVisit_AsylumQuestion5", "Gen3_Liberal_AsylumVisit_AsylumQuestion6", "Gen3_Liberal_AsylumVisit_AsylumQuestion7", "Gen3_Liberal_AsylumVisit_AsylumQuestion8", "Gen3_Liberal_AsylumVisit_AsylumQuestion9"].shuffled("Gen3_Liberal_AsylumVisit_03_AssessmentNotice_AsylumQuestions")' # ./Gen3_Liberal_AsylumVisit_AsylumQuestion1.mws.yaml, ./Gen3_Liberal_AsylumVisit_AsylumQuestion2.mws.yaml, ./Gen3_Liberal_AsylumVisit_AsylumQuestion3.mws.yaml, ./Gen3_Liberal_AsylumVisit_AsylumQuestion4.mws.yaml, ./Gen3_Liberal_AsylumVisit_AsylumQuestion5.mws.yaml, ./Gen3_Liberal_AsylumVisit_AsylumQuestion6.mws.yaml, ./Gen3_Liberal_AsylumVisit_AsylumQuestion7.mws.yaml, ./Gen3_Liberal_AsylumVisit_AsylumQuestion8.mws.yaml, ./Gen3_Liberal_AsylumVisit_AsylumQuestion9.mws.yaml
 # ../.source/FearoftheUnknown_Eng_v15.cs:36696
 - type: 'text'
   # ../en-US.restext:2215 | "An informal interview has..."
   value: 'restext://Gen3_Liberal_AsylumVisit_03_AssessmentNotice_Narrative_Opening_Fragment'
-# ../.source/FearoftheUnknown_Eng_v15.cs:36699
 - type: 'conditional'
   if: 'businessmanCureRequest == "accepted"'
   then:
@@ -46,5 +57,5 @@ nodes:
 - type: 'link'
   # ../en-US.restext:28 | "Click to continue..."
   label: 'restext://Click_ToContinue'
-  target: 'Gen3_Liberal_AsylumVisit_04_QuestionDraw' # ./Gen3_Liberal_AsylumVisit_04_QuestionDraw.mws.yaml
+  target: 'Gen3_Liberal_AsylumVisit_05_Assessment' # ./Gen3_Liberal_AsylumVisit_05_Assessment.mws.yaml
   snapshot: true

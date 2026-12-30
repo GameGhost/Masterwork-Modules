@@ -7,19 +7,29 @@ passage_id: 'Gen3_Isolation_Smuggling_03_TrialResult'
 title: '{trialOutcome == "success" ? "restext://Gen3_Isolation_Smuggling_03_TrialResult_Title_Success" : "restext://Gen3_Isolation_Smuggling_03_TrialResult_Title_Failure"}'
 layout: 'narration'
 nodes:
+- type: 'conditional'
+  if: 'round == 11'
+  then:
+  - type: 'let'
+    var: 'nextPassage'
+    expr: '"Gen3_Isolation_R2_Hub"' # ./Gen3_Isolation_R2_Hub.mws.yaml
+  else:
+  - type: 'let'
+    var: 'nextPassage'
+    expr: '"Gen3_Isolation_R3_Hub"' # ./Gen3_Isolation_R3_Hub.mws.yaml
+# ../.source/FearoftheUnknown_Eng_v15.cs:12000
+- type: 'text'
+  # ../en-US.restext:874 | "**Letter from {playerName..."
+  value: 'restext://Gen3_Isolation_Smuggling_03_TrialResult_Heading'
+# ../.source/FearoftheUnknown_Eng_v15.cs:12008
+- type: 'break'
+  style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:11990
 - type: 'switch'
   on: 'trialOutcome'
   cases:
   - match: 'success'
     nodes:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:12000
-    - type: 'text'
-      # ../en-US.restext:874 | "**Letter from {playerName..."
-      value: 'restext://Gen3_Isolation_Smuggling_03_TrialResult_Heading'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:12008
-    - type: 'break'
-      style: 'paragraph'
     # ../.source/FearoftheUnknown_Eng_v15.cs:12010
     - type: 'text'
       # ../en-US.restext:870 | "Despite circumstantial ev..."
@@ -32,7 +42,7 @@ nodes:
       layout: 'setup'
       # ../en-US.restext:28 | "Click to continue..."
       label: 'restext://Click_ToContinue'
-      target: '${round == 11 ? "Gen3_Isolation_R2_Hub" : "Gen3_Isolation_R3_Hub"}' # ./Gen3_Isolation_R2_Hub.mws.yaml, ./Gen3_Isolation_R3_Hub.mws.yaml
+      target: '${nextPassage}'
       # ../en-US.restext:333 | "Close"
       okay: 'restext://UIButton_Close'
       snapshot: true
@@ -48,13 +58,6 @@ nodes:
         value: 'restext://Directive_NothingHappens'
   - match: 'convicted'
     nodes:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:12027
-    - type: 'text'
-      # ../en-US.restext:874 | "**Letter from {playerName..."
-      value: 'restext://Gen3_Isolation_Smuggling_03_TrialResult_Heading'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:12035
-    - type: 'break'
-      style: 'paragraph'
     # ../.source/FearoftheUnknown_Eng_v15.cs:12037
     - type: 'text'
       # ../en-US.restext:871 | "You should have seen the ..."
@@ -74,7 +77,7 @@ nodes:
       layout: 'setup'
       # ../en-US.restext:28 | "Click to continue..."
       label: 'restext://Click_ToContinue'
-      target: '${round == 11 ? "Gen3_Isolation_R2_Hub" : "Gen3_Isolation_R3_Hub"}' # ./Gen3_Isolation_R2_Hub.mws.yaml, ./Gen3_Isolation_R3_Hub.mws.yaml
+      target: '${nextPassage}'
       # ../en-US.restext:333 | "Close"
       okay: 'restext://UIButton_Close'
       snapshot: true
@@ -89,13 +92,6 @@ nodes:
         # ../en-US.restext:873 | "You **lose 1VP** and **ga..."
         value: 'restext://Gen3_Isolation_Smuggling_03_TrialResult_Directive_Convicted'
   default:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:12059
-  - type: 'text'
-    # ../en-US.restext:874 | "**Letter from {playerName..."
-    value: 'restext://Gen3_Isolation_Smuggling_03_TrialResult_Heading'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:12067
-  - type: 'break'
-    style: 'paragraph'
   # ../.source/FearoftheUnknown_Eng_v15.cs:12069
   - type: 'text'
     # ../en-US.restext:867 | "My representation was eas..."
@@ -115,7 +111,7 @@ nodes:
     layout: 'setup'
     # ../en-US.restext:28 | "Click to continue..."
     label: 'restext://Click_ToContinue'
-    target: '${round == 11 ? "Gen3_Isolation_R2_Hub" : "Gen3_Isolation_R3_Hub"}' # ./Gen3_Isolation_R2_Hub.mws.yaml, ./Gen3_Isolation_R3_Hub.mws.yaml
+    target: '${nextPassage}'
     # ../en-US.restext:333 | "Close"
     okay: 'restext://UIButton_Close'
     snapshot: true
@@ -129,9 +125,6 @@ nodes:
     - type: 'let'
       var: 'trialVPLoss'
       expr: 'rand_between(1, 2, "Gen3_Isolation_Smuggling_03_TrialResult_TrialVPLoss")'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:12187
-    - type: 'break'
-      style: 'paragraph'
     # ../.source/FearoftheUnknown_Eng_v15.cs:12189
     - type: 'text'
       # ../en-US.restext:869 | "You **lose {trialVPL..."

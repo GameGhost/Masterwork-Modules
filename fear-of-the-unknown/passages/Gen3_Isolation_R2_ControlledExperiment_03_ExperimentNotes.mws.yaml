@@ -76,17 +76,13 @@ nodes:
 - type: 'link'
   # ../en-US.restext:50 | "Click to see if the Exper..."
   label: 'restext://Click_SeeExperimentRampageContinues'
-  target: '${Gen3_Isolation_R2_ControlledExperiment_03_ExperimentNotes_next}'
+  target: '${nextPassage}'
   snapshot: true
   onclick:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:23955
-  - type: 'conditional'
-    if: 'Gen3_Isolation_R2_ControlledExperiment_03_ExperimentNotes_next == ""'
-    then:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:23957
-    - type: 'assign'
-      var: 'Gen3_Isolation_R2_ControlledExperiment_03_ExperimentNotes_next'
-      expr: '["Gen3_Isolation_R2_ControlledExperiment_04_BankDestroyed", "Gen3_Isolation_R2_ControlledExperiment_04_BankDestroyed", "Gen3_Isolation_R2_ControlledExperiment_05_RampageEnds"].shuffled("Gen3_Isolation_R2_ControlledExperiment_03_ExperimentNotes_Next")[0]'
+  # The rampage goes on two times in three.
+  - type: 'let'
+    var: 'nextPassage'
+    expr: '["Gen3_Isolation_R2_ControlledExperiment_04_BankDestroyed", "Gen3_Isolation_R2_ControlledExperiment_04_BankDestroyed", "Gen3_Isolation_R2_ControlledExperiment_05_RampageEnds"].shuffled("Gen3_Isolation_R2_ControlledExperiment_03_ExperimentNotes_Next")[0]' # ./Gen3_Isolation_R2_ControlledExperiment_04_BankDestroyed.mws.yaml, ./Gen3_Isolation_R2_ControlledExperiment_05_RampageEnds.mws.yaml
 # ../.source/FearoftheUnknown_Eng_v15.cs:23948
 - type: 'assign'
   var: 'isolationChroniclePage'

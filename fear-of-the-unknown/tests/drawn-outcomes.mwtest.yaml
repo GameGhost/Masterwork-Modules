@@ -93,7 +93,7 @@ tests:
   start: Shared_CaravanVisit_01_Check
   vars: { players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, featuredPlayer: 'A', letterWriter: 'A', caravanPath: 'foreign', round: 5, wallBuilt: true, tensionResult: 'good', newspaper: 'ledger' }
   draws:
-    Shared_CaravanVisit_01_Check_CaravanOrForeignR3: ['Shared_CaravanVisit_02_Visit', 'Gen2_Foreign_R3_Hub', 'Gen2_Foreign_R3_Hub', 'Gen2_Foreign_R3_Hub']
+    Shared_CaravanVisit_01_Check_VisitRoll: 1
   steps:
   - expect: { passage: Shared_CaravanVisit_02_Visit }
   - accept: Click_ToContinue
@@ -103,7 +103,7 @@ tests:
   start: Shared_CaravanVisit_01_Check
   vars: { players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, featuredPlayer: 'A', letterWriter: 'A', caravanPath: 'isolation', round: 6, wallBuilt: true, tensionResult: 'good', newspaper: 'ledger' }
   draws:
-    Shared_CaravanVisit_01_Check_CaravanOrIsolationR1: ['Shared_CaravanVisit_02_Visit', 'Gen3_Isolation_R1_Hub', 'Gen3_Isolation_R1_Hub']
+    Shared_CaravanVisit_01_Check_VisitRoll: 1
   steps:
   - expect: { passage: Shared_CaravanVisit_02_Visit }
   - accept: Click_ToContinue
@@ -113,7 +113,7 @@ tests:
   start: Shared_CaravanVisit_01_Check
   vars: { players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, featuredPlayer: 'A', letterWriter: 'A', caravanPath: 'isolation', round: 10, wallBuilt: true, tensionResult: 'good', newspaper: 'ledger' }
   draws:
-    Shared_CaravanVisit_01_Check_CaravanOrSmugglingOffer: ['Shared_CaravanVisit_02_Visit', 'Gen3_Isolation_R1_ControlledExperiment_01_SmugglingOffer', 'Gen3_Isolation_R1_ControlledExperiment_01_SmugglingOffer']
+    Shared_CaravanVisit_01_Check_VisitRoll: 1
   steps:
   - expect: { passage: Shared_CaravanVisit_02_Visit }
   - accept: Click_ToContinue
@@ -123,7 +123,7 @@ tests:
   start: Shared_CaravanVisit_01_Check
   vars: { players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, featuredPlayer: 'A', letterWriter: 'A', caravanPath: 'isolation', round: 11, wallBuilt: true, tensionResult: 'good', newspaper: 'ledger' }
   draws:
-    Shared_CaravanVisit_01_Check_CaravanOrIsolationR3: ['Shared_CaravanVisit_02_Visit', 'Gen3_Isolation_R3_Hub', 'Gen3_Isolation_R3_Hub']
+    Shared_CaravanVisit_01_Check_VisitRoll: 1
   steps:
   - expect: { passage: Shared_CaravanVisit_02_Visit }
   - accept: Click_ToContinue
@@ -133,7 +133,7 @@ tests:
   start: Shared_CaravanVisit_01_Check
   vars: { players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, featuredPlayer: 'A', letterWriter: 'A', caravanPath: 'tension', round: 6, wallBuilt: true, tensionResult: 'good', newspaper: 'ledger' }
   draws:
-    Shared_CaravanVisit_01_Check_CaravanOrTensionR1: ['Shared_CaravanVisit_02_Visit', 'Gen3_Tension_R1_Hub', 'Gen3_Tension_R1_Hub']
+    Shared_CaravanVisit_01_Check_VisitRoll: 1
   steps:
   - expect: { passage: Shared_CaravanVisit_02_Visit }
   - accept: Click_ToContinue
@@ -143,7 +143,7 @@ tests:
   start: Shared_CaravanVisit_01_Check
   vars: { players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, featuredPlayer: 'A', letterWriter: 'A', caravanPath: 'tension', round: 13, wallBuilt: true, tensionResult: 'good', newspaper: 'ledger' }
   draws:
-    Shared_CaravanVisit_01_Check_CaravanOrTensionR2: ['Shared_CaravanVisit_02_Visit', 'Gen3_Tension_R2_Hub', 'Gen3_Tension_R2_Hub']
+    Shared_CaravanVisit_01_Check_VisitRoll: 1
   steps:
   - expect: { passage: Shared_CaravanVisit_02_Visit }
   - accept: Click_ToContinue
@@ -153,7 +153,7 @@ tests:
   start: Shared_CaravanVisit_01_Check
   vars: { players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, featuredPlayer: 'A', letterWriter: 'A', caravanPath: 'tension', round: 14, wallBuilt: true, tensionResult: 'good', newspaper: 'ledger' }
   draws:
-    Shared_CaravanVisit_01_Check_CaravanOrTensionR3: ['Shared_CaravanVisit_02_Visit', 'Gen3_Tension_R3_Hub', 'Gen3_Tension_R3_Hub']
+    Shared_CaravanVisit_01_Check_VisitRoll: 1
   steps:
   - expect: { passage: Shared_CaravanVisit_02_Visit }
   - accept: Click_ToContinue
@@ -217,7 +217,7 @@ tests:
 - name: 'Players with a verified identity lose the Creepy drawn'
   start: Gen3_Isolation_R2_ControlledExperiment_02_TownHallDestroyed
   vars: { playerCount: 3, players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }, townName: 'Rookford', newspaper: 'ledger', identifiedPlayerCount: 1, identified: { C: true } }
-  draws: { Gen3_Isolation_R2_ControlledExperiment_02_TownHallDestroyed_JunkPalaceOffer: 3 }
+  draws: { Gen3_Isolation_R2_ControlledExperiment_02_TownHallDestroyed_CreepyLoss: 3 }
   steps:
   - expect:
       shows: [{ key: Gen3_Isolation_R2_ControlledExperiment_02_TownHallDestroyed_Directive_LoseCreepy, with: { player: 'C', creepyLoss: 3 } }]
@@ -241,28 +241,30 @@ tests:
       hides: [Gen3_Liberal_EssentialSalts_03_SpouseRegained_Narrative_02]
 
 - name: 'The asylum asks the first four questions drawn, in order, then gives its report'
-  start: Gen3_Liberal_AsylumVisit_04_QuestionDraw
-  vars: { players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, patient: 'A', assessmentQuestionCurrent: 1, businessmanCureRequest: 'refused' }
+  start: Gen3_Liberal_AsylumVisit_03_AssessmentNotice
+  vars: { players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, patient: 'A', businessmanCureRequest: 'refused' }
   draws:
-    Gen3_Liberal_AsylumVisit_04_QuestionDraw_AsylumQuestionNumbers: ['Gen3_Liberal_AsylumVisit_AsylumQuestion9', 'Gen3_Liberal_AsylumVisit_AsylumQuestion2', 'Gen3_Liberal_AsylumVisit_AsylumQuestion7', 'Gen3_Liberal_AsylumVisit_AsylumQuestion4', 'Gen3_Liberal_AsylumVisit_AsylumQuestion1', 'Gen3_Liberal_AsylumVisit_AsylumQuestion3', 'Gen3_Liberal_AsylumVisit_AsylumQuestion5', 'Gen3_Liberal_AsylumVisit_AsylumQuestion6', 'Gen3_Liberal_AsylumVisit_AsylumQuestion8']
+    Gen3_Liberal_AsylumVisit_03_AssessmentNotice_AsylumQuestions: ['Gen3_Liberal_AsylumVisit_AsylumQuestion9', 'Gen3_Liberal_AsylumVisit_AsylumQuestion2', 'Gen3_Liberal_AsylumVisit_AsylumQuestion7', 'Gen3_Liberal_AsylumVisit_AsylumQuestion4', 'Gen3_Liberal_AsylumVisit_AsylumQuestion1', 'Gen3_Liberal_AsylumVisit_AsylumQuestion3', 'Gen3_Liberal_AsylumVisit_AsylumQuestion5', 'Gen3_Liberal_AsylumVisit_AsylumQuestion6', 'Gen3_Liberal_AsylumVisit_AsylumQuestion8']
   steps:
-  - expect: { shows: [Gen3_Liberal_AsylumVisit_AsylumQuestion9_Prompt] }
+  - follow: Click_ToContinue
+  - expect: { shows: [{ key: Gen3_Liberal_AsylumVisit_05_Assessment_Heading_Question, with: { assessmentQuestionCurrent: 1 } }, Gen3_Liberal_AsylumVisit_AsylumQuestion9_Prompt] }
   - follow: Gen3_Liberal_AsylumVisit_AsylumQuestion9_Choice_HowDareYou
   - expect: { shows: [Gen3_Liberal_AsylumVisit_AsylumQuestion2_Prompt] }
   - follow: Gen3_Liberal_AsylumVisit_AsylumQuestion2_Choice_Failure
   - expect: { shows: [Gen3_Liberal_AsylumVisit_AsylumQuestion7_Prompt] }
   - follow: Gen3_Liberal_AsylumVisit_AsylumQuestion7_Choice_WellPrepared
-  - expect: { shows: [Gen3_Liberal_AsylumVisit_AsylumQuestion4_Prompt] }
+  - expect: { shows: [{ key: Gen3_Liberal_AsylumVisit_05_Assessment_Heading_Question, with: { assessmentQuestionCurrent: 4 } }, Gen3_Liberal_AsylumVisit_AsylumQuestion4_Prompt] }
   - follow: Gen3_Liberal_AsylumVisit_AsylumQuestion4_Choice_AllImbeciles
-  - expect: { passage: Gen3_Liberal_AsylumVisit_06_AssessmentResults }
+  - expect: { passage: Gen3_Liberal_AsylumVisit_06_AssessmentResults, vars: { assessmentScore: 2 } }
 
 - name: 'When the count was cured, he asks his own four questions, then gives his report'
-  start: Gen3_Liberal_AsylumVisit_04_QuestionDraw
-  vars: { players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, patient: 'A', assessmentQuestionCurrent: 1, businessmanCureRequest: 'accepted' }
+  start: Gen3_Liberal_AsylumVisit_03_AssessmentNotice
+  vars: { players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, patient: 'A', businessmanCureRequest: 'accepted' }
   draws:
-    Gen3_Liberal_AsylumVisit_04_QuestionDraw_CountQuestionNumbers: ['Gen3_Liberal_AsylumVisit_CountQuestion8', 'Gen3_Liberal_AsylumVisit_CountQuestion3', 'Gen3_Liberal_AsylumVisit_CountQuestion1', 'Gen3_Liberal_AsylumVisit_CountQuestion6', 'Gen3_Liberal_AsylumVisit_CountQuestion2', 'Gen3_Liberal_AsylumVisit_CountQuestion4', 'Gen3_Liberal_AsylumVisit_CountQuestion5', 'Gen3_Liberal_AsylumVisit_CountQuestion7']
+    Gen3_Liberal_AsylumVisit_03_AssessmentNotice_CountQuestions: ['Gen3_Liberal_AsylumVisit_CountQuestion8', 'Gen3_Liberal_AsylumVisit_CountQuestion3', 'Gen3_Liberal_AsylumVisit_CountQuestion1', 'Gen3_Liberal_AsylumVisit_CountQuestion6', 'Gen3_Liberal_AsylumVisit_CountQuestion2', 'Gen3_Liberal_AsylumVisit_CountQuestion4', 'Gen3_Liberal_AsylumVisit_CountQuestion5', 'Gen3_Liberal_AsylumVisit_CountQuestion7']
   steps:
-  - expect: { shows: [Gen3_Liberal_AsylumVisit_CountQuestion8_Prompt] }
+  - follow: Click_ToContinue
+  - expect: { shows: [{ key: Gen3_Liberal_AsylumVisit_05_Assessment_Heading_Question, with: { assessmentQuestionCurrent: 1 } }, Gen3_Liberal_AsylumVisit_CountQuestion8_Prompt] }
   - follow: Gen3_Liberal_AsylumVisit_CountQuestion8_Choice_AllTheTime
   - expect: { shows: [Gen3_Liberal_AsylumVisit_CountQuestion3_Prompt] }
   - follow: Gen3_Liberal_AsylumVisit_CountQuestion3_Choice_Crimson
@@ -270,7 +272,7 @@ tests:
   - follow: Gen3_Liberal_AsylumVisit_CountQuestion1_Choice_One
   - expect: { shows: [Gen3_Liberal_AsylumVisit_CountQuestion6_Prompt] }
   - follow: Choice_Frequently
-  - expect: { passage: Gen3_Liberal_AsylumVisit_06_CountAssessmentResults }
+  - expect: { passage: Gen3_Liberal_AsylumVisit_06_CountAssessmentResults, vars: { assessmentScore: 4 } }
 
 - name: 'The asylum''s report: visits from a physician'
   start: Gen3_Liberal_AsylumVisit_06_AssessmentResults

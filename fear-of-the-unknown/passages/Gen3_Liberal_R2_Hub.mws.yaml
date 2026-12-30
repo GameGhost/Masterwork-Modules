@@ -36,6 +36,13 @@ nodes:
     var: 'menagerieFieldText'
     # ../en-US.restext:1784 | "Occult"
     expr: '"restext://Focus_Occult"'
+# ../.source/FearoftheUnknown_Eng_v15.cs:7875
+- type: 'assign'
+  var: 'round'
+  expr: '20'
+- type: 'let'
+  var: 'huntIsOn'
+  expr: 'creatureRequestOutcome == "notMet" && !creatureKilled'
 # ../.source/FearoftheUnknown_Eng_v15.cs:7711
 - type: 'section'
   # ../en-US.restext:186 | "**Special Servant Rule**"
@@ -81,40 +88,35 @@ nodes:
 # ../.source/FearoftheUnknown_Eng_v15.cs:7779
 - type: 'break'
   style: 'paragraph'
-# ../.source/FearoftheUnknown_Eng_v15.cs:7781
 - type: 'conditional'
-  if: 'creatureRequestOutcome == "notMet"'
+  if: 'huntIsOn'
   then:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:7783
-  - type: 'conditional'
-    if: '!creatureKilled'
-    then:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:7787
-    - type: 'section'
-      # ../en-US.restext:201 | "{icon:storybooktoken}**Th..."
-      title: 'restext://Heading_StorybookToken_TheHuntIsOn'
-      style: 'hub-card'
-      content:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:7797
-      - type: 'text'
-        # ../en-US.restext:126 | "Any time a player visits ..."
-        value: 'restext://Directive_VisitLocationClaimHuntToken'
-      # ../.source/FearoftheUnknown_Eng_v15.cs:7800
-      - type: 'break'
-        style: 'paragraph'
-      # ../.source/FearoftheUnknown_Eng_v15.cs:7802
-      - type: 'text'
-        # ../en-US.restext:85 | "At the end of each round,..."
-        value: 'restext://Directive_ExpeditionKillCreature_Fragment'
-      # ../.source/FearoftheUnknown_Eng_v15.cs:7809
-      - type: 'link'
-        # ../en-US.restext:46 | "click here."
-        label: 'restext://Click_Here_Period'
-        target: 'Gen3_Shared_HuntRules' # ./Gen3_Shared_HuntRules.mws.yaml
-        snapshot: true
-    # ../.source/FearoftheUnknown_Eng_v15.cs:7812
+  # ../.source/FearoftheUnknown_Eng_v15.cs:7787
+  - type: 'section'
+    # ../en-US.restext:201 | "{icon:storybooktoken}**Th..."
+    title: 'restext://Heading_StorybookToken_TheHuntIsOn'
+    style: 'hub-card'
+    content:
+    # ../.source/FearoftheUnknown_Eng_v15.cs:7797
+    - type: 'text'
+      # ../en-US.restext:126 | "Any time a player visits ..."
+      value: 'restext://Directive_VisitLocationClaimHuntToken'
+    # ../.source/FearoftheUnknown_Eng_v15.cs:7800
     - type: 'break'
       style: 'paragraph'
+    # ../.source/FearoftheUnknown_Eng_v15.cs:7802
+    - type: 'text'
+      # ../en-US.restext:85 | "At the end of each round,..."
+      value: 'restext://Directive_ExpeditionKillCreature_Fragment'
+    # ../.source/FearoftheUnknown_Eng_v15.cs:7809
+    - type: 'link'
+      # ../en-US.restext:46 | "click here."
+      label: 'restext://Click_Here_Period'
+      target: 'Gen3_Shared_HuntRules' # ./Gen3_Shared_HuntRules.mws.yaml
+      snapshot: true
+  # ../.source/FearoftheUnknown_Eng_v15.cs:7812
+  - type: 'break'
+    style: 'paragraph'
 - type: 'section'
   # ../en-US.restext:172 | "**Common Obsession Clarif..."
   title: 'restext://Heading_ObsessionClarifications'
@@ -168,102 +170,35 @@ nodes:
   # ../.source/FearoftheUnknown_Eng_v15.cs:7849
   - type: 'break'
     style: 'paragraph'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:7852
-  - type: 'switch'
-    on: 'creatureRequestOutcome'
-    cases:
-    - match: 'notMet'
-      nodes:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:7854
-      - type: 'conditional'
-        if: 'creatureKilled'
-        then:
-        # ../.source/FearoftheUnknown_Eng_v15.cs:7857
-        - type: 'popup'
-          layout: 'end_of_round'
-          # ../en-US.restext:33 | "Click here at the end of ..."
-          label: 'restext://Click_EndRound_MoveNextRound'
-          target: '${Gen3_Liberal_R2_Hub_next}'
-          # ../en-US.restext:337 | "End of Round"
-          okay: 'restext://UIButton_EndOfRound'
-          onclose:
-          # ../.source/FearoftheUnknown_Eng_v15.cs:7883
-          - type: 'conditional'
-            if: 'Gen3_Liberal_R2_Hub_next == ""'
-            then:
-            # ../.source/FearoftheUnknown_Eng_v15.cs:7885
-            - type: 'assign'
-              var: 'Gen3_Liberal_R2_Hub_next'
-              expr: '["Gen3_Liberal_R2_EconomicStimulus_01_Proposal", "Gen3_Liberal_R2_DeathAndTaxes_01_Levy"].shuffled("Gen3_Liberal_R2_Hub_NextCreatureKilled")[0]'
-          - type: 'assign'
-            var: '_ProgressRound'
-            expr: '8'
-          snapshot: true
-          content:
-          - type: 'text'
-            # ../en-US.restext:271 | "The Middle Years of the T..."
-            value: 'restext://Round_GenerationIII_MiddleEnded'
-          - type: 'break'
-            style: 'paragraph'
-          - type: 'text'
-            # ../en-US.restext:275 | "Then, perform all Start o..."
-            value: 'restext://Round_StartLateYears_Rule'
-        else:
-        # ../.source/FearoftheUnknown_Eng_v15.cs:7863
-        - type: 'popup'
-          layout: 'end_of_round'
-          # ../en-US.restext:33 | "Click here at the end of ..."
-          label: 'restext://Click_EndRound_MoveNextRound'
-          target: 'Gen3_Shared_Hunt_01_Clues' # ./Gen3_Shared_Hunt_01_Clues.mws.yaml
-          # ../en-US.restext:337 | "End of Round"
-          okay: 'restext://UIButton_EndOfRound'
-          onclose:
-          - type: 'assign'
-            var: '_ProgressRound'
-            expr: '8'
-          snapshot: true
-          content:
-          - type: 'text'
-            # ../en-US.restext:271 | "The Middle Years of the T..."
-            value: 'restext://Round_GenerationIII_MiddleEnded'
-          - type: 'break'
-            style: 'paragraph'
-          - type: 'text'
-            # ../en-US.restext:275 | "Then, perform all Start o..."
-            value: 'restext://Round_StartLateYears_Rule'
-    - match: 'met'
-      nodes:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:7870
-      - type: 'popup'
-        layout: 'end_of_round'
-        # ../en-US.restext:33 | "Click here at the end of ..."
-        label: 'restext://Click_EndRound_MoveNextRound'
-        target: '${Gen3_Liberal_R2_Hub_next}'
-        # ../en-US.restext:337 | "End of Round"
-        okay: 'restext://UIButton_EndOfRound'
-        onclose:
-        # ../.source/FearoftheUnknown_Eng_v15.cs:7894
-        - type: 'conditional'
-          if: 'Gen3_Liberal_R2_Hub_next == ""'
-          then:
-          # ../.source/FearoftheUnknown_Eng_v15.cs:7896
-          - type: 'assign'
-            var: 'Gen3_Liberal_R2_Hub_next'
-            expr: '["Gen3_Liberal_R2_EconomicStimulus_01_Proposal", "Gen3_Liberal_R2_DeathAndTaxes_01_Levy"].shuffled("Gen3_Liberal_R2_Hub_NextCreatureRequestMet")[0]'
-        - type: 'assign'
-          var: '_ProgressRound'
-          expr: '8'
-        snapshot: true
-        content:
-        - type: 'text'
-          # ../en-US.restext:271 | "The Middle Years of the T..."
-          value: 'restext://Round_GenerationIII_MiddleEnded'
-        - type: 'break'
-          style: 'paragraph'
-        - type: 'text'
-          # ../en-US.restext:275 | "Then, perform all Start o..."
-          value: 'restext://Round_StartLateYears_Rule'
-# ../.source/FearoftheUnknown_Eng_v15.cs:7875
-- type: 'assign'
-  var: 'round'
-  expr: '20'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:7857
+  - type: 'popup'
+    layout: 'end_of_round'
+    # ../en-US.restext:33 | "Click here at the end of ..."
+    label: 'restext://Click_EndRound_MoveNextRound'
+    target: '${nextPassage}'
+    # ../en-US.restext:337 | "End of Round"
+    okay: 'restext://UIButton_EndOfRound'
+    onclose:
+    - type: 'conditional'
+      if: 'huntIsOn'
+      then:
+      - type: 'let'
+        var: 'nextPassage'
+        expr: '"Gen3_Shared_Hunt_01_Clues"' # ./Gen3_Shared_Hunt_01_Clues.mws.yaml
+      else:
+      - type: 'let'
+        var: 'nextPassage'
+        expr: '["Gen3_Liberal_R2_EconomicStimulus_01_Proposal", "Gen3_Liberal_R2_DeathAndTaxes_01_Levy"].shuffled("Gen3_Liberal_R2_Hub_Next")[0]' # ./Gen3_Liberal_R2_EconomicStimulus_01_Proposal.mws.yaml, ./Gen3_Liberal_R2_DeathAndTaxes_01_Levy.mws.yaml
+    - type: 'assign'
+      var: '_ProgressRound'
+      expr: '8'
+    snapshot: true
+    content:
+    - type: 'text'
+      # ../en-US.restext:271 | "The Middle Years of the T..."
+      value: 'restext://Round_GenerationIII_MiddleEnded'
+    - type: 'break'
+      style: 'paragraph'
+    - type: 'text'
+      # ../en-US.restext:275 | "Then, perform all Start o..."
+      value: 'restext://Round_StartLateYears_Rule'

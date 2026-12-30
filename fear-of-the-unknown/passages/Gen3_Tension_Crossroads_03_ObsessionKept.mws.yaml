@@ -41,102 +41,19 @@ nodes:
 # ../.source/FearoftheUnknown_Eng_v15.cs:31772
 - type: 'break'
   style: 'paragraph'
-# ../.source/FearoftheUnknown_Eng_v15.cs:31774
-- type: 'switch'
-  on: 'round'
-  cases:
-  - match: 10
-    nodes:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:31776
-    - type: 'link'
-      # ../en-US.restext:47 | "Click to return..."
-      label: 'restext://Click_Return'
-      target: 'Gen3_Isolation_R1_Hub' # ./Gen3_Isolation_R1_Hub.mws.yaml
-      snapshot: true
-  - match: 11
-    nodes:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:31780
-    - type: 'link'
-      # ../en-US.restext:47 | "Click to return..."
-      label: 'restext://Click_Return'
-      target: 'Gen3_Isolation_R2_Hub' # ./Gen3_Isolation_R2_Hub.mws.yaml
-      snapshot: true
-  - match: 12
-    nodes:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:31784
-    - type: 'link'
-      # ../en-US.restext:47 | "Click to return..."
-      label: 'restext://Click_Return'
-      target: 'Gen3_Isolation_R3_Hub' # ./Gen3_Isolation_R3_Hub.mws.yaml
-      snapshot: true
-  - match: 13
-    nodes:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:31788
-    - type: 'link'
-      # ../en-US.restext:47 | "Click to return..."
-      label: 'restext://Click_Return'
-      target: 'Gen3_Tension_R1_Hub' # ./Gen3_Tension_R1_Hub.mws.yaml
-      snapshot: true
-  - match: 14
-    nodes:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:31792
-    - type: 'link'
-      # ../en-US.restext:47 | "Click to return..."
-      label: 'restext://Click_Return'
-      target: 'Gen3_Tension_R2_Hub' # ./Gen3_Tension_R2_Hub.mws.yaml
-      snapshot: true
-  - match: 15
-    nodes:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:31796
-    - type: 'link'
-      # ../en-US.restext:47 | "Click to return..."
-      label: 'restext://Click_Return'
-      target: 'Gen3_Tension_R3_Hub' # ./Gen3_Tension_R3_Hub.mws.yaml
-      snapshot: true
-  - match: 16
-    nodes:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:31800
-    - type: 'link'
-      # ../en-US.restext:47 | "Click to return..."
-      label: 'restext://Click_Return'
-      target: 'Gen3_Privatized_R1_Hub' # ./Gen3_Privatized_R1_Hub.mws.yaml
-      snapshot: true
-  - match: 17
-    nodes:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:31804
-    - type: 'link'
-      # ../en-US.restext:47 | "Click to return..."
-      label: 'restext://Click_Return'
-      target: 'Gen3_Privatized_R2_Hub' # ./Gen3_Privatized_R2_Hub.mws.yaml
-      snapshot: true
-  - match: 18
-    nodes:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:31808
-    - type: 'link'
-      # ../en-US.restext:47 | "Click to return..."
-      label: 'restext://Click_Return'
-      target: 'Gen3_Privatized_R3_Hub' # ./Gen3_Privatized_R3_Hub.mws.yaml
-      snapshot: true
-  - match: 19
-    nodes:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:31812
-    - type: 'link'
-      # ../en-US.restext:47 | "Click to return..."
-      label: 'restext://Click_Return'
-      target: 'Gen3_Liberal_R1_Hub' # ./Gen3_Liberal_R1_Hub.mws.yaml
-      snapshot: true
-  - match: 20
-    nodes:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:31816
-    - type: 'link'
-      # ../en-US.restext:47 | "Click to return..."
-      label: 'restext://Click_Return'
-      target: 'Gen3_Liberal_R2_Hub' # ./Gen3_Liberal_R2_Hub.mws.yaml
-      snapshot: true
-  default:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:31820
-  - type: 'link'
-    # ../en-US.restext:47 | "Click to return..."
-    label: 'restext://Click_Return'
-    target: 'Gen3_Liberal_R3_Hub' # ./Gen3_Liberal_R3_Hub.mws.yaml
-    snapshot: true
+- type: 'conditional'
+  if: 'round == 14'
+  then:
+  - type: 'let'
+    var: 'nextPassage'
+    expr: '"Gen3_Tension_R2_Hub"' # ./Gen3_Tension_R2_Hub.mws.yaml
+  else:
+  - type: 'let'
+    var: 'nextPassage'
+    expr: '"Gen3_Tension_R3_Hub"' # ./Gen3_Tension_R3_Hub.mws.yaml
+# ../.source/FearoftheUnknown_Eng_v15.cs:31776
+- type: 'link'
+  # ../en-US.restext:47 | "Click to return..."
+  label: 'restext://Click_Return'
+  target: '${nextPassage}'
+  snapshot: true

@@ -39,41 +39,24 @@ nodes:
   # ../.source/FearoftheUnknown_Eng_v15.cs:31564
   - type: 'break'
     style: 'paragraph'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:31566
-  - type: 'text'
-    # ../en-US.restext:91 | "If "
-    value: 'restext://Directive_If_Fragment'
   # ../.source/FearoftheUnknown_Eng_v15.cs:31567
   - type: 'switch'
     on: 'playerCount'
     cases:
     - match: 2
       nodes:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:31569
-      - type: 'assign'
-        var: 'wallHeight'
-        expr: 'rand_between(2, 5, "Gen3_Tension_R1_Intro_03_DonationsToStrength_WallHeightTwoPlayers")'
-      # ../.source/FearoftheUnknown_Eng_v15.cs:31570
-      - type: 'text'
-        value: '{wallHeight}'
+      - type: 'let'
+        var: 'bricksNeeded'
+        expr: 'rand_between(2, 5, "Gen3_Tension_R1_Intro_03_DonationsToStrength_BricksNeededTwoPlayers")'
     - match: 3
       nodes:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:31574
-      - type: 'assign'
-        var: 'wallHeight'
-        expr: 'rand_between(2, 6, "Gen3_Tension_R1_Intro_03_DonationsToStrength_WallHeightThreePlayers") + 2'
-      # ../.source/FearoftheUnknown_Eng_v15.cs:31575
-      - type: 'text'
-        value: '{wallHeight}'
-    - match: 4
-      nodes:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:31579
-      - type: 'assign'
-        var: 'wallHeight'
-        expr: 'rand_between(3, 6, "Gen3_Tension_R1_Intro_03_DonationsToStrength_WallHeightFourPlayers") + 3'
-      # ../.source/FearoftheUnknown_Eng_v15.cs:31580
-      - type: 'text'
-        value: '{wallHeight}'
+      - type: 'let'
+        var: 'bricksNeeded'
+        expr: 'rand_between(4, 8, "Gen3_Tension_R1_Intro_03_DonationsToStrength_BricksNeededThreePlayers")'
+    default:
+    - type: 'let'
+      var: 'bricksNeeded'
+      expr: 'rand_between(6, 9, "Gen3_Tension_R1_Intro_03_DonationsToStrength_BricksNeededFourPlayers")'
   # ../.source/FearoftheUnknown_Eng_v15.cs:31587
   - type: 'text'
     # ../en-US.restext:1953 | " or more pieces have been..."

@@ -10,14 +10,6 @@ nodes:
 - type: 'assign'
   var: 'isolationChroniclePage'
   expr: '0'
-# ../.source/FearoftheUnknown_Eng_v15.cs:12360
-- type: 'conditional'
-  if: 'playerCount >= 3'
-  then:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:12362
-  - type: 'text'
-    # ../en-US.restext:888 | "Did {collaborationTokenCo..."
-    value: 'restext://Gen3_Isolation_R2_ControlledExperiment_01_CollaborationCheck_Prompt_ThreeOrMorePlayers'
 # ../.source/FearoftheUnknown_Eng_v15.cs:12372
 - type: 'conditional'
   if: 'playerCount == 2'
@@ -26,7 +18,11 @@ nodes:
   - type: 'text'
     # ../en-US.restext:889 | "Were all the **Collaborat..."
     value: 'restext://Gen3_Isolation_R2_ControlledExperiment_01_CollaborationCheck_Prompt_TwoPlayers'
-# ../.source/FearoftheUnknown_Eng_v15.cs:12382
+  else:
+  # ../.source/FearoftheUnknown_Eng_v15.cs:12362
+  - type: 'text'
+    # ../en-US.restext:888 | "Did {collaborationTokenCo..."
+    value: 'restext://Gen3_Isolation_R2_ControlledExperiment_01_CollaborationCheck_Prompt_ThreeOrMorePlayers'
 - type: 'break'
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:12385
