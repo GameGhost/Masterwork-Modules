@@ -1,0 +1,1162 @@
+# Passage tests for outcomes kept as choices: the text each one shows, and where it leads.
+# The format is in docs/passage-tests.md in the code repo; run them with `ModulePacker test`.
+format: 'mwtest/0.1'
+tests:
+- name: "The eight hunt rewards are shared out between the directions of both hunts"
+  start: Gen3_Prosperity_R1_Intro_02_HuntSetup
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winningFaction: 'wolves'
+    joinedFaction: { A: 'wolves' }
+    wolvesJoinedCount: 1
+  draws:
+    Gen3_Prosperity_R1_Intro_02_HuntSetup_HuntRewards: ['money', 'gears', 'animals', 'chemicals', 'engineeringKnowledge', 'biologyKnowledge', 'chemistryKnowledge', 'occultKnowledge']
+  steps:
+  - expect:
+      vars:
+        firstHuntReward: { north: 'money', east: 'gears', west: 'animals', south: 'chemicals' }
+        secondHuntReward: { north: 'engineeringKnowledge', east: 'biologyKnowledge', west: 'chemistryKnowledge', south: 'occultKnowledge' }
+
+- name: "Going north on the first hunt is for occult knowledge"
+  start: Gen3_Prosperity_R1_Hunt_02_DirectionSelect
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    firstHuntPlayer1: 'A'
+    firstHuntPlayer2: 'B'
+    firstHuntReward: { north: 'occultKnowledge', east: 'chemistryKnowledge', west: 'biologyKnowledge', south: 'engineeringKnowledge' }
+  steps:
+  - expect:
+      shows:
+      - { key: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_North, with: { huntRewardText: 'restext://HuntReward_OccultKnowledge' } }
+      - { key: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_East, with: { huntRewardText: 'restext://HuntReward_ChemistryKnowledge' } }
+      - { key: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_West, with: { huntRewardText: 'restext://HuntReward_BiologyKnowledge' } }
+      - { key: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_South, with: { huntRewardText: 'restext://HuntReward_EngineeringKnowledge' } }
+  - follow: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_North
+  - expect:
+      passage: Gen3_Prosperity_R1_Hunt_03_Vote
+      vars: { huntDirection: 'north' }
+      shows: [Gen3_Prosperity_HuntDirection_North_Narrative, { key: Gen3_Prosperity_R1_Hunt_03_Vote_Directive_02, with: { huntRewardText: 'restext://HuntReward_OccultKnowledge' } }]
+      hides: [Gen3_Prosperity_HuntDirection_East_Narrative]
+
+- name: "Going east on the first hunt is for chemistry knowledge"
+  start: Gen3_Prosperity_R1_Hunt_02_DirectionSelect
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    firstHuntPlayer1: 'A'
+    firstHuntPlayer2: 'B'
+    firstHuntReward: { north: 'occultKnowledge', east: 'chemistryKnowledge', west: 'biologyKnowledge', south: 'engineeringKnowledge' }
+  steps:
+  - expect:
+      shows:
+      - { key: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_North, with: { huntRewardText: 'restext://HuntReward_OccultKnowledge' } }
+      - { key: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_East, with: { huntRewardText: 'restext://HuntReward_ChemistryKnowledge' } }
+      - { key: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_West, with: { huntRewardText: 'restext://HuntReward_BiologyKnowledge' } }
+      - { key: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_South, with: { huntRewardText: 'restext://HuntReward_EngineeringKnowledge' } }
+  - follow: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_East
+  - expect:
+      passage: Gen3_Prosperity_R1_Hunt_03_Vote
+      vars: { huntDirection: 'east' }
+      shows: [Gen3_Prosperity_HuntDirection_East_Narrative, { key: Gen3_Prosperity_R1_Hunt_03_Vote_Directive_02, with: { huntRewardText: 'restext://HuntReward_ChemistryKnowledge' } }]
+      hides: [Gen3_Prosperity_HuntDirection_West_Narrative]
+
+- name: "Going west on the first hunt is for biology knowledge"
+  start: Gen3_Prosperity_R1_Hunt_02_DirectionSelect
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    firstHuntPlayer1: 'A'
+    firstHuntPlayer2: 'B'
+    firstHuntReward: { north: 'occultKnowledge', east: 'chemistryKnowledge', west: 'biologyKnowledge', south: 'engineeringKnowledge' }
+  steps:
+  - expect:
+      shows:
+      - { key: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_North, with: { huntRewardText: 'restext://HuntReward_OccultKnowledge' } }
+      - { key: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_East, with: { huntRewardText: 'restext://HuntReward_ChemistryKnowledge' } }
+      - { key: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_West, with: { huntRewardText: 'restext://HuntReward_BiologyKnowledge' } }
+      - { key: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_South, with: { huntRewardText: 'restext://HuntReward_EngineeringKnowledge' } }
+  - follow: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_West
+  - expect:
+      passage: Gen3_Prosperity_R1_Hunt_03_Vote
+      vars: { huntDirection: 'west' }
+      shows: [Gen3_Prosperity_HuntDirection_West_Narrative, { key: Gen3_Prosperity_R1_Hunt_03_Vote_Directive_02, with: { huntRewardText: 'restext://HuntReward_BiologyKnowledge' } }]
+      hides: [Gen3_Prosperity_HuntDirection_South_Narrative]
+
+- name: "Going south on the first hunt is for engineering knowledge"
+  start: Gen3_Prosperity_R1_Hunt_02_DirectionSelect
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    firstHuntPlayer1: 'A'
+    firstHuntPlayer2: 'B'
+    firstHuntReward: { north: 'occultKnowledge', east: 'chemistryKnowledge', west: 'biologyKnowledge', south: 'engineeringKnowledge' }
+  steps:
+  - expect:
+      shows:
+      - { key: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_North, with: { huntRewardText: 'restext://HuntReward_OccultKnowledge' } }
+      - { key: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_East, with: { huntRewardText: 'restext://HuntReward_ChemistryKnowledge' } }
+      - { key: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_West, with: { huntRewardText: 'restext://HuntReward_BiologyKnowledge' } }
+      - { key: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_South, with: { huntRewardText: 'restext://HuntReward_EngineeringKnowledge' } }
+  - follow: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_South
+  - expect:
+      passage: Gen3_Prosperity_R1_Hunt_03_Vote
+      vars: { huntDirection: 'south' }
+      shows: [Gen3_Prosperity_HuntDirection_South_Narrative, { key: Gen3_Prosperity_R1_Hunt_03_Vote_Directive_02, with: { huntRewardText: 'restext://HuntReward_EngineeringKnowledge' } }]
+      hides: [Gen3_Prosperity_HuntDirection_North_Narrative]
+
+- name: "Going north on the first hunt is for chemicals"
+  start: Gen3_Prosperity_R1_Hunt_02_DirectionSelect
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    firstHuntPlayer1: 'A'
+    firstHuntPlayer2: 'B'
+    firstHuntReward: { north: 'chemicals', east: 'animals', west: 'gears', south: 'money' }
+  steps:
+  - expect:
+      shows:
+      - { key: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_North, with: { huntRewardText: 'restext://HuntReward_Chemicals' } }
+      - { key: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_East, with: { huntRewardText: 'restext://HuntReward_Animals' } }
+      - { key: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_West, with: { huntRewardText: 'restext://HuntReward_Gears' } }
+      - { key: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_South, with: { huntRewardText: 'restext://HuntReward_Money' } }
+  - follow: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_North
+  - expect:
+      passage: Gen3_Prosperity_R1_Hunt_03_Vote
+      vars: { huntDirection: 'north' }
+      shows: [Gen3_Prosperity_HuntDirection_North_Narrative, { key: Gen3_Prosperity_R1_Hunt_03_Vote_Directive_02, with: { huntRewardText: 'restext://HuntReward_Chemicals' } }]
+      hides: [Gen3_Prosperity_HuntDirection_East_Narrative]
+
+- name: "Going east on the first hunt is for animals"
+  start: Gen3_Prosperity_R1_Hunt_02_DirectionSelect
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    firstHuntPlayer1: 'A'
+    firstHuntPlayer2: 'B'
+    firstHuntReward: { north: 'chemicals', east: 'animals', west: 'gears', south: 'money' }
+  steps:
+  - expect:
+      shows:
+      - { key: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_North, with: { huntRewardText: 'restext://HuntReward_Chemicals' } }
+      - { key: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_East, with: { huntRewardText: 'restext://HuntReward_Animals' } }
+      - { key: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_West, with: { huntRewardText: 'restext://HuntReward_Gears' } }
+      - { key: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_South, with: { huntRewardText: 'restext://HuntReward_Money' } }
+  - follow: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_East
+  - expect:
+      passage: Gen3_Prosperity_R1_Hunt_03_Vote
+      vars: { huntDirection: 'east' }
+      shows: [Gen3_Prosperity_HuntDirection_East_Narrative, { key: Gen3_Prosperity_R1_Hunt_03_Vote_Directive_02, with: { huntRewardText: 'restext://HuntReward_Animals' } }]
+      hides: [Gen3_Prosperity_HuntDirection_West_Narrative]
+
+- name: "Going west on the first hunt is for gears"
+  start: Gen3_Prosperity_R1_Hunt_02_DirectionSelect
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    firstHuntPlayer1: 'A'
+    firstHuntPlayer2: 'B'
+    firstHuntReward: { north: 'chemicals', east: 'animals', west: 'gears', south: 'money' }
+  steps:
+  - expect:
+      shows:
+      - { key: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_North, with: { huntRewardText: 'restext://HuntReward_Chemicals' } }
+      - { key: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_East, with: { huntRewardText: 'restext://HuntReward_Animals' } }
+      - { key: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_West, with: { huntRewardText: 'restext://HuntReward_Gears' } }
+      - { key: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_South, with: { huntRewardText: 'restext://HuntReward_Money' } }
+  - follow: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_West
+  - expect:
+      passage: Gen3_Prosperity_R1_Hunt_03_Vote
+      vars: { huntDirection: 'west' }
+      shows: [Gen3_Prosperity_HuntDirection_West_Narrative, { key: Gen3_Prosperity_R1_Hunt_03_Vote_Directive_02, with: { huntRewardText: 'restext://HuntReward_Gears' } }]
+      hides: [Gen3_Prosperity_HuntDirection_South_Narrative]
+
+- name: "Going south on the first hunt is for money"
+  start: Gen3_Prosperity_R1_Hunt_02_DirectionSelect
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    firstHuntPlayer1: 'A'
+    firstHuntPlayer2: 'B'
+    firstHuntReward: { north: 'chemicals', east: 'animals', west: 'gears', south: 'money' }
+  steps:
+  - expect:
+      shows:
+      - { key: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_North, with: { huntRewardText: 'restext://HuntReward_Chemicals' } }
+      - { key: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_East, with: { huntRewardText: 'restext://HuntReward_Animals' } }
+      - { key: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_West, with: { huntRewardText: 'restext://HuntReward_Gears' } }
+      - { key: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_South, with: { huntRewardText: 'restext://HuntReward_Money' } }
+  - follow: Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_South
+  - expect:
+      passage: Gen3_Prosperity_R1_Hunt_03_Vote
+      vars: { huntDirection: 'south' }
+      shows: [Gen3_Prosperity_HuntDirection_South_Narrative, { key: Gen3_Prosperity_R1_Hunt_03_Vote_Directive_02, with: { huntRewardText: 'restext://HuntReward_Money' } }]
+      hides: [Gen3_Prosperity_HuntDirection_North_Narrative]
+
+- name: "Going north on the second hunt is for occult knowledge"
+  start: Gen3_Prosperity_R2_Hunt_02_DirectionSelect
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    secondHuntPlayer1: 'A'
+    secondHuntPlayer2: 'B'
+    secondHuntReward: { north: 'occultKnowledge', east: 'chemistryKnowledge', west: 'biologyKnowledge', south: 'engineeringKnowledge' }
+  steps:
+  - expect:
+      shows:
+      - { key: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_North, with: { huntRewardText: 'restext://HuntReward_OccultKnowledge' } }
+      - { key: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_East, with: { huntRewardText: 'restext://HuntReward_ChemistryKnowledge' } }
+      - { key: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_West, with: { huntRewardText: 'restext://HuntReward_BiologyKnowledge' } }
+      - { key: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_South, with: { huntRewardText: 'restext://HuntReward_EngineeringKnowledge' } }
+  - follow: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_North
+  - expect:
+      passage: Gen3_Prosperity_R2_Hunt_03_Vote
+      vars: { huntDirection: 'north' }
+      shows: [Gen3_Prosperity_HuntDirection_North_Narrative, { key: Gen3_Prosperity_R2_Hunt_03_Vote_Directive_02, with: { huntRewardText: 'restext://HuntReward_OccultKnowledge' } }]
+      hides: [Gen3_Prosperity_HuntDirection_East_Narrative]
+
+- name: "Going east on the second hunt is for chemistry knowledge"
+  start: Gen3_Prosperity_R2_Hunt_02_DirectionSelect
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    secondHuntPlayer1: 'A'
+    secondHuntPlayer2: 'B'
+    secondHuntReward: { north: 'occultKnowledge', east: 'chemistryKnowledge', west: 'biologyKnowledge', south: 'engineeringKnowledge' }
+  steps:
+  - expect:
+      shows:
+      - { key: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_North, with: { huntRewardText: 'restext://HuntReward_OccultKnowledge' } }
+      - { key: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_East, with: { huntRewardText: 'restext://HuntReward_ChemistryKnowledge' } }
+      - { key: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_West, with: { huntRewardText: 'restext://HuntReward_BiologyKnowledge' } }
+      - { key: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_South, with: { huntRewardText: 'restext://HuntReward_EngineeringKnowledge' } }
+  - follow: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_East
+  - expect:
+      passage: Gen3_Prosperity_R2_Hunt_03_Vote
+      vars: { huntDirection: 'east' }
+      shows: [Gen3_Prosperity_HuntDirection_East_Narrative, { key: Gen3_Prosperity_R2_Hunt_03_Vote_Directive_02, with: { huntRewardText: 'restext://HuntReward_ChemistryKnowledge' } }]
+      hides: [Gen3_Prosperity_HuntDirection_West_Narrative]
+
+- name: "Going west on the second hunt is for biology knowledge"
+  start: Gen3_Prosperity_R2_Hunt_02_DirectionSelect
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    secondHuntPlayer1: 'A'
+    secondHuntPlayer2: 'B'
+    secondHuntReward: { north: 'occultKnowledge', east: 'chemistryKnowledge', west: 'biologyKnowledge', south: 'engineeringKnowledge' }
+  steps:
+  - expect:
+      shows:
+      - { key: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_North, with: { huntRewardText: 'restext://HuntReward_OccultKnowledge' } }
+      - { key: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_East, with: { huntRewardText: 'restext://HuntReward_ChemistryKnowledge' } }
+      - { key: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_West, with: { huntRewardText: 'restext://HuntReward_BiologyKnowledge' } }
+      - { key: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_South, with: { huntRewardText: 'restext://HuntReward_EngineeringKnowledge' } }
+  - follow: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_West
+  - expect:
+      passage: Gen3_Prosperity_R2_Hunt_03_Vote
+      vars: { huntDirection: 'west' }
+      shows: [Gen3_Prosperity_HuntDirection_West_Narrative, { key: Gen3_Prosperity_R2_Hunt_03_Vote_Directive_02, with: { huntRewardText: 'restext://HuntReward_BiologyKnowledge' } }]
+      hides: [Gen3_Prosperity_HuntDirection_South_Narrative]
+
+- name: "Going south on the second hunt is for engineering knowledge"
+  start: Gen3_Prosperity_R2_Hunt_02_DirectionSelect
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    secondHuntPlayer1: 'A'
+    secondHuntPlayer2: 'B'
+    secondHuntReward: { north: 'occultKnowledge', east: 'chemistryKnowledge', west: 'biologyKnowledge', south: 'engineeringKnowledge' }
+  steps:
+  - expect:
+      shows:
+      - { key: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_North, with: { huntRewardText: 'restext://HuntReward_OccultKnowledge' } }
+      - { key: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_East, with: { huntRewardText: 'restext://HuntReward_ChemistryKnowledge' } }
+      - { key: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_West, with: { huntRewardText: 'restext://HuntReward_BiologyKnowledge' } }
+      - { key: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_South, with: { huntRewardText: 'restext://HuntReward_EngineeringKnowledge' } }
+  - follow: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_South
+  - expect:
+      passage: Gen3_Prosperity_R2_Hunt_03_Vote
+      vars: { huntDirection: 'south' }
+      shows: [Gen3_Prosperity_HuntDirection_South_Narrative, { key: Gen3_Prosperity_R2_Hunt_03_Vote_Directive_02, with: { huntRewardText: 'restext://HuntReward_EngineeringKnowledge' } }]
+      hides: [Gen3_Prosperity_HuntDirection_North_Narrative]
+
+- name: "Going north on the second hunt is for chemicals"
+  start: Gen3_Prosperity_R2_Hunt_02_DirectionSelect
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    secondHuntPlayer1: 'A'
+    secondHuntPlayer2: 'B'
+    secondHuntReward: { north: 'chemicals', east: 'animals', west: 'gears', south: 'money' }
+  steps:
+  - expect:
+      shows:
+      - { key: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_North, with: { huntRewardText: 'restext://HuntReward_Chemicals' } }
+      - { key: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_East, with: { huntRewardText: 'restext://HuntReward_Animals' } }
+      - { key: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_West, with: { huntRewardText: 'restext://HuntReward_Gears' } }
+      - { key: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_South, with: { huntRewardText: 'restext://HuntReward_Money' } }
+  - follow: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_North
+  - expect:
+      passage: Gen3_Prosperity_R2_Hunt_03_Vote
+      vars: { huntDirection: 'north' }
+      shows: [Gen3_Prosperity_HuntDirection_North_Narrative, { key: Gen3_Prosperity_R2_Hunt_03_Vote_Directive_02, with: { huntRewardText: 'restext://HuntReward_Chemicals' } }]
+      hides: [Gen3_Prosperity_HuntDirection_East_Narrative]
+
+- name: "Going east on the second hunt is for animals"
+  start: Gen3_Prosperity_R2_Hunt_02_DirectionSelect
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    secondHuntPlayer1: 'A'
+    secondHuntPlayer2: 'B'
+    secondHuntReward: { north: 'chemicals', east: 'animals', west: 'gears', south: 'money' }
+  steps:
+  - expect:
+      shows:
+      - { key: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_North, with: { huntRewardText: 'restext://HuntReward_Chemicals' } }
+      - { key: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_East, with: { huntRewardText: 'restext://HuntReward_Animals' } }
+      - { key: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_West, with: { huntRewardText: 'restext://HuntReward_Gears' } }
+      - { key: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_South, with: { huntRewardText: 'restext://HuntReward_Money' } }
+  - follow: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_East
+  - expect:
+      passage: Gen3_Prosperity_R2_Hunt_03_Vote
+      vars: { huntDirection: 'east' }
+      shows: [Gen3_Prosperity_HuntDirection_East_Narrative, { key: Gen3_Prosperity_R2_Hunt_03_Vote_Directive_02, with: { huntRewardText: 'restext://HuntReward_Animals' } }]
+      hides: [Gen3_Prosperity_HuntDirection_West_Narrative]
+
+- name: "Going west on the second hunt is for gears"
+  start: Gen3_Prosperity_R2_Hunt_02_DirectionSelect
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    secondHuntPlayer1: 'A'
+    secondHuntPlayer2: 'B'
+    secondHuntReward: { north: 'chemicals', east: 'animals', west: 'gears', south: 'money' }
+  steps:
+  - expect:
+      shows:
+      - { key: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_North, with: { huntRewardText: 'restext://HuntReward_Chemicals' } }
+      - { key: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_East, with: { huntRewardText: 'restext://HuntReward_Animals' } }
+      - { key: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_West, with: { huntRewardText: 'restext://HuntReward_Gears' } }
+      - { key: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_South, with: { huntRewardText: 'restext://HuntReward_Money' } }
+  - follow: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_West
+  - expect:
+      passage: Gen3_Prosperity_R2_Hunt_03_Vote
+      vars: { huntDirection: 'west' }
+      shows: [Gen3_Prosperity_HuntDirection_West_Narrative, { key: Gen3_Prosperity_R2_Hunt_03_Vote_Directive_02, with: { huntRewardText: 'restext://HuntReward_Gears' } }]
+      hides: [Gen3_Prosperity_HuntDirection_South_Narrative]
+
+- name: "Going south on the second hunt is for money"
+  start: Gen3_Prosperity_R2_Hunt_02_DirectionSelect
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    secondHuntPlayer1: 'A'
+    secondHuntPlayer2: 'B'
+    secondHuntReward: { north: 'chemicals', east: 'animals', west: 'gears', south: 'money' }
+  steps:
+  - expect:
+      shows:
+      - { key: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_North, with: { huntRewardText: 'restext://HuntReward_Chemicals' } }
+      - { key: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_East, with: { huntRewardText: 'restext://HuntReward_Animals' } }
+      - { key: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_West, with: { huntRewardText: 'restext://HuntReward_Gears' } }
+      - { key: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_South, with: { huntRewardText: 'restext://HuntReward_Money' } }
+  - follow: Gen3_Prosperity_R2_Hunt_02_DirectionSelect_Choice_South
+  - expect:
+      passage: Gen3_Prosperity_R2_Hunt_03_Vote
+      vars: { huntDirection: 'south' }
+      shows: [Gen3_Prosperity_HuntDirection_South_Narrative, { key: Gen3_Prosperity_R2_Hunt_03_Vote_Directive_02, with: { huntRewardText: 'restext://HuntReward_Money' } }]
+      hides: [Gen3_Prosperity_HuntDirection_North_Narrative]
+
+- name: "The first effect of immortality can cost a servant, and is then seen"
+  start: Gen3_Shared_ImmortalityEffect_02_Draw
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 16
+  draws:
+    Gen3_Shared_ImmortalityEffect_02_Draw_DeleteriousEffects: ['caretakerLoss', 'ingredientLoss', 'vpLoss', 'noEffect']
+  steps:
+  - expect:
+      passage: Gen3_Shared_ImmortalityEffect_03_CaretakerLoss
+  - accept: Click_ToContinue
+  - expect:
+      passage: Gen3_NoUniversity_R2_Hub
+      vars: { deleteriousEffectSeen: { caretakerLoss: true } }
+
+- name: "The first effect of immortality can cost ingredients, and is then seen"
+  start: Gen3_Shared_ImmortalityEffect_02_Draw
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 16
+  draws:
+    Gen3_Shared_ImmortalityEffect_02_Draw_DeleteriousEffects: ['ingredientLoss', 'caretakerLoss', 'vpLoss', 'noEffect']
+  steps:
+  - expect:
+      passage: Gen3_Shared_ImmortalityEffect_03_IngredientLoss
+  - accept: Click_ToContinue
+  - expect:
+      passage: Gen3_NoUniversity_R2_Hub
+      vars: { deleteriousEffectSeen: { ingredientLoss: true } }
+
+- name: "The first effect of immortality can cost points, and is then seen"
+  start: Gen3_Shared_ImmortalityEffect_02_Draw
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 16
+  draws:
+    Gen3_Shared_ImmortalityEffect_02_Draw_DeleteriousEffects: ['vpLoss', 'caretakerLoss', 'ingredientLoss', 'noEffect']
+  steps:
+  - expect:
+      passage: Gen3_Shared_ImmortalityEffect_03_VPLoss
+  - accept: Click_ToContinue
+  - expect:
+      passage: Gen3_NoUniversity_R2_Hub
+      vars: { deleteriousEffectSeen: { vpLoss: true } }
+
+- name: "The first effect of immortality can cost nothing, and is then seen"
+  start: Gen3_Shared_ImmortalityEffect_02_Draw
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 16
+  draws:
+    Gen3_Shared_ImmortalityEffect_02_Draw_DeleteriousEffects: ['noEffect', 'caretakerLoss', 'ingredientLoss', 'vpLoss']
+  steps:
+  - expect:
+      passage: Gen3_Shared_ImmortalityEffect_03_NoEffect
+  - follow: Click_ToContinue
+  - expect:
+      passage: Gen3_NoUniversity_R2_Hub
+      vars: { deleteriousEffectSeen: { noEffect: true } }
+
+- name: "Only the effects not seen yet are drawn"
+  start: Gen3_Shared_ImmortalityEffect_02_Draw
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    deleteriousEffectSeen: { caretakerLoss: true, vpLoss: true }
+  draws:
+    Gen3_Shared_ImmortalityEffect_02_Draw_DeleteriousEffects: ['noEffect', 'ingredientLoss']
+  steps:
+  - expect:
+      passage: Gen3_Shared_ImmortalityEffect_03_NoEffect
+
+- name: "When only one effect is left it is the one drawn: caretakerLoss"
+  start: Gen3_Shared_ImmortalityEffect_02_Draw
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    deleteriousEffectSeen: { ingredientLoss: true, vpLoss: true, noEffect: true }
+  steps:
+  - expect:
+      passage: Gen3_Shared_ImmortalityEffect_03_CaretakerLoss
+
+- name: "When only one effect is left it is the one drawn: ingredientLoss"
+  start: Gen3_Shared_ImmortalityEffect_02_Draw
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    deleteriousEffectSeen: { caretakerLoss: true, vpLoss: true, noEffect: true }
+  steps:
+  - expect:
+      passage: Gen3_Shared_ImmortalityEffect_03_IngredientLoss
+
+- name: "When only one effect is left it is the one drawn: vpLoss"
+  start: Gen3_Shared_ImmortalityEffect_02_Draw
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    deleteriousEffectSeen: { caretakerLoss: true, ingredientLoss: true, noEffect: true }
+  steps:
+  - expect:
+      passage: Gen3_Shared_ImmortalityEffect_03_VPLoss
+
+- name: "When only one effect is left it is the one drawn: noEffect"
+  start: Gen3_Shared_ImmortalityEffect_02_Draw
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    deleteriousEffectSeen: { caretakerLoss: true, ingredientLoss: true, vpLoss: true }
+  steps:
+  - expect:
+      passage: Gen3_Shared_ImmortalityEffect_03_NoEffect
+
+- name: "The Wire Service is always in play when the mayor is at the bank"
+  start: Gen2_Devastation_R1_ReturnToCivility
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    mayorsBuilding: 'bank'
+  draws:
+    Gen2_Devastation_R1_ReturnToCivility_BuildingTileNumbers: ['petStore', 'hardwareStore', 'warehouse', 'bookStore']
+  steps:
+  - accept: Click_ToContinue
+  - expect:
+      vars: { spotABuilding: 'petStore', spotBBuilding: 'hardwareStore', spotCBuilding: 'wireService' }
+
+- name: "The Book Store is always in play when the mayor is at the library"
+  start: Gen2_Devastation_R1_ReturnToCivility
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    mayorsBuilding: 'library'
+  draws:
+    Gen2_Devastation_R1_ReturnToCivility_BuildingTileNumbers: ['warehouse', 'wireService', 'petStore', 'hardwareStore']
+  steps:
+  - accept: Click_ToContinue
+  - expect:
+      vars: { spotABuilding: 'warehouse', spotBBuilding: 'wireService', spotCBuilding: 'bookStore' }
+
+- name: "Investigating names the building: hardwareStore"
+  start: Gen2_Devastation_Investigation_01_SignIn
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    investigatedBuilding: 'hardwareStore'
+  steps:
+  - expect:
+      shows: [{ key: Gen2_Devastation_Investigation_01_SignIn_Narrative, with: { investigatedBuildingText: 'restext://Building_HardwareStore' } }]
+
+- name: "Investigating names the building: wireService"
+  start: Gen2_Devastation_Investigation_01_SignIn
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    investigatedBuilding: 'wireService'
+  steps:
+  - expect:
+      shows: [{ key: Gen2_Devastation_Investigation_01_SignIn_Narrative, with: { investigatedBuildingText: 'restext://Building_WireService' } }]
+
+- name: "Investigating names the building: bookStore"
+  start: Gen2_Devastation_Investigation_01_SignIn
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    investigatedBuilding: 'bookStore'
+  steps:
+  - expect:
+      shows: [{ key: Gen2_Devastation_Investigation_01_SignIn_Narrative, with: { investigatedBuildingText: 'restext://Building_BookStore' } }]
+
+- name: "Investigating names the building: warehouse"
+  start: Gen2_Devastation_Investigation_01_SignIn
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    investigatedBuilding: 'warehouse'
+  steps:
+  - expect:
+      shows: [{ key: Gen2_Devastation_Investigation_01_SignIn_Narrative, with: { investigatedBuildingText: 'restext://Building_Warehouse' } }]
+
+- name: "Investigating names the building: petStore"
+  start: Gen2_Devastation_Investigation_01_SignIn
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    investigatedBuilding: 'petStore'
+  steps:
+  - expect:
+      shows: [{ key: Gen2_Devastation_Investigation_01_SignIn_Narrative, with: { investigatedBuildingText: 'restext://Building_PetStore' } }]
+
+- name: "Each result names the building at its own spot"
+  start: Gen2_Devastation_R3_GenerationEnd_01_InvestigationResults
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    spotABuilding: 'petStore'
+    spotBBuilding: 'warehouse'
+    spotCBuilding: 'wireService'
+    spotAExposureCount: 1
+    spotCExposureCount: 1
+  steps:
+  - expect:
+      shows:
+      - { key: Gen2_Devastation_R3_GenerationEnd_01_InvestigationResults_Narrative_SpotA_Thwarted, with: { spotABuildingText: 'restext://Building_PetStore' } }
+      - { key: Gen2_Devastation_R3_GenerationEnd_01_InvestigationResults_Narrative_SpotB_Successful, with: { spotBBuildingText: 'restext://Building_Warehouse' } }
+      - { key: Gen2_Devastation_R3_GenerationEnd_01_InvestigationResults_Narrative_SpotC_Thwarted, with: { spotCBuildingText: 'restext://Building_WireService' } }
+      vars: { exposedBuildingCount: 2 }
+
+- name: "Choosing biology makes it the field of the symposium"
+  start: Gen2_Hospital_R1_Intro_03_SymposiumFieldSelect
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    mostCharitablePlayer: 'A'
+  steps:
+  - follow: Focus_Biology
+  - expect:
+      vars: { symposiumField: 'biology' }
+
+- name: "The symposium in biology is announced by name"
+  start: Gen2_Hospital_R2_Symposium_02_Lectures
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    symposiumField: 'biology'
+  steps:
+  - expect:
+      shows: [{ key: Gen2_Hospital_R2_Symposium_02_Lectures_Title, with: { symposiumFieldText: 'restext://Focus_Biology' } }]
+
+- name: "Choosing chemistry makes it the field of the symposium"
+  start: Gen2_Hospital_R1_Intro_03_SymposiumFieldSelect
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    mostCharitablePlayer: 'A'
+  steps:
+  - follow: Focus_Chemistry
+  - expect:
+      vars: { symposiumField: 'chemistry' }
+
+- name: "The symposium in chemistry is announced by name"
+  start: Gen2_Hospital_R2_Symposium_02_Lectures
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    symposiumField: 'chemistry'
+  steps:
+  - expect:
+      shows: [{ key: Gen2_Hospital_R2_Symposium_02_Lectures_Title, with: { symposiumFieldText: 'restext://Focus_Chemistry' } }]
+
+- name: "Choosing engineering makes it the field of the symposium"
+  start: Gen2_Hospital_R1_Intro_03_SymposiumFieldSelect
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    mostCharitablePlayer: 'A'
+  steps:
+  - follow: Focus_Engineering
+  - expect:
+      vars: { symposiumField: 'engineering' }
+
+- name: "The symposium in engineering is announced by name"
+  start: Gen2_Hospital_R2_Symposium_02_Lectures
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    symposiumField: 'engineering'
+  steps:
+  - expect:
+      shows: [{ key: Gen2_Hospital_R2_Symposium_02_Lectures_Title, with: { symposiumFieldText: 'restext://Focus_Engineering' } }]
+
+- name: "Nasty rumors greet the player who reaches 35 points"
+  start: Gen2_Hospital_ThirtyFiveVP
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 7
+    thirtyFiveVPPenalty: 'nastyRumors'
+  steps:
+  - expect:
+      shows: [Gen2_Hospital_ThirtyFiveVP_Heading_NastyRumors, Gen2_Hospital_ThirtyFiveVP_Directive_NastyRumors]
+      hides: [Gen2_Hospital_ThirtyFiveVP_Heading_UnfortunateAccident, Gen2_Hospital_ThirtyFiveVP_Directive_UnfortunateAccident]
+
+- name: "An unfortunate accident greets the player who reaches 35 points"
+  start: Gen2_Hospital_ThirtyFiveVP
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 7
+    thirtyFiveVPPenalty: 'unfortunateAccident'
+  steps:
+  - expect:
+      shows: [Gen2_Hospital_ThirtyFiveVP_Heading_UnfortunateAccident, Gen2_Hospital_ThirtyFiveVP_Directive_UnfortunateAccident]
+      hides: [Gen2_Hospital_ThirtyFiveVP_Heading_NastyRumors, Gen2_Hospital_ThirtyFiveVP_Directive_NastyRumors]
+
+- name: "Round 1 in the hospital offers the cure until it's found"
+  start: Gen2_Hospital_R1_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    symposiumField: 'biology'
+    hospitalSetupShown: true
+  steps:
+  - expect:
+      shows: [Heading_TheCure]
+      hides: [Heading_ThePanacea]
+
+- name: "Round 1 in the hospital offers the panacea once there is a cure"
+  start: Gen2_Hospital_R1_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    symposiumField: 'biology'
+    hospitalSetupShown: true
+    cureOutcome: 'yellowFeverCure'
+  steps:
+  - expect:
+      shows: [Heading_ThePanacea]
+      hides: [Heading_TheCure]
+
+- name: "Round 1 in the hospital offers neither once there is a panacea"
+  start: Gen2_Hospital_R1_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    symposiumField: 'biology'
+    hospitalSetupShown: true
+    cureOutcome: 'panacea'
+  steps:
+  - expect:
+      hides: [Heading_TheCure, Heading_ThePanacea]
+
+- name: "Round 2 in the hospital offers the cure until it's found"
+  start: Gen2_Hospital_R2_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    symposiumField: 'biology'
+    hospitalSetupShown: true
+  steps:
+  - expect:
+      shows: [Heading_TheCure]
+      hides: [Heading_ThePanacea]
+
+- name: "Round 2 in the hospital offers the panacea once there is a cure"
+  start: Gen2_Hospital_R2_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    symposiumField: 'biology'
+    hospitalSetupShown: true
+    cureOutcome: 'yellowFeverCure'
+  steps:
+  - expect:
+      shows: [Heading_ThePanacea]
+      hides: [Heading_TheCure]
+
+- name: "Round 2 in the hospital offers neither once there is a panacea"
+  start: Gen2_Hospital_R2_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    symposiumField: 'biology'
+    hospitalSetupShown: true
+    cureOutcome: 'panacea'
+  steps:
+  - expect:
+      hides: [Heading_TheCure, Heading_ThePanacea]
+
+- name: "Round 3 in the hospital offers the cure until it's found"
+  start: Gen2_Hospital_R3_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    symposiumField: 'biology'
+    hospitalSetupShown: true
+  steps:
+  - expect:
+      shows: [Heading_TheCure]
+      hides: [Heading_ThePanacea]
+
+- name: "Round 3 in the hospital offers the panacea once there is a cure"
+  start: Gen2_Hospital_R3_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    symposiumField: 'biology'
+    hospitalSetupShown: true
+    cureOutcome: 'yellowFeverCure'
+  steps:
+  - expect:
+      shows: [Heading_ThePanacea]
+      hides: [Heading_TheCure]
+
+- name: "Round 3 in the hospital offers neither once there is a panacea"
+  start: Gen2_Hospital_R3_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    symposiumField: 'biology'
+    hospitalSetupShown: true
+    cureOutcome: 'panacea'
+  steps:
+  - expect:
+      hides: [Heading_TheCure, Heading_ThePanacea]
+
+- name: "Winning against the hunters turns the page for the last round"
+  start: Gen3_GloomyGothic_R2_GrandContest_05_Success
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winningFaction: 'hunters'
+  steps:
+  - accept: Click_ToContinue
+  - expect:
+      passage: Gen3_GloomyGothic_R3_Hub
+      vars: { hunterConfrontationWon: true }
+      shows: [Gen3_GloomyGothic_R3_Hub_Directive_TurnToPageFifteen]
+
+- name: "Losing against the hunters leaves the page as it was"
+  start: Gen3_GloomyGothic_R2_GrandContest_05_Failure
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winningFaction: 'hunters'
+  steps:
+  - accept: Click_ToContinue
+  - expect:
+      passage: Gen3_GloomyGothic_R3_Hub
+      vars: { hunterConfrontationWon: false }
+      hides: [Gen3_GloomyGothic_R3_Hub_Directive_TurnToPageFifteen]
+
+- name: "Electricity obtained: without immortality cards, the last round starts"
+  start: Gen3_NoUniversity_R2_ElectricityVote_04_Obtained
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    noImmortalityCards: true
+  steps:
+  - accept: Click_ToContinue
+  - expect:
+      passage: Gen3_NoUniversity_R3_Hub
+      vars: { electricalGridVotedDown: false }
+
+- name: "Electricity obtained: with immortality cards, their effect comes first"
+  start: Gen3_NoUniversity_R2_ElectricityVote_04_Obtained
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+  steps:
+  - accept: Click_ToContinue
+  - expect:
+      passage: Gen3_Shared_ImmortalityEffect_01_Announcement
+      vars: { electricalGridVotedDown: false }
+
+- name: "Electricity refused: without immortality cards, the last round starts"
+  start: Gen3_NoUniversity_R2_ElectricityVote_04_Refused
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    noImmortalityCards: true
+  steps:
+  - accept: Click_ToContinue
+  - expect:
+      passage: Gen3_NoUniversity_R3_Hub
+      vars: { electricalGridVotedDown: true }
+
+- name: "Electricity refused: with immortality cards, their effect comes first"
+  start: Gen3_NoUniversity_R2_ElectricityVote_04_Refused
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+  steps:
+  - accept: Click_ToContinue
+  - expect:
+      passage: Gen3_Shared_ImmortalityEffect_01_Announcement
+      vars: { electricalGridVotedDown: true }
+
+- name: "The last ending tells of the university and the electrical grid that were built"
+  start: Ending_LegacyLivesOn
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    symposiumOutcome: 'success'
+  steps:
+  - expect:
+      shows: [Ending_LegacyLivesOn_Narrative_UniversityGroundbreaking_Fragment, Ending_LegacyLivesOn_Narrative_ElectricalGridBuilt]
+      hides: [Ending_LegacyLivesOn_Narrative_ElectricalGridVotedDown]
+
+- name: "The last ending tells of the electrical grid that was voted down"
+  start: Ending_LegacyLivesOn
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    symposiumOutcome: 'failure'
+    electricalGridVotedDown: true
+  steps:
+  - expect:
+      shows: [Ending_LegacyLivesOn_Narrative_ElectricalGridVotedDown]
+      hides: [Ending_LegacyLivesOn_Narrative_UniversityGroundbreaking_Fragment, Ending_LegacyLivesOn_Narrative_ElectricalGridBuilt]
+
+- name: "The hunters win, and are evil"
+  start: Gen2_Devastation_R3_GenerationEnd_05_WinningFaction
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winningFaction: 'hunters'
+    huntersAlignment: 'evil'
+  steps:
+  - expect:
+      shows: [Gen2_Devastation_R3_GenerationEnd_05_WinningFaction_Narrative_HuntersWon_Evil]
+  - follow: Click_ToContinue
+  - expect: { passage: Gen2_Devastation_R3_GenerationEnd_06_RewardForService }
+
+- name: "The hunters win, and are good"
+  start: Gen2_Devastation_R3_GenerationEnd_05_WinningFaction
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winningFaction: 'hunters'
+    huntersAlignment: 'good'
+  steps:
+  - expect:
+      shows: [Gen2_Devastation_R3_GenerationEnd_05_WinningFaction_Narrative_HuntersWon_Good]
+  - follow: Click_ToContinue
+  - expect: { passage: Gen3_Prosperity_R1_Intro_01_Hunters }
+
+- name: "The wolves win, and are evil"
+  start: Gen2_Devastation_R3_GenerationEnd_05_WinningFaction
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winningFaction: 'wolves'
+    wolvesAlignment: 'evil'
+  steps:
+  - expect:
+      shows: [Gen2_Devastation_R3_GenerationEnd_05_WinningFaction_Narrative_WolvesWon_Evil]
+  - follow: Click_ToContinue
+  - expect: { passage: Gen2_Devastation_R3_GenerationEnd_06_RewardForService }
+
+- name: "The wolves win, and are good"
+  start: Gen2_Devastation_R3_GenerationEnd_05_WinningFaction
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winningFaction: 'wolves'
+    wolvesAlignment: 'good'
+  steps:
+  - expect:
+      shows: [Gen2_Devastation_R3_GenerationEnd_05_WinningFaction_Narrative_WolvesWon_Good]
+  - follow: Click_ToContinue
+  - expect: { passage: Gen3_Prosperity_R1_Intro_01_Wolves }
+
+- name: "The recipe for a masterwork of type creature that needs chemistry"
+  start: Gen3_NoUniversity_MasterworkRecipe_Details
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    masterworkPlayer: 'A'
+    masterwork: { A: { type: 'creature', costKnowledge: 'chemistry' }, B: { type: 'robot', costKnowledge: 'biology' } }
+  steps:
+  - expect:
+      shows: [{ key: Gen3_NoUniversity_MasterworkRecipe_Details_Directive_Cost_Creature, with: { costKnowledgeText: 'restext://Focus_Chemistry' } }]
+
+- name: "The recipe for a masterwork of type power that needs engineering"
+  start: Gen3_NoUniversity_MasterworkRecipe_Details
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    masterworkPlayer: 'A'
+    masterwork: { A: { type: 'power', costKnowledge: 'engineering' }, B: { type: 'robot', costKnowledge: 'biology' } }
+  steps:
+  - expect:
+      shows: [{ key: Gen3_NoUniversity_MasterworkRecipe_Details_Directive_Cost_Superpower, with: { costResourceText: 'restext://MasterworkCostResource_Gear', costKnowledgeText: 'restext://Focus_Engineering' } }]
+
+- name: "The recipe for a masterwork of type robot that needs biology"
+  start: Gen3_NoUniversity_MasterworkRecipe_Details
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    masterworkPlayer: 'A'
+    masterwork: { A: { type: 'robot', costKnowledge: 'biology' }, B: { type: 'robot', costKnowledge: 'biology' } }
+  steps:
+  - expect:
+      shows: [{ key: Gen3_NoUniversity_MasterworkRecipe_Details_Directive_Cost_Robot, with: { costKnowledgeText: 'restext://Focus_Biology' } }]
+
+- name: "The recipe for a masterwork of type weapon that needs chemistry"
+  start: Gen3_NoUniversity_MasterworkRecipe_Details
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    masterworkPlayer: 'A'
+    masterwork: { A: { type: 'weapon', costKnowledge: 'chemistry' }, B: { type: 'robot', costKnowledge: 'biology' } }
+  steps:
+  - expect:
+      shows: [{ key: Gen3_NoUniversity_MasterworkRecipe_Details_Directive_Cost_Weapon, with: { costResourceText: 'restext://MasterworkCostResource_Bottle', costKnowledgeText: 'restext://Focus_Chemistry' } }]
+
+- name: "The recipe for a masterwork of type medicine that needs biology"
+  start: Gen3_NoUniversity_MasterworkRecipe_Details
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    masterworkPlayer: 'A'
+    masterwork: { A: { type: 'medicine', costKnowledge: 'biology' }, B: { type: 'robot', costKnowledge: 'biology' } }
+  steps:
+  - expect:
+      shows: [{ key: Gen3_NoUniversity_MasterworkRecipe_Details_Directive_Cost_Medicine, with: { costKnowledgeText: 'restext://Focus_Biology' } }]
+
+- name: "The recipe for a masterwork of type drug that needs engineering"
+  start: Gen3_NoUniversity_MasterworkRecipe_Details
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    masterworkPlayer: 'A'
+    masterwork: { A: { type: 'drug', costKnowledge: 'engineering' }, B: { type: 'robot', costKnowledge: 'biology' } }
+  steps:
+  - expect:
+      shows: [{ key: Gen3_NoUniversity_MasterworkRecipe_Details_Directive_Cost_Drug, with: { costResourceText: 'restext://MasterworkCostResource_Gear', costKnowledgeText: 'restext://Focus_Engineering' } }]
+
+- name: "The recipe for a masterwork of type demon that needs chemistry"
+  start: Gen3_NoUniversity_MasterworkRecipe_Details
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    masterworkPlayer: 'A'
+    masterwork: { A: { type: 'demon', costKnowledge: 'chemistry' }, B: { type: 'robot', costKnowledge: 'biology' } }
+  steps:
+  - expect:
+      shows: [{ key: Gen3_NoUniversity_MasterworkRecipe_Details_Directive_Cost_DemonicCreature, with: { costKnowledgeText: 'restext://Focus_Chemistry' } }]
+
+- name: "The recipe for a masterwork of type ritual that needs biology"
+  start: Gen3_NoUniversity_MasterworkRecipe_Details
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    masterworkPlayer: 'A'
+    masterwork: { A: { type: 'ritual', costKnowledge: 'biology' }, B: { type: 'robot', costKnowledge: 'biology' } }
+  steps:
+  - expect:
+      shows: [{ key: Gen3_NoUniversity_MasterworkRecipe_Details_Directive_Cost_Ritual, with: { costResourceText: 'restext://MasterworkCostResource_Animal', costKnowledgeText: 'restext://Focus_Biology' } }]
+
+- name: "Focusing on biology offers its own two masterworks, and a cost in another field"
+  start: Gen3_NoUniversity_R1_Intro_06_MasterworkFocus
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    masterworkPlayer: 'B'
+  draws:
+    Gen3_NoUniversity_R1_Intro_07_MasterworkType_MasterworkCostKnowledgeBiologyFocus: ['chemistry', 'engineering']
+  steps:
+  - follow: Focus_Biology_Period
+  - expect:
+      passage: Gen3_NoUniversity_R1_Intro_07_MasterworkType
+      vars: { masterwork: { A: { focus: '', costKnowledge: '' }, B: { focus: 'biology', costKnowledge: 'chemistry' } } }
+      shows: [{ key: Gen3_NoUniversity_R1_Intro_07_MasterworkType_Narrative, with: { masterworkFocusText: 'restext://Focus_Biology_Lower' } }]
+      offers: [Masterwork_Type_Creature, Masterwork_Type_Superpower]
+  - follow: Masterwork_Type_Superpower
+  - expect: { vars: { masterwork: { B: { type: 'power' } } } }
+
+- name: "Focusing on engineering offers its own two masterworks, and a cost in another field"
+  start: Gen3_NoUniversity_R1_Intro_06_MasterworkFocus
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    masterworkPlayer: 'B'
+  draws:
+    Gen3_NoUniversity_R1_Intro_07_MasterworkType_MasterworkCostKnowledgeEngineeringFocus: ['chemistry', 'biology']
+  steps:
+  - follow: Focus_Engineering_Period
+  - expect:
+      passage: Gen3_NoUniversity_R1_Intro_07_MasterworkType
+      vars: { masterwork: { A: { focus: '', costKnowledge: '' }, B: { focus: 'engineering', costKnowledge: 'chemistry' } } }
+      shows: [{ key: Gen3_NoUniversity_R1_Intro_07_MasterworkType_Narrative, with: { masterworkFocusText: 'restext://Focus_Engineering_Lower' } }]
+      offers: [Masterwork_Type_Robot, Masterwork_Type_Weapon]
+  - follow: Masterwork_Type_Weapon
+  - expect: { vars: { masterwork: { B: { type: 'weapon' } } } }
+
+- name: "Focusing on chemistry offers its own two masterworks, and a cost in another field"
+  start: Gen3_NoUniversity_R1_Intro_06_MasterworkFocus
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    masterworkPlayer: 'B'
+  draws:
+    Gen3_NoUniversity_R1_Intro_07_MasterworkType_MasterworkCostKnowledgeChemistryFocus: ['biology', 'engineering']
+  steps:
+  - follow: Focus_Chemistry_Period
+  - expect:
+      passage: Gen3_NoUniversity_R1_Intro_07_MasterworkType
+      vars: { masterwork: { A: { focus: '', costKnowledge: '' }, B: { focus: 'chemistry', costKnowledge: 'biology' } } }
+      shows: [{ key: Gen3_NoUniversity_R1_Intro_07_MasterworkType_Narrative, with: { masterworkFocusText: 'restext://Focus_Chemistry_Lower' } }]
+      offers: [Masterwork_Type_Drug, Masterwork_Type_Medicine]
+  - follow: Masterwork_Type_Medicine
+  - expect: { vars: { masterwork: { B: { type: 'medicine' } } } }
+
+- name: "Focusing on occult offers its own two masterworks, and a cost in another field"
+  start: Gen3_NoUniversity_R1_Intro_06_MasterworkFocus
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    masterworkPlayer: 'B'
+  draws:
+    Gen3_NoUniversity_R1_Intro_07_MasterworkType_MasterworkCostKnowledgeOccultFocus: ['biology', 'engineering', 'chemistry']
+  steps:
+  - follow: Focus_Occult_Period
+  - expect:
+      passage: Gen3_NoUniversity_R1_Intro_07_MasterworkType
+      vars: { masterwork: { A: { focus: '', costKnowledge: '' }, B: { focus: 'occult', costKnowledge: 'biology' } } }
+      shows: [{ key: Gen3_NoUniversity_R1_Intro_07_MasterworkType_Narrative, with: { masterworkFocusText: 'restext://Focus_Occult_Lower' } }]
+      offers: [Masterwork_Type_Ritual, Masterwork_Type_DemonicCreature]
+  - follow: Masterwork_Type_DemonicCreature
+  - expect: { vars: { masterwork: { B: { type: 'demon' } } } }
+

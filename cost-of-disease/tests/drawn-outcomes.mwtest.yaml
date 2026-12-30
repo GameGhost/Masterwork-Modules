@@ -1,0 +1,535 @@
+# Passage tests for outcomes drawn at random: what each result of the draw shows, and what it doesn't.
+# The format is in docs/passage-tests.md in the code repo; run them with `ModulePacker test`.
+format: 'mwtest/0.1'
+tests:
+- name: "Refusing the gentlemen can cost the player a creepy"
+  start: Gen1_Fever_CreepyEvent_03_Refuse
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 1
+    creepyEventPlayer: 'A'
+  draws:
+    Gen1_Fever_CreepyEvent_03_Refuse_Next: 0
+  steps:
+  - expect:
+      vars: { creepyOfferResponse: 'refused', creepyEventResolved: false }
+      shows: [Gen1_Fever_CreepyEvent_03_Refuse_Directive]
+  - accept: Click_ToContinue
+  - expect: { passage: Gen1_Fever_R1_Hub, vars: { creepyEventResolved: true } }
+
+- name: "Refusing the gentlemen can cost nothing"
+  start: Gen1_Fever_CreepyEvent_03_Refuse
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 1
+    creepyEventPlayer: 'A'
+  draws:
+    Gen1_Fever_CreepyEvent_03_Refuse_Next: 1
+  steps:
+  - expect:
+      vars: { creepyOfferResponse: 'refused' }
+      hides: [Gen1_Fever_CreepyEvent_03_Refuse_Directive]
+  - follow: Click_Return
+  - expect: { passage: Gen1_Fever_R1_Hub, vars: { creepyEventResolved: true } }
+
+- name: "Refusing the vacation can give the player money and a creepy"
+  start: Gen1_Fever_SanityEvent_03_Refuse
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 2
+    sanityEventPlayer: 'A'
+  draws:
+    Gen1_Fever_SanityEvent_03_Refuse_Next: 0
+  steps:
+  - expect:
+      vars: { vacationOfferResponse: 'refused', sanityEventResolved: false }
+      shows: [Gen1_Fever_SanityEvent_03_Refuse_Directive]
+  - accept: Click_ToContinue
+  - expect: { passage: Gen1_Fever_R2_Hub, vars: { sanityEventResolved: true } }
+
+- name: "Refusing the vacation can have no effect"
+  start: Gen1_Fever_SanityEvent_03_Refuse
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 2
+    sanityEventPlayer: 'A'
+  draws:
+    Gen1_Fever_SanityEvent_03_Refuse_Next: 1
+  steps:
+  - expect:
+      vars: { vacationOfferResponse: 'refused' }
+      hides: [Gen1_Fever_SanityEvent_03_Refuse_Directive]
+  - follow: Click_Return
+  - expect: { passage: Gen1_Fever_R2_Hub, vars: { sanityEventResolved: true } }
+
+- name: "In the devastated village, the absent parent can cost a maladjustment"
+  start: Gen2_Devastation_R1_Intro_04_AbsentParent
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    letterCardsDealt: false
+    sanityEventPlayer: 'A'
+    vacationOfferResponse: 'accepted'
+  draws:
+    Gen2_Devastation_R1_Intro_04_AbsentParent_Next: 0
+  steps:
+  - expect:
+      shows: [Directive_GainMaladjustmentCard]
+      hides: [VP_LoseThree]
+
+- name: "In the devastated village, the absent parent can cost points"
+  start: Gen2_Devastation_R1_Intro_04_AbsentParent
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    letterCardsDealt: false
+    sanityEventPlayer: 'A'
+    vacationOfferResponse: 'accepted'
+  draws:
+    Gen2_Devastation_R1_Intro_04_AbsentParent_Next: 1
+  steps:
+  - expect:
+      shows: [VP_LoseThree]
+      hides: [Directive_GainMaladjustmentCard]
+
+- name: "In the devastated village, a player who refused the vacation isn't an absent parent"
+  start: Gen2_Devastation_R1_Intro_04_AbsentParent
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    letterCardsDealt: false
+    sanityEventPlayer: 'A'
+    vacationOfferResponse: 'refused'
+  steps:
+  - expect:
+      passage: Gen2_Devastation_R1_Hub
+
+- name: "In the hospital, the absent parent can cost a maladjustment"
+  start: Gen2_Hospital_R1_Intro_05_AbsentParent
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    symposiumField: 'biology'
+    sanityEventPlayer: 'A'
+    vacationOfferResponse: 'accepted'
+  draws:
+    Gen2_Hospital_R1_Intro_05_AbsentParent_Next: 0
+  steps:
+  - expect:
+      shows: [Directive_GainMaladjustmentCard]
+      hides: [VP_LoseThree]
+
+- name: "In the hospital, the absent parent can cost points"
+  start: Gen2_Hospital_R1_Intro_05_AbsentParent
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    symposiumField: 'biology'
+    sanityEventPlayer: 'A'
+    vacationOfferResponse: 'accepted'
+  draws:
+    Gen2_Hospital_R1_Intro_05_AbsentParent_Next: 1
+  steps:
+  - expect:
+      shows: [VP_LoseThree]
+      hides: [Directive_GainMaladjustmentCard]
+
+- name: "In the hospital, a player who refused the vacation isn't an absent parent"
+  start: Gen2_Hospital_R1_Intro_05_AbsentParent
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    symposiumField: 'biology'
+    sanityEventPlayer: 'A'
+    vacationOfferResponse: 'refused'
+  steps:
+  - expect:
+      passage: Gen2_Hospital_R1_Hub
+
+- name: "The first disease event can be a year of sickness"
+  start: Gen2_Devastation_R1_DiseaseEvent
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+  draws:
+    Gen2_Devastation_R1_DiseaseEvent_DiseaseEventOutcome1: 0
+  steps:
+  - expect:
+      shows: [Gen2_Devastation_R1_DiseaseEvent_Title_YearOfSickness, Gen2_Devastation_R1_DiseaseEvent_Narrative_YearOfSickness, Gen2_Devastation_R1_DiseaseEvent_Directive_YearOfSickness]
+      hides: [Gen2_Devastation_R1_DiseaseEvent_Title_RestAndTime, Gen2_Devastation_R1_DiseaseEvent_Narrative_RestAndTime, Gen2_Devastation_R1_DiseaseEvent_Directive_RestAndTime]
+
+- name: "The first disease event can be rest and time"
+  start: Gen2_Devastation_R1_DiseaseEvent
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+  draws:
+    Gen2_Devastation_R1_DiseaseEvent_DiseaseEventOutcome1: 1
+  steps:
+  - expect:
+      shows: [Gen2_Devastation_R1_DiseaseEvent_Title_RestAndTime, Gen2_Devastation_R1_DiseaseEvent_Narrative_RestAndTime, Gen2_Devastation_R1_DiseaseEvent_Directive_RestAndTime]
+      hides: [Gen2_Devastation_R1_DiseaseEvent_Title_YearOfSickness, Gen2_Devastation_R1_DiseaseEvent_Narrative_YearOfSickness, Gen2_Devastation_R1_DiseaseEvent_Directive_YearOfSickness]
+
+- name: "The second disease event can be a cleansing"
+  start: Gen2_Devastation_R2_DiseaseEvent
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+  draws:
+    Gen2_Devastation_R2_DiseaseEvent_Next: 0
+  steps:
+  - expect:
+      shows: [Gen2_Devastation_R2_DiseaseEvent_Title_Cleansing, Gen2_Devastation_R2_DiseaseEvent_Narrative_Cleansing, Gen2_Devastation_R2_DiseaseEvent_Directive_Cleansing]
+      hides: [Gen2_Devastation_R2_DiseaseEvent_Title_WastedPotential, Gen2_Devastation_R2_DiseaseEvent_Narrative_WastedPotential, Gen2_Devastation_R2_DiseaseEvent_Directive_WastedPotential]
+
+- name: "The second disease event can be wasted potential"
+  start: Gen2_Devastation_R2_DiseaseEvent
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+  draws:
+    Gen2_Devastation_R2_DiseaseEvent_Next: 1
+  steps:
+  - expect:
+      shows: [Gen2_Devastation_R2_DiseaseEvent_Title_WastedPotential, Gen2_Devastation_R2_DiseaseEvent_Narrative_WastedPotential, Gen2_Devastation_R2_DiseaseEvent_Directive_WastedPotential]
+      hides: [Gen2_Devastation_R2_DiseaseEvent_Title_Cleansing, Gen2_Devastation_R2_DiseaseEvent_Narrative_Cleansing, Gen2_Devastation_R2_DiseaseEvent_Directive_Cleansing]
+
+- name: "The disease can be inherited"
+  start: Gen2_Devastation_R3_GenerationEnd_04_InheritedDisease
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+  draws:
+    Gen2_Devastation_R3_GenerationEnd_04_InheritedDisease_InheritedDiseaseOutcome: 0
+  steps:
+  - expect:
+      shows: [Gen2_Devastation_R3_GenerationEnd_04_InheritedDisease_Title_ContinuingMalady, Gen2_Devastation_R3_GenerationEnd_04_InheritedDisease_Narrative_ContinuingMalady, Gen2_Devastation_R3_GenerationEnd_04_InheritedDisease_Directive_ContinuingMalady]
+      hides: [Gen2_Devastation_R3_GenerationEnd_04_InheritedDisease_Title_NotPassedDown, Gen2_Devastation_R3_GenerationEnd_04_InheritedDisease_Narrative_01, Gen2_Devastation_R3_GenerationEnd_04_InheritedDisease_Narrative_02, Gen2_Devastation_R3_GenerationEnd_04_InheritedDisease_Directive_NotPassedDown]
+
+- name: "The disease can end with its generation"
+  start: Gen2_Devastation_R3_GenerationEnd_04_InheritedDisease
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+  draws:
+    Gen2_Devastation_R3_GenerationEnd_04_InheritedDisease_InheritedDiseaseOutcome: 1
+  steps:
+  - expect:
+      shows: [Gen2_Devastation_R3_GenerationEnd_04_InheritedDisease_Title_NotPassedDown, Gen2_Devastation_R3_GenerationEnd_04_InheritedDisease_Narrative_01, Gen2_Devastation_R3_GenerationEnd_04_InheritedDisease_Narrative_02, Gen2_Devastation_R3_GenerationEnd_04_InheritedDisease_Directive_NotPassedDown]
+      hides: [Gen2_Devastation_R3_GenerationEnd_04_InheritedDisease_Title_ContinuingMalady, Gen2_Devastation_R3_GenerationEnd_04_InheritedDisease_Narrative_ContinuingMalady, Gen2_Devastation_R3_GenerationEnd_04_InheritedDisease_Directive_ContinuingMalady]
+
+- name: "A hospital visit can report on the operating room"
+  start: Gen2_Hospital_HospitalVisit_02_Report
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    hospitalVisitor: 'A'
+  draws:
+    Gen2_Hospital_HospitalVisit_02_Report_HospitalVisitReport: 0
+  steps:
+  - expect:
+      shows: [Gen2_Hospital_HospitalVisit_02_Report_Narrative_01, Gen2_Hospital_HospitalVisit_02_Report_Narrative_02]
+      hides: [Gen2_Hospital_HospitalVisit_02_Report_Narrative_03, Gen2_Hospital_HospitalVisit_02_Report_Narrative_04]
+
+- name: "A hospital visit can report on the wards"
+  start: Gen2_Hospital_HospitalVisit_02_Report
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    hospitalVisitor: 'A'
+  draws:
+    Gen2_Hospital_HospitalVisit_02_Report_HospitalVisitReport: 1
+  steps:
+  - expect:
+      shows: [Gen2_Hospital_HospitalVisit_02_Report_Narrative_03, Gen2_Hospital_HospitalVisit_02_Report_Narrative_04]
+      hides: [Gen2_Hospital_HospitalVisit_02_Report_Narrative_01, Gen2_Hospital_HospitalVisit_02_Report_Narrative_02]
+
+- name: "Refusing charity can cost money each round"
+  start: Gen3_GloomyGothic_R1_Intro_07_CharityPenalty
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    mostCharitablePlayer: 'A'
+  draws:
+    Gen3_GloomyGothic_R1_Intro_07_CharityPenalty_PatronageOutcome: 0
+  steps:
+  - expect:
+      shows: [Gen3_GloomyGothic_R1_Intro_07_CharityPenalty_PatronageOutcome_1]
+      hides: [Gen3_GloomyGothic_R1_Intro_07_CharityPenalty_PatronageOutcome_2]
+
+- name: "Refusing charity can bring a creepy each round"
+  start: Gen3_GloomyGothic_R1_Intro_07_CharityPenalty
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    mostCharitablePlayer: 'A'
+  draws:
+    Gen3_GloomyGothic_R1_Intro_07_CharityPenalty_PatronageOutcome: 1
+  steps:
+  - expect:
+      shows: [Gen3_GloomyGothic_R1_Intro_07_CharityPenalty_PatronageOutcome_2]
+      hides: [Gen3_GloomyGothic_R1_Intro_07_CharityPenalty_PatronageOutcome_1]
+
+- name: "The angry mob can come after a werewolf's visit"
+  start: Gen3_Prosperity_AngryMobMessage
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 13
+  draws:
+    Gen3_Prosperity_AngryMobMessage_AngryMobStory: 0
+  steps:
+  - expect:
+      shows: [Gen3_Prosperity_AngryMobMessage_Narrative_01, Gen3_Prosperity_AngryMobMessage_Narrative_04]
+      hides: [Gen3_Prosperity_AngryMobMessage_Narrative_05, Gen3_Prosperity_AngryMobMessage_Narrative_08]
+
+- name: "The angry mob can come after a woman's screams"
+  start: Gen3_Prosperity_AngryMobMessage
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 13
+  draws:
+    Gen3_Prosperity_AngryMobMessage_AngryMobStory: 1
+  steps:
+  - expect:
+      shows: [Gen3_Prosperity_AngryMobMessage_Narrative_05, Gen3_Prosperity_AngryMobMessage_Narrative_08]
+      hides: [Gen3_Prosperity_AngryMobMessage_Narrative_01, Gen3_Prosperity_AngryMobMessage_Narrative_04]
+
+- name: "The symposium can open on angst and ambition"
+  start: Gen2_Hospital_R2_Symposium_04_YellowFeverCheck
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+  draws:
+    Gen2_Hospital_R2_Symposium_04_YellowFeverCheck_Next: 0
+  steps:
+  - expect:
+      shows: [Gen2_Hospital_R2_Symposium_04_YellowFeverCheck_Narrative_02]
+      hides: [Gen2_Hospital_R2_Symposium_04_YellowFeverCheck_Narrative_03, Gen2_Hospital_R2_Symposium_04_YellowFeverCheck_Narrative_05]
+
+- name: "The symposium can open on washing hands"
+  start: Gen2_Hospital_R2_Symposium_04_YellowFeverCheck
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+  draws:
+    Gen2_Hospital_R2_Symposium_04_YellowFeverCheck_Next: 1
+  steps:
+  - expect:
+      shows: [Gen2_Hospital_R2_Symposium_04_YellowFeverCheck_Narrative_03, Gen2_Hospital_R2_Symposium_04_YellowFeverCheck_Narrative_04]
+      hides: [Gen2_Hospital_R2_Symposium_04_YellowFeverCheck_Narrative_02, Gen2_Hospital_R2_Symposium_04_YellowFeverCheck_Narrative_05]
+
+- name: "The symposium can open on a crude joke"
+  start: Gen2_Hospital_R2_Symposium_04_YellowFeverCheck
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+  draws:
+    Gen2_Hospital_R2_Symposium_04_YellowFeverCheck_Next: 2
+  steps:
+  - expect:
+      shows: [Gen2_Hospital_R2_Symposium_04_YellowFeverCheck_Narrative_05]
+      hides: [Gen2_Hospital_R2_Symposium_04_YellowFeverCheck_Narrative_02, Gen2_Hospital_R2_Symposium_04_YellowFeverCheck_Narrative_03]
+
+- name: "A tavern visit can turn up local records"
+  start: Gen3_NoUniversity_Barventure_Visit
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 16
+  draws:
+    Gen3_NoUniversity_Barventure_Visit_BarventureIntro: 0
+  steps:
+  - expect:
+      shows: [Gen3_NoUniversity_Barventure_Visit_BarventureIntro_1]
+      hides: [Gen3_NoUniversity_Barventure_Visit_BarventureIntro_2, Gen3_NoUniversity_Barventure_Visit_BarventureIntro_3]
+
+- name: "A tavern visit can turn up a legal document"
+  start: Gen3_NoUniversity_Barventure_Visit
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 16
+  draws:
+    Gen3_NoUniversity_Barventure_Visit_BarventureIntro: 1
+  steps:
+  - expect:
+      shows: [Gen3_NoUniversity_Barventure_Visit_BarventureIntro_2]
+      hides: [Gen3_NoUniversity_Barventure_Visit_BarventureIntro_1, Gen3_NoUniversity_Barventure_Visit_BarventureIntro_3]
+
+- name: "A tavern visit can turn up a legal note"
+  start: Gen3_NoUniversity_Barventure_Visit
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 16
+  draws:
+    Gen3_NoUniversity_Barventure_Visit_BarventureIntro: 2
+  steps:
+  - expect:
+      shows: [Gen3_NoUniversity_Barventure_Visit_BarventureIntro_3]
+      hides: [Gen3_NoUniversity_Barventure_Visit_BarventureIntro_1, Gen3_NoUniversity_Barventure_Visit_BarventureIntro_2]
+
+- name: "The blacksmith's case can be about a son"
+  start: Gen3_NoUniversity_Barventure_Blacksmith
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+  draws:
+    Gen3_NoUniversity_Barventure_Blacksmith_BarventureStory1: 0
+  steps:
+  - expect:
+      shows: [Gen3_NoUniversity_Barventure_Blacksmith_Narrative_01, Gen3_NoUniversity_Barventure_Blacksmith_Narrative_02]
+      hides: [Gen3_NoUniversity_Barventure_Blacksmith_Narrative_03, Gen3_NoUniversity_Barventure_Blacksmith_Narrative_04]
+
+- name: "The blacksmith's case can be about a daughter"
+  start: Gen3_NoUniversity_Barventure_Blacksmith
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+  draws:
+    Gen3_NoUniversity_Barventure_Blacksmith_BarventureStory1: 1
+  steps:
+  - expect:
+      shows: [Gen3_NoUniversity_Barventure_Blacksmith_Narrative_03, Gen3_NoUniversity_Barventure_Blacksmith_Narrative_04]
+      hides: [Gen3_NoUniversity_Barventure_Blacksmith_Narrative_01, Gen3_NoUniversity_Barventure_Blacksmith_Narrative_02]
+
+- name: "The stables' case can be about a riding saddle"
+  start: Gen3_NoUniversity_Barventure_Stables
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+  draws:
+    Gen3_NoUniversity_Barventure_Stables_BarventureStory2: 0
+  steps:
+  - expect:
+      shows: [Gen3_NoUniversity_Barventure_Stables_Narrative_01, Gen3_NoUniversity_Barventure_Stables_Narrative_03]
+      hides: [Gen3_NoUniversity_Barventure_Stables_Narrative_04, Gen3_NoUniversity_Barventure_Stables_Narrative_06]
+
+- name: "The stables' case can be about an open carriage"
+  start: Gen3_NoUniversity_Barventure_Stables
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+  draws:
+    Gen3_NoUniversity_Barventure_Stables_BarventureStory2: 1
+  steps:
+  - expect:
+      shows: [Gen3_NoUniversity_Barventure_Stables_Narrative_04, Gen3_NoUniversity_Barventure_Stables_Narrative_06]
+      hides: [Gen3_NoUniversity_Barventure_Stables_Narrative_01, Gen3_NoUniversity_Barventure_Stables_Narrative_03]
+
+- name: "The fortune teller's case can be about romantic advances"
+  start: Gen3_NoUniversity_Barventure_FortuneTeller
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+  draws:
+    Gen3_NoUniversity_Barventure_FortuneTeller_BarventureStory3: 0
+  steps:
+  - expect:
+      shows: [Gen3_NoUniversity_Barventure_FortuneTeller_Narrative_01, Gen3_NoUniversity_Barventure_FortuneTeller_Narrative_02]
+      hides: [Gen3_NoUniversity_Barventure_FortuneTeller_Narrative_03, Gen3_NoUniversity_Barventure_FortuneTeller_Narrative_04]
+
+- name: "The fortune teller's case can be about an errand for tobacco"
+  start: Gen3_NoUniversity_Barventure_FortuneTeller
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+  draws:
+    Gen3_NoUniversity_Barventure_FortuneTeller_BarventureStory3: 1
+  steps:
+  - expect:
+      shows: [Gen3_NoUniversity_Barventure_FortuneTeller_Narrative_03, Gen3_NoUniversity_Barventure_FortuneTeller_Narrative_04]
+      hides: [Gen3_NoUniversity_Barventure_FortuneTeller_Narrative_01, Gen3_NoUniversity_Barventure_FortuneTeller_Narrative_02]
+
+- name: "The celebration's case can be about a celebration"
+  start: Gen3_NoUniversity_Barventure_Celebration
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+  draws:
+    Gen3_NoUniversity_Barventure_Celebration_BarventureStory4: 0
+  steps:
+  - expect:
+      shows: [Gen3_NoUniversity_Barventure_Celebration_Narrative_01, Gen3_NoUniversity_Barventure_Celebration_Narrative_02]
+      hides: [Gen3_NoUniversity_Barventure_Celebration_Narrative_03, Gen3_NoUniversity_Barventure_Celebration_Narrative_05]
+
+- name: "The celebration's case can be about the general store"
+  start: Gen3_NoUniversity_Barventure_Celebration
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+  draws:
+    Gen3_NoUniversity_Barventure_Celebration_BarventureStory4: 1
+  steps:
+  - expect:
+      shows: [Gen3_NoUniversity_Barventure_Celebration_Narrative_03, Gen3_NoUniversity_Barventure_Celebration_Narrative_05]
+      hides: [Gen3_NoUniversity_Barventure_Celebration_Narrative_01, Gen3_NoUniversity_Barventure_Celebration_Narrative_02]
+
+- name: "The argument's case can be about a brawl"
+  start: Gen3_NoUniversity_Barventure_Argument
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+  draws:
+    Gen3_NoUniversity_Barventure_Argument_BarventureStory5: 0
+  steps:
+  - expect:
+      shows: [Gen3_NoUniversity_Barventure_Argument_Narrative_01, Gen3_NoUniversity_Barventure_Argument_Narrative_02]
+      hides: [Gen3_NoUniversity_Barventure_Argument_Narrative_03, Gen3_NoUniversity_Barventure_Argument_Narrative_04]
+
+- name: "The argument's case can be about a surgery"
+  start: Gen3_NoUniversity_Barventure_Argument
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+  draws:
+    Gen3_NoUniversity_Barventure_Argument_BarventureStory5: 1
+  steps:
+  - expect:
+      shows: [Gen3_NoUniversity_Barventure_Argument_Narrative_03, Gen3_NoUniversity_Barventure_Argument_Narrative_04]
+      hides: [Gen3_NoUniversity_Barventure_Argument_Narrative_01, Gen3_NoUniversity_Barventure_Argument_Narrative_02]
+
