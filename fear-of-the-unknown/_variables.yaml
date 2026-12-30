@@ -10,6 +10,8 @@ types:
   discipline: { values: ['biology', 'chemistry', 'engineering', 'occult'] }
   # At the crossroads: keep the Obsession, or claim a new path.
   crossroadsChoice: { values: ['kept', 'newPath'] }
+  # A player's warrior in the battle. Agility is how likely it is to dodge, Strength the damage it does, and Life what it can take.
+  warrior: { fields: { name: 'string', agility: 'int', strength: 'int', life: 'int' } }
 variables:
   _ProgressRound: 'int'
   # Whether each hub's one-time setup is done. blameForeignersStarted, creatureStarted and privatizedStarted say it for
@@ -26,14 +28,6 @@ variables:
   obsessionChosen: { type: 'map', keyType: 'player', itemType: 'bool' }
   businessmanDebt: { type: 'map', keyType: 'player', itemType: 'int' }
   attackingWarrior: 'player'
-  agilityA: 'int'
-  warriorAgility_submitted: 'bool'
-  agilityB: 'int'
-  agilityB_submitted: 'bool'
-  agilityC: 'int'
-  agilityC_submitted: 'bool'
-  agilityD: 'int'
-  agilityD_submitted: 'bool'
   asylumUpgradeCost: 'int'
   asylumDonationTotal: 'int'
   assessmentReport: { type: 'string', values: ['physicianVisits', 'electroTherapy', 'homeCare', 'nightRestraints', 'medication'] }
@@ -64,6 +58,7 @@ variables:
   witchHuntOutcome: { type: 'string', values: ['witchKilled', 'innocentKilled'] }
   isolationChroniclePage: 'int'
   demandedExperiment: { type: 'string', values: ['puppy', 'bride', 'puppyAndBride'] }
+  warriors: { type: 'map', keyType: 'player', itemType: 'warrior' }
   standingWarriors: { type: 'array', itemType: 'player' }
   Ending_Start_next: 'string'
   tensionRoundEnded: 'bool'
@@ -91,14 +86,6 @@ variables:
   generationTwoOutcome: { type: 'string', values: ['creature', 'money', 'wall', 'witch'] }
   # Where the hex goes once the apprentice is found out. The two apprentices are also Locations on the board.
   apprenticeLastHexLocation: { type: 'string', values: ['farmersApprentice', 'blacksmithsApprentice', 'laborersUnion'] }
-  lifeA: 'int'
-  warriorLife_submitted: 'bool'
-  lifeB: 'int'
-  lifeB_submitted: 'bool'
-  lifeC: 'int'
-  lifeC_submitted: 'bool'
-  lifeD: 'int'
-  lifeD_submitted: 'bool'
   identifiedPlayerCount: 'int'
   identified: { type: 'map', keyType: 'player', itemType: 'bool' }
   donationOutcome: { type: 'string', values: ['asylum', 'count'] }
@@ -138,23 +125,17 @@ variables:
   Gen3_Isolation_Smuggling_01_SignIn_next: 'string'
   Gen3_Isolation_R2_ControlledExperiment_04_BankDestroyed_next: 'string'
   Gen3_Isolation_R2_ControlledExperiment_03_ExperimentNotes_next: 'string'
-  strengthA: 'int'
-  warriorStrength_submitted: 'bool'
-  strengthB: 'int'
-  strengthB_submitted: 'bool'
-  strengthC: 'int'
-  strengthC_submitted: 'bool'
-  strengthD: 'int'
-  strengthD_submitted: 'bool'
   defendingWarrior: 'player'
-  defenderAgility: 'int'
+  # Whether the player with the device has entered each part of their warrior.
+  warriorAgility_submitted: 'bool'
+  warriorStrength_submitted: 'bool'
+  warriorLife_submitted: 'bool'
+  warriorName_submitted: 'bool'
   asylumVisitor: 'player'
   junkPalaceOffer: { type: 'string', values: ['declined', 'oneDollar', 'twoDollars', 'threeDollars'] }
-  defenderLife: 'int'
   letterWriter: 'player'
   signedInPlayer: 'player'
   familyPlotPlayer: 'player'
-  attackDamage: 'int'
   tensionConfirmed: 'bool'
   tensionBadOutcomeCount: 'int'
   tensionGoodOutcomeCount: 'int'
@@ -169,14 +150,6 @@ variables:
   wallHeight: 'int'
   wallBuilt: 'bool'
   warden: { type: 'string', values: ['butcher', 'bloodsmith'] }
-  warriorNameA: 'string'
-  warriorName_submitted: 'bool'
-  warriorNameB: 'string'
-  warriorNameB_submitted: 'bool'
-  warriorNameC: 'string'
-  warriorNameC_submitted: 'bool'
-  warriorNameD: 'string'
-  warriorNameD_submitted: 'bool'
   firstHexLocation: { type: 'map', keyType: 'player', itemType: 'earlyYearsLocation' }
   secondHexLocation: { type: 'map', keyType: 'player', itemType: 'middleYearsLocation' }
   apprenticeFirstHexLocation: 'earlyYearsLocation'

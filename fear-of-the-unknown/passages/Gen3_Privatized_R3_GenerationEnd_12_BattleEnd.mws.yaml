@@ -25,100 +25,19 @@ nodes:
     target: 'Gen3_Shared_R3_ObsessionResolution' # ./Gen3_Shared_R3_ObsessionResolution.mws.yaml
     snapshot: true
   else:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:26122
-  - type: 'conditional'
-    if: 'standingWarriors[0] == "A"'
-    then:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:26124
-    - type: 'text'
-      # ../en-US.restext:1601 | "**{playerName[\"A\"]}**"
-      value: 'restext://Gen3_Privatized_R3_GenerationEnd_12_BattleEnd_Heading_WinningPlayer_Fragment_A'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:26126
-  - type: 'conditional'
-    if: 'standingWarriors[0] == "B"'
-    then:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:26128
-    - type: 'text'
-      # ../en-US.restext:1602 | "**{playerName[\"B\"]}**"
-      value: 'restext://Gen3_Privatized_R3_GenerationEnd_12_BattleEnd_Heading_WinningPlayer_Fragment_B'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:26130
-  - type: 'conditional'
-    if: 'standingWarriors[0] == "C"'
-    then:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:26132
-    - type: 'text'
-      # ../en-US.restext:1603 | "**{playerName[\"C\"]}**"
-      value: 'restext://Gen3_Privatized_R3_GenerationEnd_12_BattleEnd_Heading_WinningPlayer_Fragment_C'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:26134
-  - type: 'conditional'
-    if: 'standingWarriors[0] == "D"'
-    then:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:26136
-    - type: 'text'
-      # ../en-US.restext:1604 | "**{playerName[\"D\"]}**"
-      value: 'restext://Gen3_Privatized_R3_GenerationEnd_12_BattleEnd_Heading_WinningPlayer_Fragment_D'
+  - type: 'let'
+    var: 'battleWinner'
+    expr: 'standingWarriors[0]'
   # ../.source/FearoftheUnknown_Eng_v15.cs:26142
   - type: 'text'
-    # ../en-US.restext:1605 | "**'s Journal -** _Februar..."
+    # ../en-US.restext:1605 | "**{playerName[battleWinne..."
     value: 'restext://Gen3_Privatized_R3_GenerationEnd_12_BattleEnd_Heading'
   # ../.source/FearoftheUnknown_Eng_v15.cs:26148
   - type: 'break'
     style: 'paragraph'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:26150
-  - type: 'conditional'
-    if: 'standingWarriors[0] == "A"'
-    then:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:26153
-    - type: 'let'
-      var: '_rpl_survivingWarriorNameA'
-      expr: 'warriorNameA.replace("_1", "")'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:26153
-    - type: 'text'
-      value: '{_rpl_survivingWarriorNameA}'
-      lets:
-      - '_rpl_survivingWarriorNameA'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:26156
-  - type: 'conditional'
-    if: 'standingWarriors[0] == "B"'
-    then:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:26159
-    - type: 'let'
-      var: '_rpl_survivingWarriorNameB'
-      expr: 'warriorNameB.replace("_2", "")'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:26159
-    - type: 'text'
-      value: '{_rpl_survivingWarriorNameB}'
-      lets:
-      - '_rpl_survivingWarriorNameB'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:26162
-  - type: 'conditional'
-    if: 'standingWarriors[0] == "C"'
-    then:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:26165
-    - type: 'let'
-      var: '_rpl_survivingWarriorNameC'
-      expr: 'warriorNameC.replace("_3", "")'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:26165
-    - type: 'text'
-      value: '{_rpl_survivingWarriorNameC}'
-      lets:
-      - '_rpl_survivingWarriorNameC'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:26168
-  - type: 'conditional'
-    if: 'standingWarriors[0] == "D"'
-    then:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:26171
-    - type: 'let'
-      var: '_rpl_survivingWarriorNameD'
-      expr: 'warriorNameD.replace("_4", "")'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:26171
-    - type: 'text'
-      value: '{_rpl_survivingWarriorNameD}'
-      lets:
-      - '_rpl_survivingWarriorNameD'
   # ../.source/FearoftheUnknown_Eng_v15.cs:26180
   - type: 'text'
-    # ../en-US.restext:1606 | " emerged from the turbid ..."
+    # ../en-US.restext:1606 | "{warriors[battleWinner].n..."
     value: 'restext://Gen3_Privatized_R3_GenerationEnd_12_BattleEnd_Narrative_CrownedChampion'
   # ../.source/FearoftheUnknown_Eng_v15.cs:26183
   - type: 'break'
@@ -145,35 +64,7 @@ nodes:
       asset: 'image://setup/ScoreTrackMarker'
       style: 'setup-image'
     content:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:26213
-    - type: 'conditional'
-      if: 'standingWarriors[0] == "A"'
-      then:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:26215
-      - type: 'text'
-        value: '{playerName["A"]}'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:26217
-    - type: 'conditional'
-      if: 'standingWarriors[0] == "B"'
-      then:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:26219
-      - type: 'text'
-        value: '{playerName["B"]}'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:26221
-    - type: 'conditional'
-      if: 'standingWarriors[0] == "C"'
-      then:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:26223
-      - type: 'text'
-        value: '{playerName["C"]}'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:26225
-    - type: 'conditional'
-      if: 'standingWarriors[0] == "D"'
-      then:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:26227
-      - type: 'text'
-        value: '{playerName["D"]}'
     # ../.source/FearoftheUnknown_Eng_v15.cs:26233
     - type: 'text'
-      # ../en-US.restext:1608 | " gains **9VP**."
+      # ../en-US.restext:1608 | "{playerName[battleWinner]..."
       value: 'restext://Gen3_Privatized_R3_GenerationEnd_12_BattleEnd_Directive_WinnerGainsVP'

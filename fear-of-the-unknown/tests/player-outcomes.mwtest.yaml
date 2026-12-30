@@ -301,9 +301,9 @@ tests:
     players: ['A', 'B', 'C']
     playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
     standingWarriors: ['C']
-    warriorNameC: 'Goliath_3'
+    warriors: { C: { name: 'Goliath_3' } }
   steps:
-  - expect: { shows: [Gen3_Privatized_R3_GenerationEnd_12_BattleEnd_Heading_WinningPlayer_Fragment_C] }
+  - expect: { shows: [Gen3_Privatized_R3_GenerationEnd_12_BattleEnd_Heading, Gen3_Privatized_R3_GenerationEnd_12_BattleEnd_Narrative_CrownedChampion] }
 
 - name: 'Ending_AngerOfTheMob names the winner'
   start: Ending_AngerOfTheMob
@@ -432,8 +432,7 @@ tests:
     players: ['A', 'B']
     playerName: { A: 'Ada', B: 'Ben' }
     winner: 'B'
-    warriorNameA: 'Titan_1'
-    warriorNameB: 'Goliath_2'
+    warriors: { A: { name: 'Titan_1' }, B: { name: 'Goliath_2' } }
   steps:
   - expect: { shows: [Ending_PeaceInDefiance_Heading, Ending_PeaceInDefiance_Narrative_FamilyCreation_Fragment], hides: [Ending_PeaceInDefiance_Heading_SharedWin] }
 
@@ -444,8 +443,7 @@ tests:
     players: ['A', 'B']
     playerName: { A: 'Ada', B: 'Ben' }
     winner: ''
-    warriorNameA: 'Titan_1'
-    warriorNameB: 'Goliath_2'
+    warriors: { A: { name: 'Titan_1' }, B: { name: 'Goliath_2' } }
   steps:
   - expect: { shows: [Ending_PeaceInDefiance_Heading_SharedWin], hides: [Ending_PeaceInDefiance_Heading, Ending_PeaceInDefiance_Narrative_FamilyCreation_Fragment] }
 
