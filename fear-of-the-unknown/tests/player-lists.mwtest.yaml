@@ -1,0 +1,353 @@
+# Passage tests for the random player draws, and for the lists of names players pick from. Reading the name of
+# a player who isn't in the game fails a test, so each list is also shown to leave them out.
+# The format is in docs/passage-tests.md in the code repo; run them with `ModulePacker test`.
+format: 'mwtest/0.1'
+tests:
+- name: 'The letter writer is one of the two players'
+  start: Gen2_Foreign_R1_Intro_02_StrengtheningTheTown
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+  draws:
+    Gen2_Foreign_R1_Intro_02_StrengtheningTheTown_FeaturedPlayer: ['B', 'A']
+  steps:
+  - expect: { vars: { featuredPlayer: 'B' } }
+
+- name: 'The letter writer is one of the three players'
+  start: Gen2_Foreign_R1_Intro_02_StrengtheningTheTown
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+  draws:
+    Gen2_Foreign_R1_Intro_02_StrengtheningTheTown_FeaturedPlayer: ['C', 'A', 'B']
+  steps:
+  - expect: { vars: { featuredPlayer: 'C' } }
+
+- name: 'The letter writer is one of the four players'
+  start: Gen2_Foreign_R1_Intro_02_StrengtheningTheTown
+  vars:
+    playerCount: 4
+    players: ['A', 'B', 'C', 'D']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
+  draws:
+    Gen2_Foreign_R1_Intro_02_StrengtheningTheTown_FeaturedPlayer: ['D', 'B', 'A', 'C']
+  steps:
+  - expect: { vars: { featuredPlayer: 'D' } }
+
+# The draw holds each player twice and the apprentice once, so the apprentice is half as likely as a player.
+- name: 'With two players, the apprentice can be the witch'
+  start: Gen2_Foreign_R1_Intro_01_HexesAndHysteria
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    killedTownsperson: 'butcher'
+  draws:
+    Gen2_Foreign_R1_Intro_01_HexesAndHysteria_Witch: ['apprentice', 'A', 'B', 'A', 'B']
+    Gen2_Foreign_R1_Intro_01_HexesAndHysteria_ApprenticeAccusedPlayer: ['B', 'A']
+  steps:
+  - expect:
+      vars: { witch: 'apprentice', apprenticeSuspect: 'restext://Townsperson_ButchersApprentice', apprenticeAccusedPlayer: 'B' }
+
+- name: 'With three players, a player can be the witch'
+  start: Gen2_Foreign_R1_Intro_01_HexesAndHysteria
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    killedTownsperson: 'blacksmith'
+  draws:
+    Gen2_Foreign_R1_Intro_01_HexesAndHysteria_Witch: ['C', 'A', 'apprentice', 'B', 'A', 'B', 'C']
+    Gen2_Foreign_R1_Intro_01_HexesAndHysteria_ApprenticeAccusedPlayer: ['C', 'A', 'B']
+  steps:
+  - expect:
+      vars: { witch: 'C', apprenticeSuspect: 'restext://Townsperson_BlacksmithsApprentice', apprenticeAccusedPlayer: 'C' }
+
+- name: 'With four players, the witch is always a player'
+  start: Gen2_Foreign_R1_Intro_01_HexesAndHysteria
+  vars:
+    playerCount: 4
+    players: ['A', 'B', 'C', 'D']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
+    killedTownsperson: 'butcher'
+  draws:
+    Gen2_Foreign_R1_Intro_01_HexesAndHysteria_Witch: ['D', 'A', 'B', 'C']
+  steps:
+  - expect: { vars: { witch: 'D', apprenticeAccusedPlayer: '' } }
+
+# Obsession numbers: 1 fame, 2 knowledge, 3 science, 4 revenge, 5 respect, 6 entertainment.
+- name: 'With two players, the one who claimed no Obsession is given one that is left'
+  start: Gen1_Mania_R3_GenerationEnd_01_ObsessionDraw
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    mobOvertookPlayer: 'yes'
+    featuredPlayer: 'A'
+    tenVPTokenClaimed: 1
+    obsessionNumber: { A: 1 }
+  draws:
+    Gen1_Mania_R3_GenerationEnd_01_ObsessionDraw_ObsessionNumber: [6, 2, 3, 4, 5]
+  steps:
+  - expect:
+      vars: { fameObsessionPlayer: 'A', entertainmentObsessionPlayer: 'B', knowledgeObsessionPlayer: '', scienceObsessionPlayer: '', revengeObsessionPlayer: '', respectObsessionPlayer: '' }
+
+- name: 'With three players, the two who claimed no Obsession are given different ones'
+  start: Gen1_Mania_R3_GenerationEnd_01_ObsessionDraw
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    mobOvertookPlayer: 'yes'
+    featuredPlayer: 'A'
+    insanityThreeTokenClaimed: 1
+    obsessionNumber: { B: 3 }
+  draws:
+    Gen1_Mania_R3_GenerationEnd_01_ObsessionDraw_ObsessionNumber: [[4, 1, 2, 5, 6], [1, 2, 5, 6]]
+  steps:
+  - expect:
+      vars: { revengeObsessionPlayer: 'A', scienceObsessionPlayer: 'B', fameObsessionPlayer: 'C', knowledgeObsessionPlayer: '', respectObsessionPlayer: '', entertainmentObsessionPlayer: '' }
+
+- name: 'With four players and no Obsession claimed, each is given one'
+  start: Gen1_Mania_R3_GenerationEnd_01_ObsessionDraw
+  vars:
+    playerCount: 4
+    players: ['A', 'B', 'C', 'D']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
+    mobOvertookPlayer: 'yes'
+    featuredPlayer: 'A'
+  draws:
+    Gen1_Mania_R3_GenerationEnd_01_ObsessionDraw_ObsessionNumber: [[2, 1, 3, 4, 5, 6], [5, 1, 3, 4, 6], [1, 3, 4, 6], [6, 3, 4]]
+  steps:
+  - expect:
+      vars: { knowledgeObsessionPlayer: 'A', respectObsessionPlayer: 'B', fameObsessionPlayer: 'C', entertainmentObsessionPlayer: 'D', scienceObsessionPlayer: '', revengeObsessionPlayer: '' }
+
+- name: 'With two players, the one who has an Obsession cannot claim fame'
+  start: Gen1_Mania_FameToken_01_SignIn
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    obsessionTokenClaimCount: 1
+    obsessionChosen: { A: true }
+  steps:
+  - expect:
+      offers:
+      - { target: Gen1_Mania_ObsessionAlreadyChosen, with: { player: 'A' } }
+      - { target: Gen1_Mania_FameToken_02_Claimed, with: { player: 'B' } }
+  - follow: { target: Gen1_Mania_FameToken_02_Claimed, with: { player: 'B' } }
+  - expect: { passage: Gen1_Mania_FameToken_02_Claimed, vars: { tenVPTokenClaimed: 1, obsessionNumber: { B: 1, A: 0 }, obsessionChosen: { B: true } } }
+
+- name: 'With two players, fame claimed after an over-achievement is an over-achievement too'
+  start: Gen1_Mania_FameToken_01_SignIn
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    obsessionTokenClaimCount: 3
+    obsessionChosen: { A: true, B: true }
+  steps:
+  - expect: { passage: Gen1_Mania_OverAchievement, vars: { tenVPTokenClaimed: 1 } }
+
+- name: 'With three players, the one who has an Obsession cannot claim knowledge'
+  start: Gen1_Mania_KnowledgeToken_01_SignIn
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    obsessionTokenClaimCount: 1
+    obsessionChosen: { B: true }
+  steps:
+  - expect:
+      offers:
+      - { target: Gen1_Mania_KnowledgeToken_02_Claimed, with: { player: 'A' } }
+      - { target: Gen1_Mania_ObsessionAlreadyChosen, with: { player: 'B' } }
+      - { target: Gen1_Mania_KnowledgeToken_02_Claimed, with: { player: 'C' } }
+  - follow: { target: Gen1_Mania_KnowledgeToken_02_Claimed, with: { player: 'C' } }
+  - expect: { passage: Gen1_Mania_KnowledgeToken_02_Claimed, vars: { researchLevelTwoTokenClaimed: 1, obsessionNumber: { C: 2, B: 0 }, obsessionChosen: { C: true } } }
+
+- name: 'With four players, the one who has an Obsession cannot claim science'
+  start: Gen1_Mania_ScienceToken_01_SignIn
+  vars:
+    playerCount: 4
+    players: ['A', 'B', 'C', 'D']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
+    obsessionTokenClaimCount: 1
+    obsessionChosen: { D: true }
+  steps:
+  - expect:
+      offers:
+      - { target: Gen1_Mania_ScienceToken_02_Claimed, with: { player: 'A' } }
+      - { target: Gen1_Mania_ScienceToken_02_Claimed, with: { player: 'B' } }
+      - { target: Gen1_Mania_ScienceToken_02_Claimed, with: { player: 'C' } }
+      - { target: Gen1_Mania_ObsessionAlreadyChosen, with: { player: 'D' } }
+  - follow: { target: Gen1_Mania_ScienceToken_02_Claimed, with: { player: 'A' } }
+  - expect: { passage: Gen1_Mania_ScienceToken_02_Claimed, vars: { insanityThreeTokenClaimed: 1, obsessionNumber: { A: 3, D: 0 }, obsessionChosen: { A: true } } }
+
+- name: 'With four players, the one who has an Obsession cannot claim revenge'
+  start: Gen1_Mania_RevengeToken_01_SignIn
+  vars:
+    playerCount: 4
+    players: ['A', 'B', 'C', 'D']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
+    obsessionTokenClaimCount: 1
+    obsessionChosen: { C: true }
+  steps:
+  - expect:
+      offers:
+      - { target: Gen1_Mania_RevengeToken_02_Claimed, with: { player: 'A' } }
+      - { target: Gen1_Mania_RevengeToken_02_Claimed, with: { player: 'B' } }
+      - { target: Gen1_Mania_ObsessionAlreadyChosen, with: { player: 'C' } }
+      - { target: Gen1_Mania_RevengeToken_02_Claimed, with: { player: 'D' } }
+  - follow: { target: Gen1_Mania_RevengeToken_02_Claimed, with: { player: 'D' } }
+  - expect: { passage: Gen1_Mania_RevengeToken_02_Claimed, vars: { creepyTokenClaimed: 1, obsessionNumber: { D: 4, C: 0 }, obsessionChosen: { D: true } } }
+
+- name: 'Two players and the apprentice can be investigated'
+  start: Gen2_Foreign_R1_RumorMill_01_SuspectSelect
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    apprenticeSuspect: 'restext://Townsperson_ButchersApprentice'
+    firstHexLocation: { A: 'restext://Location_Church', B: 'restext://Location_LaborersUnion' }
+  steps:
+  - expect: { shows: [Townsperson_ButchersApprentice] }
+  - follow: { target: Gen2_Foreign_R1_RumorMill_02_Rumor, with: { player: 'A' } }
+  - expect:
+      vars: { investigatedSuspect: 'A' }
+      shows: [{ key: Gen2_Foreign_R1_RumorMill_02_Rumor_Narrative_PlayerHexing_Fragment, with: { suspectText: 'Ada', hexLocationText: 'restext://Location_Church' } }]
+
+- name: 'Three players and the apprentice can be investigated'
+  start: Gen2_Foreign_R2_RumorMill_01_SuspectSelect
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    apprenticeSuspect: 'restext://Townsperson_ButchersApprentice'
+    apprenticeSecondHexLocation: 'restext://Location_Park'
+    secondHexLocation: { A: 'restext://Location_Park', B: 'restext://Location_Cemetery', C: 'restext://Location_BuildersOffice' }
+  steps:
+  - expect: { shows: [Townsperson_ButchersApprentice] }
+  - follow: { target: Gen2_Foreign_R2_RumorMill_02_Rumor, with: { player: 'B' } }
+  - expect:
+      vars: { investigatedSuspect: 'B' }
+      shows: [{ key: Gen2_Foreign_R2_RumorMill_02_Rumor_Narrative_PlayerHexing_Fragment, with: { suspectText: 'Ben', hexLocationText: 'restext://Location_Cemetery' } }]
+
+- name: 'Investigating the apprentice tells where the apprentice is hexing'
+  start: Gen2_Foreign_R1_RumorMill_02_Rumor
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    apprenticeSuspect: 'restext://Townsperson_ButchersApprentice'
+    apprenticeFirstHexLocation: 'restext://Location_Church'
+    investigatedSuspect: 'apprentice'
+  steps:
+  - expect:
+      shows: [Gen2_Foreign_R1_RumorMill_02_Rumor_Narrative_ApprenticeHexing_Fragment]
+
+- name: 'Four players can be investigated, and no apprentice'
+  start: Gen2_Foreign_R1_RumorMill_01_SuspectSelect
+  vars:
+    playerCount: 4
+    players: ['A', 'B', 'C', 'D']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
+    apprenticeSuspect: 'restext://Townsperson_ButchersApprentice'
+    firstHexLocation: { D: 'restext://Location_Church' }
+  steps:
+  - expect:
+      offers:
+      - { target: Gen2_Foreign_R1_RumorMill_02_Rumor, with: { player: 'A' } }
+      - { target: Gen2_Foreign_R1_RumorMill_02_Rumor, with: { player: 'B' } }
+      - { target: Gen2_Foreign_R1_RumorMill_02_Rumor, with: { player: 'C' } }
+      - { target: Gen2_Foreign_R1_RumorMill_02_Rumor, with: { player: 'D' } }
+      hides: [Townsperson_ButchersApprentice]
+  - follow: { target: Gen2_Foreign_R1_RumorMill_02_Rumor, with: { player: 'D' } }
+  - expect:
+      shows: [{ key: Gen2_Foreign_R1_RumorMill_02_Rumor_Narrative_PlayerHexing_Fragment, with: { suspectText: 'Dov', hexLocationText: 'restext://Location_Church' } }]
+
+- name: 'Either of two players can hold a funeral for a Family Plot'
+  start: Gen1_Mania_FamilyPlot_01_PlayerSelect
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+  steps:
+  - expect:
+      offers:
+      - { target: Gen1_Mania_FamilyPlot_02_Reward, with: { player: 'A' } }
+      - { target: Gen1_Mania_FamilyPlot_02_Reward, with: { player: 'B' } }
+  - follow: { target: Gen1_Mania_FamilyPlot_02_Reward, with: { player: 'B' } }
+  - expect: { passage: Gen1_Mania_FamilyPlot_02_Reward, vars: { familyPlotPlayer: 'B' } }
+
+- name: 'Any of three players can meet the count'
+  start: Gen2_Creature_CountMeeting_01_SignIn
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+  steps:
+  - expect:
+      offers:
+      - { target: Gen2_Creature_CountMeeting_02_Proposal, with: { player: 'A' } }
+      - { target: Gen2_Creature_CountMeeting_02_Proposal, with: { player: 'B' } }
+      - { target: Gen2_Creature_CountMeeting_02_Proposal, with: { player: 'C' } }
+  - follow: { target: Gen2_Creature_CountMeeting_02_Proposal, with: { player: 'C' } }
+  - expect: { passage: Gen2_Creature_CountMeeting_02_Proposal, vars: { businessmanMeetingPlayer: 'C' } }
+
+- name: 'Any of four players can be the patient'
+  start: Gen3_Liberal_AsylumVisit_01_SignIn
+  vars:
+    playerCount: 4
+    players: ['A', 'B', 'C', 'D']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
+  steps:
+  - expect:
+      offers:
+      - { target: Gen3_Liberal_AsylumVisit_02_CaseFile, with: { player: 'A' } }
+      - { target: Gen3_Liberal_AsylumVisit_02_CaseFile, with: { player: 'B' } }
+      - { target: Gen3_Liberal_AsylumVisit_02_CaseFile, with: { player: 'C' } }
+      - { target: Gen3_Liberal_AsylumVisit_02_CaseFile, with: { player: 'D' } }
+  - follow: { target: Gen3_Liberal_AsylumVisit_02_CaseFile, with: { player: 'D' } }
+  - expect: { passage: Gen3_Liberal_AsylumVisit_02_CaseFile, vars: { patient: 'D' } }
+
+- name: 'Any of three players can go to the Junk Palace'
+  start: Gen3_Privatized_JunkPalace_01_SignIn
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+  steps:
+  - expect:
+      offers:
+      - { target: Gen3_Privatized_JunkPalace_02_PlanRevealed, with: { player: 'A' } }
+      - { target: Gen3_Privatized_JunkPalace_02_PlanRevealed, with: { player: 'B' } }
+      - { target: Gen3_Privatized_JunkPalace_02_PlanRevealed, with: { player: 'C' } }
+  - follow: { target: Gen3_Privatized_JunkPalace_02_PlanRevealed, with: { player: 'B' } }
+  - expect: { passage: Gen3_Privatized_JunkPalace_02_PlanRevealed, vars: { signedInPlayer: 'B' } }
+
+# The next passage is drawn on the first visit and kept.
+- name: 'Whoever smuggles, the outcome drawn on the first visit is kept'
+  start: Gen3_Isolation_Smuggling_01_SignIn
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    Gen3_Isolation_Smuggling_01_SignIn_next: 'Gen3_Isolation_Smuggling_02_PoliticsAsUsual'
+  steps:
+  - follow: { target: '${Gen3_Isolation_Smuggling_01_SignIn_next}', with: { player: 'C' } }
+  - expect: { passage: Gen3_Isolation_Smuggling_02_PoliticsAsUsual, vars: { letterWriter: 'C' } }
+
+- name: 'The first player to smuggle draws the outcome'
+  start: Gen3_Isolation_Smuggling_01_SignIn
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+  draws:
+    Gen3_Isolation_Smuggling_01_SignIn_Next: ['Gen3_Isolation_Smuggling_02_PoliticsAsUsual', 'Gen3_Isolation_Smuggling_02_Trial', 'Gen3_Isolation_Smuggling_02_CaughtInTheAct']
+  steps:
+  - follow: { target: '${Gen3_Isolation_Smuggling_01_SignIn_next}', with: { player: 'B' } }
+  - expect: { passage: Gen3_Isolation_Smuggling_02_PoliticsAsUsual, vars: { letterWriter: 'B' } }

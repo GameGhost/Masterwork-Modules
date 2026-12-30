@@ -2,10 +2,14 @@
 ---
 format: 'mws/0.6'
 passage_id: 'Gen2_Foreign_R1_Intro_06_GameOfHexes'
-# ../en-US.restext:1074 | "A Game of Hexes"
+# ../en-US.restext:1045 | "A Game of Hexes"
 title: 'restext://Gen2_Foreign_R1_Intro_06_GameOfHexes_Title'
 layout: 'narration'
 nodes:
+# The players then choose their location one after another.
+- type: 'assign'
+  var: 'waitingPlayers'
+  expr: 'players'
 # ../.source/FearoftheUnknown_Eng_v15.cs:14649
 - type: 'conditional'
   conditions:
@@ -13,20 +17,20 @@ nodes:
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:14649
     - type: 'text'
-      # ../en-US.restext:1075 | "**One of the players may ..."
+      # ../en-US.restext:1046 | "**One of the players may ..."
       value: 'restext://Gen2_Foreign_R1_Intro_06_GameOfHexes_Narrative_TwoOrThreePlayers'
   - if: 'playerCount >= 4'
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:14649
     - type: 'text'
-      # ../en-US.restext:1076 | "**One of the players has ..."
+      # ../en-US.restext:1047 | "**One of the players has ..."
       value: 'restext://Gen2_Foreign_R1_Intro_06_GameOfHexes_Narrative_FourOrMorePlayers'
 # ../.source/FearoftheUnknown_Eng_v15.cs:14660
 - type: 'break'
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:14662
 - type: 'text'
-  # ../en-US.restext:1077 | "To test the theory and at..."
+  # ../en-US.restext:1048 | "To test the theory and at..."
   value: 'restext://Gen2_Foreign_R1_Intro_06_GameOfHexes_Narrative_HexTest'
 # ../.source/FearoftheUnknown_Eng_v15.cs:14671
 - type: 'conditional'
@@ -34,14 +38,14 @@ nodes:
   then:
   # ../.source/FearoftheUnknown_Eng_v15.cs:14673
   - type: 'text'
-    # ../en-US.restext:1078 | "or if the {apprenticeSusp..."
+    # ../en-US.restext:1049 | "or if the {apprenticeSusp..."
     value: 'restext://Gen2_Foreign_R1_Intro_06_GameOfHexes_Narrative_ApprenticeParanoia_Fragment'
 # ../.source/FearoftheUnknown_Eng_v15.cs:14679
 - type: 'break'
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:14681
 - type: 'text'
-  # ../en-US.restext:1079 | "How droll!"
+  # ../en-US.restext:1050 | "How droll!"
   value: 'restext://Gen2_Foreign_R1_Intro_06_GameOfHexes_Narrative_HowDroll'
 # ../.source/FearoftheUnknown_Eng_v15.cs:14682
 - type: 'break'
@@ -49,10 +53,10 @@ nodes:
 # ../.source/FearoftheUnknown_Eng_v15.cs:14686
 - type: 'popup'
   layout: 'setup'
-  # ../en-US.restext:29 | "Click to continue..."
+  # ../en-US.restext:28 | "Click to continue..."
   label: 'restext://Click_ToContinue'
-  target: 'Gen2_Foreign_R1_Intro_07_HexLocationSelect_A' # ./Gen2_Foreign_R1_Intro_07_HexLocationSelect_A.mws.yaml
-  # ../en-US.restext:357 | "Close"
+  target: 'Gen2_Foreign_R1_Intro_07_HexLocationSelect' # ./Gen2_Foreign_R1_Intro_07_HexLocationSelect.mws.yaml
+  # ../en-US.restext:340 | "Close"
   okay: 'restext://UIButton_Close'
   snapshot: true
   header:
@@ -67,10 +71,10 @@ nodes:
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:14705
     - type: 'text'
-      # ../en-US.restext:1081 | "Turn to page **12** of th..."
+      # ../en-US.restext:1052 | "Turn to page **12** of th..."
       value: 'restext://Gen2_Foreign_R1_Intro_06_GameOfHexes_Directive_TurnToPageTwelve'
     else:
     # ../.source/FearoftheUnknown_Eng_v15.cs:14714
     - type: 'text'
-      # ../en-US.restext:1080 | "Turn to page **13** of th..."
+      # ../en-US.restext:1051 | "Turn to page **13** of th..."
       value: 'restext://Gen2_Foreign_R1_Intro_06_GameOfHexes_Directive_TurnToPageThirteen'

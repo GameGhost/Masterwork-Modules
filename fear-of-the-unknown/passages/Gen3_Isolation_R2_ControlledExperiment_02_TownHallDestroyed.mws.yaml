@@ -2,13 +2,13 @@
 ---
 format: 'mws/0.6'
 passage_id: 'Gen3_Isolation_R2_ControlledExperiment_02_TownHallDestroyed'
-# ../en-US.restext:940 | "Town Hall Destroyed"
+# ../en-US.restext:914 | "Town Hall Destroyed"
 title: 'restext://Gen3_Isolation_R2_ControlledExperiment_02_TownHallDestroyed_Title'
 layout: 'narration'
 nodes:
 # ../.source/FearoftheUnknown_Eng_v15.cs:12426
 - type: 'text'
-  # ../en-US.restext:941 | "**Newsprint - {newspaperN..."
+  # ../en-US.restext:915 | "**Newsprint - {newspaperN..."
   value: 'restext://Gen3_Isolation_R2_ControlledExperiment_02_TownHallDestroyed_Heading'
 # ../.source/FearoftheUnknown_Eng_v15.cs:12436
 - type: 'assign'
@@ -19,7 +19,7 @@ nodes:
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:12438
 - type: 'text'
-  # ../en-US.restext:942 | "Four dead and several inj..."
+  # ../en-US.restext:916 | "Four dead and several inj..."
   value: 'restext://Gen3_Isolation_R2_ControlledExperiment_02_TownHallDestroyed_Narrative'
 # ../.source/FearoftheUnknown_Eng_v15.cs:12443
 - type: 'break'
@@ -27,10 +27,10 @@ nodes:
 # ../.source/FearoftheUnknown_Eng_v15.cs:12447
 - type: 'popup'
   layout: 'setup'
-  # ../en-US.restext:29 | "Click to continue..."
+  # ../en-US.restext:28 | "Click to continue..."
   label: 'restext://Click_ToContinue'
   target: 'Gen3_Isolation_R2_ControlledExperiment_03_ExperimentNotes' # ./Gen3_Isolation_R2_ControlledExperiment_03_ExperimentNotes.mws.yaml
-  # ../en-US.restext:357 | "Close"
+  # ../en-US.restext:340 | "Close"
   okay: 'restext://UIButton_Close'
   snapshot: true
   header:
@@ -45,7 +45,7 @@ nodes:
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:12467
     - type: 'text'
-      # ../en-US.restext:943 | "The player with the most ..."
+      # ../en-US.restext:917 | "The player with the most ..."
       value: 'restext://Gen3_Isolation_R2_ControlledExperiment_02_TownHallDestroyed_Directive_MostCollaborationTokens'
   # ../.source/FearoftheUnknown_Eng_v15.cs:12475
   - type: 'conditional'
@@ -57,49 +57,21 @@ nodes:
       expr: 'rand_between(2, 3, "Gen3_Isolation_R2_ControlledExperiment_02_TownHallDestroyed_JunkPalaceOffer")'
     # ../.source/FearoftheUnknown_Eng_v15.cs:12478
     - type: 'text'
-      # ../en-US.restext:945 | "Players that have already..."
+      # ../en-US.restext:919 | "Players that have already..."
       value: 'restext://Gen3_Isolation_R2_ControlledExperiment_02_TownHallDestroyed_Directive_TownHallVisitorsBonus'
     # ../.source/FearoftheUnknown_Eng_v15.cs:12479
     - type: 'break'
     # ../.source/FearoftheUnknown_Eng_v15.cs:12480
-    - type: 'conditional'
-      if: 'identifiedA == "yes"'
-      then:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:12482
-      - type: 'text'
-        # ../en-US.restext:944 | "{playerNameA} loses **{ju..."
-        value: 'restext://Gen3_Isolation_R2_ControlledExperiment_02_TownHallDestroyed_Directive_LoseCreepy_A'
-      # ../.source/FearoftheUnknown_Eng_v15.cs:12490
-      - type: 'break'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:12492
-    - type: 'conditional'
-      if: 'identifiedB == "yes"'
-      then:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:12494
-      - type: 'text'
-        # ../en-US.restext:946 | "{playerNameB} loses **{ju..."
-        value: 'restext://Gen3_Isolation_R2_ControlledExperiment_02_TownHallDestroyed_Directive_LoseCreepy_B'
-      # ../.source/FearoftheUnknown_Eng_v15.cs:12502
-      - type: 'break'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:12504
-    - type: 'conditional'
-      if: 'identifiedC == "yes"'
-      then:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:12506
-      - type: 'text'
-        # ../en-US.restext:947 | "{playerNameC} loses **{ju..."
-        value: 'restext://Gen3_Isolation_R2_ControlledExperiment_02_TownHallDestroyed_Directive_LoseCreepy_C'
-      # ../.source/FearoftheUnknown_Eng_v15.cs:12514
-      - type: 'break'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:12516
-    - type: 'conditional'
-      if: 'identifiedD == "yes"'
-      then:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:12518
-      - type: 'text'
-        # ../en-US.restext:948 | "{playerNameD} loses **{ju..."
-        value: 'restext://Gen3_Isolation_R2_ControlledExperiment_02_TownHallDestroyed_Directive_LoseCreepy_D'
-      # ../.source/FearoftheUnknown_Eng_v15.cs:12526
-      - type: 'break'
+    - type: 'foreach'
+      var: 'player'
+      in: 'players'
+      do:
+      - type: 'conditional'
+        if: 'identified[player]'
+        then:
+        - type: 'text'
+          # ../en-US.restext:918 | "{playerName[player]} lose..."
+          value: 'restext://Gen3_Isolation_R2_ControlledExperiment_02_TownHallDestroyed_Directive_LoseCreepy'
+        - type: 'break'
     # ../.source/FearoftheUnknown_Eng_v15.cs:12540-12558 also gave nameA the bonus when nobody had
     # visited the Town Hall. Removed: nobody gains it then.

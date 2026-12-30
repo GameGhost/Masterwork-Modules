@@ -2,10 +2,14 @@
 ---
 format: 'mws/0.6'
 passage_id: 'Gen3_Privatized_R2_CreatureIntervenes'
-# ../en-US.restext:345 | "The Creature Intervenes"
+# ../en-US.restext:328 | "The Creature Intervenes"
 title: 'restext://Title_TheCreatureIntervenes'
 layout: 'narration'
 nodes:
+# The businessman's men then visit the players one after another.
+- type: 'assign'
+  var: 'waitingPlayers'
+  expr: 'players'
 # ../.source/FearoftheUnknown_Eng_v15.cs:22848
 - type: 'conditional'
   if: 'creatureRequestOutcome == 2'
@@ -18,21 +22,21 @@ nodes:
     style: 'paragraph'
   # ../.source/FearoftheUnknown_Eng_v15.cs:22859
   - type: 'text'
-    # ../en-US.restext:1429 | "An uncanny occurrence tod..."
+    # ../en-US.restext:1394 | "An uncanny occurrence tod..."
     value: 'restext://Gen3_Privatized_R2_CreatureIntervenes_Narrative_01'
   # ../.source/FearoftheUnknown_Eng_v15.cs:22866
   - type: 'break'
     style: 'paragraph'
   # ../.source/FearoftheUnknown_Eng_v15.cs:22868
   - type: 'text'
-    # ../en-US.restext:1430 | "The letter reads: \"I wis..."
+    # ../en-US.restext:1395 | "The letter reads: \"I wis..."
     value: 'restext://Gen3_Privatized_R2_CreatureIntervenes_Narrative_02'
   # ../.source/FearoftheUnknown_Eng_v15.cs:22874
   - type: 'break'
     style: 'paragraph'
   # ../.source/FearoftheUnknown_Eng_v15.cs:22876
   - type: 'text'
-    # ../en-US.restext:1431 | "I offer you this remunera..."
+    # ../en-US.restext:1396 | "I offer you this remunera..."
     value: 'restext://Gen3_Privatized_R2_CreatureIntervenes_Narrative_03'
   # ../.source/FearoftheUnknown_Eng_v15.cs:22878
   - type: 'break'
@@ -40,10 +44,10 @@ nodes:
   # ../.source/FearoftheUnknown_Eng_v15.cs:22882
   - type: 'popup'
     layout: 'setup'
-    # ../en-US.restext:29 | "Click to continue..."
+    # ../en-US.restext:28 | "Click to continue..."
     label: 'restext://Click_ToContinue'
     target: 'Gen3_Privatized_R3_Hub' # ./Gen3_Privatized_R3_Hub.mws.yaml
-    # ../en-US.restext:357 | "Close"
+    # ../en-US.restext:340 | "Close"
     okay: 'restext://UIButton_Close'
     snapshot: true
     header:
@@ -54,9 +58,9 @@ nodes:
     content:
     # ../.source/FearoftheUnknown_Eng_v15.cs:22905
     - type: 'text'
-      # ../en-US.restext:1432 | "All players' remaining de..."
+      # ../en-US.restext:1397 | "All players' remaining de..."
       value: 'restext://Gen3_Privatized_R2_CreatureIntervenes_Directive'
   else:
   # ../.source/FearoftheUnknown_Eng_v15.cs:22886
   - type: 'goto'
-    target: 'Gen3_Shared_R2_SecondPayment_01_Demand_A' # ./Gen3_Shared_R2_SecondPayment_01_Demand_A.mws.yaml
+    target: 'Gen3_Shared_R2_SecondPayment_01_Demand' # ./Gen3_Shared_R2_SecondPayment_01_Demand.mws.yaml

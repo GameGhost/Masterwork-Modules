@@ -1,86 +1,99 @@
 ﻿# ../.source/FearoftheUnknown_Eng_v15.cs:29802
 ---
 format: 'mws/0.6'
-passage_id: 'Gen3_Shared_R2_SecondPayment_01_Demand_A'
+passage_id: 'Gen3_Shared_R2_SecondPayment_01_Demand'
 layout: 'narration'
 nodes:
+# Players who owe nothing are passed over.
+- type: 'foreach'
+  var: 'player'
+  in: 'players'
+  do:
+  - type: 'conditional'
+    if: 'businessmanDebt[player] == 0'
+    then:
+    - type: 'assign'
+      var: 'waitingPlayers'
+      expr: 'waitingPlayers.except(player)'
 # ../.source/FearoftheUnknown_Eng_v15.cs:29804
 - type: 'conditional'
-  if: 'businessmanDebtA == 0'
+  if: 'waitingPlayers.count() == 0'
   then:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:29806
   - type: 'goto'
-    target: 'Gen3_Shared_R2_SecondPayment_01_Demand_B' # ./Gen3_Shared_R2_SecondPayment_01_Demand_B.mws.yaml
+    target: 'Gen3_Shared_R2_SecondPayment_03_ReturnToHub' # ./Gen3_Shared_R2_SecondPayment_03_ReturnToHub.mws.yaml
+- type: 'assign'
+  var: 'deviceHolder'
+  expr: 'waitingPlayers[0]'
 # ../.source/FearoftheUnknown_Eng_v15.cs:29811
 - type: 'text'
-  # ../en-US.restext:296 | "**Carefully hand this Sto..."
-  value: 'restext://Storybook_HandDeviceToPlayer_A'
+  # ../en-US.restext:285 | "**Carefully hand this Sto..."
+  value: 'restext://Storybook_HandDeviceToPlayer'
 # ../.source/FearoftheUnknown_Eng_v15.cs:29816
 - type: 'break'
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:29822
 - type: 'popup'
-  # ../en-US.restext:53 | "Once you are ready, click..."
+  # ../en-US.restext:52 | "Once you are ready, click..."
   label: 'restext://Click_RevealSecretConversation'
   layout: 'reveal'
-  # ../en-US.restext:357 | "Close"
+  # ../en-US.restext:340 | "Close"
   cancel: 'restext://UIButton_Close'
   snapshot: true
   content:
   # ../.source/FearoftheUnknown_Eng_v15.cs:29836
   - type: 'text'
-    # ../en-US.restext:143 | "**A Most Unwelcome Return**"
+    # ../en-US.restext:138 | "**A Most Unwelcome Return**"
     value: 'restext://Heading_AMostUnwelcomeReturn'
   # ../.source/FearoftheUnknown_Eng_v15.cs:29838
   - type: 'break'
     style: 'paragraph'
   # ../.source/FearoftheUnknown_Eng_v15.cs:29842
   - type: 'text'
-    # ../en-US.restext:189 | "**Scribbled Note - {playe..."
-    value: 'restext://Heading_ScribbledNote_OfPlayer_A'
+    # ../en-US.restext:181 | "**Scribbled Note - {playe..."
+    value: 'restext://Heading_ScribbledNote_OfPlayer'
   # ../.source/FearoftheUnknown_Eng_v15.cs:29850
   - type: 'break'
     style: 'paragraph'
   # ../.source/FearoftheUnknown_Eng_v15.cs:29852
   - type: 'text'
-    # ../en-US.restext:261 | "I write this note by cand..."
+    # ../en-US.restext:250 | "I write this note by cand..."
     value: 'restext://Narrative_WriteByCandlelightSpandrel'
   # ../.source/FearoftheUnknown_Eng_v15.cs:29854
   - type: 'break'
     style: 'paragraph'
   # ../.source/FearoftheUnknown_Eng_v15.cs:29856
   - type: 'text'
-    # ../en-US.restext:250 | "I do not know how they go..."
+    # ../en-US.restext:239 | "I do not know how they go..."
     value: 'restext://Narrative_PaleIndividualsCoalBlackSuits'
   # ../.source/FearoftheUnknown_Eng_v15.cs:29857
   - type: 'break'
     style: 'paragraph'
   # ../.source/FearoftheUnknown_Eng_v15.cs:29859
   - type: 'text'
-    # ../en-US.restext:1904 | "They have just announced ..."
-    value: 'restext://Gen3_Shared_R2_SecondPayment_01_Demand_A_Narrative'
+    # ../en-US.restext:1870 | "They have just announced ..."
+    value: 'restext://Gen3_Shared_R2_SecondPayment_01_Demand_Narrative'
   # ../.source/FearoftheUnknown_Eng_v15.cs:29870
   - type: 'break'
     style: 'paragraph'
   # ../.source/FearoftheUnknown_Eng_v15.cs:29874
   - type: 'text'
-    # ../en-US.restext:149 | "**Choose:**"
+    # ../en-US.restext:144 | "**Choose:**"
     value: 'restext://Heading_ChooseColon'
   # ../.source/FearoftheUnknown_Eng_v15.cs:29876
   - type: 'break'
     style: 'paragraph'
   # ../.source/FearoftheUnknown_Eng_v15.cs:29879
   - type: 'link'
-    # ../en-US.restext:26 | "Yes, I will pay the entir..."
+    # ../en-US.restext:25 | "Yes, I will pay the entir..."
     label: 'restext://Choice_YesWillPayEntireAmount'
-    target: 'Gen3_Shared_R2_SecondPayment_02_Paid_A' # ./Gen3_Shared_R2_SecondPayment_02_Paid_A.mws.yaml
+    target: 'Gen3_Shared_R2_SecondPayment_02_Paid' # ./Gen3_Shared_R2_SecondPayment_02_Paid.mws.yaml
     snapshot: true
   # ../.source/FearoftheUnknown_Eng_v15.cs:29880
   - type: 'break'
     style: 'paragraph'
   # ../.source/FearoftheUnknown_Eng_v15.cs:29882
   - type: 'link'
-    # ../en-US.restext:1905 | "No, I would rather die. (..."
-    label: 'restext://Gen3_Shared_R2_SecondPayment_01_Demand_A_Choice_NoRatherDie'
-    target: 'Gen3_Shared_R2_SecondPayment_02_Refused_A' # ./Gen3_Shared_R2_SecondPayment_02_Refused_A.mws.yaml
+    # ../en-US.restext:1871 | "No, I would rather die. (..."
+    label: 'restext://Gen3_Shared_R2_SecondPayment_01_Demand_Choice_NoRatherDie'
+    target: 'Gen3_Shared_R2_SecondPayment_02_Refused' # ./Gen3_Shared_R2_SecondPayment_02_Refused.mws.yaml
     snapshot: true

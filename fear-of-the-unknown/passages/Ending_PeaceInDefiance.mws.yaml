@@ -4,102 +4,102 @@
 ---
 format: 'mws/0.6'
 passage_id: 'Ending_PeaceInDefiance'
-# ../en-US.restext:1960 | "Peace in Defiance"
+# ../en-US.restext:1926 | "Peace in Defiance"
 title: 'restext://Ending_PeaceInDefiance_Title'
 layout: 'narration'
 nodes:
 # ../.source/FearoftheUnknown_Eng_v15.cs:31018
-- type: 'text'
-  # ../en-US.restext:1961 | "**Journal Entry - {winner..."
-  value: 'restext://Ending_PeaceInDefiance_Heading'
+- type: 'conditional'
+  if: 'winner == ""'
+  then:
+  - type: 'text'
+    # ../en-US.restext:1928 | "**Journal Entry - 16 Augu..."
+    value: 'restext://Ending_PeaceInDefiance_Heading_SharedWin'
+  else:
+  - type: 'let'
+    var: 'winnerText'
+    expr: 'playerName[winner]'
+  - type: 'text'
+    # ../en-US.restext:1927 | "**Journal Entry - {winner..."
+    value: 'restext://Ending_PeaceInDefiance_Heading'
 # ../.source/FearoftheUnknown_Eng_v15.cs:31023
 - type: 'break'
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:31025
 - type: 'text'
-  # ../en-US.restext:1962 | "Sunday: I had the gloriou..."
+  # ../en-US.restext:1929 | "Sunday: I had the gloriou..."
   value: 'restext://Ending_PeaceInDefiance_Narrative_01'
 # ../.source/FearoftheUnknown_Eng_v15.cs:31028
 - type: 'break'
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:31030
-- type: 'text'
-  # ../en-US.restext:1963 | "I watch with steady eyes ..."
-  value: 'restext://Ending_PeaceInDefiance_Narrative_FamilyCreation_Fragment'
-# ../.source/FearoftheUnknown_Eng_v15.cs:31031
+# On a shared win no one warrior is the winner's, so the sentence goes on without a name.
 - type: 'conditional'
-  conditions:
-  - if: 'winnerName == playerNameA'
-    then:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:31034
+  if: 'winner == ""'
+  then:
+  - type: 'text'
+    # ../en-US.restext:1931 | "I watch with steady eyes ..."
+    value: 'restext://Ending_PeaceInDefiance_Narrative_FamilyCreation_SharedWin_Fragment'
+  else:
+  - type: 'text'
+    # ../en-US.restext:1930 | "I watch with steady eyes ..."
+    value: 'restext://Ending_PeaceInDefiance_Narrative_FamilyCreation_Fragment'
+- type: 'switch'
+  on: 'winner'
+  cases:
+  - match: 'A'
+    nodes:
     - type: 'let'
       var: '_rpl_endingWarriorNameA'
       expr: 'warriorNameA.replace("_1", "")'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:31034
     - type: 'text'
       value: '{_rpl_endingWarriorNameA}'
       lets:
       - '_rpl_endingWarriorNameA'
-  - if: 'winnerName == playerNameB'
-    then:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:31040
+  - match: 'B'
+    nodes:
     - type: 'let'
       var: '_rpl_endingWarriorNameB'
       expr: 'warriorNameB.replace("_2", "")'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:31040
     - type: 'text'
       value: '{_rpl_endingWarriorNameB}'
       lets:
       - '_rpl_endingWarriorNameB'
-  - if: 'winnerName == playerNameC'
-    then:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:31046
+  - match: 'C'
+    nodes:
     - type: 'let'
       var: '_rpl_endingWarriorNameC'
       expr: 'warriorNameC.replace("_3", "")'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:31046
     - type: 'text'
       value: '{_rpl_endingWarriorNameC}'
       lets:
       - '_rpl_endingWarriorNameC'
-  - if: 'winnerName == playerNameD'
-    then:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:31052
+  - match: 'D'
+    nodes:
     - type: 'let'
       var: '_rpl_endingWarriorNameD'
       expr: 'warriorNameD.replace("_4", "")'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:31052
     - type: 'text'
       value: '{_rpl_endingWarriorNameD}'
       lets:
       - '_rpl_endingWarriorNameD'
-  else:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:31064
-  - type: 'let'
-    var: '_rpl_endingWarriorNameFallback'
-    expr: 'warriorNameA.replace("_1", "")'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:31064
-  - type: 'text'
-    value: '{_rpl_endingWarriorNameFallback}'
-    lets:
-    - '_rpl_endingWarriorNameFallback'
 # ../.source/FearoftheUnknown_Eng_v15.cs:31067
 - type: 'text'
-  # ../en-US.restext:1964 | ", with cathartic ambivale..."
+  # ../en-US.restext:1932 | ", with cathartic ambivale..."
   value: 'restext://Ending_PeaceInDefiance_Narrative_LiftsSeveredHead_Fragment'
 # ../.source/FearoftheUnknown_Eng_v15.cs:31071
 - type: 'break'
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:31073
 - type: 'text'
-  # ../en-US.restext:1965 | "These images appear in my..."
+  # ../en-US.restext:1933 | "These images appear in my..."
   value: 'restext://Ending_PeaceInDefiance_Narrative_02'
 # ../.source/FearoftheUnknown_Eng_v15.cs:31074
 - type: 'break'
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:31076
 - type: 'text'
-  # ../en-US.restext:1966 | "The inmates have moved on..."
+  # ../en-US.restext:1934 | "The inmates have moved on..."
   value: 'restext://Ending_PeaceInDefiance_Narrative_03'
 # ../.source/FearoftheUnknown_Eng_v15.cs:31079
 - type: 'conditional'
@@ -107,21 +107,21 @@ nodes:
   then:
   # ../.source/FearoftheUnknown_Eng_v15.cs:31081
   - type: 'text'
-    # ../en-US.restext:1967 | "An old man visits now and..."
+    # ../en-US.restext:1935 | "An old man visits now and..."
     value: 'restext://Ending_PeaceInDefiance_Narrative_04'
 # ../.source/FearoftheUnknown_Eng_v15.cs:31084
 - type: 'break'
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:31086
 - type: 'text'
-  # ../en-US.restext:1968 | "What a waste contentment ..."
+  # ../en-US.restext:1936 | "What a waste contentment ..."
   value: 'restext://Ending_PeaceInDefiance_Narrative_05'
 # ../.source/FearoftheUnknown_Eng_v15.cs:31088
 - type: 'break'
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:31091
 - type: 'text'
-  # ../en-US.restext:217 | "THE END?"
+  # ../en-US.restext:206 | "THE END?"
   value: 'restext://Heading_TheEndQuestion'
 # - type: 'record'
 #   id: 'ending_fotu_end5'
@@ -129,7 +129,7 @@ nodes:
 #   id: 'endings_discovered'
 - type: 'popup'
   layout: 'game_complete'
-  # ../en-US.restext:2490 | "The End"
+  # ../en-US.restext:2441 | "The End"
   label: 'restext://Common_TheEnd'
   style: 'btn-forward'
   header:
@@ -138,14 +138,14 @@ nodes:
   content:
   - type: 'let'
     var: 'endingTitle'
-    # ../en-US.restext:1960 | "Peace in Defiance"
+    # ../en-US.restext:1926 | "Peace in Defiance"
     expr: '"restext://Ending_PeaceInDefiance_Title"'
   - type: 'text'
-    # ../en-US.restext:2493 | "You have unlocked **{endi..."
+    # ../en-US.restext:2444 | "You have unlocked **{endi..."
     value: 'restext://Common_YouHaveUnlockedEnding'
     style: 'popup-title'
     lets:
     - 'endingTitle'
-  # ../en-US.restext:2488 | "Close"
+  # ../en-US.restext:2439 | "Close"
   okay: 'restext://Common_Close'
   target: 'app::gameover'

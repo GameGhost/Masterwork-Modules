@@ -1,33 +1,65 @@
 # After the last player answers the second payment demand, play goes on to its outcome. It never asks
-# for a player who isn't in the game.
+# for a player who isn't in the game, or for one who owes nothing.
 format: 'mwtest/0.1'
 tests:
 - name: 'Two players: B pays, and nobody else is asked'
-  start: Gen3_Shared_R2_SecondPayment_01_Demand_B
-  vars: { playerCount: 2, playerNameA: 'Ada', playerNameB: 'Ben', businessmanDebtB: 1 }
+  start: Gen3_Shared_R2_SecondPayment_01_Demand
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    waitingPlayers: ['A', 'B']
+    businessmanDebt: { A: 0, B: 1 }
   steps:
+  - expect:
+      vars: { deviceHolder: 'B' }
+      shows: [Storybook_HandDeviceToPlayer]
   - follow: Choice_YesWillPayEntireAmount
   - accept: Click_ToContinue
   - expect: { passage: Gen3_Liberal_R3_Hub }
 
 - name: 'Three players: C pays, and nobody else is asked'
-  start: Gen3_Shared_R2_SecondPayment_01_Demand_C
-  vars: { playerCount: 3, playerNameA: 'Ada', playerNameB: 'Ben', playerNameC: 'Cora', businessmanDebtC: 1 }
+  start: Gen3_Shared_R2_SecondPayment_01_Demand
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    waitingPlayers: ['A', 'B', 'C']
+    businessmanDebt: { A: 0, B: 0, C: 1 }
   steps:
+  - expect: { vars: { deviceHolder: 'C' } }
   - follow: Choice_YesWillPayEntireAmount
   - accept: Click_ToContinue
   - expect: { passage: Gen3_Liberal_R3_Hub }
 
-- name: 'Four players: B, C and D are each asked, then the outcome'
-  start: Gen3_Shared_R2_SecondPayment_01_Demand_B
-  vars: { playerCount: 4, playerNameA: 'Ada', playerNameB: 'Ben', playerNameC: 'Cora', playerNameD: 'Dov', businessmanDebtB: 1, businessmanDebtC: 1, businessmanDebtD: 1 }
+- name: 'Four players: B, C and D are each asked, whether they pay or not, then the outcome'
+  start: Gen3_Shared_R2_SecondPayment_01_Demand
+  vars:
+    playerCount: 4
+    players: ['A', 'B', 'C', 'D']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
+    waitingPlayers: ['A', 'B', 'C', 'D']
+    businessmanDebt: { A: 0, B: 1, C: 2, D: 3 }
   steps:
+  - expect: { vars: { deviceHolder: 'B' } }
   - follow: Choice_YesWillPayEntireAmount
   - accept: Click_ToContinue
-  - expect: { passage: Gen3_Shared_R2_SecondPayment_01_Demand_C }
+  - expect: { passage: Gen3_Shared_R2_SecondPayment_01_Demand, vars: { deviceHolder: 'C' } }
+  - follow: Gen3_Shared_R2_SecondPayment_01_Demand_Choice_NoRatherDie
+  - expect: { passage: Gen3_Shared_R2_SecondPayment_02_Refused }
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Shared_R2_SecondPayment_01_Demand, vars: { deviceHolder: 'D' } }
   - follow: Choice_YesWillPayEntireAmount
   - accept: Click_ToContinue
-  - expect: { passage: Gen3_Shared_R2_SecondPayment_01_Demand_D }
-  - follow: Choice_YesWillPayEntireAmount
-  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Liberal_R3_Hub }
+
+- name: 'When nobody owes anything, nobody is asked'
+  start: Gen3_Shared_R2_SecondPayment_01_Demand
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    waitingPlayers: ['A', 'B']
+    businessmanDebt: { A: 0, B: 0 }
+  steps:
   - expect: { passage: Gen3_Liberal_R3_Hub }

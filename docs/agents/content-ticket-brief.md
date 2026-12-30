@@ -42,6 +42,7 @@ Authors have little code experience, and a visual editor may show this logic lat
 - "The player(s) with the most … gain", with "gain".
 - "Bid" only when players bid coins or resources. For a vote or a choice, say so.
 - A printed name on the board or a component wins over the app's.
+- A Location can be named after a person: "Farmer's Apprentice" and "Blacksmith's Apprentice" are printed on the Village Chronicle.
 - A picture for flipping a Flag token shows the side that should be face up.
 - A warning about a penalty shows on every card the penalty applies to.
 - After a shared win, an ending names nobody.

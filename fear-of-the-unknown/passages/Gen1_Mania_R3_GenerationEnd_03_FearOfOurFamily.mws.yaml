@@ -2,20 +2,20 @@
 ---
 format: 'mws/0.6'
 passage_id: 'Gen1_Mania_R3_GenerationEnd_03_FearOfOurFamily'
-# ../en-US.restext:838 | "Fear of Our Family"
+# ../en-US.restext:815 | "Fear of Our Family"
 title: 'restext://Gen1_Mania_R3_GenerationEnd_03_FearOfOurFamily_Title'
 layout: 'narration'
 nodes:
 # ../.source/FearoftheUnknown_Eng_v15.cs:11097
 - type: 'text'
-  # ../en-US.restext:839 | "**{featuredPlayerName}'s ..."
+  # ../en-US.restext:816 | "**{playerName[featuredPla..."
   value: 'restext://Gen1_Mania_R3_GenerationEnd_03_FearOfOurFamily_Heading'
 # ../.source/FearoftheUnknown_Eng_v15.cs:11104
 - type: 'break'
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:11106
 - type: 'text'
-  # ../en-US.restext:840 | "The deep-rooted effects o..."
+  # ../en-US.restext:817 | "The deep-rooted effects o..."
   value: 'restext://Gen1_Mania_R3_GenerationEnd_03_FearOfOurFamily_Narrative'
 # ../.source/FearoftheUnknown_Eng_v15.cs:11107
 - type: 'break'
@@ -23,10 +23,10 @@ nodes:
 # ../.source/FearoftheUnknown_Eng_v15.cs:11111
 - type: 'popup'
   layout: 'setup'
-  # ../en-US.restext:841 | "Click here to determine t..."
+  # ../en-US.restext:818 | "Click here to determine t..."
   label: 'restext://Gen1_Mania_R3_GenerationEnd_03_FearOfOurFamily_Button'
   target: '${Gen1_Mania_R3_GenerationEnd_03_FearOfOurFamily_next}'
-  # ../en-US.restext:357 | "Close"
+  # ../en-US.restext:340 | "Close"
   okay: 'restext://UIButton_Close'
   snapshot: true
   header:
@@ -47,42 +47,14 @@ nodes:
   - type: 'break'
     style: 'paragraph'
   # ../.source/FearoftheUnknown_Eng_v15.cs:11143
-  - type: 'conditional'
-    if: 'familyPlotGainedA == "yes"'
-    then:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:11145
-    - type: 'text'
-      # ../en-US.restext:842 | "{playerNameA} gains a **F..."
-      value: 'restext://Gen1_Mania_R3_GenerationEnd_03_FearOfOurFamily_Directive_GainFamilyPlot_A'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:11152
-    - type: 'break'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:11154
-  - type: 'conditional'
-    if: 'familyPlotGainedB == "yes"'
-    then:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:11156
-    - type: 'text'
-      # ../en-US.restext:843 | "{playerNameB} gains a **F..."
-      value: 'restext://Gen1_Mania_R3_GenerationEnd_03_FearOfOurFamily_Directive_GainFamilyPlot_B'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:11163
-    - type: 'break'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:11165
-  - type: 'conditional'
-    if: 'familyPlotGainedC == "yes"'
-    then:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:11167
-    - type: 'text'
-      # ../en-US.restext:844 | "{playerNameC} gains a **F..."
-      value: 'restext://Gen1_Mania_R3_GenerationEnd_03_FearOfOurFamily_Directive_GainFamilyPlot_C'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:11174
-    - type: 'break'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:11176
-  - type: 'conditional'
-    if: 'familyPlotGainedD == "yes"'
-    then:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:11178
-    - type: 'text'
-      # ../en-US.restext:845 | "{playerNameD} gains a **F..."
-      value: 'restext://Gen1_Mania_R3_GenerationEnd_03_FearOfOurFamily_Directive_GainFamilyPlot_D'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:11185
-    - type: 'break'
+  - type: 'foreach'
+    var: 'player'
+    in: 'players'
+    do:
+    - type: 'conditional'
+      if: 'familyPlotGained[player]'
+      then:
+      - type: 'text'
+        # ../en-US.restext:819 | "{playerName[player]} gain..."
+        value: 'restext://Gen1_Mania_R3_GenerationEnd_03_FearOfOurFamily_Directive_GainFamilyPlot'
+      - type: 'break'

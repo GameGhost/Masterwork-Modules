@@ -2,46 +2,24 @@
 ---
 format: 'mws/0.6'
 passage_id: 'Gen2_Foreign_R1_Intro_05_WitchingGame'
-# ../en-US.restext:831 | "The Deadly Witching Game"
+# ../en-US.restext:808 | "The Deadly Witching Game"
 title: 'restext://Gen2_Foreign_R1_Intro_05_WitchingGame_Title'
 layout: 'narration'
 nodes:
 # ../.source/FearoftheUnknown_Eng_v15.cs:11029
-- type: 'switch'
-  on: 'playerCount'
-  cases:
-  - match: 2
-    nodes:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:11031
-    - type: 'assign'
-      var: 'drawnPlayerName'
-      expr: '[playerNameA, playerNameB].shuffled("Gen2_Foreign_R1_Intro_05_WitchingGame_DrawnPlayerNameTwoPlayers")[0]'
-  - match: 3
-    nodes:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:11035
-    - type: 'assign'
-      var: 'drawnPlayerName'
-      expr: '[playerNameA, playerNameB, playerNameC].shuffled("Gen2_Foreign_R1_Intro_05_WitchingGame_DrawnPlayerNameThreePlayers")[0]'
-  - match: 4
-    nodes:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:11039
-    - type: 'assign'
-      var: 'drawnPlayerName'
-      expr: '[playerNameA, playerNameB, playerNameC, playerNameD].shuffled("Gen2_Foreign_R1_Intro_05_WitchingGame_DrawnPlayerNameFourPlayers")[0]'
-# ../.source/FearoftheUnknown_Eng_v15.cs:11045
 - type: 'assign'
-  var: 'featuredPlayerName'
-  expr: 'drawnPlayerName'
+  var: 'featuredPlayer'
+  expr: 'players.shuffled("Gen2_Foreign_R1_Intro_05_WitchingGame_FeaturedPlayer")[0]'
 # ../.source/FearoftheUnknown_Eng_v15.cs:11046
 - type: 'text'
-  # ../en-US.restext:832 | "**{featuredPlayerName}'s ..."
+  # ../en-US.restext:809 | "**{playerName[featuredPla..."
   value: 'restext://Gen2_Foreign_R1_Intro_05_WitchingGame_Heading'
 # ../.source/FearoftheUnknown_Eng_v15.cs:11053
 - type: 'break'
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:11055
 - type: 'text'
-  # ../en-US.restext:833 | "The townsfolk grow agitat..."
+  # ../en-US.restext:810 | "The townsfolk grow agitat..."
   value: 'restext://Gen2_Foreign_R1_Intro_05_WitchingGame_Narrative_01'
 # ../.source/FearoftheUnknown_Eng_v15.cs:11056
 - type: 'break'
@@ -52,21 +30,21 @@ nodes:
   then:
   # ../.source/FearoftheUnknown_Eng_v15.cs:11060
   - type: 'text'
-    # ../en-US.restext:834 | "We also could not overloo..."
+    # ../en-US.restext:811 | "We also could not overloo..."
     value: 'restext://Gen2_Foreign_R1_Intro_05_WitchingGame_Narrative_02'
 # ../.source/FearoftheUnknown_Eng_v15.cs:11066
 - type: 'break'
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:11068
 - type: 'text'
-  # ../en-US.restext:835 | "While the townspeople squ..."
+  # ../en-US.restext:812 | "While the townspeople squ..."
   value: 'restext://Gen2_Foreign_R1_Intro_05_WitchingGame_Narrative_03'
 # ../.source/FearoftheUnknown_Eng_v15.cs:11071
 - type: 'break'
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:11073
 - type: 'link'
-  # ../en-US.restext:29 | "Click to continue..."
+  # ../en-US.restext:28 | "Click to continue..."
   label: 'restext://Click_ToContinue'
   target: 'Gen2_Foreign_R1_Intro_06_GameOfHexes' # ./Gen2_Foreign_R1_Intro_06_GameOfHexes.mws.yaml
   snapshot: true

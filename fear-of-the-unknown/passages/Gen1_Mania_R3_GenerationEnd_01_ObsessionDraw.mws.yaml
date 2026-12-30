@@ -42,120 +42,55 @@ nodes:
   - type: 'assign'
     var: 'unclaimedObsessions'
     expr: 'unclaimedObsessions.except(4)'
+# Each player who hasn't chosen an Obsession is given one that nobody has.
 # ../.source/FearoftheUnknown_Eng_v15.cs:16656
-- type: 'conditional'
-  if: 'obsessionNumberA == 0'
-  then:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:16660
+- type: 'foreach'
+  var: 'player'
+  in: 'players'
+  do:
   - type: 'conditional'
-    if: 'unclaimedObsessions.count() > 0'
+    if: 'obsessionNumber[player] == 0'
     then:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:16662
-    - type: 'let'
-      var: '_pick_FPFateHub_0'
-      expr: 'unclaimedObsessions.shuffled("Gen1_Mania_R3_GenerationEnd_01_ObsessionDraw_ObsessionNumberA")[0]'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:16662
     - type: 'assign'
-      var: 'obsessionNumberA'
-      expr: '_pick_FPFateHub_0'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:16663
+      var: 'obsessionNumber[player]'
+      expr: 'unclaimedObsessions.shuffled("Gen1_Mania_R3_GenerationEnd_01_ObsessionDraw_ObsessionNumber")[0]'
     - type: 'assign'
       var: 'unclaimedObsessions'
-      expr: 'unclaimedObsessions.except(obsessionNumberA)'
-# ../.source/FearoftheUnknown_Eng_v15.cs:16669
-- type: 'conditional'
-  if: 'obsessionNumberB == 0'
-  then:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:16673
-  - type: 'conditional'
-    if: 'unclaimedObsessions.count() > 0'
-    then:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:16675
-    - type: 'let'
-      var: '_pick_FPFateHub_1'
-      expr: 'unclaimedObsessions.shuffled("Gen1_Mania_R3_GenerationEnd_01_ObsessionDraw_ObsessionNumberB")[0]'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:16675
-    - type: 'assign'
-      var: 'obsessionNumberB'
-      expr: '_pick_FPFateHub_1'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:16676
-    - type: 'assign'
-      var: 'unclaimedObsessions'
-      expr: 'unclaimedObsessions.except(obsessionNumberB)'
-# ../.source/FearoftheUnknown_Eng_v15.cs:16682
-- type: 'conditional'
-  if: 'obsessionNumberC == 0'
-  then:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:16686
-  - type: 'conditional'
-    if: 'unclaimedObsessions.count() > 0'
-    then:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:16688
-    - type: 'let'
-      var: '_pick_FPFateHub_2'
-      expr: 'unclaimedObsessions.shuffled("Gen1_Mania_R3_GenerationEnd_01_ObsessionDraw_ObsessionNumberC")[0]'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:16688
-    - type: 'assign'
-      var: 'obsessionNumberC'
-      expr: '_pick_FPFateHub_2'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:16689
-    - type: 'assign'
-      var: 'unclaimedObsessions'
-      expr: 'unclaimedObsessions.except(obsessionNumberC)'
-# ../.source/FearoftheUnknown_Eng_v15.cs:16695
-- type: 'conditional'
-  if: 'obsessionNumberD == 0'
-  then:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:16699
-  - type: 'conditional'
-    if: 'unclaimedObsessions.count() > 0'
-    then:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:16701
-    - type: 'let'
-      var: '_pick_FPFateHub_3'
-      expr: 'unclaimedObsessions.shuffled("Gen1_Mania_R3_GenerationEnd_01_ObsessionDraw_ObsessionNumberD")[0]'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:16701
-    - type: 'assign'
-      var: 'obsessionNumberD'
-      expr: '_pick_FPFateHub_3'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:16702
-    - type: 'assign'
-      var: 'unclaimedObsessions'
-      expr: 'unclaimedObsessions.except(obsessionNumberD)'
+      expr: 'unclaimedObsessions.except(obsessionNumber[player])'
 # ../.source/FearoftheUnknown_Eng_v15.cs:16719
 - type: 'goto'
   target: 'Gen1_Mania_R3_GenerationEnd_02_ObsessionAssignment' # ./Gen1_Mania_R3_GenerationEnd_02_ObsessionAssignment.mws.yaml
 # ../.source/FearoftheUnknown_Eng_v15.cs:16724
 - type: 'text'
-  # ../en-US.restext:290 | "{tenVPTokenClaimed} fame 1"
+  # ../en-US.restext:279 | "{tenVPTokenClaimed} fame 1"
   value: 'restext://Obsession_OneForFame'
 # ../.source/FearoftheUnknown_Eng_v15.cs:16727
 - type: 'break'
 # ../.source/FearoftheUnknown_Eng_v15.cs:16728
 - type: 'text'
-  # ../en-US.restext:291 | "{researchLevelTwoTokenCla..."
+  # ../en-US.restext:280 | "{researchLevelTwoTokenCla..."
   value: 'restext://Obsession_TwoForKnowledge'
 # ../.source/FearoftheUnknown_Eng_v15.cs:16731
 - type: 'break'
 # ../.source/FearoftheUnknown_Eng_v15.cs:16732
 - type: 'text'
-  # ../en-US.restext:294 | "{insanityThreeTokenClaime..."
+  # ../en-US.restext:283 | "{insanityThreeTokenClaime..."
   value: 'restext://Obsession_ThreeForScience'
 # ../.source/FearoftheUnknown_Eng_v15.cs:16735
 - type: 'break'
 # ../.source/FearoftheUnknown_Eng_v15.cs:16736
 - type: 'text'
-  # ../en-US.restext:293 | "{creepyTokenClaimed} revenge 4"
+  # ../en-US.restext:282 | "{creepyTokenClaimed} revenge 4"
   value: 'restext://Obsession_FourForRevenge'
 # ../.source/FearoftheUnknown_Eng_v15.cs:16739
 - type: 'break'
 # ../.source/FearoftheUnknown_Eng_v15.cs:16740
 - type: 'text'
-  # ../en-US.restext:292 | "respect 5"
+  # ../en-US.restext:281 | "respect 5"
   value: 'restext://Obsession_FiveForRespect'
 # ../.source/FearoftheUnknown_Eng_v15.cs:16741
 - type: 'break'
 # ../.source/FearoftheUnknown_Eng_v15.cs:16742
 - type: 'text'
-  # ../en-US.restext:289 | "entertainment 6"
+  # ../en-US.restext:278 | "entertainment 6"
   value: 'restext://Obsession_SixForEntertainment'

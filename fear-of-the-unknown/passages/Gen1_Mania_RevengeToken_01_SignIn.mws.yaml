@@ -2,7 +2,7 @@
 ---
 format: 'mws/0.6'
 passage_id: 'Gen1_Mania_RevengeToken_01_SignIn'
-# ../en-US.restext:1123 | "Feared and Misunderstood"
+# ../en-US.restext:1094 | "Feared and Misunderstood"
 title: 'restext://Gen1_Mania_RevengeToken_01_SignIn_Title'
 layout: 'narration'
 nodes:
@@ -19,174 +19,41 @@ nodes:
     target: 'Gen1_Mania_OverAchievement' # ./Gen1_Mania_OverAchievement.mws.yaml
 # ../.source/FearoftheUnknown_Eng_v15.cs:16049
 - type: 'text'
-  # ../en-US.restext:150 | "**Choose your name and be..."
+  # ../en-US.restext:145 | "**Choose your name and be..."
   value: 'restext://Prompt_ChooseNameBeginDestiny'
 # ../.source/FearoftheUnknown_Eng_v15.cs:16051
 - type: 'break'
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:16054
-- type: 'switch'
-  on: 'obsessionChosenA'
-  cases:
-  - match: 0
-    nodes:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:16057
+- type: 'foreach'
+  var: 'player'
+  in: 'players'
+  do:
+  - type: 'conditional'
+    if: 'obsessionChosen[player]'
+    then:
     - type: 'link'
-      label: '{playerNameA}'
-      target: 'Gen1_Mania_RevengeToken_02_Claimed' # ./Gen1_Mania_RevengeToken_02_Claimed.mws.yaml
-      snapshot: true
-      onclick:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:16128
-      - type: 'assign'
-        var: 'creepyTokenClaimed'
-        expr: '1'
-      # ../.source/FearoftheUnknown_Eng_v15.cs:16129
-      - type: 'assign'
-        var: 'obsessionChosenA'
-        expr: '1'
-      # ../.source/FearoftheUnknown_Eng_v15.cs:16130
-      - type: 'assign'
-        var: 'obsessionNumberA'
-        expr: '4'
-  - match: 1
-    nodes:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:16062
-    - type: 'link'
-      label: '{playerNameA}'
+      label: '{playerName[player]}'
       target: 'Gen1_Mania_ObsessionAlreadyChosen' # ./Gen1_Mania_ObsessionAlreadyChosen.mws.yaml
       snapshot: true
       onclick:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:16137
       - type: 'assign'
-        var: 'signedInPlayerName'
-        expr: 'playerNameA'
-# ../.source/FearoftheUnknown_Eng_v15.cs:16064
-- type: 'break'
-  style: 'paragraph'
-# ../.source/FearoftheUnknown_Eng_v15.cs:16066
-- type: 'switch'
-  on: 'obsessionChosenB'
-  cases:
-  - match: 0
-    nodes:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:16069
+        var: 'signedInPlayer'
+        expr: 'player'
+    else:
     - type: 'link'
-      label: '{playerNameB}'
+      label: '{playerName[player]}'
       target: 'Gen1_Mania_RevengeToken_02_Claimed' # ./Gen1_Mania_RevengeToken_02_Claimed.mws.yaml
       snapshot: true
       onclick:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:16144
       - type: 'assign'
         var: 'creepyTokenClaimed'
         expr: '1'
-      # ../.source/FearoftheUnknown_Eng_v15.cs:16145
       - type: 'assign'
-        var: 'obsessionChosenB'
-        expr: '1'
-      # ../.source/FearoftheUnknown_Eng_v15.cs:16146
+        var: 'obsessionChosen[player]'
+        expr: 'true'
       - type: 'assign'
-        var: 'obsessionNumberB'
+        var: 'obsessionNumber[player]'
         expr: '4'
-  - match: 1
-    nodes:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:16074
-    - type: 'link'
-      label: '{playerNameB}'
-      target: 'Gen1_Mania_ObsessionAlreadyChosen' # ./Gen1_Mania_ObsessionAlreadyChosen.mws.yaml
-      snapshot: true
-      onclick:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:16153
-      - type: 'assign'
-        var: 'signedInPlayerName'
-        expr: 'playerNameB'
-# ../.source/FearoftheUnknown_Eng_v15.cs:16076
-- type: 'break'
-  style: 'paragraph'
-# ../.source/FearoftheUnknown_Eng_v15.cs:16078
-- type: 'conditional'
-  if: 'playerCount > 2'
-  then:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:16080
-  - type: 'switch'
-    on: 'obsessionChosenC'
-    cases:
-    - match: 0
-      nodes:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:16083
-      - type: 'link'
-        label: '{playerNameC}'
-        target: 'Gen1_Mania_RevengeToken_02_Claimed' # ./Gen1_Mania_RevengeToken_02_Claimed.mws.yaml
-        snapshot: true
-        onclick:
-        # ../.source/FearoftheUnknown_Eng_v15.cs:16160
-        - type: 'assign'
-          var: 'creepyTokenClaimed'
-          expr: '1'
-        # ../.source/FearoftheUnknown_Eng_v15.cs:16161
-        - type: 'assign'
-          var: 'obsessionChosenC'
-          expr: '1'
-        # ../.source/FearoftheUnknown_Eng_v15.cs:16162
-        - type: 'assign'
-          var: 'obsessionNumberC'
-          expr: '4'
-    - match: 1
-      nodes:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:16088
-      - type: 'link'
-        label: '{playerNameC}'
-        target: 'Gen1_Mania_ObsessionAlreadyChosen' # ./Gen1_Mania_ObsessionAlreadyChosen.mws.yaml
-        snapshot: true
-        onclick:
-        # ../.source/FearoftheUnknown_Eng_v15.cs:16169
-        - type: 'assign'
-          var: 'signedInPlayerName'
-          expr: 'playerNameC'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:16090
   - type: 'break'
-# ../.source/FearoftheUnknown_Eng_v15.cs:16092
-- type: 'break'
-# ../.source/FearoftheUnknown_Eng_v15.cs:16093
-- type: 'conditional'
-  if: 'playerCount > 3'
-  then:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:16095
-  - type: 'switch'
-    on: 'obsessionChosenD'
-    cases:
-    - match: 0
-      nodes:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:16098
-      - type: 'link'
-        label: '{playerNameD}'
-        target: 'Gen1_Mania_RevengeToken_02_Claimed' # ./Gen1_Mania_RevengeToken_02_Claimed.mws.yaml
-        snapshot: true
-        onclick:
-        # ../.source/FearoftheUnknown_Eng_v15.cs:16176
-        - type: 'assign'
-          var: 'creepyTokenClaimed'
-          expr: '1'
-        # ../.source/FearoftheUnknown_Eng_v15.cs:16177
-        - type: 'assign'
-          var: 'obsessionChosenD'
-          expr: '1'
-        # ../.source/FearoftheUnknown_Eng_v15.cs:16178
-        - type: 'assign'
-          var: 'obsessionNumberD'
-          expr: '4'
-    - match: 1
-      nodes:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:16103
-      - type: 'link'
-        label: '{playerNameD}'
-        target: 'Gen1_Mania_ObsessionAlreadyChosen' # ./Gen1_Mania_ObsessionAlreadyChosen.mws.yaml
-        snapshot: true
-        onclick:
-        # ../.source/FearoftheUnknown_Eng_v15.cs:16185
-        - type: 'assign'
-          var: 'signedInPlayerName'
-          expr: 'playerNameD'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:16105
-  - type: 'break'
-# ../.source/FearoftheUnknown_Eng_v15.cs:16107
-- type: 'break'
+    style: 'paragraph'

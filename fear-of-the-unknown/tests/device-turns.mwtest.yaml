@@ -1,0 +1,96 @@
+# Passage tests for the device handed round the table: each player gets it once, in order, and only players in
+# the game do. The second payment, which passes over whoever owes nothing, has its own file.
+# The format is in docs/passage-tests.md in the code repo; run them with `ModulePacker test`.
+format: 'mwtest/0.1'
+tests:
+- name: 'Two players each choose a Location to hex, and the witch''s choice counts'
+  start: Gen2_Foreign_R1_Intro_06_GameOfHexes
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    witch: 'B'
+  steps:
+  - accept: Click_ToContinue
+  - expect: { passage: Gen2_Foreign_R1_Intro_07_HexLocationSelect, vars: { deviceHolder: 'A' }, shows: [Storybook_PickUpDeviceHandToPlayer] }
+  - follow: Choice_TheChurch
+  - expect: { passage: Gen2_Foreign_R1_Intro_07_HexLocationSelect, vars: { deviceHolder: 'B' } }
+  - follow: Choice_TheLaborersUnion
+  - expect:
+      passage: Gen2_Foreign_R1_Intro_08_HexPlacement
+      vars: { firstHexLocation: { A: 'restext://Location_Church', B: 'restext://Location_LaborersUnion' }, firstHexedLocation: 'restext://Location_LaborersUnion' }
+
+- name: 'Four players each choose a second Location to hex, and the witch''s choice counts'
+  start: Gen2_Foreign_R1_Hex_01_LocationSelect
+  vars:
+    playerCount: 4
+    players: ['A', 'B', 'C', 'D']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
+    waitingPlayers: ['A', 'B', 'C', 'D']
+    witch: 'C'
+  steps:
+  - follow: Choice_ThePark
+  - follow: Choice_TheCemetery
+  - expect: { vars: { deviceHolder: 'C' } }
+  - follow: Choice_TheBuildersOffice
+  - follow: Choice_ThePark
+  - expect:
+      passage: Gen2_Foreign_R1_Hex_02_Placement
+      vars:
+        secondHexLocation: { A: 'restext://Location_Park', B: 'restext://Location_Cemetery', C: 'restext://Location_BuildersOffice', D: 'restext://Location_Park' }
+        secondHexedLocation: 'restext://Location_BuildersOffice'
+
+- name: 'When the apprentice is the witch, the apprentice''s own Location is hexed'
+  start: Gen2_Foreign_R1_Intro_08_HexPlacement
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    witch: 'apprentice'
+    firstHexLocation: { A: 'restext://Location_Church', B: 'restext://Location_Church', C: 'restext://Location_Church' }
+    apprenticeFirstHexLocation: 'restext://Location_TravelingCaravan'
+  steps:
+  - expect: { vars: { firstHexedLocation: 'restext://Location_TravelingCaravan' } }
+
+- name: 'Three players each see their own Obsession'
+  start: Gen2_Shared_R1_Obsession_02_ObsessionCard
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    waitingPlayers: ['A', 'B', 'C']
+    scienceObsessionPlayer: 'A'
+    entertainmentObsessionPlayer: 'B'
+    fameObsessionPlayer: 'C'
+  steps:
+  - expect: { vars: { deviceHolder: 'A' }, shows: [Narrative_DaysLockedAwayLaboratory, Directive_GainsForScienceObsession], hides: [Narrative_LustForFame] }
+  - accept: Click_ToContinue
+  - expect: { vars: { deviceHolder: 'B' }, shows: [Narrative_PleasureInExperimentation, Gen2_Shared_R1_Obsession_02_ObsessionCard_Directive_GainsForEntertainmentObsession] }
+  - accept: Click_ToContinue
+  - expect: { vars: { deviceHolder: 'C' }, shows: [Narrative_LustForFame, Directive_GainsForFameObsession] }
+  - accept: Click_ToContinue
+  - expect: { passage: Gen2_Shared_R1_Obsession_03_AbilityRules }
+
+- name: 'The first payment passes over whoever owes nothing, and a refusal adds to the debt'
+  start: Gen2_Creature_R3_GenerationEnd_06_PaymentDemand
+  vars:
+    playerCount: 4
+    players: ['A', 'B', 'C', 'D']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
+    waitingPlayers: ['A', 'B', 'C', 'D']
+    businessmanDebt: { A: 2, B: 0, C: 1, D: 0 }
+    Gen2_Creature_R3_GenerationEnd_08_FateDraw_next: 'Gen2_Creature_R3_GenerationEnd_09_CreaturesAid'
+  steps:
+  - expect:
+      vars: { deviceHolder: 'A' }
+      shows: [Gen2_Creature_R3_GenerationEnd_06_PaymentDemand_Narrative]
+  - follow: Choice_NoWillNotPay_CannotAfford
+  - expect: { passage: Gen2_Creature_R3_GenerationEnd_07_PaymentRefused }
+  - follow: Click_ToContinue
+  - expect: { passage: Gen2_Creature_R3_GenerationEnd_06_PaymentDemand, vars: { deviceHolder: 'C' } }
+  - follow: Choice_YesWillPayEntireAmount
+  - expect: { passage: Gen2_Creature_R3_GenerationEnd_07_PaymentMade }
+  - accept: Click_HereToContinue
+  - expect:
+      passage: Gen2_Creature_R3_GenerationEnd_09_CreaturesAid
+      vars: { businessmanDebt: { A: 3, B: 0, C: 0, D: 0 } }
