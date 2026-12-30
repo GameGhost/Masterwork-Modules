@@ -2,7 +2,7 @@
 ---
 format: 'mws/0.6'
 passage_id: 'Gen2_Foreign_R3_GenerationEnd_02_WitchHuntFate'
-# ../en-US.restext:770 | "Protected Against Witchcraft"
+# ../en-US.restext:774 | "Protected Against Witchcraft"
 title: 'restext://Gen2_Foreign_R3_GenerationEnd_02_WitchHuntFate_Title'
 tags:
 - 'END'
@@ -10,8 +10,8 @@ layout: 'narration'
 nodes:
 - type: 'let'
   var: 'apprenticeText'
-  # ../en-US.restext:432 | Townsperson_ButchersApprentice | "Butcher's Apprentice"
-  # ../en-US.restext:433 | Townsperson_BlacksmithsApprentice | "Blacksmith's Apprentice"
+  # ../en-US.restext:436 | Townsperson_ButchersApprentice | "Butcher's Apprentice"
+  # ../en-US.restext:437 | Townsperson_BlacksmithsApprentice | "Blacksmith's Apprentice"
   expr: 'apprenticeSuspect == "butchersApprentice" ? "restext://Townsperson_ButchersApprentice" : "restext://Townsperson_BlacksmithsApprentice"'
 - type: 'switch'
   on: 'newspaper'
@@ -20,25 +20,25 @@ nodes:
     nodes:
     - type: 'let'
       var: 'newspaperTitle'
-      # ../en-US.restext:299 | "Ledger"
+      # ../en-US.restext:300 | "Ledger"
       expr: '"restext://Title_Ledger"'
   - match: 'gazette'
     nodes:
     - type: 'let'
       var: 'newspaperTitle'
-      # ../en-US.restext:291 | "Gazette"
+      # ../en-US.restext:292 | "Gazette"
       expr: '"restext://Title_Gazette"'
   - match: 'mercury'
     nodes:
     - type: 'let'
       var: 'newspaperTitle'
-      # ../en-US.restext:302 | "Mercury"
+      # ../en-US.restext:303 | "Mercury"
       expr: '"restext://Title_Mercury"'
   - match: 'villageVoice'
     nodes:
     - type: 'let'
       var: 'newspaperTitle'
-      # ../en-US.restext:325 | "Village Voice"
+      # ../en-US.restext:328 | "Village Voice"
       expr: '"restext://Title_VillageVoice"'
   default:
   - type: 'let'
@@ -47,7 +47,7 @@ nodes:
     expr: '"restext://Title_Examiner"'
 - type: 'let'
   var: 'newspaperName'
-  # ../en-US.restext:348 | "The {townName} {newspaper..."
+  # ../en-US.restext:351 | "The {townName} {newspaper..."
   expr: '"restext://NewspaperName_TownAndTitle"'
 # A player's name, or what the apprentice is called.
 - type: 'foreach'
@@ -73,7 +73,7 @@ nodes:
 # ../.source/FearoftheUnknown_Eng_v15.cs:10922
 - type: 'popup'
   layout: 'end_of_generation'
-  # ../en-US.restext:330 | "Confirm"
+  # ../en-US.restext:333 | "Confirm"
   okay: 'restext://UIButton_Confirm'
   content:
   - type: 'conditional'
@@ -99,14 +99,14 @@ nodes:
   then:
   # ../.source/FearoftheUnknown_Eng_v15.cs:10948
   - type: 'text'
-    # ../en-US.restext:773 | "Several years have passed..."
+    # ../en-US.restext:777 | "Several years have passed..."
     value: 'restext://Gen2_Foreign_R3_GenerationEnd_02_WitchHuntFate_Narrative_01'
   # ../.source/FearoftheUnknown_Eng_v15.cs:10959
   - type: 'break'
     style: 'paragraph'
   # ../.source/FearoftheUnknown_Eng_v15.cs:10961
   - type: 'text'
-    # ../en-US.restext:774 | "In a direct display of th..."
+    # ../en-US.restext:778 | "In a direct display of th..."
     value: 'restext://Gen2_Foreign_R3_GenerationEnd_02_WitchHuntFate_Narrative_02'
   - type: 'let'
     var: 'nextPassage'
@@ -114,14 +114,14 @@ nodes:
   else:
   # ../.source/FearoftheUnknown_Eng_v15.cs:10971
   - type: 'text'
-    # ../en-US.restext:771 | "The movement to protect o..."
+    # ../en-US.restext:775 | "The movement to protect o..."
     value: 'restext://Gen2_Foreign_R3_GenerationEnd_02_WitchHuntFate_Narrative_03'
   # ../.source/FearoftheUnknown_Eng_v15.cs:10974
   - type: 'break'
     style: 'paragraph'
   # ../.source/FearoftheUnknown_Eng_v15.cs:10978
   - type: 'text'
-    # ../en-US.restext:772 | "**The witch is still out ..."
+    # ../en-US.restext:776 | "**The witch is still out ..."
     value: 'restext://Gen2_Foreign_R3_GenerationEnd_02_WitchHuntFate_Narrative_04'
   - type: 'let'
     var: 'nextPassage'
