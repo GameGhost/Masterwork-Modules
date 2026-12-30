@@ -7,7 +7,7 @@ captures:
 # The introduction
 - name: 'Intro, 03: Dubious Bartering, setup popup'
   start: Intro_03_DubiousBartering
-  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, wolvesAlignment: 'good' }
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, wolvesAlignment: 'good', townName: 'Ravenwood' }
   popup: { key: Click_ToContinue, layout: 'setup' }
 - name: 'Intro, 04: Storybook Tokens, setup popup'
   start: Intro_04_StorybookTokens
@@ -48,7 +48,7 @@ captures:
   vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, charityHeartTokenCount: 3 }
 - name: 'Generation 1, Yellow Fever, round 3: Generation End 03 Mayors Building Fate, end of Generation popup'
   start: Gen1_Fever_R3_GenerationEnd_03_MayorsBuildingFate
-  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, mayorsBuilding: 'bank', mayor: 'A' }
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, mayorsBuilding: 'bank', mayor: 'A', townName: 'Ravenwood' }
 - name: 'Generation 1, Yellow Fever, round 3: Hub, Bank'
   start: Gen1_Fever_R3_Hub
   vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, mayorsBuilding: 'bank', mayor: 'A', feverR3SetupDone: true }
@@ -70,10 +70,9 @@ captures:
   start: Gen1_Fever_CreepyEvent_03_Accept
   vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, creepyEventPlayer: 'A', huntersAlignment: 'evil', round: 1 }
   popup: { key: Click_ToContinue, layout: 'setup' }
-- name: 'Generation 1, Yellow Fever: Creepy Event 03 Refuse, setup popup'
+- name: 'Generation 1, Yellow Fever: Creepy Event 03 Refuse, nothing lost'
   start: Gen1_Fever_CreepyEvent_03_Refuse
   vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, creepyEventPlayer: 'A', round: 1 }
-  popup: { key: Click_ToContinue, layout: 'setup' }
 - name: 'Generation 1, Yellow Fever: Sanity Event 02 Offer, conversation'
   start: Gen1_Fever_SanityEvent_02_Offer
   vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, sanityEventPlayer: 'B' }
@@ -279,7 +278,7 @@ captures:
   popup: { key: Click_ToContinue, layout: 'setup' }
 - name: 'Generation 2, Hospital, round 1: Intro 03 Symposium Field Select, with its title'
   start: Gen2_Hospital_R1_Intro_03_SymposiumFieldSelect
-  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, mostCharitablePlayer: 'B' }
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, mostCharitablePlayer: 'B', townName: 'Ravenwood' }
 - name: 'Generation 2, Hospital, round 1: Intro 04 Planned Destruction, conversation'
   start: Gen2_Hospital_R1_Intro_04_PlannedDestruction
   vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, round: 7 }
@@ -433,7 +432,7 @@ captures:
   popup: { key: Click_ToContinue, layout: 'setup' }
 - name: 'Generation 3, Gloomy Gothic, round 1: Hunters Vote 02 Vote, vote popup'
   start: Gen3_GloomyGothic_R1_HuntersVote_02_Vote
-  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, winningFaction: 'hunters' }
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, townName: 'Ravenwood', winningFaction: 'hunters' }
   popup: { key: Click_StartVote, layout: 'countdown_instructions' }
 - name: 'Generation 3, Gloomy Gothic, round 1: Hunters Vote 03 Vote Result'
   start: Gen3_GloomyGothic_R1_HuntersVote_03_VoteResult
@@ -451,11 +450,11 @@ captures:
   vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, mayor: 'A', winningFaction: 'wolves' }
 - name: 'Generation 3, Gloomy Gothic, round 1: Intro 04 Library Mayor, setup popup'
   start: Gen3_GloomyGothic_R1_Intro_04_LibraryMayor
-  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, mayor: 'A', winningFaction: 'wolves', mayorsBuilding: 'library' }
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, mayor: 'A', winningFaction: 'wolves', townName: 'Ravenwood', mayorsBuilding: 'library' }
   popup: { key: Click_ToContinue, layout: 'setup' }
 - name: 'Generation 3, Gloomy Gothic, round 1: Intro 04 Library Mayor, with its title'
   start: Gen3_GloomyGothic_R1_Intro_04_LibraryMayor
-  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, mayor: 'A', winningFaction: 'wolves', mayorsBuilding: 'library' }
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, mayor: 'A', winningFaction: 'wolves', townName: 'Ravenwood', mayorsBuilding: 'library' }
 - name: 'Generation 3, Gloomy Gothic, round 1: Intro 05 Losing Faction Aid, setup popup'
   start: Gen3_GloomyGothic_R1_Intro_05_LosingFactionAid
   vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, joinedFaction: { A: 'wolves', B: 'hunters' }, winningFaction: 'wolves' }
@@ -494,7 +493,7 @@ captures:
   vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, mostCharitablePlayer: 'B' }
 - name: 'Generation 3, Gloomy Gothic, round 2: Cleansing Vote 05 Vial Cleansed, setup popup'
   start: Gen3_GloomyGothic_R2_CleansingVote_05_VialCleansed
-  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, mostCharitablePlayer: 'B' }
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, mostCharitablePlayer: 'B', townName: 'Ravenwood' }
   popup: { key: Click_ToContinue, layout: 'setup' }
 - name: 'Generation 3, Gloomy Gothic, round 2: Cleansing Vote 05 Vial Keepsake, setup popup'
   start: Gen3_GloomyGothic_R2_CleansingVote_05_VialKeepsake
@@ -518,7 +517,7 @@ captures:
   popup: { key: Click_ToContinue, layout: 'setup' }
 - name: 'Generation 3, Gloomy Gothic, round 2: Grand Contest 05 Success, setup popup'
   start: Gen3_GloomyGothic_R2_GrandContest_05_Success
-  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, huntExperimentBonusVP: 2 }
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, huntExperimentBonusVP: 2, townName: 'Ravenwood' }
   popup: { key: Click_ToContinue, layout: 'setup' }
 - name: 'Generation 3, Gloomy Gothic, round 2: Hub, hunters won, confronted'
   start: Gen3_GloomyGothic_R2_Hub
@@ -535,7 +534,7 @@ captures:
   popup: { key: Click_ToContinue, layout: 'setup' }
 - name: 'Generation 3, Gloomy Gothic, round 2: Hunters Tax 02 Pittance, setup popup'
   start: Gen3_GloomyGothic_R2_HuntersTax_02_Pittance
-  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' } }
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, townName: 'Ravenwood' }
   popup: { key: Click_ToContinue, layout: 'setup' }
 - name: 'Generation 3, Gloomy Gothic, round 2: Wolves Donation 02 Rewards, setup popup'
   start: Gen3_GloomyGothic_R2_WolvesDonation_02_Rewards
@@ -599,10 +598,10 @@ captures:
   vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, firstHuntPlayer1: 'A', firstHuntPlayer2: 'B', firstHuntReward: { north: 'gears', east: 'animals', west: 'chemicals', south: 'money' } }
 - name: 'Generation 3, Prosperity, round 1: Hunt 03 Vote, north'
   start: Gen3_Prosperity_R1_Hunt_03_Vote
-  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, huntDirection: 'north', firstHuntReward: { north: 'gears', east: 'animals', west: 'chemicals', south: 'money' } }
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, huntDirection: 'north', firstHuntReward: { north: 'gears', east: 'animals', west: 'chemicals', south: 'money' }, townName: 'Ravenwood' }
 - name: 'Generation 3, Prosperity, round 1: Hunt 03 Vote, south'
   start: Gen3_Prosperity_R1_Hunt_03_Vote
-  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, huntDirection: 'south', firstHuntReward: { north: 'gears', east: 'animals', west: 'chemicals', south: 'money' } }
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, huntDirection: 'south', firstHuntReward: { north: 'gears', east: 'animals', west: 'chemicals', south: 'money' }, townName: 'Ravenwood' }
 - name: 'Generation 3, Prosperity, round 1: Intro 02 Consequences, setup popup'
   start: Gen3_Prosperity_R1_Intro_02_Consequences
   vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' } }
@@ -632,11 +631,11 @@ captures:
   vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, mayor: 'A', mayorsBuilding: 'library' }
 - name: 'Generation 3, Prosperity, round 1: Wolves Amends 03 Bank Mayor, setup popup'
   start: Gen3_Prosperity_R1_WolvesAmends_03_BankMayor
-  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, mayor: 'A' }
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, mayor: 'A', townName: 'Ravenwood' }
   popup: { key: Click_ToContinue, layout: 'setup' }
 - name: 'Generation 3, Prosperity, round 1: Wolves Amends 04 Charity, setup popup'
   start: Gen3_Prosperity_R1_WolvesAmends_04_Charity
-  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, mostCharitablePlayer: 'B' }
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, mostCharitablePlayer: 'B', townName: 'Ravenwood' }
   popup: { key: Click_ToContinue, layout: 'setup' }
 - name: 'Generation 3, Prosperity, round 2: Frenzy 02 Bid, bid popup'
   start: Gen3_Prosperity_R2_Frenzy_02_Bid
@@ -668,14 +667,14 @@ captures:
   vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, secondHuntPlayer1: 'A', secondHuntPlayer2: 'B', secondHuntReward: { north: 'occultKnowledge', east: 'biologyKnowledge', west: 'chemistryKnowledge', south: 'engineeringKnowledge' } }
 - name: 'Generation 3, Prosperity, round 2: Hunt 03 Vote, north'
   start: Gen3_Prosperity_R2_Hunt_03_Vote
-  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, huntDirection: 'north', secondHuntReward: { north: 'occultKnowledge', east: 'biologyKnowledge', west: 'chemistryKnowledge', south: 'engineeringKnowledge' } }
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, huntDirection: 'north', secondHuntReward: { north: 'occultKnowledge', east: 'biologyKnowledge', west: 'chemistryKnowledge', south: 'engineeringKnowledge' }, townName: 'Ravenwood' }
 - name: 'Generation 3, Prosperity, round 2: Hunt 05 Fate, setup popup'
   start: Gen3_Prosperity_R2_Hunt_05_Fate
-  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, successfulHuntCount: 1 }
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, successfulHuntCount: 1, townName: 'Ravenwood' }
   popup: { key: Click_ToContinue, layout: 'setup' }
 - name: 'Generation 3, Prosperity, round 2: Mayor Recompense, setup popup'
   start: Gen3_Prosperity_R2_MayorRecompense
-  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, mayor: 'A' }
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, mayor: 'A', townName: 'Ravenwood' }
   popup: { key: Click_ToContinue, layout: 'setup' }
 - name: 'Generation 3, Prosperity, round 3: Hub Return Of Evil'
   start: Gen3_Prosperity_R3_HubReturnOfEvil
@@ -694,7 +693,7 @@ captures:
   vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, winningFaction: 'wolves' }
 - name: 'Generation 3, Prosperity: Angry Mob Message, setup popup'
   start: Gen3_Prosperity_AngryMobMessage
-  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, round: 13 }
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, round: 13, townName: 'Ravenwood' }
   popup: { key: Click_ToContinue, layout: 'setup' }
 - name: 'Generation 3, Prosperity: Hunt 04 Failure, setup popup'
   start: Gen3_Prosperity_Hunt_04_Failure
@@ -828,7 +827,7 @@ captures:
 # Generation 3: the University
 - name: 'Generation 3, University, round 1: Charity Legacy, setup popup'
   start: Gen3_University_R1_CharityLegacy
-  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, mostCharitablePlayer: 'B', mayor: 'A' }
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, mostCharitablePlayer: 'B', mayor: 'A', townName: 'Ravenwood' }
   popup: { key: Click_ToContinue, layout: 'setup' }
 - name: 'Generation 3, University, round 1: Competitive Assessment, setup popup'
   start: Gen3_University_R1_CompetitiveAssessment
@@ -836,13 +835,13 @@ captures:
   popup: { key: Click_ToContinue, layout: 'setup' }
 - name: 'Generation 3, University, round 1: Hub'
   start: Gen3_University_R1_Hub
-  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, insanityBonusSpace: 5, round: 19, suspicionMarkerSpace: 5, universityStarted: true }
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, insanityBonusSpace: 5, round: 19, suspicionMarkerSpace: 5, townName: 'Ravenwood', universityStarted: true }
 - name: 'Generation 3, University, round 1: Hub, setup popup'
   start: Gen3_University_R1_Hub
-  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, insanityBonusSpace: 5, round: 19, suspicionMarkerSpace: 5 }
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, insanityBonusSpace: 5, round: 19, suspicionMarkerSpace: 5, townName: 'Ravenwood' }
 - name: 'Generation 3, University, round 1: Intro 02 Legacy Of Leadership, setup popup'
   start: Gen3_University_R1_Intro_02_LegacyOfLeadership
-  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, immortalScientistCount: 1, mayor: 'A', symposiumOutcome: 'success' }
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, immortalScientistCount: 1, mayor: 'A', symposiumOutcome: 'success', townName: 'Ravenwood' }
   popup: { key: Click_ToContinue, layout: 'setup' }
 - name: 'Generation 3, University, round 1: Intro 03 Immortality, setup popup'
   start: Gen3_University_R1_Intro_03_Immortality
@@ -850,7 +849,7 @@ captures:
   popup: { key: Click_ToContinue, layout: 'setup' }
 - name: 'Generation 3, University, round 1: Intro 04 Guiding Hand Of Science, setup popup'
   start: Gen3_University_R1_Intro_04_GuidingHandOfScience
-  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' } }
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, townName: 'Ravenwood' }
   popup: { key: Click_ToContinue, layout: 'setup' }
 - name: 'Generation 3, University, round 1: Intro 06 Insanity Space Select, with its title'
   start: Gen3_University_R1_Intro_06_InsanitySpaceSelect
@@ -861,7 +860,7 @@ captures:
   popup: { key: Click_ToContinue, layout: 'setup' }
 - name: 'Generation 3, University, round 2: Hub'
   start: Gen3_University_R2_Hub
-  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, insanityBonusSpace: 5, round: 20 }
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, insanityBonusSpace: 5, round: 20, townName: 'Ravenwood' }
 - name: 'Generation 3, University, round 2: Ultimate Disease 02 Vote, vote popup'
   start: Gen3_University_R2_UltimateDisease_02_Vote
   vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' } }
@@ -884,10 +883,10 @@ captures:
   popup: { key: Click_ToContinue, layout: 'setup' }
 - name: 'Generation 3, University, round 3: Hub'
   start: Gen3_University_R3_Hub
-  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, insanityBonusSpace: 5, universityR3SetupDone: true, ultimateDiseaseSucceeded: true }
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, insanityBonusSpace: 5, townName: 'Ravenwood', universityR3SetupDone: true, ultimateDiseaseSucceeded: true }
 - name: 'Generation 3, University, round 3: Hub, setup popup'
   start: Gen3_University_R3_Hub
-  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, insanityBonusSpace: 5, ultimateDiseaseSucceeded: true }
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, insanityBonusSpace: 5, townName: 'Ravenwood', ultimateDiseaseSucceeded: true }
 # Generation 3: shared
 - name: 'Generation 3, shared, round 3: Final Scoring, with its title'
   start: Gen3_Shared_R3_FinalScoring
@@ -910,10 +909,10 @@ captures:
 # The endings
 - name: 'Ending: Editors Note'
   start: Ending_EditorsNote
-  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, cureOutcome: 'panacea', symposiumOutcome: 'success' }
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, cureOutcome: 'panacea', symposiumOutcome: 'success', townName: 'Ravenwood' }
 - name: 'Ending: Editors Note, ultimate disease'
   start: Ending_EditorsNote
-  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, cureOutcome: 'panacea', symposiumOutcome: 'success', ultimateDiseaseSucceeded: true }
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, cureOutcome: 'panacea', symposiumOutcome: 'success', townName: 'Ravenwood', ultimateDiseaseSucceeded: true }
 - name: 'Ending: Legacy Lives On'
   start: Ending_LegacyLivesOn
   vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, symposiumOutcome: 'success' }
@@ -922,13 +921,13 @@ captures:
   vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, symposiumOutcome: 'failure', electricalGridVotedDown: true }
 - name: 'Ending: Local Legends'
   start: Ending_LocalLegends
-  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' } }
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, townName: 'Ravenwood' }
 - name: 'Ending: Overshadowed And Exploited'
   start: Ending_OvershadowedAndExploited
-  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' } }
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, townName: 'Ravenwood' }
 - name: 'Ending: Rid Of Evil'
   start: Ending_RidOfEvil
-  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' } }
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, townName: 'Ravenwood' }
 - name: 'Ending: Spread Of Evil'
   start: Ending_SpreadOfEvil
   vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' } }
@@ -937,4 +936,4 @@ captures:
   vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' } }
 - name: 'Ending: There Could Never Be Peace'
   start: Ending_ThereCouldNeverBePeace
-  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' } }
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, townName: 'Ravenwood' }
