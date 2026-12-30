@@ -2,7 +2,7 @@
 ---
 format: 'mws/0.6'
 passage_id: 'Gen3_Privatized_BattledomeRules'
-# ../en-US.restext:1601 | "Battle Warrior"
+# ../en-US.restext:1583 | "Battle Warrior"
 title: 'restext://Gen3_Privatized_BattledomeRules_Title'
 layout: 'narration'
 nodes:
@@ -13,63 +13,63 @@ nodes:
     nodes:
     - type: 'let'
       var: 'playerCountText'
-      # ../en-US.restext:252 | "two"
+      # ../en-US.restext:248 | "two"
       expr: '"restext://Number_Two_Lower"'
   - match: 3
     nodes:
     - type: 'let'
       var: 'playerCountText'
-      # ../en-US.restext:251 | "three"
+      # ../en-US.restext:247 | "three"
       expr: '"restext://Number_Three_Lower"'
   - match: 4
     nodes:
     - type: 'let'
       var: 'playerCountText'
-      # ../en-US.restext:250 | "four"
+      # ../en-US.restext:246 | "four"
       expr: '"restext://Number_Four_Lower"'
 # ../.source/FearoftheUnknown_Eng_v15.cs:26658
 - type: 'text'
-  # ../en-US.restext:1602 | "The End of this Generatio..."
+  # ../en-US.restext:1584 | "The End of this Generatio..."
   value: 'restext://Gen3_Privatized_BattledomeRules_Directive_01'
 # ../.source/FearoftheUnknown_Eng_v15.cs:26662
 - type: 'break'
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:26664
 - type: 'text'
-  # ../en-US.restext:1603 | "To form your Warrior, you..."
+  # ../en-US.restext:1585 | "To form your Warrior, you..."
   value: 'restext://Gen3_Privatized_BattledomeRules_Directive_02'
 # ../.source/FearoftheUnknown_Eng_v15.cs:26673
 - type: 'break'
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:26677
 - type: 'text'
-  # ../en-US.restext:62 | "**Agility** is equal to t..."
+  # ../en-US.restext:61 | "**Agility** is equal to t..."
   value: 'restext://Directive_AgilityDefinition'
 # ../.source/FearoftheUnknown_Eng_v15.cs:26685
 - type: 'break'
 # ../.source/FearoftheUnknown_Eng_v15.cs:26688
 - type: 'text'
-  # ../en-US.restext:72 | "**Damage** is equal to th..."
+  # ../en-US.restext:71 | "**Damage** is equal to th..."
   value: 'restext://Directive_DamageDefinition'
 # ../.source/FearoftheUnknown_Eng_v15.cs:26696
 - type: 'break'
 # ../.source/FearoftheUnknown_Eng_v15.cs:26699
 - type: 'text'
-  # ../en-US.restext:88 | "**HP** is equal to the co..."
+  # ../en-US.restext:87 | "**HP** is equal to the co..."
   value: 'restext://Directive_HPDefinition'
 # ../.source/FearoftheUnknown_Eng_v15.cs:26707
 - type: 'break'
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:26709
 - type: 'text'
-  # ../en-US.restext:1604 | "Before the final battle, ..."
+  # ../en-US.restext:1586 | "Before the final battle, ..."
   value: 'restext://Gen3_Privatized_BattledomeRules_Directive_03'
 # ../.source/FearoftheUnknown_Eng_v15.cs:26711
 - type: 'break'
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:26713
 - type: 'text'
-  # ../en-US.restext:1605 | "The last Warrior remainin..."
+  # ../en-US.restext:1587 | "The last Warrior remainin..."
   value: 'restext://Gen3_Privatized_BattledomeRules_Directive_04'
 # ../.source/FearoftheUnknown_Eng_v15.cs:26719
 - type: 'break'
@@ -78,16 +78,16 @@ nodes:
 - type: 'conditional'
   if: 'round == 17'
   then:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:26724
-  - type: 'link'
-    # ../en-US.restext:47 | "Click to return..."
-    label: 'restext://Click_Return'
-    target: 'Gen3_Privatized_R2_Hub' # ./Gen3_Privatized_R2_Hub.mws.yaml
-    snapshot: true
+  - type: 'let'
+    var: 'nextPassage'
+    expr: '"Gen3_Privatized_R2_Hub"' # ./Gen3_Privatized_R2_Hub.mws.yaml
   else:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:26728
-  - type: 'link'
-    # ../en-US.restext:47 | "Click to return..."
-    label: 'restext://Click_Return'
-    target: 'Gen3_Privatized_R3_Hub' # ./Gen3_Privatized_R3_Hub.mws.yaml
-    snapshot: true
+  - type: 'let'
+    var: 'nextPassage'
+    expr: '"Gen3_Privatized_R3_Hub"' # ./Gen3_Privatized_R3_Hub.mws.yaml
+# ../.source/FearoftheUnknown_Eng_v15.cs:26724
+- type: 'link'
+  # ../en-US.restext:46 | "Click to return..."
+  label: 'restext://Click_Return'
+  target: '${nextPassage}'
+  snapshot: true

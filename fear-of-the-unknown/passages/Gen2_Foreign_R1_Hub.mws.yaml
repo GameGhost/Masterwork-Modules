@@ -2,9 +2,9 @@
 ---
 format: 'mws/0.6'
 passage_id: 'Gen2_Foreign_R1_Hub'
-# ../en-US.restext:287 | "Blame it on the Foreigners"
+# ../en-US.restext:283 | "Blame it on the Foreigners"
 title: 'restext://Title_BlameItOnForeigners'
-# ../en-US.restext:292 | "Early Years"
+# ../en-US.restext:288 | "Early Years"
 subtitle: 'restext://Title_EarlyYears'
 tags:
 - 'HUB'
@@ -17,18 +17,18 @@ nodes:
     nodes:
     - type: 'let'
       var: 'hexedLocationText'
-      # ../en-US.restext:290 | "Church"
+      # ../en-US.restext:286 | "Church"
       expr: '"restext://Location_Church"'
   - match: 'travelingCaravan'
     nodes:
     - type: 'let'
       var: 'hexedLocationText'
-      # ../en-US.restext:328 | "Traveling Caravan"
+      # ../en-US.restext:324 | "Traveling Caravan"
       expr: '"restext://Location_TravelingCaravan"'
   default:
   - type: 'let'
     var: 'hexedLocationText'
-    # ../en-US.restext:301 | "Laborer's Union"
+    # ../en-US.restext:297 | "Laborer's Union"
     expr: '"restext://Location_LaborersUnion"'
 # ../.source/FearoftheUnknown_Eng_v15.cs:2666
 - type: 'assign'
@@ -52,7 +52,7 @@ nodes:
   # ../.source/FearoftheUnknown_Eng_v15.cs:2672
   - type: 'popup'
     layout: 'setup'
-    # ../en-US.restext:332 | "Accept"
+    # ../en-US.restext:328 | "Accept"
     okay: 'restext://UIButton_Accept'
     header:
     # ../.source/FearoftheUnknown_Eng_v15.cs:2676
@@ -62,7 +62,7 @@ nodes:
     content:
     # ../.source/FearoftheUnknown_Eng_v15.cs:2678
     - type: 'text'
-      # ../en-US.restext:412 | "Retrieve the **Memorial B..."
+      # ../en-US.restext:408 | "Retrieve the **Memorial B..."
       value: 'restext://Gen2_Foreign_R1_Hub_Directive_01'
     # ../.source/FearoftheUnknown_Eng_v15.cs:2689
     - type: 'conditional'
@@ -70,17 +70,17 @@ nodes:
       then:
       - type: 'let'
         var: 'playerCountText'
-        # ../en-US.restext:252 | Number_Two_Lower | "two"
-        # ../en-US.restext:251 | Number_Three_Lower | "three"
+        # ../en-US.restext:248 | Number_Two_Lower | "two"
+        # ../en-US.restext:247 | Number_Three_Lower | "three"
         expr: 'playerCount == 2 ? "restext://Number_Two_Lower" : "restext://Number_Three_Lower"'
       - type: 'text'
-        # ../en-US.restext:413 | "For {playerCountText} pla..."
+        # ../en-US.restext:409 | "For {playerCountText} pla..."
         value: 'restext://Gen2_Foreign_R1_Hub_Directive_02'
     # ../.source/FearoftheUnknown_Eng_v15.cs:2700
     - type: 'break'
     # ../.source/FearoftheUnknown_Eng_v15.cs:2701
     - type: 'text'
-      # ../en-US.restext:101 | "Place the Suspicion Marke..."
+      # ../en-US.restext:98 | "Place the Suspicion Marke..."
       value: 'restext://Directive_SuspicionAndMobMarkerSpace'
     # ../.source/FearoftheUnknown_Eng_v15.cs:2721
     - type: 'conditional'
@@ -88,24 +88,24 @@ nodes:
       then:
       - type: 'break'
       - type: 'text'
-        # ../en-US.restext:61 | "Then, since this is a 3 p..."
+        # ../en-US.restext:60 | "Then, since this is a 3 p..."
         value: 'restext://Directive_3Player_PassMarker'
 # ../.source/FearoftheUnknown_Eng_v15.cs:2732
 - type: 'section'
-  # ../en-US.restext:213 | "**Witching Hour**"
+  # ../en-US.restext:209 | "**Witching Hour**"
   title: 'restext://Heading_WitchingHour'
   style: 'hub-card'
   content:
   # ../.source/FearoftheUnknown_Eng_v15.cs:2741
   - type: 'text'
-    # ../en-US.restext:414 | "The **{hexedLocationText}..."
+    # ../en-US.restext:410 | "The **{hexedLocationText}..."
     value: 'restext://Gen2_Foreign_R1_Hub_Directive_WitchingHour'
 # ../.source/FearoftheUnknown_Eng_v15.cs:2749
 - type: 'break'
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:2751
 - type: 'section'
-  # ../en-US.restext:200 | "{icon:storybooktoken} **R..."
+  # ../en-US.restext:196 | "{icon:storybooktoken} **R..."
   title: 'restext://Heading_StorybookToken_RumorMill'
   style: 'hub-card'
   content:
@@ -113,15 +113,15 @@ nodes:
     if: 'firstHexedLocation == "church"'
     then:
     - type: 'text'
-      # ../en-US.restext:416 | "With the Church placed un..."
+      # ../en-US.restext:412 | "With the Church placed un..."
       value: 'restext://Gen2_Foreign_R1_Hub_Directive_RumorMill_ChurchHexed'
     else:
     - type: 'text'
-      # ../en-US.restext:124 | "When you visit the Church, "
+      # ../en-US.restext:120 | "When you visit the Church, "
       value: 'restext://Directive_VisitChurch_Fragment'
     # ../.source/FearoftheUnknown_Eng_v15.cs:2782
     - type: 'link'
-      # ../en-US.restext:44 | "click here to spy on anot..."
+      # ../en-US.restext:43 | "click here to spy on anot..."
       label: 'restext://Click_HereToSpyOnPlayer'
       target: 'Gen2_Foreign_R1_RumorMill_01_SuspectSelect' # ./Gen2_Foreign_R1_RumorMill_01_SuspectSelect.mws.yaml
       snapshot: true
@@ -129,24 +129,24 @@ nodes:
     - type: 'break'
     # ../.source/FearoftheUnknown_Eng_v15.cs:2784
     - type: 'text'
-      # ../en-US.restext:415 | "This will allow you to se..."
+      # ../en-US.restext:411 | "This will allow you to se..."
       value: 'restext://Gen2_Foreign_R1_Hub_Directive_RumorMill_SeeHexedLocation'
 # ../.source/FearoftheUnknown_Eng_v15.cs:2787
 - type: 'break'
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:2791
 - type: 'section'
-  # ../en-US.restext:203 | "{icon:storybooktoken} **T..."
+  # ../en-US.restext:199 | "{icon:storybooktoken} **T..."
   title: 'restext://Heading_StorybookToken_TownStrength'
   style: 'hub-card'
   content:
   # ../.source/FearoftheUnknown_Eng_v15.cs:2802
   - type: 'text'
-    # ../en-US.restext:94 | "Players may visit the Tow..."
+    # ../en-US.restext:92 | "Players may visit the Tow..."
     value: 'restext://Directive_MemorialBrickPurchase_Fragment'
   # ../.source/FearoftheUnknown_Eng_v15.cs:2812
   - type: 'link'
-    # ../en-US.restext:46 | "click here."
+    # ../en-US.restext:45 | "click here."
     label: 'restext://Click_Here_Period'
     target: 'Gen2_Foreign_TownHallRules' # ./Gen2_Foreign_TownHallRules.mws.yaml
     snapshot: true
@@ -155,13 +155,13 @@ nodes:
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:2818
 - type: 'section'
-  # ../en-US.restext:158 | "**Key to the City**"
+  # ../en-US.restext:154 | "**Key to the City**"
   title: 'restext://Heading_KeyToTheCity'
   style: 'hub-card'
   content:
   # ../.source/FearoftheUnknown_Eng_v15.cs:2826
   - type: 'text'
-    # ../en-US.restext:262 | "At the End of the Generat..."
+    # ../en-US.restext:258 | "At the End of the Generat..."
     value: 'restext://Reward_MostBricks_KeyToCity'
   # ../.source/FearoftheUnknown_Eng_v15.cs:2838
   - type: 'conditional'
@@ -169,24 +169,24 @@ nodes:
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:2840
     - type: 'text'
-      # ../en-US.restext:265 | "The player who has the se..."
+      # ../en-US.restext:261 | "The player who has the se..."
       value: 'restext://Reward_SecondMostBricks'
 # ../.source/FearoftheUnknown_Eng_v15.cs:2844
 - type: 'break'
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:2849
 - type: 'section'
-  # ../en-US.restext:417 | "{icon:storybooktoken} **B..."
+  # ../en-US.restext:413 | "{icon:storybooktoken} **B..."
   title: 'restext://Gen2_Foreign_R1_Hub_Heading_BankAndLibrary'
   style: 'hub-card'
   content:
   # ../.source/FearoftheUnknown_Eng_v15.cs:2860
   - type: 'text'
-    # ../en-US.restext:418 | "The only signs of moderni..."
+    # ../en-US.restext:414 | "The only signs of moderni..."
     value: 'restext://Gen2_Foreign_R1_Hub_Directive_BankAndLibrary_Fragment'
   # ../.source/FearoftheUnknown_Eng_v15.cs:2862
   - type: 'link'
-    # ../en-US.restext:46 | "click here."
+    # ../en-US.restext:45 | "click here."
     label: 'restext://Click_Here_Period'
     target: 'Gen2_Foreign_BankAndLibraryRules' # ./Gen2_Foreign_BankAndLibraryRules.mws.yaml
     snapshot: true
@@ -195,13 +195,13 @@ nodes:
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:2870
 - type: 'section'
-  # ../en-US.restext:183 | "**Second Round Event - Ac..."
+  # ../en-US.restext:179 | "**Second Round Event - Ac..."
   title: 'restext://Heading_SecondRoundEvent_Accusations'
   style: 'hub-card'
   content:
   # ../.source/FearoftheUnknown_Eng_v15.cs:2879
   - type: 'text'
-    # ../en-US.restext:228 | "With a hideous hex upon t..."
+    # ../en-US.restext:224 | "With a hideous hex upon t..."
     value: 'restext://Narrative_HideousHexSacrificeCousin'
 # ../.source/FearoftheUnknown_Eng_v15.cs:2889
 - type: 'break'
@@ -222,32 +222,32 @@ nodes:
       expr: '"Gen2_Foreign_ThirtyFiveVP_Misfortune"' # ./Gen2_Foreign_ThirtyFiveVP_Misfortune.mws.yaml
   # ../.source/FearoftheUnknown_Eng_v15.cs:2895
   - type: 'section'
-    # ../en-US.restext:198 | "{icon:storybooktoken} **P..."
+    # ../en-US.restext:194 | "{icon:storybooktoken} **P..."
     title: 'restext://Heading_StorybookToken_PressingForward'
     style: 'hub-card'
     content:
     # ../.source/FearoftheUnknown_Eng_v15.cs:2905
     - type: 'text'
-      # ../en-US.restext:92 | "If a player reaches 35VP, "
+      # ../en-US.restext:90 | "If a player reaches 35VP, "
       value: 'restext://Directive_IfPlayerReaches35VP_Fragment'
     # ../.source/FearoftheUnknown_Eng_v15.cs:2907
     - type: 'link'
-      # ../en-US.restext:35 | "click here..."
+      # ../en-US.restext:34 | "click here..."
       label: 'restext://Click_HereEllipsis_Lower'
       target: '${revengePassage}'
       snapshot: true
   - type: 'break'
     style: 'paragraph'
 - type: 'section'
-  # ../en-US.restext:172 | "**Common Obsession Clarif..."
+  # ../en-US.restext:168 | "**Common Obsession Clarif..."
   title: 'restext://Heading_ObsessionClarifications'
   style: 'hub-card'
   content:
   - type: 'popup'
     layout: 'note'
-    # ../en-US.restext:39 | "Click here for common Obs..."
+    # ../en-US.restext:38 | "Click here for common Obs..."
     label: 'restext://Click_HereForObsessionClarifications'
-    # ../en-US.restext:333 | "Close"
+    # ../en-US.restext:329 | "Close"
     okay: 'restext://UIButton_Close'
     content:
     - type: 'include_passage'
@@ -261,10 +261,10 @@ nodes:
   # ../.source/FearoftheUnknown_Eng_v15.cs:2920
   - type: 'popup'
     layout: 'end_of_round'
-    # ../en-US.restext:34 | "Click here at the end of ..."
+    # ../en-US.restext:33 | "Click here at the end of ..."
     label: 'restext://Click_EndRound_NextRound'
     target: 'Gen2_Foreign_R1_Memorial_01_Announcement' # ./Gen2_Foreign_R1_Memorial_01_Announcement.mws.yaml
-    # ../en-US.restext:337 | "End of Round"
+    # ../en-US.restext:333 | "End of Round"
     okay: 'restext://UIButton_EndOfRound'
     onclose:
     - type: 'assign'
@@ -273,10 +273,10 @@ nodes:
     snapshot: true
     content:
     - type: 'text'
-      # ../en-US.restext:272 | "The Early Years of the Se..."
+      # ../en-US.restext:268 | "The Early Years of the Se..."
       value: 'restext://Round_GenerationII_EarlyEnded'
     - type: 'break'
       style: 'paragraph'
     - type: 'text'
-      # ../en-US.restext:276 | "Then, perform all Start o..."
+      # ../en-US.restext:272 | "Then, perform all Start o..."
       value: 'restext://Round_StartMiddleYears_Rule'

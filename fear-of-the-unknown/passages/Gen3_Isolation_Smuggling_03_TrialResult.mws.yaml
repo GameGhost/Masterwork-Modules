@@ -2,27 +2,37 @@
 ---
 format: 'mws/0.6'
 passage_id: 'Gen3_Isolation_Smuggling_03_TrialResult'
-# ../en-US.restext:865 | Gen3_Isolation_Smuggling_03_TrialResult_Title_Success | "Success"
-# ../en-US.restext:866 | Gen3_Isolation_Smuggling_03_TrialResult_Title_Failure | "Shameful Display"
+# ../en-US.restext:852 | Gen3_Isolation_Smuggling_03_TrialResult_Title_Success | "Success"
+# ../en-US.restext:853 | Gen3_Isolation_Smuggling_03_TrialResult_Title_Failure | "Shameful Display"
 title: '{trialOutcome == "success" ? "restext://Gen3_Isolation_Smuggling_03_TrialResult_Title_Success" : "restext://Gen3_Isolation_Smuggling_03_TrialResult_Title_Failure"}'
 layout: 'narration'
 nodes:
+- type: 'conditional'
+  if: 'round == 11'
+  then:
+  - type: 'let'
+    var: 'nextPassage'
+    expr: '"Gen3_Isolation_R2_Hub"' # ./Gen3_Isolation_R2_Hub.mws.yaml
+  else:
+  - type: 'let'
+    var: 'nextPassage'
+    expr: '"Gen3_Isolation_R3_Hub"' # ./Gen3_Isolation_R3_Hub.mws.yaml
+# ../.source/FearoftheUnknown_Eng_v15.cs:12000
+- type: 'text'
+  # ../en-US.restext:861 | "**Letter from {playerName..."
+  value: 'restext://Gen3_Isolation_Smuggling_03_TrialResult_Heading'
+# ../.source/FearoftheUnknown_Eng_v15.cs:12008
+- type: 'break'
+  style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:11990
 - type: 'switch'
   on: 'trialOutcome'
   cases:
   - match: 'success'
     nodes:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:12000
-    - type: 'text'
-      # ../en-US.restext:874 | "**Letter from {playerName..."
-      value: 'restext://Gen3_Isolation_Smuggling_03_TrialResult_Heading'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:12008
-    - type: 'break'
-      style: 'paragraph'
     # ../.source/FearoftheUnknown_Eng_v15.cs:12010
     - type: 'text'
-      # ../en-US.restext:870 | "Despite circumstantial ev..."
+      # ../en-US.restext:857 | "Despite circumstantial ev..."
       value: 'restext://Gen3_Isolation_Smuggling_03_TrialResult_Narrative_01'
     # ../.source/FearoftheUnknown_Eng_v15.cs:12011
     - type: 'break'
@@ -30,10 +40,10 @@ nodes:
     # ../.source/FearoftheUnknown_Eng_v15.cs:12015
     - type: 'popup'
       layout: 'setup'
-      # ../en-US.restext:28 | "Click to continue..."
+      # ../en-US.restext:27 | "Click to continue..."
       label: 'restext://Click_ToContinue'
-      target: '${round == 11 ? "Gen3_Isolation_R2_Hub" : "Gen3_Isolation_R3_Hub"}' # ./Gen3_Isolation_R2_Hub.mws.yaml, ./Gen3_Isolation_R3_Hub.mws.yaml
-      # ../en-US.restext:333 | "Close"
+      target: '${nextPassage}'
+      # ../en-US.restext:329 | "Close"
       okay: 'restext://UIButton_Close'
       snapshot: true
       header:
@@ -44,27 +54,20 @@ nodes:
       content:
       # ../.source/FearoftheUnknown_Eng_v15.cs:12132
       - type: 'text'
-        # ../en-US.restext:97 | "Nothing happens."
+        # ../en-US.restext:95 | "Nothing happens."
         value: 'restext://Directive_NothingHappens'
   - match: 'convicted'
     nodes:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:12027
-    - type: 'text'
-      # ../en-US.restext:874 | "**Letter from {playerName..."
-      value: 'restext://Gen3_Isolation_Smuggling_03_TrialResult_Heading'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:12035
-    - type: 'break'
-      style: 'paragraph'
     # ../.source/FearoftheUnknown_Eng_v15.cs:12037
     - type: 'text'
-      # ../en-US.restext:871 | "You should have seen the ..."
+      # ../en-US.restext:858 | "You should have seen the ..."
       value: 'restext://Gen3_Isolation_Smuggling_03_TrialResult_Narrative_02'
     # ../.source/FearoftheUnknown_Eng_v15.cs:12040
     - type: 'break'
       style: 'paragraph'
     # ../.source/FearoftheUnknown_Eng_v15.cs:12042
     - type: 'text'
-      # ../en-US.restext:872 | "We are dealing with the s..."
+      # ../en-US.restext:859 | "We are dealing with the s..."
       value: 'restext://Gen3_Isolation_Smuggling_03_TrialResult_Narrative_03'
     # ../.source/FearoftheUnknown_Eng_v15.cs:12043
     - type: 'break'
@@ -72,10 +75,10 @@ nodes:
     # ../.source/FearoftheUnknown_Eng_v15.cs:12047
     - type: 'popup'
       layout: 'setup'
-      # ../en-US.restext:28 | "Click to continue..."
+      # ../en-US.restext:27 | "Click to continue..."
       label: 'restext://Click_ToContinue'
-      target: '${round == 11 ? "Gen3_Isolation_R2_Hub" : "Gen3_Isolation_R3_Hub"}' # ./Gen3_Isolation_R2_Hub.mws.yaml, ./Gen3_Isolation_R3_Hub.mws.yaml
-      # ../en-US.restext:333 | "Close"
+      target: '${nextPassage}'
+      # ../en-US.restext:329 | "Close"
       okay: 'restext://UIButton_Close'
       snapshot: true
       header:
@@ -86,26 +89,19 @@ nodes:
       content:
       # ../.source/FearoftheUnknown_Eng_v15.cs:12155
       - type: 'text'
-        # ../en-US.restext:873 | "You **lose 1VP** and **ga..."
+        # ../en-US.restext:860 | "You **lose 1VP** and **ga..."
         value: 'restext://Gen3_Isolation_Smuggling_03_TrialResult_Directive_Convicted'
   default:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:12059
-  - type: 'text'
-    # ../en-US.restext:874 | "**Letter from {playerName..."
-    value: 'restext://Gen3_Isolation_Smuggling_03_TrialResult_Heading'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:12067
-  - type: 'break'
-    style: 'paragraph'
   # ../.source/FearoftheUnknown_Eng_v15.cs:12069
   - type: 'text'
-    # ../en-US.restext:867 | "My representation was eas..."
+    # ../en-US.restext:854 | "My representation was eas..."
     value: 'restext://Gen3_Isolation_Smuggling_03_TrialResult_Narrative_04'
   # ../.source/FearoftheUnknown_Eng_v15.cs:12072
   - type: 'break'
     style: 'paragraph'
   # ../.source/FearoftheUnknown_Eng_v15.cs:12074
   - type: 'text'
-    # ../en-US.restext:868 | "Ultimately, the blasted d..."
+    # ../en-US.restext:855 | "Ultimately, the blasted d..."
     value: 'restext://Gen3_Isolation_Smuggling_03_TrialResult_Narrative_05'
   # ../.source/FearoftheUnknown_Eng_v15.cs:12075
   - type: 'break'
@@ -113,10 +109,10 @@ nodes:
   # ../.source/FearoftheUnknown_Eng_v15.cs:12079
   - type: 'popup'
     layout: 'setup'
-    # ../en-US.restext:28 | "Click to continue..."
+    # ../en-US.restext:27 | "Click to continue..."
     label: 'restext://Click_ToContinue'
-    target: '${round == 11 ? "Gen3_Isolation_R2_Hub" : "Gen3_Isolation_R3_Hub"}' # ./Gen3_Isolation_R2_Hub.mws.yaml, ./Gen3_Isolation_R3_Hub.mws.yaml
-    # ../en-US.restext:333 | "Close"
+    target: '${nextPassage}'
+    # ../en-US.restext:329 | "Close"
     okay: 'restext://UIButton_Close'
     snapshot: true
     header:
@@ -127,14 +123,11 @@ nodes:
     content:
     # ../.source/FearoftheUnknown_Eng_v15.cs:12193
     - type: 'let'
-      var: '_rnd_trialVPLoss'
+      var: 'trialVPLoss'
       expr: 'rand_between(1, 2, "Gen3_Isolation_Smuggling_03_TrialResult_TrialVPLoss")'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:12187
-    - type: 'break'
-      style: 'paragraph'
     # ../.source/FearoftheUnknown_Eng_v15.cs:12189
     - type: 'text'
-      # ../en-US.restext:869 | "You **lose {_rnd_trialVPL..."
+      # ../en-US.restext:856 | "You **lose {trialVPLoss}VP**."
       value: 'restext://Gen3_Isolation_Smuggling_03_TrialResult_Directive_CaseDropped'
       lets:
-      - '_rnd_trialVPLoss'
+      - 'trialVPLoss'

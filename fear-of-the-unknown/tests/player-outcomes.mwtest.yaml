@@ -111,13 +111,13 @@ tests:
     identifiedPlayerCount: 1
     identified: { A: true }
   draws:
-    Gen3_Isolation_R2_ControlledExperiment_02_TownHallDestroyed_JunkPalaceOffer: 3
+    Gen3_Isolation_R2_ControlledExperiment_02_TownHallDestroyed_CreepyLoss: 3
   steps:
   - expect:
       shows:
-      - { key: Gen3_Isolation_R2_ControlledExperiment_02_TownHallDestroyed_Directive_LoseCreepy, with: { player: 'A', _rnd_creepyLoss: '3' } }
+      - { key: Gen3_Isolation_R2_ControlledExperiment_02_TownHallDestroyed_Directive_LoseCreepy, with: { player: 'A', creepyLoss: '3' } }
       hides:
-      - { key: Gen3_Isolation_R2_ControlledExperiment_02_TownHallDestroyed_Directive_LoseCreepy, with: { player: 'B', _rnd_creepyLoss: '3' } }
+      - { key: Gen3_Isolation_R2_ControlledExperiment_02_TownHallDestroyed_Directive_LoseCreepy, with: { player: 'B', creepyLoss: '3' } }
 
 - name: 'Players without a verified identity lose VP'
   start: Gen3_Isolation_R3_GenerationEnd_02_IdentityVerification
@@ -436,9 +436,10 @@ tests:
     players: ['A', 'B']
     playerName: { A: 'Ada', B: 'Ben' }
     winner: 'B'
+    warden: 'butcher'
     warriors: { A: { name: 'Titan_1' }, B: { name: 'Goliath_2' } }
   steps:
-  - expect: { shows: [Ending_PeaceInDefiance_Heading, Ending_PeaceInDefiance_Narrative_FamilyCreation_Fragment], hides: [Ending_PeaceInDefiance_Heading_SharedWin] }
+  - expect: { shows: [Ending_PeaceInDefiance_Heading, Ending_PeaceInDefiance_Narrative_FamilyCreation_Butcher], hides: [Ending_PeaceInDefiance_Heading_SharedWin] }
 
 - name: 'Ending_PeaceInDefiance names nobody on a shared win'
   start: Ending_PeaceInDefiance
@@ -447,9 +448,10 @@ tests:
     players: ['A', 'B']
     playerName: { A: 'Ada', B: 'Ben' }
     winner: ''
+    warden: 'butcher'
     warriors: { A: { name: 'Titan_1' }, B: { name: 'Goliath_2' } }
   steps:
-  - expect: { shows: [Ending_PeaceInDefiance_Heading_SharedWin], hides: [Ending_PeaceInDefiance_Heading, Ending_PeaceInDefiance_Narrative_FamilyCreation_Fragment] }
+  - expect: { shows: [Ending_PeaceInDefiance_Heading_SharedWin], hides: [Ending_PeaceInDefiance_Heading, Ending_PeaceInDefiance_Narrative_FamilyCreation_Butcher] }
 
 - name: 'Ending_TakingCharge names the winner'
   start: Ending_TakingCharge
@@ -459,7 +461,7 @@ tests:
     playerName: { A: 'Ada', B: 'Ben' }
     winner: 'B'
   steps:
-  - expect: { shows: [Ending_TakingCharge_Heading_Opening_Fragment], hides: [Ending_TakingCharge_Heading_SharedWin] }
+  - expect: { shows: [Ending_TakingCharge_Heading], hides: [Ending_TakingCharge_Heading_SharedWin] }
 
 - name: 'Ending_TakingCharge names nobody on a shared win'
   start: Ending_TakingCharge
@@ -469,7 +471,7 @@ tests:
     playerName: { A: 'Ada', B: 'Ben' }
     winner: ''
   steps:
-  - expect: { shows: [Ending_TakingCharge_Heading_SharedWin], hides: [Ending_TakingCharge_Heading_Opening_Fragment] }
+  - expect: { shows: [Ending_TakingCharge_Heading_SharedWin], hides: [Ending_TakingCharge_Heading] }
 
 - name: 'Ending_TakingCharge is the count''s letter when the cure was accepted, whoever won'
   start: Ending_TakingCharge
@@ -480,4 +482,4 @@ tests:
     winner: ''
     businessmanCureRequest: 'accepted'
   steps:
-  - expect: { shows: [Ending_TakingCharge_Heading_CureAccepted_Fragment], hides: [Ending_TakingCharge_Heading_SharedWin] }
+  - expect: { shows: [Ending_TakingCharge_Heading_CureAccepted], hides: [Ending_TakingCharge_Heading_SharedWin] }

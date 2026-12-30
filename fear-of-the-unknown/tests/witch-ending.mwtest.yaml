@@ -73,7 +73,7 @@ tests:
     newspaper: 'ledger'
     townName: 'Rookford'
     wallBuilt: false
-  draws: { Gen3_Tension_R1_Intro_03_DonationsToStrength_WallHeightTwoPlayers: 5 }
+  draws: { Gen3_Tension_R1_Intro_03_DonationsToStrength_BricksNeededTwoPlayers: 5 }
   steps:
   - accept: UIButton_Confirm
   - follow: Click_ToContinue
@@ -81,8 +81,8 @@ tests:
   - accept: Click_ToContinue
   - expect:
       passage: Gen3_Tension_R1_Intro_03_DonationsToStrength
-      vars: { generationTwoOutcome: 'witch', wallHeight: 5 }
-      shows: [Gen3_Tension_R1_Intro_03_DonationsToStrength_Directive_CountBricks]
+      vars: { generationTwoOutcome: 'witch' }
+      shows: [Gen3_Tension_R1_Intro_03_DonationsToStrength_Directive_CountBricks, { key: Gen3_Tension_R1_Intro_03_DonationsToStrength_Directive_WallBuilt_Fragment, with: { bricksNeeded: 5 } }]
   - follow: Gen3_Tension_R1_Intro_03_DonationsToStrength_Click_WallBuilt
   - expect: { passage: Gen3_Tension_R1_Intro_06_SupportOfOthers, vars: { wallBuilt: true } }
 
@@ -98,7 +98,7 @@ tests:
     newspaper: 'ledger'
     townName: 'Rookford'
     wallBuilt: true
-  draws: { Gen3_Tension_R1_Intro_03_DonationsToStrength_WallHeightThreePlayers: 6 }
+  draws: { Gen3_Tension_R1_Intro_03_DonationsToStrength_BricksNeededThreePlayers: 8 }
   steps:
   - accept: UIButton_Confirm
   - follow: Click_ToContinue
@@ -106,8 +106,8 @@ tests:
   - accept: Click_ToContinue
   - expect:
       passage: Gen3_Tension_R1_Intro_03_DonationsToStrength
-      vars: { generationTwoOutcome: 'witch', wallHeight: 8 }
-      shows: [Gen3_Tension_R1_Intro_03_DonationsToStrength_Directive_CountBricks]
+      vars: { generationTwoOutcome: 'witch' }
+      shows: [Gen3_Tension_R1_Intro_03_DonationsToStrength_Directive_CountBricks, { key: Gen3_Tension_R1_Intro_03_DonationsToStrength_Directive_WallBuilt_Fragment, with: { bricksNeeded: 8 } }]
   - follow: Gen3_Tension_R1_Intro_03_DonationsToStrength_Click_WallBuilt
   - expect: { passage: Gen3_Tension_R1_Intro_06_SupportOfOthers, vars: { wallBuilt: true } }
 
@@ -123,7 +123,7 @@ tests:
     newspaper: 'ledger'
     townName: 'Rookford'
     wallBuilt: true
-  draws: { Gen3_Tension_R1_Intro_03_DonationsToStrength_WallHeightFourPlayers: 6 }
+  draws: { Gen3_Tension_R1_Intro_03_DonationsToStrength_BricksNeededFourPlayers: 9 }
   steps:
   - accept: UIButton_Confirm
   - follow: Click_ToContinue
@@ -131,8 +131,8 @@ tests:
   - accept: Click_ToContinue
   - expect:
       passage: Gen3_Tension_R1_Intro_03_DonationsToStrength
-      vars: { generationTwoOutcome: 'witch', wallHeight: 9 }
-      shows: [Gen3_Tension_R1_Intro_03_DonationsToStrength_Directive_CountBricks]
+      vars: { generationTwoOutcome: 'witch' }
+      shows: [Gen3_Tension_R1_Intro_03_DonationsToStrength_Directive_CountBricks, { key: Gen3_Tension_R1_Intro_03_DonationsToStrength_Directive_WallBuilt_Fragment, with: { bricksNeeded: 9 } }]
   - follow: Gen3_Tension_R1_Intro_03_DonationsToStrength_Click_WallNotBuilt
   - expect: { passage: Gen3_Tension_R1_Intro_04_InvestmentReward, vars: { wallBuilt: false } }
 
@@ -148,7 +148,7 @@ tests:
     newspaper: 'ledger'
     townName: 'Rookford'
     wallBuilt: false
-  draws: { Gen3_Tension_R1_Intro_03_DonationsToStrength_WallHeightTwoPlayers: 2 }
+  draws: { Gen3_Tension_R1_Intro_03_DonationsToStrength_BricksNeededTwoPlayers: 2 }
   steps:
   - accept: UIButton_Confirm
   - follow: Click_ToContinue
@@ -156,8 +156,8 @@ tests:
   - accept: Click_ToContinue
   - expect:
       passage: Gen3_Tension_R1_Intro_03_DonationsToStrength
-      vars: { generationTwoOutcome: 'witch', wallHeight: 2 }
-      shows: [Gen3_Tension_R1_Intro_03_DonationsToStrength_Directive_CountBricks]
+      vars: { generationTwoOutcome: 'witch' }
+      shows: [Gen3_Tension_R1_Intro_03_DonationsToStrength_Directive_CountBricks, { key: Gen3_Tension_R1_Intro_03_DonationsToStrength_Directive_WallBuilt_Fragment, with: { bricksNeeded: 2 } }]
   - follow: Gen3_Tension_R1_Intro_03_DonationsToStrength_Click_WallNotBuilt
   - expect: { passage: Gen3_Tension_R1_Intro_04_InvestmentReward, vars: { wallBuilt: false } }
 

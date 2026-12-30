@@ -79,7 +79,7 @@ tests:
   start: Gen3_Tension_R2_Theft_03_BidResult
   vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, featuredPlayer: 'A', tensionResult: 'bad', caravanPath: 'tension', round: 14, obsessionPenaltyVP: 5 }
   draws:
-    Shared_CaravanVisit_01_Check_CaravanOrTensionR3: ['Gen3_Tension_R3_Hub', 'Gen3_Tension_R3_Hub', 'Shared_CaravanVisit_02_Visit']
+    Shared_CaravanVisit_01_Check_VisitRoll: 2
   steps:
   - follow: Gen3_Tension_R2_Theft_03_BidResult_Choice_StealResources
   - expect: { vars: { resourcesStolen: true } }
@@ -90,7 +90,7 @@ tests:
   start: Gen3_Tension_R2_Theft_03_BidResult
   vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, featuredPlayer: 'A', tensionResult: 'bad', caravanPath: 'tension', round: 14, obsessionPenaltyVP: 5 }
   draws:
-    Shared_CaravanVisit_01_Check_CaravanOrTensionR3: ['Gen3_Tension_R3_Hub', 'Gen3_Tension_R3_Hub', 'Shared_CaravanVisit_02_Visit']
+    Shared_CaravanVisit_01_Check_VisitRoll: 2
   steps:
   - follow: Gen3_Tension_R2_Theft_03_BidResult_Choice_RemainEthical
   - expect: { vars: { resourcesStolen: false } }
@@ -101,7 +101,7 @@ tests:
   start: Gen3_Tension_R2_Theft_03_VoteResult
   vars: { playerCount: 3, players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }, featuredPlayer: 'A', tensionResult: 'bad', caravanPath: 'tension', round: 14, obsessionPenaltyVP: 5 }
   draws:
-    Shared_CaravanVisit_01_Check_CaravanOrTensionR3: ['Gen3_Tension_R3_Hub', 'Gen3_Tension_R3_Hub', 'Shared_CaravanVisit_02_Visit']
+    Shared_CaravanVisit_01_Check_VisitRoll: 2
   steps:
   - follow: Gen3_Tension_R2_Theft_03_VoteResult_Choice_VotedToSteal
   - expect: { vars: { resourcesStolen: true } }
@@ -112,7 +112,7 @@ tests:
   start: Gen3_Tension_R2_Theft_03_VoteResult
   vars: { playerCount: 3, players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }, featuredPlayer: 'A', tensionResult: 'bad', caravanPath: 'tension', round: 14, obsessionPenaltyVP: 5 }
   draws:
-    Shared_CaravanVisit_01_Check_CaravanOrTensionR3: ['Gen3_Tension_R3_Hub', 'Gen3_Tension_R3_Hub', 'Shared_CaravanVisit_02_Visit']
+    Shared_CaravanVisit_01_Check_VisitRoll: 2
   steps:
   - follow: Gen3_Tension_R2_Theft_03_VoteResult_Choice_VotedAgainst
   - expect: { vars: { resourcesStolen: false } }
@@ -135,7 +135,7 @@ tests:
   start: Gen3_Tension_R2_Hub
   vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, featuredPlayer: 'A', tensionResult: 'good', tensionR2SetupDone: true, caravanPath: 'tension' }
   draws:
-    Shared_CaravanVisit_01_Check_CaravanOrTensionR3: ['Gen3_Tension_R3_Hub', 'Gen3_Tension_R3_Hub', 'Shared_CaravanVisit_02_Visit']
+    Shared_CaravanVisit_01_Check_VisitRoll: 2
   steps:
   - accept: Click_EndRound_NextRound
   - expect: { passage: Gen3_Tension_R3_Hub, vars: { resourcesStolen: false }, hides: [Gen3_Tension_R3_Hub_Heading_ObsessionPenalty, Gen3_Tension_R3_Hub_Directive_ObsessionPenalty] }

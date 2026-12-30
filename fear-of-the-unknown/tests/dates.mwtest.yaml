@@ -15,12 +15,12 @@ tests:
   steps:
   - expect:
       vars: { lastDate: { day: 28, month: 12, year: 1894 }, lastDatedRound: 10 }
-      shows: [{ key: Shared_JournalHeading_Heading_WriterAndDate_Fragment, with: { featuredPlayer: 'B', monthName: 'restext://Calendar_December', lastDate: { day: 28, month: 12, year: 1894 } } }]
+      shows: [{ key: Shared_JournalHeading_Heading, with: { featuredPlayer: 'B', monthName: 'restext://Calendar_December', lastDate: { day: 28, month: 12, year: 1894 } } }]
   - accept: UIButton_ContinueEllipsis
   - expect:
       passage: Gen3_Isolation_R1_ControlledExperiment_02_ExperimentSelect
       vars: { lastDate: { day: 3, month: 2, year: 1895 } }
-      shows: [{ key: Shared_JournalHeading_Heading_WriterAndDate_Fragment, with: { featuredPlayer: 'B', monthName: 'restext://Calendar_February', lastDate: { day: 3, month: 2, year: 1895 } } }]
+      shows: [{ key: Shared_JournalHeading_Heading, with: { featuredPlayer: 'B', monthName: 'restext://Calendar_February', lastDate: { day: 3, month: 2, year: 1895 } } }]
 
 - name: 'A round''s first date carries on from the last one when that is later'
   start: Gen3_Isolation_R1_ControlledExperiment_01_SmugglingOffer
@@ -60,7 +60,7 @@ tests:
   - expect:
       passage: Gen3_Tension_R1_Intro_02_TwoSides
       vars: { lastDate: { day: 1, month: 5, year: 1892 } }
-      shows: [{ key: Shared_JournalHeading_Heading_WriterAndDate_Fragment, with: { monthName: 'restext://Calendar_May' } }]
+      shows: [{ key: Shared_JournalHeading_Heading, with: { monthName: 'restext://Calendar_May' } }]
   - accept: Click_ToContinue
   - expect: { passage: Gen3_Tension_R1_Intro_03_DonationsToStrength, vars: { lastDate: { day: 1, month: 6, year: 1892 } } }
 
@@ -177,7 +177,7 @@ tests:
   - input: { warriors: { B: { name: 'Anvil' } } }
   - accept: UIButton_Continue
   - follow: Click_ToContinue_Lower
-  - expect: { passage: Gen3_Privatized_R3_GenerationEnd_09_MainEvent, vars: { lastDate: { day: 11, month: 5, year: 1914 } }, shows: [Shared_JournalHeading_Heading_WriterAndDate_Fragment] }
+  - expect: { passage: Gen3_Privatized_R3_GenerationEnd_09_MainEvent, vars: { lastDate: { day: 11, month: 5, year: 1914 } }, shows: [Shared_JournalHeading_Heading] }
 
 - name: 'The players'' Obsession journals share a date, one month after the letter before them'
   start: Gen2_Shared_R1_Obsession_01_Relapse
