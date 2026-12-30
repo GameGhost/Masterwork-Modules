@@ -2,9 +2,9 @@
 ---
 format: 'mws/0.6'
 passage_id: 'Gen2_Martial_R3_Hub'
-# ../en-US.restext:251 | "Martial Law"
+# ../en-US.restext:248 | "Martial Law"
 title: 'restext://Title_MartialLaw'
-# ../en-US.restext:250 | "Late Years"
+# ../en-US.restext:247 | "Late Years"
 subtitle: 'restext://Title_LateYears'
 tags:
 - 'HUB'
@@ -12,19 +12,9 @@ layout: 'hub_late'
 nodes:
 - type: 'let'
   var: 'losingFactionText'
-  # ../en-US.restext:273 | Faction_UnifiedMonarchists | "Unified Monarchists"
-  # ../en-US.restext:261 | Faction_Separatists | "Separatists"
+  # ../en-US.restext:270 | Faction_UnifiedMonarchists | "Unified Monarchists"
+  # ../en-US.restext:258 | Faction_Separatists | "Separatists"
   expr: 'losingFaction == "unifiedMonarchists" ? "restext://Faction_UnifiedMonarchists" : "restext://Faction_Separatists"'
-- type: 'let'
-  var: 'separatistIncentiveText'
-  # ../en-US.restext:1333 | Gen2_Martial_R1_Intro_03_AdvancedWeaponry_SeparatistBarracksIncentive3_1 | "you may gain 1 Caretaker ..."
-  # ../en-US.restext:1334 | Gen2_Martial_R1_Intro_03_AdvancedWeaponry_SeparatistBarracksIncentive3_2 | "you may gain 1 Knowledge ..."
-  expr: 'separatistBarracksIncentive3 == "gainCaretaker" ? "restext://Gen2_Martial_R1_Intro_03_AdvancedWeaponry_SeparatistBarracksIncentive3_1" : "restext://Gen2_Martial_R1_Intro_03_AdvancedWeaponry_SeparatistBarracksIncentive3_2"'
-- type: 'let'
-  var: 'monarchistIncentiveText'
-  # ../en-US.restext:1335 | Gen2_Martial_R1_Intro_03_AdvancedWeaponry_MonarchistBarracksIncentive3_1 | "no bonus."
-  # ../en-US.restext:1336 | Gen2_Martial_R1_Intro_03_AdvancedWeaponry_MonarchistBarracksIncentive3_2 | "$1 for your efforts."
-  expr: 'monarchistBarracksIncentive3 == "none" ? "restext://Gen2_Martial_R1_Intro_03_AdvancedWeaponry_MonarchistBarracksIncentive3_1" : "restext://Gen2_Martial_R1_Intro_03_AdvancedWeaponry_MonarchistBarracksIncentive3_2"'
 # ../.source/ATimeofWar_Eng_v8.cs:4960
 - type: 'assign'
   var: 'round'
@@ -36,6 +26,16 @@ nodes:
   - type: 'assign'
     var: 'martialR3SetupDone'
     expr: 'true'
+  - type: 'conditional'
+    if: 'winningFaction == "separatists"'
+    then:
+    - type: 'assign'
+      var: 'separatistBarracksIncentive3'
+      expr: '["gainCaretaker", "gainKnowledgeAndVP"].shuffled("Gen2_Martial_R3_Hub_SeparatistBarracksIncentive")[0]'
+    else:
+    - type: 'assign'
+      var: 'monarchistBarracksIncentive3'
+      expr: '["none", "gainMoney"].shuffled("Gen2_Martial_R3_Hub_MonarchistBarracksIncentive")[0]'
   # ../.source/ATimeofWar_Eng_v8.cs:4965
   - type: 'conditional'
     if: 'secondBuildingDestroyed'
@@ -43,7 +43,7 @@ nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:4969
     - type: 'popup'
       layout: 'setup'
-      # ../en-US.restext:276 | "Accept"
+      # ../en-US.restext:273 | "Accept"
       okay: 'restext://UIButton_Accept'
       header:
       # ../.source/ATimeofWar_Eng_v8.cs:4973
@@ -53,41 +53,26 @@ nodes:
       content:
       # ../.source/ATimeofWar_Eng_v8.cs:4975
       - type: 'text'
-        # ../en-US.restext:57 | "One of the buildings in t..."
+        # ../en-US.restext:55 | "One of the buildings in t..."
         value: 'restext://Directive_BuildingTargetedTurnToSabotagePage'
         lets:
         - 'losingFactionText'
 # ../.source/ATimeofWar_Eng_v8.cs:4990
 - type: 'section'
-  # ../en-US.restext:177 | "**Turn the Tide**"
+  # ../en-US.restext:176 | "**Turn the Tide**"
   title: 'restext://Heading_TurnTheTide'
   style: 'hub-card'
   content:
-  # ../.source/ATimeofWar_Eng_v8.cs:4998
-  - type: 'text'
-    # ../en-US.restext:111 | "The {losingFactionText} a..."
-    value: 'restext://Directive_LosingFactionDesperateAdvancedWeaponry_Fragment'
-    lets:
-    - 'losingFactionText'
-  # ../.source/ATimeofWar_Eng_v8.cs:5007
   - type: 'conditional'
     if: 'losingFaction == "separatists"'
     then:
-    # ../.source/ATimeofWar_Eng_v8.cs:5011
     - type: 'text'
-      # ../en-US.restext:220 | "**gain a Knowledge of you..."
-      value: 'restext://Reward_GainKnowledgeChoiceFromSupply'
+      # ../en-US.restext:109 | "The Separatists are despe..."
+      value: 'restext://Directive_TurnTheTide_Separatists'
     else:
-    # ../.source/ATimeofWar_Eng_v8.cs:5018
     - type: 'text'
-      # ../en-US.restext:219 | "**gain $2 from the supply**"
-      value: 'restext://Reward_Gain2FromSupply'
-  # ../.source/ATimeofWar_Eng_v8.cs:5021
-  - type: 'text'
-    # ../en-US.restext:55 | " as a gift from the {losi..."
-    value: 'restext://Directive_AsGiftFromLosingFaction_Fragment'
-    lets:
-    - 'losingFactionText'
+      # ../en-US.restext:110 | "The Unified Monarchists a..."
+      value: 'restext://Directive_TurnTheTide_UnifiedMonarchists'
 # ../.source/ATimeofWar_Eng_v8.cs:5026
 - type: 'break'
   style: 'paragraph'
@@ -97,97 +82,86 @@ nodes:
   then:
   # ../.source/ATimeofWar_Eng_v8.cs:5032
   - type: 'section'
-    # ../en-US.restext:172 | "{icon:storybooktoken} **W..."
+    # ../en-US.restext:171 | "{icon:storybooktoken} **W..."
     title: 'restext://Heading_StorybookToken_WeaponsBonus'
     style: 'hub-card'
     content:
     # ../.source/ATimeofWar_Eng_v8.cs:5041
     - type: 'text'
-      # ../en-US.restext:72 | "The first player to compl..."
+      # ../en-US.restext:74 | "The first player to compl..."
       value: 'restext://Directive_FirstPlayerComplete2AdvancedWeaponry_Fragment'
     # ../.source/ATimeofWar_Eng_v8.cs:5047
     - type: 'link'
-      # ../en-US.restext:24 | "clicks here for a special..."
+      # ../en-US.restext:23 | "clicks here for a special..."
       label: 'restext://Click_ClicksHereSpecialBonus_Typo'
       target: 'Gen2_Martial_WeaponsBonus_01_PlayerSelect' # ./Gen2_Martial_WeaponsBonus_01_PlayerSelect.mws.yaml
       snapshot: true
   # ../.source/ATimeofWar_Eng_v8.cs:5049
   - type: 'break'
     style: 'paragraph'
-# ../.source/ATimeofWar_Eng_v8.cs:5052
-- type: 'switch'
-  on: 'winningFaction'
-  cases:
-  - match: 'unifiedMonarchists'
-    nodes:
-    # ../.source/ATimeofWar_Eng_v8.cs:5054
-    - type: 'conditional'
-      if: 'sabotagedBuilding1 != "barracks"'
-      then:
-      # ../.source/ATimeofWar_Eng_v8.cs:5058
-      - type: 'section'
-        # ../en-US.restext:143 | "**Military Demands - Barr..."
-        title: 'restext://Heading_MilitaryDemandsBarracks'
-        style: 'hub-card'
-        content:
-        # ../.source/ATimeofWar_Eng_v8.cs:5071
+- type: 'conditional'
+  if: 'sabotagedBuilding1 != "barracks"'
+  then:
+  - type: 'conditional'
+    if: 'winningFaction == "unifiedMonarchists"'
+    then:
+    - type: 'section'
+      # ../en-US.restext:142 | "**Military Demands - Barr..."
+      title: 'restext://Heading_MilitaryDemandsBarracks'
+      style: 'hub-card'
+      content:
+      - type: 'text'
+        # ../en-US.restext:78 | "The Monarchy demands a co..."
+        value: 'restext://Directive_MonarchyDemandsServiceBarracksPenalty'
+      - type: 'break'
+        style: 'paragraph'
+      - type: 'conditional'
+        if: 'monarchistBarracksIncentive3 == "none"'
+        then:
         - type: 'text'
-          # ../en-US.restext:77 | "The Monarchy demands a co..."
-          value: 'restext://Directive_MonarchyDemandsServiceBarracksPenalty'
-        # ../.source/ATimeofWar_Eng_v8.cs:5075
-        - type: 'break'
-          style: 'paragraph'
-        # ../.source/ATimeofWar_Eng_v8.cs:5077
+          # ../en-US.restext:89 | "When placing a piece on t..."
+          value: 'restext://Directive_PlaceOnBarracksNoBonus'
+        else:
         - type: 'text'
-          # ../en-US.restext:522 | "When placing a piece on t..."
-          value: 'restext://Gen2_Martial_R3_Hub_Directive_01'
-          lets:
-          - 'monarchistIncentiveText'
-  - match: 'separatists'
-    nodes:
-    # ../.source/ATimeofWar_Eng_v8.cs:5087
-    - type: 'conditional'
-      if: 'sabotagedBuilding1 != "barracks"'
-      then:
-      # ../.source/ATimeofWar_Eng_v8.cs:5091
-      - type: 'section'
-        # ../en-US.restext:144 | "**Military Incentive - Ba..."
-        title: 'restext://Heading_MilitaryIncentiveBarracks'
-        style: 'hub-card'
-        content:
-        # ../.source/ATimeofWar_Eng_v8.cs:5099
+          # ../en-US.restext:515 | "When placing a piece on t..."
+          value: 'restext://Gen2_Martial_R3_Hub_Directive_MonarchistIncentive_GainMoney'
+    else:
+    - type: 'section'
+      # ../en-US.restext:143 | "**Military Incentive - Ba..."
+      title: 'restext://Heading_MilitaryIncentiveBarracks'
+      style: 'hub-card'
+      content:
+      - type: 'text'
+        # ../en-US.restext:100 | "The Separatists urge citi..."
+        value: 'restext://Directive_SeparatistsUrgeRallyReward'
+      - type: 'break'
+        style: 'paragraph'
+      - type: 'conditional'
+        if: 'separatistBarracksIncentive3 == "gainCaretaker"'
+        then:
         - type: 'text'
-          # ../en-US.restext:101 | "The Separatists urge citi..."
-          value: 'restext://Directive_SeparatistsUrgeRallyReward'
-        # ../.source/ATimeofWar_Eng_v8.cs:5102
-        - type: 'break'
-          style: 'paragraph'
-        # ../.source/ATimeofWar_Eng_v8.cs:5104
+          # ../en-US.restext:516 | "When placing a piece on t..."
+          value: 'restext://Gen2_Martial_R3_Hub_Directive_SeparatistIncentive_GainCaretaker'
+        else:
         - type: 'text'
-          # ../en-US.restext:523 | "When placing a piece on t..."
-          value: 'restext://Gen2_Martial_R3_Hub_Directive_02'
-          lets:
-          - 'separatistIncentiveText'
-    # ../.source/ATimeofWar_Eng_v8.cs:5111
-    - type: 'break'
-      style: 'paragraph'
+          # ../en-US.restext:517 | "When placing a piece on t..."
+          value: 'restext://Gen2_Martial_R3_Hub_Directive_SeparatistIncentive_GainKnowledgeAndVP'
+  - type: 'break'
+    style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:5114
 - type: 'conditional'
   if: 'bribeSucceeded'
   then:
-  # ../.source/ATimeofWar_Eng_v8.cs:5116
-  - type: 'break'
-    style: 'paragraph'
   # ../.source/ATimeofWar_Eng_v8.cs:5120
   - type: 'section'
-    # ../en-US.restext:135 | "**Everything is a Weapon**"
+    # ../en-US.restext:134 | "**Everything is a Weapon**"
     title: 'restext://Heading_EverythingIsAWeapon'
     style: 'hub-card'
     content:
     # ../.source/ATimeofWar_Eng_v8.cs:5129
     - type: 'text'
-      # ../en-US.restext:524 | "When Performing an Experi..."
-      value: 'restext://Gen2_Martial_R3_Hub_Directive_03'
+      # ../en-US.restext:518 | "When Performing an Experi..."
+      value: 'restext://Gen2_Martial_R3_Hub_Directive'
   # ../.source/ATimeofWar_Eng_v8.cs:5137
   - type: 'break'
     style: 'paragraph'
@@ -197,7 +171,7 @@ nodes:
   then:
   # ../.source/ATimeofWar_Eng_v8.cs:5146
   - type: 'section'
-    # ../en-US.restext:148 | "**Outpost**"
+    # ../en-US.restext:147 | "**Outpost**"
     title: 'restext://Heading_OutpostBold'
     style: 'hub-card'
     content:
@@ -207,7 +181,7 @@ nodes:
       value: 'restext://Directive_OutpostOpenForTrading_Fragment'
     # ../.source/ATimeofWar_Eng_v8.cs:5158
     - type: 'link'
-      # ../en-US.restext:34 | "Click here for an explana..."
+      # ../en-US.restext:33 | "Click here for an explana..."
       label: 'restext://Click_HereForOutpostExplanation'
       target: 'Gen2_Martial_OutpostRules' # ./Gen2_Martial_OutpostRules.mws.yaml
       snapshot: true
@@ -221,10 +195,10 @@ nodes:
   # ../.source/ATimeofWar_Eng_v8.cs:5170
   - type: 'popup'
     layout: 'end_of_round'
-    # ../en-US.restext:525 | "Click here at the End of ..."
+    # ../en-US.restext:519 | "Click here at the End of ..."
     label: 'restext://Gen2_Martial_R3_Hub_Button'
     target: 'Gen2_Martial_R3_GenerationEnd_01_BarracksService' # ./Gen2_Martial_R3_GenerationEnd_01_BarracksService.mws.yaml
-    # ../en-US.restext:280 | "End of Round"
+    # ../en-US.restext:277 | "End of Round"
     okay: 'restext://UIButton_EndOfRound'
     onclose:
     - type: 'assign'
@@ -233,10 +207,10 @@ nodes:
     snapshot: true
     content:
     - type: 'text'
-      # ../en-US.restext:227 | "The Late Years of the Sec..."
+      # ../en-US.restext:224 | "The Late Years of the Sec..."
       value: 'restext://Round_GenerationII_LateEnded'
     - type: 'break'
       style: 'paragraph'
     - type: 'text'
-      # ../en-US.restext:223 | "Perform any End of Round ..."
+      # ../en-US.restext:220 | "Perform any End of Round ..."
       value: 'restext://Round_EndOfRoundActions_Rule'

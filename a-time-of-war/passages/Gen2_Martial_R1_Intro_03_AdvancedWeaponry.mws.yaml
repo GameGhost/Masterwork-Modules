@@ -2,20 +2,20 @@
 ---
 format: 'mws/0.6'
 passage_id: 'Gen2_Martial_R1_Intro_03_AdvancedWeaponry'
-# ../en-US.restext:1324 | "A Few Improvements"
+# ../en-US.restext:1307 | "A Few Improvements"
 title: 'restext://Gen2_Martial_R1_Intro_03_AdvancedWeaponry_Title'
 layout: 'narration'
 nodes:
 # ../.source/ATimeofWar_Eng_v8.cs:19789
 - type: 'text'
-  # ../en-US.restext:1325 | "I was quick to suggest a ..."
+  # ../en-US.restext:1308 | "I was quick to suggest a ..."
   value: 'restext://Gen2_Martial_R1_Intro_03_AdvancedWeaponry_Narrative_01'
 # ../.source/ATimeofWar_Eng_v8.cs:19797
 - type: 'break'
   style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:19799
 - type: 'text'
-  # ../en-US.restext:1326 | "While the rumors of my pa..."
+  # ../en-US.restext:1309 | "While the rumors of my pa..."
   value: 'restext://Gen2_Martial_R1_Intro_03_AdvancedWeaponry_Narrative_02'
 # ../.source/ATimeofWar_Eng_v8.cs:19800
 - type: 'break'
@@ -23,10 +23,10 @@ nodes:
 # ../.source/ATimeofWar_Eng_v8.cs:19804
 - type: 'popup'
   layout: 'setup'
-  # ../en-US.restext:26 | "Click to continue..."
+  # ../en-US.restext:25 | "Click to continue..."
   label: 'restext://Click_ToContinue'
   target: 'Gen2_Martial_R1_Hub' # ./Gen2_Martial_R1_Hub.mws.yaml
-  # ../en-US.restext:277 | "Close"
+  # ../en-US.restext:274 | "Close"
   okay: 'restext://UIButton_Close'
   snapshot: true
   header:
@@ -37,54 +37,16 @@ nodes:
   content:
   # ../.source/ATimeofWar_Eng_v8.cs:19842
   - type: 'text'
-    # ../en-US.restext:1327 | "Retrieve the **Advanced W..."
+    # ../en-US.restext:1310 | "Retrieve the **Advanced W..."
     value: 'restext://Gen2_Martial_R1_Intro_03_AdvancedWeaponry_Directive_01'
   # ../.source/ATimeofWar_Eng_v8.cs:19850
   - type: 'break'
     style: 'paragraph'
   # ../.source/ATimeofWar_Eng_v8.cs:19852
   - type: 'text'
-    # ../en-US.restext:1328 | "Each player then draws an..."
+    # ../en-US.restext:1311 | "Each player then draws an..."
     value: 'restext://Gen2_Martial_R1_Intro_03_AdvancedWeaponry_Directive_02'
-# ../.source/ATimeofWar_Eng_v8.cs:19806
-- type: 'assign'
-  var: 'separatistBarracksIncentive1'
-  expr: '["loseCreepy", "gainVP"].shuffled("Gen2_Martial_R1_Intro_03_AdvancedWeaponry_SeparatistBarracksIncentive1")[0]'
-# ../.source/ATimeofWar_Eng_v8.cs:19807
-- type: 'assign'
-  var: 'separatistBarracksIncentive2'
-  expr: '["gainKnowledge", "buyCaretaker"].shuffled("Gen2_Martial_R1_Intro_03_AdvancedWeaponry_SeparatistBarracksIncentive2")[0]'
-# ../.source/ATimeofWar_Eng_v8.cs:19808
-- type: 'assign'
-  var: 'separatistBarracksIncentive3'
-  expr: '["gainCaretaker", "gainKnowledgeAndVP"].shuffled("Gen2_Martial_R1_Intro_03_AdvancedWeaponry_SeparatistBarracksIncentive3")[0]'
-# ../.source/ATimeofWar_Eng_v8.cs:19809
-- type: 'assign'
-  var: 'monarchistBarracksIncentive3'
-  expr: '["none", "gainMoney"].shuffled("Gen2_Martial_R1_Intro_03_AdvancedWeaponry_MonarchistBarracksIncentive3")[0]'
 # ../.source/ATimeofWar_Eng_v8.cs:19810
 - type: 'assign'
   var: 'resistanceVictoryThreshold'
   expr: 'rand_between(1, 2, "Gen2_Martial_R1_Intro_03_AdvancedWeaponry_ResistanceVictoryThreshold")'
-# ../.source/ATimeofWar_Eng_v8.cs:19811
-- type: 'switch'
-  on: 'playerCount'
-  cases:
-  - match: 2
-    nodes:
-    # ../.source/ATimeofWar_Eng_v8.cs:19813
-    - type: 'assign'
-      var: 'advancedWeaponryThreshold'
-      expr: 'rand_between(2, 4, "Gen2_Martial_R1_Intro_03_AdvancedWeaponry_AdvancedWeaponryThresholdTwoPlayers")'
-  - match: 3
-    nodes:
-    # ../.source/ATimeofWar_Eng_v8.cs:19817
-    - type: 'assign'
-      var: 'advancedWeaponryThreshold'
-      expr: 'rand_between(3, 5, "Gen2_Martial_R1_Intro_03_AdvancedWeaponry_AdvancedWeaponryThresholdThreePlayers")'
-  - match: 4
-    nodes:
-    # ../.source/ATimeofWar_Eng_v8.cs:19821
-    - type: 'assign'
-      var: 'advancedWeaponryThreshold'
-      expr: 'rand_between(4, 6, "Gen2_Martial_R1_Intro_03_AdvancedWeaponry_AdvancedWeaponryThresholdFourPlayers")'

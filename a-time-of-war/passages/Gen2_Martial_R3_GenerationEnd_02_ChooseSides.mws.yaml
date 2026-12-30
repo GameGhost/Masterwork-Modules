@@ -2,65 +2,52 @@
 ---
 format: 'mws/0.6'
 passage_id: 'Gen2_Martial_R3_GenerationEnd_02_ChooseSides'
-# ../en-US.restext:539 | "Alliances Are Set"
+# ../en-US.restext:533 | "Alliances Are Set"
 title: 'restext://Gen2_Martial_R3_GenerationEnd_02_ChooseSides_Title'
 layout: 'narration'
 nodes:
 # ../.source/ATimeofWar_Eng_v8.cs:5350
 - type: 'text'
-  # ../en-US.restext:540 | "Given the intensity of th..."
+  # ../en-US.restext:534 | "Given the intensity of th..."
   value: 'restext://Gen2_Martial_R3_GenerationEnd_02_ChooseSides_Narrative'
 # ../.source/ATimeofWar_Eng_v8.cs:5353
 - type: 'break'
   style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:5357
 - type: 'text'
-  # ../en-US.restext:541 | "**Choose Sides**"
+  # ../en-US.restext:535 | "**Choose Sides**"
   value: 'restext://Gen2_Martial_R3_GenerationEnd_02_ChooseSides_Heading'
 # ../.source/ATimeofWar_Eng_v8.cs:5363
 - type: 'let'
   var: '_rnd_advancedWeaponryRequirement'
-  # ../en-US.restext:542 | Gen2_Martial_R3_GenerationEnd_02_ChooseSides_AdvancedWeaponryRequirement_1 | "1 Advanced Weaponry Experiment"
-  # ../en-US.restext:543 | Gen2_Martial_R3_GenerationEnd_02_ChooseSides_AdvancedWeaponryRequirement_2 | "2 Advanced Weaponry Exper..."
+  # ../en-US.restext:536 | Gen2_Martial_R3_GenerationEnd_02_ChooseSides_AdvancedWeaponryRequirement_1 | "1 Advanced Weaponry Experiment"
+  # ../en-US.restext:537 | Gen2_Martial_R3_GenerationEnd_02_ChooseSides_AdvancedWeaponryRequirement_2 | "2 Advanced Weaponry Exper..."
   expr: '["restext://Gen2_Martial_R3_GenerationEnd_02_ChooseSides_AdvancedWeaponryRequirement_1", "restext://Gen2_Martial_R3_GenerationEnd_02_ChooseSides_AdvancedWeaponryRequirement_2"].shuffled("Gen2_Martial_R3_GenerationEnd_02_ChooseSides_AdvancedWeaponryRequirement")[0]'
 # ../.source/ATimeofWar_Eng_v8.cs:5359
 - type: 'break'
 # ../.source/ATimeofWar_Eng_v8.cs:5360
 - type: 'text'
-  # ../en-US.restext:544 | "In turn order, each playe..."
-  value: 'restext://Gen2_Martial_R3_GenerationEnd_02_ChooseSides_Directive_01'
+  # ../en-US.restext:538 | "In turn order, each playe..."
+  value: 'restext://Gen2_Martial_R3_GenerationEnd_02_ChooseSides_Directive'
   lets:
   - '_rnd_advancedWeaponryRequirement'
 # ../.source/ATimeofWar_Eng_v8.cs:5367
 - type: 'break'
   style: 'paragraph'
-# ../.source/ATimeofWar_Eng_v8.cs:5369
-- type: 'text'
-  # ../en-US.restext:545 | "Once all players have chosen, "
-  value: 'restext://Gen2_Martial_R3_GenerationEnd_02_ChooseSides_Directive_02'
-# ../.source/ATimeofWar_Eng_v8.cs:5370
-- type: 'conditional'
-  if: 'messengerOfferAccepted'
-  then:
-  # ../.source/ATimeofWar_Eng_v8.cs:5372
-  - type: 'link'
-    # ../en-US.restext:25 | "Click here to continue..."
-    label: 'restext://Click_HereToContinue'
-    target: 'Gen2_Martial_R3_GenerationEnd_03_BuildingsDestroyed' # ./Gen2_Martial_R3_GenerationEnd_03_BuildingsDestroyed.mws.yaml
-    snapshot: true
-  else:
-  # ../.source/ATimeofWar_Eng_v8.cs:5377
-  - type: 'link'
-    # ../en-US.restext:25 | "Click here to continue..."
-    label: 'restext://Click_HereToContinue'
-    target: '${Gen2_Martial_R3_GenerationEnd_02_ChooseSides_next}'
-    snapshot: true
-    onclick:
-    # ../.source/ATimeofWar_Eng_v8.cs:5385
-    - type: 'conditional'
-      if: 'Gen2_Martial_R3_GenerationEnd_02_ChooseSides_next == ""'
-      then:
-      # ../.source/ATimeofWar_Eng_v8.cs:5387
-      - type: 'assign'
-        var: 'Gen2_Martial_R3_GenerationEnd_02_ChooseSides_next'
-        expr: '["Gen2_Martial_R3_GenerationEnd_03_BuildingsDestroyed", "Gen2_Martial_R3_GenerationEnd_03_FlagCount", "Gen2_Martial_R3_GenerationEnd_03_WeaponryCount"].shuffled("Gen2_Martial_R3_GenerationEnd_02_ChooseSides_Next")[0]'
+- type: 'link'
+  # ../en-US.restext:539 | "Once all players have cho..."
+  label: 'restext://Gen2_Martial_R3_GenerationEnd_02_ChooseSides_Click'
+  target: '${nextPassage}'
+  snapshot: true
+  onclick:
+  # The letter told its reader that the destroyed buildings decide the war.
+  - type: 'conditional'
+    if: 'messengerOfferAccepted'
+    then:
+    - type: 'let'
+      var: 'nextPassage'
+      expr: '"Gen2_Martial_R3_GenerationEnd_03_BuildingsDestroyed"'
+    else:
+    - type: 'let'
+      var: 'nextPassage'
+      expr: '["Gen2_Martial_R3_GenerationEnd_03_BuildingsDestroyed", "Gen2_Martial_R3_GenerationEnd_03_FlagCount", "Gen2_Martial_R3_GenerationEnd_03_WeaponryCount"].shuffled("Gen2_Martial_R3_GenerationEnd_02_ChooseSides_Next")[0]'

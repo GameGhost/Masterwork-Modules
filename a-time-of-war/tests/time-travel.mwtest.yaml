@@ -1,0 +1,228 @@
+# Passage tests for the Time Travel path, in play order: the rules' way back, and how the generation ends.
+# The blame game, the Barracks vote and the rusty time machine have their own tests.
+# The format is in docs/passage-tests.md in the code repo; run them with `ModulePacker test`.
+format: 'mwtest/0.1'
+tests:
+- name: 'The paradox rules return to round 1'
+  start: Gen2_TimeTravel_ParadoxRules
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 4
+  steps:
+  - follow: Click_ToContinue
+  - expect: { passage: Gen2_TimeTravel_R1_Hub }
+
+- name: 'The paradox rules return to round 2'
+  start: Gen2_TimeTravel_ParadoxRules
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 5
+  steps:
+  - follow: Click_ToContinue
+  - expect: { passage: Gen2_TimeTravel_R2_Hub }
+
+- name: 'The paradox rules return to round 3'
+  start: Gen2_TimeTravel_ParadoxRules
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 6
+  steps:
+  - follow: Click_ToContinue
+  - expect: { passage: Gen2_TimeTravel_R3_Hub }
+
+- name: 'The repaired time machine returns to round 2'
+  start: Gen2_TimeTravel_TimeMachineRepaired
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 5
+  steps:
+  - follow: Click_ToContinue
+  - expect: { passage: Gen2_TimeTravel_R2_Hub, vars: { timeMachineRepaired: true } }
+
+- name: 'The repaired time machine returns to round 3'
+  start: Gen2_TimeTravel_TimeMachineRepaired
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 6
+  steps:
+  - follow: Click_ToContinue
+  - expect: { passage: Gen2_TimeTravel_R3_Hub, vars: { timeMachineRepaired: true } }
+
+- name: 'The blame game with 2 players starts with the two-player rules'
+  start: Gen2_TimeTravel_R2_BlameGame_01_Dilemma
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 5
+  steps:
+  - follow: Click_ToContinue
+  - expect: { passage: Gen2_TimeTravel_R2_BlameGame_02_TwoPlayerRules }
+
+- name: 'The blame game with 3 players starts with the first interrogation'
+  start: Gen2_TimeTravel_R2_BlameGame_01_Dilemma
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    round: 5
+  steps:
+  - follow: Click_ToContinue
+  - expect: { passage: Gen2_TimeTravel_R2_BlameGame_03_Interrogation_A }
+
+- name: 'The generation ends: everyone kept silent, and is rewarded'
+  start: Gen2_TimeTravel_R3_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    blameOutcome: 'allSilent'
+  steps:
+  - accept: Click_ToDetermineFateOfTown
+  - expect: { passage: Gen2_TimeTravel_R3_GenerationEnd_01_SilenceReward }
+
+- name: 'The generation ends: somebody talked, and nobody is rewarded'
+  start: Gen2_TimeTravel_R3_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+  steps:
+  - accept: Click_ToDetermineFateOfTown
+  - expect: { passage: Gen2_TimeTravel_R3_GenerationEnd_02_ParadoxBonus }
+
+- name: 'No Barracks was built: the penalty, then the paradox tokens'
+  start: Gen2_TimeTravel_R3_GenerationEnd_03_BarracksPenalty
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 6
+    barracksBuilt: false
+  draws:
+    Gen2_TimeTravel_R3_GenerationEnd_03_BarracksPenalty_Next: ['Gen2_TimeTravel_R3_GenerationEnd_04_ParadoxCount', 'Gen2_TimeTravel_R3_GenerationEnd_04_TimeMachineCheck']
+  steps:
+  - expect: { passage: Gen2_TimeTravel_R3_GenerationEnd_03_BarracksPenalty, shows: [Gen2_TimeTravel_R3_GenerationEnd_03_BarracksPenalty_Directive] }
+  - follow: Click_ToContinue
+  - expect: { passage: Gen2_TimeTravel_R3_GenerationEnd_04_ParadoxCount }
+
+- name: 'The Barracks was built: straight to the paradox tokens'
+  start: Gen2_TimeTravel_R3_GenerationEnd_03_BarracksPenalty
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 6
+    barracksBuilt: true
+  draws:
+    Gen2_TimeTravel_R3_GenerationEnd_03_BarracksPenalty_Next: ['Gen2_TimeTravel_R3_GenerationEnd_04_ParadoxCount', 'Gen2_TimeTravel_R3_GenerationEnd_04_TimeMachineCheck']
+  steps:
+  - expect: { passage: Gen2_TimeTravel_R3_GenerationEnd_04_ParadoxCount }
+
+- name: 'No Barracks was built: the penalty, then the time machine'
+  start: Gen2_TimeTravel_R3_GenerationEnd_03_BarracksPenalty
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 6
+    barracksBuilt: false
+  draws:
+    Gen2_TimeTravel_R3_GenerationEnd_03_BarracksPenalty_Next: ['Gen2_TimeTravel_R3_GenerationEnd_04_TimeMachineCheck', 'Gen2_TimeTravel_R3_GenerationEnd_04_ParadoxCount']
+  steps:
+  - expect: { passage: Gen2_TimeTravel_R3_GenerationEnd_03_BarracksPenalty, shows: [Gen2_TimeTravel_R3_GenerationEnd_03_BarracksPenalty_Directive] }
+  - follow: Click_ToContinue
+  - expect: { passage: Gen2_TimeTravel_R3_GenerationEnd_04_TimeMachineCheck }
+
+- name: 'The Barracks was built: straight to the time machine'
+  start: Gen2_TimeTravel_R3_GenerationEnd_03_BarracksPenalty
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 6
+    barracksBuilt: true
+  draws:
+    Gen2_TimeTravel_R3_GenerationEnd_03_BarracksPenalty_Next: ['Gen2_TimeTravel_R3_GenerationEnd_04_TimeMachineCheck', 'Gen2_TimeTravel_R3_GenerationEnd_04_ParadoxCount']
+  steps:
+  - expect: { passage: Gen2_TimeTravel_R3_GenerationEnd_04_TimeMachineCheck }
+
+- name: 'The paradox tokens that alter the timeline with 2 players can be 1'
+  start: Gen2_TimeTravel_R3_GenerationEnd_04_ParadoxCount
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 6
+  draws:
+    Gen2_TimeTravel_R3_GenerationEnd_04_ParadoxCount_ParadoxTokenThreshold: 1
+  steps:
+  - expect: { shows: [{ key: Gen2_TimeTravel_R3_GenerationEnd_04_ParadoxCount_Directive_02, with: { _rnd_paradoxTokenThreshold: 1 } }] }
+
+- name: 'The paradox tokens that alter the timeline with 2 players can be 3'
+  start: Gen2_TimeTravel_R3_GenerationEnd_04_ParadoxCount
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 6
+  draws:
+    Gen2_TimeTravel_R3_GenerationEnd_04_ParadoxCount_ParadoxTokenThreshold: 3
+  steps:
+  - expect: { shows: [{ key: Gen2_TimeTravel_R3_GenerationEnd_04_ParadoxCount_Directive_02, with: { _rnd_paradoxTokenThreshold: 3 } }] }
+
+- name: 'The paradox tokens that alter the timeline with 4 players can be 3'
+  start: Gen2_TimeTravel_R3_GenerationEnd_04_ParadoxCount
+  vars:
+    playerCount: 4
+    players: ['A', 'B', 'C', 'D']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
+    round: 6
+  draws:
+    Gen2_TimeTravel_R3_GenerationEnd_04_ParadoxCount_ParadoxTokenThreshold: 3
+  steps:
+  - expect: { shows: [{ key: Gen2_TimeTravel_R3_GenerationEnd_04_ParadoxCount_Directive_02, with: { _rnd_paradoxTokenThreshold: 3 } }] }
+
+- name: 'The paradox tokens that alter the timeline with 4 players can be 5'
+  start: Gen2_TimeTravel_R3_GenerationEnd_04_ParadoxCount
+  vars:
+    playerCount: 4
+    players: ['A', 'B', 'C', 'D']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
+    round: 6
+  draws:
+    Gen2_TimeTravel_R3_GenerationEnd_04_ParadoxCount_ParadoxTokenThreshold: 5
+  steps:
+  - expect: { shows: [{ key: Gen2_TimeTravel_R3_GenerationEnd_04_ParadoxCount_Directive_02, with: { _rnd_paradoxTokenThreshold: 5 } }] }
+
+- name: 'Enough paradox tokens: a warning for the next generation'
+  start: Gen2_TimeTravel_R3_GenerationEnd_04_ParadoxCount
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 6
+  steps:
+  - follow: { target: Gen3_Warning_R1_Intro_01_ModernFuture }
+  - expect: { passage: Gen3_Warning_R1_Intro_01_ModernFuture }
+
+- name: 'Few paradox tokens: the Time Paradox cards'
+  start: Gen2_TimeTravel_R3_GenerationEnd_04_ParadoxCount
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 6
+  steps:
+  - follow: { target: Gen2_TimeTravel_R3_GenerationEnd_05_TimeParadoxCards }
+  - expect: { passage: Gen2_TimeTravel_R3_GenerationEnd_05_TimeParadoxCards }

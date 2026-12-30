@@ -1,0 +1,960 @@
+# Passage tests for Martial Law, in play order: the events after each round, and who wins the war.
+# The Barracks and the duel have their own files.
+# The format is in docs/passage-tests.md in the code repo; run them with `ModulePacker test`.
+format: 'mwtest/0.1'
+tests:
+- name: 'The Outpost''s rules return to round 1'
+  start: Gen2_Martial_OutpostRules
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 7
+    winningFaction: 'separatists'
+    winningFactionCrest: 'shield'
+    losingFaction: 'unifiedMonarchists'
+    losingFactionCrest: 'sickle'
+    martialLawStarted: true
+    martialR2SetupDone: true
+    martialR3SetupDone: true
+  steps:
+  - follow: Click_Return
+  - expect: { passage: Gen2_Martial_R1_Hub }
+
+- name: 'The Outpost''s rules return to round 2'
+  start: Gen2_Martial_OutpostRules
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 8
+    winningFaction: 'separatists'
+    winningFactionCrest: 'shield'
+    losingFaction: 'unifiedMonarchists'
+    losingFactionCrest: 'sickle'
+    martialLawStarted: true
+    martialR2SetupDone: true
+    martialR3SetupDone: true
+  steps:
+  - follow: Click_Return
+  - expect: { passage: Gen2_Martial_R2_Hub }
+
+- name: 'The Outpost''s rules return to round 3'
+  start: Gen2_Martial_OutpostRules
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 9
+    winningFaction: 'separatists'
+    winningFactionCrest: 'shield'
+    losingFaction: 'unifiedMonarchists'
+    losingFactionCrest: 'sickle'
+    martialLawStarted: true
+    martialR2SetupDone: true
+    martialR3SetupDone: true
+  steps:
+  - follow: Click_Return
+  - expect: { passage: Gen2_Martial_R3_Hub }
+
+- name: 'Round 1: with two players, sabotaging the other one isn''t offered'
+  start: Gen2_Martial_R1_Sabotage_01_Offer
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winningFaction: 'separatists'
+    winningFactionCrest: 'shield'
+    losingFaction: 'unifiedMonarchists'
+    losingFactionCrest: 'sickle'
+  steps:
+  - expect: { hides: [Gen2_Martial_R1_Sabotage_01_Offer_Choice_SabotageCousin] }
+
+- name: 'Round 1: with three players, sabotaging a cousin is offered'
+  start: Gen2_Martial_R1_Sabotage_01_Offer
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    winningFaction: 'separatists'
+    winningFactionCrest: 'shield'
+    losingFaction: 'unifiedMonarchists'
+    losingFactionCrest: 'sickle'
+  steps:
+  - expect: { shows: [Gen2_Martial_R1_Sabotage_01_Offer_Choice_SabotageCousin] }
+
+- name: 'Round 1: a first building is destroyed'
+  start: Gen2_Martial_Sabotage_02_BuildingSelect
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    round: 7
+    guardVisited: true
+    winningFaction: 'separatists'
+    winningFactionCrest: 'shield'
+    losingFaction: 'unifiedMonarchists'
+    losingFactionCrest: 'sickle'
+  steps:
+  - follow: Gen2_Martial_Sabotage_02_BuildingSelect_Choice_LaborersUnion
+  - expect: { vars: { destroyedBuildingCount: 1, sabotagePage: 6, secondBuildingDestroyed: false } }
+  - follow: Click_ToContinue
+  - expect: { passage: Gen2_Martial_R1_Messenger_01_Arrival }
+
+- name: 'Round 1: a player is sabotaged'
+  start: Gen2_Martial_Sabotage_04_PlayerChosen
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    round: 7
+    guardVisited: true
+    winningFaction: 'separatists'
+    winningFactionCrest: 'shield'
+    losingFaction: 'unifiedMonarchists'
+    losingFactionCrest: 'sickle'
+    saboteur: 'A'
+    sabotagedPlayer: 'B'
+  steps:
+  - follow: Click_ToContinue
+  - expect: { passage: Gen2_Martial_R1_Messenger_01_Arrival }
+
+- name: 'Round 2: a first building is destroyed'
+  start: Gen2_Martial_Sabotage_02_BuildingSelect
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    round: 8
+    winningFaction: 'separatists'
+    winningFactionCrest: 'shield'
+    losingFaction: 'unifiedMonarchists'
+    losingFactionCrest: 'sickle'
+  steps:
+  - follow: Gen2_Martial_Sabotage_02_BuildingSelect_Choice_LaborersUnion
+  - expect: { vars: { destroyedBuildingCount: 1, sabotagePage: 6, secondBuildingDestroyed: true } }
+  - follow: Click_ToContinue
+  - expect: { passage: Gen2_Martial_R2_Quartering_01_Request }
+
+- name: 'Round 2: a player is sabotaged'
+  start: Gen2_Martial_Sabotage_04_PlayerChosen
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    round: 8
+    winningFaction: 'separatists'
+    winningFactionCrest: 'shield'
+    losingFaction: 'unifiedMonarchists'
+    losingFactionCrest: 'sickle'
+    saboteur: 'A'
+    sabotagedPlayer: 'B'
+  steps:
+  - follow: Click_ToContinue
+  - expect: { passage: Gen2_Martial_R2_Quartering_01_Request }
+
+- name: 'The messenger, with the Separatists in power: answering "Separatists" gets the letter'
+  start: Gen2_Martial_R1_Messenger_01_Arrival
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 7
+    guardVisited: true
+    winningFaction: 'separatists'
+    winningFactionCrest: 'shield'
+    losingFaction: 'unifiedMonarchists'
+    losingFactionCrest: 'sickle'
+  steps:
+  - follow: Choice_SeparatistsPeriod
+  - expect: { passage: Gen2_Martial_R1_Messenger_02_Letter }
+
+- name: 'The messenger, with the Separatists in power: answering "Monarchists" gets a dismissal'
+  start: Gen2_Martial_R1_Messenger_01_Arrival
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 7
+    guardVisited: true
+    winningFaction: 'separatists'
+    winningFactionCrest: 'shield'
+    losingFaction: 'unifiedMonarchists'
+    losingFactionCrest: 'sickle'
+  steps:
+  - follow: Choice_UnifiedMonarchistsPeriod
+  - expect: { passage: Gen2_Martial_R1_Messenger_02_Dismissed }
+
+- name: 'The messenger, with the Monarchists in power: answering "Separatists" gets a dismissal'
+  start: Gen2_Martial_R1_Messenger_01_Arrival
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 7
+    guardVisited: true
+    winningFaction: 'unifiedMonarchists'
+    winningFactionCrest: 'sickle'
+    losingFaction: 'separatists'
+    losingFactionCrest: 'shield'
+  steps:
+  - follow: Choice_SeparatistsPeriod
+  - expect: { passage: Gen2_Martial_R1_Messenger_02_Dismissed }
+
+- name: 'The messenger, with the Monarchists in power: answering "Monarchists" gets the letter'
+  start: Gen2_Martial_R1_Messenger_01_Arrival
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 7
+    guardVisited: true
+    winningFaction: 'unifiedMonarchists'
+    winningFactionCrest: 'sickle'
+    losingFaction: 'separatists'
+    losingFactionCrest: 'shield'
+  steps:
+  - follow: Choice_UnifiedMonarchistsPeriod
+  - expect: { passage: Gen2_Martial_R1_Messenger_02_Letter }
+
+- name: 'Nobody visited the guard, so the messenger doesn''t come'
+  start: Gen2_Martial_R1_Messenger_01_Arrival
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 7
+    winningFaction: 'unifiedMonarchists'
+    winningFactionCrest: 'sickle'
+    losingFaction: 'separatists'
+    losingFactionCrest: 'shield'
+  steps:
+  - expect: { passage: Gen2_Martial_R1_BarracksService }
+
+- name: 'Round 2 ends under the Monarchists: the gentleman was met, so the letter comes'
+  start: Gen2_Martial_R2_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    gentlemanVisited: true
+    winningFaction: 'unifiedMonarchists'
+    winningFactionCrest: 'sickle'
+    losingFaction: 'separatists'
+    losingFactionCrest: 'shield'
+  steps:
+  - accept: Click_EndRound_NextRound
+  - expect: { passage: Gen2_Martial_R2_FortuitousLetter_01_Delivery }
+
+- name: 'Round 2 ends under the Monarchists: the gentleman wasn''t met, so tea is next'
+  start: Gen2_Martial_R2_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winningFaction: 'unifiedMonarchists'
+    winningFactionCrest: 'sickle'
+    losingFaction: 'separatists'
+    losingFactionCrest: 'shield'
+  steps:
+  - accept: Click_EndRound_NextRound
+  - expect: { passage: Gen2_Martial_R2_AfternoonTea_01_Invitation }
+
+- name: 'Round 2 ends under the Separatists: no building is destroyed yet'
+  start: Gen2_Martial_R2_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winningFaction: 'separatists'
+    winningFactionCrest: 'shield'
+    losingFaction: 'unifiedMonarchists'
+    losingFactionCrest: 'sickle'
+  steps:
+  - accept: Click_EndRound_NextRound
+  - expect: { passage: Gen2_Martial_R2_Sabotage_01_Offer }
+
+- name: 'Round 2 ends under the Separatists: one building is already destroyed'
+  start: Gen2_Martial_R2_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    destroyedBuildingCount: 1
+    sabotagedBuilding1: 'barracks'
+    sabotagePage: 5
+    winningFaction: 'separatists'
+    winningFactionCrest: 'shield'
+    losingFaction: 'unifiedMonarchists'
+    losingFactionCrest: 'sickle'
+  steps:
+  - accept: Click_EndRound_NextRound
+  - expect: { passage: Gen2_Martial_R2_Sabotage_01_SecondOffer }
+
+- name: 'The Outpost is destroyed after the Barracks: page 8'
+  start: Gen2_Martial_R2_Sabotage_01_SecondOffer
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    round: 8
+    destroyedBuildingCount: 1
+    sabotagedBuilding1: 'barracks'
+    winningFaction: 'separatists'
+    winningFactionCrest: 'shield'
+    losingFaction: 'unifiedMonarchists'
+    losingFactionCrest: 'sickle'
+  steps:
+  - follow: Gen2_Martial_R2_Sabotage_01_SecondOffer_Choice_SabotageOutpost
+  - expect: { passage: Gen2_Martial_R2_Sabotage_02_SecondBuildingChosen, vars: { sabotagePage: 8, destroyedBuildingCount: 2, secondBuildingDestroyed: true } }
+
+- name: 'The Outpost is destroyed after the Laborers'' Union: page 7'
+  start: Gen2_Martial_R2_Sabotage_01_SecondOffer
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    round: 8
+    destroyedBuildingCount: 1
+    sabotagedBuilding1: 'laborersUnion'
+    winningFaction: 'separatists'
+    winningFactionCrest: 'shield'
+    losingFaction: 'unifiedMonarchists'
+    losingFactionCrest: 'sickle'
+  steps:
+  - follow: Gen2_Martial_R2_Sabotage_01_SecondOffer_Choice_SabotageOutpost
+  - expect: { passage: Gen2_Martial_R2_Sabotage_02_SecondBuildingChosen, vars: { sabotagePage: 7, destroyedBuildingCount: 2, secondBuildingDestroyed: true } }
+
+- name: 'Tea with 2 players: nothing is destroyed yet, so the target is the Barracks'
+  start: Gen2_Martial_R2_AfternoonTea_01_Invitation
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 8
+    winningFaction: 'unifiedMonarchists'
+    winningFactionCrest: 'sickle'
+    losingFaction: 'separatists'
+    losingFactionCrest: 'shield'
+  steps:
+  - expect: { vars: { afternoonTeaTarget: 'barracks' }, shows: [{ key: Gen2_Martial_R2_AfternoonTea_01_Invitation_Narrative_02, with: { afternoonTeaTargetText: 'restext://Building_Barracks' } }] }
+  - follow: Click_ToContinue
+  - expect: { passage: Gen2_Martial_R2_AfternoonTea_02_Bid }
+
+- name: 'Tea with 3 players: a building is already destroyed, so the target is the Outpost'
+  start: Gen2_Martial_R2_AfternoonTea_01_Invitation
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    round: 8
+    destroyedBuildingCount: 1
+    sabotagedBuilding1: 'laborersUnion'
+    winningFaction: 'unifiedMonarchists'
+    winningFactionCrest: 'sickle'
+    losingFaction: 'separatists'
+    losingFactionCrest: 'shield'
+  steps:
+  - expect: { vars: { afternoonTeaTarget: 'outpost' }, shows: [{ key: Gen2_Martial_R2_AfternoonTea_01_Invitation_Narrative_02, with: { afternoonTeaTargetText: 'restext://Building_Outpost' } }] }
+  - follow: Click_ToContinue
+  - expect: { passage: Gen2_Martial_R2_AfternoonTea_02_Vote }
+
+- name: 'The target is destroyed with 2 players: the Angry Mob moves'
+  start: Gen2_Martial_R2_AfternoonTea_04_Destroy
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 8
+    afternoonTeaTarget: 'barracks'
+    winningFaction: 'unifiedMonarchists'
+    winningFactionCrest: 'sickle'
+    losingFaction: 'separatists'
+    losingFactionCrest: 'shield'
+  steps:
+  - expect: { shows: [Gen2_Martial_R2_AfternoonTea_04_Destroy_Directive_AngryMob_TwoOrThreePlayers], hides: [Gen2_Martial_R2_AfternoonTea_04_Destroy_Directive_AngryMob_FourOrMorePlayers] }
+
+- name: 'The target is destroyed with 3 players: the Angry Mob moves'
+  start: Gen2_Martial_R2_AfternoonTea_04_Destroy
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    round: 8
+    afternoonTeaTarget: 'barracks'
+    winningFaction: 'unifiedMonarchists'
+    winningFactionCrest: 'sickle'
+    losingFaction: 'separatists'
+    losingFactionCrest: 'shield'
+  steps:
+  - expect: { shows: [Gen2_Martial_R2_AfternoonTea_04_Destroy_Directive_AngryMob_TwoOrThreePlayers], hides: [Gen2_Martial_R2_AfternoonTea_04_Destroy_Directive_AngryMob_FourOrMorePlayers] }
+
+- name: 'The target is destroyed with 4 players: the Angry Mob moves'
+  start: Gen2_Martial_R2_AfternoonTea_04_Destroy
+  vars:
+    playerCount: 4
+    players: ['A', 'B', 'C', 'D']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
+    round: 8
+    afternoonTeaTarget: 'barracks'
+    winningFaction: 'unifiedMonarchists'
+    winningFactionCrest: 'sickle'
+    losingFaction: 'separatists'
+    losingFactionCrest: 'shield'
+  steps:
+  - expect: { shows: [Gen2_Martial_R2_AfternoonTea_04_Destroy_Directive_AngryMob_FourOrMorePlayers], hides: [Gen2_Martial_R2_AfternoonTea_04_Destroy_Directive_AngryMob_TwoOrThreePlayers] }
+
+- name: 'Tea destroys the Outpost, and the Barracks still stands: its service is still checked'
+  start: Gen2_Martial_R2_AfternoonTea_04_Destroy
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    round: 8
+    sabotagedBuilding1: 'laborersUnion'
+    destroyedBuildingCount: 1
+    afternoonTeaTarget: 'outpost'
+    winningFaction: 'unifiedMonarchists'
+    winningFactionCrest: 'shield'
+    losingFaction: 'separatists'
+    losingFactionCrest: 'sickle'
+  steps:
+  - accept: Click_ToContinue
+  - expect: { passage: Gen2_Martial_R2_BarracksService, shows: [Narrative_DistressedMonarchyMilitaryService] }
+  - accept: Click_ToContinue
+  - expect: { passage: Gen2_Martial_R2_EndOfRound }
+
+- name: 'Tea destroys the Barracks: there is no service to check'
+  start: Gen2_Martial_R2_AfternoonTea_04_Destroy
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    round: 8
+    afternoonTeaTarget: 'barracks'
+    winningFaction: 'unifiedMonarchists'
+    winningFactionCrest: 'shield'
+    losingFaction: 'separatists'
+    losingFactionCrest: 'sickle'
+  steps:
+  - accept: Click_ToContinue
+  - expect: { passage: Gen2_Martial_R2_EndOfRound }
+
+- name: 'Tea destroys the Outpost after the Barracks: there is no service to check'
+  start: Gen2_Martial_R2_AfternoonTea_04_Destroy
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    round: 8
+    sabotagedBuilding1: 'barracks'
+    destroyedBuildingCount: 1
+    afternoonTeaTarget: 'outpost'
+    winningFaction: 'unifiedMonarchists'
+    winningFactionCrest: 'shield'
+    losingFaction: 'separatists'
+    losingFactionCrest: 'sickle'
+  steps:
+  - accept: Click_ToContinue
+  - expect: { passage: Gen2_Martial_R2_EndOfRound }
+
+- name: 'Voluntary quartering is followed by the bribe'
+  start: Gen2_Martial_R2_Quartering_01_Request
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 8
+    quarteringEnforced: false
+    winningFaction: 'separatists'
+    winningFactionCrest: 'shield'
+    losingFaction: 'unifiedMonarchists'
+    losingFactionCrest: 'sickle'
+  draws:
+    Gen2_Martial_R2_Quartering_02_Voluntary_VoluntaryQuarteringVP: 2
+  steps:
+  - accept: Click_ToContinue
+  - expect: { passage: Gen2_Martial_R2_Quartering_02_Voluntary }
+  - accept: Click_ToContinue
+  - expect: { passage: Gen2_Martial_R2_MilitaryBribe_01_Proposal }
+
+- name: 'Enforced quartering is followed by the bribe'
+  start: Gen2_Martial_R2_Quartering_01_Request
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 8
+    quarteringEnforced: true
+    winningFaction: 'separatists'
+    winningFactionCrest: 'shield'
+    losingFaction: 'unifiedMonarchists'
+    losingFactionCrest: 'sickle'
+  draws:
+    Gen2_Martial_R2_Quartering_02_Enforced_EnforcedQuarteringVP: 2
+  steps:
+  - accept: Click_ToContinue
+  - expect: { passage: Gen2_Martial_R2_Quartering_02_Enforced }
+  - accept: Click_ToContinue
+  - expect: { passage: Gen2_Martial_R2_MilitaryBribe_01_Proposal }
+
+- name: 'The bribe''s cost with 2 players can be 1'
+  start: Gen2_Martial_R2_MilitaryBribe_02_Offer
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 8
+  draws:
+    Gen2_Martial_R2_MilitaryBribe_02_Offer_MilitaryBribeCost: 1
+  steps:
+  - expect: { vars: { militaryBribeCost: 1 } }
+
+- name: 'The bribe''s cost with 2 players can be 3'
+  start: Gen2_Martial_R2_MilitaryBribe_02_Offer
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 8
+  draws:
+    Gen2_Martial_R2_MilitaryBribe_02_Offer_MilitaryBribeCost: 3
+  steps:
+  - expect: { vars: { militaryBribeCost: 3 } }
+
+- name: 'The bribe''s cost with 3 players can be 2'
+  start: Gen2_Martial_R2_MilitaryBribe_02_Offer
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    round: 8
+  draws:
+    Gen2_Martial_R2_MilitaryBribe_02_Offer_MilitaryBribeCost: 2
+  steps:
+  - expect: { vars: { militaryBribeCost: 2 } }
+
+- name: 'The bribe''s cost with 3 players can be 6'
+  start: Gen2_Martial_R2_MilitaryBribe_02_Offer
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    round: 8
+  draws:
+    Gen2_Martial_R2_MilitaryBribe_02_Offer_MilitaryBribeCost: 6
+  steps:
+  - expect: { vars: { militaryBribeCost: 6 } }
+
+- name: 'The bribe''s cost with 4 players can be 3'
+  start: Gen2_Martial_R2_MilitaryBribe_02_Offer
+  vars:
+    playerCount: 4
+    players: ['A', 'B', 'C', 'D']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
+    round: 8
+  draws:
+    Gen2_Martial_R2_MilitaryBribe_02_Offer_MilitaryBribeCost: 3
+  steps:
+  - expect: { vars: { militaryBribeCost: 3 } }
+
+- name: 'The bribe''s cost with 4 players can be 6'
+  start: Gen2_Martial_R2_MilitaryBribe_02_Offer
+  vars:
+    playerCount: 4
+    players: ['A', 'B', 'C', 'D']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
+    round: 8
+  draws:
+    Gen2_Martial_R2_MilitaryBribe_02_Offer_MilitaryBribeCost: 6
+  steps:
+  - expect: { vars: { militaryBribeCost: 6 } }
+
+- name: 'A successful bribe: the largest one isn''t rewarded'
+  start: Gen2_Martial_R2_MilitaryBribe_04_Success
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 8
+  draws:
+    Gen2_Martial_R2_MilitaryBribe_04_Success_LargestBribeBonus: 1
+  steps:
+  - expect: { shows: [Gen2_Martial_R2_MilitaryBribe_04_Success_Directive_02], hides: [Gen2_Martial_R2_MilitaryBribe_04_Success_Directive_01] }
+
+- name: 'A successful bribe: the largest one is rewarded'
+  start: Gen2_Martial_R2_MilitaryBribe_04_Success
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 8
+  draws:
+    Gen2_Martial_R2_MilitaryBribe_04_Success_LargestBribeBonus: 2
+  steps:
+  - expect: { shows: [Gen2_Martial_R2_MilitaryBribe_04_Success_Directive_01, Gen2_Martial_R2_MilitaryBribe_04_Success_Directive_02] }
+
+- name: 'Round 1: with nobody sabotaged, the round ends'
+  start: Gen2_Martial_SabotageAftermath_01_Damage
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 7
+  steps:
+  - expect: { passage: Gen2_Martial_R1_EndOfRound }
+
+- name: 'Sabotage costs the player VP'
+  start: Gen2_Martial_SabotageAftermath_01_Damage
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 7
+    saboteur: 'A'
+    sabotagedPlayer: 'B'
+  draws:
+    Gen2_Martial_SabotageAftermath_01_Damage_ExperimentLoss: 0
+  steps:
+  - expect: { shows: [Gen2_Martial_SabotageAftermath_01_Damage_Directive_LoseVP], hides: [Gen2_Martial_SabotageAftermath_01_Damage_Directive_LoseVPAndExperiment] }
+
+- name: 'Sabotage costs the player VP and an Experiment'
+  start: Gen2_Martial_SabotageAftermath_01_Damage
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 7
+    saboteur: 'A'
+    sabotagedPlayer: 'B'
+  draws:
+    Gen2_Martial_SabotageAftermath_01_Damage_ExperimentLoss: 1
+  steps:
+  - expect: { shows: [Gen2_Martial_SabotageAftermath_01_Damage_Directive_LoseVPAndExperiment] }
+
+- name: 'The letter''s defenses decide the war by the buildings destroyed'
+  start: Gen2_Martial_R3_GenerationEnd_02_ChooseSides
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 9
+    messengerOfferAccepted: true
+    resistanceVictoryThreshold: 1
+    winningFaction: 'unifiedMonarchists'
+    winningFactionCrest: 'sickle'
+    losingFaction: 'separatists'
+    losingFactionCrest: 'shield'
+  steps:
+  - follow: Gen2_Martial_R3_GenerationEnd_02_ChooseSides_Click
+  - expect: { passage: Gen2_Martial_R3_GenerationEnd_03_BuildingsDestroyed }
+
+- name: 'Without the letter, the war can be decided by the buildings destroyed'
+  start: Gen2_Martial_R3_GenerationEnd_02_ChooseSides
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 9
+    resistanceVictoryThreshold: 1
+    winningFaction: 'unifiedMonarchists'
+    winningFactionCrest: 'sickle'
+    losingFaction: 'separatists'
+    losingFactionCrest: 'shield'
+  draws:
+    Gen2_Martial_R3_GenerationEnd_02_ChooseSides_Next: ['Gen2_Martial_R3_GenerationEnd_03_BuildingsDestroyed', 'Gen2_Martial_R3_GenerationEnd_03_FlagCount', 'Gen2_Martial_R3_GenerationEnd_03_WeaponryCount']
+  steps:
+  - follow: Gen2_Martial_R3_GenerationEnd_02_ChooseSides_Click
+  - expect: { passage: Gen2_Martial_R3_GenerationEnd_03_BuildingsDestroyed }
+
+- name: 'Without the letter, the war can be decided by the flags'
+  start: Gen2_Martial_R3_GenerationEnd_02_ChooseSides
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 9
+    resistanceVictoryThreshold: 1
+    winningFaction: 'unifiedMonarchists'
+    winningFactionCrest: 'sickle'
+    losingFaction: 'separatists'
+    losingFactionCrest: 'shield'
+  draws:
+    Gen2_Martial_R3_GenerationEnd_02_ChooseSides_Next: ['Gen2_Martial_R3_GenerationEnd_03_FlagCount', 'Gen2_Martial_R3_GenerationEnd_03_BuildingsDestroyed', 'Gen2_Martial_R3_GenerationEnd_03_WeaponryCount']
+  steps:
+  - follow: Gen2_Martial_R3_GenerationEnd_02_ChooseSides_Click
+  - expect: { passage: Gen2_Martial_R3_GenerationEnd_03_FlagCount }
+
+- name: 'Without the letter, the war can be decided by the weaponry'
+  start: Gen2_Martial_R3_GenerationEnd_02_ChooseSides
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 9
+    resistanceVictoryThreshold: 1
+    winningFaction: 'unifiedMonarchists'
+    winningFactionCrest: 'sickle'
+    losingFaction: 'separatists'
+    losingFactionCrest: 'shield'
+  draws:
+    Gen2_Martial_R3_GenerationEnd_02_ChooseSides_Next: ['Gen2_Martial_R3_GenerationEnd_03_WeaponryCount', 'Gen2_Martial_R3_GenerationEnd_03_BuildingsDestroyed', 'Gen2_Martial_R3_GenerationEnd_03_FlagCount']
+  steps:
+  - follow: Gen2_Martial_R3_GenerationEnd_02_ChooseSides_Click
+  - expect: { passage: Gen2_Martial_R3_GenerationEnd_03_WeaponryCount }
+
+- name: 'Two buildings destroyed: the Separatists drive out the Monarchists'
+  start: Gen2_Martial_R3_GenerationEnd_03_BuildingsDestroyed
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 9
+    destroyedBuildingCount: 2
+    resistanceVictoryThreshold: 2
+    winningFaction: 'unifiedMonarchists'
+    winningFactionCrest: 'sickle'
+    losingFaction: 'separatists'
+    losingFactionCrest: 'shield'
+  steps:
+  - expect: { shows: [Gen2_Martial_R3_GenerationEnd_03_BuildingsDestroyed_Narrative_ResistanceWon], hides: [Gen2_Martial_R3_GenerationEnd_03_BuildingsDestroyed_Narrative_ResistanceQuashed] }
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Peace_R1_Intro_01_PeaceThroughWar }
+
+- name: 'One building destroyed where two are needed: the Monarchists hold'
+  start: Gen2_Martial_R3_GenerationEnd_03_BuildingsDestroyed
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 9
+    destroyedBuildingCount: 1
+    resistanceVictoryThreshold: 2
+    winningFaction: 'unifiedMonarchists'
+    winningFactionCrest: 'sickle'
+    losingFaction: 'separatists'
+    losingFactionCrest: 'shield'
+  steps:
+  - expect: { shows: [Gen2_Martial_R3_GenerationEnd_03_BuildingsDestroyed_Narrative_ResistanceQuashed], hides: [Gen2_Martial_R3_GenerationEnd_03_BuildingsDestroyed_Narrative_ResistanceWon] }
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_MonarchReign_R1_Intro_01_HeavyIsTheCrown }
+
+- name: 'Most flags: the Monarchists, in power, win'
+  start: Gen2_Martial_R3_GenerationEnd_03_FlagCount
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 9
+    winningFaction: 'unifiedMonarchists'
+    winningFactionCrest: 'sickle'
+    losingFaction: 'separatists'
+    losingFactionCrest: 'shield'
+  steps:
+  - accept: Gen2_Martial_R3_GenerationEnd_03_FlagCount_Choice_WinningFaction
+  - expect: { passage: Gen3_MonarchReign_R1_Intro_01_HeavyIsTheCrown }
+
+- name: 'Most flags: the Separatists, out of power, win'
+  start: Gen2_Martial_R3_GenerationEnd_03_FlagCount
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 9
+    winningFaction: 'unifiedMonarchists'
+    winningFactionCrest: 'sickle'
+    losingFaction: 'separatists'
+    losingFactionCrest: 'shield'
+  steps:
+  - accept: Gen2_Martial_R3_GenerationEnd_03_FlagCount_Choice_LosingFaction
+  - expect: { passage: Gen3_Peace_R1_Intro_01_PeaceThroughWar }
+
+- name: 'Weaponry: the Monarchists, in power, win'
+  start: Gen2_Martial_R3_GenerationEnd_03_WeaponryCount
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 9
+    winningFaction: 'unifiedMonarchists'
+    winningFactionCrest: 'sickle'
+    losingFaction: 'separatists'
+    losingFactionCrest: 'shield'
+  steps:
+  - accept: Gen2_Martial_R3_GenerationEnd_03_WeaponryCount_Choice_WinningFactionDefended
+  - expect: { passage: Gen3_MonarchReign_R1_Intro_01_HeavyIsTheCrown }
+
+- name: 'Weaponry: the Separatists, out of power, win'
+  start: Gen2_Martial_R3_GenerationEnd_03_WeaponryCount
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 9
+    winningFaction: 'unifiedMonarchists'
+    winningFactionCrest: 'sickle'
+    losingFaction: 'separatists'
+    losingFactionCrest: 'shield'
+  steps:
+  - accept: Gen2_Martial_R3_GenerationEnd_03_WeaponryCount_Choice_LosingFactionSucceeded
+  - expect: { passage: Gen3_Peace_R1_Intro_01_PeaceThroughWar }
+
+- name: 'Two buildings destroyed: the Monarchists drive out the Separatists'
+  start: Gen2_Martial_R3_GenerationEnd_03_BuildingsDestroyed
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 9
+    destroyedBuildingCount: 2
+    resistanceVictoryThreshold: 2
+    winningFaction: 'separatists'
+    winningFactionCrest: 'shield'
+    losingFaction: 'unifiedMonarchists'
+    losingFactionCrest: 'sickle'
+  steps:
+  - expect: { shows: [Gen2_Martial_R3_GenerationEnd_03_BuildingsDestroyed_Narrative_ResistanceWon], hides: [Gen2_Martial_R3_GenerationEnd_03_BuildingsDestroyed_Narrative_ResistanceQuashed] }
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_MonarchReign_R1_Intro_01_HeavyIsTheCrown }
+
+- name: 'One building destroyed where two are needed: the Separatists hold'
+  start: Gen2_Martial_R3_GenerationEnd_03_BuildingsDestroyed
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 9
+    destroyedBuildingCount: 1
+    resistanceVictoryThreshold: 2
+    winningFaction: 'separatists'
+    winningFactionCrest: 'shield'
+    losingFaction: 'unifiedMonarchists'
+    losingFactionCrest: 'sickle'
+  steps:
+  - expect: { shows: [Gen2_Martial_R3_GenerationEnd_03_BuildingsDestroyed_Narrative_ResistanceQuashed], hides: [Gen2_Martial_R3_GenerationEnd_03_BuildingsDestroyed_Narrative_ResistanceWon] }
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Peace_R1_Intro_01_PeaceThroughWar }
+
+- name: 'Most flags: the Separatists, in power, win'
+  start: Gen2_Martial_R3_GenerationEnd_03_FlagCount
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 9
+    winningFaction: 'separatists'
+    winningFactionCrest: 'shield'
+    losingFaction: 'unifiedMonarchists'
+    losingFactionCrest: 'sickle'
+  steps:
+  - accept: Gen2_Martial_R3_GenerationEnd_03_FlagCount_Choice_WinningFaction
+  - expect: { passage: Gen3_Peace_R1_Intro_01_PeaceThroughWar }
+
+- name: 'Most flags: the Monarchists, out of power, win'
+  start: Gen2_Martial_R3_GenerationEnd_03_FlagCount
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 9
+    winningFaction: 'separatists'
+    winningFactionCrest: 'shield'
+    losingFaction: 'unifiedMonarchists'
+    losingFactionCrest: 'sickle'
+  steps:
+  - accept: Gen2_Martial_R3_GenerationEnd_03_FlagCount_Choice_LosingFaction
+  - expect: { passage: Gen3_MonarchReign_R1_Intro_01_HeavyIsTheCrown }
+
+- name: 'Weaponry: the Separatists, in power, win'
+  start: Gen2_Martial_R3_GenerationEnd_03_WeaponryCount
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 9
+    winningFaction: 'separatists'
+    winningFactionCrest: 'shield'
+    losingFaction: 'unifiedMonarchists'
+    losingFactionCrest: 'sickle'
+  steps:
+  - accept: Gen2_Martial_R3_GenerationEnd_03_WeaponryCount_Choice_WinningFactionDefended
+  - expect: { passage: Gen3_Peace_R1_Intro_01_PeaceThroughWar }
+
+- name: 'Weaponry: the Monarchists, out of power, win'
+  start: Gen2_Martial_R3_GenerationEnd_03_WeaponryCount
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 9
+    winningFaction: 'separatists'
+    winningFactionCrest: 'shield'
+    losingFaction: 'unifiedMonarchists'
+    losingFactionCrest: 'sickle'
+  steps:
+  - accept: Gen2_Martial_R3_GenerationEnd_03_WeaponryCount_Choice_LosingFactionSucceeded
+  - expect: { passage: Gen3_MonarchReign_R1_Intro_01_HeavyIsTheCrown }
+
+- name: 'The weaponry needed with 2 players can be 2'
+  start: Gen2_Martial_R3_GenerationEnd_03_WeaponryCount
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 9
+    winningFaction: 'unifiedMonarchists'
+    winningFactionCrest: 'sickle'
+    losingFaction: 'separatists'
+    losingFactionCrest: 'shield'
+  draws:
+    Gen2_Martial_R3_GenerationEnd_03_WeaponryCount_AdvancedWeaponryThreshold: 2
+  steps:
+  - expect: { shows: [{ key: Gen2_Martial_R3_GenerationEnd_03_WeaponryCount_Directive, with: { _rnd_advancedWeaponryThreshold: 2 } }] }
+
+- name: 'The weaponry needed with 2 players can be 4'
+  start: Gen2_Martial_R3_GenerationEnd_03_WeaponryCount
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 9
+    winningFaction: 'unifiedMonarchists'
+    winningFactionCrest: 'sickle'
+    losingFaction: 'separatists'
+    losingFactionCrest: 'shield'
+  draws:
+    Gen2_Martial_R3_GenerationEnd_03_WeaponryCount_AdvancedWeaponryThreshold: 4
+  steps:
+  - expect: { shows: [{ key: Gen2_Martial_R3_GenerationEnd_03_WeaponryCount_Directive, with: { _rnd_advancedWeaponryThreshold: 4 } }] }
+
+- name: 'The weaponry needed with 4 players can be 4'
+  start: Gen2_Martial_R3_GenerationEnd_03_WeaponryCount
+  vars:
+    playerCount: 4
+    players: ['A', 'B', 'C', 'D']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
+    round: 9
+    winningFaction: 'unifiedMonarchists'
+    winningFactionCrest: 'sickle'
+    losingFaction: 'separatists'
+    losingFactionCrest: 'shield'
+  draws:
+    Gen2_Martial_R3_GenerationEnd_03_WeaponryCount_AdvancedWeaponryThreshold: 4
+  steps:
+  - expect: { shows: [{ key: Gen2_Martial_R3_GenerationEnd_03_WeaponryCount_Directive, with: { _rnd_advancedWeaponryThreshold: 4 } }] }
+
+- name: 'The weaponry needed with 4 players can be 6'
+  start: Gen2_Martial_R3_GenerationEnd_03_WeaponryCount
+  vars:
+    playerCount: 4
+    players: ['A', 'B', 'C', 'D']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
+    round: 9
+    winningFaction: 'unifiedMonarchists'
+    winningFactionCrest: 'sickle'
+    losingFaction: 'separatists'
+    losingFactionCrest: 'shield'
+  draws:
+    Gen2_Martial_R3_GenerationEnd_03_WeaponryCount_AdvancedWeaponryThreshold: 6
+  steps:
+  - expect: { shows: [{ key: Gen2_Martial_R3_GenerationEnd_03_WeaponryCount_Directive, with: { _rnd_advancedWeaponryThreshold: 6 } }] }

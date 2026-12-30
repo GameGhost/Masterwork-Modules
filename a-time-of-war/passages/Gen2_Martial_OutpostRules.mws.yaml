@@ -2,60 +2,38 @@
 ---
 format: 'mws/0.6'
 passage_id: 'Gen2_Martial_OutpostRules'
-# ../en-US.restext:1537 | "OUTPOST"
+# ../en-US.restext:1512 | "OUTPOST"
 title: 'restext://Gen2_Martial_OutpostRules_Title'
 layout: 'narration'
 nodes:
 # ../.source/ATimeofWar_Eng_v8.cs:22481
 - type: 'text'
-  # ../en-US.restext:1538 | "When you visit the Outpos..."
+  # ../en-US.restext:1513 | "When you visit the Outpos..."
   value: 'restext://Gen2_Martial_OutpostRules_Directive_01'
 # ../.source/ATimeofWar_Eng_v8.cs:22491
 - type: 'break'
   style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:22493
 - type: 'text'
-  # ../en-US.restext:1539 | "Pay 2 {icon:s3_weapontoke..."
+  # ../en-US.restext:1514 | "Pay 2 {icon:s3_weapontoke..."
   value: 'restext://Gen2_Martial_OutpostRules_Directive_02'
 # ../.source/ATimeofWar_Eng_v8.cs:22501
 - type: 'break'
 # ../.source/ATimeofWar_Eng_v8.cs:22502
 - type: 'text'
-  # ../en-US.restext:1540 | "Pay 3 {icon:s3_weapontoke..."
+  # ../en-US.restext:1515 | "Pay 3 {icon:s3_weapontoke..."
   value: 'restext://Gen2_Martial_OutpostRules_Directive_03'
 # ../.source/ATimeofWar_Eng_v8.cs:22510
 - type: 'break'
 # ../.source/ATimeofWar_Eng_v8.cs:22511
 - type: 'text'
-  # ../en-US.restext:1541 | "Pay 4 {icon:s3_weapontoke..."
+  # ../en-US.restext:1516 | "Pay 4 {icon:s3_weapontoke..."
   value: 'restext://Gen2_Martial_OutpostRules_Directive_04'
 # ../.source/ATimeofWar_Eng_v8.cs:22521
 - type: 'break'
   style: 'paragraph'
-# ../.source/ATimeofWar_Eng_v8.cs:22523
-- type: 'switch'
-  on: 'round'
-  cases:
-  - match: 7
-    nodes:
-    # ../.source/ATimeofWar_Eng_v8.cs:22526
-    - type: 'link'
-      # ../en-US.restext:37 | "Click to return..."
-      label: 'restext://Click_Return'
-      target: 'Gen2_Martial_R1_Hub' # ./Gen2_Martial_R1_Hub.mws.yaml
-      snapshot: true
-  - match: 8
-    nodes:
-    # ../.source/ATimeofWar_Eng_v8.cs:22531
-    - type: 'link'
-      # ../en-US.restext:37 | "Click to return..."
-      label: 'restext://Click_Return'
-      target: 'Gen2_Martial_R2_Hub' # ./Gen2_Martial_R2_Hub.mws.yaml
-      snapshot: true
-  default:
-  # ../.source/ATimeofWar_Eng_v8.cs:22536
-  - type: 'link'
-    # ../en-US.restext:37 | "Click to return..."
-    label: 'restext://Click_Return'
-    target: 'Gen2_Martial_R3_Hub' # ./Gen2_Martial_R3_Hub.mws.yaml
-    snapshot: true
+- type: 'link'
+  # ../en-US.restext:36 | "Click to return..."
+  label: 'restext://Click_Return'
+  target: '${round == 7 ? "Gen2_Martial_R1_Hub" : round == 8 ? "Gen2_Martial_R2_Hub" : "Gen2_Martial_R3_Hub"}' # ./Gen2_Martial_R1_Hub.mws.yaml, ./Gen2_Martial_R2_Hub.mws.yaml, ./Gen2_Martial_R3_Hub.mws.yaml
+  snapshot: true

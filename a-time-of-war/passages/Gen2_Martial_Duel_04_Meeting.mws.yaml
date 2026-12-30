@@ -6,21 +6,21 @@ layout: 'narration'
 nodes:
 # ../.source/ATimeofWar_Eng_v8.cs:19424
 - type: 'text'
-  # ../en-US.restext:1285 | "**This and the subsequent..."
+  # ../en-US.restext:1271 | "**This and the subsequent..."
   value: 'restext://Gen2_Martial_Duel_04_Meeting_Directive'
 # ../.source/ATimeofWar_Eng_v8.cs:19426
 - type: 'break'
   style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:19430
 - type: 'text'
-  # ../en-US.restext:1286 | "**The Bloody Business**"
+  # ../en-US.restext:1272 | "**The Bloody Business**"
   value: 'restext://Gen2_Martial_Duel_04_Meeting_Heading'
 # ../.source/ATimeofWar_Eng_v8.cs:19432
 - type: 'break'
   style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:19434
 - type: 'text'
-  # ../en-US.restext:1287 | "As quick as the sun rose ..."
+  # ../en-US.restext:1273 | "As quick as the sun rose ..."
   value: 'restext://Gen2_Martial_Duel_04_Meeting_Narrative_DuelMorning'
 # ../.source/ATimeofWar_Eng_v8.cs:19438
 - type: 'break'
@@ -31,32 +31,19 @@ nodes:
   then:
   # ../.source/ATimeofWar_Eng_v8.cs:19442
   - type: 'text'
-    # ../en-US.restext:1289 | "I opened the hatch on my ..."
+    # ../en-US.restext:1275 | "I opened the hatch on my ..."
     value: 'restext://Gen2_Martial_Duel_04_Meeting_Narrative_Science'
   else:
   # ../.source/ATimeofWar_Eng_v8.cs:19448
   - type: 'text'
-    # ../en-US.restext:1288 | "I once again checked the ..."
+    # ../en-US.restext:1274 | "I once again checked the ..."
     value: 'restext://Gen2_Martial_Duel_04_Meeting_Narrative_Pistols'
 # ../.source/ATimeofWar_Eng_v8.cs:19450
 - type: 'break'
   style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:19452
 - type: 'link'
-  # ../en-US.restext:1290 | "Click to begin the duel..."
+  # ../en-US.restext:1276 | "Click to begin the duel..."
   label: 'restext://Gen2_Martial_Duel_04_Meeting_Click'
   target: 'Gen2_Martial_Duel_05_MomentOfTruth' # ./Gen2_Martial_Duel_05_MomentOfTruth.mws.yaml
   snapshot: true
-# ../.source/ATimeofWar_Eng_v8.cs:19454
-- type: 'conditional'
-  if: 'duel.type == "science"'
-  then:
-  # ../.source/ATimeofWar_Eng_v8.cs:19456
-  - type: 'assign'
-    var: 'duel.science'
-    expr: '["engineering", "chemistry", "biology", "occult"].shuffled("Gen2_Martial_Duel_04_Meeting_DuelScience")[0]'
-  else:
-  # ../.source/ATimeofWar_Eng_v8.cs:19460
-  - type: 'assign'
-    var: 'duel.loser'
-    expr: 'rand_between(1, 5, "Gen2_Martial_Duel_04_Meeting_DuelShot") < 3 ? saboteur : sabotagedPlayer'

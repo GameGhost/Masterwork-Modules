@@ -4,92 +4,75 @@ format: 'mws/0.6'
 passage_id: 'Gen2_Martial_Duel_02_Challenge'
 layout: 'narration'
 nodes:
-- type: 'let'
-  var: 'duelTypeText'
-  # ../en-US.restext:19 | DuelType_Science | "science"
-  # ../en-US.restext:1256 | DuelType_Pistols | "pistols"
-  expr: 'duel.type == "science" ? "restext://DuelType_Science" : "restext://DuelType_Pistols"'
 # ../.source/ATimeofWar_Eng_v8.cs:19269
 - type: 'text'
-  # ../en-US.restext:1268 | "**Carefully hand this Sto..."
+  # ../en-US.restext:1255 | "**Carefully hand this Sto..."
   value: 'restext://Gen2_Martial_Duel_02_Challenge_Directive'
 # ../.source/ATimeofWar_Eng_v8.cs:19273
 - type: 'break'
   style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:19278
 - type: 'popup'
-  # ../en-US.restext:38 | "Once you are ready, click..."
+  # ../en-US.restext:37 | "Once you are ready, click..."
   label: 'restext://Click_RevealSecretConversation'
   layout: 'reveal'
-  # ../en-US.restext:277 | "Close"
+  # ../en-US.restext:274 | "Close"
   cancel: 'restext://UIButton_Close'
   snapshot: true
   content:
   # ../.source/ATimeofWar_Eng_v8.cs:19286
   - type: 'text'
-    # ../en-US.restext:1269 | "**Code Duello**"
+    # ../en-US.restext:1256 | "**Code Duello**"
     value: 'restext://Gen2_Martial_Duel_02_Challenge_Heading'
   # ../.source/ATimeofWar_Eng_v8.cs:19288
   - type: 'break'
   # ../.source/ATimeofWar_Eng_v8.cs:19289
   - type: 'text'
-    # ../en-US.restext:1270 | "I remember the morning up..."
+    # ../en-US.restext:1257 | "I remember the morning up..."
     value: 'restext://Gen2_Martial_Duel_02_Challenge_Narrative_LetterArrived'
   # ../.source/ATimeofWar_Eng_v8.cs:19297
   - type: 'break'
     style: 'paragraph'
-  # ../.source/ATimeofWar_Eng_v8.cs:19299
-  - type: 'text'
-    # ../en-US.restext:1271 | "This duel of **{duelTypeT..."
-    value: 'restext://Gen2_Martial_Duel_02_Challenge_Narrative_DuelWould_Fragment'
-    lets:
-    - 'duelTypeText'
-  # ../.source/ATimeofWar_Eng_v8.cs:19306
   - type: 'conditional'
     if: 'duel.type == "science"'
     then:
-    # ../.source/ATimeofWar_Eng_v8.cs:19308
     - type: 'text'
-      # ../en-US.restext:1273 | "compare our Journal Track..."
-      value: 'restext://Gen2_Martial_Duel_02_Challenge_Narrative_Science_Fragment'
+      # ../en-US.restext:1258 | "This duel of **science** ..."
+      value: 'restext://Gen2_Martial_Duel_02_Challenge_Narrative_Science'
     else:
-    # ../.source/ATimeofWar_Eng_v8.cs:19313
     - type: 'text'
-      # ../en-US.restext:1272 | "randomly determine a vict..."
-      value: 'restext://Gen2_Martial_Duel_02_Challenge_Narrative_Pistols_Fragment'
+      # ../en-US.restext:1259 | "This duel of **pistols** ..."
+      value: 'restext://Gen2_Martial_Duel_02_Challenge_Narrative_Pistols'
   # ../.source/ATimeofWar_Eng_v8.cs:19315
   - type: 'break'
     style: 'paragraph'
   # ../.source/ATimeofWar_Eng_v8.cs:19319
   - type: 'text'
-    # ../en-US.restext:1274 | "**With little deliberatio..."
+    # ../en-US.restext:1260 | "**With little deliberatio..."
     value: 'restext://Gen2_Martial_Duel_02_Challenge_Prompt'
   # ../.source/ATimeofWar_Eng_v8.cs:19321
   - type: 'break'
     style: 'paragraph'
   # ../.source/ATimeofWar_Eng_v8.cs:19323
   - type: 'text'
-    # ../en-US.restext:198 | "I would "
+    # ../en-US.restext:197 | "I would "
     value: 'restext://Narrative_IWould_Fragment'
   # ../.source/ATimeofWar_Eng_v8.cs:19324
   - type: 'link'
-    # ../en-US.restext:1275 | "accept this duel."
+    # ../en-US.restext:1261 | "accept this duel."
     label: 'restext://Gen2_Martial_Duel_02_Challenge_Choice_Accept'
     target: 'Gen2_Martial_Duel_03_Accept' # ./Gen2_Martial_Duel_03_Accept.mws.yaml
     snapshot: true
-  # ../.source/ATimeofWar_Eng_v8.cs:19325
-  - type: 'text'
-    value: ' '
   # ../.source/ATimeofWar_Eng_v8.cs:19326
   - type: 'break'
     style: 'paragraph'
   # ../.source/ATimeofWar_Eng_v8.cs:19328
   - type: 'text'
-    # ../en-US.restext:198 | "I would "
+    # ../en-US.restext:197 | "I would "
     value: 'restext://Narrative_IWould_Fragment'
   # ../.source/ATimeofWar_Eng_v8.cs:19329
   - type: 'link'
-    # ../en-US.restext:1276 | "decline this duel."
+    # ../en-US.restext:1262 | "decline this duel."
     label: 'restext://Gen2_Martial_Duel_02_Challenge_Choice_Decline'
     target: 'Gen2_Martial_Duel_03_Decline' # ./Gen2_Martial_Duel_03_Decline.mws.yaml
     snapshot: true

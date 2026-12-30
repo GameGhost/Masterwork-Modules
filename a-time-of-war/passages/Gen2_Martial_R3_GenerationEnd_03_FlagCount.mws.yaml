@@ -2,7 +2,7 @@
 ---
 format: 'mws/0.6'
 passage_id: 'Gen2_Martial_R3_GenerationEnd_03_FlagCount'
-# ../en-US.restext:806 | "Financial Defenses"
+# ../en-US.restext:800 | "Financial Defenses"
 title: 'restext://Gen2_Martial_R3_GenerationEnd_03_FlagCount_Title'
 tags:
 - 'END'
@@ -10,126 +10,69 @@ layout: 'narration'
 nodes:
 - type: 'let'
   var: 'winningFactionText'
-  # ../en-US.restext:273 | Faction_UnifiedMonarchists | "Unified Monarchists"
-  # ../en-US.restext:261 | Faction_Separatists | "Separatists"
+  # ../en-US.restext:270 | Faction_UnifiedMonarchists | "Unified Monarchists"
+  # ../en-US.restext:258 | Faction_Separatists | "Separatists"
   expr: 'winningFaction == "unifiedMonarchists" ? "restext://Faction_UnifiedMonarchists" : "restext://Faction_Separatists"'
 - type: 'let'
   var: 'losingFactionText'
-  # ../en-US.restext:273 | Faction_UnifiedMonarchists | "Unified Monarchists"
-  # ../en-US.restext:261 | Faction_Separatists | "Separatists"
+  # ../en-US.restext:270 | Faction_UnifiedMonarchists | "Unified Monarchists"
+  # ../en-US.restext:258 | Faction_Separatists | "Separatists"
   expr: 'losingFaction == "unifiedMonarchists" ? "restext://Faction_UnifiedMonarchists" : "restext://Faction_Separatists"'
-# ../.source/ATimeofWar_Eng_v8.cs:11791
 - type: 'text'
-  # ../en-US.restext:807 | "Advanced weaponry may tur..."
+  # ../en-US.restext:801 | "Advanced weaponry may tur..."
   value: 'restext://Gen2_Martial_R3_GenerationEnd_03_FlagCount_Narrative'
-# ../.source/ATimeofWar_Eng_v8.cs:11792
 - type: 'break'
   style: 'paragraph'
-# ../.source/ATimeofWar_Eng_v8.cs:11794
 - type: 'text'
-  # ../en-US.restext:808 | "Count up how many {winnin..."
+  # ../en-US.restext:802 | "Count up how many {winnin..."
   value: 'restext://Gen2_Martial_R3_GenerationEnd_03_FlagCount_Directive'
   lets:
   - 'winningFactionText'
   - 'losingFactionText'
-# ../.source/ATimeofWar_Eng_v8.cs:11809
 - type: 'break'
   style: 'paragraph'
-# ../.source/ATimeofWar_Eng_v8.cs:11811
 - type: 'text'
-  # ../en-US.restext:809 | "Who won the war?"
+  # ../en-US.restext:803 | "Who won the war?"
   value: 'restext://Gen2_Martial_R3_GenerationEnd_03_FlagCount_Prompt'
-# ../.source/ATimeofWar_Eng_v8.cs:11812
 - type: 'break'
   style: 'paragraph'
-# ../.source/ATimeofWar_Eng_v8.cs:11814
-- type: 'conditional'
-  if: 'winningFaction == "unifiedMonarchists"'
-  then:
-  # ../.source/ATimeofWar_Eng_v8.cs:11817
-  - type: 'popup'
-    layout: 'end_of_generation'
-    # ../en-US.restext:810 | "The {winningFactionText}"
-    label: 'restext://Gen2_Martial_R3_GenerationEnd_03_FlagCount_Choice_WinningFaction'
-    target: 'Gen3_MonarchReign_R1_Intro_01_HeavyIsTheCrown' # ./Gen3_MonarchReign_R1_Intro_01_HeavyIsTheCrown.mws.yaml
-    # ../en-US.restext:277 | "Close"
-    okay: 'restext://UIButton_Close'
-    snapshot: true
-    content:
-    - type: 'let'
-      var: 'title'
-      # ../en-US.restext:242 | "End of Generation"
-      expr: '"restext://Title_EndOfGeneration"'
-    - type: 'let'
-      var: 'completedRound'
-      expr: '6'
-    - type: 'text'
-      # ../en-US.restext:70 | "Remove all player pieces ..."
-      value: 'restext://Directive_EndGeneration_PlayersKeepWeaponTokens'
-  # ../.source/ATimeofWar_Eng_v8.cs:11820
-  - type: 'break'
-    style: 'paragraph'
-  # ../.source/ATimeofWar_Eng_v8.cs:11823
-  - type: 'popup'
-    layout: 'end_of_generation'
-    # ../en-US.restext:811 | "The {losingFactionText}"
-    label: 'restext://Gen2_Martial_R3_GenerationEnd_03_FlagCount_Choice_LosingFaction'
-    target: 'Gen3_Peace_R1_Intro_01_PeaceThroughWar' # ./Gen3_Peace_R1_Intro_01_PeaceThroughWar.mws.yaml
-    # ../en-US.restext:277 | "Close"
-    okay: 'restext://UIButton_Close'
-    snapshot: true
-    content:
-    - type: 'let'
-      var: 'title'
-      # ../en-US.restext:242 | "End of Generation"
-      expr: '"restext://Title_EndOfGeneration"'
-    - type: 'let'
-      var: 'completedRound'
-      expr: '6'
-    - type: 'text'
-      # ../en-US.restext:70 | "Remove all player pieces ..."
-      value: 'restext://Directive_EndGeneration_PlayersKeepWeaponTokens'
-  else:
-  # ../.source/ATimeofWar_Eng_v8.cs:11831
-  - type: 'popup'
-    layout: 'end_of_generation'
-    # ../en-US.restext:810 | "The {winningFactionText}"
-    label: 'restext://Gen2_Martial_R3_GenerationEnd_03_FlagCount_Choice_WinningFaction'
-    target: 'Gen3_Peace_R1_Intro_01_PeaceThroughWar' # ./Gen3_Peace_R1_Intro_01_PeaceThroughWar.mws.yaml
-    # ../en-US.restext:277 | "Close"
-    okay: 'restext://UIButton_Close'
-    snapshot: true
-    content:
-    - type: 'let'
-      var: 'title'
-      # ../en-US.restext:242 | "End of Generation"
-      expr: '"restext://Title_EndOfGeneration"'
-    - type: 'let'
-      var: 'completedRound'
-      expr: '6'
-    - type: 'text'
-      # ../en-US.restext:70 | "Remove all player pieces ..."
-      value: 'restext://Directive_EndGeneration_PlayersKeepWeaponTokens'
-  # ../.source/ATimeofWar_Eng_v8.cs:11833
-  - type: 'break'
-    style: 'paragraph'
-  # ../.source/ATimeofWar_Eng_v8.cs:11837
-  - type: 'popup'
-    layout: 'end_of_generation'
-    # ../en-US.restext:811 | "The {losingFactionText}"
-    label: 'restext://Gen2_Martial_R3_GenerationEnd_03_FlagCount_Choice_LosingFaction'
-    target: 'Gen3_MonarchReign_R1_Intro_01_HeavyIsTheCrown' # ./Gen3_MonarchReign_R1_Intro_01_HeavyIsTheCrown.mws.yaml
-    # ../en-US.restext:277 | "Close"
-    okay: 'restext://UIButton_Close'
-    snapshot: true
-    content:
-    - type: 'let'
-      var: 'title'
-      # ../en-US.restext:242 | "End of Generation"
-      expr: '"restext://Title_EndOfGeneration"'
-    - type: 'let'
-      var: 'completedRound'
-      expr: '6'
-    - type: 'text'
-      # ../en-US.restext:70 | "Remove all player pieces ..."
-      value: 'restext://Directive_EndGeneration_PlayersKeepWeaponTokens'
+- type: 'popup'
+  layout: 'end_of_generation'
+  # ../en-US.restext:804 | "The {winningFactionText}"
+  label: 'restext://Gen2_Martial_R3_GenerationEnd_03_FlagCount_Choice_WinningFaction'
+  target: '${winningFaction == "unifiedMonarchists" ? "Gen3_MonarchReign_R1_Intro_01_HeavyIsTheCrown" : "Gen3_Peace_R1_Intro_01_PeaceThroughWar"}' # ./Gen3_MonarchReign_R1_Intro_01_HeavyIsTheCrown.mws.yaml, ./Gen3_Peace_R1_Intro_01_PeaceThroughWar.mws.yaml
+  # ../en-US.restext:274 | "Close"
+  okay: 'restext://UIButton_Close'
+  snapshot: true
+  content:
+  - type: 'let'
+    var: 'title'
+    # ../en-US.restext:239 | "End of Generation"
+    expr: '"restext://Title_EndOfGeneration"'
+  - type: 'let'
+    var: 'completedRound'
+    expr: '6'
+  - type: 'text'
+    # ../en-US.restext:72 | "Remove all player pieces ..."
+    value: 'restext://Directive_EndGeneration_PlayersKeepWeaponTokens'
+- type: 'break'
+  style: 'paragraph'
+- type: 'popup'
+  layout: 'end_of_generation'
+  # ../en-US.restext:805 | "The {losingFactionText}"
+  label: 'restext://Gen2_Martial_R3_GenerationEnd_03_FlagCount_Choice_LosingFaction'
+  target: '${losingFaction == "unifiedMonarchists" ? "Gen3_MonarchReign_R1_Intro_01_HeavyIsTheCrown" : "Gen3_Peace_R1_Intro_01_PeaceThroughWar"}' # ./Gen3_MonarchReign_R1_Intro_01_HeavyIsTheCrown.mws.yaml, ./Gen3_Peace_R1_Intro_01_PeaceThroughWar.mws.yaml
+  # ../en-US.restext:274 | "Close"
+  okay: 'restext://UIButton_Close'
+  snapshot: true
+  content:
+  - type: 'let'
+    var: 'title'
+    # ../en-US.restext:239 | "End of Generation"
+    expr: '"restext://Title_EndOfGeneration"'
+  - type: 'let'
+    var: 'completedRound'
+    expr: '6'
+  - type: 'text'
+    # ../en-US.restext:72 | "Remove all player pieces ..."
+    value: 'restext://Directive_EndGeneration_PlayersKeepWeaponTokens'

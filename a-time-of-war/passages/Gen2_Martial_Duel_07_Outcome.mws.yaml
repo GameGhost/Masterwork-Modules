@@ -2,87 +2,72 @@
 ---
 format: 'mws/0.6'
 passage_id: 'Gen2_Martial_Duel_07_Outcome'
-# ../en-US.restext:1302 | Gen2_Martial_Duel_07_Outcome_Title_Death | "An Unfortunate Death"
-# ../en-US.restext:1303 | Gen2_Martial_Duel_07_Outcome_Title_WoundedPride | "Wounded Pride"
+# ../en-US.restext:1288 | Gen2_Martial_Duel_07_Outcome_Title_Death | "An Unfortunate Death"
+# ../en-US.restext:1289 | Gen2_Martial_Duel_07_Outcome_Title_WoundedPride | "Wounded Pride"
 title: '{duel.outcome == "death" ? "restext://Gen2_Martial_Duel_07_Outcome_Title_Death" : "restext://Gen2_Martial_Duel_07_Outcome_Title_WoundedPride"}'
 layout: 'narration'
 nodes:
-# A switch tests a variable, not a field.
-- type: 'let'
-  var: 'duelScience'
-  expr: 'duel.science'
-# ../.source/ATimeofWar_Eng_v8.cs:19578
+# A duel of science already has its loser, chosen by the players.
+- type: 'conditional'
+  if: 'duel.type == "pistols"'
+  then:
+  - type: 'assign'
+    var: 'duel.loser'
+    expr: 'rand_between(1, 5, "Gen2_Martial_Duel_07_Outcome_DuelShot") < 3 ? saboteur : sabotagedPlayer'
 - type: 'assign'
   var: 'duel.outcome'
   expr: 'rand_between(1, 5, "Gen2_Martial_Duel_07_Outcome_DuelOutcome") == 1 ? "death" : "wounded"'
-# ../.source/ATimeofWar_Eng_v8.cs:19579
+- type: 'let'
+  var: 'duelKind'
+  expr: 'duel.type == "pistols" ? "pistols" : duel.science'
 - type: 'conditional'
   if: 'duel.outcome == "death"'
   then:
-  # ../.source/ATimeofWar_Eng_v8.cs:19586
-  - type: 'text'
-    # ../en-US.restext:1312 | "Though I felt a tinge of ..."
-    value: 'restext://Gen2_Martial_Duel_07_Outcome_Narrative_Death_Opening_Fragment'
-  # ../.source/ATimeofWar_Eng_v8.cs:19591
-  - type: 'conditional'
-    if: 'duel.type == "science"'
-    then:
-    # ../.source/ATimeofWar_Eng_v8.cs:19593
-    - type: 'switch'
-      on: 'duelScience'
-      cases:
-      - match: 'engineering'
-        nodes:
-        # ../.source/ATimeofWar_Eng_v8.cs:19595
-        - type: 'text'
-          # ../en-US.restext:1315 | "was unceremoniously crush..."
-          value: 'restext://Gen2_Martial_Duel_07_Outcome_Narrative_Death_Engineering_Fragment'
-      - match: 'chemistry'
-        nodes:
-        # ../.source/ATimeofWar_Eng_v8.cs:19601
-        - type: 'text'
-          # ../en-US.restext:1316 | "withered into a rubbery s..."
-          value: 'restext://Gen2_Martial_Duel_07_Outcome_Narrative_Death_Chemistry_Fragment'
-      - match: 'biology'
-        nodes:
-        # ../.source/ATimeofWar_Eng_v8.cs:19607
-        - type: 'text'
-          # ../en-US.restext:1317 | "was mauled and desecrated..."
-          value: 'restext://Gen2_Martial_Duel_07_Outcome_Narrative_Death_Biology_Fragment'
-      default:
-      # ../.source/ATimeofWar_Eng_v8.cs:19613
+  - type: 'switch'
+    on: 'duelKind'
+    cases:
+    - match: 'engineering'
+      nodes:
       - type: 'text'
-        # ../en-US.restext:1314 | "disappeared into a swirli..."
-        value: 'restext://Gen2_Martial_Duel_07_Outcome_Narrative_Death_Occult_Fragment'
-    else:
-    # ../.source/ATimeofWar_Eng_v8.cs:19620
+        # ../en-US.restext:1296 | "Though I felt a tinge of ..."
+        value: 'restext://Gen2_Martial_Duel_07_Outcome_Narrative_Death_Engineering'
+    - match: 'chemistry'
+      nodes:
+      - type: 'text'
+        # ../en-US.restext:1297 | "Though I felt a tinge of ..."
+        value: 'restext://Gen2_Martial_Duel_07_Outcome_Narrative_Death_Chemistry'
+    - match: 'biology'
+      nodes:
+      - type: 'text'
+        # ../en-US.restext:1298 | "Though I felt a tinge of ..."
+        value: 'restext://Gen2_Martial_Duel_07_Outcome_Narrative_Death_Biology'
+    - match: 'occult'
+      nodes:
+      - type: 'text'
+        # ../en-US.restext:1299 | "Though I felt a tinge of ..."
+        value: 'restext://Gen2_Martial_Duel_07_Outcome_Narrative_Death_Occult'
+    default:
     - type: 'text'
-      # ../en-US.restext:1313 | "reeled once before crumpl..."
-      value: 'restext://Gen2_Martial_Duel_07_Outcome_Narrative_Death_Pistols_Fragment'
-  # ../.source/ATimeofWar_Eng_v8.cs:19622
+      # ../en-US.restext:1300 | "Though I felt a tinge of ..."
+      value: 'restext://Gen2_Martial_Duel_07_Outcome_Narrative_Death_Pistols'
   - type: 'break'
     style: 'paragraph'
-  # ../.source/ATimeofWar_Eng_v8.cs:19624
   - type: 'text'
-    # ../en-US.restext:1318 | "As blood pooled beneath t..."
+    # ../en-US.restext:1301 | "As blood pooled beneath t..."
     value: 'restext://Gen2_Martial_Duel_07_Outcome_Narrative_Death_Closing'
-  # ../.source/ATimeofWar_Eng_v8.cs:19625
   - type: 'break'
     style: 'paragraph'
-  # ../.source/ATimeofWar_Eng_v8.cs:19627
   - type: 'text'
-    # ../en-US.restext:187 | "As required in the code d..."
+    # ../en-US.restext:186 | "As required in the code d..."
     value: 'restext://Narrative_CodeDuelloMatterComplete'
-  # ../.source/ATimeofWar_Eng_v8.cs:19630
   - type: 'break'
     style: 'paragraph'
-  # ../.source/ATimeofWar_Eng_v8.cs:19634
   - type: 'popup'
     layout: 'setup'
-    # ../en-US.restext:26 | "Click to continue..."
+    # ../en-US.restext:25 | "Click to continue..."
     label: 'restext://Click_ToContinue'
     target: '${round == 7 ? "Gen2_Martial_R1_EndOfRound" : "Gen2_Martial_R2_EndOfRound"}' # ./Gen2_Martial_R1_EndOfRound.mws.yaml, ./Gen2_Martial_R2_EndOfRound.mws.yaml
-    # ../en-US.restext:277 | "Close"
+    # ../en-US.restext:274 | "Close"
     okay: 'restext://UIButton_Close'
     snapshot: true
     header:
@@ -93,97 +78,71 @@ nodes:
     content:
     # ../.source/ATimeofWar_Eng_v8.cs:19708
     - type: 'text'
-      # ../en-US.restext:1319 | "{playerName[duel.loser]} ..."
+      # ../en-US.restext:1302 | "{playerName[duel.loser]} ..."
       value: 'restext://Gen2_Martial_Duel_07_Outcome_Directive_01'
     # ../.source/ATimeofWar_Eng_v8.cs:19715
     - type: 'conditional'
       if: 'round == 7'
       then:
-      # ../.source/ATimeofWar_Eng_v8.cs:19717
       - type: 'break'
         style: 'paragraph'
-      # ../.source/ATimeofWar_Eng_v8.cs:19719
       - type: 'text'
-        # ../en-US.restext:1320 | "{playerName[duel.loser]} ..."
+        # ../en-US.restext:1303 | "{playerName[duel.loser]} ..."
         value: 'restext://Gen2_Martial_Duel_07_Outcome_Directive_02'
-    # ../.source/ATimeofWar_Eng_v8.cs:19727
     - type: 'break'
       style: 'paragraph'
-    # ../.source/ATimeofWar_Eng_v8.cs:19729
     - type: 'text'
-      # ../en-US.restext:1321 | "Also, {playerName[duel.lo..."
+      # ../en-US.restext:1304 | "Also, {playerName[duel.lo..."
       value: 'restext://Gen2_Martial_Duel_07_Outcome_Directive_03'
   else:
   # ../.source/ATimeofWar_Eng_v8.cs:19644
-  - type: 'text'
-    # ../en-US.restext:1304 | "I watched as my opponent,..."
-    value: 'restext://Gen2_Martial_Duel_07_Outcome_Narrative_Wounded_Opening_Fragment'
-  # ../.source/ATimeofWar_Eng_v8.cs:19646
-  - type: 'conditional'
-    if: 'duel.type == "science"'
-    then:
-    # ../.source/ATimeofWar_Eng_v8.cs:19648
-    - type: 'switch'
-      on: 'duelScience'
-      cases:
-      - match: 'engineering'
-        nodes:
-        # ../.source/ATimeofWar_Eng_v8.cs:19650
-        - type: 'text'
-          # ../en-US.restext:1307 | " suddenly complained of a..."
-          value: 'restext://Gen2_Martial_Duel_07_Outcome_Narrative_Wounded_Engineering_Fragment'
-      - match: 'chemistry'
-        nodes:
-        # ../.source/ATimeofWar_Eng_v8.cs:19654
-        - type: 'text'
-          # ../en-US.restext:1308 | " held the side of their a..."
-          value: 'restext://Gen2_Martial_Duel_07_Outcome_Narrative_Wounded_Chemistry_Fragment'
-      - match: 'biology'
-        nodes:
-        # ../.source/ATimeofWar_Eng_v8.cs:19658
-        - type: 'text'
-          # ../en-US.restext:1309 | " grimaced, exposing a dee..."
-          value: 'restext://Gen2_Martial_Duel_07_Outcome_Narrative_Wounded_Biology_Fragment'
-      default:
-      # ../.source/ATimeofWar_Eng_v8.cs:19662
+  - type: 'switch'
+    on: 'duelKind'
+    cases:
+    - match: 'engineering'
+      nodes:
       - type: 'text'
-        # ../en-US.restext:1306 | " red-faced, turned to a n..."
-        value: 'restext://Gen2_Martial_Duel_07_Outcome_Narrative_Wounded_Occult_Fragment'
-    else:
-    # ../.source/ATimeofWar_Eng_v8.cs:19667
+        # ../en-US.restext:1290 | "I watched as my opponent,..."
+        value: 'restext://Gen2_Martial_Duel_07_Outcome_Narrative_Wounded_Engineering'
+    - match: 'chemistry'
+      nodes:
+      - type: 'text'
+        # ../en-US.restext:1291 | "I watched as my opponent,..."
+        value: 'restext://Gen2_Martial_Duel_07_Outcome_Narrative_Wounded_Chemistry'
+    - match: 'biology'
+      nodes:
+      - type: 'text'
+        # ../en-US.restext:1292 | "I watched as my opponent,..."
+        value: 'restext://Gen2_Martial_Duel_07_Outcome_Narrative_Wounded_Biology'
+    - match: 'occult'
+      nodes:
+      - type: 'text'
+        # ../en-US.restext:1293 | "I watched as my opponent,..."
+        value: 'restext://Gen2_Martial_Duel_07_Outcome_Narrative_Wounded_Occult'
+    default:
     - type: 'text'
-      # ../en-US.restext:1305 | " burst into tears. Appare..."
-      value: 'restext://Gen2_Martial_Duel_07_Outcome_Narrative_Wounded_Pistols_Fragment'
-  # ../.source/ATimeofWar_Eng_v8.cs:19669
-  - type: 'text'
-    # ../en-US.restext:1310 | " stumbled to their doctor..."
-    value: 'restext://Gen2_Martial_Duel_07_Outcome_Narrative_Wounded_Closing_Fragment'
-  # ../.source/ATimeofWar_Eng_v8.cs:19672
+      # ../en-US.restext:1294 | "I watched as my opponent,..."
+      value: 'restext://Gen2_Martial_Duel_07_Outcome_Narrative_Wounded_Pistols'
   - type: 'break'
     style: 'paragraph'
-  # ../.source/ATimeofWar_Eng_v8.cs:19674
   - type: 'text'
-    # ../en-US.restext:187 | "As required in the code d..."
+    # ../en-US.restext:186 | "As required in the code d..."
     value: 'restext://Narrative_CodeDuelloMatterComplete'
-  # ../.source/ATimeofWar_Eng_v8.cs:19677
   - type: 'break'
     style: 'paragraph'
-  # ../.source/ATimeofWar_Eng_v8.cs:19681
   - type: 'popup'
     layout: 'setup'
-    # ../en-US.restext:26 | "Click to continue..."
+    # ../en-US.restext:25 | "Click to continue..."
     label: 'restext://Click_ToContinue'
     target: '${round == 7 ? "Gen2_Martial_R1_EndOfRound" : "Gen2_Martial_R2_EndOfRound"}' # ./Gen2_Martial_R1_EndOfRound.mws.yaml, ./Gen2_Martial_R2_EndOfRound.mws.yaml
-    # ../en-US.restext:277 | "Close"
+    # ../en-US.restext:274 | "Close"
     okay: 'restext://UIButton_Close'
     snapshot: true
     header:
-    # ../.source/ATimeofWar_Eng_v8.cs:19754
     - type: 'image'
       asset: 'image://setup/ScoreTrackMarker'
       style: 'setup-image'
     content:
-    # ../.source/ATimeofWar_Eng_v8.cs:19756
     - type: 'text'
-      # ../en-US.restext:1311 | "{playerName[duel.loser]} ..."
+      # ../en-US.restext:1295 | "{playerName[duel.loser]} ..."
       value: 'restext://Gen2_Martial_Duel_07_Outcome_Directive_04'

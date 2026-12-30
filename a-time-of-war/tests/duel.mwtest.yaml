@@ -13,16 +13,16 @@ tests:
     round: 7
     duel: { type: 'pistols' }
   draws:
-    Gen2_Martial_Duel_04_Meeting_DuelShot: 1
+    Gen2_Martial_Duel_07_Outcome_DuelShot: 1
     Gen2_Martial_Duel_07_Outcome_DuelOutcome: 1
   steps:
-  - expect: { vars: { duel: { loser: 'A' } }, shows: [Gen2_Martial_Duel_04_Meeting_Narrative_Pistols] }
+  - expect: { shows: [Gen2_Martial_Duel_04_Meeting_Narrative_Pistols] }
   - follow: Gen2_Martial_Duel_04_Meeting_Click
   - expect: { shows: [Gen2_Martial_Duel_05_MomentOfTruth_Title_Pistols] }
   - follow: Click_ToContinue
   - expect:
-      vars: { duel: { outcome: 'death' } }
-      shows: [Gen2_Martial_Duel_07_Outcome_Title_Death, Gen2_Martial_Duel_07_Outcome_Narrative_Death_Pistols_Fragment, Gen2_Martial_Duel_07_Outcome_Directive_01]
+      vars: { duel: { loser: 'A', outcome: 'death' } }
+      shows: [Gen2_Martial_Duel_07_Outcome_Title_Death, Gen2_Martial_Duel_07_Outcome_Narrative_Death_Pistols, Gen2_Martial_Duel_07_Outcome_Directive_01]
       hides: [Gen2_Martial_Duel_07_Outcome_Directive_04]
 
 - name: 'Pistols, shot 2: the saboteur is wounded'
@@ -36,16 +36,16 @@ tests:
     round: 7
     duel: { type: 'pistols' }
   draws:
-    Gen2_Martial_Duel_04_Meeting_DuelShot: 2
+    Gen2_Martial_Duel_07_Outcome_DuelShot: 2
     Gen2_Martial_Duel_07_Outcome_DuelOutcome: 2
   steps:
-  - expect: { vars: { duel: { loser: 'A' } }, shows: [Gen2_Martial_Duel_04_Meeting_Narrative_Pistols] }
+  - expect: { shows: [Gen2_Martial_Duel_04_Meeting_Narrative_Pistols] }
   - follow: Gen2_Martial_Duel_04_Meeting_Click
   - expect: { shows: [Gen2_Martial_Duel_05_MomentOfTruth_Title_Pistols] }
   - follow: Click_ToContinue
   - expect:
-      vars: { duel: { outcome: 'wounded' } }
-      shows: [Gen2_Martial_Duel_07_Outcome_Title_WoundedPride, Gen2_Martial_Duel_07_Outcome_Narrative_Wounded_Pistols_Fragment, Gen2_Martial_Duel_07_Outcome_Directive_04]
+      vars: { duel: { loser: 'A', outcome: 'wounded' } }
+      shows: [Gen2_Martial_Duel_07_Outcome_Title_WoundedPride, Gen2_Martial_Duel_07_Outcome_Narrative_Wounded_Pistols, Gen2_Martial_Duel_07_Outcome_Directive_04]
       hides: [Gen2_Martial_Duel_07_Outcome_Directive_01]
 
 - name: 'Pistols, shot 3: the sabotaged player is wounded'
@@ -59,16 +59,16 @@ tests:
     round: 7
     duel: { type: 'pistols' }
   draws:
-    Gen2_Martial_Duel_04_Meeting_DuelShot: 3
+    Gen2_Martial_Duel_07_Outcome_DuelShot: 3
     Gen2_Martial_Duel_07_Outcome_DuelOutcome: 5
   steps:
-  - expect: { vars: { duel: { loser: 'B' } }, shows: [Gen2_Martial_Duel_04_Meeting_Narrative_Pistols] }
+  - expect: { shows: [Gen2_Martial_Duel_04_Meeting_Narrative_Pistols] }
   - follow: Gen2_Martial_Duel_04_Meeting_Click
   - expect: { shows: [Gen2_Martial_Duel_05_MomentOfTruth_Title_Pistols] }
   - follow: Click_ToContinue
   - expect:
-      vars: { duel: { outcome: 'wounded' } }
-      shows: [Gen2_Martial_Duel_07_Outcome_Title_WoundedPride, Gen2_Martial_Duel_07_Outcome_Narrative_Wounded_Pistols_Fragment, Gen2_Martial_Duel_07_Outcome_Directive_04]
+      vars: { duel: { loser: 'B', outcome: 'wounded' } }
+      shows: [Gen2_Martial_Duel_07_Outcome_Title_WoundedPride, Gen2_Martial_Duel_07_Outcome_Narrative_Wounded_Pistols, Gen2_Martial_Duel_07_Outcome_Directive_04]
       hides: [Gen2_Martial_Duel_07_Outcome_Directive_01]
 
 - name: 'Pistols, shot 5: the sabotaged player dies'
@@ -82,16 +82,16 @@ tests:
     round: 7
     duel: { type: 'pistols' }
   draws:
-    Gen2_Martial_Duel_04_Meeting_DuelShot: 5
+    Gen2_Martial_Duel_07_Outcome_DuelShot: 5
     Gen2_Martial_Duel_07_Outcome_DuelOutcome: 1
   steps:
-  - expect: { vars: { duel: { loser: 'B' } }, shows: [Gen2_Martial_Duel_04_Meeting_Narrative_Pistols] }
+  - expect: { shows: [Gen2_Martial_Duel_04_Meeting_Narrative_Pistols] }
   - follow: Gen2_Martial_Duel_04_Meeting_Click
   - expect: { shows: [Gen2_Martial_Duel_05_MomentOfTruth_Title_Pistols] }
   - follow: Click_ToContinue
   - expect:
-      vars: { duel: { outcome: 'death' } }
-      shows: [Gen2_Martial_Duel_07_Outcome_Title_Death, Gen2_Martial_Duel_07_Outcome_Narrative_Death_Pistols_Fragment, Gen2_Martial_Duel_07_Outcome_Directive_01]
+      vars: { duel: { loser: 'B', outcome: 'death' } }
+      shows: [Gen2_Martial_Duel_07_Outcome_Title_Death, Gen2_Martial_Duel_07_Outcome_Narrative_Death_Pistols, Gen2_Martial_Duel_07_Outcome_Directive_01]
       hides: [Gen2_Martial_Duel_07_Outcome_Directive_04]
 
 - name: 'A duel of Engineering: the loser dies'
@@ -105,7 +105,7 @@ tests:
     round: 7
     duel: { type: 'science' }
   draws:
-    Gen2_Martial_Duel_04_Meeting_DuelScience: ['engineering', 'chemistry', 'biology', 'occult']
+    Gen2_Martial_Duel_05_MomentOfTruth_DuelScience: ['engineering', 'chemistry', 'biology', 'occult']
     Gen2_Martial_Duel_07_Outcome_DuelOutcome: 1
   steps:
   - follow: Gen2_Martial_Duel_04_Meeting_Click
@@ -115,7 +115,7 @@ tests:
   - follow: Gen2_Martial_Duel_06_ScienceResult_Choice_SabotagedPlayer
   - expect:
       vars: { duel: { loser: 'A' } }
-      shows: [Gen2_Martial_Duel_07_Outcome_Narrative_Death_Engineering_Fragment]
+      shows: [Gen2_Martial_Duel_07_Outcome_Narrative_Death_Engineering]
 
 - name: 'A duel of Engineering: the loser is wounded'
   start: Gen2_Martial_Duel_04_Meeting
@@ -128,7 +128,7 @@ tests:
     round: 7
     duel: { type: 'science' }
   draws:
-    Gen2_Martial_Duel_04_Meeting_DuelScience: ['engineering', 'chemistry', 'biology', 'occult']
+    Gen2_Martial_Duel_05_MomentOfTruth_DuelScience: ['engineering', 'chemistry', 'biology', 'occult']
     Gen2_Martial_Duel_07_Outcome_DuelOutcome: 2
   steps:
   - follow: Gen2_Martial_Duel_04_Meeting_Click
@@ -138,7 +138,7 @@ tests:
   - follow: Gen2_Martial_Duel_06_ScienceResult_Choice_SabotagedPlayer
   - expect:
       vars: { duel: { loser: 'A' } }
-      shows: [Gen2_Martial_Duel_07_Outcome_Narrative_Wounded_Engineering_Fragment]
+      shows: [Gen2_Martial_Duel_07_Outcome_Narrative_Wounded_Engineering]
 
 - name: 'A duel of Chemistry: the loser dies'
   start: Gen2_Martial_Duel_04_Meeting
@@ -151,7 +151,7 @@ tests:
     round: 7
     duel: { type: 'science' }
   draws:
-    Gen2_Martial_Duel_04_Meeting_DuelScience: ['chemistry', 'engineering', 'biology', 'occult']
+    Gen2_Martial_Duel_05_MomentOfTruth_DuelScience: ['chemistry', 'engineering', 'biology', 'occult']
     Gen2_Martial_Duel_07_Outcome_DuelOutcome: 1
   steps:
   - follow: Gen2_Martial_Duel_04_Meeting_Click
@@ -161,7 +161,7 @@ tests:
   - follow: Gen2_Martial_Duel_06_ScienceResult_Choice_SabotagedPlayer
   - expect:
       vars: { duel: { loser: 'A' } }
-      shows: [Gen2_Martial_Duel_07_Outcome_Narrative_Death_Chemistry_Fragment]
+      shows: [Gen2_Martial_Duel_07_Outcome_Narrative_Death_Chemistry]
 
 - name: 'A duel of Chemistry: the loser is wounded'
   start: Gen2_Martial_Duel_04_Meeting
@@ -174,7 +174,7 @@ tests:
     round: 7
     duel: { type: 'science' }
   draws:
-    Gen2_Martial_Duel_04_Meeting_DuelScience: ['chemistry', 'engineering', 'biology', 'occult']
+    Gen2_Martial_Duel_05_MomentOfTruth_DuelScience: ['chemistry', 'engineering', 'biology', 'occult']
     Gen2_Martial_Duel_07_Outcome_DuelOutcome: 2
   steps:
   - follow: Gen2_Martial_Duel_04_Meeting_Click
@@ -184,7 +184,7 @@ tests:
   - follow: Gen2_Martial_Duel_06_ScienceResult_Choice_SabotagedPlayer
   - expect:
       vars: { duel: { loser: 'A' } }
-      shows: [Gen2_Martial_Duel_07_Outcome_Narrative_Wounded_Chemistry_Fragment]
+      shows: [Gen2_Martial_Duel_07_Outcome_Narrative_Wounded_Chemistry]
 
 - name: 'A duel of Biology: the loser dies'
   start: Gen2_Martial_Duel_04_Meeting
@@ -197,7 +197,7 @@ tests:
     round: 7
     duel: { type: 'science' }
   draws:
-    Gen2_Martial_Duel_04_Meeting_DuelScience: ['biology', 'engineering', 'chemistry', 'occult']
+    Gen2_Martial_Duel_05_MomentOfTruth_DuelScience: ['biology', 'engineering', 'chemistry', 'occult']
     Gen2_Martial_Duel_07_Outcome_DuelOutcome: 1
   steps:
   - follow: Gen2_Martial_Duel_04_Meeting_Click
@@ -207,7 +207,7 @@ tests:
   - follow: Gen2_Martial_Duel_06_ScienceResult_Choice_Saboteur
   - expect:
       vars: { duel: { loser: 'B' } }
-      shows: [Gen2_Martial_Duel_07_Outcome_Narrative_Death_Biology_Fragment]
+      shows: [Gen2_Martial_Duel_07_Outcome_Narrative_Death_Biology]
 
 - name: 'A duel of Biology: the loser is wounded'
   start: Gen2_Martial_Duel_04_Meeting
@@ -220,7 +220,7 @@ tests:
     round: 7
     duel: { type: 'science' }
   draws:
-    Gen2_Martial_Duel_04_Meeting_DuelScience: ['biology', 'engineering', 'chemistry', 'occult']
+    Gen2_Martial_Duel_05_MomentOfTruth_DuelScience: ['biology', 'engineering', 'chemistry', 'occult']
     Gen2_Martial_Duel_07_Outcome_DuelOutcome: 2
   steps:
   - follow: Gen2_Martial_Duel_04_Meeting_Click
@@ -230,7 +230,7 @@ tests:
   - follow: Gen2_Martial_Duel_06_ScienceResult_Choice_Saboteur
   - expect:
       vars: { duel: { loser: 'B' } }
-      shows: [Gen2_Martial_Duel_07_Outcome_Narrative_Wounded_Biology_Fragment]
+      shows: [Gen2_Martial_Duel_07_Outcome_Narrative_Wounded_Biology]
 
 - name: 'A duel of Occult: the loser dies'
   start: Gen2_Martial_Duel_04_Meeting
@@ -243,7 +243,7 @@ tests:
     round: 7
     duel: { type: 'science' }
   draws:
-    Gen2_Martial_Duel_04_Meeting_DuelScience: ['occult', 'engineering', 'chemistry', 'biology']
+    Gen2_Martial_Duel_05_MomentOfTruth_DuelScience: ['occult', 'engineering', 'chemistry', 'biology']
     Gen2_Martial_Duel_07_Outcome_DuelOutcome: 1
   steps:
   - follow: Gen2_Martial_Duel_04_Meeting_Click
@@ -253,7 +253,7 @@ tests:
   - follow: Gen2_Martial_Duel_06_ScienceResult_Choice_Saboteur
   - expect:
       vars: { duel: { loser: 'B' } }
-      shows: [Gen2_Martial_Duel_07_Outcome_Narrative_Death_Occult_Fragment]
+      shows: [Gen2_Martial_Duel_07_Outcome_Narrative_Death_Occult]
 
 - name: 'A duel of Occult: the loser is wounded'
   start: Gen2_Martial_Duel_04_Meeting
@@ -266,7 +266,7 @@ tests:
     round: 7
     duel: { type: 'science' }
   draws:
-    Gen2_Martial_Duel_04_Meeting_DuelScience: ['occult', 'engineering', 'chemistry', 'biology']
+    Gen2_Martial_Duel_05_MomentOfTruth_DuelScience: ['occult', 'engineering', 'chemistry', 'biology']
     Gen2_Martial_Duel_07_Outcome_DuelOutcome: 2
   steps:
   - follow: Gen2_Martial_Duel_04_Meeting_Click
@@ -276,7 +276,7 @@ tests:
   - follow: Gen2_Martial_Duel_06_ScienceResult_Choice_Saboteur
   - expect:
       vars: { duel: { loser: 'B' } }
-      shows: [Gen2_Martial_Duel_07_Outcome_Narrative_Wounded_Occult_Fragment]
+      shows: [Gen2_Martial_Duel_07_Outcome_Narrative_Wounded_Occult]
 
 - name: 'A tied duel of science has no loser'
   start: Gen2_Martial_Duel_06_ScienceResult
