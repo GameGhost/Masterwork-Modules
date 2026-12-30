@@ -1,0 +1,811 @@
+# Passage tests for the random player draws, and for the lists of names players pick from. No list here leaves
+# a player out: two of them send a player who has already been somewhere else, and those are covered both ways.
+# The format is in docs/passage-tests.md in the code repo; run them with `ModulePacker test`.
+format: 'mwtest/0.1'
+tests:
+- name: 'The start player is one of the two players'
+  start: Gen1_Fever_R1_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+  draws:
+    Gen1_Fever_R1_Hub_StartPlayer: ['B', 'A']
+  steps:
+  - expect:
+      vars: { startPlayer: 'B' }
+      shows: [Gen1_Fever_R1_Hub_Directive_03]
+
+- name: 'The start player is one of the three players'
+  start: Gen1_Fever_R1_Hub
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+  draws:
+    Gen1_Fever_R1_Hub_StartPlayer: ['C', 'A', 'B']
+  steps:
+  - expect:
+      vars: { startPlayer: 'C' }
+      shows: [Gen1_Fever_R1_Hub_Directive_03]
+
+- name: 'The start player is one of the four players'
+  start: Gen1_Fever_R1_Hub
+  vars:
+    playerCount: 4
+    players: ['A', 'B', 'C', 'D']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
+  draws:
+    Gen1_Fever_R1_Hub_StartPlayer: ['D', 'B', 'A', 'C']
+  steps:
+  - expect:
+      vars: { startPlayer: 'D' }
+      shows: [Gen1_Fever_R1_Hub_Directive_03]
+
+- name: 'With two players, one draw pairs up both hunts'
+  start: Gen3_Prosperity_R1_Intro_02_HuntSetup
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winningFaction: 'restext://Faction_OrderOfStHubertus_Plain'
+  draws:
+    Gen3_Prosperity_R1_Intro_02_HuntSetup_HuntOrder: ['B', 'A']
+  steps:
+  - expect:
+      passage: Gen3_Prosperity_R1_Intro_03_Forgiveness
+      vars: { firstHuntPlayer1: 'B', firstHuntPlayer2: 'A', secondHuntPlayer1: 'B', secondHuntPlayer2: 'A' }
+
+- name: 'With three players, one draw pairs up both hunts'
+  start: Gen3_Prosperity_R1_Intro_02_HuntSetup
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    winningFaction: 'restext://Faction_OrderOfStHubertus_Plain'
+  draws:
+    Gen3_Prosperity_R1_Intro_02_HuntSetup_HuntOrder: ['C', 'A', 'B']
+  steps:
+  - expect:
+      passage: Gen3_Prosperity_R1_Intro_03_Forgiveness
+      vars: { firstHuntPlayer1: 'C', firstHuntPlayer2: 'A', secondHuntPlayer1: 'B', secondHuntPlayer2: 'A' }
+
+- name: 'With four players, one draw pairs up both hunts'
+  start: Gen3_Prosperity_R1_Intro_02_HuntSetup
+  vars:
+    playerCount: 4
+    players: ['A', 'B', 'C', 'D']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
+    winningFaction: 'restext://Faction_OrderOfStHubertus_Plain'
+  draws:
+    Gen3_Prosperity_R1_Intro_02_HuntSetup_HuntOrder: ['D', 'B', 'A', 'C']
+  steps:
+  - expect:
+      passage: Gen3_Prosperity_R1_Intro_03_Forgiveness
+      vars: { firstHuntPlayer1: 'D', firstHuntPlayer2: 'B', secondHuntPlayer1: 'A', secondHuntPlayer2: 'C' }
+
+- name: 'The cousins meet in the study of one of the two players'
+  start: Gen3_University_R2_UltimateDisease_02_Vote
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+  draws:
+    Gen3_University_R2_UltimateDisease_02_Vote_StudyOwner: ['B', 'A']
+  steps:
+  - expect:
+      shows: [{ key: Gen3_University_R2_UltimateDisease_02_Vote_Narrative_CousinsAssembled, with: { _rnd_studyOwner: 'B' } }]
+
+- name: 'The cousins meet in the study of one of the three players'
+  start: Gen3_University_R2_UltimateDisease_02_Vote
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+  draws:
+    Gen3_University_R2_UltimateDisease_02_Vote_StudyOwner: ['C', 'A', 'B']
+  steps:
+  - expect:
+      shows: [{ key: Gen3_University_R2_UltimateDisease_02_Vote_Narrative_CousinsAssembled, with: { _rnd_studyOwner: 'C' } }]
+
+- name: 'The cousins meet in the study of one of the four players'
+  start: Gen3_University_R2_UltimateDisease_02_Vote
+  vars:
+    playerCount: 4
+    players: ['A', 'B', 'C', 'D']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
+  draws:
+    Gen3_University_R2_UltimateDisease_02_Vote_StudyOwner: ['D', 'B', 'A', 'C']
+  steps:
+  - expect:
+      shows: [{ key: Gen3_University_R2_UltimateDisease_02_Vote_Narrative_CousinsAssembled, with: { _rnd_studyOwner: 'D' } }]
+
+- name: 'Any of two players can meet the gentlemen'
+  start: Gen1_Fever_CreepyEvent_01_PlayerSelect
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+  steps:
+  - expect:
+      offers: [{ target: 'Gen1_Fever_CreepyEvent_02_Offer', with: { player: 'A' } }, { target: 'Gen1_Fever_CreepyEvent_02_Offer', with: { player: 'B' } }]
+  - follow: { target: 'Gen1_Fever_CreepyEvent_02_Offer', with: { player: 'B' } }
+  - expect:
+      passage: Gen1_Fever_CreepyEvent_02_Offer
+      vars: { creepyEventPlayer: 'B' }
+
+- name: 'Any of three players can meet the gentlemen'
+  start: Gen1_Fever_CreepyEvent_01_PlayerSelect
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+  steps:
+  - expect:
+      offers: [{ target: 'Gen1_Fever_CreepyEvent_02_Offer', with: { player: 'A' } }, { target: 'Gen1_Fever_CreepyEvent_02_Offer', with: { player: 'B' } }, { target: 'Gen1_Fever_CreepyEvent_02_Offer', with: { player: 'C' } }]
+  - follow: { target: 'Gen1_Fever_CreepyEvent_02_Offer', with: { player: 'C' } }
+  - expect:
+      passage: Gen1_Fever_CreepyEvent_02_Offer
+      vars: { creepyEventPlayer: 'C' }
+
+- name: 'Any of four players can meet the gentlemen'
+  start: Gen1_Fever_CreepyEvent_01_PlayerSelect
+  vars:
+    playerCount: 4
+    players: ['A', 'B', 'C', 'D']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
+  steps:
+  - expect:
+      offers: [{ target: 'Gen1_Fever_CreepyEvent_02_Offer', with: { player: 'A' } }, { target: 'Gen1_Fever_CreepyEvent_02_Offer', with: { player: 'B' } }, { target: 'Gen1_Fever_CreepyEvent_02_Offer', with: { player: 'C' } }, { target: 'Gen1_Fever_CreepyEvent_02_Offer', with: { player: 'D' } }]
+  - follow: { target: 'Gen1_Fever_CreepyEvent_02_Offer', with: { player: 'D' } }
+  - expect:
+      passage: Gen1_Fever_CreepyEvent_02_Offer
+      vars: { creepyEventPlayer: 'D' }
+
+- name: 'Any of two players can be offered the summer home'
+  start: Gen1_Fever_SanityEvent_01_PlayerSelect
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+  steps:
+  - expect:
+      offers: [{ target: 'Gen1_Fever_SanityEvent_02_Offer', with: { player: 'A' } }, { target: 'Gen1_Fever_SanityEvent_02_Offer', with: { player: 'B' } }]
+  - follow: { target: 'Gen1_Fever_SanityEvent_02_Offer', with: { player: 'B' } }
+  - expect:
+      passage: Gen1_Fever_SanityEvent_02_Offer
+      vars: { sanityEventPlayer: 'B' }
+
+- name: 'Any of three players can be offered the summer home'
+  start: Gen1_Fever_SanityEvent_01_PlayerSelect
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+  steps:
+  - expect:
+      offers: [{ target: 'Gen1_Fever_SanityEvent_02_Offer', with: { player: 'A' } }, { target: 'Gen1_Fever_SanityEvent_02_Offer', with: { player: 'B' } }, { target: 'Gen1_Fever_SanityEvent_02_Offer', with: { player: 'C' } }]
+  - follow: { target: 'Gen1_Fever_SanityEvent_02_Offer', with: { player: 'C' } }
+  - expect:
+      passage: Gen1_Fever_SanityEvent_02_Offer
+      vars: { sanityEventPlayer: 'C' }
+
+- name: 'Any of four players can be offered the summer home'
+  start: Gen1_Fever_SanityEvent_01_PlayerSelect
+  vars:
+    playerCount: 4
+    players: ['A', 'B', 'C', 'D']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
+  steps:
+  - expect:
+      offers: [{ target: 'Gen1_Fever_SanityEvent_02_Offer', with: { player: 'A' } }, { target: 'Gen1_Fever_SanityEvent_02_Offer', with: { player: 'B' } }, { target: 'Gen1_Fever_SanityEvent_02_Offer', with: { player: 'C' } }, { target: 'Gen1_Fever_SanityEvent_02_Offer', with: { player: 'D' } }]
+  - follow: { target: 'Gen1_Fever_SanityEvent_02_Offer', with: { player: 'D' } }
+  - expect:
+      passage: Gen1_Fever_SanityEvent_02_Offer
+      vars: { sanityEventPlayer: 'D' }
+
+- name: 'Any of two players can be elected mayor'
+  start: Gen1_Fever_R2_MayorElection_03_WinnerSelect
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+  steps:
+  - expect:
+      offers: [{ target: 'Gen1_Fever_R2_MayorElection_04_BuildingSelect', with: { player: 'A' } }, { target: 'Gen1_Fever_R2_MayorElection_04_BuildingSelect', with: { player: 'B' } }]
+  - follow: { target: 'Gen1_Fever_R2_MayorElection_04_BuildingSelect', with: { player: 'B' } }
+  - expect:
+      passage: Gen1_Fever_R2_MayorElection_04_BuildingSelect
+      vars: { mayor: 'B' }
+
+- name: 'Any of three players can be elected mayor'
+  start: Gen1_Fever_R2_MayorElection_03_WinnerSelect
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+  steps:
+  - expect:
+      offers: [{ target: 'Gen1_Fever_R2_MayorElection_04_BuildingSelect', with: { player: 'A' } }, { target: 'Gen1_Fever_R2_MayorElection_04_BuildingSelect', with: { player: 'B' } }, { target: 'Gen1_Fever_R2_MayorElection_04_BuildingSelect', with: { player: 'C' } }]
+  - follow: { target: 'Gen1_Fever_R2_MayorElection_04_BuildingSelect', with: { player: 'C' } }
+  - expect:
+      passage: Gen1_Fever_R2_MayorElection_04_BuildingSelect
+      vars: { mayor: 'C' }
+
+- name: 'Any of four players can be elected mayor'
+  start: Gen1_Fever_R2_MayorElection_03_WinnerSelect
+  vars:
+    playerCount: 4
+    players: ['A', 'B', 'C', 'D']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
+  steps:
+  - expect:
+      offers: [{ target: 'Gen1_Fever_R2_MayorElection_04_BuildingSelect', with: { player: 'A' } }, { target: 'Gen1_Fever_R2_MayorElection_04_BuildingSelect', with: { player: 'B' } }, { target: 'Gen1_Fever_R2_MayorElection_04_BuildingSelect', with: { player: 'C' } }, { target: 'Gen1_Fever_R2_MayorElection_04_BuildingSelect', with: { player: 'D' } }]
+  - follow: { target: 'Gen1_Fever_R2_MayorElection_04_BuildingSelect', with: { player: 'D' } }
+  - expect:
+      passage: Gen1_Fever_R2_MayorElection_04_BuildingSelect
+      vars: { mayor: 'D' }
+
+- name: 'Any of two players can be the most charitable'
+  start: Gen1_Fever_R3_GenerationEnd_02_CharityAwarded
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+  draws:
+    Gen1_Fever_R3_GenerationEnd_02_CharityAwarded_Next: ['Gen1_Fever_R3_GenerationEnd_03_CharityFate', 'Gen1_Fever_R3_GenerationEnd_03_MayorsBuildingFate']
+  steps:
+  - expect:
+      offers: [{ target: '${Gen1_Fever_R3_GenerationEnd_02_CharityAwarded_next}', with: { player: 'A' } }, { target: '${Gen1_Fever_R3_GenerationEnd_02_CharityAwarded_next}', with: { player: 'B' } }]
+  - follow: { target: '${Gen1_Fever_R3_GenerationEnd_02_CharityAwarded_next}', with: { player: 'B' } }
+  - expect:
+      passage: Gen1_Fever_R3_GenerationEnd_03_CharityFate
+      vars: { mostCharitablePlayer: 'B' }
+
+- name: 'Any of three players can be the most charitable'
+  start: Gen1_Fever_R3_GenerationEnd_02_CharityAwarded
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+  draws:
+    Gen1_Fever_R3_GenerationEnd_02_CharityAwarded_Next: ['Gen1_Fever_R3_GenerationEnd_03_CharityFate', 'Gen1_Fever_R3_GenerationEnd_03_MayorsBuildingFate']
+  steps:
+  - expect:
+      offers: [{ target: '${Gen1_Fever_R3_GenerationEnd_02_CharityAwarded_next}', with: { player: 'A' } }, { target: '${Gen1_Fever_R3_GenerationEnd_02_CharityAwarded_next}', with: { player: 'B' } }, { target: '${Gen1_Fever_R3_GenerationEnd_02_CharityAwarded_next}', with: { player: 'C' } }]
+  - follow: { target: '${Gen1_Fever_R3_GenerationEnd_02_CharityAwarded_next}', with: { player: 'C' } }
+  - expect:
+      passage: Gen1_Fever_R3_GenerationEnd_03_CharityFate
+      vars: { mostCharitablePlayer: 'C' }
+
+- name: 'Any of four players can be the most charitable'
+  start: Gen1_Fever_R3_GenerationEnd_02_CharityAwarded
+  vars:
+    playerCount: 4
+    players: ['A', 'B', 'C', 'D']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
+  draws:
+    Gen1_Fever_R3_GenerationEnd_02_CharityAwarded_Next: ['Gen1_Fever_R3_GenerationEnd_03_CharityFate', 'Gen1_Fever_R3_GenerationEnd_03_MayorsBuildingFate']
+  steps:
+  - expect:
+      offers: [{ target: '${Gen1_Fever_R3_GenerationEnd_02_CharityAwarded_next}', with: { player: 'A' } }, { target: '${Gen1_Fever_R3_GenerationEnd_02_CharityAwarded_next}', with: { player: 'B' } }, { target: '${Gen1_Fever_R3_GenerationEnd_02_CharityAwarded_next}', with: { player: 'C' } }, { target: '${Gen1_Fever_R3_GenerationEnd_02_CharityAwarded_next}', with: { player: 'D' } }]
+  - follow: { target: '${Gen1_Fever_R3_GenerationEnd_02_CharityAwarded_next}', with: { player: 'D' } }
+  - expect:
+      passage: Gen1_Fever_R3_GenerationEnd_03_CharityFate
+      vars: { mostCharitablePlayer: 'D' }
+
+- name: 'Any of two players can cure the yellow fever'
+  start: Gen2_Hospital_YellowFeverCure_01_PlayerSelect
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+  steps:
+  - expect:
+      offers: [{ target: 'Gen2_Hospital_YellowFeverCure_02_PublishOrPatent', with: { player: 'A' } }, { target: 'Gen2_Hospital_YellowFeverCure_02_PublishOrPatent', with: { player: 'B' } }]
+  - follow: { target: 'Gen2_Hospital_YellowFeverCure_02_PublishOrPatent', with: { player: 'B' } }
+  - expect:
+      passage: Gen2_Hospital_YellowFeverCure_02_PublishOrPatent
+      vars: { yellowFeverCurePlayer: 'B' }
+
+- name: 'Any of three players can cure the yellow fever'
+  start: Gen2_Hospital_YellowFeverCure_01_PlayerSelect
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+  steps:
+  - expect:
+      offers: [{ target: 'Gen2_Hospital_YellowFeverCure_02_PublishOrPatent', with: { player: 'A' } }, { target: 'Gen2_Hospital_YellowFeverCure_02_PublishOrPatent', with: { player: 'B' } }, { target: 'Gen2_Hospital_YellowFeverCure_02_PublishOrPatent', with: { player: 'C' } }]
+  - follow: { target: 'Gen2_Hospital_YellowFeverCure_02_PublishOrPatent', with: { player: 'C' } }
+  - expect:
+      passage: Gen2_Hospital_YellowFeverCure_02_PublishOrPatent
+      vars: { yellowFeverCurePlayer: 'C' }
+
+- name: 'Any of four players can cure the yellow fever'
+  start: Gen2_Hospital_YellowFeverCure_01_PlayerSelect
+  vars:
+    playerCount: 4
+    players: ['A', 'B', 'C', 'D']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
+  steps:
+  - expect:
+      offers: [{ target: 'Gen2_Hospital_YellowFeverCure_02_PublishOrPatent', with: { player: 'A' } }, { target: 'Gen2_Hospital_YellowFeverCure_02_PublishOrPatent', with: { player: 'B' } }, { target: 'Gen2_Hospital_YellowFeverCure_02_PublishOrPatent', with: { player: 'C' } }, { target: 'Gen2_Hospital_YellowFeverCure_02_PublishOrPatent', with: { player: 'D' } }]
+  - follow: { target: 'Gen2_Hospital_YellowFeverCure_02_PublishOrPatent', with: { player: 'D' } }
+  - expect:
+      passage: Gen2_Hospital_YellowFeverCure_02_PublishOrPatent
+      vars: { yellowFeverCurePlayer: 'D' }
+
+- name: 'Any of two players can finish three experiments'
+  start: Gen2_Hospital_ThreeExperiments_01_PlayerSelect
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+  steps:
+  - expect:
+      offers: [{ target: 'Gen2_Hospital_ThreeExperiments_02_Reward', with: { player: 'A' } }, { target: 'Gen2_Hospital_ThreeExperiments_02_Reward', with: { player: 'B' } }]
+  - follow: { target: 'Gen2_Hospital_ThreeExperiments_02_Reward', with: { player: 'B' } }
+  - expect:
+      passage: Gen2_Hospital_ThreeExperiments_02_Reward
+      vars: { threeExperimentsPlayer: 'B' }
+
+- name: 'Any of three players can finish three experiments'
+  start: Gen2_Hospital_ThreeExperiments_01_PlayerSelect
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+  steps:
+  - expect:
+      offers: [{ target: 'Gen2_Hospital_ThreeExperiments_02_Reward', with: { player: 'A' } }, { target: 'Gen2_Hospital_ThreeExperiments_02_Reward', with: { player: 'B' } }, { target: 'Gen2_Hospital_ThreeExperiments_02_Reward', with: { player: 'C' } }]
+  - follow: { target: 'Gen2_Hospital_ThreeExperiments_02_Reward', with: { player: 'C' } }
+  - expect:
+      passage: Gen2_Hospital_ThreeExperiments_02_Reward
+      vars: { threeExperimentsPlayer: 'C' }
+
+- name: 'Any of four players can finish three experiments'
+  start: Gen2_Hospital_ThreeExperiments_01_PlayerSelect
+  vars:
+    playerCount: 4
+    players: ['A', 'B', 'C', 'D']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
+  steps:
+  - expect:
+      offers: [{ target: 'Gen2_Hospital_ThreeExperiments_02_Reward', with: { player: 'A' } }, { target: 'Gen2_Hospital_ThreeExperiments_02_Reward', with: { player: 'B' } }, { target: 'Gen2_Hospital_ThreeExperiments_02_Reward', with: { player: 'C' } }, { target: 'Gen2_Hospital_ThreeExperiments_02_Reward', with: { player: 'D' } }]
+  - follow: { target: 'Gen2_Hospital_ThreeExperiments_02_Reward', with: { player: 'D' } }
+  - expect:
+      passage: Gen2_Hospital_ThreeExperiments_02_Reward
+      vars: { threeExperimentsPlayer: 'D' }
+
+- name: 'Any of two players can make the panacea'
+  start: Gen2_Hospital_Panacea_01_PlayerSelect
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+  steps:
+  - expect:
+      offers: [{ target: 'Gen2_Hospital_Panacea_02_PublishOrUnleash', with: { player: 'A' } }, { target: 'Gen2_Hospital_Panacea_02_PublishOrUnleash', with: { player: 'B' } }]
+  - follow: { target: 'Gen2_Hospital_Panacea_02_PublishOrUnleash', with: { player: 'B' } }
+  - expect:
+      passage: Gen2_Hospital_Panacea_02_PublishOrUnleash
+      vars: { panaceaCreator: 'B' }
+
+- name: 'Any of three players can make the panacea'
+  start: Gen2_Hospital_Panacea_01_PlayerSelect
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+  steps:
+  - expect:
+      offers: [{ target: 'Gen2_Hospital_Panacea_02_PublishOrUnleash', with: { player: 'A' } }, { target: 'Gen2_Hospital_Panacea_02_PublishOrUnleash', with: { player: 'B' } }, { target: 'Gen2_Hospital_Panacea_02_PublishOrUnleash', with: { player: 'C' } }]
+  - follow: { target: 'Gen2_Hospital_Panacea_02_PublishOrUnleash', with: { player: 'C' } }
+  - expect:
+      passage: Gen2_Hospital_Panacea_02_PublishOrUnleash
+      vars: { panaceaCreator: 'C' }
+
+- name: 'Any of four players can make the panacea'
+  start: Gen2_Hospital_Panacea_01_PlayerSelect
+  vars:
+    playerCount: 4
+    players: ['A', 'B', 'C', 'D']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
+  steps:
+  - expect:
+      offers: [{ target: 'Gen2_Hospital_Panacea_02_PublishOrUnleash', with: { player: 'A' } }, { target: 'Gen2_Hospital_Panacea_02_PublishOrUnleash', with: { player: 'B' } }, { target: 'Gen2_Hospital_Panacea_02_PublishOrUnleash', with: { player: 'C' } }, { target: 'Gen2_Hospital_Panacea_02_PublishOrUnleash', with: { player: 'D' } }]
+  - follow: { target: 'Gen2_Hospital_Panacea_02_PublishOrUnleash', with: { player: 'D' } }
+  - expect:
+      passage: Gen2_Hospital_Panacea_02_PublishOrUnleash
+      vars: { panaceaCreator: 'D' }
+
+- name: 'Any of two players can become immortal'
+  start: Gen2_Hospital_Infinity_01_PlayerSelect
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+  steps:
+  - expect:
+      offers: [{ target: 'Gen2_Hospital_Infinity_02_JournalEntry', with: { player: 'A' } }, { target: 'Gen2_Hospital_Infinity_02_JournalEntry', with: { player: 'B' } }]
+  - follow: { target: 'Gen2_Hospital_Infinity_02_JournalEntry', with: { player: 'B' } }
+  - expect:
+      passage: Gen2_Hospital_Infinity_02_JournalEntry
+      vars: { infinityResearcher: 'B', achievedImmortality: { A: false, B: true }, immortalScientistCount: 1 }
+
+- name: 'Any of three players can become immortal'
+  start: Gen2_Hospital_Infinity_01_PlayerSelect
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+  steps:
+  - expect:
+      offers: [{ target: 'Gen2_Hospital_Infinity_02_JournalEntry', with: { player: 'A' } }, { target: 'Gen2_Hospital_Infinity_02_JournalEntry', with: { player: 'B' } }, { target: 'Gen2_Hospital_Infinity_02_JournalEntry', with: { player: 'C' } }]
+  - follow: { target: 'Gen2_Hospital_Infinity_02_JournalEntry', with: { player: 'C' } }
+  - expect:
+      passage: Gen2_Hospital_Infinity_02_JournalEntry
+      vars: { infinityResearcher: 'C', achievedImmortality: { A: false, C: true }, immortalScientistCount: 1 }
+
+- name: 'Any of four players can become immortal'
+  start: Gen2_Hospital_Infinity_01_PlayerSelect
+  vars:
+    playerCount: 4
+    players: ['A', 'B', 'C', 'D']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
+  steps:
+  - expect:
+      offers: [{ target: 'Gen2_Hospital_Infinity_02_JournalEntry', with: { player: 'A' } }, { target: 'Gen2_Hospital_Infinity_02_JournalEntry', with: { player: 'B' } }, { target: 'Gen2_Hospital_Infinity_02_JournalEntry', with: { player: 'C' } }, { target: 'Gen2_Hospital_Infinity_02_JournalEntry', with: { player: 'D' } }]
+  - follow: { target: 'Gen2_Hospital_Infinity_02_JournalEntry', with: { player: 'D' } }
+  - expect:
+      passage: Gen2_Hospital_Infinity_02_JournalEntry
+      vars: { infinityResearcher: 'D', achievedImmortality: { A: false, D: true }, immortalScientistCount: 1 }
+
+- name: 'Any of two players can investigate'
+  start: Gen2_Devastation_Investigation_01_SignIn
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+  steps:
+  - expect:
+      offers: [{ target: 'Gen2_Devastation_Investigation_02_Discovery', with: { player: 'A' } }, { target: 'Gen2_Devastation_Investigation_02_Discovery', with: { player: 'B' } }]
+  - follow: { target: 'Gen2_Devastation_Investigation_02_Discovery', with: { player: 'B' } }
+  - expect:
+      passage: Gen2_Devastation_Investigation_02_Discovery
+      vars: { investigator: 'B' }
+
+- name: 'Any of three players can investigate'
+  start: Gen2_Devastation_Investigation_01_SignIn
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+  steps:
+  - expect:
+      offers: [{ target: 'Gen2_Devastation_Investigation_02_Discovery', with: { player: 'A' } }, { target: 'Gen2_Devastation_Investigation_02_Discovery', with: { player: 'B' } }, { target: 'Gen2_Devastation_Investigation_02_Discovery', with: { player: 'C' } }]
+  - follow: { target: 'Gen2_Devastation_Investigation_02_Discovery', with: { player: 'C' } }
+  - expect:
+      passage: Gen2_Devastation_Investigation_02_Discovery
+      vars: { investigator: 'C' }
+
+- name: 'Any of four players can investigate'
+  start: Gen2_Devastation_Investigation_01_SignIn
+  vars:
+    playerCount: 4
+    players: ['A', 'B', 'C', 'D']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
+  steps:
+  - expect:
+      offers: [{ target: 'Gen2_Devastation_Investigation_02_Discovery', with: { player: 'A' } }, { target: 'Gen2_Devastation_Investigation_02_Discovery', with: { player: 'B' } }, { target: 'Gen2_Devastation_Investigation_02_Discovery', with: { player: 'C' } }, { target: 'Gen2_Devastation_Investigation_02_Discovery', with: { player: 'D' } }]
+  - follow: { target: 'Gen2_Devastation_Investigation_02_Discovery', with: { player: 'D' } }
+  - expect:
+      passage: Gen2_Devastation_Investigation_02_Discovery
+      vars: { investigator: 'D' }
+
+- name: 'Any of two players can choose the insanity space'
+  start: Gen3_University_R1_Intro_05_PlayerSelect
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+  steps:
+  - expect:
+      offers: [{ target: 'Gen3_University_R1_Intro_06_InsanitySpaceSelect', with: { player: 'A' } }, { target: 'Gen3_University_R1_Intro_06_InsanitySpaceSelect', with: { player: 'B' } }]
+  - follow: { target: 'Gen3_University_R1_Intro_06_InsanitySpaceSelect', with: { player: 'B' } }
+  - expect:
+      passage: Gen3_University_R1_Intro_06_InsanitySpaceSelect
+      vars: { insanitySpaceChooser: 'B' }
+
+- name: 'Any of three players can choose the insanity space'
+  start: Gen3_University_R1_Intro_05_PlayerSelect
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+  steps:
+  - expect:
+      offers: [{ target: 'Gen3_University_R1_Intro_06_InsanitySpaceSelect', with: { player: 'A' } }, { target: 'Gen3_University_R1_Intro_06_InsanitySpaceSelect', with: { player: 'B' } }, { target: 'Gen3_University_R1_Intro_06_InsanitySpaceSelect', with: { player: 'C' } }]
+  - follow: { target: 'Gen3_University_R1_Intro_06_InsanitySpaceSelect', with: { player: 'C' } }
+  - expect:
+      passage: Gen3_University_R1_Intro_06_InsanitySpaceSelect
+      vars: { insanitySpaceChooser: 'C' }
+
+- name: 'Any of four players can choose the insanity space'
+  start: Gen3_University_R1_Intro_05_PlayerSelect
+  vars:
+    playerCount: 4
+    players: ['A', 'B', 'C', 'D']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
+  steps:
+  - expect:
+      offers: [{ target: 'Gen3_University_R1_Intro_06_InsanitySpaceSelect', with: { player: 'A' } }, { target: 'Gen3_University_R1_Intro_06_InsanitySpaceSelect', with: { player: 'B' } }, { target: 'Gen3_University_R1_Intro_06_InsanitySpaceSelect', with: { player: 'C' } }, { target: 'Gen3_University_R1_Intro_06_InsanitySpaceSelect', with: { player: 'D' } }]
+  - follow: { target: 'Gen3_University_R1_Intro_06_InsanitySpaceSelect', with: { player: 'D' } }
+  - expect:
+      passage: Gen3_University_R1_Intro_06_InsanitySpaceSelect
+      vars: { insanitySpaceChooser: 'D' }
+
+- name: 'Any of two players can look up their masterwork'
+  start: Gen3_NoUniversity_MasterworkRecipe_01_SignIn
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    masterworkType: { B: 'robot', C: 'robot', D: 'robot' }
+  steps:
+  - expect:
+      offers: [{ target: 'Gen3_NoUniversity_MasterworkRecipe_02_Recipe', with: { player: 'A' } }, { target: 'Gen3_NoUniversity_MasterworkRecipe_02_Recipe', with: { player: 'B' } }]
+  - follow: { target: 'Gen3_NoUniversity_MasterworkRecipe_02_Recipe', with: { player: 'B' } }
+  - expect:
+      passage: Gen3_NoUniversity_MasterworkRecipe_02_Recipe
+      vars: { masterworkPlayer: 'B' }
+
+- name: 'Any of three players can look up their masterwork'
+  start: Gen3_NoUniversity_MasterworkRecipe_01_SignIn
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    masterworkType: { B: 'robot', C: 'robot', D: 'robot' }
+  steps:
+  - expect:
+      offers: [{ target: 'Gen3_NoUniversity_MasterworkRecipe_02_Recipe', with: { player: 'A' } }, { target: 'Gen3_NoUniversity_MasterworkRecipe_02_Recipe', with: { player: 'B' } }, { target: 'Gen3_NoUniversity_MasterworkRecipe_02_Recipe', with: { player: 'C' } }]
+  - follow: { target: 'Gen3_NoUniversity_MasterworkRecipe_02_Recipe', with: { player: 'C' } }
+  - expect:
+      passage: Gen3_NoUniversity_MasterworkRecipe_02_Recipe
+      vars: { masterworkPlayer: 'C' }
+
+- name: 'Any of four players can look up their masterwork'
+  start: Gen3_NoUniversity_MasterworkRecipe_01_SignIn
+  vars:
+    playerCount: 4
+    players: ['A', 'B', 'C', 'D']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
+    masterworkType: { B: 'robot', C: 'robot', D: 'robot' }
+  steps:
+  - expect:
+      offers: [{ target: 'Gen3_NoUniversity_MasterworkRecipe_02_Recipe', with: { player: 'A' } }, { target: 'Gen3_NoUniversity_MasterworkRecipe_02_Recipe', with: { player: 'B' } }, { target: 'Gen3_NoUniversity_MasterworkRecipe_02_Recipe', with: { player: 'C' } }, { target: 'Gen3_NoUniversity_MasterworkRecipe_02_Recipe', with: { player: 'D' } }]
+  - follow: { target: 'Gen3_NoUniversity_MasterworkRecipe_02_Recipe', with: { player: 'D' } }
+  - expect:
+      passage: Gen3_NoUniversity_MasterworkRecipe_02_Recipe
+      vars: { masterworkPlayer: 'D' }
+
+- name: 'Any of two players can complete their masterwork'
+  start: Gen3_NoUniversity_MasterworkComplete_01_SignIn
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    masterworkType: { B: 'robot', C: 'robot', D: 'robot' }
+  steps:
+  - expect:
+      offers: [{ target: 'Gen3_NoUniversity_MasterworkComplete_02_Confirm', with: { player: 'A' } }, { target: 'Gen3_NoUniversity_MasterworkComplete_02_Confirm', with: { player: 'B' } }]
+  - follow: { target: 'Gen3_NoUniversity_MasterworkComplete_02_Confirm', with: { player: 'B' } }
+  - expect:
+      passage: Gen3_NoUniversity_MasterworkComplete_02_Confirm
+      vars: { masterworkPlayer: 'B' }
+
+- name: 'Any of three players can complete their masterwork'
+  start: Gen3_NoUniversity_MasterworkComplete_01_SignIn
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    masterworkType: { B: 'robot', C: 'robot', D: 'robot' }
+  steps:
+  - expect:
+      offers: [{ target: 'Gen3_NoUniversity_MasterworkComplete_02_Confirm', with: { player: 'A' } }, { target: 'Gen3_NoUniversity_MasterworkComplete_02_Confirm', with: { player: 'B' } }, { target: 'Gen3_NoUniversity_MasterworkComplete_02_Confirm', with: { player: 'C' } }]
+  - follow: { target: 'Gen3_NoUniversity_MasterworkComplete_02_Confirm', with: { player: 'C' } }
+  - expect:
+      passage: Gen3_NoUniversity_MasterworkComplete_02_Confirm
+      vars: { masterworkPlayer: 'C' }
+
+- name: 'Any of four players can complete their masterwork'
+  start: Gen3_NoUniversity_MasterworkComplete_01_SignIn
+  vars:
+    playerCount: 4
+    players: ['A', 'B', 'C', 'D']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
+    masterworkType: { B: 'robot', C: 'robot', D: 'robot' }
+  steps:
+  - expect:
+      offers: [{ target: 'Gen3_NoUniversity_MasterworkComplete_02_Confirm', with: { player: 'A' } }, { target: 'Gen3_NoUniversity_MasterworkComplete_02_Confirm', with: { player: 'B' } }, { target: 'Gen3_NoUniversity_MasterworkComplete_02_Confirm', with: { player: 'C' } }, { target: 'Gen3_NoUniversity_MasterworkComplete_02_Confirm', with: { player: 'D' } }]
+  - follow: { target: 'Gen3_NoUniversity_MasterworkComplete_02_Confirm', with: { player: 'D' } }
+  - expect:
+      passage: Gen3_NoUniversity_MasterworkComplete_02_Confirm
+      vars: { masterworkPlayer: 'D' }
+
+- name: 'With two players, the hospital only admits a player who has not visited'
+  start: Gen2_Hospital_HospitalVisit_01_SignIn
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    hospitalVisited: { A: true }
+    hospitalVisitCount: 1
+  steps:
+  - expect:
+      offers: [{ target: '${nextPassage}', with: { player: 'A' } }, { target: '${nextPassage}', with: { player: 'B' } }]
+  - follow: { target: '${nextPassage}', with: { player: 'B' } }
+  - expect:
+      passage: Gen2_Hospital_HospitalVisit_02_Report
+  - follow: { target: Gen2_Hospital_HospitalVisit_03_ExtraTurn }
+  - expect:
+      vars: { hospitalVisitor: 'B', hospitalVisited: { A: true, B: true }, hospitalVisitCount: 2 }
+
+- name: 'With two players, the hospital turns away a player who has visited'
+  start: Gen2_Hospital_HospitalVisit_01_SignIn
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    hospitalVisited: { B: true }
+  steps:
+  - follow: { target: '${nextPassage}', with: { player: 'B' } }
+  - expect:
+      passage: Gen2_Hospital_HospitalVisit_02_AlreadyVisited
+
+- name: 'With two players, the stable hand makes an offer to a player in no faction'
+  start: Gen2_Devastation_StableHand_01_SignIn
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    joinedFaction: { A: 'restext://Faction_Wolves_Lower' }
+  steps:
+  - expect:
+      offers: [{ target: '${nextPassage}', with: { player: 'A' } }, { target: '${nextPassage}', with: { player: 'B' } }]
+  - follow: { target: '${nextPassage}', with: { player: 'B' } }
+  - expect:
+      passage: Gen2_Devastation_StableHand_02_Offer
+      vars: { secretMeetingPlayer: 'B' }
+
+- name: 'With two players, the stable hand has nothing for a player already in a faction'
+  start: Gen2_Devastation_StableHand_01_SignIn
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    joinedFaction: { B: 'restext://Faction_Wolves_Lower' }
+  steps:
+  - follow: { target: '${nextPassage}', with: { player: 'B' } }
+  - expect:
+      passage: Gen2_Devastation_StableHand_02_AlreadyJoined
+      shows: [Gen2_Devastation_StableHand_02_AlreadyJoined_Narrative]
+
+- name: 'With three players, the hospital only admits a player who has not visited'
+  start: Gen2_Hospital_HospitalVisit_01_SignIn
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    hospitalVisited: { A: true }
+    hospitalVisitCount: 1
+  steps:
+  - expect:
+      offers: [{ target: '${nextPassage}', with: { player: 'A' } }, { target: '${nextPassage}', with: { player: 'B' } }, { target: '${nextPassage}', with: { player: 'C' } }]
+  - follow: { target: '${nextPassage}', with: { player: 'C' } }
+  - expect:
+      passage: Gen2_Hospital_HospitalVisit_02_Report
+  - follow: { target: Gen2_Hospital_HospitalVisit_03_ExtraTurn }
+  - expect:
+      vars: { hospitalVisitor: 'C', hospitalVisited: { A: true, C: true }, hospitalVisitCount: 2 }
+
+- name: 'With three players, the hospital turns away a player who has visited'
+  start: Gen2_Hospital_HospitalVisit_01_SignIn
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    hospitalVisited: { C: true }
+  steps:
+  - follow: { target: '${nextPassage}', with: { player: 'C' } }
+  - expect:
+      passage: Gen2_Hospital_HospitalVisit_02_AlreadyVisited
+
+- name: 'With three players, the stable hand makes an offer to a player in no faction'
+  start: Gen2_Devastation_StableHand_01_SignIn
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    joinedFaction: { A: 'restext://Faction_Wolves_Lower' }
+  steps:
+  - expect:
+      offers: [{ target: '${nextPassage}', with: { player: 'A' } }, { target: '${nextPassage}', with: { player: 'B' } }, { target: '${nextPassage}', with: { player: 'C' } }]
+  - follow: { target: '${nextPassage}', with: { player: 'C' } }
+  - expect:
+      passage: Gen2_Devastation_StableHand_02_Offer
+      vars: { secretMeetingPlayer: 'C' }
+
+- name: 'With three players, the stable hand has nothing for a player already in a faction'
+  start: Gen2_Devastation_StableHand_01_SignIn
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    joinedFaction: { C: 'restext://Faction_Wolves_Lower' }
+  steps:
+  - follow: { target: '${nextPassage}', with: { player: 'C' } }
+  - expect:
+      passage: Gen2_Devastation_StableHand_02_AlreadyJoined
+      shows: [Gen2_Devastation_StableHand_02_AlreadyJoined_Narrative]
+
+- name: 'With four players, the hospital only admits a player who has not visited'
+  start: Gen2_Hospital_HospitalVisit_01_SignIn
+  vars:
+    playerCount: 4
+    players: ['A', 'B', 'C', 'D']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
+    hospitalVisited: { A: true }
+    hospitalVisitCount: 1
+  steps:
+  - expect:
+      offers: [{ target: '${nextPassage}', with: { player: 'A' } }, { target: '${nextPassage}', with: { player: 'B' } }, { target: '${nextPassage}', with: { player: 'C' } }, { target: '${nextPassage}', with: { player: 'D' } }]
+  - follow: { target: '${nextPassage}', with: { player: 'D' } }
+  - expect:
+      passage: Gen2_Hospital_HospitalVisit_02_Report
+  - follow: { target: Gen2_Hospital_HospitalVisit_03_ExtraTurn }
+  - expect:
+      vars: { hospitalVisitor: 'D', hospitalVisited: { A: true, D: true }, hospitalVisitCount: 2 }
+
+- name: 'With four players, the hospital turns away a player who has visited'
+  start: Gen2_Hospital_HospitalVisit_01_SignIn
+  vars:
+    playerCount: 4
+    players: ['A', 'B', 'C', 'D']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
+    hospitalVisited: { D: true }
+  steps:
+  - follow: { target: '${nextPassage}', with: { player: 'D' } }
+  - expect:
+      passage: Gen2_Hospital_HospitalVisit_02_AlreadyVisited
+
+- name: 'With four players, the stable hand makes an offer to a player in no faction'
+  start: Gen2_Devastation_StableHand_01_SignIn
+  vars:
+    playerCount: 4
+    players: ['A', 'B', 'C', 'D']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
+    joinedFaction: { A: 'restext://Faction_Wolves_Lower' }
+  steps:
+  - expect:
+      offers: [{ target: '${nextPassage}', with: { player: 'A' } }, { target: '${nextPassage}', with: { player: 'B' } }, { target: '${nextPassage}', with: { player: 'C' } }, { target: '${nextPassage}', with: { player: 'D' } }]
+  - follow: { target: '${nextPassage}', with: { player: 'D' } }
+  - expect:
+      passage: Gen2_Devastation_StableHand_02_Offer
+      vars: { secretMeetingPlayer: 'D' }
+
+- name: 'With four players, the stable hand has nothing for a player already in a faction'
+  start: Gen2_Devastation_StableHand_01_SignIn
+  vars:
+    playerCount: 4
+    players: ['A', 'B', 'C', 'D']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
+    joinedFaction: { D: 'restext://Faction_Wolves_Lower' }
+  steps:
+  - follow: { target: '${nextPassage}', with: { player: 'D' } }
+  - expect:
+      passage: Gen2_Devastation_StableHand_02_AlreadyJoined
+      shows: [Gen2_Devastation_StableHand_02_AlreadyJoined_Narrative]

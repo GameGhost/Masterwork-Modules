@@ -1,0 +1,307 @@
+# Passage tests for what a player is given for what they did earlier: each reads values kept per player, by letter.
+# The format is in docs/passage-tests.md in the code repo; run them with `ModulePacker test`.
+format: 'mwtest/0.1'
+tests:
+- name: 'Exposing a building counts for the investigator alone'
+  start: Gen2_Devastation_Investigation_02_Discovery
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    investigator: 'B'
+    spotABuilding: 'restext://Building_HardwareStore'
+    spotBBuilding: 'restext://Building_PetStore'
+    spotCBuilding: 'restext://Building_BookStore'
+    investigatedBuilding: 'restext://Building_PetStore'
+  steps:
+  - expect:
+      shows: [Gen2_Devastation_Investigation_02_Discovery_Heading]
+  - follow: Choice_Truth_Exposed
+  - expect:
+      passage: Gen2_Devastation_Investigation_03_Exposed
+      vars:
+        investigationCount: { A: 0, B: 1, C: 0 }
+        exposedSpotA: { B: false }
+        exposedSpotB: { A: false, B: true, C: false }
+        spotBExposureCount: 1
+
+- name: 'Hiding the truth counts as an investigation, but earns no bonus'
+  start: Gen2_Devastation_Investigation_02_Discovery
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    investigator: 'A'
+    spotABuilding: 'restext://Building_HardwareStore'
+    spotBBuilding: 'restext://Building_PetStore'
+    spotCBuilding: 'restext://Building_BookStore'
+    investigatedBuilding: 'restext://Building_HardwareStore'
+  steps:
+  - follow: Choice_Truth_Hidden
+  - expect:
+      vars: { investigationCount: { A: 1, B: 0 }, exposedSpotA: { A: false }, spotAExposureCount: -1 }
+
+- name: 'Only players who exposed a building that was thwarted gain the bonus'
+  start: Gen2_Devastation_R3_GenerationEnd_01_InvestigationResults
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    spotAExposureCount: 1
+    spotBExposureCount: 0
+    exposedSpotA: { B: true }
+    exposedSpotB: { C: true }
+  steps:
+  - expect:
+      shows: [{ key: Gen2_Devastation_R3_GenerationEnd_01_InvestigationResults_Directive_ExposedThreat, with: { player: 'B' } }]
+      hides:
+      - { key: Gen2_Devastation_R3_GenerationEnd_01_InvestigationResults_Directive_ExposedThreat, with: { player: 'A' } }
+      - { key: Gen2_Devastation_R3_GenerationEnd_01_InvestigationResults_Directive_ExposedThreat, with: { player: 'C' } }
+
+- name: 'The player with the most investigations is rewarded'
+  start: Gen2_Devastation_R3_GenerationEnd_02_MostInvestigations
+  vars:
+    playerCount: 4
+    players: ['A', 'B', 'C', 'D']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
+    investigationCount: { A: 1, B: 0, C: 3, D: 2 }
+    huntersAlignment: 'restext://Alignment_Good'
+  steps:
+  - expect:
+      passage: Gen2_Devastation_R3_GenerationEnd_02_MostInvestigations
+      vars: { mostInvestigationsPlayer: 'C' }
+      shows: [Gen2_Devastation_R3_GenerationEnd_02_MostInvestigations_Directive]
+
+- name: 'Nobody is rewarded when two players tie for the most investigations'
+  start: Gen2_Devastation_R3_GenerationEnd_02_MostInvestigations
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    investigationCount: { A: 2, B: 0, C: 2 }
+    huntersAlignment: 'restext://Alignment_Good'
+  steps:
+  - expect:
+      passage: Gen2_Devastation_R3_GenerationEnd_03_StasisChamber
+      vars: { mostInvestigationsPlayer: '' }
+
+- name: 'Only players who never visited the hospital are penalised'
+  start: Gen2_Hospital_R3_GenerationEnd_01_NoVisitPenalty
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    hospitalVisited: { B: true }
+    hospitalVisitCount: 1
+  steps:
+  - expect:
+      shows:
+      - { key: Gen2_Hospital_R3_GenerationEnd_01_NoVisitPenalty_Directive_LoseVPAndEstateUpgrade, with: { player: 'A' } }
+      - { key: Gen2_Hospital_R3_GenerationEnd_01_NoVisitPenalty_Directive_LoseVPAndEstateUpgrade, with: { player: 'C' } }
+      hides: [{ key: Gen2_Hospital_R3_GenerationEnd_01_NoVisitPenalty_Directive_LoseVPAndEstateUpgrade, with: { player: 'B' } }]
+  - accept: Click_HereToContinue
+  - expect:
+      passage: Gen2_Hospital_R3_GenerationEnd_02_NoVisitReward
+      shows:
+      - { key: Gen2_Hospital_R3_GenerationEnd_02_NoVisitReward_Heading, with: { player: 'A' } }
+      - { key: Gen2_Hospital_R3_GenerationEnd_02_NoVisitReward_Heading, with: { player: 'C' } }
+      hides: [{ key: Gen2_Hospital_R3_GenerationEnd_02_NoVisitReward_Heading, with: { player: 'B' } }]
+
+- name: 'Only players in the winning faction are rewarded for their service'
+  start: Gen2_Devastation_R3_GenerationEnd_06_RewardForService
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    joinedFaction: { A: 'restext://Faction_Hunters_Lower', C: 'restext://Faction_Wolves_Lower' }
+    winningFaction: 'restext://Faction_OrderOfStHubertus_Plain'
+  steps:
+  - expect:
+      shows: [{ key: Gen2_Devastation_R3_GenerationEnd_06_RewardForService_Directive_FactionReward, with: { player: 'C' } }]
+      hides:
+      - { key: Gen2_Devastation_R3_GenerationEnd_06_RewardForService_Directive_FactionReward, with: { player: 'A' } }
+      - { key: Gen2_Devastation_R3_GenerationEnd_06_RewardForService_Directive_FactionReward, with: { player: 'B' } }
+
+- name: 'Players outside the winning faction gain a creepy'
+  start: Gen3_GloomyGothic_R1_Intro_02_Consequences
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    joinedFaction: { A: 'restext://Faction_Hunters_Lower', C: 'restext://Faction_Wolves_Lower' }
+    winningFaction: 'restext://Faction_FraternityOfHunters_Plain'
+  steps:
+  - expect:
+      shows:
+      - { key: Gen3_GloomyGothic_R1_Intro_02_Consequences_Directive_GainCreepy, with: { player: 'B' } }
+      - { key: Gen3_GloomyGothic_R1_Intro_02_Consequences_Directive_GainCreepy, with: { player: 'C' } }
+      hides: [{ key: Gen3_GloomyGothic_R1_Intro_02_Consequences_Directive_GainCreepy, with: { player: 'A' } }]
+
+- name: 'Nobody gains a creepy when every player joined the winning faction'
+  start: Gen3_GloomyGothic_R1_Intro_02_Consequences
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    joinedFaction: { A: 'restext://Faction_Wolves_Lower', B: 'restext://Faction_Wolves_Lower' }
+    winningFaction: 'restext://Faction_OrderOfStHubertus_Plain'
+  steps:
+  - expect:
+      hides: [Gen3_GloomyGothic_R1_Intro_02_Consequences_Directive_GainCreepy]
+      offers: [Click_HereToContinue_Lower]
+
+- name: 'Players in the losing hunters gain a servant'
+  start: Gen3_GloomyGothic_R1_Intro_05_LosingFactionAid
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    joinedFaction: { B: 'restext://Faction_Hunters_Lower', C: 'restext://Faction_Wolves_Lower' }
+    huntersJoinedCount: 1
+    wolvesJoinedCount: 1
+    winningFaction: 'restext://Faction_OrderOfStHubertus_Plain'
+  steps:
+  - expect:
+      shows: [{ key: Gen3_GloomyGothic_R1_Intro_05_LosingFactionAid_Directive_GainServant, with: { player: 'B' } }]
+      hides:
+      - { key: Gen3_GloomyGothic_R1_Intro_05_LosingFactionAid_Directive_GainServant, with: { player: 'A' } }
+      - { key: Gen3_GloomyGothic_R1_Intro_05_LosingFactionAid_Directive_GainServant, with: { player: 'C' } }
+
+- name: 'Players in the losing wolves gain a servant'
+  start: Gen3_GloomyGothic_R1_Intro_05_LosingFactionAid
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    joinedFaction: { B: 'restext://Faction_Hunters_Lower', C: 'restext://Faction_Wolves_Lower' }
+    huntersJoinedCount: 1
+    wolvesJoinedCount: 1
+    winningFaction: 'restext://Faction_FraternityOfHunters_Plain'
+  steps:
+  - expect:
+      shows: [{ key: Gen3_GloomyGothic_R1_Intro_05_LosingFactionAid_Directive_GainServant, with: { player: 'C' } }]
+      hides: [{ key: Gen3_GloomyGothic_R1_Intro_05_LosingFactionAid_Directive_GainServant, with: { player: 'B' } }]
+
+- name: 'Players in the wolves gain a creepy when the hunters win a good outcome'
+  start: Gen3_Prosperity_R1_Intro_03_Forgiveness
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    joinedFaction: { A: 'restext://Faction_Wolves_Lower', B: 'restext://Faction_Hunters_Lower' }
+    huntersJoinedCount: 1
+    winningFaction: 'restext://Faction_FraternityOfHunters_Plain'
+  steps:
+  - expect:
+      shows: [{ key: Gen3_Prosperity_R1_Intro_03_Forgiveness_Directive_GainCreepy, with: { player: 'A' } }]
+      hides:
+      - { key: Gen3_Prosperity_R1_Intro_03_Forgiveness_Directive_GainCreepy, with: { player: 'B' } }
+      - { key: Gen3_Prosperity_R1_Intro_03_Forgiveness_Directive_GainCreepy, with: { player: 'C' } }
+
+- name: 'The gentlemen forgive the debt of a player who joined their faction'
+  start: Gen2_Devastation_R2_CreepyAcceptanceVisit_01_Visit
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    creepyEventPlayer: 'B'
+    joinedFaction: { B: 'restext://Faction_Wolves_Lower' }
+    wolvesAlignment: 'restext://Alignment_Evil'
+    huntersAlignment: 'restext://Alignment_Good'
+  steps:
+  - expect:
+      shows: [Gen2_Devastation_R2_CreepyAcceptanceVisit_01_Visit_Narrative_DebtForgiven]
+  - follow: Click_ToContinue
+  - expect:
+      passage: Gen2_Devastation_R3_Hub
+
+- name: "The gentlemen collect the debt of a player who didn't join their faction"
+  start: Gen2_Devastation_R2_CreepyAcceptanceVisit_01_Visit
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    creepyEventPlayer: 'A'
+    joinedFaction: { A: 'restext://Faction_Hunters_Lower', B: 'restext://Faction_Wolves_Lower' }
+    wolvesAlignment: 'restext://Alignment_Evil'
+    huntersAlignment: 'restext://Alignment_Good'
+  steps:
+  - expect:
+      shows: [Gen2_Devastation_R2_CreepyAcceptanceVisit_01_Visit_Directive_WolvesEvil_LoseOneVP]
+      hides: [Gen2_Devastation_R2_CreepyAcceptanceVisit_01_Visit_Narrative_DebtForgiven]
+
+- name: "A password opens the meeting for the player holding that letter's number"
+  start: Gen2_Devastation_R1_SecretMeeting_03_PasswordCheck
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    envelopePassword: 'Moon'
+    letterCardNumbers: [6, 2, 4, 1, 3, 5]
+    letterCardHolders: ['A', 'B', 'A', 'A', 'B']
+    wolvesAlignment: 'restext://Alignment_Good'
+  steps:
+  - expect:
+      passage: Gen2_Devastation_R1_SecretMeeting_04_WolvesLetter2
+      vars: { secretMeetingPlayer: 'B' }
+      shows: [Narrative_Letter_HubertusMeeting]
+  - follow: Faction_JoinPledgeService
+  - expect:
+      vars: { joinedFaction: { A: '', B: 'restext://Faction_Wolves_Lower' } }
+
+- name: 'The password for the letter nobody holds fails'
+  start: Gen2_Devastation_R1_SecretMeeting_03_PasswordCheck
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    envelopePassword: 'cross'
+    letterCardNumbers: [6, 2, 4, 1, 3, 5]
+    letterCardHolders: ['A', 'B', 'A', 'A', 'B']
+  steps:
+  - expect:
+      passage: Gen2_Devastation_R1_SecretMeeting_05_Failed
+      vars: { secretMeetingPlayer: '' }
+
+- name: 'A player who joins the hunters is recorded under their own letter'
+  start: Gen2_Devastation_StableHand_03_JoinHunters
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    secretMeetingPlayer: 'B'
+    round: 6
+  steps:
+  - follow: Gen2_Devastation_StableHand_03_JoinHunters_Choice_PledgeService
+  - expect:
+      vars: { joinedFaction: { A: '', B: 'restext://Faction_Hunters_Lower' }, huntersJoinedCount: 1 }
+
+- name: 'With the university, only immortal players retrieve a Caretaker'
+  start: Gen3_University_R1_Intro_03_Immortality
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    achievedImmortality: { B: true }
+    immortalScientistCount: 1
+  steps:
+  - expect:
+      shows: [{ key: Gen3_University_R1_Intro_03_Immortality_Directive_RetrieveCaretaker, with: { player: 'B' } }]
+      hides:
+      - { key: Gen3_University_R1_Intro_03_Immortality_Directive_RetrieveCaretaker, with: { player: 'A' } }
+      - { key: Gen3_University_R1_Intro_03_Immortality_Directive_RetrieveCaretaker, with: { player: 'C' } }
+
+- name: 'Without the university, only immortal players retrieve a Caretaker'
+  start: Gen3_NoUniversity_R1_Intro_03_Immortality
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    achievedImmortality: { A: true, C: true }
+    immortalScientistCount: 2
+  steps:
+  - expect:
+      shows:
+      - { key: Gen3_NoUniversity_R1_Intro_03_Immortality_Directive_RetrieveCaretaker, with: { player: 'A' } }
+      - { key: Gen3_NoUniversity_R1_Intro_03_Immortality_Directive_RetrieveCaretaker, with: { player: 'C' } }
+      hides: [{ key: Gen3_NoUniversity_R1_Intro_03_Immortality_Directive_RetrieveCaretaker, with: { player: 'B' } }]
