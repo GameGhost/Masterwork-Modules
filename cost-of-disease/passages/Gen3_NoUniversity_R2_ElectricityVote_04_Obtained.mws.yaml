@@ -53,14 +53,21 @@ nodes:
     asset: 'image://setup/DiscardEstateUpgrade_Icon'
     style: 'setup-image'
   content:
-  # ../.source/TheCostofDisease_Eng_v10.cs:8172
-  - type: 'text'
-    # ../en-US.restext:788 | "**Each player (regardless..."
-    value: 'restext://Gen3_NoUniversity_R2_ElectricityVote_04_Obtained_Directive_01'
-  # ../.source/TheCostofDisease_Eng_v10.cs:8179
-  - type: 'break'
-    style: 'paragraph'
-  # ../.source/TheCostofDisease_Eng_v10.cs:8181
-  - type: 'text'
-    # ../en-US.restext:789 | "Any player that voted **N..."
-    value: 'restext://Gen3_NoUniversity_R2_ElectricityVote_04_Obtained_Directive_02'
+  # Two players bid instead of voting, so there is no vote to mention.
+  - type: 'conditional'
+    if: 'playerCount == 2'
+    then:
+    - type: 'text'
+      value: 'restext://Gen3_NoUniversity_R2_ElectricityVote_04_Obtained_Directive_TwoPlayers'
+    else:
+    # ../.source/TheCostofDisease_Eng_v10.cs:8172
+    - type: 'text'
+      # ../en-US.restext:788 | "**Each player (regardless..."
+      value: 'restext://Gen3_NoUniversity_R2_ElectricityVote_04_Obtained_Directive_01'
+    # ../.source/TheCostofDisease_Eng_v10.cs:8179
+    - type: 'break'
+      style: 'paragraph'
+    # ../.source/TheCostofDisease_Eng_v10.cs:8181
+    - type: 'text'
+      # ../en-US.restext:789 | "Any player that voted **N..."
+      value: 'restext://Gen3_NoUniversity_R2_ElectricityVote_04_Obtained_Directive_02'
