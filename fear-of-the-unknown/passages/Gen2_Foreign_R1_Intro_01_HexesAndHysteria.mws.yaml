@@ -10,6 +10,23 @@ tags:
 - 'INTRO'
 layout: 'introduction'
 nodes:
+- type: 'assign'
+  var: 'generationPath'
+  expr: '"foreign"'
+- type: 'assign'
+  var: 'caravanPath'
+  expr: '"foreign"'
+# The apprentice of the townsperson who was killed is the one the townspeople suspect.
+- type: 'conditional'
+  if: 'killedTownsperson == "butcher"'
+  then:
+  - type: 'assign'
+    var: 'apprenticeSuspect'
+    expr: '"butchersApprentice"'
+  else:
+  - type: 'assign'
+    var: 'apprenticeSuspect'
+    expr: '"blacksmithsApprentice"'
 - type: 'audio_track'
   asset: 'audio://vo/foreignintro'
   # ../en-US.restext:431 | "Hexes and Hysteria"
@@ -64,10 +81,6 @@ nodes:
 - type: 'text'
   # ../en-US.restext:437 | "But I am secure in my amb..."
   value: 'restext://Gen2_Foreign_R1_Intro_01_HexesAndHysteria_Narrative_05'
-# ../.source/FearoftheUnknown_Eng_v15.cs:3207
-- type: 'assign'
-  var: 'generationPath'
-  expr: '"foreign"'
 # ../.source/FearoftheUnknown_Eng_v15.cs:3206
 - type: 'break'
   style: 'paragraph'
@@ -77,88 +90,3 @@ nodes:
   label: 'restext://Click_ToContinue'
   target: 'Gen2_Foreign_R1_Intro_02_StrengtheningTheTown' # ./Gen2_Foreign_R1_Intro_02_StrengtheningTheTown.mws.yaml
   snapshot: true
-# ../.source/FearoftheUnknown_Eng_v15.cs:3211
-- type: 'assign'
-  var: 'memorialBrickVP'
-  expr: 'rand_between(1, 2, "Gen2_Foreign_R1_Intro_01_HexesAndHysteria_MemorialBrickVP")'
-# ../.source/FearoftheUnknown_Eng_v15.cs:3212
-- type: 'conditional'
-  conditions:
-  - if: 'killedTownsperson == "butcher"'
-    then:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:3214
-    - type: 'assign'
-      var: 'apprenticeSuspect'
-      expr: '"butchersApprentice"'
-  - if: 'killedTownsperson == "blacksmith"'
-    then:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:3218
-    - type: 'assign'
-      var: 'apprenticeSuspect'
-      expr: '"blacksmithsApprentice"'
-# With two or three players the witch can also be the apprentice, half as likely as each player.
-# ../.source/FearoftheUnknown_Eng_v15.cs:3220
-- type: 'let'
-  var: 'suspects'
-  expr: 'players'
-- type: 'conditional'
-  if: 'playerCount <= 3'
-  then:
-  - type: 'let'
-    var: 'suspects'
-    expr: '[..players, ..players, "apprentice"]'
-- type: 'assign'
-  var: 'witch'
-  expr: 'suspects.shuffled("Gen2_Foreign_R1_Intro_01_HexesAndHysteria_Witch")[0]'
-# ../.source/FearoftheUnknown_Eng_v15.cs:3236
-- type: 'assign'
-  var: 'apprenticeFirstHexLocation'
-  expr: '["church", "travelingCaravan", "laborersUnion"].shuffled("Gen2_Foreign_R1_Intro_01_HexesAndHysteria_ApprenticeFirstHexLocation")[0]'
-# ../.source/FearoftheUnknown_Eng_v15.cs:3237
-- type: 'assign'
-  var: 'apprenticeSecondHexLocation'
-  expr: '["park", "buildersOffice", "cemetery"].shuffled("Gen2_Foreign_R1_Intro_01_HexesAndHysteria_ApprenticeSecondHexLocation")[0]'
-# ../.source/FearoftheUnknown_Eng_v15.cs:3238
-- type: 'conditional'
-  if: 'playerCount <= 3'
-  then:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:3240
-  - type: 'assign'
-    var: 'apprenticeAccusedPlayer'
-    expr: 'players.shuffled("Gen2_Foreign_R1_Intro_01_HexesAndHysteria_ApprenticeAccusedPlayer")[0]'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:3241
-  - type: 'switch'
-    on: 'apprenticeSuspect'
-    cases:
-    - match: 'butchersApprentice'
-      nodes:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:3243
-      - type: 'assign'
-        var: 'apprenticeLastHexLocation'
-        expr: '["farmersApprentice", "laborersUnion"].shuffled("Gen2_Foreign_R1_Intro_01_HexesAndHysteria_ApprenticeLastHexLocationButcher")[0]'
-    - match: 'blacksmithsApprentice'
-      nodes:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:3247
-      - type: 'assign'
-        var: 'apprenticeLastHexLocation'
-        expr: '["blacksmithsApprentice", "laborersUnion"].shuffled("Gen2_Foreign_R1_Intro_01_HexesAndHysteria_ApprenticeLastHexLocationBlacksmith")[0]'
-# ../.source/FearoftheUnknown_Eng_v15.cs:3262
-- type: 'assign'
-  var: 'caravanPath'
-  expr: '"foreign"'
-# ../.source/FearoftheUnknown_Eng_v15.cs:3263
-- type: 'assign'
-  var: 'caravanVisitCount'
-  expr: '0'
-# ../.source/FearoftheUnknown_Eng_v15.cs:3264
-- type: 'assign'
-  var: 'identifiedPlayerCount'
-  expr: '0'
-# ../.source/FearoftheUnknown_Eng_v15.cs:3265
-- type: 'foreach'
-  var: 'player'
-  in: 'players'
-  do:
-  - type: 'assign'
-    var: 'identified[player]'
-    expr: 'false'

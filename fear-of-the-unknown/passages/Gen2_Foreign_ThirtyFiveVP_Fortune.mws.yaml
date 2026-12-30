@@ -6,6 +6,26 @@ passage_id: 'Gen2_Foreign_ThirtyFiveVP_Fortune'
 title: 'restext://Gen2_Foreign_ThirtyFiveVP_Fortune_Title'
 layout: 'narration'
 nodes:
+- type: 'assign'
+  var: 'revengePlotResolved'
+  expr: 'true'
+- type: 'switch'
+  on: 'round'
+  cases:
+  - match: 4
+    nodes:
+    - type: 'let'
+      var: 'nextPassage'
+      expr: '"Gen2_Foreign_R1_Hub"' # ./Gen2_Foreign_R1_Hub.mws.yaml
+  - match: 5
+    nodes:
+    - type: 'let'
+      var: 'nextPassage'
+      expr: '"Gen2_Foreign_R2_Hub"' # ./Gen2_Foreign_R2_Hub.mws.yaml
+  default:
+  - type: 'let'
+    var: 'nextPassage'
+    expr: '"Gen2_Foreign_R3_Hub"' # ./Gen2_Foreign_R3_Hub.mws.yaml
 # ../.source/FearoftheUnknown_Eng_v15.cs:22146
 - type: 'text'
   # ../en-US.restext:141 | "**Brief Journal Entry -**..."
@@ -39,7 +59,7 @@ nodes:
   layout: 'setup'
   # ../en-US.restext:49 | "Click to return..."
   label: 'restext://Click_Return'
-  target: '${round == 4 ? "Gen2_Foreign_R1_Hub" : round == 5 ? "Gen2_Foreign_R2_Hub" : "Gen2_Foreign_R3_Hub"}' # ./Gen2_Foreign_R1_Hub.mws.yaml, ./Gen2_Foreign_R2_Hub.mws.yaml, ./Gen2_Foreign_R3_Hub.mws.yaml
+  target: '${nextPassage}'
   # ../en-US.restext:334 | "Close"
   okay: 'restext://UIButton_Close'
   snapshot: true
@@ -49,12 +69,6 @@ nodes:
     asset: 'image://setup/AdvanceJournalTrack'
     style: 'setup-image'
   content:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:22172
-  - type: 'assign'
-    var: 'revengePlotResolved'
-    expr: 'true'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:22183
-  - type: 'break'
   # ../.source/FearoftheUnknown_Eng_v15.cs:22184
   - type: 'text'
     # ../en-US.restext:1351 | "Immediately **move forwar..."

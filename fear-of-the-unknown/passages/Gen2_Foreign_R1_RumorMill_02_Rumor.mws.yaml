@@ -4,115 +4,66 @@ format: 'mws/0.6'
 passage_id: 'Gen2_Foreign_R1_RumorMill_02_Rumor'
 layout: 'narration'
 nodes:
-- type: 'let'
-  var: 'apprenticeText'
-  # ../en-US.restext:438 | Townsperson_ButchersApprentice | "Butcher's Apprentice"
-  # ../en-US.restext:439 | Townsperson_BlacksmithsApprentice | "Blacksmith's Apprentice"
-  expr: 'apprenticeSuspect == "butchersApprentice" ? "restext://Townsperson_ButchersApprentice" : "restext://Townsperson_BlacksmithsApprentice"'
-# ../.source/FearoftheUnknown_Eng_v15.cs:10021
+# A player's name, or what the apprentice is called, and the Location they chose to hex.
+- type: 'conditional'
+  if: 'investigatedSuspect == "apprentice"'
+  then:
+  - type: 'let'
+    var: 'suspectText'
+    expr: 'apprenticeSuspect == "butchersApprentice" ? "restext://Townsperson_ButchersApprentice" : "restext://Townsperson_BlacksmithsApprentice"'
+  - type: 'let'
+    var: 'hexLocation'
+    expr: 'apprenticeFirstHexLocation'
+  else:
+  - type: 'foreach'
+    var: 'player'
+    in: 'players'
+    do:
+    - type: 'conditional'
+      if: 'player == investigatedSuspect'
+      then:
+      - type: 'let'
+        var: 'suspectText'
+        expr: 'playerName[player]'
+      - type: 'let'
+        var: 'hexLocation'
+        expr: 'firstHexLocation[player]'
+- type: 'switch'
+  on: 'hexLocation'
+  cases:
+  - match: 'church'
+    nodes:
+    - type: 'let'
+      var: 'hexLocationText'
+      expr: '"restext://Location_Church"'
+  - match: 'travelingCaravan'
+    nodes:
+    - type: 'let'
+      var: 'hexLocationText'
+      expr: '"restext://Location_TravelingCaravan"'
+  default:
+  - type: 'let'
+    var: 'hexLocationText'
+    expr: '"restext://Location_LaborersUnion"'
 - type: 'text'
-  # ../en-US.restext:281 | "**Carefully pick up this ..."
   value: 'restext://Storybook_PickUpDevicePrivate'
-# ../.source/FearoftheUnknown_Eng_v15.cs:10024
 - type: 'break'
   style: 'paragraph'
-# ../.source/FearoftheUnknown_Eng_v15.cs:10029
 - type: 'popup'
-  # ../en-US.restext:51 | "Once you are ready, click..."
   label: 'restext://Click_RevealSecretConversation'
   layout: 'reveal'
-  # ../en-US.restext:334 | "Close"
   cancel: 'restext://UIButton_Close'
   snapshot: true
   content:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:10038
   - type: 'text'
-    # ../en-US.restext:210 | "**The Rumor Is...**"
     value: 'restext://Heading_TheRumorIs'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:10040
   - type: 'break'
     style: 'paragraph'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:10042
   - type: 'text'
-    # ../en-US.restext:240 | "Using both my physical ch..."
-    value: 'restext://Narrative_PhysicalCharmsFinancialPersuasion_Fragment'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:10047
-  - type: 'conditional'
-    if: 'investigatedSuspect == "apprentice"'
-    then:
-    - type: 'let'
-      var: 'hexLocation'
-      expr: 'apprenticeFirstHexLocation'
-    - type: 'switch'
-      on: 'hexLocation'
-      cases:
-      - match: 'church'
-        nodes:
-        - type: 'let'
-          var: 'hexLocationText'
-          # ../en-US.restext:291 | "Church"
-          expr: '"restext://Location_Church"'
-      - match: 'travelingCaravan'
-        nodes:
-        - type: 'let'
-          var: 'hexLocationText'
-          # ../en-US.restext:329 | "Traveling Caravan"
-          expr: '"restext://Location_TravelingCaravan"'
-      default:
-      - type: 'let'
-        var: 'hexLocationText'
-        # ../en-US.restext:302 | "Laborer's Union"
-        expr: '"restext://Location_LaborersUnion"'
-    - type: 'text'
-      # ../en-US.restext:740 | "**{apprenticeText} hexing..."
-      value: 'restext://Gen2_Foreign_R1_RumorMill_02_Rumor_Narrative_ApprenticeHexing_Fragment'
-    else:
-    - type: 'foreach'
-      var: 'player'
-      in: 'players'
-      do:
-      - type: 'conditional'
-        if: 'player == investigatedSuspect'
-        then:
-        - type: 'let'
-          var: 'suspectText'
-          expr: 'playerName[player]'
-        - type: 'let'
-          var: 'hexLocation'
-          expr: 'firstHexLocation[player]'
-    - type: 'switch'
-      on: 'hexLocation'
-      cases:
-      - match: 'church'
-        nodes:
-        - type: 'let'
-          var: 'hexLocationText'
-          # ../en-US.restext:291 | "Church"
-          expr: '"restext://Location_Church"'
-      - match: 'travelingCaravan'
-        nodes:
-        - type: 'let'
-          var: 'hexLocationText'
-          # ../en-US.restext:329 | "Traveling Caravan"
-          expr: '"restext://Location_TravelingCaravan"'
-      default:
-      - type: 'let'
-        var: 'hexLocationText'
-        # ../en-US.restext:302 | "Laborer's Union"
-        expr: '"restext://Location_LaborersUnion"'
-    - type: 'text'
-      # ../en-US.restext:741 | "**{suspectText} hexing th..."
-      value: 'restext://Gen2_Foreign_R1_RumorMill_02_Rumor_Narrative_PlayerHexing_Fragment'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:10084
-  - type: 'text'
-    # ../en-US.restext:230 | " late one evening. I offe..."
-    value: 'restext://Narrative_LateOneEvening_Fragment'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:10087
+    value: 'restext://Narrative_WitnessedHexing'
   - type: 'break'
     style: 'paragraph'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:10089
   - type: 'link'
-    # ../en-US.restext:28 | "Click to continue..."
     label: 'restext://Click_ToContinue'
     target: 'Gen2_Foreign_R1_Hub' # ./Gen2_Foreign_R1_Hub.mws.yaml
     snapshot: true

@@ -45,7 +45,7 @@ tests:
   - expect:
       shows: [Gen2_Creature_CountMeeting_05_Accepted_Narrative_CureNotDeclined]
       hides: [Gen2_Creature_CountMeeting_05_Accepted_Narrative_CureDeclined]
-  - follow: { target: Gen2_Creature_CountMeeting_06_CureQuestion }
+  - follow: Click_ToContinue
   - expect: { passage: Gen2_Creature_CountMeeting_06_CureQuestion }
 
 - name: 'Once the count has asked for a cure, he does not ask again'
@@ -60,7 +60,7 @@ tests:
   - expect:
       shows: [Gen2_Creature_CountMeeting_05_Accepted_Narrative_CureDeclined]
       hides: [Gen2_Creature_CountMeeting_05_Accepted_Narrative_CureNotDeclined]
-  - follow: { target: Gen2_Creature_R2_Hub }
+  - follow: Click_ToContinue
   - expect: { passage: Gen2_Creature_R2_Hub }
 
 - name: 'Agreeing to cure the count is remembered'
@@ -79,13 +79,13 @@ tests:
 
 - name: 'The asylum received more than the count'
   start: Gen2_Creature_R3_GenerationEnd_03_ContributionTotals
-  vars: { asylumDonationTotal: 5, businessmanDonationTotal: 4 }
+  vars: { players: ['A', 'B', 'C'], asylumDonationTotal: 5, businessmanDebt: { A: 1, B: 0, C: 3 } }
   steps:
   - expect: { vars: { donationOutcome: 'asylum' }, shows: [Gen2_Creature_R3_GenerationEnd_03_ContributionTotals_Narrative_AsylumReceivedMore] }
 
 - name: 'The count received more than the asylum'
   start: Gen2_Creature_R3_GenerationEnd_03_ContributionTotals
-  vars: { asylumDonationTotal: 4, businessmanDonationTotal: 5 }
+  vars: { players: ['A', 'B', 'C'], asylumDonationTotal: 4, businessmanDebt: { A: 2, B: 0, C: 3 } }
   steps:
   - expect: { vars: { donationOutcome: 'count' }, shows: [Gen2_Creature_R3_GenerationEnd_03_ContributionTotals_Narrative_CountReceivedMore] }
 

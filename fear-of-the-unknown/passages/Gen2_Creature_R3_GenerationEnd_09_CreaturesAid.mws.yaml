@@ -33,21 +33,17 @@ nodes:
   var: 'generationTwoOutcome'
   expr: '"creature"'
 # ../.source/FearoftheUnknown_Eng_v15.cs:4783
-- type: 'conditional'
-  if: 'houseOnTheHillOwner == ""'
-  then: []
-# ../.source/FearoftheUnknown_Eng_v15.cs:4784
 - type: 'popup'
   layout: 'end_of_generation'
-  # ../en-US.restext:335 | "Confirm"
   okay: 'restext://UIButton_Confirm'
   content:
   - type: 'text'
-    # ../en-US.restext:78 | "Remove all player pieces ..."
-    value: 'restext://Directive_EndGeneration_ReturnAsylumProgramAndHouseOnTheHill'
-  - type: 'let'
-    var: 'generation'
-    expr: '6'
+    value: 'restext://Directive_EndGeneration_ReturnAsylumProgram'
+  - type: 'conditional'
+    if: 'houseOnTheHillOwner == ""'
+    then:
+    - type: 'text'
+      value: 'restext://Directive_EndGeneration_ReturnHouseOnTheHill'
 - type: 'assign'
   var: 'fixedDate'
   expr: '{ day: 1, month: 2, year: 1892 }'
@@ -81,15 +77,6 @@ nodes:
     - type: 'assign'
       var: 'generationTwoEnding'
       expr: '"asylum"'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:4813
-    - type: 'break'
-      style: 'paragraph'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:4816
-    - type: 'link'
-      # ../en-US.restext:28 | "Click to continue..."
-      label: 'restext://Click_ToContinue'
-      target: 'Gen2_Creature_R3_GenerationEnd_10_CreaturesRevenge' # ./Gen2_Creature_R3_GenerationEnd_10_CreaturesRevenge.mws.yaml
-      snapshot: true
   - match: 'notMet'
     nodes:
     # ../.source/FearoftheUnknown_Eng_v15.cs:4820
@@ -114,12 +101,9 @@ nodes:
     - type: 'assign'
       var: 'generationTwoEnding'
       expr: '"jail"'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:4839
-    - type: 'break'
-      style: 'paragraph'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:4842
-    - type: 'link'
-      # ../en-US.restext:28 | "Click to continue..."
-      label: 'restext://Click_ToContinue'
-      target: 'Gen2_Creature_R3_GenerationEnd_10_CreaturesRevenge' # ./Gen2_Creature_R3_GenerationEnd_10_CreaturesRevenge.mws.yaml
-      snapshot: true
+- type: 'break'
+  style: 'paragraph'
+- type: 'link'
+  label: 'restext://Click_ToContinue'
+  target: 'Gen2_Creature_R3_GenerationEnd_10_CreaturesRevenge' # ./Gen2_Creature_R3_GenerationEnd_10_CreaturesRevenge.mws.yaml
+  snapshot: true

@@ -9,7 +9,8 @@ tests:
     playerCount: 2
     players: ['A', 'B']
     playerName: { A: 'Ada', B: 'Ben' }
-    witch: 'B'
+  draws:
+    Gen2_Foreign_R1_Intro_08_HexPlacement_Witch: ['B', 'A', 'B', 'A', 'apprentice']
   steps:
   - accept: Click_ToContinue
   - expect: { passage: Gen2_Foreign_R1_Intro_07_HexLocationSelect, vars: { deviceHolder: 'A' }, shows: [Storybook_PickUpDeviceHandToPlayer] }
@@ -46,9 +47,10 @@ tests:
     playerCount: 3
     players: ['A', 'B', 'C']
     playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
-    witch: 'apprentice'
     firstHexLocation: { A: 'church', B: 'church', C: 'church' }
-    apprenticeFirstHexLocation: 'travelingCaravan'
+  draws:
+    Gen2_Foreign_R1_Intro_08_HexPlacement_Witch: ['apprentice', 'A', 'B', 'C', 'A', 'B', 'C']
+    Gen2_Foreign_R1_Intro_08_HexPlacement_ApprenticeFirstHexLocation: ['travelingCaravan', 'church', 'laborersUnion']
   steps:
   - expect: { vars: { firstHexedLocation: 'travelingCaravan' } }
 
@@ -72,17 +74,18 @@ tests:
   - expect: { passage: Gen2_Shared_R1_Obsession_03_AbilityRules }
 
 - name: 'The first payment passes over whoever owes nothing, and a refusal adds to the debt'
-  start: Gen2_Creature_R3_GenerationEnd_06_PaymentDemand
+  start: Gen2_Creature_R3_GenerationEnd_04_CureRequest
   vars:
     playerCount: 4
     players: ['A', 'B', 'C', 'D']
     playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
-    waitingPlayers: ['A', 'B', 'C', 'D']
     businessmanDebt: { A: 2, B: 0, C: 1, D: 0 }
-    Gen2_Creature_R3_GenerationEnd_08_FateDraw_next: 'Gen2_Creature_R3_GenerationEnd_09_CreaturesAid'
+  draws:
+    Gen2_Creature_R3_GenerationEnd_06_PaymentDemand_Next: ['Gen2_Creature_R3_GenerationEnd_09_CreaturesAid', 'Gen2_Creature_R3_GenerationEnd_09_MoneyTalks']
   steps:
   - expect:
-      vars: { deviceHolder: 'A' }
+      passage: Gen2_Creature_R3_GenerationEnd_06_PaymentDemand
+      vars: { deviceHolder: 'A', waitingPlayers: ['A', 'C'] }
       shows: [Gen2_Creature_R3_GenerationEnd_06_PaymentDemand_Narrative]
   - follow: Choice_NoWillNotPay_CannotAfford
   - expect: { passage: Gen2_Creature_R3_GenerationEnd_07_PaymentRefused }
@@ -90,7 +93,7 @@ tests:
   - expect: { passage: Gen2_Creature_R3_GenerationEnd_06_PaymentDemand, vars: { deviceHolder: 'C' } }
   - follow: Choice_YesWillPayEntireAmount
   - expect: { passage: Gen2_Creature_R3_GenerationEnd_07_PaymentMade }
-  - accept: Click_HereToContinue
+  - accept: Click_ToContinue
   - expect:
       passage: Gen2_Creature_R3_GenerationEnd_09_CreaturesAid
       vars: { businessmanDebt: { A: 3, B: 0, C: 0, D: 0 } }

@@ -4,103 +4,111 @@ format: 'mws/0.6'
 passage_id: 'Gen2_Creature_R3_GenerationEnd_04_CureRequest'
 layout: 'narration'
 nodes:
-# The businessman's men then visit the players one after another.
+# The Count's men then visit the players who owe him money, one after another.
 - type: 'assign'
   var: 'waitingPlayers'
   expr: 'players'
+- type: 'foreach'
+  var: 'player'
+  in: 'players'
+  do:
+  - type: 'conditional'
+    if: 'businessmanDebt[player] == 0'
+    then:
+    - type: 'assign'
+      var: 'waitingPlayers'
+      expr: 'waitingPlayers.except(player)'
 - type: 'conditional'
-  if: 'businessmanCureRequest == "asked"'
+  if: 'businessmanCureRequest != "asked"'
   then:
-  - type: 'include_passage'
-    target: 'Shared_NextDate' # ./Shared_NextDate.mws.yaml
-  # ../.source/FearoftheUnknown_Eng_v15.cs:28612
-  - type: 'text'
-    # ../en-US.restext:1741 | "**Carefully hand this Sto..."
-    value: 'restext://Gen2_Creature_R3_GenerationEnd_04_CureRequest_Directive_HandDevice'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:28617
-  - type: 'break'
-    style: 'paragraph'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:28623
-  - type: 'popup'
-    # ../en-US.restext:51 | "Once you are ready, click..."
-    label: 'restext://Click_RevealSecretConversation'
-    layout: 'reveal'
-    # ../en-US.restext:334 | "Close"
-    cancel: 'restext://UIButton_Close'
-    snapshot: true
-    content:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:28650
-    - type: 'text'
-      # ../en-US.restext:1742 | "**A Cursed Cure**"
-      value: 'restext://Gen2_Creature_R3_GenerationEnd_04_CureRequest_Heading_ACursedCure'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:28652
-    - type: 'break'
-      style: 'paragraph'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:28656
-    - type: 'text'
-      # ../en-US.restext:1743 | "**Journal of {playerName[..."
-      value: 'restext://Gen2_Creature_R3_GenerationEnd_04_CureRequest_Heading_Journal_Lead'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:28662
-    - type: 'include_passage'
-      target: 'Shared_DateText' # ./Shared_DateText.mws.yaml
-    # ../.source/FearoftheUnknown_Eng_v15.cs:28665
-    - type: 'break'
-      style: 'paragraph'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:28667
-    - type: 'text'
-      # ../en-US.restext:1744 | "Strange, though expected ..."
-      value: 'restext://Gen2_Creature_R3_GenerationEnd_04_CureRequest_Narrative_01'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:28670
-    - type: 'break'
-      style: 'paragraph'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:28672
-    - type: 'text'
-      # ../en-US.restext:1745 | "He was cordial, but despe..."
-      value: 'restext://Gen2_Creature_R3_GenerationEnd_04_CureRequest_Narrative_02'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:28674
-    - type: 'break'
-      style: 'paragraph'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:28678
-    - type: 'text'
-      # ../en-US.restext:1746 | "**Will you offer a cure t..."
-      value: 'restext://Gen2_Creature_R3_GenerationEnd_04_CureRequest_Prompt'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:28680
-    - type: 'break'
-      style: 'paragraph'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:28683
-    - type: 'link'
-      # ../en-US.restext:26 | "Yes."
-      label: 'restext://Choice_Yes_Period'
-      target: 'Gen2_Creature_R3_GenerationEnd_05_CureGiven' # ./Gen2_Creature_R3_GenerationEnd_05_CureGiven.mws.yaml
-      snapshot: true
-      onclick:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:28634
-      - type: 'assign'
-        var: 'businessmanCureRequest'
-        expr: '"accepted"'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:28684
-    - type: 'text'
-      # ../en-US.restext:1747 | " _(You will donate a comp..."
-      value: 'restext://Gen2_Creature_R3_GenerationEnd_04_CureRequest_Directive_YesResult_Fragment'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:28689
-    - type: 'break'
-      style: 'paragraph'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:28692
-    - type: 'link'
-      # ../en-US.restext:23 | "No."
-      label: 'restext://Choice_No_Period'
-      target: 'Gen2_Creature_R3_GenerationEnd_05_CureDenied' # ./Gen2_Creature_R3_GenerationEnd_05_CureDenied.mws.yaml
-      snapshot: true
-      onclick:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:28641
-      - type: 'assign'
-        var: 'businessmanCureRequest'
-        expr: '"refused"'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:28693
-    - type: 'text'
-      # ../en-US.restext:1748 | " _(You must choose this o..."
-      value: 'restext://Gen2_Creature_R3_GenerationEnd_04_CureRequest_Directive_NoResult_Fragment'
-  else:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:28627
   - type: 'goto'
     target: 'Gen2_Creature_R3_GenerationEnd_06_PaymentDemand' # ./Gen2_Creature_R3_GenerationEnd_06_PaymentDemand.mws.yaml
+- type: 'include_passage'
+  target: 'Shared_NextDate' # ./Shared_NextDate.mws.yaml
+# ../.source/FearoftheUnknown_Eng_v15.cs:28612
+- type: 'text'
+  # ../en-US.restext:1740 | "**Carefully hand this Sto..."
+  value: 'restext://Gen2_Creature_R3_GenerationEnd_04_CureRequest_Directive_HandDevice'
+# ../.source/FearoftheUnknown_Eng_v15.cs:28617
+- type: 'break'
+  style: 'paragraph'
+# ../.source/FearoftheUnknown_Eng_v15.cs:28623
+- type: 'popup'
+  # ../en-US.restext:51 | "Once you are ready, click..."
+  label: 'restext://Click_RevealSecretConversation'
+  layout: 'reveal'
+  # ../en-US.restext:334 | "Close"
+  cancel: 'restext://UIButton_Close'
+  snapshot: true
+  content:
+  # ../.source/FearoftheUnknown_Eng_v15.cs:28650
+  - type: 'text'
+    # ../en-US.restext:1741 | "**A Cursed Cure**"
+    value: 'restext://Gen2_Creature_R3_GenerationEnd_04_CureRequest_Heading_ACursedCure'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:28652
+  - type: 'break'
+    style: 'paragraph'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:28656
+  - type: 'text'
+    # ../en-US.restext:1742 | "**Journal of {playerName[..."
+    value: 'restext://Gen2_Creature_R3_GenerationEnd_04_CureRequest_Heading_Journal_Lead'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:28662
+  - type: 'include_passage'
+    target: 'Shared_DateText' # ./Shared_DateText.mws.yaml
+  # ../.source/FearoftheUnknown_Eng_v15.cs:28665
+  - type: 'break'
+    style: 'paragraph'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:28667
+  - type: 'text'
+    # ../en-US.restext:1743 | "Strange, though expected ..."
+    value: 'restext://Gen2_Creature_R3_GenerationEnd_04_CureRequest_Narrative_01'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:28670
+  - type: 'break'
+    style: 'paragraph'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:28672
+  - type: 'text'
+    # ../en-US.restext:1744 | "He was cordial, but despe..."
+    value: 'restext://Gen2_Creature_R3_GenerationEnd_04_CureRequest_Narrative_02'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:28674
+  - type: 'break'
+    style: 'paragraph'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:28678
+  - type: 'text'
+    # ../en-US.restext:1745 | "**Will you offer a cure t..."
+    value: 'restext://Gen2_Creature_R3_GenerationEnd_04_CureRequest_Prompt'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:28680
+  - type: 'break'
+    style: 'paragraph'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:28683
+  - type: 'link'
+    # ../en-US.restext:26 | "Yes."
+    label: 'restext://Choice_Yes_Period'
+    target: 'Gen2_Creature_R3_GenerationEnd_05_CureGiven' # ./Gen2_Creature_R3_GenerationEnd_05_CureGiven.mws.yaml
+    snapshot: true
+    onclick:
+    # ../.source/FearoftheUnknown_Eng_v15.cs:28634
+    - type: 'assign'
+      var: 'businessmanCureRequest'
+      expr: '"accepted"'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:28684
+  - type: 'text'
+    # ../en-US.restext:1746 | " _(You will donate a comp..."
+    value: 'restext://Gen2_Creature_R3_GenerationEnd_04_CureRequest_Directive_YesResult_Fragment'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:28689
+  - type: 'break'
+    style: 'paragraph'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:28692
+  - type: 'link'
+    # ../en-US.restext:23 | "No."
+    label: 'restext://Choice_No_Period'
+    target: 'Gen2_Creature_R3_GenerationEnd_05_CureDenied' # ./Gen2_Creature_R3_GenerationEnd_05_CureDenied.mws.yaml
+    snapshot: true
+    onclick:
+    # ../.source/FearoftheUnknown_Eng_v15.cs:28641
+    - type: 'assign'
+      var: 'businessmanCureRequest'
+      expr: '"refused"'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:28693
+  - type: 'text'
+    # ../en-US.restext:1747 | " _(You must choose this o..."
+    value: 'restext://Gen2_Creature_R3_GenerationEnd_04_CureRequest_Directive_NoResult_Fragment'

@@ -6,6 +6,16 @@ passage_id: 'Gen2_Creature_R3_GenerationEnd_03_ContributionTotals'
 title: 'restext://Gen2_Creature_R3_GenerationEnd_03_ContributionTotals_Title'
 layout: 'narration'
 nodes:
+- type: 'let'
+  var: 'businessmanDonationTotal'
+  expr: '0'
+- type: 'foreach'
+  var: 'player'
+  in: 'players'
+  do:
+  - type: 'let'
+    var: 'businessmanDonationTotal'
+    expr: 'businessmanDonationTotal + businessmanDebt[player]'
 # ../.source/FearoftheUnknown_Eng_v15.cs:18739
 - type: 'text'
   # ../en-US.restext:1187 | "The Asylum received a tot..."
@@ -28,6 +38,9 @@ nodes:
     - type: 'assign'
       var: 'asylumDonationTotal'
       expr: 'asylumDonationTotal + 1'
+    - type: 'assign'
+      var: 'donationOutcome'
+      expr: '"asylum"'
     # ../.source/FearoftheUnknown_Eng_v15.cs:18761
     - type: 'text'
       # ../en-US.restext:1190 | "The funds offered were eq..."

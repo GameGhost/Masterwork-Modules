@@ -6,6 +6,9 @@ passage_id: 'Gen2_Creature_WrackedWithGuilt'
 title: 'restext://Gen2_Creature_WrackedWithGuilt_Title'
 layout: 'narration'
 nodes:
+- type: 'assign'
+  var: 'creatureGuiltCount'
+  expr: 'creatureGuiltCount + 1'
 - type: 'include_passage'
   target: 'Shared_NextDate' # ./Shared_NextDate.mws.yaml
 # ../.source/FearoftheUnknown_Eng_v15.cs:14551
@@ -13,7 +16,7 @@ nodes:
   target: 'Shared_JournalHeading' # ./Shared_JournalHeading.mws.yaml
 # ../.source/FearoftheUnknown_Eng_v15.cs:14554
 - type: 'let'
-  var: '_rnd_guiltLament'
+  var: 'guiltLament'
   # ../en-US.restext:1026 | Gen2_Creature_WrackedWithGuilt_GuiltLament_1 | "Creating life against my ..."
   # ../en-US.restext:1027 | Gen2_Creature_WrackedWithGuilt_GuiltLament_2 | "I curse my grandfather fo..."
   expr: '["restext://Gen2_Creature_WrackedWithGuilt_GuiltLament_1", "restext://Gen2_Creature_WrackedWithGuilt_GuiltLament_2"].shuffled("Gen2_Creature_WrackedWithGuilt_GuiltLament")[0]'
@@ -22,9 +25,9 @@ nodes:
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:14554
 - type: 'text'
-  value: '{_rnd_guiltLament}'
+  value: '{guiltLament}'
   lets:
-  - '_rnd_guiltLament'
+  - 'guiltLament'
 # ../.source/FearoftheUnknown_Eng_v15.cs:14558
 - type: 'break'
   style: 'paragraph'
@@ -36,11 +39,28 @@ nodes:
 - type: 'break'
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:14566
+- type: 'switch'
+  on: 'round'
+  cases:
+  - match: 7
+    nodes:
+    - type: 'let'
+      var: 'nextPassage'
+      expr: '"Gen2_Creature_R1_Hub"' # ./Gen2_Creature_R1_Hub.mws.yaml
+  - match: 8
+    nodes:
+    - type: 'let'
+      var: 'nextPassage'
+      expr: '"Gen2_Creature_R2_Hub"' # ./Gen2_Creature_R2_Hub.mws.yaml
+  default:
+  - type: 'let'
+    var: 'nextPassage'
+    expr: '"Gen2_Creature_R3_Hub"' # ./Gen2_Creature_R3_Hub.mws.yaml
 - type: 'popup'
   layout: 'setup'
   # ../en-US.restext:49 | "Click to return..."
   label: 'restext://Click_Return'
-  target: '${round == 7 ? "Gen2_Creature_R1_Hub" : round == 8 ? "Gen2_Creature_R2_Hub" : "Gen2_Creature_R3_Hub"}' # ./Gen2_Creature_R1_Hub.mws.yaml, ./Gen2_Creature_R2_Hub.mws.yaml, ./Gen2_Creature_R3_Hub.mws.yaml
+  target: '${nextPassage}'
   # ../en-US.restext:334 | "Close"
   okay: 'restext://UIButton_Close'
   snapshot: true
@@ -50,13 +70,6 @@ nodes:
     asset: 'image://setup/S2_CardBack'
     style: 'setup-image'
   content:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:14591
-  - type: 'assign'
-    var: 'creatureGuiltCount'
-    expr: 'creatureGuiltCount + 1'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:14600
-  - type: 'break'
-    style: 'paragraph'
   # ../.source/FearoftheUnknown_Eng_v15.cs:14604
   - type: 'text'
     # ../en-US.restext:1029 | "**Move backwards 1 space ..."

@@ -28,9 +28,8 @@ nodes:
     - type: 'text'
       # ../en-US.restext:632 | "The location in town with..."
       value: 'restext://Gen2_Foreign_R3_Hub_Directive_WitchingHour'
-# ../.source/FearoftheUnknown_Eng_v15.cs:6344
-- type: 'break'
-  style: 'paragraph'
+  - type: 'break'
+    style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:6348
 - type: 'section'
   # ../en-US.restext:203 | "{icon:storybooktoken} **T..."
@@ -75,6 +74,16 @@ nodes:
 - type: 'conditional'
   if: '!revengePlotResolved'
   then:
+  - type: 'conditional'
+    if: 'revengePlot == "fortune"'
+    then:
+    - type: 'let'
+      var: 'revengePassage'
+      expr: '"Gen2_Foreign_ThirtyFiveVP_Fortune"' # ./Gen2_Foreign_ThirtyFiveVP_Fortune.mws.yaml
+    else:
+    - type: 'let'
+      var: 'revengePassage'
+      expr: '"Gen2_Foreign_ThirtyFiveVP_Misfortune"' # ./Gen2_Foreign_ThirtyFiveVP_Misfortune.mws.yaml
   # ../.source/FearoftheUnknown_Eng_v15.cs:6413
   - type: 'section'
     # ../en-US.restext:198 | "{icon:storybooktoken} **P..."
@@ -86,23 +95,12 @@ nodes:
       # ../en-US.restext:93 | "If a player reaches 35VP, "
       value: 'restext://Directive_IfPlayerReaches35VP_Fragment'
     # ../.source/FearoftheUnknown_Eng_v15.cs:6424
-    - type: 'conditional'
-      if: 'revengePlot == "fortune"'
-      then:
-      - type: 'link'
-        # ../en-US.restext:35 | "click here..."
-        label: 'restext://Click_HereEllipsis_Lower'
-        target: 'Gen2_Foreign_ThirtyFiveVP_Fortune' # ./Gen2_Foreign_ThirtyFiveVP_Fortune.mws.yaml
-        snapshot: true
-      else:
-      - type: 'link'
-        # ../en-US.restext:35 | "click here..."
-        label: 'restext://Click_HereEllipsis_Lower'
-        target: 'Gen2_Foreign_ThirtyFiveVP_Misfortune' # ./Gen2_Foreign_ThirtyFiveVP_Misfortune.mws.yaml
-        snapshot: true
-# ../.source/FearoftheUnknown_Eng_v15.cs:6427
-- type: 'break'
-  style: 'paragraph'
+    - type: 'link'
+      label: 'restext://Click_HereEllipsis_Lower'
+      target: '${revengePassage}'
+      snapshot: true
+  - type: 'break'
+    style: 'paragraph'
 - type: 'section'
   # ../en-US.restext:172 | "**Common Obsession Clarif..."
   title: 'restext://Heading_ObsessionClarifications'

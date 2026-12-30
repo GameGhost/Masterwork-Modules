@@ -63,14 +63,15 @@ tests:
   - expect: { vars: { Gen2_Creature_CountMeeting_03_Offer_next: { A: 'Gen2_Creature_CountMeeting_05_Declined', B: 'Gen2_Creature_CountMeeting_04_ImprovedOffer' } } }
 
 - name: 'The players'' debts are added up'
-  start: Gen2_Creature_R3_GenerationEnd_01_CreatureReturns
+  start: Gen2_Creature_R3_GenerationEnd_03_ContributionTotals
   vars:
     playerCount: 3
     players: ['A', 'B', 'C']
     playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
     businessmanDebt: { A: 1, B: 0, C: 3 }
+    asylumDonationTotal: 3
   steps:
-  - expect: { vars: { businessmanDonationTotal: 4 } }
+  - expect: { vars: { donationOutcome: 'count' }, shows: [Gen2_Creature_R3_GenerationEnd_03_ContributionTotals_Narrative_CountReceivedMore] }
 
 - name: 'Whoever held a funeral gains a Family Plot, and nobody else does'
   start: Gen1_Mania_R3_GenerationEnd_03_FearOfOurFamily
@@ -231,10 +232,11 @@ tests:
     playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
     witch: 'B'
     featuredPlayer: 'B'
-    apprenticeAccusedPlayer: 'A'
     apprenticeSuspect: 'butchersApprentice'
+  draws:
+    Gen2_Foreign_R2_WitchHunt_03_Reveal_ApprenticeAccusedPlayer: ['C', 'A', 'B']
   steps:
-  - expect: { shows: [Gen2_Foreign_R2_WitchHunt_03_Reveal_Narrative, Townsperson_ButchersApprentice] }
+  - expect: { shows: [{ key: Gen2_Foreign_R2_WitchHunt_03_Reveal_Narrative, with: { apprenticeText: 'restext://Townsperson_ButchersApprentice', apprenticeAccusedPlayer: 'C' } }] }
   - follow: { target: '${nextPassage}', with: { player: 'A' } }
   - expect:
       passage: Gen2_Foreign_R2_WitchHunt_04_CurseContinues

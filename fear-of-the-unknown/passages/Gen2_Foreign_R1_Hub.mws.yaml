@@ -11,27 +11,6 @@ tags:
 layout: 'hub_early'
 nodes:
 - type: 'switch'
-  on: 'playerCount'
-  cases:
-  - match: 2
-    nodes:
-    - type: 'let'
-      var: 'playerCountText'
-      # ../en-US.restext:253 | "two"
-      expr: '"restext://Number_Two_Lower"'
-  - match: 3
-    nodes:
-    - type: 'let'
-      var: 'playerCountText'
-      # ../en-US.restext:252 | "three"
-      expr: '"restext://Number_Three_Lower"'
-  - match: 4
-    nodes:
-    - type: 'let'
-      var: 'playerCountText'
-      # ../en-US.restext:251 | "four"
-      expr: '"restext://Number_Four_Lower"'
-- type: 'switch'
   on: 'firstHexedLocation'
   cases:
   - match: 'church'
@@ -64,15 +43,12 @@ nodes:
     var: 'blameForeignersStarted'
     expr: 'true'
   # ../.source/FearoftheUnknown_Eng_v15.cs:2707
-  - type: 'switch'
-    on: 'playerCount'
-    cases:
-    - match: 4
-      nodes:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:2709
-      - type: 'assign'
-        var: 'suspicionMarkerSpace'
-        expr: 'suspicionMarkerSpace + 1'
+  - type: 'conditional'
+    if: 'playerCount == 4'
+    then:
+    - type: 'assign'
+      var: 'suspicionMarkerSpace'
+      expr: 'suspicionMarkerSpace + 1'
   # ../.source/FearoftheUnknown_Eng_v15.cs:2672
   - type: 'popup'
     layout: 'setup'
@@ -92,9 +68,10 @@ nodes:
     - type: 'conditional'
       if: 'playerCount <= 3'
       then:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:2691
+      - type: 'let'
+        var: 'playerCountText'
+        expr: 'playerCount == 2 ? "restext://Number_Two_Lower" : "restext://Number_Three_Lower"'
       - type: 'text'
-        # ../en-US.restext:414 | "For {playerCountText} pla..."
         value: 'restext://Gen2_Foreign_R1_Hub_Directive_02'
     # ../.source/FearoftheUnknown_Eng_v15.cs:2700
     - type: 'break'
@@ -107,14 +84,11 @@ nodes:
       # ../en-US.restext:121 | "**{suspicionMarkerSpace}*..."
       value: 'restext://Directive_TrackerAndMobMarkerLeft'
     # ../.source/FearoftheUnknown_Eng_v15.cs:2721
-    - type: 'break'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:2722
     - type: 'conditional'
       if: 'playerCount == 3'
       then:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:2724
+      - type: 'break'
       - type: 'text'
-        # ../en-US.restext:63 | "Then, since this is a 3 p..."
         value: 'restext://Directive_3Player_PassMarker'
 # ../.source/FearoftheUnknown_Eng_v15.cs:2732
 - type: 'section'
@@ -130,27 +104,16 @@ nodes:
 - type: 'break'
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:2751
-- type: 'conditional'
-  if: 'firstHexedLocation == "church"'
-  then:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:2755
-  - type: 'section'
-    # ../en-US.restext:200 | "{icon:storybooktoken} **R..."
-    title: 'restext://Heading_StorybookToken_RumorMill'
-    style: 'hub-card'
-    content:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:2764
+- type: 'section'
+  title: 'restext://Heading_StorybookToken_RumorMill'
+  style: 'hub-card'
+  content:
+  - type: 'conditional'
+    if: 'firstHexedLocation == "church"'
+    then:
     - type: 'text'
-      # ../en-US.restext:417 | "With the Church placed un..."
       value: 'restext://Gen2_Foreign_R1_Hub_Directive_RumorMill_ChurchHexed'
-  else:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:2772
-  - type: 'section'
-    # ../en-US.restext:200 | "{icon:storybooktoken} **R..."
-    title: 'restext://Heading_StorybookToken_RumorMill'
-    style: 'hub-card'
-    content:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:2781
+    else:
     - type: 'text'
       # ../en-US.restext:124 | "When you visit the Church, "
       value: 'restext://Directive_VisitChurch_Fragment'
@@ -222,12 +185,9 @@ nodes:
   # ../.source/FearoftheUnknown_Eng_v15.cs:2862
   - type: 'link'
     # ../en-US.restext:48 | "click here"
-    label: 'restext://Click_Here_Plain'
+    label: 'restext://Click_Here_Period'
     target: 'Gen2_Foreign_R1_BankAndLibraryRules' # ./Gen2_Foreign_R1_BankAndLibraryRules.mws.yaml
     snapshot: true
-  # ../.source/FearoftheUnknown_Eng_v15.cs:2863
-  - type: 'text'
-    value: '.'
 # ../.source/FearoftheUnknown_Eng_v15.cs:2866
 - type: 'break'
   style: 'paragraph'
@@ -248,6 +208,16 @@ nodes:
 - type: 'conditional'
   if: '!revengePlotResolved'
   then:
+  - type: 'conditional'
+    if: 'revengePlot == "fortune"'
+    then:
+    - type: 'let'
+      var: 'revengePassage'
+      expr: '"Gen2_Foreign_ThirtyFiveVP_Fortune"' # ./Gen2_Foreign_ThirtyFiveVP_Fortune.mws.yaml
+    else:
+    - type: 'let'
+      var: 'revengePassage'
+      expr: '"Gen2_Foreign_ThirtyFiveVP_Misfortune"' # ./Gen2_Foreign_ThirtyFiveVP_Misfortune.mws.yaml
   # ../.source/FearoftheUnknown_Eng_v15.cs:2895
   - type: 'section'
     # ../en-US.restext:198 | "{icon:storybooktoken} **P..."
@@ -259,23 +229,12 @@ nodes:
       # ../en-US.restext:93 | "If a player reaches 35VP, "
       value: 'restext://Directive_IfPlayerReaches35VP_Fragment'
     # ../.source/FearoftheUnknown_Eng_v15.cs:2907
-    - type: 'conditional'
-      if: 'revengePlot == "fortune"'
-      then:
-      - type: 'link'
-        # ../en-US.restext:35 | "click here..."
-        label: 'restext://Click_HereEllipsis_Lower'
-        target: 'Gen2_Foreign_ThirtyFiveVP_Fortune' # ./Gen2_Foreign_ThirtyFiveVP_Fortune.mws.yaml
-        snapshot: true
-      else:
-      - type: 'link'
-        # ../en-US.restext:35 | "click here..."
-        label: 'restext://Click_HereEllipsis_Lower'
-        target: 'Gen2_Foreign_ThirtyFiveVP_Misfortune' # ./Gen2_Foreign_ThirtyFiveVP_Misfortune.mws.yaml
-        snapshot: true
-# ../.source/FearoftheUnknown_Eng_v15.cs:2911
-- type: 'break'
-  style: 'paragraph'
+    - type: 'link'
+      label: 'restext://Click_HereEllipsis_Lower'
+      target: '${revengePassage}'
+      snapshot: true
+  - type: 'break'
+    style: 'paragraph'
 - type: 'section'
   # ../en-US.restext:172 | "**Common Obsession Clarif..."
   title: 'restext://Heading_ObsessionClarifications'

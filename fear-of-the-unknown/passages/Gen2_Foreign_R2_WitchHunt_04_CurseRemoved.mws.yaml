@@ -11,26 +11,6 @@ nodes:
   # ../en-US.restext:438 | Townsperson_ButchersApprentice | "Butcher's Apprentice"
   # ../en-US.restext:439 | Townsperson_BlacksmithsApprentice | "Blacksmith's Apprentice"
   expr: 'apprenticeSuspect == "butchersApprentice" ? "restext://Townsperson_ButchersApprentice" : "restext://Townsperson_BlacksmithsApprentice"'
-- type: 'switch'
-  on: 'apprenticeLastHexLocation'
-  cases:
-  - match: 'farmersApprentice'
-    nodes:
-    - type: 'let'
-      var: 'hexLocationText'
-      # ../en-US.restext:440 | "Farmer's Apprentice"
-      expr: '"restext://Townsperson_FarmersApprentice"'
-  - match: 'blacksmithsApprentice'
-    nodes:
-    - type: 'let'
-      var: 'hexLocationText'
-      # ../en-US.restext:439 | "Blacksmith's Apprentice"
-      expr: '"restext://Townsperson_BlacksmithsApprentice"'
-  default:
-  - type: 'let'
-    var: 'hexLocationText'
-    # ../en-US.restext:302 | "Laborer's Union"
-    expr: '"restext://Location_LaborersUnion"'
 # A player's name, or what the apprentice is called.
 - type: 'foreach'
   var: 'player'
@@ -48,6 +28,17 @@ nodes:
   - type: 'let'
     var: 'witchText'
     expr: 'apprenticeText'
+  # Where the apprentice's last hex goes. The Farmer's and the Blacksmith's Apprentice are also Locations on the board.
+  - type: 'conditional'
+    if: 'apprenticeSuspect == "butchersApprentice"'
+    then:
+    - type: 'let'
+      var: 'hexLocationText'
+      expr: '["restext://Townsperson_FarmersApprentice", "restext://Location_LaborersUnion"].shuffled("Gen2_Foreign_R2_WitchHunt_04_CurseRemoved_ApprenticeLastHexLocationButcher")[0]'
+    else:
+    - type: 'let'
+      var: 'hexLocationText'
+      expr: '["restext://Townsperson_BlacksmithsApprentice", "restext://Location_LaborersUnion"].shuffled("Gen2_Foreign_R2_WitchHunt_04_CurseRemoved_ApprenticeLastHexLocationBlacksmith")[0]'
 # ../.source/FearoftheUnknown_Eng_v15.cs:10115
 - type: 'assign'
   var: 'witchHuntOutcome'

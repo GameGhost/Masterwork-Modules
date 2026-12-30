@@ -61,7 +61,7 @@ nodes:
   layout: 'setup'
   # ../en-US.restext:28 | "Click to continue..."
   label: 'restext://Click_ToContinue'
-  target: '${Gen2_Foreign_R3_GenerationEnd_01_PhilanthropistHonored_next}'
+  target: '${nextPassage}'
   # ../en-US.restext:334 | "Close"
   okay: 'restext://UIButton_Close'
   snapshot: true
@@ -71,29 +71,16 @@ nodes:
     asset: 'image://setup/S2_BrickTokens'
     style: 'setup-image'
   content:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:5489
-  - type: 'conditional'
-    if: 'Gen2_Foreign_R3_GenerationEnd_01_PhilanthropistHonored_next == ""'
-    then:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:5491
-    - type: 'assign'
-      var: 'Gen2_Foreign_R3_GenerationEnd_01_PhilanthropistHonored_next'
-      expr: '["Gen2_Foreign_R3_GenerationEnd_02_MemorialFate", "Gen2_Foreign_R3_GenerationEnd_02_WitchHuntFate"].shuffled("Gen2_Foreign_R3_GenerationEnd_01_PhilanthropistHonored_Next")[0]'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:5488
-  - type: 'break'
   # ../.source/FearoftheUnknown_Eng_v15.cs:5518
   - type: 'let'
-    var: '_rnd_mostBricksVP'
+    var: 'mostBricksVP'
     expr: 'rand_between(2, 5, "Gen2_Foreign_R3_GenerationEnd_01_PhilanthropistHonored_MostBricksVP")'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:5501
-  - type: 'break'
-    style: 'paragraph'
   # ../.source/FearoftheUnknown_Eng_v15.cs:5503
   - type: 'text'
     # ../en-US.restext:610 | "The player who collected ..."
     value: 'restext://Gen2_Foreign_R3_GenerationEnd_01_PhilanthropistHonored_Directive_01'
     lets:
-    - '_rnd_mostBricksVP'
+    - 'mostBricksVP'
   # ../.source/FearoftheUnknown_Eng_v15.cs:5527
   - type: 'break'
     style: 'paragraph'
@@ -112,3 +99,7 @@ nodes:
   - type: 'text'
     # ../en-US.restext:612 | "_Note: Do not discard the..."
     value: 'restext://Gen2_Foreign_R3_GenerationEnd_01_PhilanthropistHonored_Directive_03'
+  onclose:
+  - type: 'let'
+    var: 'nextPassage'
+    expr: '["Gen2_Foreign_R3_GenerationEnd_02_MemorialFate", "Gen2_Foreign_R3_GenerationEnd_02_WitchHuntFate"].shuffled("Gen2_Foreign_R3_GenerationEnd_01_PhilanthropistHonored_Next")[0]' # ./Gen2_Foreign_R3_GenerationEnd_02_MemorialFate.mws.yaml, ./Gen2_Foreign_R3_GenerationEnd_02_WitchHuntFate.mws.yaml

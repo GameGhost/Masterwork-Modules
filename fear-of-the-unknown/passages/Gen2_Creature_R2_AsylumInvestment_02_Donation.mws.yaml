@@ -6,6 +6,9 @@ passage_id: 'Gen2_Creature_R2_AsylumInvestment_02_Donation'
 title: 'restext://Gen2_Creature_R2_AsylumInvestment_02_Donation_Title'
 layout: 'narration'
 nodes:
+- type: 'assign'
+  var: 'asylumUpgradeCost'
+  expr: 'rand_between(1, 2, "Gen2_Creature_R2_AsylumInvestment_02_Donation_AsylumUpgradeCost")'
 - type: 'switch'
   on: 'asylumProgram'
   cases:
@@ -30,10 +33,6 @@ nodes:
 - type: 'text'
   # ../en-US.restext:1726 | "For a generous donation, ..."
   value: 'restext://Gen2_Creature_R2_AsylumInvestment_02_Donation_Narrative'
-# ../.source/FearoftheUnknown_Eng_v15.cs:28286
-- type: 'assign'
-  var: 'donationOutcome'
-  expr: '"asylum"'
 # ../.source/FearoftheUnknown_Eng_v15.cs:28285
 - type: 'break'
   style: 'paragraph'

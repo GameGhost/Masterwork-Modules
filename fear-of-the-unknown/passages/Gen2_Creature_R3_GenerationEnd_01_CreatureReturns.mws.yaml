@@ -6,6 +6,9 @@ passage_id: 'Gen2_Creature_R3_GenerationEnd_01_CreatureReturns'
 title: 'restext://Gen2_Creature_R3_GenerationEnd_01_CreatureReturns_Title'
 layout: 'narration'
 nodes:
+- type: 'let'
+  var: 'demandedExperiment'
+  expr: '["puppy", "bride", "puppyAndBride"].shuffled("Gen2_Creature_R3_GenerationEnd_01_CreatureReturns_DemandedExperiment")[0]'
 - type: 'switch'
   on: 'demandedExperiment'
   cases:
@@ -14,29 +17,18 @@ nodes:
     - type: 'let'
       var: 'demandedExperimentText'
       # ../en-US.restext:452 | "Puppy"
-      expr: '"restext://Gen2_Creature_R1_Intro_01_TowardsCivility_DemandedExperiment_1"'
+      expr: '"restext://DemandedExperiment_Puppy"'
   - match: 'bride'
     nodes:
     - type: 'let'
       var: 'demandedExperimentText'
       # ../en-US.restext:453 | "Bride"
-      expr: '"restext://Gen2_Creature_R1_Intro_01_TowardsCivility_DemandedExperiment_2"'
+      expr: '"restext://DemandedExperiment_Bride"'
   default:
   - type: 'let'
     var: 'demandedExperimentText'
     # ../en-US.restext:454 | "Puppy and Bride"
-    expr: '"restext://Gen2_Creature_R1_Intro_01_TowardsCivility_DemandedExperiment_3"'
-# ../.source/FearoftheUnknown_Eng_v15.cs:4140
-- type: 'assign'
-  var: 'businessmanDonationTotal'
-  expr: '0'
-- type: 'foreach'
-  var: 'player'
-  in: 'players'
-  do:
-  - type: 'assign'
-    var: 'businessmanDonationTotal'
-    expr: 'businessmanDonationTotal + businessmanDebt[player]'
+    expr: '"restext://DemandedExperiment_PuppyAndBride"'
 # ../.source/FearoftheUnknown_Eng_v15.cs:4142
 - type: 'text'
   # ../en-US.restext:515 | "The lumbering Creature ha..."
