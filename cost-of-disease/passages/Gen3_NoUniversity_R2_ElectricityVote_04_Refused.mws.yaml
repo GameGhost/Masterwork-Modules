@@ -2,7 +2,7 @@
 ---
 format: 'mws/0.6'
 passage_id: 'Gen3_NoUniversity_R2_ElectricityVote_04_Refused'
-# ../en-US.restext:793 | "Celebration and Anger"
+# ../en-US.restext:800 | "Celebration and Anger"
 title: 'restext://Gen3_NoUniversity_R2_ElectricityVote_04_Refused_Title'
 layout: 'narration'
 nodes:
@@ -11,21 +11,21 @@ nodes:
   expr: 'true'
 # ../.source/TheCostofDisease_Eng_v10.cs:8226
 - type: 'text'
-  # ../en-US.restext:794 | "The townspeople sifted th..."
+  # ../en-US.restext:801 | "The townspeople sifted th..."
   value: 'restext://Gen3_NoUniversity_R2_ElectricityVote_04_Refused_Narrative_01'
 # ../.source/TheCostofDisease_Eng_v10.cs:8235
 - type: 'break'
   style: 'paragraph'
 # ../.source/TheCostofDisease_Eng_v10.cs:8237
 - type: 'text'
-  # ../en-US.restext:795 | "Fueled by alcohol and ins..."
+  # ../en-US.restext:802 | "Fueled by alcohol and ins..."
   value: 'restext://Gen3_NoUniversity_R2_ElectricityVote_04_Refused_Narrative_02'
 # ../.source/TheCostofDisease_Eng_v10.cs:8241
 - type: 'break'
   style: 'paragraph'
 # ../.source/TheCostofDisease_Eng_v10.cs:8243
 - type: 'text'
-  # ../en-US.restext:796 | "In the morning, as the mi..."
+  # ../en-US.restext:803 | "In the morning, as the mi..."
   value: 'restext://Gen3_NoUniversity_R2_ElectricityVote_04_Refused_Narrative_03'
 # ../.source/TheCostofDisease_Eng_v10.cs:8244
 - type: 'break'
@@ -47,7 +47,14 @@ nodes:
     - type: 'let'
       var: 'nextPassage'
       expr: '"Gen3_Shared_ImmortalityEffect_01_Announcement"' # ./Gen3_Shared_ImmortalityEffect_01_Announcement.mws.yaml
-  # ../en-US.restext:335 | "Close"
+  # The effects of immortality are part of the same scene, so they make no timeline entry.
+  - type: 'conditional'
+    if: '!noImmortalityCards && !deathEffectApplied && immortalScientistCount > 0'
+    then:
+    - type: 'goto'
+      target: 'Gen3_Shared_ImmortalityEffect_01_Announcement' # ./Gen3_Shared_ImmortalityEffect_01_Announcement.mws.yaml
+      snapshot: false
+  # ../en-US.restext:339 | "Close"
   okay: 'restext://UIButton_Close'
   snapshot: true
   header:
@@ -58,7 +65,7 @@ nodes:
   content:
   # ../.source/TheCostofDisease_Eng_v10.cs:8266
   - type: 'text'
-    # ../en-US.restext:797 | "Return the {icon:angrymob..."
+    # ../en-US.restext:804 | "Return the {icon:angrymob..."
     value: 'restext://Gen3_NoUniversity_R2_ElectricityVote_04_Refused_Directive_ReturnAngryMob'
   # ../.source/TheCostofDisease_Eng_v10.cs:8270
   - type: 'break'
@@ -69,10 +76,10 @@ nodes:
     then:
     # ../.source/TheCostofDisease_Eng_v10.cs:8274
     - type: 'text'
-      # ../en-US.restext:799 | "The player that won the b..."
+      # ../en-US.restext:806 | "The player that won the b..."
       value: 'restext://Gen3_NoUniversity_R2_ElectricityVote_04_Refused_Directive_TwoPlayers'
     else:
     # ../.source/TheCostofDisease_Eng_v10.cs:8283
     - type: 'text'
-      # ../en-US.restext:798 | "Any player that voted **Y..."
+      # ../en-US.restext:805 | "Any player that voted **Y..."
       value: 'restext://Gen3_NoUniversity_R2_ElectricityVote_04_Refused_Directive_ThreeOrMorePlayers'

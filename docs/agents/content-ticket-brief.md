@@ -45,6 +45,8 @@ Authors have little code experience, and a visual editor may show this logic lat
 - A picture for flipping a Flag token shows the side that should be face up.
 - A warning about a penalty shows on every card the penalty applies to.
 - After a shared win, an ending names nobody.
+- The Angry Mob token "overtakes" a player when it reaches the player's space. In French, "rejoint", not "dépasse".
+- Where two players bid instead of voting, the result screen doesn't mention votes.
 
 ## Checks
 
@@ -73,6 +75,8 @@ $PK checktranslation <module>/en-US.restext <module>/fr.restext \
 - When stripping trailing spaces, keep the one before a link.
 - A popup that opens with the screen can change what the screen's text describes. Check the order before calling a text wrong.
 - translate-verify removes anything the English doesn't say, including useful advice in the official French. Put it back from the official text.
+- On a phone, a title of three lines or a subtitle under a two-line title covers the first lines of the text. Keep titles short, and put a journal's heading in the text, in bold.
+- Look at the pictures of a card or token in the module before asking what is printed on it.
 
 ## Branch and PR
 

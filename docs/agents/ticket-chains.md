@@ -33,7 +33,7 @@ Lead with the result and the PR. Then:
 
 - **Highlighted changes:** what players will see or do differently, with before and after. Not every edit.
 - **Checks:** what passed, and what wasn't checked, such as screens nobody looked at.
-- **Questions**, numbered, each one answerable without opening a file: the exact text on screen, where it appears and what comes before it, why it's in doubt, and a recommendation. When it depends on the board or a component, say which page or piece to look at.
+- **Questions**, numbered on from the last ticket's if those are still open, each one answerable without opening a file: the exact text on screen, where it appears and what comes before it, why it's in doubt, and a recommendation. Say how players get to the screen, and what the module does and doesn't track about it. When it depends on the board or a component, say which page or piece to look at.
 
 An answer that covers only part of a question leaves the rest open. Ask again with more context instead of guessing.
 
@@ -42,7 +42,8 @@ An answer that covers only part of a question leaves the rest open. Ask again wi
 - The subagent has the main checkout. Edit other branches in a worktree of your own (`git worktree add <scratch>/wt136 feat/136-…`), and remove it afterwards.
 - Never rebase or push the branch a subagent is working on. Tell it that branches below it moved, and rebase its branch once it's done.
 - Restack with `git rebase --onto <new base> <old base tip>`, and push with `--force-with-lease=<branch>:<old tip>`.
-- Conflicts in preview comments are expected: keep the logic, run `previews`, and continue. Afterwards, diff against the old tip. Only the lower branches' changes should show.
+- Conflicts in preview comments are expected. Drop the branch's last preview commit, rebase with `-X theirs`, then run `previews` and commit.
+- `-X theirs` can silently drop a lower branch's change where both branches touched the same lines, tests included. Afterwards, diff against the old tip, ignoring preview comments: every change of the lower branches should show, and nothing else.
 
 ## Proving that nothing changed
 

@@ -2,7 +2,7 @@
 ---
 format: 'mws/0.6'
 passage_id: 'Gen3_Prosperity_R1_Hunt_02_DirectionSelect'
-# ../en-US.restext:2015 | "The First Night of the Hunt"
+# ../en-US.restext:2030 | "The First Night of the Hunt"
 title: 'restext://Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Title'
 layout: 'narration'
 nodes:
@@ -33,7 +33,7 @@ nodes:
   style: 'paragraph'
 # ../.source/TheCostofDisease_Eng_v10.cs:32814
 - type: 'text'
-  # ../en-US.restext:2016 | "**{playerName[firstHuntDi..."
+  # ../en-US.restext:2031 | "**{playerName[firstHuntDi..."
   value: 'restext://Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Directive'
   lets:
   - 'firstHuntDirectionChooser'
@@ -62,48 +62,48 @@ nodes:
       nodes:
       - type: 'let'
         var: 'huntRewardTwo'
-        # ../en-US.restext:2292 | "2 Occult Knowledge"
+        # ../en-US.restext:2307 | "2 Occult Knowledge"
         expr: '"restext://HuntReward_TwoOccultKnowledge"'
     - match: 'chemistryKnowledge'
       nodes:
       - type: 'let'
         var: 'huntRewardTwo'
-        # ../en-US.restext:2282 | "2 Chemistry Knowledge"
+        # ../en-US.restext:2297 | "2 Chemistry Knowledge"
         expr: '"restext://HuntReward_TwoChemistryKnowledge"'
     - match: 'biologyKnowledge'
       nodes:
       - type: 'let'
         var: 'huntRewardTwo'
-        # ../en-US.restext:2280 | "2 Biology Knowledge"
+        # ../en-US.restext:2295 | "2 Biology Knowledge"
         expr: '"restext://HuntReward_TwoBiologyKnowledge"'
     - match: 'engineeringKnowledge'
       nodes:
       - type: 'let'
         var: 'huntRewardTwo'
-        # ../en-US.restext:2286 | "2 Engineering Knowledge"
+        # ../en-US.restext:2301 | "2 Engineering Knowledge"
         expr: '"restext://HuntReward_TwoEngineeringKnowledge"'
     - match: 'chemicals'
       nodes:
       - type: 'let'
         var: 'huntRewardTwo'
-        # ../en-US.restext:2284 | "2 Chemicals"
+        # ../en-US.restext:2299 | "2 Chemicals"
         expr: '"restext://HuntReward_TwoChemicals"'
     - match: 'animals'
       nodes:
       - type: 'let'
         var: 'huntRewardTwo'
-        # ../en-US.restext:2278 | "2 Animals"
+        # ../en-US.restext:2293 | "2 Animals"
         expr: '"restext://HuntReward_TwoAnimals"'
     - match: 'gears'
       nodes:
       - type: 'let'
         var: 'huntRewardTwo'
-        # ../en-US.restext:2288 | "2 Gears"
+        # ../en-US.restext:2303 | "2 Gears"
         expr: '"restext://HuntReward_TwoGears"'
     default:
     - type: 'let'
       var: 'huntRewardTwo'
-      # ../en-US.restext:2290 | "$2"
+      # ../en-US.restext:2305 | "$2"
       expr: '"restext://HuntReward_TwoDollars"'
   - type: 'break'
     style: 'paragraph'
@@ -113,10 +113,11 @@ nodes:
     - match: 'north'
       nodes:
       - type: 'link'
-        # ../en-US.restext:2017 | "North to the moors. Both ..."
+        # ../en-US.restext:2032 | "North to the moors. Both ..."
         label: 'restext://Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_North'
         target: 'Gen3_Prosperity_R1_Hunt_03_Vote' # ./Gen3_Prosperity_R1_Hunt_03_Vote.mws.yaml
-        snapshot: true
+        # ../en-US.restext:305 | "Vote on the Hunt"
+        snapshot: 'restext://Timeline_HuntVote'
         onclick:
         - type: 'assign'
           var: 'huntDirection'
@@ -124,10 +125,11 @@ nodes:
     - match: 'east'
       nodes:
       - type: 'link'
-        # ../en-US.restext:2018 | "East to the dark forest. ..."
+        # ../en-US.restext:2033 | "East to the dark forest. ..."
         label: 'restext://Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_East'
         target: 'Gen3_Prosperity_R1_Hunt_03_Vote' # ./Gen3_Prosperity_R1_Hunt_03_Vote.mws.yaml
-        snapshot: true
+        # ../en-US.restext:305 | "Vote on the Hunt"
+        snapshot: 'restext://Timeline_HuntVote'
         onclick:
         - type: 'assign'
           var: 'huntDirection'
@@ -135,20 +137,22 @@ nodes:
     - match: 'west'
       nodes:
       - type: 'link'
-        # ../en-US.restext:2019 | "West to the mountains. Bo..."
+        # ../en-US.restext:2034 | "West to the mountains. Bo..."
         label: 'restext://Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_West'
         target: 'Gen3_Prosperity_R1_Hunt_03_Vote' # ./Gen3_Prosperity_R1_Hunt_03_Vote.mws.yaml
-        snapshot: true
+        # ../en-US.restext:305 | "Vote on the Hunt"
+        snapshot: 'restext://Timeline_HuntVote'
         onclick:
         - type: 'assign'
           var: 'huntDirection'
           expr: '"west"'
     default:
     - type: 'link'
-      # ../en-US.restext:2020 | "South, back to the town. ..."
+      # ../en-US.restext:2035 | "South, back to the town. ..."
       label: 'restext://Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_South'
       target: 'Gen3_Prosperity_R1_Hunt_03_Vote' # ./Gen3_Prosperity_R1_Hunt_03_Vote.mws.yaml
-      snapshot: true
+      # ../en-US.restext:305 | "Vote on the Hunt"
+      snapshot: 'restext://Timeline_HuntVote'
       onclick:
       - type: 'assign'
         var: 'huntDirection'

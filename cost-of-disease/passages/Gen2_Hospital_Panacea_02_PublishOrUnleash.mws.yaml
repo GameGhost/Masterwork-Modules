@@ -16,33 +16,33 @@ nodes:
   # ../en-US.restext:42 | "Once you are ready, click..."
   label: 'restext://Click_RevealSecretConversation'
   layout: 'reveal'
-  # ../en-US.restext:335 | "Close"
+  # ../en-US.restext:339 | "Close"
   cancel: 'restext://UIButton_Close'
   snapshot: true
   content:
   # ../.source/TheCostofDisease_Eng_v10.cs:27090
   - type: 'text'
-    # ../en-US.restext:1614 | "**Unintended Results**"
+    # ../en-US.restext:1629 | "**Unintended Results**"
     value: 'restext://Gen2_Hospital_Panacea_02_PublishOrUnleash_Heading'
   # ../.source/TheCostofDisease_Eng_v10.cs:27092
   - type: 'break'
   # ../.source/TheCostofDisease_Eng_v10.cs:27093
   - type: 'text'
-    # ../en-US.restext:1615 | "The dedication to the tas..."
+    # ../en-US.restext:1630 | "The dedication to the tas..."
     value: 'restext://Gen2_Hospital_Panacea_02_PublishOrUnleash_Narrative_01'
   # ../.source/TheCostofDisease_Eng_v10.cs:27094
   - type: 'break'
     style: 'paragraph'
   # ../.source/TheCostofDisease_Eng_v10.cs:27096
   - type: 'text'
-    # ../en-US.restext:1616 | "While technically the res..."
+    # ../en-US.restext:1631 | "While technically the res..."
     value: 'restext://Gen2_Hospital_Panacea_02_PublishOrUnleash_Narrative_02'
   # ../.source/TheCostofDisease_Eng_v10.cs:27100
   - type: 'break'
     style: 'paragraph'
   # ../.source/TheCostofDisease_Eng_v10.cs:27102
   - type: 'text'
-    # ../en-US.restext:1617 | "A concoction such as this..."
+    # ../en-US.restext:1632 | "A concoction such as this..."
     value: 'restext://Gen2_Hospital_Panacea_02_PublishOrUnleash_Narrative_03'
   # ../.source/TheCostofDisease_Eng_v10.cs:27105
   - type: 'break'
@@ -55,17 +55,17 @@ nodes:
   - type: 'break'
   # ../.source/TheCostofDisease_Eng_v10.cs:27114
   - type: 'text'
-    # ../en-US.restext:1618 | "**Do you wish to publish ..."
+    # ../en-US.restext:1633 | "**Do you wish to publish ..."
     value: 'restext://Gen2_Hospital_Panacea_02_PublishOrUnleash_Prompt'
   # ../.source/TheCostofDisease_Eng_v10.cs:27117
   - type: 'break'
     style: 'paragraph'
   # ../.source/TheCostofDisease_Eng_v10.cs:27120
   - type: 'link'
-    # ../en-US.restext:1619 | "Publish my findings for fame."
+    # ../en-US.restext:1634 | "Publish my findings for fame."
     label: 'restext://Gen2_Hospital_Panacea_02_PublishOrUnleash_Choice_Publish'
     target: 'Gen2_Hospital_Panacea_03_Published' # ./Gen2_Hospital_Panacea_03_Published.mws.yaml
-    snapshot: true
+    snapshot: false
     onclick:
     # ../.source/TheCostofDisease_Eng_v10.cs:27056
     - type: 'assign'
@@ -80,7 +80,7 @@ nodes:
     style: 'paragraph'
   # ../.source/TheCostofDisease_Eng_v10.cs:27123
   - type: 'link'
-    # ../en-US.restext:1620 | "Unleash my creation!"
+    # ../en-US.restext:1635 | "Unleash my creation!"
     label: 'restext://Gen2_Hospital_Panacea_02_PublishOrUnleash_Choice_Unleash'
     target: '${nextPassage}'
     snapshot: true
@@ -105,6 +105,7 @@ nodes:
           var: 'nextPassage'
           expr: '"Gen2_Hospital_R2_Hub"' # ./Gen2_Hospital_R2_Hub.mws.yaml
       default:
-      - type: 'let'
-        var: 'nextPassage'
-        expr: '"Gen2_Hospital_R3_Panacea_03_UnleashedTooLate"' # ./Gen2_Hospital_R3_Panacea_03_UnleashedTooLate.mws.yaml
+      # Learning that it came too late is part of the same scene, so it makes no timeline entry.
+      - type: 'goto'
+        target: 'Gen2_Hospital_R3_Panacea_03_UnleashedTooLate' # ./Gen2_Hospital_R3_Panacea_03_UnleashedTooLate.mws.yaml
+        snapshot: false

@@ -94,6 +94,31 @@ tests:
   - accept: Click_ToContinue
   - expect: { passage: Gen2_Devastation_R2_Hub }
 
+# The devastated village: the way into round 1, and past the absent parent.
+- name: 'In the devastated village, a parent who left for the summer is missed'
+  start: Gen2_Devastation_R1_Intro_03_LetterCards
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    sanityEventPlayer: 'B'
+    vacationOfferResponse: 'accepted'
+  steps:
+  - accept: Click_ToContinue
+  - expect: { passage: Gen2_Devastation_R1_Intro_04_AbsentParent }
+
+- name: 'In the devastated village, round 1 starts when nobody left for the summer'
+  start: Gen2_Devastation_R1_Intro_03_LetterCards
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    sanityEventPlayer: 'B'
+    vacationOfferResponse: 'refused'
+  steps:
+  - accept: Click_ToContinue
+  - expect: { passage: Gen2_Devastation_R1_Hub }
+
 # The devastated village: investigations and the stable hand.
 - name: 'Exposing the building at the third spot counts there, and not at the others'
   start: Gen2_Devastation_Investigation_02_Discovery
@@ -455,6 +480,46 @@ tests:
       shows: [Gen2_Hospital_HospitalVisit_01_SignIn_Narrative_CureUnpublished]
       hides: [Gen2_Hospital_HospitalVisit_01_SignIn_Narrative_CurePublished]
 
+# The Hospital: the way into round 1, and past the absent parent.
+- name: 'With the Hospital, a parent who left for the summer is missed'
+  start: Gen2_Hospital_R1_Intro_04_PlannedDestruction
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    mostCharitablePlayer: 'A'
+    sanityEventPlayer: 'B'
+    vacationOfferResponse: 'accepted'
+  steps:
+  - follow: Gen2_Hospital_R1_Intro_04_PlannedDestruction_Choice_NastyRumors
+  - expect: { passage: Gen2_Hospital_R1_Intro_05_AbsentParent }
+
+- name: 'A parent who left for the summer is missed after either choice'
+  start: Gen2_Hospital_R1_Intro_04_PlannedDestruction
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    mostCharitablePlayer: 'A'
+    sanityEventPlayer: 'B'
+    vacationOfferResponse: 'accepted'
+  steps:
+  - follow: Gen2_Hospital_R1_Intro_04_PlannedDestruction_Choice_UnfortunateAccident
+  - expect: { passage: Gen2_Hospital_R1_Intro_05_AbsentParent }
+
+- name: 'With the Hospital, round 1 starts when nobody left for the summer'
+  start: Gen2_Hospital_R1_Intro_04_PlannedDestruction
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    mostCharitablePlayer: 'A'
+    sanityEventPlayer: 'B'
+    vacationOfferResponse: 'refused'
+  steps:
+  - follow: Gen2_Hospital_R1_Intro_04_PlannedDestruction_Choice_NastyRumors
+  - expect: { passage: Gen2_Hospital_R1_Hub }
+
 # The Hospital: visits.
 - name: 'A player who already visited goes back to round 1'
   start: Gen2_Hospital_HospitalVisit_02_AlreadyVisited
@@ -566,6 +631,34 @@ tests:
   - expect: { passage: Gen2_Hospital_HospitalRules }
   - follow: Gen2_Hospital_HospitalRules_Click
   - expect: { passage: Gen2_Hospital_R3_Hub }
+
+- name: 'After a report, the player who refused the vacation reads about an extra turn'
+  start: Gen2_Hospital_HospitalVisit_02_Report
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    hospitalVisitor: 'B'
+    sanityEventPlayer: 'B'
+    vacationOfferResponse: 'refused'
+    round: 8
+  steps:
+  - follow: Click_ToContinue
+  - expect: { passage: Gen2_Hospital_HospitalVisit_03_ExtraTurn }
+
+- name: 'After a report, any other player returns to the round'
+  start: Gen2_Hospital_HospitalVisit_02_Report
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    hospitalVisitor: 'A'
+    sanityEventPlayer: 'B'
+    vacationOfferResponse: 'refused'
+    round: 8
+  steps:
+  - follow: Click_ToContinue
+  - expect: { passage: Gen2_Hospital_R2_Hub }
 
 # The Hospital: the Yellow Fever cure and the Panacea.
 - name: 'After a failed Symposium, the scientists have doubts about the cure'

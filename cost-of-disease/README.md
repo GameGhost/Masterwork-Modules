@@ -44,7 +44,7 @@ what was kept as shipped.
 - **The Church explanation** (`Shared_ChurchRules`) opens as a popup on the 14 hubs whose printed page has the Church that
   takes one of three amounts. The original has the passage but nothing leads to it.
 - **Town-name secrets** "Rage" and "Kraven" (`Intro_03_DubiousBartering`) ignore case and spaces.
-- **The Fraternity of Hunters** (`Gen3_Prosperity_R1_Intro_02_HuntSetup`) no longer stops the game at every player count. It
+- **The Fraternity of Hunters** (`Gen3_Prosperity_R1_Hunt_01_Preparation`) no longer stops the game at every player count. It
   picks the two hunting pairs directly: a fixed pair for 2 players, and for 3 one player hunts twice.
 - **"Still Wary"** (`Gen3_Prosperity_R1_Intro_03_Forgiveness`) lists only the Wolves allies. The original always added the first
   player too.
@@ -53,6 +53,9 @@ what was kept as shipped.
   it. The original never set that flag.
 - **"A Return to Evil"** (`Gen3_Prosperity_R3_HubReturnOfEvil`) ends the Generation with the end-of-round popup, as
   `Gen3_Prosperity_R3_Hub` does. The original went straight to final scoring.
+- **The timeline** has an entry for each hub, each screen where players choose or answer, and the first screen of a
+  story passage, each with a title players can read. As extracted, it had half as many entries again, some named only by
+  a passage ID.
 - **Kept as shipped:** the Gen III Gloomy Gothic passages test `exposeA <= 1` (and B, C) where
   others test `> 0`. It looks inconsistent, but it's the same in every version of the source.
 

@@ -92,6 +92,29 @@ tests:
   - follow: { key: Gen3_University_R1_Intro_06_InsanitySpaceSelect_Choice_Space, with: { space: 7 } }
   - expect: { vars: { insanityBonusSpace: 7 } }
 
+- name: 'At the university, an unleashed Panacea ends before round 1'
+  start: Gen3_University_R1_Intro_06_InsanitySpaceSelect
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    insanitySpaceChooser: 'B'
+    panaceaChoice: 'unleash'
+  steps:
+  - follow: { key: Gen3_University_R1_Intro_06_InsanitySpaceSelect_Choice_Space, with: { space: 3 } }
+  - expect: { passage: Gen3_University_R1_Intro_07_PanaceaAftermath }
+
+- name: 'At the university, round 1 starts without a Panacea'
+  start: Gen3_University_R1_Intro_06_InsanitySpaceSelect
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    insanitySpaceChooser: 'B'
+  steps:
+  - follow: { key: Gen3_University_R1_Intro_06_InsanitySpaceSelect_Choice_Space, with: { space: 3 } }
+  - expect: { passage: Gen3_University_R1_Hub }
+
 - name: 'A mayor who is also the most charitable gets one reward for both'
   start: Gen3_University_R1_CharityLegacy
   vars:
@@ -160,6 +183,32 @@ tests:
   - expect:
       passage: Gen3_University_R3_Hub
       hides: [Gen3_University_R3_Hub_Directive]
+
+- name: 'A finished ultimate disease leads to the effects of immortality'
+  start: Gen3_University_R2_UltimateDisease_04_Success
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    round: 20
+    deathEffectApplied: false
+    immortalScientistCount: 1
+  steps:
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Shared_ImmortalityEffect_01_Announcement }
+
+- name: 'An abandoned ultimate disease leads to the effects of immortality'
+  start: Gen3_University_R2_UltimateDisease_04_Failure
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    round: 20
+    deathEffectApplied: false
+    immortalScientistCount: 1
+  steps:
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Shared_ImmortalityEffect_01_Announcement }
 
 - name: 'Four players share the abandoned disease''s reward differently'
   start: Gen3_University_R2_UltimateDisease_04_Failure
@@ -697,6 +746,19 @@ tests:
   steps:
   - accept: Click_ToContinue
   - expect: { passage: Gen3_Shared_ImmortalityEffect_01_Announcement }
+
+- name: 'The effects of immortality come only once'
+  start: Gen3_NoUniversity_R2_ElectricityVote_04_Obtained
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    round: 17
+    noImmortalityCards: false
+    deathEffectApplied: true
+  steps:
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_NoUniversity_R3_Hub }
 
 - name: 'Two players who bid for electricity read nothing about a vote'
   start: Gen3_NoUniversity_R2_ElectricityVote_04_Obtained
