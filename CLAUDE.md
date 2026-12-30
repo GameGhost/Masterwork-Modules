@@ -301,6 +301,7 @@ make runs resumable. See its `README.md`; its tests are `tools/translate-verify/
 
 ## Documentation Cross-Reference
 
+- `my-fathers-work-template/AUTHORING.md` — the standard patterns for writing a *My Father's Work* module, with examples
 - `<Masterwork>/docs/mws-format-latest.md` — current authoritative MWS format spec
 - `<Masterwork>/docs/passage-tests.md` — the passage test format and the `test` command
 - `<Masterwork>/docs/passage-captures.md` — the list of passages to screenshot for review, and the script that does it

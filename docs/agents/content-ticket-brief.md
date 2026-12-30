@@ -7,7 +7,8 @@ You work one ticket, alone, as part of a chain ([ticket-chains.md](ticket-chains
 1. The ticket with its comments, and "Rules for every content ticket" in [Masterwork#88](https://github.com/GameGhost/Masterwork/issues/88).
 2. The resolution comments of the decision tickets it links to. They win over any summary.
 3. This repo's `CLAUDE.md`, and `docs/passage-tests.md` in the code repo.
-4. The PRs before yours in the chain, for their style and the maintainer's answers.
+4. [`my-fathers-work-template/AUTHORING.md`](../../my-fathers-work-template/AUTHORING.md): the standard patterns, with examples to copy.
+5. The PRs before yours in the chain, for their style and the maintainer's answers.
 
 ## Rules
 
