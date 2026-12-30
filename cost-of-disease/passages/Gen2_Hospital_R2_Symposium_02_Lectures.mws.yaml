@@ -15,46 +15,35 @@ nodes:
       var: 'symposiumFieldText'
       # ../en-US.restext:115 | "Biology"
       expr: '"restext://Focus_Biology"'
+    - type: 'let'
+      var: 'lecturersText'
+      # ../en-US.restext:1646 | "biologists"
+      expr: '"restext://Gen2_Hospital_R2_Symposium_02_Lectures_Narrative_Lecturers_Biology"'
   - match: 'chemistry'
     nodes:
     - type: 'let'
       var: 'symposiumFieldText'
       # ../en-US.restext:118 | "Chemistry"
       expr: '"restext://Focus_Chemistry"'
+    - type: 'let'
+      var: 'lecturersText'
+      # ../en-US.restext:1647 | "chemists"
+      expr: '"restext://Gen2_Hospital_R2_Symposium_02_Lectures_Narrative_Lecturers_Chemistry"'
   default:
   - type: 'let'
     var: 'symposiumFieldText'
     # ../en-US.restext:121 | "Engineering"
     expr: '"restext://Focus_Engineering"'
+  - type: 'let'
+    var: 'lecturersText'
+    # ../en-US.restext:1645 | "engineers"
+    expr: '"restext://Gen2_Hospital_R2_Symposium_02_Lectures_Narrative_Lecturers_Engineering"'
 # ../.source/TheCostofDisease_Eng_v10.cs:27456
 - type: 'text'
-  # ../en-US.restext:1665 | "The symposium began with ..."
-  value: 'restext://Gen2_Hospital_R2_Symposium_02_Lectures_Narrative_Opening_Fragment'
-# ../.source/TheCostofDisease_Eng_v10.cs:27457
-- type: 'switch'
-  on: 'symposiumField'
-  cases:
-  - match: 'biology'
-    nodes:
-    # ../.source/TheCostofDisease_Eng_v10.cs:27459
-    - type: 'text'
-      # ../en-US.restext:1667 | "biologists"
-      value: 'restext://Gen2_Hospital_R2_Symposium_02_Lectures_Narrative_Biology_Fragment'
-  - match: 'chemistry'
-    nodes:
-    # ../.source/TheCostofDisease_Eng_v10.cs:27463
-    - type: 'text'
-      # ../en-US.restext:1668 | "chemists"
-      value: 'restext://Gen2_Hospital_R2_Symposium_02_Lectures_Narrative_Chemistry_Fragment'
-  default:
-  # ../.source/TheCostofDisease_Eng_v10.cs:27468
-  - type: 'text'
-    # ../en-US.restext:1666 | "engineers"
-    value: 'restext://Gen2_Hospital_R2_Symposium_02_Lectures_Narrative_Engineering_Fragment'
-# ../.source/TheCostofDisease_Eng_v10.cs:27470
-- type: 'text'
-  # ../en-US.restext:1669 | " from Eastern Europe. Whe..."
-  value: 'restext://Gen2_Hospital_R2_Symposium_02_Lectures_Narrative_Closing_Fragment'
+  # ../en-US.restext:1644 | "The symposium began with ..."
+  value: 'restext://Gen2_Hospital_R2_Symposium_02_Lectures_Narrative_LectureSeries'
+  lets:
+  - 'lecturersText'
 # ../.source/TheCostofDisease_Eng_v10.cs:27474
 - type: 'break'
   style: 'paragraph'

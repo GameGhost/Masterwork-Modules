@@ -111,7 +111,7 @@ tests:
   - follow: Choice_Truth_Exposed
   - expect:
       vars: { exposedSpotC: { A: true }, spotAExposureCount: 0, spotBExposureCount: 0, spotCExposureCount: 1 }
-  - follow: Click_HereToContinue
+  - follow: Click_ToContinue
   - expect: { passage: Gen2_Devastation_R2_Hub }
 
 - name: 'Hiding what the third spot holds counts against it alone'
@@ -130,7 +130,7 @@ tests:
   - follow: Choice_Truth_Hidden
   - expect:
       vars: { exposedSpotC: { A: false }, spotAExposureCount: 0, spotBExposureCount: 0, spotCExposureCount: -1 }
-  - follow: Click_HereToContinue
+  - follow: Click_ToContinue
   - expect: { passage: Gen2_Devastation_R3_Hub }
 
 - name: 'Exposing a building in round 3 returns to round 3'
@@ -141,8 +141,38 @@ tests:
     playerName: { A: 'Ada', B: 'Ben' }
     round: 6
   steps:
-  - follow: Click_HereToContinue
+  - follow: Click_ToContinue
   - expect: { passage: Gen2_Devastation_R3_Hub }
+
+- name: 'The stable hand says what each faction wants when the Order is good'
+  start: Gen2_Devastation_StableHand_02_Offer
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 5
+    secretMeetingPlayer: 'A'
+    wolvesAlignment: 'good'
+    huntersAlignment: 'evil'
+  steps:
+  - expect:
+      shows: [Gen2_Devastation_StableHand_02_Offer_Narrative_WolvesGood]
+      hides: [Gen2_Devastation_StableHand_02_Offer_Narrative_WolvesEvil]
+
+- name: 'The stable hand says what each faction wants when the Fraternity is good'
+  start: Gen2_Devastation_StableHand_02_Offer
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 5
+    secretMeetingPlayer: 'A'
+    wolvesAlignment: 'evil'
+    huntersAlignment: 'good'
+  steps:
+  - expect:
+      shows: [Gen2_Devastation_StableHand_02_Offer_Narrative_WolvesEvil]
+      hides: [Gen2_Devastation_StableHand_02_Offer_Narrative_WolvesGood]
 
 - name: 'Round 2: a player already in a faction goes back to round 2'
   start: Gen2_Devastation_StableHand_02_AlreadyJoined
@@ -154,7 +184,7 @@ tests:
     secretMeetingPlayer: 'A'
     joinedFaction: { A: 'wolves' }
   steps:
-  - follow: Click_HereToContinue
+  - follow: Click_ToContinue
   - expect: { passage: Gen2_Devastation_R2_Hub }
 
 - name: 'Round 2: leaving the stable hand goes back to round 2'
@@ -181,7 +211,7 @@ tests:
     secretMeetingPlayer: 'A'
     joinedFaction: { A: 'wolves' }
   steps:
-  - follow: Click_HereToContinue
+  - follow: Click_ToContinue
   - expect: { passage: Gen2_Devastation_R3_Hub }
 
 - name: 'Round 3: leaving the stable hand goes back to round 3'
@@ -247,6 +277,32 @@ tests:
   - expect: { passage: Gen2_Devastation_R2_Hub, vars: { joinedFaction: { A: '' }, wolvesJoinedCount: 0 } }
 
 # The devastated village: the debt, and which faction wins.
+- name: 'The cure is offered by the Order when it''s evil'
+  start: Gen2_Devastation_R2_AlternativeCure
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    wolvesAlignment: 'evil'
+    huntersAlignment: 'good'
+  steps:
+  - expect:
+      shows: [Gen2_Devastation_R2_AlternativeCure_Narrative_EnvoyFromOrder]
+      hides: [Gen2_Devastation_R2_AlternativeCure_Narrative_EnvoyFromFraternity]
+
+- name: 'The cure is offered by the Fraternity when it''s evil'
+  start: Gen2_Devastation_R2_AlternativeCure
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    wolvesAlignment: 'good'
+    huntersAlignment: 'evil'
+  steps:
+  - expect:
+      shows: [Gen2_Devastation_R2_AlternativeCure_Narrative_EnvoyFromFraternity]
+      hides: [Gen2_Devastation_R2_AlternativeCure_Narrative_EnvoyFromOrder]
+
 - name: 'The second disease event leads to the debt when the gentlemen were accepted'
   start: Gen2_Devastation_R2_DiseaseEvent
   vars:
@@ -287,8 +343,8 @@ tests:
     huntersAlignment: 'evil'
   steps:
   - expect:
-      shows: [Narrative_DebtRepaymentOffer, Gen2_Devastation_R2_CreepyAcceptanceVisit_01_Visit_Directive_HuntersEvil_PayOrDiscard]
-      hides: [Gen2_Devastation_R2_CreepyAcceptanceVisit_01_Visit_Directive_WolvesEvil_LoseOneVP]
+      shows: [Narrative_DebtRepaymentOffer, Gen2_Devastation_R2_CreepyAcceptanceVisit_01_Visit_Directive_HuntersEvil_PayOrDiscard, Gen2_Devastation_R2_CreepyAcceptanceVisit_01_Visit_Directive_HuntersEvil_GainInsanity]
+      hides: [Gen2_Devastation_R2_CreepyAcceptanceVisit_01_Visit_Directive_WolvesEvil_LoseOneVP, UIButton_Accept]
       offers: [Click_ToContinue]
   - accept: Click_ToContinue
   - expect: { passage: Gen2_Devastation_R3_Hub }
@@ -344,6 +400,60 @@ tests:
     wolvesAlignment: 'good'
   steps:
   - expect: { vars: { winningFaction: 'hunters' } }
+
+# The Hospital: how the story names the family's number and the nurses' work.
+- name: 'The family is a duo with 2 players'
+  start: Gen2_Hospital_R1_Intro_02_SearchForACure
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+  steps:
+  - expect: { shows: [{ key: Gen2_Hospital_R1_Intro_02_SearchForACure_Narrative_HotlyContested, with: { groupSizeText: 'restext://Gen2_Hospital_R1_Intro_02_SearchForACure_Narrative_GroupSize_TwoPlayers' } }] }
+
+- name: 'The family is a trio with 3 players'
+  start: Gen2_Hospital_R1_Intro_02_SearchForACure
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+  steps:
+  - expect: { shows: [{ key: Gen2_Hospital_R1_Intro_02_SearchForACure_Narrative_HotlyContested, with: { groupSizeText: 'restext://Gen2_Hospital_R1_Intro_02_SearchForACure_Narrative_GroupSize_ThreePlayers' } }] }
+
+- name: 'The family is a quartet with 4 players'
+  start: Gen2_Hospital_R1_Intro_02_SearchForACure
+  vars:
+    playerCount: 4
+    players: ['A', 'B', 'C', 'D']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
+  steps:
+  - expect: { shows: [{ key: Gen2_Hospital_R1_Intro_02_SearchForACure_Narrative_HotlyContested, with: { groupSizeText: 'restext://Gen2_Hospital_R1_Intro_02_SearchForACure_Narrative_GroupSize_FourPlayers' } }] }
+
+- name: 'The nurses use the family''s inoculation once the cure is published'
+  start: Gen2_Hospital_HospitalVisit_01_SignIn
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    townName: 'Lowford'
+    yellowFeverCurePublished: true
+  steps:
+  - expect:
+      shows: [Gen2_Hospital_HospitalVisit_01_SignIn_Narrative_CurePublished]
+      hides: [Gen2_Hospital_HospitalVisit_01_SignIn_Narrative_CureUnpublished]
+
+- name: 'The nurses only treat patients while the cure is not published'
+  start: Gen2_Hospital_HospitalVisit_01_SignIn
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    townName: 'Lowford'
+    yellowFeverCurePublished: false
+  steps:
+  - expect:
+      shows: [Gen2_Hospital_HospitalVisit_01_SignIn_Narrative_CureUnpublished]
+      hides: [Gen2_Hospital_HospitalVisit_01_SignIn_Narrative_CurePublished]
 
 # The Hospital: visits.
 - name: 'A player who already visited goes back to round 1'
@@ -416,6 +526,32 @@ tests:
   - expect: { passage: Gen2_Hospital_R3_Hub }
 
 # The Hospital: the Yellow Fever cure and the Panacea.
+- name: 'After a failed Symposium, the scientists have doubts about the cure'
+  start: Gen2_Hospital_YellowFeverCure_02_PublishOrPatent
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    yellowFeverCurePlayer: 'A'
+    symposiumOutcome: 'failure'
+  steps:
+  - expect:
+      shows: [Gen2_Hospital_YellowFeverCure_02_PublishOrPatent_Narrative_PensiveButThrilled]
+      hides: [Gen2_Hospital_YellowFeverCure_02_PublishOrPatent_Narrative_Thrilled]
+
+- name: 'After a Symposium that went well, the scientists have no doubts about the cure'
+  start: Gen2_Hospital_YellowFeverCure_02_PublishOrPatent
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    yellowFeverCurePlayer: 'A'
+    symposiumOutcome: 'success'
+  steps:
+  - expect:
+      shows: [Gen2_Hospital_YellowFeverCure_02_PublishOrPatent_Narrative_Thrilled]
+      hides: [Gen2_Hospital_YellowFeverCure_02_PublishOrPatent_Narrative_PensiveButThrilled]
+
 - name: 'Publishing the cure gives the points the choice named'
   start: Gen2_Hospital_YellowFeverCure_02_PublishOrPatent
   vars:
@@ -426,7 +562,7 @@ tests:
     yellowFeverCurePlayer: 'A'
   draws: { Gen2_Hospital_YellowFeverCure_02_PublishOrPatent_YellowFeverPublishVP: [6, 4] }
   steps:
-  - follow: { key: Gen2_Hospital_YellowFeverCure_02_PublishOrPatent_Choice_Publish, target: 'Gen2_Hospital_YellowFeverCure_03_Published' }
+  - follow: { key: Click_Here_Period, target: 'Gen2_Hospital_YellowFeverCure_03_Published' }
   - expect:
       vars: { yellowFeverPublishVP: 6, yellowFeverCurePublished: true, cureOutcome: 'yellowFeverCure' }
       shows: [Gen2_Hospital_YellowFeverCure_03_Published_Directive_01]
@@ -441,7 +577,7 @@ tests:
     yellowFeverCurePlayer: 'A'
   draws: { Gen2_Hospital_YellowFeverCure_02_PublishOrPatent_YellowFeverPatentMoney: [10, 8] }
   steps:
-  - follow: { key: Gen2_Hospital_YellowFeverCure_02_PublishOrPatent_Choice_Patent, target: 'Gen2_Hospital_YellowFeverCure_03_Patented' }
+  - follow: { key: Click_Here_Period, target: 'Gen2_Hospital_YellowFeverCure_03_Patented' }
   - expect:
       vars: { yellowFeverPatentMoney: 10, yellowFeverCurePublished: false, cureOutcome: 'yellowFeverCure' }
       shows: [Gen2_Hospital_YellowFeverCure_03_Patented_Directive_01]
@@ -536,6 +672,45 @@ tests:
   - expect: { passage: Gen2_Hospital_R3_Panacea_03_UnleashedTooLate, vars: { cureOutcome: 'panacea', panaceaChoice: 'unleash' } }
 
 # The Hospital: rewards that come once.
+- name: 'The visitors to the laboratory admire its biology'
+  start: Gen2_Hospital_ThreeExperiments_02_Reward
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    threeExperimentsPlayer: 'A'
+    symposiumField: 'biology'
+  steps:
+  - expect:
+      shows: [{ key: Gen2_Hospital_ThreeExperiments_02_Reward_Narrative_Visitation_Biology, with: { symposiumFieldText: 'restext://Focus_Biology' } }]
+      hides: [Gen2_Hospital_ThreeExperiments_02_Reward_Narrative_Visitation_Chemistry, Gen2_Hospital_ThreeExperiments_02_Reward_Narrative_Visitation_Engineering]
+
+- name: 'The visitors to the laboratory admire its chemistry'
+  start: Gen2_Hospital_ThreeExperiments_02_Reward
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    threeExperimentsPlayer: 'A'
+    symposiumField: 'chemistry'
+  steps:
+  - expect:
+      shows: [{ key: Gen2_Hospital_ThreeExperiments_02_Reward_Narrative_Visitation_Chemistry, with: { symposiumFieldText: 'restext://Focus_Chemistry' } }]
+      hides: [Gen2_Hospital_ThreeExperiments_02_Reward_Narrative_Visitation_Biology, Gen2_Hospital_ThreeExperiments_02_Reward_Narrative_Visitation_Engineering]
+
+- name: 'The visitors to the laboratory admire its engineering'
+  start: Gen2_Hospital_ThreeExperiments_02_Reward
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    threeExperimentsPlayer: 'A'
+    symposiumField: 'engineering'
+  steps:
+  - expect:
+      shows: [{ key: Gen2_Hospital_ThreeExperiments_02_Reward_Narrative_Visitation_Engineering, with: { symposiumFieldText: 'restext://Focus_Engineering' } }]
+      hides: [Gen2_Hospital_ThreeExperiments_02_Reward_Narrative_Visitation_Biology, Gen2_Hospital_ThreeExperiments_02_Reward_Narrative_Visitation_Chemistry]
+
 - name: 'The reward for three experiments is given once'
   start: Gen2_Hospital_ThreeExperiments_02_Reward
   vars:
@@ -612,8 +787,8 @@ tests:
     huntersAlignment: 'evil'
   steps:
   - expect:
-      shows: [Gen2_Hospital_R1_CreepyRefusalVisit_Narrative_WolvesGood, Gen2_Hospital_R1_CreepyRefusalVisit_Directive_BuildReadingRoom]
-      hides: [Gen2_Hospital_R1_CreepyRefusalVisit_Narrative_WolvesEvil, Gen2_Hospital_R1_CreepyRefusalVisit_Directive_BuildShrine]
+      shows: [Gen2_Hospital_R1_CreepyRefusalVisit_Directive_ReadingRoomAction, Gen2_Hospital_R1_CreepyRefusalVisit_Directive_BuildReadingRoom]
+      hides: [Gen2_Hospital_R1_CreepyRefusalVisit_Directive_ShrineAction, Gen2_Hospital_R1_CreepyRefusalVisit_Directive_BuildShrine]
   - accept: Click_ToContinue
   - expect: { passage: Gen2_Hospital_R2_Hub }
 
@@ -629,8 +804,8 @@ tests:
     huntersAlignment: 'good'
   steps:
   - expect:
-      shows: [Gen2_Hospital_R1_CreepyRefusalVisit_Narrative_WolvesEvil, Gen2_Hospital_R1_CreepyRefusalVisit_Directive_BuildShrine]
-      hides: [Gen2_Hospital_R1_CreepyRefusalVisit_Narrative_WolvesGood, Gen2_Hospital_R1_CreepyRefusalVisit_Directive_BuildReadingRoom]
+      shows: [Gen2_Hospital_R1_CreepyRefusalVisit_Directive_ShrineAction, Gen2_Hospital_R1_CreepyRefusalVisit_Directive_BuildShrine]
+      hides: [Gen2_Hospital_R1_CreepyRefusalVisit_Directive_ReadingRoomAction, Gen2_Hospital_R1_CreepyRefusalVisit_Directive_BuildReadingRoom]
   - accept: Click_ToContinue
   - expect: { passage: Gen2_Hospital_R2_Hub }
 
@@ -734,6 +909,36 @@ tests:
   - expect: { passage: Gen2_Hospital_R3_Hub, vars: { immortalScientistCount: 2 } }
 
 # The Hospital: the Symposium.
+- name: 'A Symposium on biology has biologists lecture'
+  start: Gen2_Hospital_R2_Symposium_02_Lectures
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    symposiumField: 'biology'
+  steps:
+  - expect: { shows: [{ key: Gen2_Hospital_R2_Symposium_02_Lectures_Narrative_LectureSeries, with: { lecturersText: 'restext://Gen2_Hospital_R2_Symposium_02_Lectures_Narrative_Lecturers_Biology' } }] }
+
+- name: 'A Symposium on chemistry has chemists lecture'
+  start: Gen2_Hospital_R2_Symposium_02_Lectures
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    symposiumField: 'chemistry'
+  steps:
+  - expect: { shows: [{ key: Gen2_Hospital_R2_Symposium_02_Lectures_Narrative_LectureSeries, with: { lecturersText: 'restext://Gen2_Hospital_R2_Symposium_02_Lectures_Narrative_Lecturers_Chemistry' } }] }
+
+- name: 'A Symposium on engineering has engineers lecture'
+  start: Gen2_Hospital_R2_Symposium_02_Lectures
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    symposiumField: 'engineering'
+  steps:
+  - expect: { shows: [{ key: Gen2_Hospital_R2_Symposium_02_Lectures_Narrative_LectureSeries, with: { lecturersText: 'restext://Gen2_Hospital_R2_Symposium_02_Lectures_Narrative_Lecturers_Engineering' } }] }
+
 - name: 'With two players, the Symposium succeeds at 2 experiments above the middle result'
   start: Gen2_Hospital_R2_Symposium_03_Result
   vars:
@@ -746,7 +951,7 @@ tests:
   - expect:
       shows:
       - { key: Gen2_Hospital_R2_Symposium_03_Result_Directive_Failure_Fragment, with: { middleThreshold: 4 } }
-      - { key: Gen2_Hospital_R2_Symposium_03_Result_Directive_Success_TwoOrThreePlayers_Fragment, with: { successThreshold: 6 } }
+      - { key: Gen2_Hospital_R2_Symposium_03_Result_Directive_Success_Fragment, with: { successThreshold: 6 } }
 
 - name: 'With three players, the Symposium succeeds at 2 experiments above the middle result'
   start: Gen2_Hospital_R2_Symposium_03_Result
@@ -760,7 +965,7 @@ tests:
   - expect:
       shows:
       - { key: Gen2_Hospital_R2_Symposium_03_Result_Directive_Failure_Fragment, with: { middleThreshold: 5 } }
-      - { key: Gen2_Hospital_R2_Symposium_03_Result_Directive_Success_TwoOrThreePlayers_Fragment, with: { successThreshold: 7 } }
+      - { key: Gen2_Hospital_R2_Symposium_03_Result_Directive_Success_Fragment, with: { successThreshold: 7 } }
 
 - name: 'With four players, the Symposium succeeds at 3 experiments above the middle result'
   start: Gen2_Hospital_R2_Symposium_03_Result
@@ -774,7 +979,7 @@ tests:
   - expect:
       shows:
       - { key: Gen2_Hospital_R2_Symposium_03_Result_Directive_Failure_Fragment, with: { middleThreshold: 7 } }
-      - { key: Gen2_Hospital_R2_Symposium_03_Result_Directive_Success_FourPlayers_Fragment, with: { successThreshold: 10 } }
+      - { key: Gen2_Hospital_R2_Symposium_03_Result_Directive_Success_Fragment, with: { successThreshold: 10 } }
 
 - name: 'After a Symposium that failed, an unleashed Panacea spreads'
   start: Gen2_Hospital_R2_Symposium_05_Failure
@@ -929,7 +1134,7 @@ tests:
   - expect:
       shows: [Gen2_Hospital_R3_GenerationEnd_03_PanaceaFate_Narrative_01, Gen2_Hospital_R3_GenerationEnd_03_PanaceaFate_Narrative_03]
       hides: [Gen2_Hospital_R3_GenerationEnd_03_PanaceaFate_Narrative_02, Gen2_Hospital_R3_GenerationEnd_03_PanaceaFate_Narrative_04]
-  - follow: Click_HereToContinue
+  - follow: Click_ToContinue
   - expect: { passage: Gen2_Hospital_R3_GenerationEnd_05_RippedMasterwork }
 
 - name: 'With an unleashed Panacea, no university is founded'
@@ -944,7 +1149,7 @@ tests:
   - expect:
       shows: [Gen2_Hospital_R3_GenerationEnd_03_PanaceaFate_Narrative_02, Gen2_Hospital_R3_GenerationEnd_03_PanaceaFate_Narrative_03]
       hides: [Gen2_Hospital_R3_GenerationEnd_03_PanaceaFate_Narrative_01, Gen2_Hospital_R3_GenerationEnd_03_PanaceaFate_Narrative_04]
-  - follow: Click_HereToContinue
+  - follow: Click_ToContinue
   - expect: { passage: Gen2_Hospital_R3_GenerationEnd_05_RippedMasterwork }
 
 - name: 'With a published Panacea, the university is founded'
@@ -959,5 +1164,5 @@ tests:
   - expect:
       shows: [Gen2_Hospital_R3_GenerationEnd_03_PanaceaFate_Narrative_04]
       hides: [Gen2_Hospital_R3_GenerationEnd_03_PanaceaFate_Narrative_03]
-  - follow: Click_HereToContinue
+  - follow: Click_ToContinue
   - expect: { passage: Gen3_University_R1_Intro_01_UniversityAdvances }

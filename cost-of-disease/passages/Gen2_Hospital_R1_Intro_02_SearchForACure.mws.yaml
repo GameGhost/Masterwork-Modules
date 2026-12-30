@@ -6,6 +6,26 @@ passage_id: 'Gen2_Hospital_R1_Intro_02_SearchForACure'
 title: 'restext://Gen2_Hospital_R1_Intro_02_SearchForACure_Title'
 layout: 'narration'
 nodes:
+- type: 'switch'
+  on: 'playerCount'
+  cases:
+  - match: 2
+    nodes:
+    - type: 'let'
+      var: 'groupSizeText'
+      # ../en-US.restext:1107 | "duo"
+      expr: '"restext://Gen2_Hospital_R1_Intro_02_SearchForACure_Narrative_GroupSize_TwoPlayers"'
+  - match: 3
+    nodes:
+    - type: 'let'
+      var: 'groupSizeText'
+      # ../en-US.restext:1108 | "trio"
+      expr: '"restext://Gen2_Hospital_R1_Intro_02_SearchForACure_Narrative_GroupSize_ThreePlayers"'
+  default:
+  - type: 'let'
+    var: 'groupSizeText'
+    # ../en-US.restext:1109 | "quartet"
+    expr: '"restext://Gen2_Hospital_R1_Intro_02_SearchForACure_Narrative_GroupSize_FourPlayers"'
 # ../.source/TheCostofDisease_Eng_v10.cs:18580
 - type: 'text'
   # ../en-US.restext:1120 | "They dined together on we..."
@@ -15,34 +35,10 @@ nodes:
   style: 'paragraph'
 # ../.source/TheCostofDisease_Eng_v10.cs:18583
 - type: 'text'
-  # ../en-US.restext:1121 | "While they agreed that for a "
-  value: 'restext://Gen2_Hospital_R1_Intro_02_SearchForACure_Narrative_Opening_Fragment'
-# ../.source/TheCostofDisease_Eng_v10.cs:18584
-- type: 'switch'
-  on: 'playerCount'
-  cases:
-  - match: 2
-    nodes:
-    # ../.source/TheCostofDisease_Eng_v10.cs:18586
-    - type: 'text'
-      # ../en-US.restext:1122 | "duo"
-      value: 'restext://Gen2_Hospital_R1_Intro_02_SearchForACure_Narrative_TwoPlayers_Fragment'
-  - match: 3
-    nodes:
-    # ../.source/TheCostofDisease_Eng_v10.cs:18590
-    - type: 'text'
-      # ../en-US.restext:1123 | "trio"
-      value: 'restext://Gen2_Hospital_R1_Intro_02_SearchForACure_Narrative_ThreePlayers_Fragment'
-  - match: 4
-    nodes:
-    # ../.source/TheCostofDisease_Eng_v10.cs:18594
-    - type: 'text'
-      # ../en-US.restext:1124 | "quartet"
-      value: 'restext://Gen2_Hospital_R1_Intro_02_SearchForACure_Narrative_FourPlayers_Fragment'
-# ../.source/TheCostofDisease_Eng_v10.cs:18600
-- type: 'text'
-  # ../en-US.restext:1125 | " of respectable, infamous..."
-  value: 'restext://Gen2_Hospital_R1_Intro_02_SearchForACure_Narrative_Closing_Fragment'
+  # ../en-US.restext:1106 | "While they agreed that fo..."
+  value: 'restext://Gen2_Hospital_R1_Intro_02_SearchForACure_Narrative_HotlyContested'
+  lets:
+  - 'groupSizeText'
 # ../.source/TheCostofDisease_Eng_v10.cs:18602
 - type: 'break'
   style: 'paragraph'
