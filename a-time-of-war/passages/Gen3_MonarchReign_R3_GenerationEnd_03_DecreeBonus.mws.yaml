@@ -43,9 +43,26 @@ nodes:
   style: 'paragraph'
 # The player with the most decrees of the winning kind takes the bonus, and a tie gives it to nobody. The
 # source compared players B and C only with the players after them, so a tie could still name a winner.
+- type: 'conditional'
+  if: 'decreeBonusKind == "benevolent"'
+  then:
+  - type: 'let'
+    var: 'decreeCounts'
+    expr: 'benevolentDecreeCount'
+  else:
+  - type: 'let'
+    var: 'decreeCounts'
+    expr: 'ironFistDecreeCount'
 - type: 'let'
   var: 'mostDecreesCount'
-  expr: 'decreeBonusKind == "benevolent" ? max(benevolentDecreeCount["A"], benevolentDecreeCount["B"], benevolentDecreeCount["C"], benevolentDecreeCount["D"]) : max(ironFistDecreeCount["A"], ironFistDecreeCount["B"], ironFistDecreeCount["C"], ironFistDecreeCount["D"])'
+  expr: '0'
+- type: 'foreach'
+  var: 'player'
+  in: 'players'
+  do:
+  - type: 'let'
+    var: 'mostDecreesCount'
+    expr: 'max(mostDecreesCount, decreeCounts[player])'
 - type: 'let'
   var: 'mostDecreesPlayers'
   expr: '[]'
@@ -54,7 +71,7 @@ nodes:
   in: 'players'
   do:
   - type: 'conditional'
-    if: '(decreeBonusKind == "benevolent" ? benevolentDecreeCount[player] : ironFistDecreeCount[player]) == mostDecreesCount'
+    if: 'decreeCounts[player] == mostDecreesCount'
     then:
     - type: 'let'
       var: 'mostDecreesPlayers'

@@ -174,13 +174,26 @@ nodes:
     layout: 'end_of_round'
     # ../en-US.restext:24 | "Click here at the end of ..."
     label: 'restext://Click_EndRound_NextRound'
-    target: '${advisorEventCount >= rand_between(playerCount, playerCount + 2, "Gen3_MonarchReign_R2_Hub_StatueAdvisorEventThreshold") ? "Gen3_MonarchReign_R2_CommemorativeStatue_01_Announcement" : "Gen3_MonarchReign_R3_Hub"}' # ./Gen3_MonarchReign_R2_CommemorativeStatue_01_Announcement.mws.yaml, ./Gen3_MonarchReign_R3_Hub.mws.yaml
+    target: '${nextPassage}'
     # ../en-US.restext:273 | "End of Round"
     okay: 'restext://UIButton_EndOfRound'
     onclose:
     - type: 'assign'
       var: '_ProgressRound'
       expr: '8'
+    - type: 'let'
+      var: 'statueDecreeCount'
+      expr: 'rand_between(playerCount, playerCount + 2, "Gen3_MonarchReign_R2_Hub_StatueAdvisorEventThreshold")'
+    - type: 'conditional'
+      if: 'advisorEventCount >= statueDecreeCount'
+      then:
+      - type: 'let'
+        var: 'nextPassage'
+        expr: '"Gen3_MonarchReign_R2_CommemorativeStatue_01_Announcement"'
+      else:
+      - type: 'let'
+        var: 'nextPassage'
+        expr: '"Gen3_MonarchReign_R3_Hub"'
     snapshot: true
     content:
     - type: 'text'

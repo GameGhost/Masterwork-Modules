@@ -25,10 +25,21 @@ nodes:
   layout: 'setup'
   # ../en-US.restext:22 | "Click to continue..."
   label: 'restext://Click_ToContinue'
-  target: '${oldManVisitCount == 0 ? "Gen3_Paradox_R1_TimeMachineVote_01_Proposal" : ["Gen3_Paradox_R1_WoodenFigureKey", "Gen3_Paradox_R1_WoodenFigureArtist"].shuffled("Gen3_Paradox_R1_GiantMasterwork_Next")[0]}' # ./Gen3_Paradox_R1_TimeMachineVote_01_Proposal.mws.yaml, ./Gen3_Paradox_R1_WoodenFigureKey.mws.yaml, ./Gen3_Paradox_R1_WoodenFigureArtist.mws.yaml
+  target: '${nextPassage}'
   # ../en-US.restext:270 | "Close"
   okay: 'restext://UIButton_Close'
   snapshot: true
+  onclose:
+  - type: 'conditional'
+    if: 'oldManVisitCount == 0'
+    then:
+    - type: 'let'
+      var: 'nextPassage'
+      expr: '"Gen3_Paradox_R1_TimeMachineVote_01_Proposal"'
+    else:
+    - type: 'let'
+      var: 'nextPassage'
+      expr: '["Gen3_Paradox_R1_WoodenFigureKey", "Gen3_Paradox_R1_WoodenFigureArtist"].shuffled("Gen3_Paradox_R1_GiantMasterwork_Next")[0]'
   header:
   # ../.source/ATimeofWar_Eng_v8.cs:11960
   - type: 'image'

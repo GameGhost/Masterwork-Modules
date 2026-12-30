@@ -76,6 +76,15 @@ nodes:
     snapshot: true
 # Every player but one must have finished, or every player if the schematics got out and the town still stands.
 # ../.source/ATimeofWar_Eng_v8.cs:10060
+- type: 'let'
+  var: 'requiredMasterworkCount'
+  expr: 'playerCount - 1'
+- type: 'conditional'
+  if: 'schematicsReleaseCount >= 1 && paradoxOutcome != "utterCatastrophe"'
+  then:
+  - type: 'let'
+    var: 'requiredMasterworkCount'
+    expr: 'playerCount'
 - type: 'assign'
   var: 'Ending_Start_next'
-  expr: 'giantMasterworkCount >= (schematicsReleaseCount >= 1 && paradoxOutcome != "utterCatastrophe" ? playerCount : playerCount - 1) ? "Ending_GiantSuccess" : "Ending_BehindTheCurve"'
+  expr: 'giantMasterworkCount >= requiredMasterworkCount ? "Ending_GiantSuccess" : "Ending_BehindTheCurve"'

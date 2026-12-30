@@ -71,5 +71,16 @@ nodes:
 - type: 'link'
   # ../en-US.restext:22 | "Click to continue..."
   label: 'restext://Click_ToContinue'
-  target: '${oldManVisitCount == 0 ? "Gen3_Warning_R1_Intro_03_GiftOfSilence" : ["Gen3_Warning_R1_Intro_02_GoodFortune", "Gen3_Warning_R1_Intro_02_IllFortune"].shuffled("Gen3_Warning_R1_Intro_01_ModernFuture_Next")[0]}' # ./Gen3_Warning_R1_Intro_03_GiftOfSilence.mws.yaml, ./Gen3_Warning_R1_Intro_02_GoodFortune.mws.yaml, ./Gen3_Warning_R1_Intro_02_IllFortune.mws.yaml
+  target: '${nextPassage}'
   snapshot: true
+  onclick:
+  - type: 'conditional'
+    if: 'oldManVisitCount == 0'
+    then:
+    - type: 'let'
+      var: 'nextPassage'
+      expr: '"Gen3_Warning_R1_Intro_03_GiftOfSilence"'
+    else:
+    - type: 'let'
+      var: 'nextPassage'
+      expr: '["Gen3_Warning_R1_Intro_02_GoodFortune", "Gen3_Warning_R1_Intro_02_IllFortune"].shuffled("Gen3_Warning_R1_Intro_01_ModernFuture_Next")[0]'
