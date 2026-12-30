@@ -10,11 +10,11 @@ layout: 'narration'
 nodes:
 # ../.source/FearoftheUnknown_Eng_v15.cs:20909
 - type: 'let'
-  var: '_rnd_patientCaseNumber'
+  var: 'patientCaseNumber'
   expr: 'rand_between(151, 3000, "Gen3_Liberal_AsylumVisit_02_CaseFile_PatientCaseNumber")'
 # ../.source/FearoftheUnknown_Eng_v15.cs:20911
 - type: 'let'
-  var: '_rnd_patientCaseLetter'
+  var: 'patientCaseLetter'
   # ../en-US.restext:214 | CaseNumber_LetterA | "A"
   # ../en-US.restext:215 | CaseNumber_LetterB | "B"
   # ../en-US.restext:216 | CaseNumber_LetterC | "C"
@@ -22,18 +22,18 @@ nodes:
   expr: '["restext://CaseNumber_LetterA", "restext://CaseNumber_LetterB", "restext://CaseNumber_LetterC", "restext://Gen3_Liberal_AsylumVisit_02_CaseFile_PatientCaseLetter_4"].shuffled("Gen3_Liberal_AsylumVisit_02_CaseFile_PatientCaseLetter")[0]'
 # ../.source/FearoftheUnknown_Eng_v15.cs:20908
 - type: 'text'
-  # ../en-US.restext:1266 | "**Case Number: {_rnd_pati..."
+  # ../en-US.restext:1266 | "**Case Number: {pati..."
   value: 'restext://Gen3_Liberal_AsylumVisit_02_CaseFile_Heading'
   lets:
-  - '_rnd_patientCaseNumber'
-  - '_rnd_patientCaseLetter'
+  - 'patientCaseNumber'
+  - 'patientCaseLetter'
 # ../.source/FearoftheUnknown_Eng_v15.cs:20921
 - type: 'assign'
   var: 'asylumDonationTotal'
   expr: 'asylumDonationTotal + 1'
 # ../.source/FearoftheUnknown_Eng_v15.cs:20923
 - type: 'let'
-  var: '_rnd_patientDiagnosis'
+  var: 'patientDiagnosis'
   # ../en-US.restext:1267 | Gen3_Liberal_AsylumVisit_02_CaseFile_PatientDiagnosis_1 | "Subject shows mild psycho..."
   # ../en-US.restext:1268 | Gen3_Liberal_AsylumVisit_02_CaseFile_PatientDiagnosis_2 | "Subject exhibits compulsi..."
   # ../en-US.restext:1269 | Gen3_Liberal_AsylumVisit_02_CaseFile_PatientDiagnosis_3 | "Subject is obsessed with ..."
@@ -41,7 +41,7 @@ nodes:
   expr: '["restext://Gen3_Liberal_AsylumVisit_02_CaseFile_PatientDiagnosis_1", "restext://Gen3_Liberal_AsylumVisit_02_CaseFile_PatientDiagnosis_2", "restext://Gen3_Liberal_AsylumVisit_02_CaseFile_PatientDiagnosis_3", "restext://Gen3_Liberal_AsylumVisit_02_CaseFile_PatientDiagnosis_4"].shuffled("Gen3_Liberal_AsylumVisit_02_CaseFile_PatientDiagnosis")[0]'
 # ../.source/FearoftheUnknown_Eng_v15.cs:20926
 - type: 'let'
-  var: '_rnd_patientIncident'
+  var: 'patientIncident'
   # ../en-US.restext:1271 | Gen3_Liberal_AsylumVisit_02_CaseFile_PatientIncident_1 | "Mild sedatives administer..."
   # ../en-US.restext:1272 | Gen3_Liberal_AsylumVisit_02_CaseFile_PatientIncident_2 | "Speaks obsessively about ..."
   # ../en-US.restext:1273 | Gen3_Liberal_AsylumVisit_02_CaseFile_PatientIncident_3 | "Lashed out physically aga..."
@@ -52,14 +52,14 @@ nodes:
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:20923
 - type: 'text'
-  # ../en-US.restext:1275 | "{_rnd_patientDiagnosis} {..."
+  # ../en-US.restext:1275 | "{patientDiagnosis} {..."
   value: 'restext://Gen3_Liberal_AsylumVisit_02_CaseFile_Narrative_01'
   lets:
-  - '_rnd_patientDiagnosis'
-  - '_rnd_patientIncident'
+  - 'patientDiagnosis'
+  - 'patientIncident'
 # ../.source/FearoftheUnknown_Eng_v15.cs:20933
 - type: 'let'
-  var: '_rnd_patientComplaint'
+  var: 'patientComplaint'
   # ../en-US.restext:1276 | Gen3_Liberal_AsylumVisit_02_CaseFile_PatientComplaint_1 | "Repeated complaints about..."
   # ../en-US.restext:1277 | Gen3_Liberal_AsylumVisit_02_CaseFile_PatientComplaint_2 | "Demands to be transferred..."
   # ../en-US.restext:1278 | Gen3_Liberal_AsylumVisit_02_CaseFile_PatientComplaint_3 | "Idle threats to crush 'th..."
@@ -69,12 +69,12 @@ nodes:
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:20933
 - type: 'text'
-  value: '{_rnd_patientComplaint}'
+  value: '{patientComplaint}'
   lets:
-  - '_rnd_patientComplaint'
+  - 'patientComplaint'
 # ../.source/FearoftheUnknown_Eng_v15.cs:20936
 - type: 'let'
-  var: '_rnd_patientEvaluation'
+  var: 'patientEvaluation'
   # ../en-US.restext:1279 | Gen3_Liberal_AsylumVisit_02_CaseFile_PatientEvaluation_1 | "Initial evaluation inconc..."
   # ../en-US.restext:1280 | Gen3_Liberal_AsylumVisit_02_CaseFile_PatientEvaluation_2 | "Subdued and set to physic..."
   # ../en-US.restext:1281 | Gen3_Liberal_AsylumVisit_02_CaseFile_PatientEvaluation_3 | "Assessment remains ongoin..."
@@ -84,9 +84,9 @@ nodes:
 - type: 'break'
 # ../.source/FearoftheUnknown_Eng_v15.cs:20936
 - type: 'text'
-  value: '{_rnd_patientEvaluation}'
+  value: '{patientEvaluation}'
   lets:
-  - '_rnd_patientEvaluation'
+  - 'patientEvaluation'
 # ../.source/FearoftheUnknown_Eng_v15.cs:20940
 - type: 'break'
   style: 'paragraph'
