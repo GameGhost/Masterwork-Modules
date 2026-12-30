@@ -22,19 +22,18 @@ nodes:
   snapshot: true
   onclick:
   - type: 'conditional'
-    if: 'competitiveBonus != ""'
-    then:
-    - type: 'let'
-      var: 'nextPassage'
-      expr: '"Gen1_TakeSides_R3_GenerationEnd_02_InvestmentBonus"'
-    else:
-    - type: 'conditional'
-      if: 'generationTwoPath == "timeTravel"'
+    conditions:
+    - if: 'competitiveBonus != ""'
+      then:
+      - type: 'let'
+        var: 'nextPassage'
+        expr: '"Gen1_TakeSides_R3_GenerationEnd_02_InvestmentBonus"'
+    - if: 'generationTwoPath == "timeTravel"'
       then:
       - type: 'let'
         var: 'nextPassage'
         expr: '"Gen1_TakeSides_R3_GenerationEnd_03_KeepExperiments"'
-      else:
-      - type: 'let'
-        var: 'nextPassage'
-        expr: '"Gen1_TakeSides_R3_GenerationEnd_04_VillageDefended"'
+    else:
+    - type: 'let'
+      var: 'nextPassage'
+      expr: '"Gen1_TakeSides_R3_GenerationEnd_04_VillageDefended"'

@@ -173,26 +173,23 @@ nodes:
       var: '_ProgressRound'
       expr: '3'
     - type: 'conditional'
-      if: 'barracksBuilt'
-      then:
-      - type: 'let'
-        var: 'nextPassage'
-        expr: '"Gen1_TakeSides_R3_GenerationEnd_01_BarracksPenalty"'
-      else:
-      - type: 'conditional'
-        if: 'competitiveBonus != ""'
+      conditions:
+      - if: 'barracksBuilt'
+        then:
+        - type: 'let'
+          var: 'nextPassage'
+          expr: '"Gen1_TakeSides_R3_GenerationEnd_01_BarracksPenalty"'
+      - if: 'competitiveBonus != ""'
         then:
         - type: 'let'
           var: 'nextPassage'
           expr: '"Gen1_TakeSides_R3_GenerationEnd_02_InvestmentBonus"'
-        else:
-        - type: 'conditional'
-          if: 'generationTwoPath == "timeTravel"'
-          then:
-          - type: 'let'
-            var: 'nextPassage'
-            expr: '"Gen1_TakeSides_R3_GenerationEnd_03_KeepExperiments"'
-          else:
-          - type: 'let'
-            var: 'nextPassage'
-            expr: '"Gen1_TakeSides_R3_GenerationEnd_04_VillageDefended"'
+      - if: 'generationTwoPath == "timeTravel"'
+        then:
+        - type: 'let'
+          var: 'nextPassage'
+          expr: '"Gen1_TakeSides_R3_GenerationEnd_03_KeepExperiments"'
+      else:
+      - type: 'let'
+        var: 'nextPassage'
+        expr: '"Gen1_TakeSides_R3_GenerationEnd_04_VillageDefended"'

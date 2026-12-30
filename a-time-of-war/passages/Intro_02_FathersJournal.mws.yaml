@@ -80,19 +80,18 @@ nodes:
   var: 'townKey'
   expr: 'townName.toLower().replace(" ", "")'
 - type: 'conditional'
-  if: 'townKey == "paradox"'
-  then:
-  - type: 'assign'
-    var: 'generationTwoPath'
-    expr: '"timeTravel"'
-  else:
-  - type: 'conditional'
-    if: 'townKey == "destruction"'
+  conditions:
+  - if: 'townKey == "paradox"'
+    then:
+    - type: 'assign'
+      var: 'generationTwoPath'
+      expr: '"timeTravel"'
+  - if: 'townKey == "destruction"'
     then:
     - type: 'assign'
       var: 'generationTwoPath'
       expr: '"martialLaw"'
-    else:
-    - type: 'assign'
-      var: 'generationTwoPath'
-      expr: '["timeTravel", "martialLaw"][rand_between(0, 1, "Intro_02_FathersJournal_GenerationTwoPath")]'
+  else:
+  - type: 'assign'
+    var: 'generationTwoPath'
+    expr: '["timeTravel", "martialLaw"][rand_between(0, 1, "Intro_02_FathersJournal_GenerationTwoPath")]'

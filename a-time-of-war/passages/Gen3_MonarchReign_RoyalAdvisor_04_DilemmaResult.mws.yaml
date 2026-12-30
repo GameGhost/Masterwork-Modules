@@ -9,39 +9,183 @@ tags:
 layout: 'narration'
 nodes:
 - type: 'let'
-  var: 'benevolentEffectText'
-  # ../en-US.restext:1747 | Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_1 | "Gain $3."
-  # ../en-US.restext:1748 | Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_2 | "Search the Experiment dec..."
-  # ../en-US.restext:1749 | Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_3 | "Gain 2 Ingredients."
-  # ../en-US.restext:1750 | Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_4 | "Gain 2 Compulsion cards."
-  # ../en-US.restext:1751 | Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_5 | "Lose 2 {icon:creepy_icon}."
-  # ../en-US.restext:1752 | Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_6 | "Lose 2 {icon:insanity_icon}."
-  # ../en-US.restext:1753 | Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_7 | "Gain 1 Knowledge of your ..."
-  # ../en-US.restext:1754 | Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_8 | "Gain 2 Knowledge of your ..."
-  # ../en-US.restext:1755 | Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_9 | "Gain an Estate Upgrade fo..."
-  # ../en-US.restext:1756 | Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_10 | "Immediately take a Record..."
-  # ../en-US.restext:1757 | Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_11 | "Gain $1 and gain 1 Ingredient."
-  # ../en-US.restext:1758 | Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_12 | "Gain $1 and gain 1 Knowle..."
-  # ../en-US.restext:1759 | Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_13 | "Gain 3VP."
-  # ../en-US.restext:1760 | Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_14 | "Immediately take a Perfor..."
-  expr: 'decree.benevolentEffect == "gainMoney" ? "restext://Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_1" : decree.benevolentEffect == "searchExperimentDeck" ? "restext://Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_2" : decree.benevolentEffect == "gainIngredients" ? "restext://Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_3" : decree.benevolentEffect == "gainCompulsions" ? "restext://Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_4" : decree.benevolentEffect == "loseCreepy" ? "restext://Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_5" : decree.benevolentEffect == "loseInsanity" ? "restext://Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_6" : decree.benevolentEffect == "gainKnowledge" ? "restext://Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_7" : decree.benevolentEffect == "gainTwoKnowledge" ? "restext://Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_8" : decree.benevolentEffect == "discountedEstateUpgrade" ? "restext://Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_9" : decree.benevolentEffect == "recordKnowledge" ? "restext://Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_10" : decree.benevolentEffect == "gainMoneyAndIngredient" ? "restext://Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_11" : decree.benevolentEffect == "gainMoneyAndKnowledge" ? "restext://Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_12" : decree.benevolentEffect == "gainVP" ? "restext://Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_13" : "restext://Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_14"'
+  var: 'benevolentEffect'
+  expr: 'decree.benevolentEffect'
+- type: 'switch'
+  on: 'benevolentEffect'
+  cases:
+  - match: 'gainMoney'
+    nodes:
+    - type: 'let'
+      var: 'benevolentEffectText'
+      # ../en-US.restext:1747 | "Gain $3."
+      expr: '"restext://Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_1"'
+  - match: 'searchExperimentDeck'
+    nodes:
+    - type: 'let'
+      var: 'benevolentEffectText'
+      # ../en-US.restext:1748 | "Search the Experiment dec..."
+      expr: '"restext://Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_2"'
+  - match: 'gainIngredients'
+    nodes:
+    - type: 'let'
+      var: 'benevolentEffectText'
+      # ../en-US.restext:1749 | "Gain 2 Ingredients."
+      expr: '"restext://Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_3"'
+  - match: 'gainCompulsions'
+    nodes:
+    - type: 'let'
+      var: 'benevolentEffectText'
+      # ../en-US.restext:1750 | "Gain 2 Compulsion cards."
+      expr: '"restext://Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_4"'
+  - match: 'loseCreepy'
+    nodes:
+    - type: 'let'
+      var: 'benevolentEffectText'
+      # ../en-US.restext:1751 | "Lose 2 {icon:creepy_icon}."
+      expr: '"restext://Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_5"'
+  - match: 'loseInsanity'
+    nodes:
+    - type: 'let'
+      var: 'benevolentEffectText'
+      # ../en-US.restext:1752 | "Lose 2 {icon:insanity_icon}."
+      expr: '"restext://Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_6"'
+  - match: 'gainKnowledge'
+    nodes:
+    - type: 'let'
+      var: 'benevolentEffectText'
+      # ../en-US.restext:1753 | "Gain 1 Knowledge of your ..."
+      expr: '"restext://Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_7"'
+  - match: 'gainTwoKnowledge'
+    nodes:
+    - type: 'let'
+      var: 'benevolentEffectText'
+      # ../en-US.restext:1754 | "Gain 2 Knowledge of your ..."
+      expr: '"restext://Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_8"'
+  - match: 'discountedEstateUpgrade'
+    nodes:
+    - type: 'let'
+      var: 'benevolentEffectText'
+      # ../en-US.restext:1755 | "Gain an Estate Upgrade fo..."
+      expr: '"restext://Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_9"'
+  - match: 'recordKnowledge'
+    nodes:
+    - type: 'let'
+      var: 'benevolentEffectText'
+      # ../en-US.restext:1756 | "Immediately take a Record..."
+      expr: '"restext://Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_10"'
+  - match: 'gainMoneyAndIngredient'
+    nodes:
+    - type: 'let'
+      var: 'benevolentEffectText'
+      # ../en-US.restext:1757 | "Gain $1 and gain 1 Ingredient."
+      expr: '"restext://Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_11"'
+  - match: 'gainMoneyAndKnowledge'
+    nodes:
+    - type: 'let'
+      var: 'benevolentEffectText'
+      # ../en-US.restext:1758 | "Gain $1 and gain 1 Knowle..."
+      expr: '"restext://Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_12"'
+  - match: 'gainVP'
+    nodes:
+    - type: 'let'
+      var: 'benevolentEffectText'
+      # ../en-US.restext:1759 | "Gain 3VP."
+      expr: '"restext://Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_13"'
+  default:
+  - type: 'let'
+    var: 'benevolentEffectText'
+    # ../en-US.restext:1760 | "Immediately take a Perfor..."
+    expr: '"restext://Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_14"'
 - type: 'let'
-  var: 'ironFistEffectText'
-  # ../en-US.restext:1747 | Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_1 | "Gain $3."
-  # ../en-US.restext:1748 | Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_2 | "Search the Experiment dec..."
-  # ../en-US.restext:1749 | Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_3 | "Gain 2 Ingredients."
-  # ../en-US.restext:1750 | Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_4 | "Gain 2 Compulsion cards."
-  # ../en-US.restext:1751 | Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_5 | "Lose 2 {icon:creepy_icon}."
-  # ../en-US.restext:1752 | Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_6 | "Lose 2 {icon:insanity_icon}."
-  # ../en-US.restext:1753 | Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_7 | "Gain 1 Knowledge of your ..."
-  # ../en-US.restext:1754 | Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_8 | "Gain 2 Knowledge of your ..."
-  # ../en-US.restext:1755 | Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_9 | "Gain an Estate Upgrade fo..."
-  # ../en-US.restext:1756 | Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_10 | "Immediately take a Record..."
-  # ../en-US.restext:1757 | Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_11 | "Gain $1 and gain 1 Ingredient."
-  # ../en-US.restext:1758 | Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_12 | "Gain $1 and gain 1 Knowle..."
-  # ../en-US.restext:1759 | Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_13 | "Gain 3VP."
-  # ../en-US.restext:1760 | Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_14 | "Immediately take a Perfor..."
-  expr: 'decree.ironFistEffect == "gainMoney" ? "restext://Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_1" : decree.ironFistEffect == "searchExperimentDeck" ? "restext://Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_2" : decree.ironFistEffect == "gainIngredients" ? "restext://Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_3" : decree.ironFistEffect == "gainCompulsions" ? "restext://Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_4" : decree.ironFistEffect == "loseCreepy" ? "restext://Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_5" : decree.ironFistEffect == "loseInsanity" ? "restext://Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_6" : decree.ironFistEffect == "gainKnowledge" ? "restext://Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_7" : decree.ironFistEffect == "gainTwoKnowledge" ? "restext://Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_8" : decree.ironFistEffect == "discountedEstateUpgrade" ? "restext://Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_9" : decree.ironFistEffect == "recordKnowledge" ? "restext://Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_10" : decree.ironFistEffect == "gainMoneyAndIngredient" ? "restext://Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_11" : decree.ironFistEffect == "gainMoneyAndKnowledge" ? "restext://Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_12" : decree.ironFistEffect == "gainVP" ? "restext://Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_13" : "restext://Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_14"'
+  var: 'ironFistEffect'
+  expr: 'decree.ironFistEffect'
+- type: 'switch'
+  on: 'ironFistEffect'
+  cases:
+  - match: 'gainMoney'
+    nodes:
+    - type: 'let'
+      var: 'ironFistEffectText'
+      # ../en-US.restext:1747 | "Gain $3."
+      expr: '"restext://Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_1"'
+  - match: 'searchExperimentDeck'
+    nodes:
+    - type: 'let'
+      var: 'ironFistEffectText'
+      # ../en-US.restext:1748 | "Search the Experiment dec..."
+      expr: '"restext://Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_2"'
+  - match: 'gainIngredients'
+    nodes:
+    - type: 'let'
+      var: 'ironFistEffectText'
+      # ../en-US.restext:1749 | "Gain 2 Ingredients."
+      expr: '"restext://Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_3"'
+  - match: 'gainCompulsions'
+    nodes:
+    - type: 'let'
+      var: 'ironFistEffectText'
+      # ../en-US.restext:1750 | "Gain 2 Compulsion cards."
+      expr: '"restext://Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_4"'
+  - match: 'loseCreepy'
+    nodes:
+    - type: 'let'
+      var: 'ironFistEffectText'
+      # ../en-US.restext:1751 | "Lose 2 {icon:creepy_icon}."
+      expr: '"restext://Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_5"'
+  - match: 'loseInsanity'
+    nodes:
+    - type: 'let'
+      var: 'ironFistEffectText'
+      # ../en-US.restext:1752 | "Lose 2 {icon:insanity_icon}."
+      expr: '"restext://Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_6"'
+  - match: 'gainKnowledge'
+    nodes:
+    - type: 'let'
+      var: 'ironFistEffectText'
+      # ../en-US.restext:1753 | "Gain 1 Knowledge of your ..."
+      expr: '"restext://Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_7"'
+  - match: 'gainTwoKnowledge'
+    nodes:
+    - type: 'let'
+      var: 'ironFistEffectText'
+      # ../en-US.restext:1754 | "Gain 2 Knowledge of your ..."
+      expr: '"restext://Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_8"'
+  - match: 'discountedEstateUpgrade'
+    nodes:
+    - type: 'let'
+      var: 'ironFistEffectText'
+      # ../en-US.restext:1755 | "Gain an Estate Upgrade fo..."
+      expr: '"restext://Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_9"'
+  - match: 'recordKnowledge'
+    nodes:
+    - type: 'let'
+      var: 'ironFistEffectText'
+      # ../en-US.restext:1756 | "Immediately take a Record..."
+      expr: '"restext://Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_10"'
+  - match: 'gainMoneyAndIngredient'
+    nodes:
+    - type: 'let'
+      var: 'ironFistEffectText'
+      # ../en-US.restext:1757 | "Gain $1 and gain 1 Ingredient."
+      expr: '"restext://Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_11"'
+  - match: 'gainMoneyAndKnowledge'
+    nodes:
+    - type: 'let'
+      var: 'ironFistEffectText'
+      # ../en-US.restext:1758 | "Gain $1 and gain 1 Knowle..."
+      expr: '"restext://Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_12"'
+  - match: 'gainVP'
+    nodes:
+    - type: 'let'
+      var: 'ironFistEffectText'
+      # ../en-US.restext:1759 | "Gain 3VP."
+      expr: '"restext://Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_13"'
+  default:
+  - type: 'let'
+    var: 'ironFistEffectText'
+    # ../en-US.restext:1760 | "Immediately take a Perfor..."
+    expr: '"restext://Gen3_MonarchReign_RoyalAdvisor_02_DecreeDraw_ChoiceEffect_14"'
 - type: 'let'
   var: 'crownMoveLeftText'
   # ../en-US.restext:1761 | "Move the Crown token \"1 ..."
