@@ -51,3 +51,10 @@ nodes:
     - type: 'let'
       var: 'nextPassage'
       expr: '["Gen2_Martial_R3_GenerationEnd_03_BuildingsDestroyed", "Gen2_Martial_R3_GenerationEnd_03_FlagCount", "Gen2_Martial_R3_GenerationEnd_03_WeaponryCount"].shuffled("Gen2_Martial_R3_GenerationEnd_02_ChooseSides_Next")[0]'
+  # Counting those buildings asks nothing of the players, so it makes no timeline entry.
+  - type: 'conditional'
+    if: 'nextPassage == "Gen2_Martial_R3_GenerationEnd_03_BuildingsDestroyed"'
+    then:
+    - type: 'goto'
+      target: 'Gen2_Martial_R3_GenerationEnd_03_BuildingsDestroyed' # ./Gen2_Martial_R3_GenerationEnd_03_BuildingsDestroyed.mws.yaml
+      snapshot: false

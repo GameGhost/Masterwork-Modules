@@ -30,5 +30,17 @@ nodes:
 - type: 'link'
   # ../en-US.restext:22 | "Click to continue..."
   label: 'restext://Click_ToContinue'
-  target: '${playerCount == 2 ? "Gen2_TimeTravel_R2_BlameGame_02_TwoPlayerRules" : "Gen2_TimeTravel_R2_BlameGame_03_Interrogation_A"}' # ./Gen2_TimeTravel_R2_BlameGame_02_TwoPlayerRules.mws.yaml, ./Gen2_TimeTravel_R2_BlameGame_03_Interrogation_A.mws.yaml
-  snapshot: true
+  target: 'Gen2_TimeTravel_R2_BlameGame_03_Interrogation_A' # ./Gen2_TimeTravel_R2_BlameGame_03_Interrogation_A.mws.yaml
+  # ../en-US.restext:234 | "Interrogation - {playerNa..."
+  snapshot: 'restext://Timeline_Interrogation'
+  onclick:
+  - type: 'let'
+    var: 'nextPlayer'
+    expr: '"A"'
+  # The rules are inside the chain, so they make no timeline entry.
+  - type: 'conditional'
+    if: 'playerCount == 2'
+    then:
+    - type: 'goto'
+      target: 'Gen2_TimeTravel_R2_BlameGame_02_TwoPlayerRules' # ./Gen2_TimeTravel_R2_BlameGame_02_TwoPlayerRules.mws.yaml
+      snapshot: false

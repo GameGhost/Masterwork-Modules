@@ -156,7 +156,7 @@ nodes:
     # ../en-US.restext:29 | "Click here for an explana..."
     label: 'restext://Click_HereForOutpostExplanation'
     target: 'Gen2_Martial_OutpostRules' # ./Gen2_Martial_OutpostRules.mws.yaml
-    snapshot: true
+    snapshot: false
   # ../.source/ATimeofWar_Eng_v8.cs:4030
   - type: 'break'
     style: 'paragraph'
@@ -168,7 +168,7 @@ nodes:
     target: '${nextPassage}'
     # ../en-US.restext:270 | "Close"
     okay: 'restext://UIButton_Close'
-    snapshot: true
+    snapshot: '{timelineTitle}'
     onclose:
     - type: 'conditional'
       if: 'winningFaction == "unifiedMonarchists"'
@@ -179,10 +179,16 @@ nodes:
         - type: 'let'
           var: 'nextPassage'
           expr: '"Gen2_Martial_R2_FortuitousLetter_01_Delivery"'
+        - type: 'let'
+          var: 'timelineTitle'
+          expr: '"restext://Gen2_Martial_R2_Hub_Timeline_FortuitousLetter"'
         else:
         - type: 'let'
           var: 'nextPassage'
           expr: '"Gen2_Martial_R2_AfternoonTea_01_Invitation"'
+        - type: 'let'
+          var: 'timelineTitle'
+          expr: '"restext://Gen2_Martial_R2_AfternoonTea_01_Invitation_Title"'
       else:
       - type: 'conditional'
         if: 'destroyedBuildingCount == 1'
@@ -190,10 +196,16 @@ nodes:
         - type: 'let'
           var: 'nextPassage'
           expr: '"Gen2_Martial_R2_Sabotage_01_SecondOffer"'
+        - type: 'let'
+          var: 'timelineTitle'
+          expr: '"restext://Timeline_ATimeForSabotage"'
         else:
         - type: 'let'
           var: 'nextPassage'
           expr: '"Gen2_Martial_R2_Sabotage_01_Offer"'
+        - type: 'let'
+          var: 'timelineTitle'
+          expr: '"restext://Timeline_ATimeForSabotage"'
     content:
     - type: 'let'
       var: 'title'

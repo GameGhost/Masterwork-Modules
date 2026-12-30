@@ -8,13 +8,19 @@ checks:
   # Off: stored-text bans text from logic altogether, and this would report the choice values themselves,
   # since many ("biology", "science") equal a displayed string.
   compare-by-key: off
+  duplicate-seed-key: error
   # Everything that can't be reached was deleted (renames/21-atow-dead-content.yaml).
   unreachable-passage: error
   # One-time setup is written at the hub's top level, and its popup only displays (Masterwork-Modules#135).
   in-place-popup-write: error
+  # Timeline check: every entry has a label players can read (Masterwork-Modules#106).
+  snapshot-label-fallback: error
   # Text checks: a sentence is one string, and displayed text is in the restext files.
   fragment-join: error
   literal-text: error
+  # Upkeep checks: the preview comments match the texts, and every note belongs to a passage.
+  stale-preview: error
+  orphan-note: error
   # Naming checks (docs/naming-convention.md in the code repo): the scenario's names follow the
   # convention (renames/03-atow-variables.yaml to 07-atow-keys-4.yaml), so packing stops on a
   # finding here too.

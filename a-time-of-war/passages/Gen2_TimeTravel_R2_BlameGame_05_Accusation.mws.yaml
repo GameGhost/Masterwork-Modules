@@ -56,22 +56,47 @@ nodes:
 - type: 'break'
   style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:8445
-# Each player but the one voting can be blamed. The last vote leads to the reveal.
+# Each player but the one voting can be blamed. The last vote leads to the reveal, which makes no timeline entry.
 - type: 'let'
   var: 'voter'
   expr: 'players[blameVoteTurn - 1]'
-- type: 'let'
-  var: 'nextPassage'
-  expr: 'blameVoteTurn == players.count() ? "Gen2_TimeTravel_R2_BlameGame_06_Reveal" : blameVoteTurn == 1 ? "Gen2_TimeTravel_R2_BlameGame_03_Interrogation_B" : blameVoteTurn == 2 ? "Gen2_TimeTravel_R2_BlameGame_03_Interrogation_C" : "Gen2_TimeTravel_R2_BlameGame_03_Interrogation_D"' # ./Gen2_TimeTravel_R2_BlameGame_06_Reveal.mws.yaml, ./Gen2_TimeTravel_R2_BlameGame_03_Interrogation_B.mws.yaml, ./Gen2_TimeTravel_R2_BlameGame_03_Interrogation_C.mws.yaml, ./Gen2_TimeTravel_R2_BlameGame_03_Interrogation_D.mws.yaml
+- type: 'switch'
+  on: 'blameVoteTurn'
+  cases:
+  - match: 1
+    nodes:
+    - type: 'let'
+      var: 'nextPassage'
+      expr: '"Gen2_TimeTravel_R2_BlameGame_03_Interrogation_B"' # ./Gen2_TimeTravel_R2_BlameGame_03_Interrogation_B.mws.yaml
+  - match: 2
+    nodes:
+    - type: 'let'
+      var: 'nextPassage'
+      expr: '"Gen2_TimeTravel_R2_BlameGame_03_Interrogation_C"' # ./Gen2_TimeTravel_R2_BlameGame_03_Interrogation_C.mws.yaml
+  - match: 3
+    nodes:
+    - type: 'let'
+      var: 'nextPassage'
+      expr: '"Gen2_TimeTravel_R2_BlameGame_03_Interrogation_D"' # ./Gen2_TimeTravel_R2_BlameGame_03_Interrogation_D.mws.yaml
 - type: 'link'
   # ../en-US.restext:677 | "To stay silent."
   label: 'restext://Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_StaySilent'
-  target: '${nextPassage}'
-  snapshot: true
+  target: 'Gen2_TimeTravel_R2_BlameGame_06_Reveal' # ./Gen2_TimeTravel_R2_BlameGame_06_Reveal.mws.yaml
+  snapshot: false
   onclick:
   - type: 'assign'
     var: 'remainedSilent[voter]'
     expr: 'true'
+  - type: 'conditional'
+    if: 'blameVoteTurn < players.count()'
+    then:
+    - type: 'let'
+      var: 'nextPlayer'
+      expr: 'players[blameVoteTurn]'
+    - type: 'goto'
+      target: '${nextPassage}'
+      # ../en-US.restext:234 | "Interrogation - {playerNa..."
+      snapshot: 'restext://Timeline_Interrogation'
 - type: 'foreach'
   var: 'player'
   in: 'players'
@@ -83,9 +108,19 @@ nodes:
     - type: 'link'
       # ../en-US.restext:678 | "To blame {playerName[player]}."
       label: 'restext://Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame'
-      target: '${nextPassage}'
-      snapshot: true
+      target: 'Gen2_TimeTravel_R2_BlameGame_06_Reveal' # ./Gen2_TimeTravel_R2_BlameGame_06_Reveal.mws.yaml
+      snapshot: false
       onclick:
       - type: 'assign'
         var: 'blameVoteCount[player]'
         expr: 'blameVoteCount[player] + 1'
+      - type: 'conditional'
+        if: 'blameVoteTurn < players.count()'
+        then:
+        - type: 'let'
+          var: 'nextPlayer'
+          expr: 'players[blameVoteTurn]'
+        - type: 'goto'
+          target: '${nextPassage}'
+          # ../en-US.restext:234 | "Interrogation - {playerNa..."
+          snapshot: 'restext://Timeline_Interrogation'

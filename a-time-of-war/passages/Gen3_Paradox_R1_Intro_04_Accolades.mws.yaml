@@ -34,6 +34,14 @@ nodes:
   # ../en-US.restext:270 | "Close"
   okay: 'restext://UIButton_Close'
   snapshot: true
+  onclose:
+  # The gift is inside the chain. Unless everyone stayed silent it goes straight on to the hub.
+  - type: 'conditional'
+    if: 'blameOutcome == "allSilent"'
+    then:
+    - type: 'goto'
+      target: 'Gen3_Paradox_R1_Intro_06_GiftOfSilence' # ./Gen3_Paradox_R1_Intro_06_GiftOfSilence.mws.yaml
+      snapshot: false
   header:
   # ../.source/ATimeofWar_Eng_v8.cs:20901
   - type: 'image'

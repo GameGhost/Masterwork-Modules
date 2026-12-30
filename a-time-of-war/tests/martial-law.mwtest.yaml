@@ -958,3 +958,83 @@ tests:
     Gen2_Martial_R3_GenerationEnd_03_WeaponryCount_AdvancedWeaponryThreshold: 6
   steps:
   - expect: { shows: [{ key: Gen2_Martial_R3_GenerationEnd_03_WeaponryCount_Directive, with: { _rnd_advancedWeaponryThreshold: 6 } }] }
+
+- name: 'Round 1: a first building is destroyed, and nobody visited the guard, so the Barracks'' service is next'
+  start: Gen2_Martial_Sabotage_02_BuildingSelect
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    round: 7
+    winningFaction: 'unifiedMonarchists'
+    winningFactionCrest: 'sickle'
+    losingFaction: 'separatists'
+    losingFactionCrest: 'shield'
+  steps:
+  - follow: Gen2_Martial_Sabotage_02_BuildingSelect_Choice_LaborersUnion
+  - follow: Click_ToContinue
+  - expect: { passage: Gen2_Martial_R1_BarracksService }
+
+- name: 'Round 1: a player is sabotaged, and nobody visited the guard, so the Barracks'' service is next'
+  start: Gen2_Martial_Sabotage_04_PlayerChosen
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    round: 7
+    winningFaction: 'unifiedMonarchists'
+    winningFactionCrest: 'sickle'
+    losingFaction: 'separatists'
+    losingFactionCrest: 'shield'
+    saboteur: 'A'
+    sabotagedPlayer: 'B'
+  steps:
+  - follow: Click_ToContinue
+  - expect: { passage: Gen2_Martial_R1_BarracksService }
+
+- name: 'Round 1: nothing is sabotaged, and the guard was visited, so the messenger comes'
+  start: Gen2_Martial_Sabotage_04_Abstain
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    round: 7
+    guardVisited: true
+    winningFaction: 'separatists'
+    winningFactionCrest: 'shield'
+    losingFaction: 'unifiedMonarchists'
+    losingFactionCrest: 'sickle'
+  steps:
+  - accept: Click_ToContinue
+  - expect: { passage: Gen2_Martial_R1_Messenger_01_Arrival }
+
+- name: 'Round 1: nothing is sabotaged, and nobody visited the guard, so the Barracks'' service is next'
+  start: Gen2_Martial_Sabotage_04_Abstain
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    round: 7
+    winningFaction: 'unifiedMonarchists'
+    winningFactionCrest: 'sickle'
+    losingFaction: 'separatists'
+    losingFactionCrest: 'shield'
+  steps:
+  - accept: Click_ToContinue
+  - expect: { passage: Gen2_Martial_R1_BarracksService }
+
+- name: 'Round 2: nothing is sabotaged, so the quartering is next, whether or not the guard was visited'
+  start: Gen2_Martial_Sabotage_04_Abstain
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    round: 8
+    guardVisited: true
+    winningFaction: 'separatists'
+    winningFactionCrest: 'shield'
+    losingFaction: 'unifiedMonarchists'
+    losingFactionCrest: 'sickle'
+  steps:
+  - accept: Click_ToContinue
+  - expect: { passage: Gen2_Martial_R2_Quartering_01_Request }

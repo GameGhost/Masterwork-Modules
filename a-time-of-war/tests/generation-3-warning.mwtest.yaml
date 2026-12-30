@@ -255,3 +255,26 @@ tests:
   steps:
   - follow: Choice_SeparatistsPeriod
   - expect: { passage: Gen3_Warning_R2_FortuitousLetter_02_NoConsequence }
+
+- name: 'Round 2 ends in stasis, and the gentleman was met, so the letter comes'
+  start: Gen3_Warning_R2_HubAfterStasis
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    gentlemanVisited: true
+    losingFaction: 'unifiedMonarchists'
+    losingFactionCrest: 'sickle'
+  steps:
+  - accept: Click_EndRound_NextRound
+  - expect: { passage: Gen3_Warning_R2_FortuitousLetter_01_Delivery }
+
+- name: 'Round 2 ends in stasis, and the gentleman wasn''t met, so round 3 is next'
+  start: Gen3_Warning_R2_HubAfterStasis
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+  steps:
+  - accept: Click_EndRound_NextRound
+  - expect: { passage: Gen3_Warning_R3_HubAfterStasis }

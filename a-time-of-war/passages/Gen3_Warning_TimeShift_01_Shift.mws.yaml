@@ -37,10 +37,18 @@ nodes:
   layout: 'setup'
   # ../en-US.restext:22 | "Click to continue..."
   label: 'restext://Click_ToContinue'
-  target: '${timeShiftCount >= timeShiftLimit ? "Gen3_Warning_TimeShift_02_Stasis" : round == 14 ? "Gen3_Warning_R2_Hub" : "Gen3_Warning_R3_Hub"}' # ./Gen3_Warning_TimeShift_02_Stasis.mws.yaml, ./Gen3_Warning_R2_Hub.mws.yaml, ./Gen3_Warning_R3_Hub.mws.yaml
+  target: '${round == 14 ? "Gen3_Warning_R2_Hub" : "Gen3_Warning_R3_Hub"}' # ./Gen3_Warning_R2_Hub.mws.yaml, ./Gen3_Warning_R3_Hub.mws.yaml
   # ../en-US.restext:270 | "Close"
   okay: 'restext://UIButton_Close'
   snapshot: true
+  onclose:
+  # The stasis is inside the chain, so it makes no timeline entry.
+  - type: 'conditional'
+    if: 'timeShiftCount >= timeShiftLimit'
+    then:
+    - type: 'goto'
+      target: 'Gen3_Warning_TimeShift_02_Stasis' # ./Gen3_Warning_TimeShift_02_Stasis.mws.yaml
+      snapshot: false
   header:
   # ../.source/ATimeofWar_Eng_v8.cs:7059
   - type: 'image'

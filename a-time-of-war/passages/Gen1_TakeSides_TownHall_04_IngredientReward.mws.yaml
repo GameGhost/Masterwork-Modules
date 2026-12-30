@@ -18,10 +18,27 @@ nodes:
   layout: 'setup'
   # ../en-US.restext:22 | "Click to continue..."
   label: 'restext://Click_ToContinue'
-  target: '${!townHallEventActive ? round == 1 ? "Gen1_TakeSides_R1_Hub" : "Gen1_TakeSides_R2_Hub" : townHallEventTurnCount < playerCount ? "Gen1_TakeSides_R1_VillageMeeting_02_Conversation" : competitiveBonus != "" ? "Gen1_TakeSides_R1_VillageMeeting_03_InvestmentAnnounced" : "Gen1_TakeSides_R2_Hub"}' # ./Gen1_TakeSides_R1_Hub.mws.yaml, ./Gen1_TakeSides_R2_Hub.mws.yaml, ./Gen1_TakeSides_R1_VillageMeeting_02_Conversation.mws.yaml, ./Gen1_TakeSides_R1_VillageMeeting_03_InvestmentAnnounced.mws.yaml
+  target: '${nextPassage}'
   # ../en-US.restext:270 | "Close"
   okay: 'restext://UIButton_Close'
   snapshot: true
+  onclose:
+  - type: 'let'
+    var: 'nextPassage'
+    expr: 'round == 1 ? "Gen1_TakeSides_R1_Hub" : "Gen1_TakeSides_R2_Hub"' # ./Gen1_TakeSides_R1_Hub.mws.yaml, ./Gen1_TakeSides_R2_Hub.mws.yaml
+  - type: 'conditional'
+    if: 'townHallEventActive'
+    then:
+    - type: 'let'
+      var: 'nextPassage'
+      expr: 'townHallEventTurnCount < playerCount ? "Gen1_TakeSides_R1_VillageMeeting_02_Conversation" : "Gen1_TakeSides_R2_Hub"' # ./Gen1_TakeSides_R1_VillageMeeting_02_Conversation.mws.yaml, ./Gen1_TakeSides_R2_Hub.mws.yaml
+  # The announcement is inside the meeting's chain, so it makes no timeline entry.
+  - type: 'conditional'
+    if: 'townHallEventActive && townHallEventTurnCount >= playerCount && competitiveBonus != ""'
+    then:
+    - type: 'goto'
+      target: 'Gen1_TakeSides_R1_VillageMeeting_03_InvestmentAnnounced' # ./Gen1_TakeSides_R1_VillageMeeting_03_InvestmentAnnounced.mws.yaml
+      snapshot: false
   header:
   # ../.source/ATimeofWar_Eng_v8.cs:11433
   - type: 'image'

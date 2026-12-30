@@ -28,10 +28,18 @@ nodes:
   layout: 'setup'
   # ../en-US.restext:22 | "Click to continue..."
   label: 'restext://Click_ToContinue'
-  target: '${gentlemanVisited ? "Gen3_Warning_R2_FortuitousLetter_01_Delivery" : "Gen3_Warning_R3_Hub"}' # ./Gen3_Warning_R2_FortuitousLetter_01_Delivery.mws.yaml, ./Gen3_Warning_R3_Hub.mws.yaml
+  target: 'Gen3_Warning_R3_Hub' # ./Gen3_Warning_R3_Hub.mws.yaml
   # ../en-US.restext:270 | "Close"
   okay: 'restext://UIButton_Close'
   snapshot: true
+  onclose:
+  - type: 'conditional'
+    if: 'gentlemanVisited'
+    then:
+    - type: 'goto'
+      target: 'Gen3_Warning_R2_FortuitousLetter_01_Delivery' # ./Gen3_Warning_R2_FortuitousLetter_01_Delivery.mws.yaml
+      # ../en-US.restext:233 | "A Fortuitous Letter?"
+      snapshot: 'restext://Timeline_FortuitousLetterQuestion'
   header:
   # ../.source/ATimeofWar_Eng_v8.cs:13500
   - type: 'image'

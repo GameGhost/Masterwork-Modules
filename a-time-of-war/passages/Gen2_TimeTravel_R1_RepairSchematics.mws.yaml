@@ -32,10 +32,18 @@ nodes:
   layout: 'setup'
   # ../en-US.restext:22 | "Click to continue..."
   label: 'restext://Click_ToContinue'
-  target: '${guardVisited ? "Gen2_TimeTravel_R1_Duplicate_01_Encounter" : "Gen2_TimeTravel_R2_Hub"}' # ./Gen2_TimeTravel_R1_Duplicate_01_Encounter.mws.yaml, ./Gen2_TimeTravel_R2_Hub.mws.yaml
+  target: 'Gen2_TimeTravel_R2_Hub' # ./Gen2_TimeTravel_R2_Hub.mws.yaml
   # ../en-US.restext:270 | "Close"
   okay: 'restext://UIButton_Close'
   snapshot: true
+  onclose:
+  - type: 'conditional'
+    if: 'guardVisited'
+    then:
+    - type: 'goto'
+      target: 'Gen2_TimeTravel_R1_Duplicate_01_Encounter' # ./Gen2_TimeTravel_R1_Duplicate_01_Encounter.mws.yaml
+      # ../en-US.restext:936 | "Duplicitous Duplicate"
+      snapshot: 'restext://Gen2_TimeTravel_R1_RepairSchematics_Timeline'
   header:
   # ../.source/ATimeofWar_Eng_v8.cs:14041
   - type: 'image'

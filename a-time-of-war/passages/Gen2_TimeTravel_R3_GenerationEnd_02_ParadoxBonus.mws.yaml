@@ -22,6 +22,14 @@ nodes:
   # ../en-US.restext:270 | "Close"
   okay: 'restext://UIButton_Close'
   snapshot: true
+  onclose:
+  # The penalty is inside the chain. Without a Barracks it goes straight on, to a screen where the players answer.
+  - type: 'conditional'
+    if: '!barracksBuilt'
+    then:
+    - type: 'goto'
+      target: 'Gen2_TimeTravel_R3_GenerationEnd_03_BarracksPenalty' # ./Gen2_TimeTravel_R3_GenerationEnd_03_BarracksPenalty.mws.yaml
+      snapshot: false
   header:
   # ../.source/ATimeofWar_Eng_v8.cs:21006
   - type: 'image'

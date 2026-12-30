@@ -52,7 +52,7 @@ nodes:
   expr: 'blamedPlayer != "" ? "oneBlamed" : mostVotes == 0 ? "allSilent" : "noneSingledOut"'
 - type: 'let'
   var: 'nextPassage'
-  expr: 'blameOutcome == "oneBlamed" ? "Gen2_TimeTravel_R2_BlameGame_07_OneBlamed" : blameOutcome == "allSilent" ? "Gen2_TimeTravel_R3_Hub" : "Gen2_TimeTravel_R2_BlameGame_07_NoneSingledOut"' # ./Gen2_TimeTravel_R2_BlameGame_07_OneBlamed.mws.yaml, ./Gen2_TimeTravel_R3_Hub.mws.yaml, ./Gen2_TimeTravel_R2_BlameGame_07_NoneSingledOut.mws.yaml
+  expr: 'blameOutcome == "oneBlamed" ? "Gen2_TimeTravel_R2_BlameGame_07_OneBlamed" : "Gen2_TimeTravel_R2_BlameGame_07_NoneSingledOut"' # ./Gen2_TimeTravel_R2_BlameGame_07_OneBlamed.mws.yaml, ./Gen2_TimeTravel_R2_BlameGame_07_NoneSingledOut.mws.yaml
 - type: 'conditional'
   if: 'flagPurchaseCount > 0'
   then:
@@ -63,7 +63,14 @@ nodes:
     target: '${nextPassage}'
     # ../en-US.restext:270 | "Close"
     okay: 'restext://UIButton_Close'
-    snapshot: true
+    snapshot: false
+    onclose:
+    - type: 'conditional'
+      if: 'blameOutcome == "allSilent"'
+      then:
+      - type: 'goto'
+        target: 'Gen2_TimeTravel_R3_Hub' # ./Gen2_TimeTravel_R3_Hub.mws.yaml
+        snapshot: true
     header:
     # The flag that lies face up: buyers flip to the winning side.
     - type: 'conditional'
@@ -97,4 +104,11 @@ nodes:
     # ../en-US.restext:22 | "Click to continue..."
     label: 'restext://Click_ToContinue'
     target: '${nextPassage}'
-    snapshot: true
+    snapshot: false
+    onclick:
+    - type: 'conditional'
+      if: 'blameOutcome == "allSilent"'
+      then:
+      - type: 'goto'
+        target: 'Gen2_TimeTravel_R3_Hub' # ./Gen2_TimeTravel_R3_Hub.mws.yaml
+        snapshot: true

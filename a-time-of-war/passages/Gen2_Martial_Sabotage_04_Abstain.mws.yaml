@@ -28,7 +28,16 @@ nodes:
   target: '${round == 7 ? "Gen2_Martial_R1_Messenger_01_Arrival" : "Gen2_Martial_R2_Quartering_01_Request"}' # ./Gen2_Martial_R1_Messenger_01_Arrival.mws.yaml, ./Gen2_Martial_R2_Quartering_01_Request.mws.yaml
   # ../en-US.restext:270 | "Close"
   okay: 'restext://UIButton_Close'
-  snapshot: true
+  snapshot: false
+  onclose:
+  # Only the messenger's question makes a timeline entry. Without the messenger, the chain goes on.
+  - type: 'conditional'
+    if: 'round == 7 && guardVisited'
+    then:
+    - type: 'goto'
+      target: 'Gen2_Martial_R1_Messenger_01_Arrival' # ./Gen2_Martial_R1_Messenger_01_Arrival.mws.yaml
+      # ../en-US.restext:439 | "A Messenger Arrives"
+      snapshot: 'restext://Gen2_Martial_R1_Messenger_01_Arrival_Title'
   header:
   # ../.source/ATimeofWar_Eng_v8.cs:21708
   - type: 'image'
