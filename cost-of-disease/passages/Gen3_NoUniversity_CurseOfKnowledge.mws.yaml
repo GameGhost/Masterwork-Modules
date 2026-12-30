@@ -39,12 +39,13 @@ nodes:
       - type: 'let'
         var: 'nextPassage'
         expr: '"Gen3_NoUniversity_R1_DistrustInMedicine"' # ./Gen3_NoUniversity_R1_DistrustInMedicine.mws.yaml
-    # Nobody to blame when nobody made the cure, and no parent to study when nobody took an Immortality card
+    # Nobody to blame when nobody made the cure, and no parent to study when nobody took an Immortality card.
+    # The next hub makes a timeline entry.
     - if: 'round == 16 && immortalScientistCount == 0'
       then:
-      - type: 'let'
-        var: 'nextPassage'
-        expr: '"Gen3_NoUniversity_R2_Hub"' # ./Gen3_NoUniversity_R2_Hub.mws.yaml
+      - type: 'goto'
+        target: 'Gen3_NoUniversity_R2_Hub' # ./Gen3_NoUniversity_R2_Hub.mws.yaml
+        snapshot: true
     - if: 'round == 16'
       then:
       - type: 'let'

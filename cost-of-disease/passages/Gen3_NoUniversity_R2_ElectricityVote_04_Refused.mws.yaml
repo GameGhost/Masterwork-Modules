@@ -49,7 +49,7 @@ nodes:
       expr: '"Gen3_Shared_ImmortalityEffect_01_Announcement"' # ./Gen3_Shared_ImmortalityEffect_01_Announcement.mws.yaml
   # The effects of immortality are part of the same scene, so they make no timeline entry.
   - type: 'conditional'
-    if: '!noImmortalityCards && !deathEffectApplied'
+    if: '!noImmortalityCards && !deathEffectApplied && immortalScientistCount > 0'
     then:
     - type: 'goto'
       target: 'Gen3_Shared_ImmortalityEffect_01_Announcement' # ./Gen3_Shared_ImmortalityEffect_01_Announcement.mws.yaml
