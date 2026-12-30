@@ -6,6 +6,24 @@ passage_id: 'Gen3_Privatized_BattledomeRules'
 title: 'restext://Gen3_Privatized_BattledomeRules_Title'
 layout: 'narration'
 nodes:
+- type: 'switch'
+  on: 'playerCount'
+  cases:
+  - match: 2
+    nodes:
+    - type: 'let'
+      var: 'playerCountText'
+      expr: '"restext://Number_Two_Lower"'
+  - match: 3
+    nodes:
+    - type: 'let'
+      var: 'playerCountText'
+      expr: '"restext://Number_Three_Lower"'
+  - match: 4
+    nodes:
+    - type: 'let'
+      var: 'playerCountText'
+      expr: '"restext://Number_Four_Lower"'
 # ../.source/FearoftheUnknown_Eng_v15.cs:26658
 - type: 'text'
   # ../en-US.restext:1642 | "The End of this Generatio..."
@@ -53,7 +71,7 @@ nodes:
 # ../.source/FearoftheUnknown_Eng_v15.cs:26720
 - type: 'assign'
   var: 'privatizedSetupShown'
-  expr: '1'
+  expr: 'true'
 # ../.source/FearoftheUnknown_Eng_v15.cs:26719
 - type: 'break'
   style: 'paragraph'

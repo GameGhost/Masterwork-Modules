@@ -6,6 +6,26 @@ passage_id: 'Gen2_Foreign_R2_WitchHunt_04_CurseRemoved'
 title: 'restext://Gen2_Foreign_R2_WitchHunt_04_CurseRemoved_Title'
 layout: 'narration'
 nodes:
+- type: 'let'
+  var: 'apprenticeText'
+  expr: 'apprenticeSuspect == "butchersApprentice" ? "restext://Townsperson_ButchersApprentice" : "restext://Townsperson_BlacksmithsApprentice"'
+- type: 'switch'
+  on: 'apprenticeLastHexLocation'
+  cases:
+  - match: 'farmersApprentice'
+    nodes:
+    - type: 'let'
+      var: 'hexLocationText'
+      expr: '"restext://Townsperson_FarmersApprentice"'
+  - match: 'blacksmithsApprentice'
+    nodes:
+    - type: 'let'
+      var: 'hexLocationText'
+      expr: '"restext://Townsperson_BlacksmithsApprentice"'
+  default:
+  - type: 'let'
+    var: 'hexLocationText'
+    expr: '"restext://Location_LaborersUnion"'
 # A player's name, or what the apprentice is called.
 - type: 'foreach'
   var: 'player'
@@ -22,11 +42,11 @@ nodes:
   then:
   - type: 'let'
     var: 'witchText'
-    expr: 'apprenticeSuspect'
+    expr: 'apprenticeText'
 # ../.source/FearoftheUnknown_Eng_v15.cs:10115
 - type: 'assign'
   var: 'witchHuntOutcome'
-  expr: '1'
+  expr: '"witchKilled"'
 # ../.source/FearoftheUnknown_Eng_v15.cs:10119
 - type: 'text'
   # ../en-US.restext:165 | "**Letter from {playerName..."

@@ -21,6 +21,23 @@ nodes:
   - type: 'assign'
     var: 'firstHexedLocation'
     expr: 'apprenticeFirstHexLocation'
+- type: 'switch'
+  on: 'firstHexedLocation'
+  cases:
+  - match: 'church'
+    nodes:
+    - type: 'let'
+      var: 'hexedLocationText'
+      expr: '"restext://Location_Church"'
+  - match: 'travelingCaravan'
+    nodes:
+    - type: 'let'
+      var: 'hexedLocationText'
+      expr: '"restext://Location_TravelingCaravan"'
+  default:
+  - type: 'let'
+    var: 'hexedLocationText'
+    expr: '"restext://Location_LaborersUnion"'
 - type: 'popup'
   layout: 'setup'
   header:

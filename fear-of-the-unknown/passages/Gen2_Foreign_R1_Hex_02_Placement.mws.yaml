@@ -21,6 +21,23 @@ nodes:
   - type: 'assign'
     var: 'secondHexedLocation'
     expr: 'apprenticeSecondHexLocation'
+- type: 'switch'
+  on: 'secondHexedLocation'
+  cases:
+  - match: 'park'
+    nodes:
+    - type: 'let'
+      var: 'hexedLocationText'
+      expr: '"restext://Location_Park"'
+  - match: 'buildersOffice'
+    nodes:
+    - type: 'let'
+      var: 'hexedLocationText'
+      expr: '"restext://Location_BuildersOffice"'
+  default:
+  - type: 'let'
+    var: 'hexedLocationText'
+    expr: '"restext://Location_Cemetery"'
 - type: 'popup'
   layout: 'setup'
   header:

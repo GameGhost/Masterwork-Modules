@@ -8,9 +8,39 @@ tags:
 - 'END'
 layout: 'narration'
 nodes:
+- type: 'switch'
+  on: 'newspaper'
+  cases:
+  - match: 'ledger'
+    nodes:
+    - type: 'let'
+      var: 'newspaperTitle'
+      expr: '"restext://Title_Ledger"'
+  - match: 'gazette'
+    nodes:
+    - type: 'let'
+      var: 'newspaperTitle'
+      expr: '"restext://Title_Gazette"'
+  - match: 'mercury'
+    nodes:
+    - type: 'let'
+      var: 'newspaperTitle'
+      expr: '"restext://Title_Mercury"'
+  - match: 'villageVoice'
+    nodes:
+    - type: 'let'
+      var: 'newspaperTitle'
+      expr: '"restext://Title_VillageVoice"'
+  default:
+  - type: 'let'
+    var: 'newspaperTitle'
+    expr: '"restext://Title_Examiner"'
+- type: 'let'
+  var: 'newspaperName'
+  expr: '"restext://NewspaperName_TownAndTitle"'
 # ../.source/FearoftheUnknown_Eng_v15.cs:3387
 - type: 'conditional'
-  if: 'revengePlotResolved == 0'
+  if: '!revengePlotResolved'
   then:
   # ../.source/FearoftheUnknown_Eng_v15.cs:3390
   - type: 'popup'

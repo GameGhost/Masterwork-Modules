@@ -8,6 +8,36 @@ title: 'restext://Gen1_Mania_RevengeToken_02_Claimed_Title'
 subtitle: 'restext://Gen1_Mania_RevengeToken_02_Claimed_Subtitle'
 layout: 'narration'
 nodes:
+- type: 'switch'
+  on: 'newspaper'
+  cases:
+  - match: 'ledger'
+    nodes:
+    - type: 'let'
+      var: 'newspaperTitle'
+      expr: '"restext://Title_Ledger"'
+  - match: 'gazette'
+    nodes:
+    - type: 'let'
+      var: 'newspaperTitle'
+      expr: '"restext://Title_Gazette"'
+  - match: 'mercury'
+    nodes:
+    - type: 'let'
+      var: 'newspaperTitle'
+      expr: '"restext://Title_Mercury"'
+  - match: 'villageVoice'
+    nodes:
+    - type: 'let'
+      var: 'newspaperTitle'
+      expr: '"restext://Title_VillageVoice"'
+  default:
+  - type: 'let'
+    var: 'newspaperTitle'
+    expr: '"restext://Title_Examiner"'
+- type: 'let'
+  var: 'newspaperName'
+  expr: '"restext://NewspaperName_TownAndTitle"'
 # ../.source/FearoftheUnknown_Eng_v15.cs:16462
 - type: 'text'
   # ../en-US.restext:1113 | "**Excerpt - {newspaperNam..."
@@ -15,7 +45,7 @@ nodes:
 # ../.source/FearoftheUnknown_Eng_v15.cs:16472
 - type: 'assign'
   var: 'witchHuntSetupShown'
-  expr: '1'
+  expr: 'true'
 # ../.source/FearoftheUnknown_Eng_v15.cs:16471
 - type: 'break'
   style: 'paragraph'

@@ -10,6 +10,41 @@ tags:
 - 'HUB'
 layout: 'hub_early'
 nodes:
+- type: 'switch'
+  on: 'playerCount'
+  cases:
+  - match: 2
+    nodes:
+    - type: 'let'
+      var: 'playerCountText'
+      expr: '"restext://Number_Two_Lower"'
+  - match: 3
+    nodes:
+    - type: 'let'
+      var: 'playerCountText'
+      expr: '"restext://Number_Three_Lower"'
+  - match: 4
+    nodes:
+    - type: 'let'
+      var: 'playerCountText'
+      expr: '"restext://Number_Four_Lower"'
+- type: 'switch'
+  on: 'firstHexedLocation'
+  cases:
+  - match: 'church'
+    nodes:
+    - type: 'let'
+      var: 'hexedLocationText'
+      expr: '"restext://Location_Church"'
+  - match: 'travelingCaravan'
+    nodes:
+    - type: 'let'
+      var: 'hexedLocationText'
+      expr: '"restext://Location_TravelingCaravan"'
+  default:
+  - type: 'let'
+    var: 'hexedLocationText'
+    expr: '"restext://Location_LaborersUnion"'
 # ../.source/FearoftheUnknown_Eng_v15.cs:2666
 - type: 'assign'
   var: 'round'
@@ -54,7 +89,7 @@ nodes:
       # ../.source/FearoftheUnknown_Eng_v15.cs:2706
       - type: 'assign'
         var: 'blameForeignersStarted'
-        expr: '1'
+        expr: 'true'
       # ../.source/FearoftheUnknown_Eng_v15.cs:2707
       - type: 'switch'
         on: 'playerCount'
@@ -94,8 +129,7 @@ nodes:
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:2751
 - type: 'conditional'
-  # ../en-US.restext:297 | "Church"
-  if: 'firstHexedLocation == "restext://Location_Church"'
+  if: 'firstHexedLocation == "church"'
   then:
   # ../.source/FearoftheUnknown_Eng_v15.cs:2755
   - type: 'section'
@@ -210,7 +244,7 @@ nodes:
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:2891
 - type: 'conditional'
-  if: 'revengePlotResolved == 0'
+  if: '!revengePlotResolved'
   then:
   # ../.source/FearoftheUnknown_Eng_v15.cs:2895
   - type: 'section'

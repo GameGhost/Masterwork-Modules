@@ -9,11 +9,11 @@ nodes:
 # ../.source/FearoftheUnknown_Eng_v15.cs:13454
 - type: 'assign'
   var: 'isolationSetupShown'
-  expr: '0'
+  expr: 'false'
 # ../.source/FearoftheUnknown_Eng_v15.cs:13455
 - type: 'conditional'
   conditions:
-  - if: 'caravanPath == 0'
+  - if: 'caravanPath == "foreign"'
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:13457
     - type: 'let'
@@ -22,7 +22,7 @@ nodes:
     # ../.source/FearoftheUnknown_Eng_v15.cs:13457
     - type: 'goto'
       target: '${_rnd_caravanOrForeign3}'
-  - if: 'caravanPath == 1'
+  - if: 'caravanPath == "isolation"'
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:13461
     - type: 'switch'
@@ -57,7 +57,7 @@ nodes:
           target: '${_rnd_caravanOrIsolation3}'
 # ../.source/FearoftheUnknown_Eng_v15.cs:13474
 - type: 'conditional'
-  if: 'caravanPath == 2'
+  if: 'caravanPath == "tension"'
   then:
   # ../.source/FearoftheUnknown_Eng_v15.cs:13476
   - type: 'switch'
@@ -90,10 +90,3 @@ nodes:
       # ../.source/FearoftheUnknown_Eng_v15.cs:13486
       - type: 'goto'
         target: '${_rnd_caravanOrTension3}'
-# ../.source/FearoftheUnknown_Eng_v15.cs:13489
-- type: 'conditional'
-  if: 'caravanPath != 0 && caravanPath != 1 && round != 10 && round != 11 && caravanPath != 2 && round != 13 && round != 14 && round != 6'
-  then:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:13491
-  - type: 'goto'
-    target: 'Shared_CaravanVisit_02_Visit' # ./Shared_CaravanVisit_02_Visit.mws.yaml

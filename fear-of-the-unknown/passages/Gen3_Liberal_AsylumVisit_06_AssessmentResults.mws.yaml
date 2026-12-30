@@ -43,21 +43,17 @@ nodes:
   then:
   # ../.source/FearoftheUnknown_Eng_v15.cs:37905
   - type: 'conditional'
-    if: 'assessmentReport == "" || assessmentReport == 0'
+    if: 'assessmentReport == ""'
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:37907
     - type: 'assign'
       var: 'assessmentReport'
-      expr: 'rand_between(1, 5, "Gen3_Liberal_AsylumVisit_06_AssessmentResults_AssessmentReport")'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:37909
-  - type: 'assign'
-    var: 'assessmentReportShown'
-    expr: 'assessmentReport'
+      expr: '["physicianVisits", "electroTherapy", "homeCare", "nightRestraints", "medication"][rand_between(0, 4, "Gen3_Liberal_AsylumVisit_06_AssessmentResults_AssessmentReport")]'
   # ../.source/FearoftheUnknown_Eng_v15.cs:37910
   - type: 'switch'
-    on: 'assessmentReportShown'
+    on: 'assessmentReport'
     cases:
-    - match: 1
+    - match: 'physicianVisits'
       nodes:
       # ../.source/FearoftheUnknown_Eng_v15.cs:37912
       - type: 'text'
@@ -66,7 +62,7 @@ nodes:
       # ../.source/FearoftheUnknown_Eng_v15.cs:37921
       - type: 'break'
         style: 'paragraph'
-    - match: 2
+    - match: 'electroTherapy'
       nodes:
       # ../.source/FearoftheUnknown_Eng_v15.cs:37927
       - type: 'text'
@@ -75,7 +71,7 @@ nodes:
       # ../.source/FearoftheUnknown_Eng_v15.cs:37933
       - type: 'break'
         style: 'paragraph'
-    - match: 3
+    - match: 'homeCare'
       nodes:
       # ../.source/FearoftheUnknown_Eng_v15.cs:37939
       - type: 'text'
@@ -84,7 +80,7 @@ nodes:
       # ../.source/FearoftheUnknown_Eng_v15.cs:37944
       - type: 'break'
         style: 'paragraph'
-    - match: 4
+    - match: 'nightRestraints'
       nodes:
       # ../.source/FearoftheUnknown_Eng_v15.cs:37950
       - type: 'text'
@@ -93,7 +89,7 @@ nodes:
       # ../.source/FearoftheUnknown_Eng_v15.cs:37953
       - type: 'break'
         style: 'paragraph'
-    - match: 5
+    - match: 'medication'
       nodes:
       # ../.source/FearoftheUnknown_Eng_v15.cs:37959
       - type: 'text'
@@ -128,33 +124,33 @@ nodes:
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:38003
     - type: 'switch'
-      on: 'assessmentReportShown'
+      on: 'assessmentReport'
       cases:
-      - match: 1
+      - match: 'physicianVisits'
         nodes:
         # ../.source/FearoftheUnknown_Eng_v15.cs:38009
         - type: 'image'
           asset: 'image://setup/Money_Icon'
           style: 'setup-image'
-      - match: 2
+      - match: 'electroTherapy'
         nodes:
         # ../.source/FearoftheUnknown_Eng_v15.cs:38030
         - type: 'image'
           asset: 'image://setup/MaladjustmentBack'
           style: 'setup-image'
-      - match: 3
+      - match: 'homeCare'
         nodes:
         # ../.source/FearoftheUnknown_Eng_v15.cs:38052
         - type: 'image'
           asset: 'image://setup/Caretaker'
           style: 'setup-image'
-      - match: 4
+      - match: 'nightRestraints'
         nodes:
         # ../.source/FearoftheUnknown_Eng_v15.cs:38078
         - type: 'image'
           asset: 'image://setup/MaladjustmentBack'
           style: 'setup-image'
-      - match: 5
+      - match: 'medication'
         nodes:
         # ../.source/FearoftheUnknown_Eng_v15.cs:38096
         - type: 'image'
@@ -171,9 +167,9 @@ nodes:
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:38003
     - type: 'switch'
-      on: 'assessmentReportShown'
+      on: 'assessmentReport'
       cases:
-      - match: 1
+      - match: 'physicianVisits'
         nodes:
         # ../.source/FearoftheUnknown_Eng_v15.cs:38012
         - type: 'text'
@@ -186,7 +182,7 @@ nodes:
         - type: 'text'
           # ../en-US.restext:113 | "Then, return your {icon:c..."
           value: 'restext://Directive_ReturnCreepyMarkerStart'
-      - match: 2
+      - match: 'electroTherapy'
         nodes:
         # ../.source/FearoftheUnknown_Eng_v15.cs:38033
         - type: 'text'
@@ -199,7 +195,7 @@ nodes:
         - type: 'text'
           # ../en-US.restext:113 | "Then, return your {icon:c..."
           value: 'restext://Directive_ReturnCreepyMarkerStart'
-      - match: 3
+      - match: 'homeCare'
         nodes:
         # ../.source/FearoftheUnknown_Eng_v15.cs:38055
         - type: 'text'
@@ -212,7 +208,7 @@ nodes:
         - type: 'text'
           # ../en-US.restext:113 | "Then, return your {icon:c..."
           value: 'restext://Directive_ReturnCreepyMarkerStart'
-      - match: 4
+      - match: 'nightRestraints'
         nodes:
         # ../.source/FearoftheUnknown_Eng_v15.cs:38081
         - type: 'text'
@@ -225,7 +221,7 @@ nodes:
         - type: 'text'
           # ../en-US.restext:113 | "Then, return your {icon:c..."
           value: 'restext://Directive_ReturnCreepyMarkerStart'
-      - match: 5
+      - match: 'medication'
         nodes:
         # ../.source/FearoftheUnknown_Eng_v15.cs:38102
         - type: 'text'

@@ -10,6 +10,26 @@ tags:
 - 'HUB'
 layout: 'hub_late'
 nodes:
+- type: 'switch'
+  on: 'asylumProgram'
+  cases:
+  - match: 'laborUnion'
+    nodes:
+    - type: 'let'
+      var: 'asylumProgramText'
+      expr: '"restext://AsylumProgram_AsylumLaborUnion"'
+  - match: 'keyToTheAsylum'
+    nodes:
+    - type: 'let'
+      var: 'asylumProgramText'
+      expr: '"restext://AsylumProgram_KeyToTheAsylum"'
+  default:
+  - type: 'let'
+    var: 'asylumProgramText'
+    expr: '"restext://AsylumProgram_AsylumShare"'
+- type: 'let'
+  var: 'wardenName'
+  expr: 'warden == "butcher" ? "restext://Warden_TheButcher" : "restext://Warden_TheBloodsmith"'
 # ../.source/FearoftheUnknown_Eng_v15.cs:7493
 - type: 'assign'
   var: 'round'
@@ -48,7 +68,7 @@ nodes:
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:7540
 - type: 'conditional'
-  if: 'donationOutcome == 1'
+  if: 'donationOutcome == "asylum"'
   then:
   # ../.source/FearoftheUnknown_Eng_v15.cs:7544
   - type: 'section'
@@ -101,11 +121,11 @@ nodes:
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:7598
 - type: 'conditional'
-  if: 'creatureKilled == 0'
+  if: '!creatureKilled'
   then:
   # ../.source/FearoftheUnknown_Eng_v15.cs:7600
   - type: 'conditional'
-    if: 'creatureRequestOutcome == 1'
+    if: 'creatureRequestOutcome == "notMet"'
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:7605
     - type: 'section'

@@ -51,8 +51,8 @@ nodes:
   onclick:
   # ../.source/FearoftheUnknown_Eng_v15.cs:5236
   - type: 'assign'
-    var: 'trialBribePaid'
-    expr: '1'
+    var: 'trialOutcome'
+    expr: '"success"'
 # ../.source/FearoftheUnknown_Eng_v15.cs:5226
 - type: 'break'
   style: 'paragraph'
@@ -63,11 +63,7 @@ nodes:
   target: 'Gen3_Isolation_Smuggling_03_TrialResult' # ./Gen3_Isolation_Smuggling_03_TrialResult.mws.yaml
   snapshot: true
   onclick:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:5243
-  - type: 'assign'
-    var: 'trialBribePaid'
-    expr: '0'
   # ../.source/FearoftheUnknown_Eng_v15.cs:5244
   - type: 'assign'
     var: 'trialOutcome'
-    expr: 'rand_between(0, 2, "Gen3_Isolation_Smuggling_02_Trial_TrialOutcome")'
+    expr: '["success", "convicted", "caseDropped"][rand_between(0, 2, "Gen3_Isolation_Smuggling_02_Trial_TrialOutcome")]'

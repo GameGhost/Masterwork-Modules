@@ -6,6 +6,58 @@ passage_id: 'Gen3_Liberal_R1_AsylumProgram_04_ProgramName'
 title: 'restext://Title_TheMenagerieNameProgram'
 layout: 'narration'
 nodes:
+- type: 'switch'
+  on: 'menagerieField'
+  cases:
+  - match: 'biology'
+    nodes:
+    - type: 'let'
+      var: 'menagerieFieldText'
+      expr: '"restext://Focus_Biology"'
+  - match: 'chemistry'
+    nodes:
+    - type: 'let'
+      var: 'menagerieFieldText'
+      expr: '"restext://Focus_Chemistry"'
+  - match: 'engineering'
+    nodes:
+    - type: 'let'
+      var: 'menagerieFieldText'
+      expr: '"restext://Focus_Engineering"'
+  default:
+  - type: 'let'
+    var: 'menagerieFieldText'
+    expr: '"restext://Focus_Occult"'
+- type: 'switch'
+  on: 'newspaper'
+  cases:
+  - match: 'ledger'
+    nodes:
+    - type: 'let'
+      var: 'newspaperTitle'
+      expr: '"restext://Title_Ledger"'
+  - match: 'gazette'
+    nodes:
+    - type: 'let'
+      var: 'newspaperTitle'
+      expr: '"restext://Title_Gazette"'
+  - match: 'mercury'
+    nodes:
+    - type: 'let'
+      var: 'newspaperTitle'
+      expr: '"restext://Title_Mercury"'
+  - match: 'villageVoice'
+    nodes:
+    - type: 'let'
+      var: 'newspaperTitle'
+      expr: '"restext://Title_VillageVoice"'
+  default:
+  - type: 'let'
+    var: 'newspaperTitle'
+    expr: '"restext://Title_Examiner"'
+- type: 'let'
+  var: 'newspaperName'
+  expr: '"restext://NewspaperName_TownAndTitle"'
 # ../.source/FearoftheUnknown_Eng_v15.cs:29426
 - type: 'conditional'
   if: '!menagerieName_submitted'
@@ -42,22 +94,19 @@ nodes:
 - type: 'switch'
   on: 'menagerieField'
   cases:
-  # ../en-US.restext:137 | "Engineering"
-  - match: 'restext://Focus_Engineering'
+  - match: 'engineering'
     nodes:
     # ../.source/FearoftheUnknown_Eng_v15.cs:29465
     - type: 'text'
       # ../en-US.restext:1830 | "A new wing of the facilit..."
       value: 'restext://Gen3_Liberal_R1_AsylumProgram_04_ProgramName_Narrative_Engineering_Fragment'
-  # ../en-US.restext:136 | "Chemistry"
-  - match: 'restext://Focus_Chemistry'
+  - match: 'chemistry'
     nodes:
     # ../.source/FearoftheUnknown_Eng_v15.cs:29469
     - type: 'text'
       # ../en-US.restext:1831 | "Using new advances in con..."
       value: 'restext://Gen3_Liberal_R1_AsylumProgram_04_ProgramName_Narrative_Chemistry_Fragment'
-  # ../en-US.restext:135 | "Biology"
-  - match: 'restext://Focus_Biology'
+  - match: 'biology'
     nodes:
     # ../.source/FearoftheUnknown_Eng_v15.cs:29473
     - type: 'text'

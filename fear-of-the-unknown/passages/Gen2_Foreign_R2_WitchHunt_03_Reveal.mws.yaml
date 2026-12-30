@@ -6,6 +6,9 @@ passage_id: 'Gen2_Foreign_R2_WitchHunt_03_Reveal'
 title: 'restext://Gen2_Foreign_R2_WitchHunt_03_Reveal_Title'
 layout: 'narration'
 nodes:
+- type: 'let'
+  var: 'apprenticeText'
+  expr: 'apprenticeSuspect == "butchersApprentice" ? "restext://Townsperson_ButchersApprentice" : "restext://Townsperson_BlacksmithsApprentice"'
 # A player's name, or what the apprentice is called.
 - type: 'foreach'
   var: 'player'
@@ -22,7 +25,7 @@ nodes:
   then:
   - type: 'let'
     var: 'witchText'
-    expr: 'apprenticeSuspect'
+    expr: 'apprenticeText'
 # ../.source/FearoftheUnknown_Eng_v15.cs:9848
 - type: 'text'
   # ../en-US.restext:738 | "Each player with a finger..."
@@ -93,7 +96,7 @@ nodes:
   then:
   # ../.source/FearoftheUnknown_Eng_v15.cs:9917
   - type: 'link'
-    label: '{apprenticeSuspect}'
+    label: '{apprenticeText}'
     target: '${nextPassage}'
     snapshot: true
     onclick:

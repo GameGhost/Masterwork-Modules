@@ -6,6 +6,12 @@ passage_id: 'Gen3_Privatized_JunkPalace_02_PlanRevealed'
 title: 'restext://Gen3_Privatized_JunkPalace_02_PlanRevealed_Title'
 layout: 'narration'
 nodes:
+- type: 'let'
+  var: 'wardenName'
+  expr: 'warden == "butcher" ? "restext://Warden_TheButcher" : "restext://Warden_TheBloodsmith"'
+- type: 'let'
+  var: 'junkPalacePenaltyText'
+  expr: 'junkPalacePenalty == "vpLoss" ? "restext://Gen3_Privatized_R1_Intro_01_ConductingBusiness_JunkPalacePenalty_1" : "restext://Gen3_Privatized_R1_Intro_01_ConductingBusiness_JunkPalacePenalty_2"'
 # ../.source/FearoftheUnknown_Eng_v15.cs:33635
 - type: 'text'
   # ../en-US.restext:2129 | "**Carefully pick up the S..."
@@ -17,7 +23,7 @@ nodes:
 # The source's reveal link goes straight on in this case. A goto in a popup's content does nothing,
 # so this is a link in place of the popup.
 - type: 'conditional'
-  if: 'creatureKilled != 1 && creatureRequestOutcome == 1'
+  if: '!creatureKilled && creatureRequestOutcome == "notMet"'
   then:
   # ../.source/FearoftheUnknown_Eng_v15.cs:33644
   - type: 'link'
@@ -37,7 +43,7 @@ nodes:
     content:
     # ../.source/FearoftheUnknown_Eng_v15.cs:33650
     - type: 'conditional'
-      if: 'creatureKilled == 1'
+      if: 'creatureKilled'
       then:
       # ../.source/FearoftheUnknown_Eng_v15.cs:33652
       - type: 'text'
@@ -70,7 +76,7 @@ nodes:
         style: 'paragraph'
       # ../.source/FearoftheUnknown_Eng_v15.cs:33674
       - type: 'text'
-        value: '{junkPalacePenalty}'
+        value: '{junkPalacePenaltyText}'
       # ../.source/FearoftheUnknown_Eng_v15.cs:33675
       - type: 'break'
         style: 'paragraph'
@@ -112,7 +118,7 @@ nodes:
         style: 'paragraph'
       # ../.source/FearoftheUnknown_Eng_v15.cs:33709
       - type: 'text'
-        value: '{junkPalacePenalty}'
+        value: '{junkPalacePenaltyText}'
       # ../.source/FearoftheUnknown_Eng_v15.cs:33710
       - type: 'break'
         style: 'paragraph'

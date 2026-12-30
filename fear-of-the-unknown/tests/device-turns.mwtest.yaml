@@ -18,7 +18,7 @@ tests:
   - follow: Choice_TheLaborersUnion
   - expect:
       passage: Gen2_Foreign_R1_Intro_08_HexPlacement
-      vars: { firstHexLocation: { A: 'restext://Location_Church', B: 'restext://Location_LaborersUnion' }, firstHexedLocation: 'restext://Location_LaborersUnion' }
+      vars: { firstHexLocation: { A: 'church', B: 'laborersUnion' }, firstHexedLocation: 'laborersUnion' }
 
 - name: 'Four players each choose a second Location to hex, and the witch''s choice counts'
   start: Gen2_Foreign_R1_Hex_01_LocationSelect
@@ -37,8 +37,8 @@ tests:
   - expect:
       passage: Gen2_Foreign_R1_Hex_02_Placement
       vars:
-        secondHexLocation: { A: 'restext://Location_Park', B: 'restext://Location_Cemetery', C: 'restext://Location_BuildersOffice', D: 'restext://Location_Park' }
-        secondHexedLocation: 'restext://Location_BuildersOffice'
+        secondHexLocation: { A: 'park', B: 'cemetery', C: 'buildersOffice', D: 'park' }
+        secondHexedLocation: 'buildersOffice'
 
 - name: 'When the apprentice is the witch, the apprentice''s own Location is hexed'
   start: Gen2_Foreign_R1_Intro_08_HexPlacement
@@ -47,10 +47,10 @@ tests:
     players: ['A', 'B', 'C']
     playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
     witch: 'apprentice'
-    firstHexLocation: { A: 'restext://Location_Church', B: 'restext://Location_Church', C: 'restext://Location_Church' }
-    apprenticeFirstHexLocation: 'restext://Location_TravelingCaravan'
+    firstHexLocation: { A: 'church', B: 'church', C: 'church' }
+    apprenticeFirstHexLocation: 'travelingCaravan'
   steps:
-  - expect: { vars: { firstHexedLocation: 'restext://Location_TravelingCaravan' } }
+  - expect: { vars: { firstHexedLocation: 'travelingCaravan' } }
 
 - name: 'Three players each see their own Obsession'
   start: Gen2_Shared_R1_Obsession_02_ObsessionCard

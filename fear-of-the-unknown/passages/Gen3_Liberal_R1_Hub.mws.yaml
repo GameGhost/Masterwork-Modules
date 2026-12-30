@@ -23,13 +23,13 @@ nodes:
     - type: 'switch'
       on: 'creatureRequestOutcome'
       cases:
-      - match: 2
+      - match: 'met'
         nodes:
         # ../.source/FearoftheUnknown_Eng_v15.cs:4573
         - type: 'image'
           asset: 'image://setup/VillageChronicleCover'
           style: 'setup-image'
-      - match: 1
+      - match: 'notMet'
         nodes:
         # ../.source/FearoftheUnknown_Eng_v15.cs:4585
         - type: 'image'
@@ -39,7 +39,7 @@ nodes:
     - type: 'switch'
       on: 'creatureRequestOutcome'
       cases:
-      - match: 2
+      - match: 'met'
         nodes:
         # ../.source/FearoftheUnknown_Eng_v15.cs:4574
         - type: 'text'
@@ -48,7 +48,7 @@ nodes:
         # ../.source/FearoftheUnknown_Eng_v15.cs:4580
         - type: 'break'
           style: 'paragraph'
-      - match: 1
+      - match: 'notMet'
         nodes:
         # ../.source/FearoftheUnknown_Eng_v15.cs:4586
         - type: 'text'
@@ -126,7 +126,7 @@ nodes:
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:4679
 - type: 'conditional'
-  if: 'creatureRequestOutcome == 1'
+  if: 'creatureRequestOutcome == "notMet"'
   then:
   # ../.source/FearoftheUnknown_Eng_v15.cs:4683
   - type: 'section'
@@ -163,7 +163,7 @@ nodes:
     layout: 'end_of_round'
     # ../en-US.restext:29 | "Click here to continue to..."
     label: 'restext://Click_ContinueNextRound'
-    target: '${creatureRequestOutcome == 1 && creatureKilled == 0 ? "Gen3_Shared_Hunt_01_Clues" : "Gen3_Liberal_R1_AsylumProgram_01_Aid"}' # ./Gen3_Shared_Hunt_01_Clues.mws.yaml, ./Gen3_Liberal_R1_AsylumProgram_01_Aid.mws.yaml
+    target: '${creatureRequestOutcome == "notMet" && !creatureKilled ? "Gen3_Shared_Hunt_01_Clues" : "Gen3_Liberal_R1_AsylumProgram_01_Aid"}' # ./Gen3_Shared_Hunt_01_Clues.mws.yaml, ./Gen3_Liberal_R1_AsylumProgram_01_Aid.mws.yaml
     # ../en-US.restext:344 | "End of Round"
     okay: 'restext://UIButton_EndOfRound'
     onclose:

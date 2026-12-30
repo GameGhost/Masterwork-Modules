@@ -4,6 +4,9 @@ format: 'mws/0.6'
 passage_id: 'Gen2_Foreign_R2_RumorMill_02_Rumor'
 layout: 'narration'
 nodes:
+- type: 'let'
+  var: 'apprenticeText'
+  expr: 'apprenticeSuspect == "butchersApprentice" ? "restext://Townsperson_ButchersApprentice" : "restext://Townsperson_BlacksmithsApprentice"'
 # ../.source/FearoftheUnknown_Eng_v15.cs:10556
 - type: 'text'
   # ../en-US.restext:287 | "**Carefully pick up this ..."
@@ -35,6 +38,26 @@ nodes:
   - type: 'conditional'
     if: 'investigatedSuspect == "apprentice"'
     then:
+    - type: 'let'
+      var: 'hexLocation'
+      expr: 'apprenticeSecondHexLocation'
+    - type: 'switch'
+      on: 'hexLocation'
+      cases:
+      - match: 'park'
+        nodes:
+        - type: 'let'
+          var: 'hexLocationText'
+          expr: '"restext://Location_Park"'
+      - match: 'buildersOffice'
+        nodes:
+        - type: 'let'
+          var: 'hexLocationText'
+          expr: '"restext://Location_BuildersOffice"'
+      default:
+      - type: 'let'
+        var: 'hexLocationText'
+        expr: '"restext://Location_Cemetery"'
     - type: 'text'
       # ../en-US.restext:782 | "**{apprenticeSuspect} hex..."
       value: 'restext://Gen2_Foreign_R2_RumorMill_02_Rumor_Narrative_ApprenticeHexing_Fragment'
@@ -50,8 +73,25 @@ nodes:
           var: 'suspectText'
           expr: 'playerName[player]'
         - type: 'let'
-          var: 'hexLocationText'
+          var: 'hexLocation'
           expr: 'secondHexLocation[player]'
+    - type: 'switch'
+      on: 'hexLocation'
+      cases:
+      - match: 'park'
+        nodes:
+        - type: 'let'
+          var: 'hexLocationText'
+          expr: '"restext://Location_Park"'
+      - match: 'buildersOffice'
+        nodes:
+        - type: 'let'
+          var: 'hexLocationText'
+          expr: '"restext://Location_BuildersOffice"'
+      default:
+      - type: 'let'
+        var: 'hexLocationText'
+        expr: '"restext://Location_Cemetery"'
     - type: 'text'
       # ../en-US.restext:783 | "**{suspectText} hexing th..."
       value: 'restext://Gen2_Foreign_R2_RumorMill_02_Rumor_Narrative_PlayerHexing_Fragment'

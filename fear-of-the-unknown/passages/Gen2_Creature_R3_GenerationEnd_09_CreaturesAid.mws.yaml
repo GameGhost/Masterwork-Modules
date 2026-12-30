@@ -8,6 +8,23 @@ tags:
 - 'END'
 layout: 'narration'
 nodes:
+- type: 'switch'
+  on: 'asylumProgram'
+  cases:
+  - match: 'laborUnion'
+    nodes:
+    - type: 'let'
+      var: 'asylumProgramText'
+      expr: '"restext://AsylumProgram_AsylumLaborUnion"'
+  - match: 'keyToTheAsylum'
+    nodes:
+    - type: 'let'
+      var: 'asylumProgramText'
+      expr: '"restext://AsylumProgram_KeyToTheAsylum"'
+  default:
+  - type: 'let'
+    var: 'asylumProgramText'
+    expr: '"restext://AsylumProgram_AsylumShare"'
 # ../.source/FearoftheUnknown_Eng_v15.cs:4781
 - type: 'assign'
   var: 'generationTwoOutcome'
@@ -39,7 +56,7 @@ nodes:
 - type: 'switch'
   on: 'creatureRequestOutcome'
   cases:
-  - match: 2
+  - match: 'met'
     nodes:
     # ../.source/FearoftheUnknown_Eng_v15.cs:4798
     - type: 'text'
@@ -65,7 +82,7 @@ nodes:
       label: 'restext://Click_ToContinue'
       target: 'Gen2_Creature_R3_GenerationEnd_10_CreaturesRevenge' # ./Gen2_Creature_R3_GenerationEnd_10_CreaturesRevenge.mws.yaml
       snapshot: true
-  - match: 1
+  - match: 'notMet'
     nodes:
     # ../.source/FearoftheUnknown_Eng_v15.cs:4820
     - type: 'text'

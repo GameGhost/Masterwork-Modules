@@ -32,10 +32,10 @@ nodes:
   # ../.source/FearoftheUnknown_Eng_v15.cs:35624
   - type: 'assign'
     var: 'bribeSucceeded'
-    expr: '"yes"'
+    expr: 'true'
   # ../.source/FearoftheUnknown_Eng_v15.cs:35625
   - type: 'conditional'
-    if: 'creatureRequestOutcome == 2'
+    if: 'creatureRequestOutcome == "met"'
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:35627
     - type: 'goto'
@@ -67,10 +67,10 @@ nodes:
   # ../.source/FearoftheUnknown_Eng_v15.cs:35645
   - type: 'assign'
     var: 'bribeSucceeded'
-    expr: '"no"'
+    expr: 'false'
   # ../.source/FearoftheUnknown_Eng_v15.cs:35646
   - type: 'conditional'
-    if: 'creatureRequestOutcome == 2'
+    if: 'creatureRequestOutcome == "met"'
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:35648
     - type: 'goto'
@@ -78,7 +78,7 @@ nodes:
     else:
     # ../.source/FearoftheUnknown_Eng_v15.cs:35652
     - type: 'conditional'
-      if: 'Gen3_Liberal_R2_EconomicStimulus_06_BribeResult_next == "" || Gen3_Liberal_R2_EconomicStimulus_06_BribeResult_next == 0'
+      if: 'Gen3_Liberal_R2_EconomicStimulus_06_BribeResult_next == ""'
       then:
       # ../.source/FearoftheUnknown_Eng_v15.cs:35654
       - type: 'assign'

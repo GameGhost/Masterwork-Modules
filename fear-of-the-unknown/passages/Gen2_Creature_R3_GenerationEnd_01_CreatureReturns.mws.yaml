@@ -6,6 +6,23 @@ passage_id: 'Gen2_Creature_R3_GenerationEnd_01_CreatureReturns'
 title: 'restext://Gen2_Creature_R3_GenerationEnd_01_CreatureReturns_Title'
 layout: 'narration'
 nodes:
+- type: 'switch'
+  on: 'demandedExperiment'
+  cases:
+  - match: 'puppy'
+    nodes:
+    - type: 'let'
+      var: 'demandedExperimentText'
+      expr: '"restext://Gen2_Creature_R1_Intro_01_TowardsCivility_DemandedExperiment_1"'
+  - match: 'bride'
+    nodes:
+    - type: 'let'
+      var: 'demandedExperimentText'
+      expr: '"restext://Gen2_Creature_R1_Intro_01_TowardsCivility_DemandedExperiment_2"'
+  default:
+  - type: 'let'
+    var: 'demandedExperimentText'
+    expr: '"restext://Gen2_Creature_R1_Intro_01_TowardsCivility_DemandedExperiment_3"'
 # ../.source/FearoftheUnknown_Eng_v15.cs:4140
 - type: 'assign'
   var: 'businessmanDonationTotal'
@@ -45,7 +62,7 @@ nodes:
   # ../.source/FearoftheUnknown_Eng_v15.cs:4181
   - type: 'assign'
     var: 'creatureRequestOutcome'
-    expr: '2'
+    expr: '"met"'
 # ../.source/FearoftheUnknown_Eng_v15.cs:4165
 - type: 'break'
   style: 'paragraph'
@@ -63,4 +80,4 @@ nodes:
   # ../.source/FearoftheUnknown_Eng_v15.cs:4188
   - type: 'assign'
     var: 'creatureRequestOutcome'
-    expr: '1'
+    expr: '"notMet"'

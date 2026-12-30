@@ -1,11 +1,9 @@
 # The secret conversation at the Junk Palace always leads on to the meeting (#161).
-# creatureKilled is 1 once the creature has been killed. creatureRequestOutcome is 1 when its request
-# wasn't met, and 2 when it was.
 format: 'mwtest/0.1'
 tests:
 - name: 'Creature killed: the conversation opens, then leads to the meeting'
   start: Gen3_Privatized_JunkPalace_02_PlanRevealed
-  vars: { signedInPlayer: 'A', playerName: { A: 'Ada' }, creatureKilled: 1, creatureRequestOutcome: 1 }
+  vars: { signedInPlayer: 'A', playerName: { A: 'Ada' }, creatureKilled: true, creatureRequestOutcome: 'notMet' }
   draws:
     Gen3_Privatized_JunkPalace_02_PlanRevealed_FeastSceneCreatureKilled: ['restext://Gen3_Privatized_JunkPalace_02_PlanRevealed_FeastScene_2', 'restext://Gen3_Privatized_JunkPalace_02_PlanRevealed_FeastScene_1']
   steps:
@@ -16,7 +14,7 @@ tests:
 
 - name: 'Request not met, creature alive: no conversation, straight to the meeting'
   start: Gen3_Privatized_JunkPalace_02_PlanRevealed
-  vars: { signedInPlayer: 'A', playerName: { A: 'Ada' }, creatureKilled: 0, creatureRequestOutcome: 1 }
+  vars: { signedInPlayer: 'A', playerName: { A: 'Ada' }, creatureKilled: false, creatureRequestOutcome: 'notMet' }
   steps:
   - expect:
       hides: [Gen3_Privatized_JunkPalace_02_PlanRevealed_Narrative_Feast]
@@ -25,7 +23,7 @@ tests:
 
 - name: 'Any other outcome: the conversation opens, then leads to the meeting'
   start: Gen3_Privatized_JunkPalace_02_PlanRevealed
-  vars: { signedInPlayer: 'A', playerName: { A: 'Ada' }, creatureKilled: 0, creatureRequestOutcome: 2 }
+  vars: { signedInPlayer: 'A', playerName: { A: 'Ada' }, creatureKilled: false, creatureRequestOutcome: 'met' }
   draws:
     Gen3_Privatized_JunkPalace_02_PlanRevealed_FeastSceneCreatureRequestMet: ['restext://Gen3_Privatized_JunkPalace_02_PlanRevealed_FeastScene_2', 'restext://Gen3_Privatized_JunkPalace_02_PlanRevealed_FeastScene_1']
   steps:

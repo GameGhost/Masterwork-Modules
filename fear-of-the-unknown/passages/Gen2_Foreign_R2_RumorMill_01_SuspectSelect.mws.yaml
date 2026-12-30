@@ -6,6 +6,56 @@ passage_id: 'Gen2_Foreign_R2_RumorMill_01_SuspectSelect'
 title: 'restext://Title_RumorMill'
 layout: 'narration'
 nodes:
+- type: 'let'
+  var: 'apprenticeText'
+  expr: 'apprenticeSuspect == "butchersApprentice" ? "restext://Townsperson_ButchersApprentice" : "restext://Townsperson_BlacksmithsApprentice"'
+- type: 'switch'
+  on: 'newspaper'
+  cases:
+  - match: 'ledger'
+    nodes:
+    - type: 'let'
+      var: 'newspaperTitle'
+      expr: '"restext://Title_Ledger"'
+  - match: 'gazette'
+    nodes:
+    - type: 'let'
+      var: 'newspaperTitle'
+      expr: '"restext://Title_Gazette"'
+  - match: 'mercury'
+    nodes:
+    - type: 'let'
+      var: 'newspaperTitle'
+      expr: '"restext://Title_Mercury"'
+  - match: 'villageVoice'
+    nodes:
+    - type: 'let'
+      var: 'newspaperTitle'
+      expr: '"restext://Title_VillageVoice"'
+  default:
+  - type: 'let'
+    var: 'newspaperTitle'
+    expr: '"restext://Title_Examiner"'
+- type: 'let'
+  var: 'newspaperName'
+  expr: '"restext://NewspaperName_TownAndTitle"'
+- type: 'switch'
+  on: 'secondHexedLocation'
+  cases:
+  - match: 'park'
+    nodes:
+    - type: 'let'
+      var: 'hexedLocationText'
+      expr: '"restext://Location_Park"'
+  - match: 'buildersOffice'
+    nodes:
+    - type: 'let'
+      var: 'hexedLocationText'
+      expr: '"restext://Location_BuildersOffice"'
+  default:
+  - type: 'let'
+    var: 'hexedLocationText'
+    expr: '"restext://Location_Cemetery"'
 # ../.source/FearoftheUnknown_Eng_v15.cs:10792
 - type: 'let'
   var: '_rnd_secondReportMonth'
@@ -113,7 +163,7 @@ nodes:
   then:
   # ../.source/FearoftheUnknown_Eng_v15.cs:10857
   - type: 'link'
-    label: '{apprenticeSuspect}'
+    label: '{apprenticeText}'
     target: 'Gen2_Foreign_R2_RumorMill_02_Rumor' # ./Gen2_Foreign_R2_RumorMill_02_Rumor.mws.yaml
     snapshot: true
     onclick:

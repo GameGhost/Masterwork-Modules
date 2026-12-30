@@ -2,11 +2,17 @@
 types:
   # Who can be the witch, or be accused as one: a player, or an apprentice.
   suspect: { values: ['A', 'B', 'C', 'D', 'apprentice'] }
+  # An Obsession card.
+  obsession: { values: ['fame', 'knowledge', 'science', 'revenge', 'respect', 'entertainment'] }
+  # The Locations the witch can hex in the Early Years, and in the Middle Years.
+  earlyYearsLocation: { values: ['church', 'travelingCaravan', 'laborersUnion'] }
+  middleYearsLocation: { values: ['park', 'buildersOffice', 'cemetery'] }
+  discipline: { values: ['biology', 'chemistry', 'engineering', 'occult'] }
 variables:
   _ProgressRound: 'int'
   obsessionChosen: { type: 'map', keyType: 'player', itemType: 'bool' }
   businessmanDebt: { type: 'map', keyType: 'player', itemType: 'int' }
-  attackingWarrior: 'string'
+  attackingWarrior: 'player'
   agilityA: 'int'
   agilityA_submitted: 'bool'
   agilityB: 'int'
@@ -17,42 +23,43 @@ variables:
   agilityD_submitted: 'bool'
   asylumUpgradeCost: 'int'
   asylumDonationTotal: 'int'
-  assessmentReport: 'string'
-  asylumProgram: 'string'
+  assessmentReport: { type: 'string', values: ['physicianVisits', 'electroTherapy', 'homeCare', 'nightRestraints', 'medication'] }
+  asylumProgram: { type: 'string', values: ['laborUnion', 'keyToTheAsylum', 'asylumShare'] }
   asylumVisitCount: { type: 'map', keyType: 'player', itemType: 'int' }
   houseOnTheHillOwner: 'player'
   ballAndChainSoldCount: 'int'
-  bribeSucceeded: 'string'
+  bribeSucceeded: 'bool'
   bribeAmount: 'int'
   memorialBrickVP: 'int'
-  ballAndChainBought: 'int'
+  ballAndChainBought: 'bool'
   businessmanDonationTotal: 'int'
   businessmanMeetingPlayer: 'player'
   Gen2_Creature_CountMeeting_03_Offer_next: { type: 'map', keyType: 'player', itemType: 'string' }
-  businessmanBargained: 'int'
+  businessmanBargained: 'bool'
   caravanVisitCount: 'int'
   collaborationTokenCount: 'int'
-  creatureRequestOutcome: 'int'
-  creatureStarted: 'int'
-  creatureCardKept: 'string'
+  creatureRequestOutcome: { type: 'string', values: ['met', 'notMet'] }
+  creatureStarted: 'bool'
+  creatureCardKept: 'bool'
   creatureGuiltCount: 'int'
   creepyRewardClaimed: { type: 'map', keyType: 'player', itemType: 'bool' }
   creepyRewardClaimCount: 'int'
   crossroadsCreepySpace: 'int'
-  creatureSetupShown: 'int'
-  businessmanCureAccepted: 'string'
+  creatureSetupShown: 'bool'
+  # Whether the Count has asked for a cure, and the answer.
+  businessmanCureRequest: { type: 'string', values: ['asked', 'accepted', 'refused'] }
   businessmanCurePlayer: 'player'
-  witchHuntOutcome: 'int'
+  witchHuntOutcome: { type: 'string', values: ['witchKilled', 'innocentKilled'] }
   isolationChroniclePage: 'int'
-  did1: 'string'
-  standingWarriors: 'string_array'
+  demandedExperiment: { type: 'string', values: ['puppy', 'bride', 'puppyAndBride'] }
+  standingWarriors: { type: 'array', itemType: 'player' }
   Ending_Start_next: 'string'
-  tensionRoundEnded: 'int'
+  tensionRoundEnded: 'bool'
   Gen3_Liberal_EssentialSalts_03_SpouseRegained_next: 'string'
   Gen3_Liberal_EssentialSalts_02_Choice_next: 'string'
   Gen3_Liberal_EssentialSalts_03_TooRisky_next: 'string'
-  smugglingExperimentField: 'string'
-  creatureKilled: 'int'
+  smugglingExperimentField: { type: 'string', values: ['biology', 'chemistry', 'engineering'] }
+  creatureKilled: 'bool'
   Gen3_Shared_Hunt_04_CreatureEscapes_next: 'string'
   innocentAccused: 'suspect'
   fameObsessionPlayer: 'player'
@@ -61,18 +68,19 @@ variables:
   revengeObsessionPlayer: 'player'
   respectObsessionPlayer: 'player'
   entertainmentObsessionPlayer: 'player'
-  blameForeignersStarted: 'int'
-  blameForeignersSetupShown: 'int'
-  tenVPTokenClaimed: 'int'
-  creepyTokenClaimed: 'int'
-  unclaimedObsessions: 'string_array'
+  blameForeignersStarted: 'bool'
+  blameForeignersSetupShown: 'bool'
+  tenVPTokenClaimed: 'bool'
+  creepyTokenClaimed: 'bool'
+  unclaimedObsessions: { type: 'array', itemType: 'obsession' }
   Gen1_Mania_R3_GenerationEnd_02_ObsessionAssignment_next: 'string'
-  researchLevelTwoTokenClaimed: 'int'
-  insanityThreeTokenClaimed: 'int'
-  generationTwoEnding: 'string'
-  generationTwoOutcome: 'string'
-  generationThreeSetupShown: 'int'
-  apprenticeLastHexLocation: 'string'
+  researchLevelTwoTokenClaimed: 'bool'
+  insanityThreeTokenClaimed: 'bool'
+  generationTwoEnding: { type: 'string', values: ['asylum', 'jail'] }
+  generationTwoOutcome: { type: 'string', values: ['creature', 'money', 'wall', 'witch'] }
+  generationThreeSetupShown: 'bool'
+  # Where the hex goes once the apprentice is found out. The two apprentices are also Locations on the board.
+  apprenticeLastHexLocation: { type: 'string', values: ['farmersApprentice', 'blacksmithsApprentice', 'laborersUnion'] }
   lifeA: 'int'
   lifeA_submitted: 'bool'
   lifeB: 'int'
@@ -83,52 +91,42 @@ variables:
   lifeD_submitted: 'bool'
   identifiedPlayerCount: 'int'
   identified: { type: 'map', keyType: 'player', itemType: 'bool' }
-  isolationSetupShown: 'int'
-  donationOutcome: 'int'
-  junkPalacePenalty: 'string'
-  killedTownsperson: 'string'
-  liberalEventChoice: 'string'
+  isolationSetupShown: 'bool'
+  donationOutcome: { type: 'string', values: ['asylum', 'count'] }
+  junkPalacePenalty: { type: 'string', values: ['vpLoss', 'vanityUpgradeLoss'] }
+  killedTownsperson: { type: 'string', values: ['butcher', 'blacksmith'] }
+  liberalEventChoice: { type: 'string', values: ['taxes', 'nationalist'] }
   Gen3_Liberal_R2_Hub_next: 'string'
   Gen3_Liberal_R2_EconomicStimulus_06_BribeResult_next: 'string'
   menagerieName: 'string'
   menagerieName_submitted: 'bool'
-  menagerieField: 'string'
-  mobOvertookPlayer: 'string'
+  menagerieField: 'discipline'
+  mobOvertookPlayer: 'bool'
   Gen1_Mania_R3_GenerationEnd_03_FearOfOurFamily_next: 'string'
-  newspaperName: 'string'
+  newspaper: { type: 'string', values: ['ledger', 'gazette', 'mercury', 'villageVoice', 'examiner'] }
   assessmentQuestionCurrent: 'int'
   obsessionPenaltyVP: 'int'
   obsessionTokenClaimCount: 'int'
-  assessmentReportShown: 'string'
-  generationPath: 'string'
-  trialBribePaid: 'int'
+  generationPath: { type: 'string', values: ['creature', 'foreign', 'isolation', 'tension', 'privatized', 'liberal'] }
   Gen2_Creature_R3_GenerationEnd_08_FateDraw_next: 'string'
-  obsessionNumber: { type: 'map', keyType: 'player', itemType: 'int' }
+  obsession: { type: 'map', keyType: 'player', itemType: 'obsession' }
   familyPlotGained: { type: 'map', keyType: 'player', itemType: 'bool' }
   apprenticeAccusedPlayer: 'player'
-  privatizedSetupShown: 'int'
-  privatizedStarted: 'int'
-  assessmentQuestionNumbers: 'string_array'
-  assessmentQuestionNumber1: 'string'
-  assessmentQuestionNumber2: 'string'
-  assessmentQuestionNumber3: 'string'
-  assessmentQuestionNumber4: 'string'
-  assessmentQuestionPassage1: 'string'
-  assessmentQuestionPassage2: 'string'
-  assessmentQuestionPassage3: 'string'
-  assessmentQuestionPassage4: 'string'
+  privatizedSetupShown: 'bool'
+  privatizedStarted: 'bool'
+  # The passages of the assessment's questions, in the order drawn. The first four are asked.
+  assessmentQuestions: { type: 'array', itemType: 'string' }
   patient: 'player'
   featuredPlayer: 'player'
   # Players still to have the Storybook device, first to last, while it's handed round.
   waitingPlayers: { type: 'array', itemType: 'player' }
   # Whose turn it is with the device.
   deviceHolder: 'player'
-  revengePlot: 'string'
-  revengePlotResolved: 'int'
+  revengePlot: { type: 'string', values: ['fortune', 'misfortune'] }
+  revengePlotResolved: 'bool'
   round: 'int'
   investigatedSuspect: 'suspect'
   Gen2_Foreign_R3_GenerationEnd_01_PhilanthropistHonored_next: 'string'
-  essentialSaltsOutcome: 'int'
   Gen3_Isolation_Smuggling_01_SignIn_next: 'string'
   Gen3_Isolation_R2_ControlledExperiment_04_BankDestroyed_next: 'string'
   Gen3_Isolation_R2_ControlledExperiment_03_ExperimentNotes_next: 'string'
@@ -140,29 +138,28 @@ variables:
   strengthC_submitted: 'bool'
   strengthD: 'int'
   strengthD_submitted: 'bool'
-  defendingWarrior: 'string'
-  defenderAgility: 'string'
+  defendingWarrior: 'player'
+  defenderAgility: 'int'
   asylumVisitor: 'player'
-  smugglingConfessionOutcome: 'int'
-  junkPalaceOffer: 'string'
+  junkPalaceOffer: { type: 'string', values: ['declined', 'oneDollar', 'twoDollars', 'threeDollars'] }
   defenderLife: 'int'
   letterWriter: 'player'
   signedInPlayer: 'player'
   familyPlotPlayer: 'player'
-  attackerStrength: 'string'
-  tensionConfirmed: 'int'
+  attackerStrength: 'int'
+  tensionConfirmed: 'bool'
   tensionBadOutcomeCount: 'int'
   tensionGoodOutcomeCount: 'int'
-  tensionResult: 'string'
+  tensionResult: { type: 'string', values: ['bad', 'good'] }
   resourcesStolen: 'bool'
   assessmentScore: 'int'
   generationThreeTokenClaimed: { type: 'map', keyType: 'player', itemType: 'bool' }
   suspicionMarkerSpace: 'int'
-  trialOutcome: 'int'
-  caravanPath: 'int'
+  trialOutcome: { type: 'string', values: ['success', 'convicted', 'caseDropped'] }
+  caravanPath: { type: 'string', values: ['foreign', 'isolation', 'tension'] }
   wallHeight: 'int'
-  wallBuilt: 'string'
-  wardenName: 'string'
+  wallBuilt: 'bool'
+  warden: { type: 'string', values: ['butcher', 'bloodsmith'] }
   warriorNameA: 'string'
   warriorNameA_submitted: 'bool'
   warriorNameB: 'string'
@@ -171,12 +168,12 @@ variables:
   warriorNameC_submitted: 'bool'
   warriorNameD: 'string'
   warriorNameD_submitted: 'bool'
-  witchHuntSetupShown: 'int'
-  firstHexLocation: { type: 'map', keyType: 'player', itemType: 'string' }
-  secondHexLocation: { type: 'map', keyType: 'player', itemType: 'string' }
-  apprenticeFirstHexLocation: 'string'
-  apprenticeSecondHexLocation: 'string'
+  witchHuntSetupShown: 'bool'
+  firstHexLocation: { type: 'map', keyType: 'player', itemType: 'earlyYearsLocation' }
+  secondHexLocation: { type: 'map', keyType: 'player', itemType: 'middleYearsLocation' }
+  apprenticeFirstHexLocation: 'earlyYearsLocation'
+  apprenticeSecondHexLocation: 'middleYearsLocation'
   witch: 'suspect'
-  firstHexedLocation: 'string'
-  secondHexedLocation: 'string'
-  apprenticeSuspect: 'string'
+  firstHexedLocation: 'earlyYearsLocation'
+  secondHexedLocation: 'middleYearsLocation'
+  apprenticeSuspect: { type: 'string', values: ['butchersApprentice', 'blacksmithsApprentice'] }

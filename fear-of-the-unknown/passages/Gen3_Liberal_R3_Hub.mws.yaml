@@ -10,6 +10,28 @@ tags:
 - 'HUB'
 layout: 'hub_late'
 nodes:
+- type: 'switch'
+  on: 'menagerieField'
+  cases:
+  - match: 'biology'
+    nodes:
+    - type: 'let'
+      var: 'menagerieFieldText'
+      expr: '"restext://Focus_Biology"'
+  - match: 'chemistry'
+    nodes:
+    - type: 'let'
+      var: 'menagerieFieldText'
+      expr: '"restext://Focus_Chemistry"'
+  - match: 'engineering'
+    nodes:
+    - type: 'let'
+      var: 'menagerieFieldText'
+      expr: '"restext://Focus_Engineering"'
+  default:
+  - type: 'let'
+    var: 'menagerieFieldText'
+    expr: '"restext://Focus_Occult"'
 # ../.source/FearoftheUnknown_Eng_v15.cs:7927
 - type: 'section'
   # ../en-US.restext:186 | "**Special Servant Rule**"
@@ -56,11 +78,11 @@ nodes:
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:7994
 - type: 'conditional'
-  if: 'creatureRequestOutcome == 1'
+  if: 'creatureRequestOutcome == "notMet"'
   then:
   # ../.source/FearoftheUnknown_Eng_v15.cs:7996
   - type: 'conditional'
-    if: 'creatureKilled == 0'
+    if: '!creatureKilled'
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:8000
     - type: 'section'
@@ -114,11 +136,11 @@ nodes:
     style: 'paragraph'
   # ../.source/FearoftheUnknown_Eng_v15.cs:8067
   - type: 'conditional'
-    if: 'creatureRequestOutcome == 1'
+    if: 'creatureRequestOutcome == "notMet"'
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:8069
     - type: 'conditional'
-      if: 'creatureKilled == 1'
+      if: 'creatureKilled'
       then:
       # ../.source/FearoftheUnknown_Eng_v15.cs:8074
       - type: 'popup'

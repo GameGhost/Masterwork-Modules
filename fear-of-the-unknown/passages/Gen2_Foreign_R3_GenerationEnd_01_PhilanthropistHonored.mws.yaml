@@ -6,6 +6,36 @@ passage_id: 'Gen2_Foreign_R3_GenerationEnd_01_PhilanthropistHonored'
 title: 'restext://Gen2_Foreign_R3_GenerationEnd_01_PhilanthropistHonored_Title'
 layout: 'narration'
 nodes:
+- type: 'switch'
+  on: 'newspaper'
+  cases:
+  - match: 'ledger'
+    nodes:
+    - type: 'let'
+      var: 'newspaperTitle'
+      expr: '"restext://Title_Ledger"'
+  - match: 'gazette'
+    nodes:
+    - type: 'let'
+      var: 'newspaperTitle'
+      expr: '"restext://Title_Gazette"'
+  - match: 'mercury'
+    nodes:
+    - type: 'let'
+      var: 'newspaperTitle'
+      expr: '"restext://Title_Mercury"'
+  - match: 'villageVoice'
+    nodes:
+    - type: 'let'
+      var: 'newspaperTitle'
+      expr: '"restext://Title_VillageVoice"'
+  default:
+  - type: 'let'
+    var: 'newspaperTitle'
+    expr: '"restext://Title_Examiner"'
+- type: 'let'
+  var: 'newspaperName'
+  expr: '"restext://NewspaperName_TownAndTitle"'
 # ../.source/FearoftheUnknown_Eng_v15.cs:5451
 - type: 'text'
   # ../en-US.restext:171 | "**Newsprint - {newspaperN..."
@@ -37,7 +67,7 @@ nodes:
   content:
   # ../.source/FearoftheUnknown_Eng_v15.cs:5489
   - type: 'conditional'
-    if: 'Gen2_Foreign_R3_GenerationEnd_01_PhilanthropistHonored_next == "" || Gen2_Foreign_R3_GenerationEnd_01_PhilanthropistHonored_next == 0'
+    if: 'Gen2_Foreign_R3_GenerationEnd_01_PhilanthropistHonored_next == ""'
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:5491
     - type: 'assign'

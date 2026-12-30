@@ -6,6 +6,23 @@ passage_id: 'Gen3_Liberal_R2_EconomicStimulus_08_EthnicSeparatism'
 title: 'restext://Gen3_Liberal_R2_EconomicStimulus_08_EthnicSeparatism_Title'
 layout: 'narration'
 nodes:
+- type: 'switch'
+  on: 'asylumProgram'
+  cases:
+  - match: 'laborUnion'
+    nodes:
+    - type: 'let'
+      var: 'asylumProgramText'
+      expr: '"restext://AsylumProgram_AsylumLaborUnion"'
+  - match: 'keyToTheAsylum'
+    nodes:
+    - type: 'let'
+      var: 'asylumProgramText'
+      expr: '"restext://AsylumProgram_KeyToTheAsylum"'
+  default:
+  - type: 'let'
+    var: 'asylumProgramText'
+    expr: '"restext://AsylumProgram_AsylumShare"'
 # The businessman's men then visit the players one after another.
 - type: 'assign'
   var: 'waitingPlayers'
@@ -19,7 +36,7 @@ nodes:
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:11494
 - type: 'conditional'
-  if: 'bribeSucceeded == "no"'
+  if: '!bribeSucceeded'
   then:
   # ../.source/FearoftheUnknown_Eng_v15.cs:11496
   - type: 'text'
