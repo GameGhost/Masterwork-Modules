@@ -28,6 +28,7 @@ You work one ticket, alone, as part of a chain ([ticket-chains.md](ticket-chains
 Authors have little code experience, and a visual editor may show this logic later. One simple step per expression; more lines are fine.
 
 - Build a list with one `conditional` per item that appends to it, not with spreads and ternaries inside the array.
+- To leave a known item out of a list, use `except`, not a loop: `players.except(panaceaCreator)`.
 - One ternary at most in an expression, and never mixed with a random draw.
 - To choose the next passage, set a `nextPassage` let in `onclick` or `onclose`, and use `target: '${nextPassage}'`. That keeps the choice and its draw at the click.
 - Two or more conditions in order: the `conditions:` list. One value with several cases: `switch`.
