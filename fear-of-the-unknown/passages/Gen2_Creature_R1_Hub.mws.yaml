@@ -16,8 +16,26 @@ nodes:
   expr: '7'
 # ../.source/FearoftheUnknown_Eng_v15.cs:2965
 - type: 'conditional'
-  if: '!creatureSetupShown'
+  if: '!creatureStarted'
   then:
+  # ../.source/FearoftheUnknown_Eng_v15.cs:3015
+  - type: 'assign'
+    var: 'creatureStarted'
+    expr: 'true'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:3016
+  - type: 'assign'
+    var: 'suspicionMarkerSpace'
+    expr: 'suspicionMarkerSpace + 2'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:3017
+  - type: 'switch'
+    on: 'playerCount'
+    cases:
+    - match: 4
+      nodes:
+      # ../.source/FearoftheUnknown_Eng_v15.cs:3019
+      - type: 'assign'
+        var: 'suspicionMarkerSpace'
+        expr: 'suspicionMarkerSpace + 1'
   # ../.source/FearoftheUnknown_Eng_v15.cs:2969
   - type: 'popup'
     layout: 'setup'
@@ -46,28 +64,6 @@ nodes:
     - type: 'text'
       # ../en-US.restext:430 | " Retrieve the **Puppy** a..."
       value: 'restext://Gen2_Creature_R1_Hub_Directive_PlaceSuspicionMarker_Lead'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:3013
-    - type: 'conditional'
-      if: '!creatureStarted'
-      then:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:3015
-      - type: 'assign'
-        var: 'creatureStarted'
-        expr: 'true'
-      # ../.source/FearoftheUnknown_Eng_v15.cs:3016
-      - type: 'assign'
-        var: 'suspicionMarkerSpace'
-        expr: 'suspicionMarkerSpace + 2'
-      # ../.source/FearoftheUnknown_Eng_v15.cs:3017
-      - type: 'switch'
-        on: 'playerCount'
-        cases:
-        - match: 4
-          nodes:
-          # ../.source/FearoftheUnknown_Eng_v15.cs:3019
-          - type: 'assign'
-            var: 'suspicionMarkerSpace'
-            expr: 'suspicionMarkerSpace + 1'
     # ../.source/FearoftheUnknown_Eng_v15.cs:3026
     - type: 'text'
       # ../en-US.restext:123 | "**{suspicionMarkerSpace}*..."
@@ -110,6 +106,19 @@ nodes:
 # ../.source/FearoftheUnknown_Eng_v15.cs:3085
 - type: 'break'
   style: 'paragraph'
+- type: 'section'
+  title: 'restext://Heading_ObsessionClarifications'
+  style: 'hub-card'
+  content:
+  - type: 'popup'
+    layout: 'note'
+    label: 'restext://Click_HereForObsessionClarifications'
+    okay: 'restext://UIButton_Close'
+    content:
+    - type: 'include_passage'
+      target: 'Shared_ObsessionRules' # ./Shared_ObsessionRules.mws.yaml
+- type: 'break'
+  style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:3091
 - type: 'section'
   # ../en-US.restext:205 | "**The Church**"
@@ -117,15 +126,13 @@ nodes:
   style: 'hub-card'
   content:
   # ../.source/FearoftheUnknown_Eng_v15.cs:3099
-  - type: 'link'
-    # ../en-US.restext:35 | "Click here"
-    label: 'restext://Click_Here_Capitalized'
-    target: 'Shared_ChurchRules' # ./Shared_ChurchRules.mws.yaml
-    snapshot: true
-  # ../.source/FearoftheUnknown_Eng_v15.cs:3100
-  - type: 'text'
-    # ../en-US.restext:73 | " for an explanation of th..."
-    value: 'restext://Directive_ChurchExplanation_Fragment'
+  - type: 'popup'
+    layout: 'note'
+    label: 'restext://Click_HereForChurchExplanation'
+    okay: 'restext://UIButton_Close'
+    content:
+    - type: 'include_passage'
+      target: 'Shared_ChurchRules' # ./Shared_ChurchRules.mws.yaml
 # ../.source/FearoftheUnknown_Eng_v15.cs:3103
 - type: 'break'
   style: 'paragraph'

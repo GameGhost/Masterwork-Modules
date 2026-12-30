@@ -16,8 +16,11 @@ nodes:
   expr: '13'
 # ../.source/FearoftheUnknown_Eng_v15.cs:3874
 - type: 'conditional'
-  if: '!tensionConfirmed'
+  if: '!tensionR1SetupDone'
   then:
+  - type: 'assign'
+    var: 'tensionR1SetupDone'
+    expr: 'true'
   # ../.source/FearoftheUnknown_Eng_v15.cs:3878
   - type: 'popup'
     layout: 'setup'
@@ -57,6 +60,9 @@ nodes:
         value: 'restext://Directive_3Player_PassMarker'
       # ../.source/FearoftheUnknown_Eng_v15.cs:3904
       - type: 'break'
+- type: 'conditional'
+  if: '!tensionConfirmed'
+  then:
   # ../.source/FearoftheUnknown_Eng_v15.cs:3911
   - type: 'section'
     # ../en-US.restext:184 | "**Special Rule**"
@@ -131,6 +137,19 @@ nodes:
 # ../.source/FearoftheUnknown_Eng_v15.cs:4015
 - type: 'break'
   style: 'paragraph'
+- type: 'section'
+  title: 'restext://Heading_ObsessionClarifications'
+  style: 'hub-card'
+  content:
+  - type: 'popup'
+    layout: 'note'
+    label: 'restext://Click_HereForObsessionClarifications'
+    okay: 'restext://UIButton_Close'
+    content:
+    - type: 'include_passage'
+      target: 'Shared_ObsessionRules' # ./Shared_ObsessionRules.mws.yaml
+- type: 'break'
+  style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:4019
 - type: 'section'
   # ../en-US.restext:205 | "**The Church**"
@@ -138,15 +157,13 @@ nodes:
   style: 'hub-card'
   content:
   # ../.source/FearoftheUnknown_Eng_v15.cs:4027
-  - type: 'link'
-    # ../en-US.restext:35 | "Click here"
-    label: 'restext://Click_Here_Capitalized'
-    target: 'Shared_ChurchRules' # ./Shared_ChurchRules.mws.yaml
-    snapshot: true
-  # ../.source/FearoftheUnknown_Eng_v15.cs:4028
-  - type: 'text'
-    # ../en-US.restext:73 | " for an explanation of th..."
-    value: 'restext://Directive_ChurchExplanation_Fragment'
+  - type: 'popup'
+    layout: 'note'
+    label: 'restext://Click_HereForChurchExplanation'
+    okay: 'restext://UIButton_Close'
+    content:
+    - type: 'include_passage'
+      target: 'Shared_ChurchRules' # ./Shared_ChurchRules.mws.yaml
   # ../.source/FearoftheUnknown_Eng_v15.cs:4032
   - type: 'break'
     style: 'paragraph'

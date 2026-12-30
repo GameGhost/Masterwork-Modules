@@ -16,8 +16,24 @@ nodes:
   expr: '16'
 # ../.source/FearoftheUnknown_Eng_v15.cs:4378
 - type: 'conditional'
-  if: '!generationThreeSetupShown'
+  if: '!privatizedStarted'
   then:
+  # ../.source/FearoftheUnknown_Eng_v15.cs:4406
+  - type: 'assign'
+    var: 'privatizedStarted'
+    expr: 'true'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:4407
+  - type: 'assign'
+    var: 'suspicionMarkerSpace'
+    expr: 'suspicionMarkerSpace - 1'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:4408
+  - type: 'conditional'
+    if: 'playerCount > 3'
+    then:
+    # ../.source/FearoftheUnknown_Eng_v15.cs:4410
+    - type: 'assign'
+      var: 'suspicionMarkerSpace'
+      expr: 'suspicionMarkerSpace - 1'
   # ../.source/FearoftheUnknown_Eng_v15.cs:4382
   - type: 'popup'
     layout: 'setup'
@@ -51,26 +67,6 @@ nodes:
     - type: 'text'
       # ../en-US.restext:103 | "Place the Suspicion Marke..."
       value: 'restext://Directive_PlaceSuspicionMarker_Lead'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:4404
-    - type: 'conditional'
-      if: '!privatizedStarted'
-      then:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:4406
-      - type: 'assign'
-        var: 'privatizedStarted'
-        expr: 'true'
-      # ../.source/FearoftheUnknown_Eng_v15.cs:4407
-      - type: 'assign'
-        var: 'suspicionMarkerSpace'
-        expr: 'suspicionMarkerSpace - 1'
-      # ../.source/FearoftheUnknown_Eng_v15.cs:4408
-      - type: 'conditional'
-        if: 'playerCount > 3'
-        then:
-        # ../.source/FearoftheUnknown_Eng_v15.cs:4410
-        - type: 'assign'
-          var: 'suspicionMarkerSpace'
-          expr: 'suspicionMarkerSpace - 1'
     # ../.source/FearoftheUnknown_Eng_v15.cs:4413
     - type: 'text'
       # ../en-US.restext:123 | "**{suspicionMarkerSpace}*..."
@@ -142,6 +138,32 @@ nodes:
       snapshot: true
 # ../.source/FearoftheUnknown_Eng_v15.cs:4506
 - type: 'break'
+- type: 'section'
+  title: 'restext://Heading_ObsessionClarifications'
+  style: 'hub-card'
+  content:
+  - type: 'popup'
+    layout: 'note'
+    label: 'restext://Click_HereForObsessionClarifications'
+    okay: 'restext://UIButton_Close'
+    content:
+    - type: 'include_passage'
+      target: 'Shared_ObsessionRules' # ./Shared_ObsessionRules.mws.yaml
+- type: 'break'
+  style: 'paragraph'
+- type: 'section'
+  title: 'restext://Heading_TheChurch'
+  style: 'hub-card'
+  content:
+  - type: 'popup'
+    layout: 'note'
+    label: 'restext://Click_HereForChurchExplanation'
+    okay: 'restext://UIButton_Close'
+    content:
+    - type: 'include_passage'
+      target: 'Shared_ChurchRules' # ./Shared_ChurchRules.mws.yaml
+- type: 'break'
+  style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:4509
 - type: 'section'
   style: 'hub-card'

@@ -41,3 +41,16 @@ what was kept as shipped and what is deferred.
 - **What comes of smuggling** (`Gen3_Isolation_Smuggling_01_SignIn`) is drawn for the first player to smuggle and
   kept for the rest. The original kept it for every player but the third, who always had a new draw.
 - **After a shared win** the endings name nobody, where each otherwise names the winner as its writer or subject.
+- **The setup popups of the hubs** show once, on the first arrival. In the original some came back after a visit to
+  another page.
+- **Three events are once per player**: the verification of identity (`Gen3_Isolation_Verification_01_SignIn`), the
+  warden's reward (`Gen3_Privatized_CreepyReward_01_SignIn`) and the crossroads (`Gen3_Tension_Crossroads_01_SignIn`). A player who
+  has had one isn't listed again, and its card goes once everyone has. The original let a player have them again.
+- **The brick rewards after "Protected Against Witchcraft"** (`Gen2_Foreign_R3_GenerationEnd_02_WitchHuntFate`) are given. The
+  original has them, but that ending never led to them. Into *Walled City*, the bricks move the Suspicion Marker and
+  the setup leaves it there. Into *Tensions Increase*, the players' bricks are counted, and the count replaces the
+  vote on what was built.
+- **The Obsession clarifications** (`Shared_ObsessionRules`) open as a popup on the 18 hubs from Generation II on. The
+  original has the passage but nothing leads to it.
+- **The Church explanation** (`Shared_ChurchRules`) opens as a popup, and also on the *Private Investors* and *Acceptance* hubs,
+  whose printed pages have that Church too.

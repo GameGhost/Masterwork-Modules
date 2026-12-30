@@ -37,16 +37,16 @@ nodes:
   var: 'player'
   in: 'players'
   do:
-  - type: 'link'
-    label: '{playerName[player]}'
-    target: 'Gen3_Privatized_CreepyReward_02_JunkyardScrap' # ./Gen3_Privatized_CreepyReward_02_JunkyardScrap.mws.yaml
-    snapshot: true
-    onclick:
-    - type: 'assign'
-      var: 'signedInPlayer'
-      expr: 'player'
-    - type: 'assign'
-      var: 'creepyRewardClaimed[player]'
-      expr: 'true'
-  - type: 'break'
-    style: 'paragraph'
+  - type: 'conditional'
+    if: '!creepyRewardClaimed[player]'
+    then:
+    - type: 'link'
+      label: '{playerName[player]}'
+      target: 'Gen3_Privatized_CreepyReward_02_JunkyardScrap' # ./Gen3_Privatized_CreepyReward_02_JunkyardScrap.mws.yaml
+      snapshot: true
+      onclick:
+      - type: 'assign'
+        var: 'signedInPlayer'
+        expr: 'player'
+    - type: 'break'
+      style: 'paragraph'

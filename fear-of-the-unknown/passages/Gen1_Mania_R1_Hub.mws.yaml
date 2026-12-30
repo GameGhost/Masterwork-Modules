@@ -16,36 +16,35 @@ nodes:
   expr: '1'
 # ../.source/FearoftheUnknown_Eng_v15.cs:1827
 - type: 'conditional'
-  if: '!witchHuntSetupShown'
+  if: '!maniaR1SetupDone'
   then:
-  # The source drew the tracker space inside the setup popup, so every hub visit before the flag was
-  # set showed a new one. It's drawn once now, on the first visit. The start player comes from
-  # Intro_02_GrievousEvent; the source's second draw here never ran in extraction (duplicate cases).
-  - type: 'conditional'
-    if: 'suspicionMarkerSpace == 0'
-    then:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:1863
-    - type: 'switch'
-      on: 'playerCount'
-      cases:
-      - match: 2
-        nodes:
-        # ../.source/FearoftheUnknown_Eng_v15.cs:1865
-        - type: 'assign'
-          var: 'suspicionMarkerSpace'
-          expr: '6'
-      - match: 3
-        nodes:
-        # ../.source/FearoftheUnknown_Eng_v15.cs:1869
-        - type: 'assign'
-          var: 'suspicionMarkerSpace'
-          expr: 'rand_between(6, 7, "Gen1_Mania_R1_Hub_SuspicionMarkerSpaceThreePlayers")'
-      - match: 4
-        nodes:
-        # ../.source/FearoftheUnknown_Eng_v15.cs:1873
-        - type: 'assign'
-          var: 'suspicionMarkerSpace'
-          expr: 'rand_between(7, 9, "Gen1_Mania_R1_Hub_SuspicionMarkerSpaceFourPlayers")'
+  - type: 'assign'
+    var: 'maniaR1SetupDone'
+    expr: 'true'
+  # The start player comes from Intro_02_GrievousEvent; the source's second draw here never ran in
+  # extraction (duplicate cases).
+  # ../.source/FearoftheUnknown_Eng_v15.cs:1863
+  - type: 'switch'
+    on: 'playerCount'
+    cases:
+    - match: 2
+      nodes:
+      # ../.source/FearoftheUnknown_Eng_v15.cs:1865
+      - type: 'assign'
+        var: 'suspicionMarkerSpace'
+        expr: '6'
+    - match: 3
+      nodes:
+      # ../.source/FearoftheUnknown_Eng_v15.cs:1869
+      - type: 'assign'
+        var: 'suspicionMarkerSpace'
+        expr: 'rand_between(6, 7, "Gen1_Mania_R1_Hub_SuspicionMarkerSpaceThreePlayers")'
+    - match: 4
+      nodes:
+      # ../.source/FearoftheUnknown_Eng_v15.cs:1873
+      - type: 'assign'
+        var: 'suspicionMarkerSpace'
+        expr: 'rand_between(7, 9, "Gen1_Mania_R1_Hub_SuspicionMarkerSpaceFourPlayers")'
   # ../.source/FearoftheUnknown_Eng_v15.cs:1831
   - type: 'popup'
     layout: 'setup'

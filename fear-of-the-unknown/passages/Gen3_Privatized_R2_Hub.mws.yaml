@@ -41,8 +41,11 @@ nodes:
   expr: '17'
 # ../.source/FearoftheUnknown_Eng_v15.cs:7306
 - type: 'conditional'
-  if: '!privatizedSetupShown'
+  if: '!privatizedR2SetupDone'
   then:
+  - type: 'assign'
+    var: 'privatizedR2SetupDone'
+    expr: 'true'
   # ../.source/FearoftheUnknown_Eng_v15.cs:7310
   - type: 'popup'
     layout: 'setup'
@@ -71,25 +74,42 @@ nodes:
 # ../.source/FearoftheUnknown_Eng_v15.cs:7354
 - type: 'break'
   style: 'paragraph'
-# ../.source/FearoftheUnknown_Eng_v15.cs:7358
-- type: 'section'
-  # ../en-US.restext:196 | "{icon:storybooktoken} **I..."
-  title: 'restext://Heading_StorybookToken_ImpressingWarden'
-  style: 'hub-card'
-  content:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:7369
-  - type: 'text'
-    # ../en-US.restext:75 | "In this town, creepy acti..."
-    value: 'restext://Directive_CreepyActionsRewarded_Fragment'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:7375
-  - type: 'link'
-    # ../en-US.restext:42 | "click here for a reward."
-    label: 'restext://Click_HereForReward'
-    target: 'Gen3_Privatized_CreepyReward_01_SignIn' # ./Gen3_Privatized_CreepyReward_01_SignIn.mws.yaml
-    snapshot: true
-# ../.source/FearoftheUnknown_Eng_v15.cs:7377
-- type: 'break'
-  style: 'paragraph'
+# A once-per-player event (AUTHORING.md): the card goes once every player has had it.
+- type: 'let'
+  var: 'everyoneRewarded'
+  expr: 'true'
+- type: 'foreach'
+  var: 'player'
+  in: 'players'
+  do:
+  - type: 'conditional'
+    if: '!creepyRewardClaimed[player]'
+    then:
+    - type: 'let'
+      var: 'everyoneRewarded'
+      expr: 'false'
+- type: 'conditional'
+  if: '!everyoneRewarded'
+  then:
+  # ../.source/FearoftheUnknown_Eng_v15.cs:7358
+  - type: 'section'
+    # ../en-US.restext:196 | "{icon:storybooktoken} **I..."
+    title: 'restext://Heading_StorybookToken_ImpressingWarden'
+    style: 'hub-card'
+    content:
+    # ../.source/FearoftheUnknown_Eng_v15.cs:7369
+    - type: 'text'
+      # ../en-US.restext:75 | "In this town, creepy acti..."
+      value: 'restext://Directive_CreepyActionsRewarded_Fragment'
+    # ../.source/FearoftheUnknown_Eng_v15.cs:7375
+    - type: 'link'
+      # ../en-US.restext:42 | "click here for a reward."
+      label: 'restext://Click_HereForReward'
+      target: 'Gen3_Privatized_CreepyReward_01_SignIn' # ./Gen3_Privatized_CreepyReward_01_SignIn.mws.yaml
+      snapshot: true
+  # ../.source/FearoftheUnknown_Eng_v15.cs:7377
+  - type: 'break'
+    style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:7379
 - type: 'conditional'
   if: 'donationOutcome == "asylum"'
@@ -162,6 +182,32 @@ nodes:
         # ../en-US.restext:229 | "With the land changed, th..."
         value: 'restext://Narrative_LandChangedHuntAbandoned'
 # ../.source/FearoftheUnknown_Eng_v15.cs:7456
+- type: 'break'
+  style: 'paragraph'
+- type: 'section'
+  title: 'restext://Heading_ObsessionClarifications'
+  style: 'hub-card'
+  content:
+  - type: 'popup'
+    layout: 'note'
+    label: 'restext://Click_HereForObsessionClarifications'
+    okay: 'restext://UIButton_Close'
+    content:
+    - type: 'include_passage'
+      target: 'Shared_ObsessionRules' # ./Shared_ObsessionRules.mws.yaml
+- type: 'break'
+  style: 'paragraph'
+- type: 'section'
+  title: 'restext://Heading_TheChurch'
+  style: 'hub-card'
+  content:
+  - type: 'popup'
+    layout: 'note'
+    label: 'restext://Click_HereForChurchExplanation'
+    okay: 'restext://UIButton_Close'
+    content:
+    - type: 'include_passage'
+      target: 'Shared_ChurchRules' # ./Shared_ChurchRules.mws.yaml
 - type: 'break'
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:7460

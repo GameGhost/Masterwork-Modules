@@ -16,8 +16,11 @@ nodes:
   expr: '12'
 # ../.source/FearoftheUnknown_Eng_v15.cs:6946
 - type: 'conditional'
-  if: '!isolationSetupShown'
+  if: '!isolationR3SetupDone'
   then:
+  - type: 'assign'
+    var: 'isolationR3SetupDone'
+    expr: 'true'
   # ../.source/FearoftheUnknown_Eng_v15.cs:6948
   - type: 'conditional'
     if: 'isolationChroniclePage > 0'
@@ -42,38 +45,68 @@ nodes:
   if: 'isolationChroniclePage == 0'
   then:
   # ../.source/FearoftheUnknown_Eng_v15.cs:6973
-  - type: 'section'
-    # ../en-US.restext:204 | "{icon:storybooktoken} **V..."
-    title: 'restext://Heading_StorybookToken_VerificationOfIdentity'
-    style: 'hub-card'
+  # A once-per-player event (AUTHORING.md): the card goes once every player has had it.
+  - type: 'let'
+    var: 'everyoneIdentified'
+    expr: 'true'
+  - type: 'foreach'
+    var: 'player'
+    in: 'players'
+    do:
+    - type: 'conditional'
+      if: '!identified[player]'
+      then:
+      - type: 'let'
+        var: 'everyoneIdentified'
+        expr: 'false'
+  - type: 'conditional'
+    if: '!everyoneIdentified'
+    then:
+    - type: 'section'
+      # ../en-US.restext:204 | "{icon:storybooktoken} **V..."
+      title: 'restext://Heading_StorybookToken_VerificationOfIdentity'
+      style: 'hub-card'
+      content:
+      # ../.source/FearoftheUnknown_Eng_v15.cs:6982
+      - type: 'text'
+        # ../en-US.restext:244 | "As a registered citizen w..."
+        value: 'restext://Narrative_RegisteredCitizenBackgroundCheck'
+      # ../.source/FearoftheUnknown_Eng_v15.cs:6984
+      - type: 'break'
+        style: 'paragraph'
+      # ../.source/FearoftheUnknown_Eng_v15.cs:6986
+      - type: 'text'
+        # ../en-US.restext:98 | "You MUST place your **Sel..."
+        value: 'restext://Directive_MustPlaceSelfTownHall_Fragment'
+      # ../.source/FearoftheUnknown_Eng_v15.cs:6992
+      - type: 'link'
+        # ../en-US.restext:44 | "click here to complete ve..."
+        label: 'restext://Click_HereToCompleteVerification'
+        target: 'Gen3_Isolation_Verification_01_SignIn' # ./Gen3_Isolation_Verification_01_SignIn.mws.yaml
+        snapshot: true
+      # ../.source/FearoftheUnknown_Eng_v15.cs:6993
+      - type: 'break'
+        style: 'paragraph'
+      # ../.source/FearoftheUnknown_Eng_v15.cs:6997
+      - type: 'text'
+        # ../en-US.restext:99 | "_(If you have not verifie..."
+        value: 'restext://Directive_NotVerifiedLose4VP'
+    # ../.source/FearoftheUnknown_Eng_v15.cs:7005
+    - type: 'break'
+      style: 'paragraph'
+- type: 'section'
+  title: 'restext://Heading_ObsessionClarifications'
+  style: 'hub-card'
+  content:
+  - type: 'popup'
+    layout: 'note'
+    label: 'restext://Click_HereForObsessionClarifications'
+    okay: 'restext://UIButton_Close'
     content:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:6982
-    - type: 'text'
-      # ../en-US.restext:244 | "As a registered citizen w..."
-      value: 'restext://Narrative_RegisteredCitizenBackgroundCheck'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:6984
-    - type: 'break'
-      style: 'paragraph'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:6986
-    - type: 'text'
-      # ../en-US.restext:98 | "You MUST place your **Sel..."
-      value: 'restext://Directive_MustPlaceSelfTownHall_Fragment'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:6992
-    - type: 'link'
-      # ../en-US.restext:44 | "click here to complete ve..."
-      label: 'restext://Click_HereToCompleteVerification'
-      target: 'Gen3_Isolation_Verification_01_SignIn' # ./Gen3_Isolation_Verification_01_SignIn.mws.yaml
-      snapshot: true
-    # ../.source/FearoftheUnknown_Eng_v15.cs:6993
-    - type: 'break'
-      style: 'paragraph'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:6997
-    - type: 'text'
-      # ../en-US.restext:99 | "_(If you have not verifie..."
-      value: 'restext://Directive_NotVerifiedLose4VP'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:7005
-  - type: 'break'
-    style: 'paragraph'
+    - type: 'include_passage'
+      target: 'Shared_ObsessionRules' # ./Shared_ObsessionRules.mws.yaml
+- type: 'break'
+  style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:7010
 - type: 'section'
   # ../en-US.restext:205 | "**The Church**"
@@ -81,15 +114,13 @@ nodes:
   style: 'hub-card'
   content:
   # ../.source/FearoftheUnknown_Eng_v15.cs:7019
-  - type: 'link'
-    # ../en-US.restext:35 | "Click here"
-    label: 'restext://Click_Here_Capitalized'
-    target: 'Shared_ChurchRules' # ./Shared_ChurchRules.mws.yaml
-    snapshot: true
-  # ../.source/FearoftheUnknown_Eng_v15.cs:7020
-  - type: 'text'
-    # ../en-US.restext:73 | " for an explanation of th..."
-    value: 'restext://Directive_ChurchExplanation_Fragment'
+  - type: 'popup'
+    layout: 'note'
+    label: 'restext://Click_HereForChurchExplanation'
+    okay: 'restext://UIButton_Close'
+    content:
+    - type: 'include_passage'
+      target: 'Shared_ChurchRules' # ./Shared_ChurchRules.mws.yaml
 # ../.source/FearoftheUnknown_Eng_v15.cs:7025
 - type: 'break'
   style: 'paragraph'

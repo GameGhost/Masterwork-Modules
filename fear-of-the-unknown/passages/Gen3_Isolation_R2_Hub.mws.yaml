@@ -14,39 +14,56 @@ nodes:
 - type: 'assign'
   var: 'round'
   expr: '11'
-# ../.source/FearoftheUnknown_Eng_v15.cs:6767
-- type: 'section'
-  # ../en-US.restext:204 | "{icon:storybooktoken} **V..."
-  title: 'restext://Heading_StorybookToken_VerificationOfIdentity'
-  style: 'hub-card'
-  content:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:6778
-  - type: 'text'
-    # ../en-US.restext:244 | "As a registered citizen w..."
-    value: 'restext://Narrative_RegisteredCitizenBackgroundCheck'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:6781
+# A once-per-player event (AUTHORING.md): the card goes once every player has had it.
+- type: 'let'
+  var: 'everyoneIdentified'
+  expr: 'true'
+- type: 'foreach'
+  var: 'player'
+  in: 'players'
+  do:
+  - type: 'conditional'
+    if: '!identified[player]'
+    then:
+    - type: 'let'
+      var: 'everyoneIdentified'
+      expr: 'false'
+- type: 'conditional'
+  if: '!everyoneIdentified'
+  then:
+  # ../.source/FearoftheUnknown_Eng_v15.cs:6767
+  - type: 'section'
+    # ../en-US.restext:204 | "{icon:storybooktoken} **V..."
+    title: 'restext://Heading_StorybookToken_VerificationOfIdentity'
+    style: 'hub-card'
+    content:
+    # ../.source/FearoftheUnknown_Eng_v15.cs:6778
+    - type: 'text'
+      # ../en-US.restext:244 | "As a registered citizen w..."
+      value: 'restext://Narrative_RegisteredCitizenBackgroundCheck'
+    # ../.source/FearoftheUnknown_Eng_v15.cs:6781
+    - type: 'break'
+      style: 'paragraph'
+    # ../.source/FearoftheUnknown_Eng_v15.cs:6783
+    - type: 'text'
+      # ../en-US.restext:98 | "You MUST place your **Sel..."
+      value: 'restext://Directive_MustPlaceSelfTownHall_Fragment'
+    # ../.source/FearoftheUnknown_Eng_v15.cs:6790
+    - type: 'link'
+      # ../en-US.restext:44 | "click here to complete ve..."
+      label: 'restext://Click_HereToCompleteVerification'
+      target: 'Gen3_Isolation_Verification_01_SignIn' # ./Gen3_Isolation_Verification_01_SignIn.mws.yaml
+      snapshot: true
+    # ../.source/FearoftheUnknown_Eng_v15.cs:6792
+    - type: 'break'
+      style: 'paragraph'
+    # ../.source/FearoftheUnknown_Eng_v15.cs:6796
+    - type: 'text'
+      # ../en-US.restext:99 | "_(If you have not verifie..."
+      value: 'restext://Directive_NotVerifiedLose4VP'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:6804
   - type: 'break'
     style: 'paragraph'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:6783
-  - type: 'text'
-    # ../en-US.restext:98 | "You MUST place your **Sel..."
-    value: 'restext://Directive_MustPlaceSelfTownHall_Fragment'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:6790
-  - type: 'link'
-    # ../en-US.restext:44 | "click here to complete ve..."
-    label: 'restext://Click_HereToCompleteVerification'
-    target: 'Gen3_Isolation_Verification_01_SignIn' # ./Gen3_Isolation_Verification_01_SignIn.mws.yaml
-    snapshot: true
-  # ../.source/FearoftheUnknown_Eng_v15.cs:6792
-  - type: 'break'
-    style: 'paragraph'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:6796
-  - type: 'text'
-    # ../en-US.restext:99 | "_(If you have not verifie..."
-    value: 'restext://Directive_NotVerifiedLose4VP'
-# ../.source/FearoftheUnknown_Eng_v15.cs:6804
-- type: 'break'
-  style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:6808
 - type: 'section'
   # ../en-US.restext:190 | "{icon:storybooktoken} **B..."
@@ -69,6 +86,19 @@ nodes:
 # ../.source/FearoftheUnknown_Eng_v15.cs:6840
 - type: 'break'
   style: 'paragraph'
+- type: 'section'
+  title: 'restext://Heading_ObsessionClarifications'
+  style: 'hub-card'
+  content:
+  - type: 'popup'
+    layout: 'note'
+    label: 'restext://Click_HereForObsessionClarifications'
+    okay: 'restext://UIButton_Close'
+    content:
+    - type: 'include_passage'
+      target: 'Shared_ObsessionRules' # ./Shared_ObsessionRules.mws.yaml
+- type: 'break'
+  style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:6845
 - type: 'section'
   # ../en-US.restext:205 | "**The Church**"
@@ -76,15 +106,13 @@ nodes:
   style: 'hub-card'
   content:
   # ../.source/FearoftheUnknown_Eng_v15.cs:6853
-  - type: 'link'
-    # ../en-US.restext:35 | "Click here"
-    label: 'restext://Click_Here_Capitalized'
-    target: 'Shared_ChurchRules' # ./Shared_ChurchRules.mws.yaml
-    snapshot: true
-  # ../.source/FearoftheUnknown_Eng_v15.cs:6854
-  - type: 'text'
-    # ../en-US.restext:73 | " for an explanation of th..."
-    value: 'restext://Directive_ChurchExplanation_Fragment'
+  - type: 'popup'
+    layout: 'note'
+    label: 'restext://Click_HereForChurchExplanation'
+    okay: 'restext://UIButton_Close'
+    content:
+    - type: 'include_passage'
+      target: 'Shared_ChurchRules' # ./Shared_ChurchRules.mws.yaml
 # ../.source/FearoftheUnknown_Eng_v15.cs:6857
 - type: 'break'
   style: 'paragraph'

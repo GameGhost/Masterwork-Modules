@@ -57,8 +57,22 @@ nodes:
   expr: '4'
 # ../.source/FearoftheUnknown_Eng_v15.cs:2668
 - type: 'conditional'
-  if: '!blameForeignersSetupShown'
+  if: '!blameForeignersStarted'
   then:
+  # ../.source/FearoftheUnknown_Eng_v15.cs:2706
+  - type: 'assign'
+    var: 'blameForeignersStarted'
+    expr: 'true'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:2707
+  - type: 'switch'
+    on: 'playerCount'
+    cases:
+    - match: 4
+      nodes:
+      # ../.source/FearoftheUnknown_Eng_v15.cs:2709
+      - type: 'assign'
+        var: 'suspicionMarkerSpace'
+        expr: 'suspicionMarkerSpace + 1'
   # ../.source/FearoftheUnknown_Eng_v15.cs:2672
   - type: 'popup'
     layout: 'setup'
@@ -88,24 +102,6 @@ nodes:
     - type: 'text'
       # ../en-US.restext:103 | "Place the Suspicion Marke..."
       value: 'restext://Directive_PlaceSuspicionMarker_Lead'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:2704
-    - type: 'conditional'
-      if: '!blameForeignersStarted'
-      then:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:2706
-      - type: 'assign'
-        var: 'blameForeignersStarted'
-        expr: 'true'
-      # ../.source/FearoftheUnknown_Eng_v15.cs:2707
-      - type: 'switch'
-        on: 'playerCount'
-        cases:
-        - match: 4
-          nodes:
-          # ../.source/FearoftheUnknown_Eng_v15.cs:2709
-          - type: 'assign'
-            var: 'suspicionMarkerSpace'
-            expr: 'suspicionMarkerSpace + 1'
     # ../.source/FearoftheUnknown_Eng_v15.cs:2716
     - type: 'text'
       # ../en-US.restext:123 | "**{suspicionMarkerSpace}*..."
@@ -278,6 +274,19 @@ nodes:
         target: 'Gen2_Foreign_ThirtyFiveVP_Misfortune' # ./Gen2_Foreign_ThirtyFiveVP_Misfortune.mws.yaml
         snapshot: true
 # ../.source/FearoftheUnknown_Eng_v15.cs:2911
+- type: 'break'
+  style: 'paragraph'
+- type: 'section'
+  title: 'restext://Heading_ObsessionClarifications'
+  style: 'hub-card'
+  content:
+  - type: 'popup'
+    layout: 'note'
+    label: 'restext://Click_HereForObsessionClarifications'
+    okay: 'restext://UIButton_Close'
+    content:
+    - type: 'include_passage'
+      target: 'Shared_ObsessionRules' # ./Shared_ObsessionRules.mws.yaml
 - type: 'break'
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:2915

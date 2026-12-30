@@ -16,8 +16,11 @@ nodes:
   expr: '3'
 # ../.source/FearoftheUnknown_Eng_v15.cs:5740
 - type: 'conditional'
-  if: '!witchHuntSetupShown'
+  if: '!maniaR3SetupDone'
   then:
+  - type: 'assign'
+    var: 'maniaR3SetupDone'
+    expr: 'true'
   # ../.source/FearoftheUnknown_Eng_v15.cs:5742
   - type: 'switch'
     on: 'killedTownsperson'

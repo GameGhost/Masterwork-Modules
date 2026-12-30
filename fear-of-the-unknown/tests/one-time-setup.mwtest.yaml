@@ -1,0 +1,333 @@
+# Passage tests for the hubs' one-time setup: play arrives at a hub, goes to a page and comes back. The setup
+# popup shows on the first arrival only, and nothing it set up changes. A hub without a page to come back from is
+# checked for its popup alone.
+# The format is in docs/passage-tests.md in the code repo; run them with `ModulePacker test`.
+format: 'mwtest/0.1'
+tests:
+- name: 'Witch Hunt, round 1, three players: the Suspicion Marker''s space is drawn once'
+  start: Gen1_Mania_R1_Hub
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    featuredPlayer: 'B'
+  draws:
+    # A second draw would give 6.
+    Gen1_Mania_R1_Hub_SuspicionMarkerSpaceThreePlayers: [7, 6]
+  steps:
+  - expect:
+      vars: { round: 1, suspicionMarkerSpace: 7, featuredPlayer: 'B' }
+      shows: [Gen1_Mania_R1_Hub_Directive_01, Gen1_Mania_R1_Hub_Directive_02]
+  - follow: Click_HereForSpecialMessage_Period
+  - follow: { target: 'Gen1_Mania_FamilyPlot_02_Reward', with: { player: 'A' } }
+  - follow: Click_ToContinue
+  - expect:
+      passage: Gen1_Mania_R1_Hub
+      vars: { round: 1, suspicionMarkerSpace: 7, featuredPlayer: 'B' }
+      hides: [Gen1_Mania_R1_Hub_Directive_01, Gen1_Mania_R1_Hub_Directive_02]
+
+- name: 'Witch Hunt, round 1, four players: the Suspicion Marker''s space is drawn once'
+  start: Gen1_Mania_R1_Hub
+  vars:
+    playerCount: 4
+    players: ['A', 'B', 'C', 'D']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
+    featuredPlayer: 'D'
+  draws: { Gen1_Mania_R1_Hub_SuspicionMarkerSpaceFourPlayers: [9, 7] }
+  steps:
+  - expect: { vars: { suspicionMarkerSpace: 9 }, shows: [Gen1_Mania_R1_Hub_Directive_01] }
+  - follow: Click_HereForSpecialMessage_Period
+  - follow: { target: 'Gen1_Mania_FamilyPlot_02_Reward', with: { player: 'A' } }
+  - follow: Click_ToContinue
+  - expect:
+      passage: Gen1_Mania_R1_Hub
+      vars: { suspicionMarkerSpace: 9, featuredPlayer: 'D' }
+      hides: [Gen1_Mania_R1_Hub_Directive_01]
+
+- name: 'Witch Hunt, round 1, two players: the Suspicion Marker is on space 6'
+  start: Gen1_Mania_R1_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    featuredPlayer: 'A'
+  steps:
+  - expect: { vars: { suspicionMarkerSpace: 6 } }
+
+- name: 'Witch Hunt, round 3: the page for the butcher''s death shows once'
+  start: Gen1_Mania_R3_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    killedTownsperson: 'butcher'
+  steps:
+  - expect: { shows: [Gen1_Mania_R3_Hub_Directive_TurnToPageTwo], hides: [Gen1_Mania_R3_Hub_Directive_TurnToPageThree] }
+  - follow: Click_HereForSpecialMessage_Period
+  - follow: { target: 'Gen1_Mania_FamilyPlot_02_Reward', with: { player: 'A' } }
+  - follow: Click_ToContinue
+  - expect: { passage: Gen1_Mania_R3_Hub, hides: [Gen1_Mania_R3_Hub_Directive_TurnToPageTwo] }
+
+- name: 'Blame it on the Foreigners, round 1: with four players the Suspicion Marker shifts once'
+  start: Gen2_Foreign_R1_Hub
+  vars:
+    playerCount: 4
+    players: ['A', 'B', 'C', 'D']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
+    suspicionMarkerSpace: 7
+    firstHexedLocation: 'church'
+  steps:
+  - expect: { vars: { suspicionMarkerSpace: 8 }, shows: [Gen2_Foreign_R1_Hub_Directive_01, Directive_TrackerAndMobMarkerLeft] }
+  - follow: { target: 'Gen2_Foreign_TownHallRules' }
+  - follow: Click_ToContinue
+  - expect: { passage: Gen2_Foreign_R1_Hub, vars: { suspicionMarkerSpace: 8 }, hides: [Gen2_Foreign_R1_Hub_Directive_01] }
+
+- name: 'Blame it on the Foreigners, round 1: with three players the Suspicion Marker stays'
+  start: Gen2_Foreign_R1_Hub
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    suspicionMarkerSpace: 7
+    firstHexedLocation: 'church'
+  steps:
+  - expect: { vars: { suspicionMarkerSpace: 7 }, shows: [Directive_3Player_PassMarker] }
+
+- name: 'The Creature Re-emerges, round 1: with four players the Suspicion Marker shifts by 3 once'
+  start: Gen2_Creature_R1_Hub
+  vars:
+    playerCount: 4
+    players: ['A', 'B', 'C', 'D']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
+    killedTownsperson: 'butcher'
+    suspicionMarkerSpace: 7
+  steps:
+  - expect: { vars: { suspicionMarkerSpace: 10 }, shows: [Gen2_Creature_R1_Hub_Directive_TurnToPageFour] }
+  - follow: Click_HereToSeeConsequences
+  - accept: Click_Return
+  - expect: { passage: Gen2_Creature_R1_Hub, vars: { suspicionMarkerSpace: 10 }, hides: [Gen2_Creature_R1_Hub_Directive_TurnToPageFour] }
+
+- name: 'The Creature Re-emerges, round 1: with three players the Suspicion Marker shifts by 2'
+  start: Gen2_Creature_R1_Hub
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    killedTownsperson: 'blacksmith'
+    suspicionMarkerSpace: 7
+  steps:
+  - expect: { vars: { suspicionMarkerSpace: 9 }, shows: [Gen2_Creature_R1_Hub_Directive_TurnToPageFive] }
+
+- name: 'The Creature Re-emerges, round 2: the new page shows once'
+  start: Gen2_Creature_R2_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    killedTownsperson: 'blacksmith'
+  steps:
+  - expect: { shows: [Gen2_Creature_R2_Hub_Directive_TurnToPageSeven] }
+  - follow: Click_HereToSeeConsequences
+  - accept: Click_Return
+  - expect: { passage: Gen2_Creature_R2_Hub, hides: [Gen2_Creature_R2_Hub_Directive_TurnToPageSeven] }
+
+# The bargain and the Ball & Chain belong to one meeting. A round can have several.
+- name: 'The Creature Re-emerges, round 2: the second meeting with the Count starts afresh'
+  start: Gen2_Creature_R2_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    killedTownsperson: 'butcher'
+    businessmanCureRequest: 'refused'
+  draws:
+    Gen2_Creature_CountMeeting_03_Offer_Next: ['Gen2_Creature_CountMeeting_04_ImprovedOffer', 'Gen2_Creature_CountMeeting_05_Declined']
+  steps:
+  - follow: { target: 'Gen2_Creature_CountMeeting_01_SignIn' }
+  - follow: { target: 'Gen2_Creature_CountMeeting_02_Proposal', with: { player: 'A' } }
+  - follow: Click_ToContinue
+  - follow: Choice_NotConvinced
+  - follow: Click_ToContinue
+  - expect: { shows: [Narrative_ManSmiledSecondTime] }
+  - follow: Choice_TwoDollars
+  - expect: { vars: { businessmanBargained: true, ballAndChainBought: true } }
+  - accept: Click_ToContinue
+  - expect: { passage: Gen2_Creature_R2_Hub, vars: { round: 8, businessmanBargained: false, ballAndChainBought: false } }
+  - follow: { target: 'Gen2_Creature_CountMeeting_01_SignIn' }
+  - follow: { target: 'Gen2_Creature_CountMeeting_02_Proposal', with: { player: 'B' } }
+  - follow: Click_ToContinue
+  - expect: { hides: [Narrative_ManSmiledSecondTime], offers: [Choice_NotConvinced] }
+  - follow: Choice_OneDollar
+  - expect: { hides: [Gen2_Creature_CountMeeting_05_Accepted_Directive_GainBallAndChain, Gen2_Creature_CountMeeting_05_Accepted_Directive_GainInvestmentVP] }
+
+# The bargain and the Ball & Chain belong to one meeting. A round can have several.
+- name: 'The Creature Re-emerges, round 3: the second meeting with the Count starts afresh'
+  start: Gen2_Creature_R3_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    killedTownsperson: 'butcher'
+    businessmanCureRequest: 'refused'
+  draws:
+    Gen2_Creature_CountMeeting_03_Offer_Next: ['Gen2_Creature_CountMeeting_04_ImprovedOffer', 'Gen2_Creature_CountMeeting_05_Declined']
+  steps:
+  - follow: { target: 'Gen2_Creature_CountMeeting_01_SignIn' }
+  - follow: { target: 'Gen2_Creature_CountMeeting_02_Proposal', with: { player: 'A' } }
+  - follow: Click_ToContinue
+  - follow: Choice_NotConvinced
+  - follow: Click_ToContinue
+  - expect: { shows: [Narrative_ManSmiledSecondTime] }
+  - follow: Choice_TwoDollars
+  - expect: { vars: { businessmanBargained: true, ballAndChainBought: true } }
+  - accept: Click_ToContinue
+  - expect: { passage: Gen2_Creature_R3_Hub, vars: { round: 9, businessmanBargained: false, ballAndChainBought: false } }
+  - follow: { target: 'Gen2_Creature_CountMeeting_01_SignIn' }
+  - follow: { target: 'Gen2_Creature_CountMeeting_02_Proposal', with: { player: 'B' } }
+  - follow: Click_ToContinue
+  - expect: { hides: [Narrative_ManSmiledSecondTime], offers: [Choice_NotConvinced] }
+  - follow: Choice_OneDollar
+  - expect: { hides: [Gen2_Creature_CountMeeting_05_Accepted_Directive_GainBallAndChain, Gen2_Creature_CountMeeting_05_Accepted_Directive_GainInvestmentVP] }
+
+- name: 'Walled City, round 1: the setup shows once'
+  start: Gen3_Isolation_R1_Hub
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    suspicionMarkerSpace: 8
+  steps:
+  - expect: { shows: [Gen3_Isolation_R1_Hub_Directive_Setup, Directive_3Player_PassMarker] }
+  - follow: Click_HereToCompleteVerification
+  - follow: { target: 'Gen3_Isolation_Verification_02_Completed', with: { player: 'A' } }
+  - follow: Click_ToContinue
+  - expect: { passage: Gen3_Isolation_R1_Hub, vars: { suspicionMarkerSpace: 8 }, hides: [Gen3_Isolation_R1_Hub_Directive_Setup] }
+
+- name: 'Walled City, round 3: the new page shows once'
+  start: Gen3_Isolation_R3_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    isolationChroniclePage: 16
+  draws:
+    Gen3_Isolation_Smuggling_01_SignIn_Next: ['Gen3_Isolation_Smuggling_02_PoliticsAsUsual', 'Gen3_Isolation_Smuggling_02_CaughtInTheAct', 'Gen3_Isolation_Smuggling_02_Trial']
+  steps:
+  - expect: { shows: [Gen3_Isolation_R3_Hub_Directive] }
+  - follow: Click_HereForConsequences
+  - follow: { target: '${Gen3_Isolation_Smuggling_01_SignIn_next}', with: { player: 'A' } }
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Isolation_R3_Hub, hides: [Gen3_Isolation_R3_Hub_Directive] }
+
+- name: 'Walled City, round 3: no new page when the town stays as it is'
+  start: Gen3_Isolation_R3_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    isolationChroniclePage: 0
+  steps:
+  - expect: { hides: [Gen3_Isolation_R3_Hub_Directive] }
+
+- name: 'Tensions Increase, round 1: the setup shows once, and the special event''s cards go once it is resolved'
+  start: Gen3_Tension_R1_Hub
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    wallBuilt: true
+    featuredPlayer: 'A'
+  steps:
+  - expect: { shows: [Gen3_Tension_R1_Hub_Directive_01, Gen3_Tension_R1_Hub_Directive_SpecialRule, Gen3_Tension_R1_Hub_Heading_SpecialEventResolution] }
+  - follow: Gen3_Tension_R1_Hub_Click_SpecialEventResolution
+  - accept: Click_Return
+  - expect:
+      passage: Gen3_Tension_R1_Hub
+      hides: [Gen3_Tension_R1_Hub_Directive_01, Gen3_Tension_R1_Hub_Directive_SpecialRule, Gen3_Tension_R1_Hub_Heading_SpecialEventResolution]
+
+- name: 'A Peace Through Generations, round 2: the new page shows once'
+  start: Gen3_Tension_R2_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    tensionResult: 'good'
+    crossroadsCreepySpace: 8
+  steps:
+  - expect: { shows: [Gen3_Tension_R2_Hub_Directive_TurnToPageTwenty], hides: [Gen3_Tension_R2_Hub_Directive_TurnToPageTwentyOne] }
+  - follow: { target: 'Gen3_Tension_Crossroads_01_SignIn' }
+  - follow: { target: 'Gen3_Tension_Crossroads_02_ObsessionChoice', with: { player: 'A' } }
+  - follow: Gen3_Tension_Crossroads_02_ObsessionChoice_Choice_KeepObsession
+  - follow: Click_Return
+  - expect: { passage: Gen3_Tension_R2_Hub, hides: [Gen3_Tension_R2_Hub_Directive_TurnToPageTwenty] }
+
+- name: 'The Enemy of My Friend, round 2: the new page shows'
+  start: Gen3_Tension_R2_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    tensionResult: 'bad'
+  steps:
+  - expect: { vars: { tensionR2SetupDone: true }, shows: [Gen3_Tension_R2_Hub_Directive_TurnToPageTwentyOne], hides: [Gen3_Tension_R2_Hub_Directive_TurnToPageTwenty] }
+
+- name: 'Private Investors, round 1: with four players the Suspicion Marker shifts by 2 once'
+  start: Gen3_Privatized_R1_Hub
+  vars:
+    playerCount: 4
+    players: ['A', 'B', 'C', 'D']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
+    suspicionMarkerSpace: 9
+    creatureRequestOutcome: 'notMet'
+  steps:
+  - expect: { vars: { suspicionMarkerSpace: 7 }, shows: [Directive_TrackerAndMobMarkerLeft, Gen3_Privatized_R1_Hub_Directive_PlaceHuntTokens] }
+  - follow: { target: 'Gen3_Shared_HuntRules' }
+  - follow: Click_Return
+  - expect: { passage: Gen3_Privatized_R1_Hub, vars: { suspicionMarkerSpace: 7 }, hides: [Directive_TrackerAndMobMarkerLeft, Gen3_Privatized_R1_Hub_Directive_PlaceHuntTokens] }
+
+- name: 'Private Investors, round 1: with three players the Suspicion Marker shifts by 1'
+  start: Gen3_Privatized_R1_Hub
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    suspicionMarkerSpace: 9
+    creatureRequestOutcome: 'met'
+  steps:
+  - expect: { vars: { suspicionMarkerSpace: 8 }, shows: [Directive_3Player_PassMarker] }
+
+- name: 'Private Investors, round 2: the setup shows once'
+  start: Gen3_Privatized_R2_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    warden: 'butcher'
+  steps:
+  - expect: { shows: [Gen3_Privatized_R2_Hub_Directive_Setup] }
+  - follow: { target: 'Gen3_Privatized_BattledomeRules' }
+  - follow: Click_Return
+  - expect: { passage: Gen3_Privatized_R2_Hub, hides: [Gen3_Privatized_R2_Hub_Directive_Setup] }
+
+- name: 'Acceptance, round 1: the setup shows once'
+  start: Gen3_Liberal_R1_Hub
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    creatureRequestOutcome: 'notMet'
+  steps:
+  - expect: { shows: [Gen3_Liberal_R1_Hub_Directive_TurnToPageEleven] }
+  - follow: { target: 'Gen3_Shared_HuntRules' }
+  - follow: Click_Return
+  - expect: { passage: Gen3_Liberal_R1_Hub, hides: [Gen3_Liberal_R1_Hub_Directive_TurnToPageEleven] }
+
+- name: 'Acceptance, round 1: the page for a creature whose request was met'
+  start: Gen3_Liberal_R1_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    creatureRequestOutcome: 'met'
+  steps:
+  - expect: { vars: { liberalR1SetupDone: true }, shows: [Gen3_Liberal_R1_Hub_Directive_TurnToPageTen] }
