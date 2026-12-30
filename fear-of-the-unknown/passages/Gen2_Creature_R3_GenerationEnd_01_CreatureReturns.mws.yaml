@@ -9,7 +9,14 @@ nodes:
 # ../.source/FearoftheUnknown_Eng_v15.cs:4140
 - type: 'assign'
   var: 'businessmanDonationTotal'
-  expr: 'businessmanDebtA + businessmanDebtB + businessmanDebtC + businessmanDebtD'
+  expr: '0'
+- type: 'foreach'
+  var: 'player'
+  in: 'players'
+  do:
+  - type: 'assign'
+    var: 'businessmanDonationTotal'
+    expr: 'businessmanDonationTotal + businessmanDebt[player]'
 # ../.source/FearoftheUnknown_Eng_v15.cs:4142
 - type: 'text'
   # ../en-US.restext:537 | "The lumbering Creature ha..."

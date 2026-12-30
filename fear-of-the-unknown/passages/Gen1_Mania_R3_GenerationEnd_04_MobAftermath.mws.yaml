@@ -18,31 +18,9 @@ nodes:
     # ../en-US.restext:153 | "**Collected Letters -** _..."
     value: 'restext://Heading_CollectedLetters_StokerVictoria'
   # ../.source/FearoftheUnknown_Eng_v15.cs:2531
-  - type: 'switch'
-    on: 'playerCount'
-    cases:
-    - match: 2
-      nodes:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:2533
-      - type: 'assign'
-        var: 'drawnPlayerName'
-        expr: '[playerNameA, playerNameB].shuffled("Gen1_Mania_R3_GenerationEnd_04_MobAftermath_DrawnPlayerNameNoOvertakeTwoPlayers")[0]'
-    - match: 3
-      nodes:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:2537
-      - type: 'assign'
-        var: 'drawnPlayerName'
-        expr: '[playerNameA, playerNameB, playerNameC].shuffled("Gen1_Mania_R3_GenerationEnd_04_MobAftermath_DrawnPlayerNameNoOvertakeThreePlayers")[0]'
-    - match: 4
-      nodes:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:2541
-      - type: 'assign'
-        var: 'drawnPlayerName'
-        expr: '[playerNameA, playerNameB, playerNameC, playerNameD].shuffled("Gen1_Mania_R3_GenerationEnd_04_MobAftermath_DrawnPlayerNameNoOvertakeFourPlayers")[0]'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:2547
   - type: 'assign'
     var: 'featuredPlayer'
-    expr: 'drawnPlayerName'
+    expr: 'players.shuffled("Gen1_Mania_R3_GenerationEnd_04_MobAftermath_FeaturedPlayerNoOvertake")[0]'
   # ../.source/FearoftheUnknown_Eng_v15.cs:2527
   - type: 'break'
     style: 'paragraph'
@@ -86,31 +64,9 @@ nodes:
     # ../en-US.restext:426 | "**Collected Letters -** _..."
     value: 'restext://Gen1_Mania_R3_GenerationEnd_04_MobAftermath_Heading_PlayerOvertaken'
   # ../.source/FearoftheUnknown_Eng_v15.cs:2595
-  - type: 'switch'
-    on: 'playerCount'
-    cases:
-    - match: 2
-      nodes:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:2597
-      - type: 'assign'
-        var: 'drawnPlayerName'
-        expr: '[playerNameA, playerNameB].shuffled("Gen1_Mania_R3_GenerationEnd_04_MobAftermath_DrawnPlayerNameOvertakenTwoPlayers")[0]'
-    - match: 3
-      nodes:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:2601
-      - type: 'assign'
-        var: 'drawnPlayerName'
-        expr: '[playerNameA, playerNameB, playerNameC].shuffled("Gen1_Mania_R3_GenerationEnd_04_MobAftermath_DrawnPlayerNameOvertakenThreePlayers")[0]'
-    - match: 4
-      nodes:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:2605
-      - type: 'assign'
-        var: 'drawnPlayerName'
-        expr: '[playerNameA, playerNameB, playerNameC, playerNameD].shuffled("Gen1_Mania_R3_GenerationEnd_04_MobAftermath_DrawnPlayerNameOvertakenFourPlayers")[0]'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:2611
   - type: 'assign'
     var: 'featuredPlayer'
-    expr: 'drawnPlayerName'
+    expr: 'players.shuffled("Gen1_Mania_R3_GenerationEnd_04_MobAftermath_FeaturedPlayerOvertaken")[0]'
   # ../.source/FearoftheUnknown_Eng_v15.cs:2591
   - type: 'break'
     style: 'paragraph'

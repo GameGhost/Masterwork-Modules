@@ -9,9 +9,19 @@ title: 'restext://Ending_AngerOfTheMob_Title'
 layout: 'narration'
 nodes:
 # ../.source/FearoftheUnknown_Eng_v15.cs:31224
-- type: 'text'
-  # ../en-US.restext:1988 | "**Letter from {winnerName..."
-  value: 'restext://Ending_AngerOfTheMob_Heading'
+- type: 'conditional'
+  if: 'winner == ""'
+  then:
+  - type: 'text'
+    # ../en-US.restext:1 | ""
+    value: 'restext://Ending_AngerOfTheMob_Heading_SharedWin'
+  else:
+  - type: 'let'
+    var: 'winnerText'
+    expr: 'playerName[winner]'
+  - type: 'text'
+    # ../en-US.restext:1 | ""
+    value: 'restext://Ending_AngerOfTheMob_Heading'
 # ../.source/FearoftheUnknown_Eng_v15.cs:31233
 - type: 'break'
   style: 'paragraph'
@@ -37,9 +47,19 @@ nodes:
 - type: 'break'
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:31246
-- type: 'text'
-  # ../en-US.restext:1992 | "This is not over. I will ..."
-  value: 'restext://Ending_AngerOfTheMob_Narrative_04'
+- type: 'conditional'
+  if: 'winner == ""'
+  then:
+  - type: 'text'
+    # ../en-US.restext:1 | ""
+    value: 'restext://Ending_AngerOfTheMob_Narrative_04_SharedWin'
+  else:
+  - type: 'let'
+    var: 'winnerText'
+    expr: 'playerName[winner]'
+  - type: 'text'
+    # ../en-US.restext:1 | ""
+    value: 'restext://Ending_AngerOfTheMob_Narrative_04'
 # ../.source/FearoftheUnknown_Eng_v15.cs:31250
 - type: 'break'
   style: 'paragraph'

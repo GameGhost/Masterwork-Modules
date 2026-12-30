@@ -17,31 +17,9 @@ nodes:
   autoplay: true
   bgm_behavior: 'pause'
 # ../.source/FearoftheUnknown_Eng_v15.cs:1610
-- type: 'switch'
-  on: 'playerCount'
-  cases:
-  - match: 2
-    nodes:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:1612
-    - type: 'assign'
-      var: 'drawnPlayerName'
-      expr: '[playerNameA, playerNameB].shuffled("Intro_02_GrievousEvent_DrawnPlayerNameTwoPlayers")[0]'
-  - match: 3
-    nodes:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:1616
-    - type: 'assign'
-      var: 'drawnPlayerName'
-      expr: '[playerNameA, playerNameB, playerNameC].shuffled("Intro_02_GrievousEvent_DrawnPlayerNameThreePlayers")[0]'
-  - match: 4
-    nodes:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:1620
-    - type: 'assign'
-      var: 'drawnPlayerName'
-      expr: '[playerNameA, playerNameB, playerNameC, playerNameD].shuffled("Intro_02_GrievousEvent_DrawnPlayerNameFourPlayers")[0]'
-# ../.source/FearoftheUnknown_Eng_v15.cs:1626
 - type: 'assign'
   var: 'featuredPlayer'
-  expr: 'drawnPlayerName'
+  expr: 'players.shuffled("Intro_02_GrievousEvent_FeaturedPlayer")[0]'
 # ../.source/FearoftheUnknown_Eng_v15.cs:1609
 - type: 'text'
   # ../en-US.restext:369 | "**Letter from** **{featur..."
@@ -129,21 +107,13 @@ nodes:
   var: 'generationThreeSetupShown'
   expr: '0'
 # ../.source/FearoftheUnknown_Eng_v15.cs:1663
-- type: 'assign'
-  var: 'obsessionNumberA'
-  expr: '0'
-# ../.source/FearoftheUnknown_Eng_v15.cs:1664
-- type: 'assign'
-  var: 'obsessionNumberB'
-  expr: '0'
-# ../.source/FearoftheUnknown_Eng_v15.cs:1665
-- type: 'assign'
-  var: 'obsessionNumberC'
-  expr: '0'
-# ../.source/FearoftheUnknown_Eng_v15.cs:1666
-- type: 'assign'
-  var: 'obsessionNumberD'
-  expr: '0'
+- type: 'foreach'
+  var: 'player'
+  in: 'players'
+  do:
+  - type: 'assign'
+    var: 'obsessionNumber[player]'
+    expr: '0'
 # ../.source/FearoftheUnknown_Eng_v15.cs:1668
 - type: 'assign'
   var: 'obsessionTokenClaimCount'

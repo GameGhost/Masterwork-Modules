@@ -29,62 +29,17 @@ nodes:
 - type: 'break'
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:17538
-- type: 'link'
-  label: '{playerNameA}'
-  target: 'Gen2_Creature_CountMeeting_02_Proposal' # ./Gen2_Creature_CountMeeting_02_Proposal.mws.yaml
-  snapshot: true
-  onclick:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:17571
-  - type: 'assign'
-    var: 'businessmanMeetingPlayer'
-    expr: 'playerNameA'
-# ../.source/FearoftheUnknown_Eng_v15.cs:17539
-- type: 'break'
-  style: 'paragraph'
-# ../.source/FearoftheUnknown_Eng_v15.cs:17542
-- type: 'link'
-  label: '{playerNameB}'
-  target: 'Gen2_Creature_CountMeeting_02_Proposal' # ./Gen2_Creature_CountMeeting_02_Proposal.mws.yaml
-  snapshot: true
-  onclick:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:17578
-  - type: 'assign'
-    var: 'businessmanMeetingPlayer'
-    expr: 'playerNameB'
-# ../.source/FearoftheUnknown_Eng_v15.cs:17543
-- type: 'break'
-  style: 'paragraph'
-# ../.source/FearoftheUnknown_Eng_v15.cs:17545
-- type: 'conditional'
-  if: 'playerCount > 2'
-  then:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:17548
+- type: 'foreach'
+  var: 'player'
+  in: 'players'
+  do:
   - type: 'link'
-    label: '{playerNameC}'
+    label: '{playerName[player]}'
     target: 'Gen2_Creature_CountMeeting_02_Proposal' # ./Gen2_Creature_CountMeeting_02_Proposal.mws.yaml
     snapshot: true
     onclick:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:17585
     - type: 'assign'
       var: 'businessmanMeetingPlayer'
-      expr: 'playerNameC'
-# ../.source/FearoftheUnknown_Eng_v15.cs:17550
-- type: 'break'
-  style: 'paragraph'
-# ../.source/FearoftheUnknown_Eng_v15.cs:17552
-- type: 'conditional'
-  if: 'playerCount > 3'
-  then:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:17555
-  - type: 'link'
-    label: '{playerNameD}'
-    target: 'Gen2_Creature_CountMeeting_02_Proposal' # ./Gen2_Creature_CountMeeting_02_Proposal.mws.yaml
-    snapshot: true
-    onclick:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:17592
-    - type: 'assign'
-      var: 'businessmanMeetingPlayer'
-      expr: 'playerNameD'
-# ../.source/FearoftheUnknown_Eng_v15.cs:17557
-- type: 'break'
-  style: 'paragraph'
+      expr: 'player'
+  - type: 'break'
+    style: 'paragraph'

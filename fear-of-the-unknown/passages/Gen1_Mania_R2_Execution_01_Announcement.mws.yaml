@@ -11,31 +11,9 @@ nodes:
   var: 'witchHuntSetupShown'
   expr: '0'
 # ../.source/FearoftheUnknown_Eng_v15.cs:2074
-- type: 'switch'
-  on: 'playerCount'
-  cases:
-  - match: 2
-    nodes:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:2076
-    - type: 'assign'
-      var: 'drawnPlayerName'
-      expr: '[playerNameA, playerNameB].shuffled("Gen1_Mania_R2_Execution_01_Announcement_DrawnPlayerNameTwoPlayers")[0]'
-  - match: 3
-    nodes:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:2080
-    - type: 'assign'
-      var: 'drawnPlayerName'
-      expr: '[playerNameA, playerNameB, playerNameC].shuffled("Gen1_Mania_R2_Execution_01_Announcement_DrawnPlayerNameThreePlayers")[0]'
-  - match: 4
-    nodes:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:2084
-    - type: 'assign'
-      var: 'drawnPlayerName'
-      expr: '[playerNameA, playerNameB, playerNameC, playerNameD].shuffled("Gen1_Mania_R2_Execution_01_Announcement_DrawnPlayerNameFourPlayers")[0]'
-# ../.source/FearoftheUnknown_Eng_v15.cs:2090
 - type: 'assign'
   var: 'featuredPlayer'
-  expr: 'drawnPlayerName'
+  expr: 'players.shuffled("Gen1_Mania_R2_Execution_01_Announcement_FeaturedPlayer")[0]'
 # ../.source/FearoftheUnknown_Eng_v15.cs:2091
 - type: 'text'
   # ../en-US.restext:394 | "**{featuredPlayer}'s ..."

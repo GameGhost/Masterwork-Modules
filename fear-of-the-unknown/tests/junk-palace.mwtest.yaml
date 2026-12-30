@@ -5,7 +5,7 @@ format: 'mwtest/0.1'
 tests:
 - name: 'Creature killed: the conversation opens, then leads to the meeting'
   start: Gen3_Privatized_JunkPalace_02_PlanRevealed
-  vars: { creatureKilled: 1, creatureRequestOutcome: 1 }
+  vars: { signedInPlayer: 'A', playerName: { A: 'Ada' }, creatureKilled: 1, creatureRequestOutcome: 1 }
   draws:
     Gen3_Privatized_JunkPalace_02_PlanRevealed_FeastSceneCreatureKilled: ['restext://Gen3_Privatized_JunkPalace_02_PlanRevealed_FeastScene_2', 'restext://Gen3_Privatized_JunkPalace_02_PlanRevealed_FeastScene_1']
   steps:
@@ -16,7 +16,7 @@ tests:
 
 - name: 'Request not met, creature alive: no conversation, straight to the meeting'
   start: Gen3_Privatized_JunkPalace_02_PlanRevealed
-  vars: { creatureKilled: 0, creatureRequestOutcome: 1 }
+  vars: { signedInPlayer: 'A', playerName: { A: 'Ada' }, creatureKilled: 0, creatureRequestOutcome: 1 }
   steps:
   - expect:
       hides: [Gen3_Privatized_JunkPalace_02_PlanRevealed_Narrative_Feast]
@@ -25,7 +25,7 @@ tests:
 
 - name: 'Any other outcome: the conversation opens, then leads to the meeting'
   start: Gen3_Privatized_JunkPalace_02_PlanRevealed
-  vars: { creatureKilled: 0, creatureRequestOutcome: 2 }
+  vars: { signedInPlayer: 'A', playerName: { A: 'Ada' }, creatureKilled: 0, creatureRequestOutcome: 2 }
   draws:
     Gen3_Privatized_JunkPalace_02_PlanRevealed_FeastSceneCreatureRequestMet: ['restext://Gen3_Privatized_JunkPalace_02_PlanRevealed_FeastScene_2', 'restext://Gen3_Privatized_JunkPalace_02_PlanRevealed_FeastScene_1']
   steps:

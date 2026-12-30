@@ -22,53 +22,17 @@ nodes:
   - type: 'break'
     style: 'paragraph'
   # ../.source/FearoftheUnknown_Eng_v15.cs:35691
-  - type: 'conditional'
-    if: '!creepyRewardClaimedA'
-    then:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:35695
-    - type: 'text'
-      # ../en-US.restext:2251 | "**{playerNameA}** must su..."
-      value: 'restext://Gen3_Privatized_R3_GenerationEnd_01_DefiancePenalty_Directive_SuffersPenalty'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:35699
-  - type: 'break'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:35700
-  - type: 'conditional'
-    if: '!creepyRewardClaimedB'
-    then:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:35704
-    - type: 'text'
-      # ../en-US.restext:2252 | "**{playerNameB}** must su..."
-      value: 'restext://Gen3_Privatized_R3_GenerationEnd_01_DefiancePenalty_Directive_SuffersPenalty_B'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:35708
-  - type: 'break'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:35709
-  - type: 'conditional'
-    if: 'playerCount >= 3'
-    then:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:35711
+  - type: 'foreach'
+    var: 'player'
+    in: 'players'
+    do:
     - type: 'conditional'
-      if: '!creepyRewardClaimedC'
+      if: '!creepyRewardClaimed[player]'
       then:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:35715
       - type: 'text'
-        # ../en-US.restext:2253 | "**{playerNameC}** must su..."
-        value: 'restext://Gen3_Privatized_R3_GenerationEnd_01_DefiancePenalty_Directive_SuffersPenalty_C'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:35719
-    - type: 'break'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:35721
-  - type: 'conditional'
-    if: 'playerCount >= 4'
-    then:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:35723
-    - type: 'conditional'
-      if: '!creepyRewardClaimedD'
-      then:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:35727
-      - type: 'text'
-        # ../en-US.restext:2254 | "**{playerNameD}** must su..."
-        value: 'restext://Gen3_Privatized_R3_GenerationEnd_01_DefiancePenalty_Directive_SuffersPenalty_D'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:35731
-    - type: 'break'
+        # ../en-US.restext:1 | ""
+        value: 'restext://Gen3_Privatized_R3_GenerationEnd_01_DefiancePenalty_Directive_SuffersPenalty'
+      - type: 'break'
   # ../.source/FearoftheUnknown_Eng_v15.cs:35745
   - type: 'break'
   # ../.source/FearoftheUnknown_Eng_v15.cs:35748

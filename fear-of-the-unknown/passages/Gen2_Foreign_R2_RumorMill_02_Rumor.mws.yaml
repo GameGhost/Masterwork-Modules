@@ -32,38 +32,29 @@ nodes:
     # ../en-US.restext:251 | "Using both my physical ch..."
     value: 'restext://Narrative_PhysicalCharmsFinancialPersuasion_Fragment'
   # ../.source/FearoftheUnknown_Eng_v15.cs:10583
-  - type: 'switch'
-    on: 'investigatedSuspect'
-    cases:
-    - match: 1
-      nodes:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:10585
-      - type: 'text'
-        # ../en-US.restext:803 | "**{playerNameA} hexing th..."
-        value: 'restext://Gen2_Foreign_R2_RumorMill_02_Rumor_Narrative_PlayerHexing_Fragment'
-    - match: 2
-      nodes:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:10591
-      - type: 'text'
-        # ../en-US.restext:804 | "**{playerNameB} hexing th..."
-        value: 'restext://Gen2_Foreign_R2_RumorMill_02_Rumor_Narrative_PlayerHexing_Fragment_B'
-    - match: 3
-      nodes:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:10597
-      - type: 'text'
-        # ../en-US.restext:805 | "**{playerNameC} hexing th..."
-        value: 'restext://Gen2_Foreign_R2_RumorMill_02_Rumor_Narrative_PlayerHexing_Fragment_C'
-    - match: 4
-      nodes:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:10603
-      - type: 'text'
-        # ../en-US.restext:806 | "**{playerNameD} hexing th..."
-        value: 'restext://Gen2_Foreign_R2_RumorMill_02_Rumor_Narrative_PlayerHexing_Fragment_D'
-    default:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:10615
+  - type: 'conditional'
+    if: 'investigatedSuspect == "apprentice"'
+    then:
     - type: 'text'
-      # ../en-US.restext:802 | "**{apprenticeSuspect} hex..."
+      # ../en-US.restext:1 | ""
       value: 'restext://Gen2_Foreign_R2_RumorMill_02_Rumor_Narrative_ApprenticeHexing_Fragment'
+    else:
+    - type: 'foreach'
+      var: 'player'
+      in: 'players'
+      do:
+      - type: 'conditional'
+        if: 'player == investigatedSuspect'
+        then:
+        - type: 'let'
+          var: 'suspectText'
+          expr: 'playerName[player]'
+        - type: 'let'
+          var: 'hexLocationText'
+          expr: 'secondHexLocation[player]'
+    - type: 'text'
+      # ../en-US.restext:1 | ""
+      value: 'restext://Gen2_Foreign_R2_RumorMill_02_Rumor_Narrative_PlayerHexing_Fragment'
   # ../.source/FearoftheUnknown_Eng_v15.cs:10620
   - type: 'text'
     # ../en-US.restext:241 | " late one evening. I offe..."

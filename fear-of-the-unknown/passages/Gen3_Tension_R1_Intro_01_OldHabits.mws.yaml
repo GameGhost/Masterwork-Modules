@@ -17,31 +17,9 @@ nodes:
   autoplay: true
   bgm_behavior: 'pause'
 # ../.source/FearoftheUnknown_Eng_v15.cs:3647
-- type: 'switch'
-  on: 'playerCount'
-  cases:
-  - match: 2
-    nodes:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:3649
-    - type: 'assign'
-      var: 'drawnPlayerName'
-      expr: '[playerNameA, playerNameB].shuffled("Gen3_Tension_R1_Intro_01_OldHabits_DrawnPlayerNameTwoPlayers")[0]'
-  - match: 3
-    nodes:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:3653
-    - type: 'assign'
-      var: 'drawnPlayerName'
-      expr: '[playerNameA, playerNameB, playerNameC].shuffled("Gen3_Tension_R1_Intro_01_OldHabits_DrawnPlayerNameThreePlayers")[0]'
-  - match: 4
-    nodes:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:3657
-    - type: 'assign'
-      var: 'drawnPlayerName'
-      expr: '[playerNameA, playerNameB, playerNameC, playerNameD].shuffled("Gen3_Tension_R1_Intro_01_OldHabits_DrawnPlayerNameFourPlayers")[0]'
-# ../.source/FearoftheUnknown_Eng_v15.cs:3663
 - type: 'assign'
   var: 'featuredPlayer'
-  expr: 'drawnPlayerName'
+  expr: 'players.shuffled("Gen3_Tension_R1_Intro_01_OldHabits_FeaturedPlayer")[0]'
 # ../.source/FearoftheUnknown_Eng_v15.cs:3645
 - type: 'text'
   # ../en-US.restext:508 | "**Journal of** **{feature..."

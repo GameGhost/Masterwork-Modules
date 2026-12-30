@@ -4,17 +4,30 @@ format: 'mws/0.6'
 passage_id: 'Gen3_Shared_R2_SecondPayment_01_Demand'
 layout: 'narration'
 nodes:
+# Players who owe nothing are passed over.
+- type: 'foreach'
+  var: 'player'
+  in: 'players'
+  do:
+  - type: 'conditional'
+    if: 'businessmanDebt[player] == 0'
+    then:
+    - type: 'assign'
+      var: 'waitingPlayers'
+      expr: 'waitingPlayers.except(player)'
 # ../.source/FearoftheUnknown_Eng_v15.cs:29804
 - type: 'conditional'
-  if: 'businessmanDebtA == 0'
+  if: 'waitingPlayers.count() == 0'
   then:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:29806
   - type: 'goto'
-    target: 'Gen3_Shared_R2_SecondPayment_01_Demand_B' # ./Gen3_Shared_R2_SecondPayment_01_Demand_B.mws.yaml
+    target: 'Gen3_Shared_R2_SecondPayment_03_ReturnToHub' # ./Gen3_Shared_R2_SecondPayment_03_ReturnToHub.mws.yaml
+- type: 'assign'
+  var: 'deviceHolder'
+  expr: 'waitingPlayers[0]'
 # ../.source/FearoftheUnknown_Eng_v15.cs:29811
 - type: 'text'
   # ../en-US.restext:296 | "**Carefully hand this Sto..."
-  value: 'restext://Storybook_HandDeviceToPlayer_A'
+  value: 'restext://Storybook_HandDeviceToPlayer'
 # ../.source/FearoftheUnknown_Eng_v15.cs:29816
 - type: 'break'
   style: 'paragraph'

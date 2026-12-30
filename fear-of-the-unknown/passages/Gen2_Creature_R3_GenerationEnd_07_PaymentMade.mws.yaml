@@ -27,10 +27,14 @@ nodes:
   layout: 'setup'
   # ../en-US.restext:28 | "Click here to continue..."
   label: 'restext://Click_HereToContinue'
-  target: 'Gen2_Creature_R3_GenerationEnd_06_PaymentDemand_B' # ./Gen2_Creature_R3_GenerationEnd_06_PaymentDemand_B.mws.yaml
+  target: 'Gen2_Creature_R3_GenerationEnd_06_PaymentDemand' # ./Gen2_Creature_R3_GenerationEnd_06_PaymentDemand.mws.yaml
   # ../en-US.restext:357 | "Close"
   okay: 'restext://UIButton_Close'
   snapshot: true
+  onclose:
+  - type: 'assign'
+    var: 'waitingPlayers'
+    expr: 'waitingPlayers.except(deviceHolder)'
   header:
   # ../.source/FearoftheUnknown_Eng_v15.cs:19613
   - type: 'image'
@@ -43,5 +47,5 @@ nodes:
     value: 'restext://Directive_PayBusinessmanDebtToSupply'
   # ../.source/FearoftheUnknown_Eng_v15.cs:19624
   - type: 'assign'
-    var: 'businessmanDebtA'
+    var: 'businessmanDebt[deviceHolder]'
     expr: '0'

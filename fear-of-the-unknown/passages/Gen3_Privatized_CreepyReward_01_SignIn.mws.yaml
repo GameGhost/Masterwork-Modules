@@ -28,78 +28,20 @@ nodes:
 - type: 'break'
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:26774
-- type: 'link'
-  label: '{playerNameA}'
-  target: 'Gen3_Privatized_CreepyReward_02_JunkyardScrap' # ./Gen3_Privatized_CreepyReward_02_JunkyardScrap.mws.yaml
-  snapshot: true
-  onclick:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:26807
-  - type: 'assign'
-    var: 'signedInPlayer'
-    expr: 'playerNameA'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:26808
-  - type: 'assign'
-    var: 'creepyRewardClaimedA'
-    expr: '"yes"'
-# ../.source/FearoftheUnknown_Eng_v15.cs:26775
-- type: 'break'
-  style: 'paragraph'
-# ../.source/FearoftheUnknown_Eng_v15.cs:26778
-- type: 'link'
-  label: '{playerNameB}'
-  target: 'Gen3_Privatized_CreepyReward_02_JunkyardScrap' # ./Gen3_Privatized_CreepyReward_02_JunkyardScrap.mws.yaml
-  snapshot: true
-  onclick:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:26815
-  - type: 'assign'
-    var: 'signedInPlayer'
-    expr: 'playerNameB'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:26816
-  - type: 'assign'
-    var: 'creepyRewardClaimedB'
-    expr: '"yes"'
-# ../.source/FearoftheUnknown_Eng_v15.cs:26779
-- type: 'break'
-  style: 'paragraph'
-# ../.source/FearoftheUnknown_Eng_v15.cs:26781
-- type: 'conditional'
-  if: 'playerCount > 2'
-  then:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:26784
+- type: 'foreach'
+  var: 'player'
+  in: 'players'
+  do:
   - type: 'link'
-    label: '{playerNameC}'
+    label: '{playerName[player]}'
     target: 'Gen3_Privatized_CreepyReward_02_JunkyardScrap' # ./Gen3_Privatized_CreepyReward_02_JunkyardScrap.mws.yaml
     snapshot: true
     onclick:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:26823
     - type: 'assign'
       var: 'signedInPlayer'
-      expr: 'playerNameC'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:26824
+      expr: 'player'
     - type: 'assign'
-      var: 'creepyRewardClaimedC'
-      expr: '"yes"'
-# ../.source/FearoftheUnknown_Eng_v15.cs:26786
-- type: 'break'
-  style: 'paragraph'
-# ../.source/FearoftheUnknown_Eng_v15.cs:26788
-- type: 'conditional'
-  if: 'playerCount > 3'
-  then:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:26791
-  - type: 'link'
-    label: '{playerNameD}'
-    target: 'Gen3_Privatized_CreepyReward_02_JunkyardScrap' # ./Gen3_Privatized_CreepyReward_02_JunkyardScrap.mws.yaml
-    snapshot: true
-    onclick:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:26831
-    - type: 'assign'
-      var: 'signedInPlayer'
-      expr: 'playerNameD'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:26832
-    - type: 'assign'
-      var: 'creepyRewardClaimedD'
-      expr: '"yes"'
-# ../.source/FearoftheUnknown_Eng_v15.cs:26793
-- type: 'break'
-  style: 'paragraph'
+      var: 'creepyRewardClaimed[player]'
+      expr: 'true'
+  - type: 'break'
+    style: 'paragraph'

@@ -8,6 +8,14 @@ tags:
 - 'revised'
 layout: 'narration'
 nodes:
+- type: 'conditional'
+  if: 'waitingPlayers.count() == 0'
+  then:
+  - type: 'goto'
+    target: 'Gen2_Shared_R1_Obsession_03_AbilityRules' # ./Gen2_Shared_R1_Obsession_03_AbilityRules.mws.yaml
+- type: 'assign'
+  var: 'deviceHolder'
+  expr: 'waitingPlayers[0]'
 # ../.source/FearoftheUnknown_Eng_v15.cs:24063
 - type: 'text'
   # ../en-US.restext:2322 | "**Journal of {playerNameA..."
@@ -21,7 +29,7 @@ nodes:
 # ../.source/FearoftheUnknown_Eng_v15.cs:24074
 - type: 'conditional'
   conditions:
-  - if: 'playerNameA == fameObsessionPlayer'
+  - if: 'deviceHolder == fameObsessionPlayer'
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:24076
     - type: 'text'
@@ -30,7 +38,7 @@ nodes:
     # ../.source/FearoftheUnknown_Eng_v15.cs:24077
     - type: 'break'
       style: 'paragraph'
-  - if: 'playerNameA == knowledgeObsessionPlayer'
+  - if: 'deviceHolder == knowledgeObsessionPlayer'
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:24083
     - type: 'text'
@@ -39,7 +47,7 @@ nodes:
     # ../.source/FearoftheUnknown_Eng_v15.cs:24086
     - type: 'break'
       style: 'paragraph'
-  - if: 'playerNameA == scienceObsessionPlayer'
+  - if: 'deviceHolder == scienceObsessionPlayer'
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:24092
     - type: 'text'
@@ -48,7 +56,7 @@ nodes:
     # ../.source/FearoftheUnknown_Eng_v15.cs:24093
     - type: 'break'
       style: 'paragraph'
-  - if: 'playerNameA == revengeObsessionPlayer'
+  - if: 'deviceHolder == revengeObsessionPlayer'
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:24099
     - type: 'text'
@@ -57,7 +65,7 @@ nodes:
     # ../.source/FearoftheUnknown_Eng_v15.cs:24102
     - type: 'break'
       style: 'paragraph'
-  - if: 'playerNameA == respectObsessionPlayer'
+  - if: 'deviceHolder == respectObsessionPlayer'
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:24108
     - type: 'text'
@@ -79,76 +87,47 @@ nodes:
   layout: 'setup'
   # ../en-US.restext:29 | "Click to continue..."
   label: 'restext://Click_ToContinue'
-  target: 'Gen2_Shared_R1_Obsession_02_ObsessionCard_B' # ./Gen2_Shared_R1_Obsession_02_ObsessionCard_B.mws.yaml
+  target: 'Gen2_Shared_R1_Obsession_02_ObsessionCard' # ./Gen2_Shared_R1_Obsession_02_ObsessionCard.mws.yaml
   # ../en-US.restext:357 | "Close"
   okay: 'restext://UIButton_Close'
   snapshot: true
+  onclose:
+  - type: 'assign'
+    var: 'waitingPlayers'
+    expr: 'waitingPlayers.except(deviceHolder)'
   header:
-  - type: 'conditional'
-    conditions:
-    - if: 'playerNameA == fameObsessionPlayer'
-      then:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:24144
-      - type: 'image'
-        asset: 'image://setup/S2_Obsession'
-        style: 'setup-image'
-    - if: 'playerNameA == knowledgeObsessionPlayer'
-      then:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:24161
-      - type: 'image'
-        asset: 'image://setup/S2_Obsession'
-        style: 'setup-image'
-    - if: 'playerNameA == scienceObsessionPlayer'
-      then:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:24178
-      - type: 'image'
-        asset: 'image://setup/S2_Obsession'
-        style: 'setup-image'
-    - if: 'playerNameA == revengeObsessionPlayer'
-      then:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:24195
-      - type: 'image'
-        asset: 'image://setup/S2_Obsession'
-        style: 'setup-image'
-    - if: 'playerNameA == respectObsessionPlayer'
-      then:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:24212
-      - type: 'image'
-        asset: 'image://setup/S2_Obsession'
-        style: 'setup-image'
-    else:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:24229
-    - type: 'image'
-      asset: 'image://setup/S2_Obsession'
-      style: 'setup-image'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:24151
+  - type: 'image'
+    asset: 'image://setup/S2_Obsession'
+    style: 'setup-image'
   content:
   - type: 'conditional'
     conditions:
-    - if: 'playerNameA == fameObsessionPlayer'
+    - if: 'deviceHolder == fameObsessionPlayer'
       then:
       # ../.source/FearoftheUnknown_Eng_v15.cs:24149
       - type: 'text'
         # ../en-US.restext:265 | "**{fameObsessionPlayerNam..."
         value: 'restext://Directive_GainsForFameObsession'
-    - if: 'playerNameA == knowledgeObsessionPlayer'
+    - if: 'deviceHolder == knowledgeObsessionPlayer'
       then:
       # ../.source/FearoftheUnknown_Eng_v15.cs:24166
       - type: 'text'
         # ../en-US.restext:266 | "**{knowledgeObsessionPlay..."
         value: 'restext://Directive_GainsForKnowledgeObsession'
-    - if: 'playerNameA == scienceObsessionPlayer'
+    - if: 'deviceHolder == scienceObsessionPlayer'
       then:
       # ../.source/FearoftheUnknown_Eng_v15.cs:24183
       - type: 'text'
         # ../en-US.restext:267 | "**{scienceObsessionPlayer..."
         value: 'restext://Directive_GainsForScienceObsession'
-    - if: 'playerNameA == revengeObsessionPlayer'
+    - if: 'deviceHolder == revengeObsessionPlayer'
       then:
       # ../.source/FearoftheUnknown_Eng_v15.cs:24200
       - type: 'text'
         # ../en-US.restext:268 | "**{revengeObsessionPlayer..."
         value: 'restext://Directive_GainsForRevengeObsession'
-    - if: 'playerNameA == respectObsessionPlayer'
+    - if: 'deviceHolder == respectObsessionPlayer'
       then:
       # ../.source/FearoftheUnknown_Eng_v15.cs:24217
       - type: 'text'

@@ -26,10 +26,13 @@ nodes:
 - type: 'link'
   # ../en-US.restext:29 | "Click to continue..."
   label: 'restext://Click_ToContinue'
-  target: 'Gen2_Creature_R3_GenerationEnd_06_PaymentDemand_B' # ./Gen2_Creature_R3_GenerationEnd_06_PaymentDemand_B.mws.yaml
+  target: 'Gen2_Creature_R3_GenerationEnd_06_PaymentDemand' # ./Gen2_Creature_R3_GenerationEnd_06_PaymentDemand.mws.yaml
   snapshot: true
   onclick:
   # ../.source/FearoftheUnknown_Eng_v15.cs:19678
   - type: 'assign'
-    var: 'businessmanDebtA'
-    expr: 'businessmanDebtA + 1'
+    var: 'businessmanDebt[deviceHolder]'
+    expr: 'businessmanDebt[deviceHolder] + 1'
+  - type: 'assign'
+    var: 'waitingPlayers'
+    expr: 'waitingPlayers.except(deviceHolder)'

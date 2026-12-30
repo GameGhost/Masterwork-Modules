@@ -5,38 +5,22 @@ passage_id: 'Gen2_Foreign_R1_Hex_02_Placement'
 layout: 'narration'
 nodes:
 # ../.source/FearoftheUnknown_Eng_v15.cs:9705
+- type: 'foreach'
+  var: 'player'
+  in: 'players'
+  do:
+  - type: 'conditional'
+    if: 'player == witch'
+    then:
+    - type: 'assign'
+      var: 'secondHexedLocation'
+      expr: 'secondHexLocation[player]'
 - type: 'conditional'
-  conditions:
-  - if: 'witch == playerNameA'
-    then:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:9707
-    - type: 'assign'
-      var: 'secondHexedLocation'
-      expr: 'secondHexLocationA'
-  - if: 'witch == playerNameB'
-    then:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:9711
-    - type: 'assign'
-      var: 'secondHexedLocation'
-      expr: 'secondHexLocationB'
-  - if: 'witch == playerNameC'
-    then:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:9715
-    - type: 'assign'
-      var: 'secondHexedLocation'
-      expr: 'secondHexLocationC'
-  - if: 'witch == playerNameD'
-    then:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:9719
-    - type: 'assign'
-      var: 'secondHexedLocation'
-      expr: 'secondHexLocationD'
-  - if: 'witch == apprenticeSuspect'
-    then:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:9727
-    - type: 'assign'
-      var: 'secondHexedLocation'
-      expr: 'apprenticeSecondHexLocation'
+  if: 'witch == "apprentice"'
+  then:
+  - type: 'assign'
+    var: 'secondHexedLocation'
+    expr: 'apprenticeSecondHexLocation'
 - type: 'popup'
   layout: 'setup'
   header:

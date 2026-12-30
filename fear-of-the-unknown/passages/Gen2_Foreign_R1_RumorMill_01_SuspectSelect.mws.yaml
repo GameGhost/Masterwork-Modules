@@ -79,60 +79,18 @@ nodes:
 - type: 'break'
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:10695
-- type: 'link'
-  label: '{playerNameA}'
-  target: 'Gen2_Foreign_R1_RumorMill_02_Rumor' # ./Gen2_Foreign_R1_RumorMill_02_Rumor.mws.yaml
-  snapshot: true
-  onclick:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:10729
-  - type: 'assign'
-    var: 'investigatedSuspect'
-    expr: '1'
-# ../.source/FearoftheUnknown_Eng_v15.cs:10696
-- type: 'break'
-# ../.source/FearoftheUnknown_Eng_v15.cs:10698
-- type: 'link'
-  label: '{playerNameB}'
-  target: 'Gen2_Foreign_R1_RumorMill_02_Rumor' # ./Gen2_Foreign_R1_RumorMill_02_Rumor.mws.yaml
-  snapshot: true
-  onclick:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:10736
-  - type: 'assign'
-    var: 'investigatedSuspect'
-    expr: '2'
-# ../.source/FearoftheUnknown_Eng_v15.cs:10699
-- type: 'break'
-# ../.source/FearoftheUnknown_Eng_v15.cs:10700
-- type: 'conditional'
-  if: 'playerCount > 2'
-  then:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:10703
+- type: 'foreach'
+  var: 'player'
+  in: 'players'
+  do:
   - type: 'link'
-    label: '{playerNameC}'
+    label: '{playerName[player]}'
     target: 'Gen2_Foreign_R1_RumorMill_02_Rumor' # ./Gen2_Foreign_R1_RumorMill_02_Rumor.mws.yaml
     snapshot: true
     onclick:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:10743
     - type: 'assign'
       var: 'investigatedSuspect'
-      expr: '3'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:10704
-  - type: 'break'
-# ../.source/FearoftheUnknown_Eng_v15.cs:10706
-- type: 'conditional'
-  if: 'playerCount > 3'
-  then:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:10709
-  - type: 'link'
-    label: '{playerNameD}'
-    target: 'Gen2_Foreign_R1_RumorMill_02_Rumor' # ./Gen2_Foreign_R1_RumorMill_02_Rumor.mws.yaml
-    snapshot: true
-    onclick:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:10750
-    - type: 'assign'
-      var: 'investigatedSuspect'
-      expr: '4'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:10710
+      expr: 'player'
   - type: 'break'
 # ../.source/FearoftheUnknown_Eng_v15.cs:10718
 - type: 'conditional'
@@ -147,4 +105,4 @@ nodes:
     # ../.source/FearoftheUnknown_Eng_v15.cs:10763
     - type: 'assign'
       var: 'investigatedSuspect'
-      expr: '6'
+      expr: '"apprentice"'

@@ -6,34 +6,11 @@ passage_id: 'Gen2_Creature_AsylumVisit_02_ServantRetrieved'
 title: 'restext://Gen2_Creature_AsylumVisit_02_ServantRetrieved_Title'
 layout: 'narration'
 nodes:
-# The source checked whether any player had visited twice; each check now applies only to the
-# visiting player (asylumVisitor).
+# The source checked whether any player had visited twice; the check now applies only to the visiting player.
 # ../.source/FearoftheUnknown_Eng_v15.cs:18613
 - type: 'conditional'
-  if: 'asylumVisitor == playerNameA && asylumVisitCountA > 1'
+  if: 'asylumVisitCount[asylumVisitor] > 1'
   then:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:18615
-  - type: 'goto'
-    target: 'Gen2_Creature_AsylumVisit_03_AlreadyVisited' # ./Gen2_Creature_AsylumVisit_03_AlreadyVisited.mws.yaml
-# ../.source/FearoftheUnknown_Eng_v15.cs:18617
-- type: 'conditional'
-  if: 'asylumVisitor == playerNameB && asylumVisitCountB > 1'
-  then:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:18619
-  - type: 'goto'
-    target: 'Gen2_Creature_AsylumVisit_03_AlreadyVisited' # ./Gen2_Creature_AsylumVisit_03_AlreadyVisited.mws.yaml
-# ../.source/FearoftheUnknown_Eng_v15.cs:18621
-- type: 'conditional'
-  if: 'asylumVisitor == playerNameC && asylumVisitCountC > 1'
-  then:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:18623
-  - type: 'goto'
-    target: 'Gen2_Creature_AsylumVisit_03_AlreadyVisited' # ./Gen2_Creature_AsylumVisit_03_AlreadyVisited.mws.yaml
-# ../.source/FearoftheUnknown_Eng_v15.cs:18625
-- type: 'conditional'
-  if: 'asylumVisitor == playerNameD && asylumVisitCountD > 1'
-  then:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:18627
   - type: 'goto'
     target: 'Gen2_Creature_AsylumVisit_03_AlreadyVisited' # ./Gen2_Creature_AsylumVisit_03_AlreadyVisited.mws.yaml
 # ../.source/FearoftheUnknown_Eng_v15.cs:18643

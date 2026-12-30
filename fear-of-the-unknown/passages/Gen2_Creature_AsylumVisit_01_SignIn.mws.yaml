@@ -21,78 +21,20 @@ nodes:
 - type: 'break'
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:27909
-- type: 'link'
-  label: '{playerNameA}'
-  target: 'Gen2_Creature_AsylumVisit_02_ServantRetrieved' # ./Gen2_Creature_AsylumVisit_02_ServantRetrieved.mws.yaml
-  snapshot: true
-  onclick:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:27942
-  - type: 'assign'
-    var: 'asylumVisitor'
-    expr: 'playerNameA'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:27943
-  - type: 'assign'
-    var: 'asylumVisitCountA'
-    expr: 'asylumVisitCountA + 1'
-# ../.source/FearoftheUnknown_Eng_v15.cs:27910
-- type: 'break'
-  style: 'paragraph'
-# ../.source/FearoftheUnknown_Eng_v15.cs:27913
-- type: 'link'
-  label: '{playerNameB}'
-  target: 'Gen2_Creature_AsylumVisit_02_ServantRetrieved' # ./Gen2_Creature_AsylumVisit_02_ServantRetrieved.mws.yaml
-  snapshot: true
-  onclick:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:27950
-  - type: 'assign'
-    var: 'asylumVisitor'
-    expr: 'playerNameB'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:27951
-  - type: 'assign'
-    var: 'asylumVisitCountB'
-    expr: 'asylumVisitCountB + 1'
-# ../.source/FearoftheUnknown_Eng_v15.cs:27914
-- type: 'break'
-  style: 'paragraph'
-# ../.source/FearoftheUnknown_Eng_v15.cs:27916
-- type: 'conditional'
-  if: 'playerCount > 2'
-  then:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:27919
+- type: 'foreach'
+  var: 'player'
+  in: 'players'
+  do:
   - type: 'link'
-    label: '{playerNameC}'
+    label: '{playerName[player]}'
     target: 'Gen2_Creature_AsylumVisit_02_ServantRetrieved' # ./Gen2_Creature_AsylumVisit_02_ServantRetrieved.mws.yaml
     snapshot: true
     onclick:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:27958
     - type: 'assign'
       var: 'asylumVisitor'
-      expr: 'playerNameC'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:27959
+      expr: 'player'
     - type: 'assign'
-      var: 'asylumVisitCountC'
-      expr: 'asylumVisitCountC + 1'
-# ../.source/FearoftheUnknown_Eng_v15.cs:27921
-- type: 'break'
-  style: 'paragraph'
-# ../.source/FearoftheUnknown_Eng_v15.cs:27923
-- type: 'conditional'
-  if: 'playerCount > 3'
-  then:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:27926
-  - type: 'link'
-    label: '{playerNameD}'
-    target: 'Gen2_Creature_AsylumVisit_02_ServantRetrieved' # ./Gen2_Creature_AsylumVisit_02_ServantRetrieved.mws.yaml
-    snapshot: true
-    onclick:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:27966
-    - type: 'assign'
-      var: 'asylumVisitor'
-      expr: 'playerNameD'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:27967
-    - type: 'assign'
-      var: 'asylumVisitCountD'
-      expr: 'asylumVisitCountD + 1'
-# ../.source/FearoftheUnknown_Eng_v15.cs:27928
-- type: 'break'
-  style: 'paragraph'
+      var: 'asylumVisitCount[player]'
+      expr: 'asylumVisitCount[player] + 1'
+  - type: 'break'
+    style: 'paragraph'

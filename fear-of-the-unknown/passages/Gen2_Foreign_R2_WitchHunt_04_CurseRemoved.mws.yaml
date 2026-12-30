@@ -6,6 +6,23 @@ passage_id: 'Gen2_Foreign_R2_WitchHunt_04_CurseRemoved'
 title: 'restext://Gen2_Foreign_R2_WitchHunt_04_CurseRemoved_Title'
 layout: 'narration'
 nodes:
+# A player's name, or what the apprentice is called.
+- type: 'foreach'
+  var: 'player'
+  in: 'players'
+  do:
+  - type: 'conditional'
+    if: 'player == witch'
+    then:
+    - type: 'let'
+      var: 'witchText'
+      expr: 'playerName[player]'
+- type: 'conditional'
+  if: 'witch == "apprentice"'
+  then:
+  - type: 'let'
+    var: 'witchText'
+    expr: 'apprenticeSuspect'
 # ../.source/FearoftheUnknown_Eng_v15.cs:10115
 - type: 'assign'
   var: 'witchHuntOutcome'
@@ -33,7 +50,7 @@ nodes:
     - type: 'text'
       # ../en-US.restext:774 | "I would never harm anyone..."
       value: 'restext://Gen2_Foreign_R2_WitchHunt_04_CurseRemoved_Narrative_02'
-  - if: 'apprenticeSuspect == witch'
+  - if: 'witch == "apprentice"'
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:10140
     - type: 'text'
@@ -78,7 +95,7 @@ nodes:
   content:
   # ../.source/FearoftheUnknown_Eng_v15.cs:10185
   - type: 'conditional'
-    if: 'witch == apprenticeSuspect'
+    if: 'witch == "apprentice"'
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:10187
     - type: 'text'

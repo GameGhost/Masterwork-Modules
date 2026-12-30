@@ -6,6 +6,23 @@ passage_id: 'Gen2_Foreign_R2_WitchHunt_03_Reveal'
 title: 'restext://Gen2_Foreign_R2_WitchHunt_03_Reveal_Title'
 layout: 'narration'
 nodes:
+# A player's name, or what the apprentice is called.
+- type: 'foreach'
+  var: 'player'
+  in: 'players'
+  do:
+  - type: 'conditional'
+    if: 'player == witch'
+    then:
+    - type: 'let'
+      var: 'witchText'
+      expr: 'playerName[player]'
+- type: 'conditional'
+  if: 'witch == "apprentice"'
+  then:
+  - type: 'let'
+    var: 'witchText'
+    expr: 'apprenticeSuspect'
 # ../.source/FearoftheUnknown_Eng_v15.cs:9848
 - type: 'text'
   # ../en-US.restext:755 | "Each player with a finger..."
@@ -46,103 +63,28 @@ nodes:
 - type: 'break'
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:9886
-- type: 'link'
-  label: '{playerNameA}'
-  snapshot: true
-  onclick:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:9926
-  - type: 'conditional'
-    if: 'witch == playerNameA'
-    then:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:9928
-    - type: 'goto'
-      target: 'Gen2_Foreign_R2_WitchHunt_04_CurseRemoved' # ./Gen2_Foreign_R2_WitchHunt_04_CurseRemoved.mws.yaml
-    else:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:9932
-    - type: 'assign'
-      var: 'innocentAccused'
-      expr: 'playerNameA'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:9933
-    - type: 'goto'
-      target: 'Gen2_Foreign_R2_WitchHunt_04_CurseContinues' # ./Gen2_Foreign_R2_WitchHunt_04_CurseContinues.mws.yaml
-# ../.source/FearoftheUnknown_Eng_v15.cs:9887
-- type: 'break'
-  style: 'paragraph'
-# ../.source/FearoftheUnknown_Eng_v15.cs:9890
-- type: 'link'
-  label: '{playerNameB}'
-  snapshot: true
-  onclick:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:9940
-  - type: 'conditional'
-    if: 'witch == playerNameB'
-    then:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:9942
-    - type: 'goto'
-      target: 'Gen2_Foreign_R2_WitchHunt_04_CurseRemoved' # ./Gen2_Foreign_R2_WitchHunt_04_CurseRemoved.mws.yaml
-    else:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:9946
-    - type: 'assign'
-      var: 'innocentAccused'
-      expr: 'playerNameB'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:9947
-    - type: 'goto'
-      target: 'Gen2_Foreign_R2_WitchHunt_04_CurseContinues' # ./Gen2_Foreign_R2_WitchHunt_04_CurseContinues.mws.yaml
-# ../.source/FearoftheUnknown_Eng_v15.cs:9891
-- type: 'break'
-  style: 'paragraph'
-# ../.source/FearoftheUnknown_Eng_v15.cs:9893
-- type: 'conditional'
-  if: 'playerCount > 2'
-  then:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:9896
+- type: 'foreach'
+  var: 'player'
+  in: 'players'
+  do:
   - type: 'link'
-    label: '{playerNameC}'
+    label: '{playerName[player]}'
+    target: '${nextPassage}'
     snapshot: true
     onclick:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:9954
     - type: 'conditional'
-      if: 'witch == playerNameC'
+      if: 'player == witch'
       then:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:9956
-      - type: 'goto'
-        target: 'Gen2_Foreign_R2_WitchHunt_04_CurseRemoved' # ./Gen2_Foreign_R2_WitchHunt_04_CurseRemoved.mws.yaml
+      - type: 'let'
+        var: 'nextPassage'
+        expr: '"Gen2_Foreign_R2_WitchHunt_04_CurseRemoved"' # ./Gen2_Foreign_R2_WitchHunt_04_CurseRemoved.mws.yaml
       else:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:9960
       - type: 'assign'
         var: 'innocentAccused'
-        expr: 'playerNameC'
-      # ../.source/FearoftheUnknown_Eng_v15.cs:9961
-      - type: 'goto'
-        target: 'Gen2_Foreign_R2_WitchHunt_04_CurseContinues' # ./Gen2_Foreign_R2_WitchHunt_04_CurseContinues.mws.yaml
-  # ../.source/FearoftheUnknown_Eng_v15.cs:9897
-  - type: 'break'
-    style: 'paragraph'
-# ../.source/FearoftheUnknown_Eng_v15.cs:9900
-- type: 'conditional'
-  if: 'playerCount > 3'
-  then:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:9903
-  - type: 'link'
-    label: '{playerNameD}'
-    snapshot: true
-    onclick:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:9968
-    - type: 'conditional'
-      if: 'witch == playerNameD'
-      then:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:9970
-      - type: 'goto'
-        target: 'Gen2_Foreign_R2_WitchHunt_04_CurseRemoved' # ./Gen2_Foreign_R2_WitchHunt_04_CurseRemoved.mws.yaml
-      else:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:9974
-      - type: 'assign'
-        var: 'innocentAccused'
-        expr: 'playerNameD'
-      # ../.source/FearoftheUnknown_Eng_v15.cs:9975
-      - type: 'goto'
-        target: 'Gen2_Foreign_R2_WitchHunt_04_CurseContinues' # ./Gen2_Foreign_R2_WitchHunt_04_CurseContinues.mws.yaml
-  # ../.source/FearoftheUnknown_Eng_v15.cs:9904
+        expr: 'player'
+      - type: 'let'
+        var: 'nextPassage'
+        expr: '"Gen2_Foreign_R2_WitchHunt_04_CurseContinues"' # ./Gen2_Foreign_R2_WitchHunt_04_CurseContinues.mws.yaml
   - type: 'break'
     style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:9914
@@ -152,20 +94,21 @@ nodes:
   # ../.source/FearoftheUnknown_Eng_v15.cs:9917
   - type: 'link'
     label: '{apprenticeSuspect}'
+    target: '${nextPassage}'
     snapshot: true
     onclick:
     # ../.source/FearoftheUnknown_Eng_v15.cs:9996
     - type: 'conditional'
-      if: 'witch == apprenticeSuspect'
+      if: 'witch == "apprentice"'
       then:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:9998
-      - type: 'goto'
-        target: 'Gen2_Foreign_R2_WitchHunt_04_CurseRemoved' # ./Gen2_Foreign_R2_WitchHunt_04_CurseRemoved.mws.yaml
+      - type: 'let'
+        var: 'nextPassage'
+        expr: '"Gen2_Foreign_R2_WitchHunt_04_CurseRemoved"' # ./Gen2_Foreign_R2_WitchHunt_04_CurseRemoved.mws.yaml
       else:
       # ../.source/FearoftheUnknown_Eng_v15.cs:10002
       - type: 'assign'
         var: 'innocentAccused'
-        expr: 'apprenticeSuspect'
-      # ../.source/FearoftheUnknown_Eng_v15.cs:10003
-      - type: 'goto'
-        target: 'Gen2_Foreign_R2_WitchHunt_04_CurseContinues' # ./Gen2_Foreign_R2_WitchHunt_04_CurseContinues.mws.yaml
+        expr: '"apprentice"'
+      - type: 'let'
+        var: 'nextPassage'
+        expr: '"Gen2_Foreign_R2_WitchHunt_04_CurseContinues"' # ./Gen2_Foreign_R2_WitchHunt_04_CurseContinues.mws.yaml

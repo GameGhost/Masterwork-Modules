@@ -7,31 +7,9 @@ title: 'restext://Gen2_Creature_R1_Intro_03_CreatureCardOwnerCheck_Title'
 layout: 'narration'
 nodes:
 # ../.source/FearoftheUnknown_Eng_v15.cs:17290
-- type: 'switch'
-  on: 'playerCount'
-  cases:
-  - match: 2
-    nodes:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:17292
-    - type: 'assign'
-      var: 'drawnPlayerName'
-      expr: '[playerNameA, playerNameB].shuffled("Gen2_Creature_R1_Intro_03_CreatureCardOwnerCheck_DrawnPlayerNameTwoPlayers")[0]'
-  - match: 3
-    nodes:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:17296
-    - type: 'assign'
-      var: 'drawnPlayerName'
-      expr: '[playerNameA, playerNameB, playerNameC].shuffled("Gen2_Creature_R1_Intro_03_CreatureCardOwnerCheck_DrawnPlayerNameThreePlayers")[0]'
-  - match: 4
-    nodes:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:17300
-    - type: 'assign'
-      var: 'drawnPlayerName'
-      expr: '[playerNameA, playerNameB, playerNameC, playerNameD].shuffled("Gen2_Creature_R1_Intro_03_CreatureCardOwnerCheck_DrawnPlayerNameFourPlayers")[0]'
-# ../.source/FearoftheUnknown_Eng_v15.cs:17306
 - type: 'assign'
   var: 'featuredPlayer'
-  expr: 'drawnPlayerName'
+  expr: 'players.shuffled("Gen2_Creature_R1_Intro_03_CreatureCardOwnerCheck_FeaturedPlayer")[0]'
 # ../.source/FearoftheUnknown_Eng_v15.cs:17288
 - type: 'text'
   # ../en-US.restext:1183 | "**Brief Journal Excerpt -..."

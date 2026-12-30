@@ -45,90 +45,24 @@ nodes:
 - type: 'break'
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:11859
-- type: 'link'
-  label: '{playerNameA}'
-  target: '${Gen3_Isolation_Smuggling_01_SignIn_next}'
-  snapshot: true
-  onclick:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:11893
-  - type: 'assign'
-    var: 'letterWriter'
-    expr: 'playerNameA'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:11895
-  - type: 'conditional'
-    if: 'Gen3_Isolation_Smuggling_01_SignIn_next == "" || Gen3_Isolation_Smuggling_01_SignIn_next == 0'
-    then:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:11897
-    - type: 'assign'
-      var: 'Gen3_Isolation_Smuggling_01_SignIn_next'
-      expr: '["Gen3_Isolation_Smuggling_02_CaughtInTheAct", "Gen3_Isolation_Smuggling_02_Trial", "Gen3_Isolation_Smuggling_02_PoliticsAsUsual"].shuffled("Gen3_Isolation_Smuggling_01_SignIn_NextPlayerA")[0]'
-# ../.source/FearoftheUnknown_Eng_v15.cs:11860
-- type: 'break'
-  style: 'paragraph'
-# ../.source/FearoftheUnknown_Eng_v15.cs:11863
-- type: 'link'
-  label: '{playerNameB}'
-  target: '${Gen3_Isolation_Smuggling_01_SignIn_next}'
-  snapshot: true
-  onclick:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:11905
-  - type: 'assign'
-    var: 'letterWriter'
-    expr: 'playerNameB'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:11907
-  - type: 'conditional'
-    if: 'Gen3_Isolation_Smuggling_01_SignIn_next == "" || Gen3_Isolation_Smuggling_01_SignIn_next == 0'
-    then:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:11909
-    - type: 'assign'
-      var: 'Gen3_Isolation_Smuggling_01_SignIn_next'
-      expr: '["Gen3_Isolation_Smuggling_02_CaughtInTheAct", "Gen3_Isolation_Smuggling_02_Trial", "Gen3_Isolation_Smuggling_02_PoliticsAsUsual"].shuffled("Gen3_Isolation_Smuggling_01_SignIn_NextPlayerB")[0]'
-# ../.source/FearoftheUnknown_Eng_v15.cs:11864
-- type: 'break'
-  style: 'paragraph'
-# ../.source/FearoftheUnknown_Eng_v15.cs:11866
-- type: 'conditional'
-  if: 'playerCount > 2'
-  then:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:11869
+- type: 'foreach'
+  var: 'player'
+  in: 'players'
+  do:
   - type: 'link'
-    label: '{playerNameC}'
-    target: '${_rnd_smugglingConfession}'
-    snapshot: true
-    onclick:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:11918
-    - type: 'assign'
-      var: 'letterWriter'
-      expr: 'playerNameC'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:11920
-    - type: 'let'
-      var: '_rnd_smugglingConfession'
-      expr: '["Gen3_Isolation_Smuggling_02_CaughtInTheAct", "Gen3_Isolation_Smuggling_02_Trial", "Gen3_Isolation_Smuggling_02_PoliticsAsUsual"].shuffled("Gen3_Isolation_Smuggling_01_SignIn_NextPlayerC")[0]'
-# ../.source/FearoftheUnknown_Eng_v15.cs:11871
-- type: 'break'
-  style: 'paragraph'
-# ../.source/FearoftheUnknown_Eng_v15.cs:11873
-- type: 'conditional'
-  if: 'playerCount > 3'
-  then:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:11876
-  - type: 'link'
-    label: '{playerNameD}'
+    label: '{playerName[player]}'
     target: '${Gen3_Isolation_Smuggling_01_SignIn_next}'
     snapshot: true
     onclick:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:11926
     - type: 'assign'
       var: 'letterWriter'
-      expr: 'playerNameD'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:11928
+      expr: 'player'
+    # The first visit draws what comes of the smuggling, and later visits keep it.
     - type: 'conditional'
-      if: 'Gen3_Isolation_Smuggling_01_SignIn_next == "" || Gen3_Isolation_Smuggling_01_SignIn_next == 0'
+      if: 'Gen3_Isolation_Smuggling_01_SignIn_next == ""'
       then:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:11930
       - type: 'assign'
         var: 'Gen3_Isolation_Smuggling_01_SignIn_next'
-        expr: '["Gen3_Isolation_Smuggling_02_CaughtInTheAct", "Gen3_Isolation_Smuggling_02_Trial", "Gen3_Isolation_Smuggling_02_PoliticsAsUsual"].shuffled("Gen3_Isolation_Smuggling_01_SignIn_NextPlayerD")[0]'
-# ../.source/FearoftheUnknown_Eng_v15.cs:11878
-- type: 'break'
-  style: 'paragraph'
+        expr: '["Gen3_Isolation_Smuggling_02_CaughtInTheAct", "Gen3_Isolation_Smuggling_02_Trial", "Gen3_Isolation_Smuggling_02_PoliticsAsUsual"].shuffled("Gen3_Isolation_Smuggling_01_SignIn_Next")[0]'
+  - type: 'break'
+    style: 'paragraph'

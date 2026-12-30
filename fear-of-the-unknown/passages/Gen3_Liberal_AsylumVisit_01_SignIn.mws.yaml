@@ -37,62 +37,17 @@ nodes:
 - type: 'break'
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:20819
-- type: 'link'
-  label: '{playerNameA}'
-  target: 'Gen3_Liberal_AsylumVisit_02_CaseFile' # ./Gen3_Liberal_AsylumVisit_02_CaseFile.mws.yaml
-  snapshot: true
-  onclick:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:20854
-  - type: 'assign'
-    var: 'patient'
-    expr: 'playerNameA'
-# ../.source/FearoftheUnknown_Eng_v15.cs:20820
-- type: 'break'
-  style: 'paragraph'
-# ../.source/FearoftheUnknown_Eng_v15.cs:20823
-- type: 'link'
-  label: '{playerNameB}'
-  target: 'Gen3_Liberal_AsylumVisit_02_CaseFile' # ./Gen3_Liberal_AsylumVisit_02_CaseFile.mws.yaml
-  snapshot: true
-  onclick:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:20861
-  - type: 'assign'
-    var: 'patient'
-    expr: 'playerNameB'
-# ../.source/FearoftheUnknown_Eng_v15.cs:20824
-- type: 'break'
-  style: 'paragraph'
-# ../.source/FearoftheUnknown_Eng_v15.cs:20826
-- type: 'conditional'
-  if: 'playerCount > 2'
-  then:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:20829
+- type: 'foreach'
+  var: 'player'
+  in: 'players'
+  do:
   - type: 'link'
-    label: '{playerNameC}'
+    label: '{playerName[player]}'
     target: 'Gen3_Liberal_AsylumVisit_02_CaseFile' # ./Gen3_Liberal_AsylumVisit_02_CaseFile.mws.yaml
     snapshot: true
     onclick:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:20868
     - type: 'assign'
       var: 'patient'
-      expr: 'playerNameC'
-# ../.source/FearoftheUnknown_Eng_v15.cs:20831
-- type: 'break'
-  style: 'paragraph'
-# ../.source/FearoftheUnknown_Eng_v15.cs:20833
-- type: 'conditional'
-  if: 'playerCount > 3'
-  then:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:20836
-  - type: 'link'
-    label: '{playerNameD}'
-    target: 'Gen3_Liberal_AsylumVisit_02_CaseFile' # ./Gen3_Liberal_AsylumVisit_02_CaseFile.mws.yaml
-    snapshot: true
-    onclick:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:20875
-    - type: 'assign'
-      var: 'patient'
-      expr: 'playerNameD'
-# ../.source/FearoftheUnknown_Eng_v15.cs:20838
-- type: 'break'
-  style: 'paragraph'
+      expr: 'player'
+  - type: 'break'
+    style: 'paragraph'

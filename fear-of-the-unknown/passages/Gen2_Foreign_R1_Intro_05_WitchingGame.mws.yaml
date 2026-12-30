@@ -7,31 +7,9 @@ title: 'restext://Gen2_Foreign_R1_Intro_05_WitchingGame_Title'
 layout: 'narration'
 nodes:
 # ../.source/FearoftheUnknown_Eng_v15.cs:11029
-- type: 'switch'
-  on: 'playerCount'
-  cases:
-  - match: 2
-    nodes:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:11031
-    - type: 'assign'
-      var: 'drawnPlayerName'
-      expr: '[playerNameA, playerNameB].shuffled("Gen2_Foreign_R1_Intro_05_WitchingGame_DrawnPlayerNameTwoPlayers")[0]'
-  - match: 3
-    nodes:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:11035
-    - type: 'assign'
-      var: 'drawnPlayerName'
-      expr: '[playerNameA, playerNameB, playerNameC].shuffled("Gen2_Foreign_R1_Intro_05_WitchingGame_DrawnPlayerNameThreePlayers")[0]'
-  - match: 4
-    nodes:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:11039
-    - type: 'assign'
-      var: 'drawnPlayerName'
-      expr: '[playerNameA, playerNameB, playerNameC, playerNameD].shuffled("Gen2_Foreign_R1_Intro_05_WitchingGame_DrawnPlayerNameFourPlayers")[0]'
-# ../.source/FearoftheUnknown_Eng_v15.cs:11045
 - type: 'assign'
   var: 'featuredPlayer'
-  expr: 'drawnPlayerName'
+  expr: 'players.shuffled("Gen2_Foreign_R1_Intro_05_WitchingGame_FeaturedPlayer")[0]'
 # ../.source/FearoftheUnknown_Eng_v15.cs:11046
 - type: 'text'
   # ../en-US.restext:832 | "**{featuredPlayer}'s ..."

@@ -4,6 +4,14 @@ format: 'mws/0.6'
 passage_id: 'Gen2_Foreign_R1_Intro_07_HexLocationSelect'
 layout: 'narration'
 nodes:
+- type: 'conditional'
+  if: 'waitingPlayers.count() == 0'
+  then:
+  - type: 'goto'
+    target: 'Gen2_Foreign_R1_Intro_08_HexPlacement' # ./Gen2_Foreign_R1_Intro_08_HexPlacement.mws.yaml
+- type: 'assign'
+  var: 'deviceHolder'
+  expr: 'waitingPlayers[0]'
 # ../.source/FearoftheUnknown_Eng_v15.cs:9171
 - type: 'text'
   # ../en-US.restext:300 | "**Carefully pick up this ..."
@@ -22,14 +30,17 @@ nodes:
 - type: 'link'
   # ../en-US.restext:342 | "The Church"
   label: 'restext://Choice_TheChurch'
-  target: 'Gen2_Foreign_R1_Intro_07_HexLocationSelect_B' # ./Gen2_Foreign_R1_Intro_07_HexLocationSelect_B.mws.yaml
+  target: 'Gen2_Foreign_R1_Intro_07_HexLocationSelect' # ./Gen2_Foreign_R1_Intro_07_HexLocationSelect.mws.yaml
   snapshot: true
   onclick:
   # ../.source/FearoftheUnknown_Eng_v15.cs:9196
   - type: 'assign'
-    var: 'firstHexLocationA'
+    var: 'firstHexLocation[deviceHolder]'
     # ../en-US.restext:314 | "Church"
     expr: '"restext://Location_Church"'
+  - type: 'assign'
+    var: 'waitingPlayers'
+    expr: 'waitingPlayers.except(deviceHolder)'
 # ../.source/FearoftheUnknown_Eng_v15.cs:9182
 - type: 'break'
   style: 'paragraph'
@@ -37,14 +48,17 @@ nodes:
 - type: 'link'
   # ../en-US.restext:351 | "The Traveling Caravan"
   label: 'restext://Choice_TheTravelingCaravan'
-  target: 'Gen2_Foreign_R1_Intro_07_HexLocationSelect_B' # ./Gen2_Foreign_R1_Intro_07_HexLocationSelect_B.mws.yaml
+  target: 'Gen2_Foreign_R1_Intro_07_HexLocationSelect' # ./Gen2_Foreign_R1_Intro_07_HexLocationSelect.mws.yaml
   snapshot: true
   onclick:
   # ../.source/FearoftheUnknown_Eng_v15.cs:9203
   - type: 'assign'
-    var: 'firstHexLocationA'
+    var: 'firstHexLocation[deviceHolder]'
     # ../en-US.restext:352 | "Traveling Caravan"
     expr: '"restext://Location_TravelingCaravan"'
+  - type: 'assign'
+    var: 'waitingPlayers'
+    expr: 'waitingPlayers.except(deviceHolder)'
 # ../.source/FearoftheUnknown_Eng_v15.cs:9186
 - type: 'break'
   style: 'paragraph'
@@ -52,11 +66,14 @@ nodes:
 - type: 'link'
   # ../en-US.restext:349 | "The Laborer's Union"
   label: 'restext://Choice_TheLaborersUnion'
-  target: 'Gen2_Foreign_R1_Intro_07_HexLocationSelect_B' # ./Gen2_Foreign_R1_Intro_07_HexLocationSelect_B.mws.yaml
+  target: 'Gen2_Foreign_R1_Intro_07_HexLocationSelect' # ./Gen2_Foreign_R1_Intro_07_HexLocationSelect.mws.yaml
   snapshot: true
   onclick:
   # ../.source/FearoftheUnknown_Eng_v15.cs:9210
   - type: 'assign'
-    var: 'firstHexLocationA'
+    var: 'firstHexLocation[deviceHolder]'
     # ../en-US.restext:325 | "Laborer's Union"
     expr: '"restext://Location_LaborersUnion"'
+  - type: 'assign'
+    var: 'waitingPlayers'
+    expr: 'waitingPlayers.except(deviceHolder)'

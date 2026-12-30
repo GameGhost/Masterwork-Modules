@@ -42,65 +42,20 @@ nodes:
 - type: 'break'
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:22966
-- type: 'link'
-  label: '{playerNameA}'
-  target: 'Gen1_Mania_FamilyPlot_02_Reward' # ./Gen1_Mania_FamilyPlot_02_Reward.mws.yaml
-  snapshot: true
-  onclick:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:23000
-  - type: 'assign'
-    var: 'familyPlotPlayer'
-    expr: 'playerNameA'
-# ../.source/FearoftheUnknown_Eng_v15.cs:22967
-- type: 'break'
-  style: 'paragraph'
-# ../.source/FearoftheUnknown_Eng_v15.cs:22970
-- type: 'link'
-  label: '{playerNameB}'
-  target: 'Gen1_Mania_FamilyPlot_02_Reward' # ./Gen1_Mania_FamilyPlot_02_Reward.mws.yaml
-  snapshot: true
-  onclick:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:23007
-  - type: 'assign'
-    var: 'familyPlotPlayer'
-    expr: 'playerNameB'
-# ../.source/FearoftheUnknown_Eng_v15.cs:22971
-- type: 'break'
-  style: 'paragraph'
-# ../.source/FearoftheUnknown_Eng_v15.cs:22973
-- type: 'conditional'
-  if: 'playerCount > 2'
-  then:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:22976
+- type: 'foreach'
+  var: 'player'
+  in: 'players'
+  do:
   - type: 'link'
-    label: '{playerNameC}'
+    label: '{playerName[player]}'
     target: 'Gen1_Mania_FamilyPlot_02_Reward' # ./Gen1_Mania_FamilyPlot_02_Reward.mws.yaml
     snapshot: true
     onclick:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:23014
     - type: 'assign'
       var: 'familyPlotPlayer'
-      expr: 'playerNameC'
-# ../.source/FearoftheUnknown_Eng_v15.cs:22978
-- type: 'break'
-  style: 'paragraph'
-# ../.source/FearoftheUnknown_Eng_v15.cs:22980
-- type: 'conditional'
-  if: 'playerCount > 3'
-  then:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:22983
-  - type: 'link'
-    label: '{playerNameD}'
-    target: 'Gen1_Mania_FamilyPlot_02_Reward' # ./Gen1_Mania_FamilyPlot_02_Reward.mws.yaml
-    snapshot: true
-    onclick:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:23021
-    - type: 'assign'
-      var: 'familyPlotPlayer'
-      expr: 'playerNameD'
-# ../.source/FearoftheUnknown_Eng_v15.cs:22985
-- type: 'break'
-  style: 'paragraph'
+      expr: 'player'
+  - type: 'break'
+    style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:22994
 - type: 'assign'
   var: 'witchHuntSetupShown'

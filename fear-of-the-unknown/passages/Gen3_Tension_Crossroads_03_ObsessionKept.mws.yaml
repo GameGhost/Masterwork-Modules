@@ -28,37 +28,9 @@ nodes:
   # ../en-US.restext:2040 | "After that moment, I was ..."
   value: 'restext://Gen3_Tension_Crossroads_03_ObsessionKept_Narrative_02'
 # ../.source/FearoftheUnknown_Eng_v15.cs:31742
-- type: 'conditional'
-  conditions:
-  - if: 'letterWriter == playerNameA'
-    then:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:31744
-    - type: 'assign'
-      var: 'generationThreeTokenClaimedA'
-      expr: '1'
-  - if: 'letterWriter == playerNameB'
-    then:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:31748
-    - type: 'assign'
-      var: 'generationThreeTokenClaimedB'
-      expr: '1'
-  - if: 'letterWriter == playerNameC'
-    then:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:31752
-    - type: 'assign'
-      var: 'generationThreeTokenClaimedC'
-      expr: '1'
-  - if: 'letterWriter == playerNameD'
-    then:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:31756
-    - type: 'assign'
-      var: 'generationThreeTokenClaimedD'
-      expr: '1'
-  else:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:31764
-  - type: 'assign'
-    var: 'generationThreeTokenClaimedA'
-    expr: '1'
+- type: 'assign'
+  var: 'generationThreeTokenClaimed[letterWriter]'
+  expr: 'true'
 # ../.source/FearoftheUnknown_Eng_v15.cs:31740
 - type: 'break'
   style: 'paragraph'

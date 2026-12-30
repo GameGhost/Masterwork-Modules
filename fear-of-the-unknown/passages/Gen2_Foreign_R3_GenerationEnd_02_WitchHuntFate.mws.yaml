@@ -8,6 +8,23 @@ tags:
 - 'END'
 layout: 'narration'
 nodes:
+# A player's name, or what the apprentice is called.
+- type: 'foreach'
+  var: 'player'
+  in: 'players'
+  do:
+  - type: 'conditional'
+    if: 'player == witch'
+    then:
+    - type: 'let'
+      var: 'witchText'
+      expr: 'playerName[player]'
+- type: 'conditional'
+  if: 'witch == "apprentice"'
+  then:
+  - type: 'let'
+    var: 'witchText'
+    expr: 'apprenticeSuspect'
 # ../.source/FearoftheUnknown_Eng_v15.cs:10922
 - type: 'conditional'
   if: 'revengePlotResolved == 0'

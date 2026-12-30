@@ -25,168 +25,35 @@ nodes:
 - type: 'break'
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:15696
-- type: 'switch'
-  on: 'obsessionChosenA'
-  cases:
-  - match: 0
-    nodes:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:15699
+- type: 'foreach'
+  var: 'player'
+  in: 'players'
+  do:
+  - type: 'conditional'
+    if: 'obsessionChosen[player]'
+    then:
     - type: 'link'
-      label: '{playerNameA}'
-      target: 'Gen1_Mania_KnowledgeToken_02_Claimed' # ./Gen1_Mania_KnowledgeToken_02_Claimed.mws.yaml
-      snapshot: true
-      onclick:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:15769
-      - type: 'assign'
-        var: 'researchLevelTwoTokenClaimed'
-        expr: '1'
-      # ../.source/FearoftheUnknown_Eng_v15.cs:15770
-      - type: 'assign'
-        var: 'obsessionChosenA'
-        expr: '1'
-      # ../.source/FearoftheUnknown_Eng_v15.cs:15771
-      - type: 'assign'
-        var: 'obsessionNumberA'
-        expr: '2'
-  - match: 1
-    nodes:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:15704
-    - type: 'link'
-      label: '{playerNameA}'
+      label: '{playerName[player]}'
       target: 'Gen1_Mania_ObsessionAlreadyChosen' # ./Gen1_Mania_ObsessionAlreadyChosen.mws.yaml
       snapshot: true
       onclick:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:15778
       - type: 'assign'
         var: 'signedInPlayer'
-        expr: 'playerNameA'
-# ../.source/FearoftheUnknown_Eng_v15.cs:15706
-- type: 'break'
-  style: 'paragraph'
-# ../.source/FearoftheUnknown_Eng_v15.cs:15708
-- type: 'switch'
-  on: 'obsessionChosenB'
-  cases:
-  - match: 0
-    nodes:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:15711
+        expr: 'player'
+    else:
     - type: 'link'
-      label: '{playerNameB}'
+      label: '{playerName[player]}'
       target: 'Gen1_Mania_KnowledgeToken_02_Claimed' # ./Gen1_Mania_KnowledgeToken_02_Claimed.mws.yaml
       snapshot: true
       onclick:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:15785
       - type: 'assign'
         var: 'researchLevelTwoTokenClaimed'
         expr: '1'
-      # ../.source/FearoftheUnknown_Eng_v15.cs:15786
       - type: 'assign'
-        var: 'obsessionChosenB'
-        expr: '1'
-      # ../.source/FearoftheUnknown_Eng_v15.cs:15787
+        var: 'obsessionChosen[player]'
+        expr: 'true'
       - type: 'assign'
-        var: 'obsessionNumberB'
+        var: 'obsessionNumber[player]'
         expr: '2'
-  - match: 1
-    nodes:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:15716
-    - type: 'link'
-      label: '{playerNameB}'
-      target: 'Gen1_Mania_ObsessionAlreadyChosen' # ./Gen1_Mania_ObsessionAlreadyChosen.mws.yaml
-      snapshot: true
-      onclick:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:15794
-      - type: 'assign'
-        var: 'signedInPlayer'
-        expr: 'playerNameB'
-# ../.source/FearoftheUnknown_Eng_v15.cs:15718
-- type: 'break'
-  style: 'paragraph'
-# ../.source/FearoftheUnknown_Eng_v15.cs:15720
-- type: 'conditional'
-  if: 'playerCount > 2'
-  then:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:15722
-  - type: 'switch'
-    on: 'obsessionChosenC'
-    cases:
-    - match: 0
-      nodes:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:15725
-      - type: 'link'
-        label: '{playerNameC}'
-        target: 'Gen1_Mania_KnowledgeToken_02_Claimed' # ./Gen1_Mania_KnowledgeToken_02_Claimed.mws.yaml
-        snapshot: true
-        onclick:
-        # ../.source/FearoftheUnknown_Eng_v15.cs:15801
-        - type: 'assign'
-          var: 'researchLevelTwoTokenClaimed'
-          expr: '1'
-        # ../.source/FearoftheUnknown_Eng_v15.cs:15802
-        - type: 'assign'
-          var: 'obsessionChosenC'
-          expr: '1'
-        # ../.source/FearoftheUnknown_Eng_v15.cs:15803
-        - type: 'assign'
-          var: 'obsessionNumberC'
-          expr: '2'
-    - match: 1
-      nodes:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:15730
-      - type: 'link'
-        label: '{playerNameC}'
-        target: 'Gen1_Mania_ObsessionAlreadyChosen' # ./Gen1_Mania_ObsessionAlreadyChosen.mws.yaml
-        snapshot: true
-        onclick:
-        # ../.source/FearoftheUnknown_Eng_v15.cs:15810
-        - type: 'assign'
-          var: 'signedInPlayer'
-          expr: 'playerNameC'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:15732
   - type: 'break'
-# ../.source/FearoftheUnknown_Eng_v15.cs:15734
-- type: 'break'
-# ../.source/FearoftheUnknown_Eng_v15.cs:15735
-- type: 'conditional'
-  if: 'playerCount > 3'
-  then:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:15737
-  - type: 'switch'
-    on: 'obsessionChosenD'
-    cases:
-    - match: 0
-      nodes:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:15740
-      - type: 'link'
-        label: '{playerNameD}'
-        target: 'Gen1_Mania_KnowledgeToken_02_Claimed' # ./Gen1_Mania_KnowledgeToken_02_Claimed.mws.yaml
-        snapshot: true
-        onclick:
-        # ../.source/FearoftheUnknown_Eng_v15.cs:15817
-        - type: 'assign'
-          var: 'researchLevelTwoTokenClaimed'
-          expr: '1'
-        # ../.source/FearoftheUnknown_Eng_v15.cs:15818
-        - type: 'assign'
-          var: 'obsessionChosenD'
-          expr: '1'
-        # ../.source/FearoftheUnknown_Eng_v15.cs:15819
-        - type: 'assign'
-          var: 'obsessionNumberD'
-          expr: '2'
-    - match: 1
-      nodes:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:15745
-      - type: 'link'
-        label: '{playerNameD}'
-        target: 'Gen1_Mania_ObsessionAlreadyChosen' # ./Gen1_Mania_ObsessionAlreadyChosen.mws.yaml
-        snapshot: true
-        onclick:
-        # ../.source/FearoftheUnknown_Eng_v15.cs:15826
-        - type: 'assign'
-          var: 'signedInPlayer'
-          expr: 'playerNameD'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:15747
-  - type: 'break'
-# ../.source/FearoftheUnknown_Eng_v15.cs:15749
-- type: 'break'
+    style: 'paragraph'

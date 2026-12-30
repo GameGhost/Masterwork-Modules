@@ -47,42 +47,14 @@ nodes:
   - type: 'break'
     style: 'paragraph'
   # ../.source/FearoftheUnknown_Eng_v15.cs:11143
-  - type: 'conditional'
-    if: 'familyPlotGainedA == "yes"'
-    then:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:11145
-    - type: 'text'
-      # ../en-US.restext:842 | "{playerNameA} gains a **F..."
-      value: 'restext://Gen1_Mania_R3_GenerationEnd_03_FearOfOurFamily_Directive_GainFamilyPlot'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:11152
-    - type: 'break'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:11154
-  - type: 'conditional'
-    if: 'familyPlotGainedB == "yes"'
-    then:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:11156
-    - type: 'text'
-      # ../en-US.restext:843 | "{playerNameB} gains a **F..."
-      value: 'restext://Gen1_Mania_R3_GenerationEnd_03_FearOfOurFamily_Directive_GainFamilyPlot_B'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:11163
-    - type: 'break'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:11165
-  - type: 'conditional'
-    if: 'familyPlotGainedC == "yes"'
-    then:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:11167
-    - type: 'text'
-      # ../en-US.restext:844 | "{playerNameC} gains a **F..."
-      value: 'restext://Gen1_Mania_R3_GenerationEnd_03_FearOfOurFamily_Directive_GainFamilyPlot_C'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:11174
-    - type: 'break'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:11176
-  - type: 'conditional'
-    if: 'familyPlotGainedD == "yes"'
-    then:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:11178
-    - type: 'text'
-      # ../en-US.restext:845 | "{playerNameD} gains a **F..."
-      value: 'restext://Gen1_Mania_R3_GenerationEnd_03_FearOfOurFamily_Directive_GainFamilyPlot_D'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:11185
-    - type: 'break'
+  - type: 'foreach'
+    var: 'player'
+    in: 'players'
+    do:
+    - type: 'conditional'
+      if: 'familyPlotGained[player]'
+      then:
+      - type: 'text'
+        # ../en-US.restext:842 | "{playerNameA} gains a **F..."
+        value: 'restext://Gen1_Mania_R3_GenerationEnd_03_FearOfOurFamily_Directive_GainFamilyPlot'
+      - type: 'break'

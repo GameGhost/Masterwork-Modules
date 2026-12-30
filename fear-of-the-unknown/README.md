@@ -38,3 +38,6 @@ what was kept as shipped and what is deferred.
 - **Reaching the end of round 13 with no overtake** (`Gen3_Tension_R1_TownMeeting_01_CalmBeforeTheTempest`) moves the Angry Mob to the Romani
   token and goes on to the consequences. The original said the Mob stays where it is, and returned to
   the hub for a second End of Round.
+- **What comes of smuggling** (`Gen3_Isolation_Smuggling_01_SignIn`) is drawn for the first player to smuggle and
+  kept for the rest. The original kept it for every player but the third, who always had a new draw.
+- **After a shared win** the endings name nobody, where each otherwise names the winner as its writer or subject.

@@ -39,62 +39,17 @@ nodes:
 - type: 'break'
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:32051
-- type: 'link'
-  label: '{playerNameA}'
-  target: 'Gen3_Tension_Crossroads_02_ObsessionChoice' # ./Gen3_Tension_Crossroads_02_ObsessionChoice.mws.yaml
-  snapshot: true
-  onclick:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:32084
-  - type: 'assign'
-    var: 'letterWriter'
-    expr: 'playerNameA'
-# ../.source/FearoftheUnknown_Eng_v15.cs:32052
-- type: 'break'
-  style: 'paragraph'
-# ../.source/FearoftheUnknown_Eng_v15.cs:32055
-- type: 'link'
-  label: '{playerNameB}'
-  target: 'Gen3_Tension_Crossroads_02_ObsessionChoice' # ./Gen3_Tension_Crossroads_02_ObsessionChoice.mws.yaml
-  snapshot: true
-  onclick:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:32091
-  - type: 'assign'
-    var: 'letterWriter'
-    expr: 'playerNameB'
-# ../.source/FearoftheUnknown_Eng_v15.cs:32056
-- type: 'break'
-  style: 'paragraph'
-# ../.source/FearoftheUnknown_Eng_v15.cs:32058
-- type: 'conditional'
-  if: 'playerCount > 2'
-  then:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:32061
+- type: 'foreach'
+  var: 'player'
+  in: 'players'
+  do:
   - type: 'link'
-    label: '{playerNameC}'
+    label: '{playerName[player]}'
     target: 'Gen3_Tension_Crossroads_02_ObsessionChoice' # ./Gen3_Tension_Crossroads_02_ObsessionChoice.mws.yaml
     snapshot: true
     onclick:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:32098
     - type: 'assign'
       var: 'letterWriter'
-      expr: 'playerNameC'
-# ../.source/FearoftheUnknown_Eng_v15.cs:32063
-- type: 'break'
-  style: 'paragraph'
-# ../.source/FearoftheUnknown_Eng_v15.cs:32065
-- type: 'conditional'
-  if: 'playerCount > 3'
-  then:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:32068
-  - type: 'link'
-    label: '{playerNameD}'
-    target: 'Gen3_Tension_Crossroads_02_ObsessionChoice' # ./Gen3_Tension_Crossroads_02_ObsessionChoice.mws.yaml
-    snapshot: true
-    onclick:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:32105
-    - type: 'assign'
-      var: 'letterWriter'
-      expr: 'playerNameD'
-# ../.source/FearoftheUnknown_Eng_v15.cs:32070
-- type: 'break'
-  style: 'paragraph'
+      expr: 'player'
+  - type: 'break'
+    style: 'paragraph'

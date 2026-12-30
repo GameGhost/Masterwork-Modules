@@ -17,31 +17,9 @@ nodes:
   autoplay: true
   bgm_behavior: 'pause'
 # ../.source/FearoftheUnknown_Eng_v15.cs:4304
-- type: 'switch'
-  on: 'playerCount'
-  cases:
-  - match: 2
-    nodes:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:4306
-    - type: 'assign'
-      var: 'drawnPlayerName'
-      expr: '[playerNameA, playerNameB].shuffled("Gen3_Liberal_R1_Intro_01_Acceptance_DrawnPlayerNameTwoPlayers")[0]'
-  - match: 3
-    nodes:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:4310
-    - type: 'assign'
-      var: 'drawnPlayerName'
-      expr: '[playerNameA, playerNameB, playerNameC].shuffled("Gen3_Liberal_R1_Intro_01_Acceptance_DrawnPlayerNameThreePlayers")[0]'
-  - match: 4
-    nodes:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:4314
-    - type: 'assign'
-      var: 'drawnPlayerName'
-      expr: '[playerNameA, playerNameB, playerNameC, playerNameD].shuffled("Gen3_Liberal_R1_Intro_01_Acceptance_DrawnPlayerNameFourPlayers")[0]'
-# ../.source/FearoftheUnknown_Eng_v15.cs:4320
 - type: 'assign'
   var: 'featuredPlayer'
-  expr: 'drawnPlayerName'
+  expr: 'players.shuffled("Gen3_Liberal_R1_Intro_01_Acceptance_FeaturedPlayer")[0]'
 # ../.source/FearoftheUnknown_Eng_v15.cs:4302
 - type: 'text'
   # ../en-US.restext:171 | "**Letter from** **{featur..."

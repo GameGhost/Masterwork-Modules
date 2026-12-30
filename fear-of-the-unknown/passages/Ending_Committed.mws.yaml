@@ -9,9 +9,19 @@ title: 'restext://Ending_Committed_Title'
 layout: 'narration'
 nodes:
 # ../.source/FearoftheUnknown_Eng_v15.cs:29585
-- type: 'text'
-  # ../en-US.restext:1877 | "**Case File: {winnerName}..."
-  value: 'restext://Ending_Committed_Heading'
+- type: 'conditional'
+  if: 'winner == ""'
+  then:
+  - type: 'text'
+    # ../en-US.restext:1 | ""
+    value: 'restext://Ending_Committed_Heading_SharedWin'
+  else:
+  - type: 'let'
+    var: 'winnerText'
+    expr: 'playerName[winner]'
+  - type: 'text'
+    # ../en-US.restext:1 | ""
+    value: 'restext://Ending_Committed_Heading'
 # ../.source/FearoftheUnknown_Eng_v15.cs:29594
 - type: 'break'
   style: 'paragraph'

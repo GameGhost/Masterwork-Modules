@@ -36,62 +36,17 @@ nodes:
 - type: 'break'
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:26882
-- type: 'link'
-  label: '{playerNameA}'
-  target: 'Gen3_Privatized_JunkPalace_02_PlanRevealed' # ./Gen3_Privatized_JunkPalace_02_PlanRevealed.mws.yaml
-  snapshot: true
-  onclick:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:26918
-  - type: 'assign'
-    var: 'signedInPlayer'
-    expr: 'playerNameA'
-# ../.source/FearoftheUnknown_Eng_v15.cs:26883
-- type: 'break'
-  style: 'paragraph'
-# ../.source/FearoftheUnknown_Eng_v15.cs:26886
-- type: 'link'
-  label: '{playerNameB}'
-  target: 'Gen3_Privatized_JunkPalace_02_PlanRevealed' # ./Gen3_Privatized_JunkPalace_02_PlanRevealed.mws.yaml
-  snapshot: true
-  onclick:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:26925
-  - type: 'assign'
-    var: 'signedInPlayer'
-    expr: 'playerNameB'
-# ../.source/FearoftheUnknown_Eng_v15.cs:26887
-- type: 'break'
-  style: 'paragraph'
-# ../.source/FearoftheUnknown_Eng_v15.cs:26889
-- type: 'conditional'
-  if: 'playerCount > 2'
-  then:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:26892
+- type: 'foreach'
+  var: 'player'
+  in: 'players'
+  do:
   - type: 'link'
-    label: '{playerNameC}'
+    label: '{playerName[player]}'
     target: 'Gen3_Privatized_JunkPalace_02_PlanRevealed' # ./Gen3_Privatized_JunkPalace_02_PlanRevealed.mws.yaml
     snapshot: true
     onclick:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:26932
     - type: 'assign'
       var: 'signedInPlayer'
-      expr: 'playerNameC'
-# ../.source/FearoftheUnknown_Eng_v15.cs:26894
-- type: 'break'
-  style: 'paragraph'
-# ../.source/FearoftheUnknown_Eng_v15.cs:26896
-- type: 'conditional'
-  if: 'playerCount > 3'
-  then:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:26899
-  - type: 'link'
-    label: '{playerNameD}'
-    target: 'Gen3_Privatized_JunkPalace_02_PlanRevealed' # ./Gen3_Privatized_JunkPalace_02_PlanRevealed.mws.yaml
-    snapshot: true
-    onclick:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:26939
-    - type: 'assign'
-      var: 'signedInPlayer'
-      expr: 'playerNameD'
-# ../.source/FearoftheUnknown_Eng_v15.cs:26901
-- type: 'break'
-  style: 'paragraph'
+      expr: 'player'
+  - type: 'break'
+    style: 'paragraph'

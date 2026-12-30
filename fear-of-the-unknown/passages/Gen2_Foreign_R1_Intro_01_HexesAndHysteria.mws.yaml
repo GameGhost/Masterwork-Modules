@@ -17,31 +17,9 @@ nodes:
   autoplay: true
   bgm_behavior: 'pause'
 # ../.source/FearoftheUnknown_Eng_v15.cs:3164
-- type: 'switch'
-  on: 'playerCount'
-  cases:
-  - match: 2
-    nodes:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:3166
-    - type: 'assign'
-      var: 'drawnPlayerName'
-      expr: '[playerNameA, playerNameB].shuffled("Gen2_Foreign_R1_Intro_01_HexesAndHysteria_DrawnPlayerNameTwoPlayers")[0]'
-  - match: 3
-    nodes:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:3170
-    - type: 'assign'
-      var: 'drawnPlayerName'
-      expr: '[playerNameA, playerNameB, playerNameC].shuffled("Gen2_Foreign_R1_Intro_01_HexesAndHysteria_DrawnPlayerNameThreePlayers")[0]'
-  - match: 4
-    nodes:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:3174
-    - type: 'assign'
-      var: 'drawnPlayerName'
-      expr: '[playerNameA, playerNameB, playerNameC, playerNameD].shuffled("Gen2_Foreign_R1_Intro_01_HexesAndHysteria_DrawnPlayerNameFourPlayers")[0]'
-# ../.source/FearoftheUnknown_Eng_v15.cs:3180
 - type: 'assign'
   var: 'featuredPlayer'
-  expr: 'drawnPlayerName'
+  expr: 'players.shuffled("Gen2_Foreign_R1_Intro_01_HexesAndHysteria_FeaturedPlayer")[0]'
 # ../.source/FearoftheUnknown_Eng_v15.cs:3162
 - type: 'text'
   # ../en-US.restext:455 | "**Letter from** **{featur..."
@@ -115,28 +93,20 @@ nodes:
       var: 'apprenticeSuspect'
       # ../en-US.restext:462 | "Blacksmith's Apprentice"
       expr: '"restext://Townsperson_BlacksmithsApprentice"'
+# With two or three players the witch can also be the apprentice, half as likely as each player.
 # ../.source/FearoftheUnknown_Eng_v15.cs:3220
-- type: 'switch'
-  on: 'playerCount'
-  cases:
-  - match: 2
-    nodes:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:3222
-    - type: 'assign'
-      var: 'witch'
-      expr: '[playerNameA, playerNameB, playerNameA, playerNameB, apprenticeSuspect].shuffled("Gen2_Foreign_R1_Intro_01_HexesAndHysteria_WitchNameTwoPlayers")[0]'
-  - match: 3
-    nodes:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:3226
-    - type: 'assign'
-      var: 'witch'
-      expr: '[playerNameA, playerNameB, playerNameC, playerNameA, playerNameB, playerNameC, apprenticeSuspect].shuffled("Gen2_Foreign_R1_Intro_01_HexesAndHysteria_WitchNameThreePlayers")[0]'
-  - match: 4
-    nodes:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:3230
-    - type: 'assign'
-      var: 'witch'
-      expr: '[playerNameA, playerNameB, playerNameC, playerNameD].shuffled("Gen2_Foreign_R1_Intro_01_HexesAndHysteria_WitchNameFourPlayers")[0]'
+- type: 'let'
+  var: 'suspects'
+  expr: 'players'
+- type: 'conditional'
+  if: 'playerCount <= 3'
+  then:
+  - type: 'let'
+    var: 'suspects'
+    expr: '[..players, ..players, "apprentice"]'
+- type: 'assign'
+  var: 'witch'
+  expr: 'suspects.shuffled("Gen2_Foreign_R1_Intro_01_HexesAndHysteria_Witch")[0]'
 # ../.source/FearoftheUnknown_Eng_v15.cs:3236
 - type: 'assign'
   var: 'apprenticeFirstHexLocation'
@@ -153,63 +123,34 @@ nodes:
   expr: '["restext://Location_Park", "restext://Location_BuildersOffice", "restext://Location_Cemetery"].shuffled("Gen2_Foreign_R1_Intro_01_HexesAndHysteria_ApprenticeSecondHexLocation")[0]'
 # ../.source/FearoftheUnknown_Eng_v15.cs:3238
 - type: 'conditional'
-  conditions:
-  - if: 'playerCount == 2'
-    then:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:3240
-    - type: 'assign'
-      var: 'apprenticeAccusedPlayer'
-      expr: '[playerNameA, playerNameB].shuffled("Gen2_Foreign_R1_Intro_01_HexesAndHysteria_ApprenticeAccusedPlayerNameTwoPlayers")[0]'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:3241
-    - type: 'switch'
-      on: 'apprenticeSuspect'
-      cases:
-      # ../en-US.restext:461 | "Butcher's Apprentice"
-      - match: 'restext://Townsperson_ButchersApprentice'
-        nodes:
-        # ../.source/FearoftheUnknown_Eng_v15.cs:3243
-        - type: 'assign'
-          var: 'apprenticeLastHexLocation'
-          # ../en-US.restext:463 | Townsperson_FarmersApprentice | "Farmer's Apprentice"
-          # ../en-US.restext:325 | Location_LaborersUnion | "Laborer's Union"
-          expr: '["restext://Townsperson_FarmersApprentice", "restext://Location_LaborersUnion"].shuffled("Gen2_Foreign_R1_Intro_01_HexesAndHysteria_ApprenticeLastHexLocationButcherTwoPlayers")[0]'
-      # ../en-US.restext:462 | "Blacksmith's Apprentice"
-      - match: 'restext://Townsperson_BlacksmithsApprentice'
-        nodes:
-        # ../.source/FearoftheUnknown_Eng_v15.cs:3247
-        - type: 'assign'
-          var: 'apprenticeLastHexLocation'
-          # ../en-US.restext:462 | Townsperson_BlacksmithsApprentice | "Blacksmith's Apprentice"
-          # ../en-US.restext:325 | Location_LaborersUnion | "Laborer's Union"
-          expr: '["restext://Townsperson_BlacksmithsApprentice", "restext://Location_LaborersUnion"].shuffled("Gen2_Foreign_R1_Intro_01_HexesAndHysteria_ApprenticeLastHexLocationBlacksmithTwoPlayers")[0]'
-  - if: 'playerCount == 3'
-    then:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:3252
-    - type: 'assign'
-      var: 'apprenticeAccusedPlayer'
-      expr: '[playerNameA, playerNameB, playerNameC].shuffled("Gen2_Foreign_R1_Intro_01_HexesAndHysteria_ApprenticeAccusedPlayerNameThreePlayers")[0]'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:3253
-    - type: 'switch'
-      on: 'apprenticeSuspect'
-      cases:
-      # ../en-US.restext:461 | "Butcher's Apprentice"
-      - match: 'restext://Townsperson_ButchersApprentice'
-        nodes:
-        # ../.source/FearoftheUnknown_Eng_v15.cs:3255
-        - type: 'assign'
-          var: 'apprenticeLastHexLocation'
-          # ../en-US.restext:463 | Townsperson_FarmersApprentice | "Farmer's Apprentice"
-          # ../en-US.restext:325 | Location_LaborersUnion | "Laborer's Union"
-          expr: '["restext://Townsperson_FarmersApprentice", "restext://Location_LaborersUnion"].shuffled("Gen2_Foreign_R1_Intro_01_HexesAndHysteria_ApprenticeLastHexLocationButcherThreePlayers")[0]'
-      # ../en-US.restext:462 | "Blacksmith's Apprentice"
-      - match: 'restext://Townsperson_BlacksmithsApprentice'
-        nodes:
-        # ../.source/FearoftheUnknown_Eng_v15.cs:3259
-        - type: 'assign'
-          var: 'apprenticeLastHexLocation'
-          # ../en-US.restext:462 | Townsperson_BlacksmithsApprentice | "Blacksmith's Apprentice"
-          # ../en-US.restext:325 | Location_LaborersUnion | "Laborer's Union"
-          expr: '["restext://Townsperson_BlacksmithsApprentice", "restext://Location_LaborersUnion"].shuffled("Gen2_Foreign_R1_Intro_01_HexesAndHysteria_ApprenticeLastHexLocationBlacksmithThreePlayers")[0]'
+  if: 'playerCount <= 3'
+  then:
+  # ../.source/FearoftheUnknown_Eng_v15.cs:3240
+  - type: 'assign'
+    var: 'apprenticeAccusedPlayer'
+    expr: 'players.shuffled("Gen2_Foreign_R1_Intro_01_HexesAndHysteria_ApprenticeAccusedPlayer")[0]'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:3241
+  - type: 'switch'
+    on: 'apprenticeSuspect'
+    cases:
+    # ../en-US.restext:461 | "Butcher's Apprentice"
+    - match: 'restext://Townsperson_ButchersApprentice'
+      nodes:
+      # ../.source/FearoftheUnknown_Eng_v15.cs:3243
+      - type: 'assign'
+        var: 'apprenticeLastHexLocation'
+        # ../en-US.restext:463 | Townsperson_FarmersApprentice | "Farmer's Apprentice"
+        # ../en-US.restext:325 | Location_LaborersUnion | "Laborer's Union"
+        expr: '["restext://Townsperson_FarmersApprentice", "restext://Location_LaborersUnion"].shuffled("Gen2_Foreign_R1_Intro_01_HexesAndHysteria_ApprenticeLastHexLocationButcher")[0]'
+    # ../en-US.restext:462 | "Blacksmith's Apprentice"
+    - match: 'restext://Townsperson_BlacksmithsApprentice'
+      nodes:
+      # ../.source/FearoftheUnknown_Eng_v15.cs:3247
+      - type: 'assign'
+        var: 'apprenticeLastHexLocation'
+        # ../en-US.restext:462 | Townsperson_BlacksmithsApprentice | "Blacksmith's Apprentice"
+        # ../en-US.restext:325 | Location_LaborersUnion | "Laborer's Union"
+        expr: '["restext://Townsperson_BlacksmithsApprentice", "restext://Location_LaborersUnion"].shuffled("Gen2_Foreign_R1_Intro_01_HexesAndHysteria_ApprenticeLastHexLocationBlacksmith")[0]'
 # ../.source/FearoftheUnknown_Eng_v15.cs:3262
 - type: 'assign'
   var: 'caravanPath'
@@ -223,18 +164,10 @@ nodes:
   var: 'identifiedPlayerCount'
   expr: '0'
 # ../.source/FearoftheUnknown_Eng_v15.cs:3265
-- type: 'assign'
-  var: 'identifiedA'
-  expr: '0'
-# ../.source/FearoftheUnknown_Eng_v15.cs:3266
-- type: 'assign'
-  var: 'identifiedB'
-  expr: '0'
-# ../.source/FearoftheUnknown_Eng_v15.cs:3267
-- type: 'assign'
-  var: 'identifiedC'
-  expr: '0'
-# ../.source/FearoftheUnknown_Eng_v15.cs:3268
-- type: 'assign'
-  var: 'identifiedD'
-  expr: '0'
+- type: 'foreach'
+  var: 'player'
+  in: 'players'
+  do:
+  - type: 'assign'
+    var: 'identified[player]'
+    expr: 'false'

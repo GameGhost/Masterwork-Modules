@@ -36,7 +36,7 @@ nodes:
     var: '_rnd_businessmanManner'
     # ../en-US.restext:235 | Narrative_FineHairsOnPalm | "I could distinctly see fi..."
     # ../en-US.restext:242 | Narrative_LeanedForwardCoarseWhisper | "He leaned forward, speaki..."
-    expr: '["restext://Narrative_FineHairsOnPalm", "restext://Narrative_LeanedForwardCoarseWhisper"].shuffled("Gen2_Creature_CountMeeting_03_Offer_A_BusinessmanMannerA")[0]'
+    expr: '["restext://Narrative_FineHairsOnPalm", "restext://Narrative_LeanedForwardCoarseWhisper"].shuffled("Gen2_Creature_CountMeeting_03_Offer_BusinessmanManner")[0]'
   # ../.source/FearoftheUnknown_Eng_v15.cs:18083
   - type: 'break'
     style: 'paragraph'
@@ -80,7 +80,7 @@ nodes:
       style: 'paragraph'
   # ../.source/FearoftheUnknown_Eng_v15.cs:18139
   - type: 'conditional'
-    if: '!houseOnTheHillOwner'
+    if: 'houseOnTheHillOwner == ""'
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:18141
     - type: 'text'
@@ -105,7 +105,7 @@ nodes:
     style: 'paragraph'
   # ../.source/FearoftheUnknown_Eng_v15.cs:18165
   - type: 'conditional'
-    if: '!houseOnTheHillOwner'
+    if: 'houseOnTheHillOwner == ""'
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:18168
     - type: 'link'
@@ -116,12 +116,12 @@ nodes:
       onclick:
       # ../.source/FearoftheUnknown_Eng_v15.cs:18032
       - type: 'assign'
-        var: 'businessmanDebtA'
-        expr: 'businessmanDebtA + 3'
+        var: 'businessmanDebt[businessmanMeetingPlayer]'
+        expr: 'businessmanDebt[businessmanMeetingPlayer] + 3'
       # ../.source/FearoftheUnknown_Eng_v15.cs:18033
       - type: 'assign'
         var: 'houseOnTheHillOwner'
-        expr: 'playerNameA'
+        expr: 'businessmanMeetingPlayer'
     # ../.source/FearoftheUnknown_Eng_v15.cs:18169
     - type: 'break'
       style: 'paragraph'
@@ -138,8 +138,8 @@ nodes:
       onclick:
       # ../.source/FearoftheUnknown_Eng_v15.cs:18040
       - type: 'assign'
-        var: 'businessmanDebtA'
-        expr: 'businessmanDebtA + 2'
+        var: 'businessmanDebt[businessmanMeetingPlayer]'
+        expr: 'businessmanDebt[businessmanMeetingPlayer] + 2'
       # ../.source/FearoftheUnknown_Eng_v15.cs:18041
       - type: 'assign'
         var: 'ballAndChainBought'
@@ -160,8 +160,8 @@ nodes:
     onclick:
     # ../.source/FearoftheUnknown_Eng_v15.cs:18049
     - type: 'assign'
-      var: 'businessmanDebtA'
-      expr: 'businessmanDebtA + 1'
+      var: 'businessmanDebt[businessmanMeetingPlayer]'
+      expr: 'businessmanDebt[businessmanMeetingPlayer] + 1'
   # ../.source/FearoftheUnknown_Eng_v15.cs:18181
   - type: 'break'
     style: 'paragraph'
@@ -175,17 +175,17 @@ nodes:
       - type: 'link'
         # ../en-US.restext:25 | "I'm not convinced."
         label: 'restext://Choice_NotConvinced'
-        target: '${Gen2_Creature_CountMeeting_03_Offer_next}'
+        target: '${Gen2_Creature_CountMeeting_03_Offer_next[businessmanMeetingPlayer]}'
         snapshot: true
         onclick:
         # ../.source/FearoftheUnknown_Eng_v15.cs:18056
         - type: 'conditional'
-          if: 'Gen2_Creature_CountMeeting_03_Offer_next == "" || Gen2_Creature_CountMeeting_03_Offer_next == 0'
+          if: 'Gen2_Creature_CountMeeting_03_Offer_next[businessmanMeetingPlayer] == ""'
           then:
           # ../.source/FearoftheUnknown_Eng_v15.cs:18058
           - type: 'assign'
-            var: 'Gen2_Creature_CountMeeting_03_Offer_next'
-            expr: '["Gen2_Creature_CountMeeting_04_ImprovedOffer", "Gen2_Creature_CountMeeting_05_Declined"].shuffled("Gen2_Creature_CountMeeting_03_Offer_A_Next")[0]'
+            var: 'Gen2_Creature_CountMeeting_03_Offer_next[businessmanMeetingPlayer]'
+            expr: '["Gen2_Creature_CountMeeting_04_ImprovedOffer", "Gen2_Creature_CountMeeting_05_Declined"].shuffled("Gen2_Creature_CountMeeting_03_Offer_Next")[0]'
       # ../.source/FearoftheUnknown_Eng_v15.cs:18187
       - type: 'text'
         # ../en-US.restext:91 | "_This option will provide..."

@@ -6,13 +6,23 @@ passage_id: 'Gen3_Isolation_R1_Intro_03_WitchRecompense'
 title: 'restext://Gen3_Isolation_R1_Intro_03_WitchRecompense_Title'
 layout: 'narration'
 nodes:
+- type: 'foreach'
+  var: 'player'
+  in: 'players'
+  do:
+  - type: 'conditional'
+    if: 'player == witch'
+    then:
+    - type: 'let'
+      var: 'witchText'
+      expr: 'playerName[player]'
 # ../.source/FearoftheUnknown_Eng_v15.cs:14137
 - type: 'conditional'
   if: 'witchHuntOutcome == 1'
   then:
   # ../.source/FearoftheUnknown_Eng_v15.cs:14139
   - type: 'conditional'
-    if: 'witch == apprenticeSuspect'
+    if: 'witch == "apprentice"'
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:14141
     - type: 'goto'

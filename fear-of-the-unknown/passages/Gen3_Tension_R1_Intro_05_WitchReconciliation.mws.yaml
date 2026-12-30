@@ -8,13 +8,29 @@ tags:
 - 'format'
 layout: 'narration'
 nodes:
+- type: 'let'
+  var: 'witchHasFamilyPlot'
+  expr: 'false'
+- type: 'foreach'
+  var: 'player'
+  in: 'players'
+  do:
+  - type: 'conditional'
+    if: 'player == witch'
+    then:
+    - type: 'let'
+      var: 'witchText'
+      expr: 'playerName[player]'
+    - type: 'let'
+      var: 'witchHasFamilyPlot'
+      expr: 'familyPlotGained[player]'
 # ../.source/FearoftheUnknown_Eng_v15.cs:14229
 - type: 'conditional'
   if: 'witchHuntOutcome == 1'
   then:
   # ../.source/FearoftheUnknown_Eng_v15.cs:14231
   - type: 'conditional'
-    if: 'witch == apprenticeSuspect'
+    if: 'witch == "apprentice"'
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:14233
     - type: 'goto'
@@ -33,52 +49,11 @@ nodes:
       value: 'restext://Gen3_Tension_R1_Intro_05_WitchReconciliation_Narrative_01'
     # ../.source/FearoftheUnknown_Eng_v15.cs:14259
     - type: 'conditional'
-      if: 'witch == playerNameA'
+      if: 'witchHasFamilyPlot'
       then:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:14261
-      - type: 'conditional'
-        if: 'familyPlotGainedA == "yes"'
-        then:
-        # ../.source/FearoftheUnknown_Eng_v15.cs:14263
-        - type: 'text'
-          # ../en-US.restext:1055 | "A brief visit to their gr..."
-          value: 'restext://Gen3_Tension_R1_Intro_05_WitchReconciliation_Narrative_02'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:14267
-    - type: 'conditional'
-      if: 'witch == playerNameB'
-      then:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:14269
-      - type: 'conditional'
-        if: 'familyPlotGainedB == "yes"'
-        then:
-        # ../.source/FearoftheUnknown_Eng_v15.cs:14271
-        - type: 'text'
-          # ../en-US.restext:1055 | "A brief visit to their gr..."
-          value: 'restext://Gen3_Tension_R1_Intro_05_WitchReconciliation_Narrative_02'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:14275
-    - type: 'conditional'
-      if: 'witch == playerNameC'
-      then:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:14277
-      - type: 'conditional'
-        if: 'familyPlotGainedC == "yes"'
-        then:
-        # ../.source/FearoftheUnknown_Eng_v15.cs:14279
-        - type: 'text'
-          # ../en-US.restext:1055 | "A brief visit to their gr..."
-          value: 'restext://Gen3_Tension_R1_Intro_05_WitchReconciliation_Narrative_02'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:14283
-    - type: 'conditional'
-      if: 'witch == playerNameD'
-      then:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:14285
-      - type: 'conditional'
-        if: 'familyPlotGainedD == "yes"'
-        then:
-        # ../.source/FearoftheUnknown_Eng_v15.cs:14287
-        - type: 'text'
-          # ../en-US.restext:1055 | "A brief visit to their gr..."
-          value: 'restext://Gen3_Tension_R1_Intro_05_WitchReconciliation_Narrative_02'
+      - type: 'text'
+        # ../en-US.restext:1 | ""
+        value: 'restext://Gen3_Tension_R1_Intro_05_WitchReconciliation_Narrative_02'
     # ../.source/FearoftheUnknown_Eng_v15.cs:14299
     - type: 'break'
       style: 'paragraph'

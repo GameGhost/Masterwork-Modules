@@ -6,27 +6,9 @@ passage_id: 'Shared_JournalHeading'
 layout: 'narration'
 nodes:
 # ../.source/FearoftheUnknown_Eng_v15.cs:23323
-- type: 'switch'
-  on: 'playerCount'
-  cases:
-  - match: 2
-    nodes:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:23325
-    - type: 'assign'
-      var: 'drawnPlayerName'
-      expr: '[playerNameA, playerNameB].shuffled("Shared_JournalHeading_DrawnPlayerNameTwoPlayers")[0]'
-  - match: 3
-    nodes:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:23329
-    - type: 'assign'
-      var: 'drawnPlayerName'
-      expr: '[playerNameA, playerNameB, playerNameC].shuffled("Shared_JournalHeading_DrawnPlayerNameThreePlayers")[0]'
-  - match: 4
-    nodes:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:23333
-    - type: 'assign'
-      var: 'drawnPlayerName'
-      expr: '[playerNameA, playerNameB, playerNameC, playerNameD].shuffled("Shared_JournalHeading_DrawnPlayerNameFourPlayers")[0]'
+- type: 'assign'
+  var: 'featuredPlayer'
+  expr: 'players.shuffled("Shared_JournalHeading_FeaturedPlayer")[0]'
 # ../.source/FearoftheUnknown_Eng_v15.cs:23321
 - type: 'let'
   var: '_rnd_journalHeadingLead'
@@ -41,10 +23,6 @@ nodes:
   value: 'restext://Shared_JournalHeading_Heading_Opening_Fragment'
   lets:
   - '_rnd_journalHeadingLead'
-# ../.source/FearoftheUnknown_Eng_v15.cs:23339
-- type: 'assign'
-  var: 'featuredPlayer'
-  expr: 'drawnPlayerName'
 # ../.source/FearoftheUnknown_Eng_v15.cs:23344
 - type: 'let'
   var: '_rnd_journalDay'

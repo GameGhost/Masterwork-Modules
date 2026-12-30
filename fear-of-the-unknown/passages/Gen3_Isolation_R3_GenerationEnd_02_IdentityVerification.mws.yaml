@@ -11,52 +11,16 @@ nodes:
   if: 'isolationChroniclePage == 0'
   then:
   # ../.source/FearoftheUnknown_Eng_v15.cs:31445
-  - type: 'conditional'
-    if: '!identifiedA'
-    then:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:31447
-    - type: 'text'
-      # ../en-US.restext:2012 | "{playerNameA} loses **4VP..."
-      value: 'restext://Gen3_Isolation_R3_GenerationEnd_02_IdentityVerification_Directive_Unverified'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:31454
-    - type: 'break'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:31456
-  - type: 'conditional'
-    if: '!identifiedB'
-    then:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:31458
-    - type: 'text'
-      # ../en-US.restext:2013 | "{playerNameB} loses **4VP..."
-      value: 'restext://Gen3_Isolation_R3_GenerationEnd_02_IdentityVerification_Directive_Unverified_B'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:31465
-    - type: 'break'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:31467
-  - type: 'conditional'
-    if: '!identifiedC'
-    then:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:31469
+  - type: 'foreach'
+    var: 'player'
+    in: 'players'
+    do:
     - type: 'conditional'
-      if: 'playerCount >= 3'
+      if: '!identified[player]'
       then:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:31471
       - type: 'text'
-        # ../en-US.restext:2014 | "{playerNameC} loses **4VP..."
-        value: 'restext://Gen3_Isolation_R3_GenerationEnd_02_IdentityVerification_Directive_Unverified_C'
-      # ../.source/FearoftheUnknown_Eng_v15.cs:31478
-      - type: 'break'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:31481
-  - type: 'conditional'
-    if: '!identifiedD'
-    then:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:31483
-    - type: 'conditional'
-      if: 'playerCount >= 4'
-      then:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:31485
-      - type: 'text'
-        # ../en-US.restext:2015 | "{playerNameD} loses **4VP..."
-        value: 'restext://Gen3_Isolation_R3_GenerationEnd_02_IdentityVerification_Directive_Unverified_D'
-      # ../.source/FearoftheUnknown_Eng_v15.cs:31492
+        # ../en-US.restext:1 | ""
+        value: 'restext://Gen3_Isolation_R3_GenerationEnd_02_IdentityVerification_Directive_Unverified'
       - type: 'break'
   # ../.source/FearoftheUnknown_Eng_v15.cs:31509
   - type: 'conditional'
