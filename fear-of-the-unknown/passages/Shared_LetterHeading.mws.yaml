@@ -12,10 +12,10 @@ nodes:
 # ../.source/FearoftheUnknown_Eng_v15.cs:23190
 - type: 'let'
   var: 'letterHeadingLead'
-  # ../en-US.restext:1386 | Shared_LetterHeading_LetterHeadingLead_1 | "Letter from "
-  # ../en-US.restext:1387 | Shared_LetterHeading_LetterHeadingLead_2 | "Noted Letters - "
-  # ../en-US.restext:1388 | Shared_LetterHeading_LetterHeadingLead_3 | "Letter Excerpt from "
-  # ../en-US.restext:1389 | Shared_LetterHeading_LetterHeadingLead_4 | "Correspondence - "
+  # ../en-US.restext:1371 | Shared_LetterHeading_LetterHeadingLead_1 | "Letter from {playerName[f..."
+  # ../en-US.restext:1372 | Shared_LetterHeading_LetterHeadingLead_2 | "Noted Letters - {playerNa..."
+  # ../en-US.restext:1373 | Shared_LetterHeading_LetterHeadingLead_3 | "Letter Excerpt from {play..."
+  # ../en-US.restext:1374 | Shared_LetterHeading_LetterHeadingLead_4 | "Correspondence - {playerN..."
   expr: '["restext://Shared_LetterHeading_LetterHeadingLead_1", "restext://Shared_LetterHeading_LetterHeadingLead_2", "restext://Shared_LetterHeading_LetterHeadingLead_3", "restext://Shared_LetterHeading_LetterHeadingLead_4"].shuffled("Shared_LetterHeading_LetterHeadingLead")[0]'
 # ../.source/FearoftheUnknown_Eng_v15.cs:23213
 - type: 'let'
@@ -40,12 +40,13 @@ nodes:
   if: 'showRomania'
   then:
   - type: 'text'
+    # ../en-US.restext:1376 | "**{letterHeadingLead} -**..."
     value: 'restext://Shared_LetterHeading_Heading_FromRomania'
     lets:
     - 'letterHeadingLead'
   else:
   - type: 'text'
-    # ../en-US.restext:1391 | "**{playerName[featuredPla..."
+    # ../en-US.restext:1375 | "**{letterHeadingLead} -**..."
     value: 'restext://Shared_LetterHeading_Heading'
     lets:
     - 'letterHeadingLead'

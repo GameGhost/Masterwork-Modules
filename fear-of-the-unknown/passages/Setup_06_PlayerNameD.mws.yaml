@@ -22,7 +22,7 @@ nodes:
   if: 'playerName["D"] == "" || nameTaken'
   then:
   - type: 'text'
-    # ../en-US.restext:2380 | "{icon:alert} **Carefully ..."
+    # ../en-US.restext:2352 | "{icon:alert} **Carefully ..."
     value: 'restext://Setup_PassBook_D'
     style: 'setup-alert'
   - type: 'break'
@@ -31,18 +31,18 @@ nodes:
     if: 'nameTaken'
     then:
     - type: 'text'
-      # ../en-US.restext:2394 | "That name is already take..."
+      # ../en-US.restext:2366 | "That name is already take..."
       value: 'restext://Setup_NameEntry_NameTaken'
       style: 'setup-input-label'
   - type: 'text'
-    # ../en-US.restext:2376 | "Player D - Please enter y..."
+    # ../en-US.restext:2348 | "Player D - Please enter y..."
     value: 'restext://Setup_NameEntry_Label_D'
     style: 'setup-input-label'
   - type: 'input'
     var: 'playerName["D"]'
     style: 'setup-input'
   - type: 'link'
-    # ../en-US.restext:2346 | "Continue"
+    # ../en-US.restext:2318 | "Continue"
     label: 'restext://Common_Continue'
     style: 'btn-brown'
     target: 'Setup_06_PlayerNameD'
@@ -60,10 +60,10 @@ nodes:
     content:
     - type: 'let'
       var: 'nameGreeting'
-      # ../en-US.restext:2369 | Setup_Greeting_Welcome | "Welcome to My Father's Work,"
-      # ../en-US.restext:2370 | Setup_Greeting_GreetingsAndWelcome | "Greetings and welcome to ..."
-      # ../en-US.restext:2371 | Setup_Greeting_Delighted | "We are delighted to recei..."
-      # ../en-US.restext:2372 | Setup_Greeting_DearSibling | "Welcome, dear sibling,"
+      # ../en-US.restext:2341 | Setup_Greeting_Welcome | "Welcome to My Father's Work,"
+      # ../en-US.restext:2342 | Setup_Greeting_GreetingsAndWelcome | "Greetings and welcome to ..."
+      # ../en-US.restext:2343 | Setup_Greeting_Delighted | "We are delighted to recei..."
+      # ../en-US.restext:2344 | Setup_Greeting_DearSibling | "Welcome, dear sibling,"
       expr: '["restext://Setup_Greeting_Welcome", "restext://Setup_Greeting_GreetingsAndWelcome", "restext://Setup_Greeting_Delighted", "restext://Setup_Greeting_DearSibling"].shuffled("Setup_06_PlayerNameD_Greeting")[0]'
     - type: 'text'
       value: '{nameGreeting}'
@@ -74,9 +74,9 @@ nodes:
     - type: 'break'
       style: 'paragraph'
     - type: 'text'
-      # ../en-US.restext:2393 | "Our warmest regards."
+      # ../en-US.restext:2365 | "Our warmest regards."
       value: 'restext://Setup_WarmRegards'
-    # ../en-US.restext:2346 | "Continue"
+    # ../en-US.restext:2318 | "Continue"
     okay: 'restext://Common_Continue'
     target: 'Setup_07_TownNameEntry'
     snapshot: true
