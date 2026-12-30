@@ -1343,6 +1343,30 @@ tests:
   steps:
   - expect: { hides: [Directive_3Player_PassMarker] }
 
+- name: 'Isolation, the end: the newspaper regrets the caravan only if none came'
+  start: Gen3_Isolation_R3_GenerationEnd_01_NeglectedByCaravan
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, townName: 'Rookford', newspaper: 'ledger' }
+  steps:
+  - expect: { shows: [Narrative_NewspaperRegretsNoRomaniCaravan] }
+
+- name: 'Isolation, the end: after a caravan''s visit, the newspaper''s regrets and its market are skipped'
+  start: Gen3_Isolation_R3_GenerationEnd_01_NeglectedByCaravan
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, townName: 'Rookford', newspaper: 'ledger', caravanVisitCount: 1 }
+  steps:
+  - expect: { passage: Gen3_Isolation_R3_GenerationEnd_02_IdentityVerification }
+
+- name: 'Tension, the end: the newspaper regrets the caravan only if none came'
+  start: Gen3_Tension_R3_GenerationEnd_02_NeglectedByCaravan
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, townName: 'Rookford', newspaper: 'ledger' }
+  steps:
+  - expect: { shows: [Narrative_NewspaperRegretsNoRomaniCaravan] }
+
+- name: 'Tension, the end: after a caravan''s visit, the newspaper''s regrets and its market are skipped'
+  start: Gen3_Tension_R3_GenerationEnd_02_NeglectedByCaravan
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, townName: 'Rookford', newspaper: 'ledger', caravanVisitCount: 1 }
+  steps:
+  - expect: { passage: Gen3_Shared_R3_ObsessionResolution }
+
 - name: 'Tension, the end: with four players the second-most Occult Experiments win a Cabinet too'
   start: Gen3_Tension_R3_GenerationEnd_01_CabinetOfCuriosities
   vars: { playerCount: 4, players: ['A', 'B', 'C', 'D'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dev' } }

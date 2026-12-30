@@ -42,36 +42,42 @@ nodes:
   var: 'newspaperName'
   # ../en-US.restext:348 | "The {townName} {newspaper..."
   expr: '"restext://NewspaperName_TownAndTitle"'
-# ../.source/FearoftheUnknown_Eng_v15.cs:27703
-- type: 'text'
-  # ../en-US.restext:167 | "**Newsprint - {newspaperN..."
-  value: 'restext://Heading_Newsprint_9Sep1924_FromNewspaper'
-# ../.source/FearoftheUnknown_Eng_v15.cs:27713
-- type: 'break'
-  style: 'paragraph'
-# ../.source/FearoftheUnknown_Eng_v15.cs:27715
-- type: 'text'
-  # ../en-US.restext:231 | "{newspaperName} regrets t..."
-  value: 'restext://Narrative_NewspaperRegretsNoRomaniCaravan'
-# ../.source/FearoftheUnknown_Eng_v15.cs:27723
-- type: 'break'
-  style: 'paragraph'
-# ../.source/FearoftheUnknown_Eng_v15.cs:27727
-- type: 'popup'
-  layout: 'setup'
-  # ../en-US.restext:27 | "Click to continue..."
-  label: 'restext://Click_ToContinue'
-  target: 'Gen3_Shared_R3_ObsessionResolution' # ./Gen3_Shared_R3_ObsessionResolution.mws.yaml
-  # ../en-US.restext:329 | "Close"
-  okay: 'restext://UIButton_Close'
-  snapshot: true
-  header:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:27747
-  - type: 'image'
-    asset: 'image://setup/S2_MarketToken'
-    style: 'setup-image'
-  content:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:27750
+- type: 'conditional'
+  if: 'caravanVisitCount == 0'
+  then:
+  # ../.source/FearoftheUnknown_Eng_v15.cs:27703
   - type: 'text'
-    # ../en-US.restext:91 | "Any player who has a **Ma..."
-    value: 'restext://Directive_MarketTokenTradeIngredients'
+    # ../en-US.restext:167 | "**Newsprint - {newspaperN..."
+    value: 'restext://Heading_Newsprint_9Sep1924_FromNewspaper'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:27713
+  - type: 'break'
+    style: 'paragraph'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:27715
+  - type: 'text'
+    # ../en-US.restext:231 | "{newspaperName} regrets t..."
+    value: 'restext://Narrative_NewspaperRegretsNoRomaniCaravan'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:27723
+  - type: 'break'
+    style: 'paragraph'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:27727
+  - type: 'popup'
+    layout: 'setup'
+    # ../en-US.restext:27 | "Click to continue..."
+    label: 'restext://Click_ToContinue'
+    target: 'Gen3_Shared_R3_ObsessionResolution' # ./Gen3_Shared_R3_ObsessionResolution.mws.yaml
+    # ../en-US.restext:329 | "Close"
+    okay: 'restext://UIButton_Close'
+    snapshot: true
+    header:
+    # ../.source/FearoftheUnknown_Eng_v15.cs:27747
+    - type: 'image'
+      asset: 'image://setup/S2_MarketToken'
+      style: 'setup-image'
+    content:
+    # ../.source/FearoftheUnknown_Eng_v15.cs:27750
+    - type: 'text'
+      # ../en-US.restext:91 | "Any player who has a **Ma..."
+      value: 'restext://Directive_MarketTokenTradeIngredients'
+  else:
+  - type: 'goto'
+    target: 'Gen3_Shared_R3_ObsessionResolution' # ./Gen3_Shared_R3_ObsessionResolution.mws.yaml
