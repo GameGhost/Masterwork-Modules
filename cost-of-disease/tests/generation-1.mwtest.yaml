@@ -1,0 +1,231 @@
+# Passage tests for the introduction and Generation I, in play order.
+# The format is in docs/passage-tests.md in the code repo; run them with `ModulePacker test`.
+format: 'mwtest/0.1'
+tests:
+# Dubious Bartering: one of the two factions is evil.
+- name: 'The Order can be the evil faction, and then the Fraternity is good'
+  start: Intro_03_DubiousBartering
+  vars: { townName: 'Lowford' }
+  draws: { Intro_03_DubiousBartering_WolvesAlignment: ['evil', 'good'] }
+  steps:
+  - accept: Click_ToContinue
+  - expect:
+      passage: Intro_04_StorybookTokens
+      vars: { wolvesAlignment: 'evil', huntersAlignment: 'good' }
+
+- name: 'The Fraternity can be the evil faction, and then the Order is good'
+  start: Intro_03_DubiousBartering
+  vars: { townName: 'Lowford' }
+  draws: { Intro_03_DubiousBartering_WolvesAlignment: ['good', 'evil'] }
+  steps:
+  - accept: Click_ToContinue
+  - expect: { vars: { wolvesAlignment: 'good', huntersAlignment: 'evil' } }
+
+- name: 'A town named Rage makes the Order evil'
+  start: Intro_03_DubiousBartering
+  vars: { townName: 'Rage' }
+  steps:
+  - expect: { vars: { wolvesAlignment: 'evil', huntersAlignment: 'good' } }
+
+- name: 'A town named Kraven makes the Fraternity evil'
+  start: Intro_03_DubiousBartering
+  vars: { townName: 'Kraven' }
+  steps:
+  - expect: { vars: { wolvesAlignment: 'good', huntersAlignment: 'evil' } }
+
+# Attracting Attention: the evil faction calls, and players return to the round they came from.
+- name: 'Round 1: the Fraternity pays $2 for an accepted offer'
+  start: Gen1_Fever_CreepyEvent_02_Offer
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 1
+    creepyEventPlayer: 'B'
+    huntersAlignment: 'evil'
+    wolvesAlignment: 'good'
+  steps:
+  - expect:
+      shows: [Gen1_Fever_CreepyEvent_02_Offer_Narrative_01, Gen1_Fever_CreepyEvent_02_Offer_Narrative_03]
+      hides: [Gen1_Fever_CreepyEvent_02_Offer_Narrative_05]
+  - follow: Gen1_Fever_CreepyEvent_02_Offer_Choice_HuntersEvil_Accept
+  - expect:
+      shows: [Gen1_Fever_CreepyEvent_03_Accept_Narrative_HuntersEvil, Gen1_Fever_CreepyEvent_03_Accept_Directive_HuntersEvil]
+      hides: [Gen1_Fever_CreepyEvent_03_Accept_Narrative_HuntersGood, Gen1_Fever_CreepyEvent_03_Accept_Directive_HuntersGood]
+  - accept: Click_ToContinue
+  - expect:
+      passage: Gen1_Fever_R1_Hub
+      vars: { creepyOfferResponse: 'accepted', creepyEventResolved: true }
+      hides: [Heading_AttractingAttention]
+
+- name: 'Round 2: the Order gives an extra experiment for an accepted offer'
+  start: Gen1_Fever_CreepyEvent_02_Offer
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 2
+    creepyEventPlayer: 'B'
+    huntersAlignment: 'good'
+    wolvesAlignment: 'evil'
+  steps:
+  - expect:
+      shows: [Gen1_Fever_CreepyEvent_02_Offer_Narrative_01, Gen1_Fever_CreepyEvent_02_Offer_Narrative_05]
+      hides: [Gen1_Fever_CreepyEvent_02_Offer_Narrative_03]
+  - follow: Gen1_Fever_CreepyEvent_02_Offer_Choice_HuntersGood_Accept
+  - expect:
+      shows: [Gen1_Fever_CreepyEvent_03_Accept_Narrative_HuntersGood, Gen1_Fever_CreepyEvent_03_Accept_Directive_HuntersGood]
+      hides: [Gen1_Fever_CreepyEvent_03_Accept_Narrative_HuntersEvil, Gen1_Fever_CreepyEvent_03_Accept_Directive_HuntersEvil]
+  - accept: Click_ToContinue
+  - expect:
+      passage: Gen1_Fever_R2_Hub
+      vars: { creepyOfferResponse: 'accepted', creepyEventResolved: true }
+
+- name: 'Round 3: an accepted offer returns to round 3'
+  start: Gen1_Fever_CreepyEvent_03_Accept
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 3
+    creepyEventPlayer: 'A'
+    huntersAlignment: 'evil'
+    mayor: 'A'
+    mayorsBuilding: 'bank'
+  steps:
+  - accept: Click_ToContinue
+  - expect: { passage: Gen1_Fever_R3_Hub }
+
+- name: 'Round 3: a refused offer returns to round 3'
+  start: Gen1_Fever_CreepyEvent_03_Refuse
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 3
+    creepyEventPlayer: 'A'
+    mayor: 'A'
+    mayorsBuilding: 'bank'
+  draws: { Gen1_Fever_CreepyEvent_03_Refuse_Next: 1 }
+  steps:
+  - follow: Click_Return
+  - expect: { passage: Gen1_Fever_R3_Hub }
+
+# The Mark of Genius.
+- name: 'Round 1: an accepted vacation returns to round 1'
+  start: Gen1_Fever_SanityEvent_03_Accept
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 1
+    sanityEventPlayer: 'A'
+  steps:
+  - accept: Click_ToContinue
+  - expect:
+      passage: Gen1_Fever_R1_Hub
+      vars: { vacationOfferResponse: 'accepted', sanityEventResolved: true }
+      hides: [Heading_MarkOfGenius]
+
+- name: 'Round 2: an accepted vacation returns to round 2'
+  start: Gen1_Fever_SanityEvent_03_Accept
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 2
+    sanityEventPlayer: 'A'
+  steps:
+  - accept: Click_ToContinue
+  - expect: { passage: Gen1_Fever_R2_Hub }
+
+- name: 'Round 3: a refused vacation returns to round 3'
+  start: Gen1_Fever_SanityEvent_03_Refuse
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 3
+    sanityEventPlayer: 'A'
+    mayor: 'A'
+    mayorsBuilding: 'bank'
+  draws: { Gen1_Fever_SanityEvent_03_Refuse_Next: 0 }
+  steps:
+  - accept: Click_ToContinue
+  - expect: { passage: Gen1_Fever_R3_Hub }
+
+# The end of the Generation: by the town's donations, or by the Mayor's building.
+- name: 'The donations entered decide whether the Hospital is built'
+  start: Gen1_Fever_R3_GenerationEnd_01_CharityCount
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+  draws:
+    Gen1_Fever_R3_GenerationEnd_02_CharityAwarded_Next: ['Gen1_Fever_R3_GenerationEnd_03_CharityFate', 'Gen1_Fever_R3_GenerationEnd_03_MayorsBuildingFate']
+    Gen1_Fever_R3_GenerationEnd_03_CharityFate_HospitalHeartTokenExtra: 2
+  steps:
+  - input: { charityHeartTokenCount: 6 }
+  - accept: UIButton_Continue
+  - expect: { vars: { charityHeartTokenCount: 6 } }
+  - follow: Click_ToContinue
+  - follow: { target: '${nextPassage}', with: { player: 'A' } }
+  - expect:
+      passage: Gen1_Fever_R3_GenerationEnd_03_CharityFate
+      vars: { mostCharitablePlayer: 'A' }
+      shows: [{ key: Gen1_Fever_R3_GenerationEnd_03_CharityFate_Narrative_Success, with: { hospitalHeartTokenThreshold: 5 } }]
+  - follow: Gen1_Fever_R3_GenerationEnd_03_CharityFate_Click_Success
+  - expect: { passage: Gen2_Hospital_R1_Intro_01_ThrivingInAdversity }
+
+- name: 'Donations equal to the number needed are not enough'
+  start: Gen1_Fever_R3_GenerationEnd_03_CharityFate
+  vars: { playerCount: 2, charityHeartTokenCount: 5 }
+  draws: { Gen1_Fever_R3_GenerationEnd_03_CharityFate_HospitalHeartTokenExtra: 2 }
+  steps:
+  - expect:
+      shows: [{ key: Gen1_Fever_R3_GenerationEnd_03_CharityFate_Narrative_Failure, with: { hospitalHeartTokenThreshold: 5 } }]
+      hides: [Gen1_Fever_R3_GenerationEnd_03_CharityFate_Heading_Success]
+  - follow: Gen1_Fever_R3_GenerationEnd_03_CharityFate_Click_Failure
+  - expect: { passage: Gen2_Devastation_R1_Intro_01_EpidemicStrikes }
+
+- name: 'With three players, the Hospital needs 3 more than with two'
+  start: Gen1_Fever_R3_GenerationEnd_03_CharityFate
+  vars: { playerCount: 3, charityHeartTokenCount: 8 }
+  draws: { Gen1_Fever_R3_GenerationEnd_03_CharityFate_HospitalHeartTokenExtra: 2 }
+  steps:
+  - expect: { shows: [{ key: Gen1_Fever_R3_GenerationEnd_03_CharityFate_Narrative_Failure, with: { hospitalHeartTokenThreshold: 8 } }] }
+
+- name: 'With four players, the Hospital needs 5 more than with two'
+  start: Gen1_Fever_R3_GenerationEnd_03_CharityFate
+  vars: { playerCount: 4, charityHeartTokenCount: 11 }
+  draws: { Gen1_Fever_R3_GenerationEnd_03_CharityFate_HospitalHeartTokenExtra: 2 }
+  steps:
+  - expect: { shows: [{ key: Gen1_Fever_R3_GenerationEnd_03_CharityFate_Narrative_Success, with: { hospitalHeartTokenThreshold: 10 } }] }
+
+- name: 'The Mayor''s building can decide instead: a Bank pays for the Hospital'
+  start: Gen1_Fever_R3_GenerationEnd_02_CharityAwarded
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    mayorsBuilding: 'bank'
+  draws:
+    Gen1_Fever_R3_GenerationEnd_02_CharityAwarded_Next: ['Gen1_Fever_R3_GenerationEnd_03_MayorsBuildingFate', 'Gen1_Fever_R3_GenerationEnd_03_CharityFate']
+  steps:
+  - follow: { target: '${nextPassage}', with: { player: 'B' } }
+  - expect:
+      passage: Gen1_Fever_R3_GenerationEnd_03_MayorsBuildingFate
+      shows: [Gen1_Fever_R3_GenerationEnd_03_MayorsBuildingFate_Narrative_BankBuilt]
+
+- name: 'Round 3: a Library turns to its own page, and the Mayor gains nothing for it'
+  start: Gen1_Fever_R3_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    mayor: 'A'
+    mayorsBuilding: 'library'
+  steps:
+  - expect:
+      shows: [Gen1_Fever_R3_Hub_Directive_TurnToPageThree, Heading_Library]
+      hides: [Gen1_Fever_R3_Hub_Directive_TurnToPageTwo, Gen1_Fever_R3_Hub_Directive_MayorGains1VP, Heading_Bank]

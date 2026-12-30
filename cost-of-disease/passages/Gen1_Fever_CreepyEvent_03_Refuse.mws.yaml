@@ -2,7 +2,7 @@
 ---
 format: 'mws/0.6'
 passage_id: 'Gen1_Fever_CreepyEvent_03_Refuse'
-# ../en-US.restext:1895 | "Ridiculous!"
+# ../en-US.restext:1894 | "Ridiculous!"
 title: 'restext://Gen1_Fever_CreepyEvent_03_Refuse_Title'
 layout: 'narration'
 nodes:
@@ -10,24 +10,45 @@ nodes:
 - type: 'assign'
   var: 'creepyOfferResponse'
   expr: '"refused"'
+# ../.source/TheCostofDisease_Eng_v10.cs:30654
+- type: 'assign'
+  var: 'creepyEventResolved'
+  expr: 'true'
 # ../.source/TheCostofDisease_Eng_v10.cs:30605
 - type: 'text'
-  # ../en-US.restext:1896 | "As one might expect, the ..."
+  # ../en-US.restext:1895 | "As one might expect, the ..."
   value: 'restext://Gen1_Fever_CreepyEvent_03_Refuse_Narrative_01'
 # ../.source/TheCostofDisease_Eng_v10.cs:30611
 - type: 'break'
   style: 'paragraph'
 # ../.source/TheCostofDisease_Eng_v10.cs:30613
 - type: 'text'
-  # ../en-US.restext:1897 | "An individual has no alle..."
+  # ../en-US.restext:1896 | "An individual has no alle..."
   value: 'restext://Gen1_Fever_CreepyEvent_03_Refuse_Narrative_02'
 # ../.source/TheCostofDisease_Eng_v10.cs:30615
 - type: 'break'
   style: 'paragraph'
 # ../.source/TheCostofDisease_Eng_v10.cs:30617
 - type: 'text'
-  # ../en-US.restext:1898 | "However, unbeknownst to t..."
+  # ../en-US.restext:1897 | "However, unbeknownst to t..."
   value: 'restext://Gen1_Fever_CreepyEvent_03_Refuse_Narrative_03'
+- type: 'switch'
+  on: 'round'
+  cases:
+  - match: 1
+    nodes:
+    - type: 'let'
+      var: 'nextPassage'
+      expr: '"Gen1_Fever_R1_Hub"' # ./Gen1_Fever_R1_Hub.mws.yaml
+  - match: 2
+    nodes:
+    - type: 'let'
+      var: 'nextPassage'
+      expr: '"Gen1_Fever_R2_Hub"' # ./Gen1_Fever_R2_Hub.mws.yaml
+  default:
+  - type: 'let'
+    var: 'nextPassage'
+    expr: '"Gen1_Fever_R3_Hub"' # ./Gen1_Fever_R3_Hub.mws.yaml
 # ../.source/TheCostofDisease_Eng_v10.cs:30622
 # ../.source/TheCostofDisease_Eng_v10.cs:30623
 - type: 'let'
@@ -45,7 +66,7 @@ nodes:
     layout: 'setup'
     # ../en-US.restext:30 | "Click to continue..."
     label: 'restext://Click_ToContinue'
-    target: '${round == 1 ? "Gen1_Fever_R1_Hub" : round == 2 ? "Gen1_Fever_R2_Hub" : "Gen1_Fever_R3_Hub"}' # ./Gen1_Fever_R1_Hub.mws.yaml, ./Gen1_Fever_R2_Hub.mws.yaml, ./Gen1_Fever_R3_Hub.mws.yaml
+    target: '${nextPassage}'
     # ../en-US.restext:337 | "Close"
     okay: 'restext://UIButton_Close'
     snapshot: true
@@ -55,54 +76,18 @@ nodes:
       asset: 'image://setup/Creepy_Icon'
       style: 'setup-image'
     content:
-    # ../.source/TheCostofDisease_Eng_v10.cs:30654
-    - type: 'assign'
-      var: 'creepyEventResolved'
-      expr: 'true'
-    # ../.source/TheCostofDisease_Eng_v10.cs:30663
-    - type: 'break'
-      style: 'paragraph'
     # ../.source/TheCostofDisease_Eng_v10.cs:30665
     - type: 'text'
-      # ../en-US.restext:1899 | "Lose **1** {icon:creepy_i..."
+      # ../en-US.restext:1898 | "Lose **1** {icon:creepy_i..."
       value: 'restext://Gen1_Fever_CreepyEvent_03_Refuse_Directive'
   else:
-  # ../.source/TheCostofDisease_Eng_v10.cs:30632
-  - type: 'switch'
-    on: 'round'
-    cases:
-    - match: 1
-      nodes:
-      # ../.source/TheCostofDisease_Eng_v10.cs:30634
-      - type: 'assign'
-        var: 'creepyEventResolved'
-        expr: 'true'
-      # ../.source/TheCostofDisease_Eng_v10.cs:30635
-      - type: 'link'
-        # ../en-US.restext:45 | "Click to return..."
-        label: 'restext://Click_Return'
-        target: 'Gen1_Fever_R1_Hub' # ./Gen1_Fever_R1_Hub.mws.yaml
-        snapshot: true
-    - match: 2
-      nodes:
-      # ../.source/TheCostofDisease_Eng_v10.cs:30639
-      - type: 'assign'
-        var: 'creepyEventResolved'
-        expr: 'true'
-      # ../.source/TheCostofDisease_Eng_v10.cs:30640
-      - type: 'link'
-        # ../en-US.restext:45 | "Click to return..."
-        label: 'restext://Click_Return'
-        target: 'Gen1_Fever_R2_Hub' # ./Gen1_Fever_R2_Hub.mws.yaml
-        snapshot: true
-    default:
-    # ../.source/TheCostofDisease_Eng_v10.cs:30645
-    - type: 'assign'
-      var: 'creepyEventResolved'
-      expr: 'true'
-    # ../.source/TheCostofDisease_Eng_v10.cs:30646
-    - type: 'link'
-      # ../en-US.restext:45 | "Click to return..."
-      label: 'restext://Click_Return'
-      target: 'Gen1_Fever_R3_Hub' # ./Gen1_Fever_R3_Hub.mws.yaml
-      snapshot: true
+  - type: 'text'
+    # ../en-US.restext:97 | "Return the {icon:storyboo..."
+    value: 'restext://Directive_ReturnStorybookToken'
+  - type: 'break'
+    style: 'paragraph'
+  - type: 'link'
+    # ../en-US.restext:44 | "Click to return..."
+    label: 'restext://Click_Return'
+    target: '${nextPassage}'
+    snapshot: true

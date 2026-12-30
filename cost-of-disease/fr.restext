@@ -78,8 +78,6 @@ Click_EndRound_NextRound=Cliquez ici à la fin de la manche pour passer à la ma
 Click_EndRound_SpecialEvent=Cliquez ici à la fin de la manche. Un événement spécial se déclenchera.
 # origin: official
 Click_Here_Period=cliquez ici.
-# origin: official, revised
-Click_Here_Plain=cliquez ici
 # origin: official
 Click_ReceiveBonusesPenalties=Cliquez ici pour recevoir vos bonus et vos pénalités...
 # origin: official
@@ -190,6 +188,8 @@ Directive_ReturnExposedBuildingTiles=Replacez toutes les autres tuiles Bâtiment
 Directive_ReturnHeartToken=Replacez le **jeton Charité {icon:s1_hearttoken}** dans la boîte Scénario.
 # origin: official, revised
 Directive_ReturnHeartToken_Bold=Remettez le **jeton** {icon:s1_hearttoken} **Charité** dans la boîte Scénario.
+# origin: official, revised
+Directive_ReturnStorybookToken=Remettez le jeton {icon:storybook} dans la réserve.
 # origin: official, revised
 Directive_ServantOnlyBuilding_Rule=Vous ne pouvez placer qu'un Domestique ou une Épouse sur ce bâtiment. Cette action requiert de payer 1 $ à la réserve. Puis, à la fin de la manche, toute figurine présente sur ce bâtiment sera placée à l'Asile.
 # origin: official
@@ -723,11 +723,11 @@ Scenario_TheCostOfDisease=Le Fardeau de la maladie
 
 # passages/Gen1_Fever_R1_Hub.mws.yaml
 # origin: official, revised
-Gen1_Fever_R1_Hub_Directive_01=Allez à la section **Le Fardeau de la maladie** des Chroniques de la Ville. Ensuite, allez à la **page 1** _(ceci est noté par le symbole correspondant au Fardeau de la maladie :_ {icon:s1_scenarioicon}). 
+Gen1_Fever_R1_Hub_Directive_01=Allez à la section **Le Fardeau de la maladie** des Chroniques de la Ville. Ensuite, allez à la **page 1** _(ceci est noté par le symbole correspondant au Fardeau de la maladie :_ {icon:s1_scenarioicon}).
 # origin: official, revised
 Gen1_Fever_R1_Hub_Directive_02=Récupérez les jetons {icon:s1_hearttoken} de la boîte Scénario et gardez-les dans la réserve, près du plateau.
 # origin: official
-Gen1_Fever_R1_Hub_Directive_03=Donnez le jeton **Premier joueur** à {playerName[startPlayer]}**.**
+Gen1_Fever_R1_Hub_Directive_03=Donnez le jeton **Premier joueur** à **{playerName[startPlayer]}**.
 # origin: official
 Gen1_Fever_R1_Hub_Directive_04=À la fin de la Génération, le joueur avec le plus de jetons {icon:s1_hearttoken} gagnera **5 PV.** _En cas d'égalité, tous les joueurs à égalité gagnent 5 PV._
 # origin: official
@@ -805,9 +805,9 @@ Gen1_Fever_R2_MayorElection_04_BuildingSelect_Title=Diriger la ville
 # origin: official
 Gen1_Fever_R2_MayorElection_04_BuildingSelect_Directive_NewMayor={playerName[mayor]} reçoit immédiatement **3 PV**. Ensuite, ce joueur prend la **pièce commémorative du maire** dans la boîte Scénario. Enfin, ce joueur choisit s'il faut construire une banque ou une bibliothèque.
 # origin: official, revised
-Gen1_Fever_R2_MayorElection_04_BuildingSelect_Directive_Bank=Chaque fois que vous placez une figurine à la banque, **gagnez 2 $.** De plus, le joueur maire **gagne immédiatement 1 PV** pour avoir construit la banque.
-# origin: official
-Gen1_Fever_R2_MayorElection_04_BuildingSelect_Directive_Library=Chaque fois que vous placez une figurine à la bibliothèque, **gagnez une Connaissance de votre choix** _(occultisme excepté)._
+Gen1_Fever_R2_MayorElection_04_BuildingSelect_Directive_Bank=Chaque fois que vous placez une figurine à la banque, **gagnez 2 $.** De plus, le joueur maire **gagne 1 PV** pour avoir construit la banque.
+# origin: official, revised
+Gen1_Fever_R2_MayorElection_04_BuildingSelect_Directive_Library=Chaque fois que vous placez une figurine à la bibliothèque, **gagnez une Connaissance de votre choix** _(occultisme excepté)._ Vous gagnez aussi 1 {icon:creepy_icon}.
 # origin: official
 Gen1_Fever_R2_MayorElection_04_BuildingSelect_Prompt=**Quel bâtiment le nouveau maire veut-il faire construire ?**
 # origin: official
@@ -823,7 +823,7 @@ Gen1_Fever_R3_GenerationEnd_03_MayorsBuildingFate_Narrative_VillageUnprepared=La
 # origin: official
 Gen1_Fever_R3_GenerationEnd_03_MayorsBuildingFate_Narrative_LibraryBuilt=L'ajout de la charge d'une **bibliothèque** aux finances déjà difficilement tenables fut la dépense de trop, et l'église ne parvint pas à financer l'édification d'un hôpital. Le train de vie des aristocrates avait sans doute conduit le maire à se fourvoyer quant à la réalité des choses. Une certitude demeurait cependant : la ville prenait un sombre tournant.
 # origin: official
-Gen1_Fever_R3_GenerationEnd_03_MayorsBuildingFate_Narrative_BankBuilt=Avec plus de capital de la **banque**, l'église obtint les fonds nécessaires à l'édification d'un hôpital. 
+Gen1_Fever_R3_GenerationEnd_03_MayorsBuildingFate_Narrative_BankBuilt=Avec plus de capital de la **banque**, l'église obtint les fonds nécessaires à l'édification d'un hôpital.
 
 # passages/Gen1_Fever_R3_GenerationEnd_03_CharityFate.mws.yaml
 # origin: official
@@ -833,13 +833,13 @@ Gen1_Fever_R3_GenerationEnd_03_CharityFate_Narrative_MeagerSum=La congrégation 
 # origin: official
 Gen1_Fever_R3_GenerationEnd_03_CharityFate_Heading_Failure=**Échec !**
 # origin: official
-Gen1_Fever_R3_GenerationEnd_03_CharityFate_Narrative_Failure=Les donations charitables ne dépassant pas **{hospitalHeartTokenThreshold}**{icon:s1_hearttoken}, l'hôpital ne fut pas construit. Cette nouvelle désastreuse fut annoncée juste avant l'apparition de nouveaux cas de grippe dans la région. Sans hôpital, les résultats furent catastrophiques.
+Gen1_Fever_R3_GenerationEnd_03_CharityFate_Narrative_Failure=Les donations charitables ne dépassant pas **{hospitalHeartTokenThreshold}** {icon:s1_hearttoken}, l'hôpital ne fut pas construit. Cette nouvelle désastreuse fut annoncée juste avant l'apparition de nouveaux cas de grippe dans la région. Sans hôpital, les résultats furent catastrophiques.
 # origin: official
 Gen1_Fever_R3_GenerationEnd_03_CharityFate_Click_Failure=L'hôpital n'a pas été construit
 # origin: official
 Gen1_Fever_R3_GenerationEnd_03_CharityFate_Heading_Success=**Succès !**
 # origin: official
-Gen1_Fever_R3_GenerationEnd_03_CharityFate_Narrative_Success=Les donations charitables dépassant **{hospitalHeartTokenThreshold}**{icon:s1_hearttoken}, l'hôpital fut construit. Cette infrastructure médicale supplémentaire donna à la ville le répit dont elle avait besoin avant que la maladie frappe de nouveau, et annonça une nouvelle ère.
+Gen1_Fever_R3_GenerationEnd_03_CharityFate_Narrative_Success=Les donations charitables dépassant **{hospitalHeartTokenThreshold}** {icon:s1_hearttoken}, l'hôpital fut construit. Cette infrastructure médicale supplémentaire donna à la ville le répit dont elle avait besoin avant que la maladie frappe de nouveau, et annonça une nouvelle ère.
 # origin: official, revised
 Gen1_Fever_R3_GenerationEnd_03_CharityFate_Click_Success=L'hôpital a été construit
 
@@ -1070,16 +1070,14 @@ Gen1_Fever_R3_GenerationEnd_01_CharityCount_Directive=Maintenant, comptez les je
 Gen1_Fever_R2_Hub_Directive=Le Milieu de cycle de la première Génération est terminé. Effectuez toutes les actions de fin de manche.
 
 # passages/Gen1_Fever_R3_Hub.mws.yaml
-# origin: official
-Gen1_Fever_R3_Hub_Directive_PageThree_Fragment=**3**
 # origin: official, revised
-Gen1_Fever_R3_Hub_Directive_PageTwo_Fragment=**2**
+Gen1_Fever_R3_Hub_Directive_TurnToPageTwo=Allez à la page **2** des Chroniques de la Ville.
 # origin: official, revised
-Gen1_Fever_R3_Hub_Directive_VillageChronicle_Fragment= des Chroniques de la Ville.
+Gen1_Fever_R3_Hub_Directive_TurnToPageThree=Allez à la page **3** des Chroniques de la Ville.
 # origin: official
 Gen1_Fever_R3_Hub_Directive_MayorGains1VP={playerName[mayor]} gagne 1 PV.
 # origin: official, revised
-Gen1_Fever_R3_Hub_Directive_LibraryBuilt=Une nouvelle bibliothèque a été construite en ville. Pour chaque figurine que vous placez à la bibliothèque, **gagnez une Connaissance de votre choix** _(sauf occultisme)._Vous gagnez aussi 1 {icon:creepy_icon}.
+Gen1_Fever_R3_Hub_Directive_LibraryBuilt=Une nouvelle bibliothèque a été construite en ville. Pour chaque figurine que vous placez à la bibliothèque, **gagnez une Connaissance de votre choix** _(sauf occultisme)._ Vous gagnez aussi 1 {icon:creepy_icon}.
 # origin: official
 Gen1_Fever_R3_Hub_Directive_BankBuilt=Une nouvelle banque a été construite en ville. Pour chaque figurine que vous placez à la banque, **gagnez 2 $.**
 # origin: agent
@@ -2223,11 +2221,11 @@ Gen1_Fever_CreepyEvent_02_Offer_Narrative_05=Ceci était audacieux, à la limite
 # origin: official
 Gen1_Fever_CreepyEvent_02_Offer_Choice_HuntersGood_Accept=Accepter.
 # origin: official
-Gen1_Fever_CreepyEvent_02_Offer_Directive_HuntersGood_AcceptResult=(Effectuez l'action Expérimenter.)
+Gen1_Fever_CreepyEvent_02_Offer_Directive_HuntersGood_AcceptResult= (Effectuez l'action Expérimenter.)
 # origin: official
 Gen1_Fever_CreepyEvent_02_Offer_Choice_HuntersGood_Refuse=Refuser.
 # origin: official
-Gen1_Fever_CreepyEvent_02_Offer_Directive_HuntersGood_RefuseResult=(Vous ne pouvez pas ou ne souhaitez pas effectuer cette action.)
+Gen1_Fever_CreepyEvent_02_Offer_Directive_HuntersGood_RefuseResult= (Vous ne pouvez pas ou ne souhaitez pas effectuer cette action.)
 # origin: official, revised
 Gen1_Fever_CreepyEvent_02_Offer_Narrative_02=« Votre domaine est tout simplement exquis, commenta le représentant avec un sourire déconcertant. Je suis impressionné de trouver un diamant brut, serti dans cet endroit si reculé. Mais, vous en conviendrez, cette gemme a besoin d'être taillée pour mieux briller et je voudrais vous offrir les outils permettant cela. » Il était noté que les maniérismes de cet individu relevaient à la fois du mystère et du complot.
 # origin: official
@@ -2235,11 +2233,11 @@ Gen1_Fever_CreepyEvent_02_Offer_Narrative_03=Le représentant de la Fraternité 
 # origin: official
 Gen1_Fever_CreepyEvent_02_Offer_Choice_HuntersEvil_Accept=Acceptez l'offre.
 # origin: official
-Gen1_Fever_CreepyEvent_02_Offer_Directive_HuntersEvil_AcceptResult=(Gagnez alors 2 $.)
+Gen1_Fever_CreepyEvent_02_Offer_Directive_HuntersEvil_AcceptResult= (Gagnez alors 2 $.)
 # origin: official
 Gen1_Fever_CreepyEvent_02_Offer_Choice_HuntersEvil_Refuse=Refusez l'offre.
 # origin: official
-Gen1_Fever_CreepyEvent_02_Offer_Directive_HuntersEvil_RefuseResult=(Évitez une dette future.)
+Gen1_Fever_CreepyEvent_02_Offer_Directive_HuntersEvil_RefuseResult= (Évitez une dette future.)
 
 # passages/Gen1_Fever_SanityEvent_02_Offer.mws.yaml
 # origin: agent
@@ -2935,11 +2933,11 @@ Gen2_Hospital_Infinity_04_MasterworkUpdate_Directive=Prenez la carte améliorati
 
 # passages/Intro_04_StorybookTokens.mws.yaml
 # origin: official, revised
-Intro_04_StorybookTokens_Directive_01=**Récupérez les jetons {icon:storybook} .**
+Intro_04_StorybookTokens_Directive_01=**Récupérez les jetons {icon:storybook}.**
 # origin: official, revised
-Intro_04_StorybookTokens_Directive_02=Placez un jeton sur la **case 3** de la piste {icon:insanity_icon} .
+Intro_04_StorybookTokens_Directive_02=Placez un jeton sur la **case 3** de la piste {icon:insanity_icon}.
 # origin: official, revised
-Intro_04_StorybookTokens_Directive_03=Placez un jeton sur la **case 4** de la piste {icon:creepy_icon} .
+Intro_04_StorybookTokens_Directive_03=Placez un jeton sur la **case 4** de la piste {icon:creepy_icon}.
 # origin: official, revised
 Intro_04_StorybookTokens_Directive_04=_Lorsque la figurine d'un joueur atteint l'un de ces jetons, ce joueur doit cliquer sur le lien correspondant. Ce joueur recevra alors un message spécial pour cet accomplissement._
 
@@ -3283,9 +3281,9 @@ Gen3_GloomyGothic_R2_WolvesDonation_02_Rewards_Directive=Tout joueur ayant chois
 # origin: official
 Gen2_Devastation_R2_CreepyAcceptanceVisit_01_Visit_Heading=**Sous le couvert des ténèbres**
 # origin: official, revised
-Gen2_Devastation_R2_CreepyAcceptanceVisit_01_Visit_Narrative_Opening_Fragment=Par un soir à la chaleur anormalement étouffante, alors qu'un épais brouillard dissimulait son arrivée, un représentant de la 
-# origin: official
-Gen2_Devastation_R2_CreepyAcceptanceVisit_01_Visit_Narrative_Closing_Fragment= toqua à la porte du domaine. Depuis l'entrée, sans envie d'aller plus loin, l'homme s'adressa à {playerName[creepyEventPlayer]} deuxième du nom sur un ton autoritaire.
+Gen2_Devastation_R2_CreepyAcceptanceVisit_01_Visit_Narrative_HuntersEvil=Par un soir à la chaleur anormalement étouffante, alors qu'un épais brouillard dissimulait son arrivée, un représentant de la Fraternité des Chasseurs toqua à la porte du domaine. Depuis l'entrée, sans envie d'aller plus loin, l'homme s'adressa à {playerName[creepyEventPlayer]} deuxième du nom sur un ton autoritaire.
+# origin: official, revised
+Gen2_Devastation_R2_CreepyAcceptanceVisit_01_Visit_Narrative_WolvesEvil=Par un soir à la chaleur anormalement étouffante, alors qu'un épais brouillard dissimulait son arrivée, un représentant de la Société de Saint Hubertus toqua à la porte du domaine. Depuis l'entrée, sans envie d'aller plus loin, l'homme s'adressa à {playerName[creepyEventPlayer]} deuxième du nom sur un ton autoritaire.
 # origin: official, revised
 Gen2_Devastation_R2_CreepyAcceptanceVisit_01_Visit_Narrative_DebtForgiven=« Du fait de votre récent serment de loyauté, nous avons décidé d'effacer la dette que votre famille avait envers nous. J'ai reçu l'ordre de vous offrir nos salutations et de vous rappeler que nous sommes satisfaits. Considérez cette dette annulée comme notre présent. » L'homme, d'un air cérémonieux, leva alors un parchemin devant lui et, d'un geste vif, le trancha et laissa tomber le papier coupé sur les marches de pierre.
 # origin: official

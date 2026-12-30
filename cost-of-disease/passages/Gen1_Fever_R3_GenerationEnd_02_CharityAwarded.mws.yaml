@@ -2,7 +2,7 @@
 ---
 format: 'mws/0.6'
 passage_id: 'Gen1_Fever_R3_GenerationEnd_02_CharityAwarded'
-# ../en-US.restext:2231 | "Charity Awarded"
+# ../en-US.restext:2230 | "Charity Awarded"
 title: 'restext://Gen1_Fever_R3_GenerationEnd_02_CharityAwarded_Title'
 layout: 'narration'
 nodes:
@@ -19,11 +19,11 @@ nodes:
   content:
   # ../.source/TheCostofDisease_Eng_v10.cs:3875
   - type: 'text'
-    # ../en-US.restext:2232 | "The player with the most ..."
+    # ../en-US.restext:2231 | "The player with the most ..."
     value: 'restext://Gen1_Fever_R3_GenerationEnd_02_CharityAwarded_Directive'
 # ../.source/TheCostofDisease_Eng_v10.cs:3905
 - type: 'text'
-  # ../en-US.restext:2233 | "The player with the {icon..."
+  # ../en-US.restext:2232 | "The player with the {icon..."
   value: 'restext://Gen1_Fever_R3_GenerationEnd_02_CharityAwarded_Prompt'
 # ../.source/TheCostofDisease_Eng_v10.cs:3909
 - type: 'break'
@@ -35,17 +35,14 @@ nodes:
   do:
   - type: 'link'
     label: '{playerName[player]}'
-    target: '${Gen1_Fever_R3_GenerationEnd_02_CharityAwarded_next}'
+    target: '${nextPassage}'
     snapshot: true
     onclick:
     - type: 'assign'
       var: 'mostCharitablePlayer'
       expr: 'player'
-    - type: 'conditional'
-      if: 'Gen1_Fever_R3_GenerationEnd_02_CharityAwarded_next == ""'
-      then:
-      - type: 'assign'
-        var: 'Gen1_Fever_R3_GenerationEnd_02_CharityAwarded_next'
-        expr: '["Gen1_Fever_R3_GenerationEnd_03_MayorsBuildingFate", "Gen1_Fever_R3_GenerationEnd_03_CharityFate"].shuffled("Gen1_Fever_R3_GenerationEnd_02_CharityAwarded_Next")[0]'
+    - type: 'let'
+      var: 'nextPassage'
+      expr: '["Gen1_Fever_R3_GenerationEnd_03_MayorsBuildingFate", "Gen1_Fever_R3_GenerationEnd_03_CharityFate"].shuffled("Gen1_Fever_R3_GenerationEnd_02_CharityAwarded_Next")[0]'
   - type: 'break'
     style: 'paragraph'

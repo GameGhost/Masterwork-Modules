@@ -15,7 +15,7 @@ nodes:
   okay: 'restext://UIButton_Confirm'
   content:
   - type: 'text'
-    # ../en-US.restext:81 | "Remove all player pieces ..."
+    # ../en-US.restext:80 | "Remove all player pieces ..."
     value: 'restext://Directive_EndGeneration_DubiousBartering'
   - type: 'let'
     var: 'generation'
@@ -27,29 +27,29 @@ nodes:
   - match: 2
     nodes:
     # ../.source/TheCostofDisease_Eng_v10.cs:2565
-    - type: 'assign'
+    - type: 'let'
       var: 'hospitalHeartTokenBase'
       expr: '3'
   - match: 3
     nodes:
     # ../.source/TheCostofDisease_Eng_v10.cs:2569
-    - type: 'assign'
+    - type: 'let'
       var: 'hospitalHeartTokenBase'
       expr: '6'
   - match: 4
     nodes:
     # ../.source/TheCostofDisease_Eng_v10.cs:2573
-    - type: 'assign'
+    - type: 'let'
       var: 'hospitalHeartTokenBase'
       expr: '8'
 # ../.source/TheCostofDisease_Eng_v10.cs:2583
 - type: 'let'
-  var: '_rnd_hospitalHeartTokenExtra'
+  var: 'hospitalHeartTokenExtra'
   expr: 'rand_between(1, 6, "Gen1_Fever_R3_GenerationEnd_03_CharityFate_HospitalHeartTokenExtra")'
 # ../.source/TheCostofDisease_Eng_v10.cs:2583
-- type: 'assign'
+- type: 'let'
   var: 'hospitalHeartTokenThreshold'
-  expr: 'hospitalHeartTokenBase + _rnd_hospitalHeartTokenExtra'
+  expr: 'hospitalHeartTokenBase + hospitalHeartTokenExtra'
 # ../.source/TheCostofDisease_Eng_v10.cs:2585
 - type: 'text'
   # ../en-US.restext:426 | "The congregation and citi..."
@@ -71,6 +71,8 @@ nodes:
   - type: 'text'
     # ../en-US.restext:431 | "With charitable contribut..."
     value: 'restext://Gen1_Fever_R3_GenerationEnd_03_CharityFate_Narrative_Success'
+    lets:
+    - 'hospitalHeartTokenThreshold'
   # ../.source/TheCostofDisease_Eng_v10.cs:2605
   - type: 'break'
     style: 'paragraph'
@@ -91,6 +93,8 @@ nodes:
   - type: 'text'
     # ../en-US.restext:428 | "With charitable contribut..."
     value: 'restext://Gen1_Fever_R3_GenerationEnd_03_CharityFate_Narrative_Failure'
+    lets:
+    - 'hospitalHeartTokenThreshold'
   # ../.source/TheCostofDisease_Eng_v10.cs:2626
   - type: 'break'
     style: 'paragraph'

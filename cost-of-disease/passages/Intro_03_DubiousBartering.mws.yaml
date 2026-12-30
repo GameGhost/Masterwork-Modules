@@ -2,20 +2,58 @@
 ---
 format: 'mws/0.6'
 passage_id: 'Intro_03_DubiousBartering'
-# ../en-US.restext:789 | "Dubious Bartering"
+# ../en-US.restext:788 | "Dubious Bartering"
 title: 'restext://Intro_03_DubiousBartering_Title'
 layout: 'narration'
 nodes:
+# Town-name secrets ignore case and spaces; the source matched the exact word.
+- type: 'let'
+  var: 'townKey'
+  expr: 'townName.toLower().replace(" ", "")'
+# ../.source/TheCostofDisease_Eng_v10.cs:8062
+- type: 'switch'
+  on: 'townKey'
+  cases:
+  - match: 'rage'
+    nodes:
+    # ../.source/TheCostofDisease_Eng_v10.cs:8064
+    - type: 'assign'
+      var: 'wolvesAlignment'
+      expr: '"evil"'
+  - match: 'kraven'
+    nodes:
+    # ../.source/TheCostofDisease_Eng_v10.cs:8068
+    - type: 'assign'
+      var: 'wolvesAlignment'
+      expr: '"good"'
+  default:
+  # ../.source/TheCostofDisease_Eng_v10.cs:8072
+  - type: 'assign'
+    var: 'wolvesAlignment'
+    expr: '["evil", "good"].shuffled("Intro_03_DubiousBartering_WolvesAlignment")[0]'
+# ../.source/TheCostofDisease_Eng_v10.cs:8075
+- type: 'conditional'
+  if: 'wolvesAlignment == "good"'
+  then:
+  # ../.source/TheCostofDisease_Eng_v10.cs:8077
+  - type: 'assign'
+    var: 'huntersAlignment'
+    expr: '"evil"'
+  else:
+  # ../.source/TheCostofDisease_Eng_v10.cs:8081
+  - type: 'assign'
+    var: 'huntersAlignment'
+    expr: '"good"'
 # ../.source/TheCostofDisease_Eng_v10.cs:8043
 - type: 'text'
-  # ../en-US.restext:790 | "Within days of their sett..."
+  # ../en-US.restext:789 | "Within days of their sett..."
   value: 'restext://Intro_03_DubiousBartering_Narrative_01'
 # ../.source/TheCostofDisease_Eng_v10.cs:8044
 - type: 'break'
   style: 'paragraph'
 # ../.source/TheCostofDisease_Eng_v10.cs:8046
 - type: 'text'
-  # ../en-US.restext:791 | "Having an extensive backg..."
+  # ../en-US.restext:790 | "Having an extensive backg..."
   value: 'restext://Intro_03_DubiousBartering_Narrative_02'
 # ../.source/TheCostofDisease_Eng_v10.cs:8050
 - type: 'break'
@@ -35,50 +73,7 @@ nodes:
     asset: 'image://setup/S1_DubiousBartering'
     style: 'setup-image'
   content:
-  # Town-name secrets ignore case and spaces; the source matched the exact word.
-  - type: 'let'
-    var: 'townKey'
-    expr: 'townName.toLower().replace(" ", "")'
-  # ../.source/TheCostofDisease_Eng_v10.cs:8062
-  - type: 'switch'
-    on: 'townKey'
-    cases:
-    - match: 'rage'
-      nodes:
-      # ../.source/TheCostofDisease_Eng_v10.cs:8064
-      - type: 'assign'
-        var: 'wolvesAlignment'
-        expr: '"evil"'
-    - match: 'kraven'
-      nodes:
-      # ../.source/TheCostofDisease_Eng_v10.cs:8068
-      - type: 'assign'
-        var: 'wolvesAlignment'
-        expr: '"good"'
-    default:
-    # ../.source/TheCostofDisease_Eng_v10.cs:8072
-    - type: 'assign'
-      var: 'wolvesAlignment'
-      expr: '["evil", "good"].shuffled("Intro_03_DubiousBartering_WolvesAlignment")[0]'
-  # ../.source/TheCostofDisease_Eng_v10.cs:8075
-  - type: 'conditional'
-    conditions:
-    - if: 'wolvesAlignment == "good"'
-      then:
-      # ../.source/TheCostofDisease_Eng_v10.cs:8077
-      - type: 'assign'
-        var: 'huntersAlignment'
-        expr: '"evil"'
-    - if: 'wolvesAlignment == "evil"'
-      then:
-      # ../.source/TheCostofDisease_Eng_v10.cs:8081
-      - type: 'assign'
-        var: 'huntersAlignment'
-        expr: '"good"'
-  # ../.source/TheCostofDisease_Eng_v10.cs:8090
-  - type: 'break'
-    style: 'paragraph'
   # ../.source/TheCostofDisease_Eng_v10.cs:8092
   - type: 'text'
-    # ../en-US.restext:792 | "Retrieve the Dubious Bart..."
+    # ../en-US.restext:791 | "Retrieve the Dubious Bart..."
     value: 'restext://Intro_03_DubiousBartering_Directive'

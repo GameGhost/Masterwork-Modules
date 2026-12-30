@@ -39,7 +39,6 @@ Click_EndRound_Continue=Click at the end of the round to continue...
 Click_EndRound_NextRound=Click here at the end of the round to move to the next round...
 Click_EndRound_SpecialEvent=Click here at the end of the round for a special event.
 Click_Here_Period=click here.
-Click_Here_Plain=click here
 Click_ReceiveBonusesPenalties=Click here to receive bonuses and penalties...
 Click_ReceiveRewards=click here to receive your rewards.
 Click_Return=Click to return...
@@ -95,6 +94,7 @@ Directive_RetrieveLycanthropicStrengthCard=Retrieve the **Lycanthropic Strength*
 Directive_ReturnExposedBuildingTiles=Return all other Exposed Building tiles to the scenario box.
 Directive_ReturnHeartToken=Return the **Heart{icon:s1_hearttoken}token** to the scenario box.
 Directive_ReturnHeartToken_Bold=Return the **Heart** {icon:s1_hearttoken} **token** to the scenario box.
+Directive_ReturnStorybookToken=Return the {icon:storybook} token to the supply.
 Directive_ServantOnlyBuilding_Rule=You may only place a Servant/Spouse piece on this building. This action causes you to pay $1 to the supply. Then, at the end of the round, any piece on this building will become Lost.
 Directive_TurnToPage=Turn to page 
 Directive_UntilNextTurn_Rule=You have until the beginning of your next turn to complete this action _(allow other players to begin their turn while you choose)._
@@ -105,7 +105,7 @@ Disease_HereditaryExperiment_Rule=A "Hereditary Disease" Experiment card can be 
 Disease_PanaceaComplete_Lead=Whenever a player completes the **Panacea**
 Disease_YellowFeverInoculation_Lead=Whenever a player completes the **Yellow Fever Inoculation** 
 Election_PanderingFlavor=Political pandering may require more than simply a silver tongue and a bright smile. Be sure to have some extra capital on hand as the need may arise.
-Election_WinnerPaysBid_Rule=Only the player that wins the election must pay their bid to supply. All others return their money to their Estates.
+Election_WinnerPaysBid_Rule=Only the player that wins the election must pay their bid to the supply. All others return their money to their Estates.
 Faction_FraternityOfHunters_Plain=Fraternity of Hunters
 Faction_JoinPledgeService=join and pledge my service to your cause.
 Faction_NoEffectIfJoined= _If you have joined a faction, this action will have no effect._
@@ -363,9 +363,9 @@ Voting_StartButton=Start Voting
 Scenario_TheCostOfDisease=The Cost of Disease
 
 # passages/Gen1_Fever_R1_Hub.mws.yaml
-Gen1_Fever_R1_Hub_Directive_01=Turn to **The Cost of Disease** section of the Village Chronicle. Then, turn to **page 1** _(this is noted by the matching The Cost of Disease symbol:_ {icon:s1_scenarioicon}). 
+Gen1_Fever_R1_Hub_Directive_01=Turn to **The Cost of Disease** section of the Village Chronicle. Then, turn to **page 1** _(this is noted by the matching The Cost of Disease symbol:_ {icon:s1_scenarioicon}).
 Gen1_Fever_R1_Hub_Directive_02=Retrieve the {icon:s1_hearttoken} tokens from the Scenario box and keep them in a supply near the board.
-Gen1_Fever_R1_Hub_Directive_03=Give the **Start Player** marker to {playerName[startPlayer]}**.**
+Gen1_Fever_R1_Hub_Directive_03=Give the **Start Player** marker to **{playerName[startPlayer]}**.
 Gen1_Fever_R1_Hub_Directive_04=At the end of the Generation, the player with the most {icon:s1_hearttoken} tokens will gain **5VP.** _If there is a tie, all tied players gain 5VP each._
 Gen1_Fever_R1_Hub_Button=Click here to continue to the next round...
 Gen1_Fever_R1_Hub_Directive_05=The Early Years of the First Generation have ended. Perform all End of Round actions.
@@ -409,26 +409,26 @@ Gen1_Fever_R2_MayorElection_01_Announcement_Narrative_02=This was especially pre
 # passages/Gen1_Fever_R2_MayorElection_04_BuildingSelect.mws.yaml
 Gen1_Fever_R2_MayorElection_04_BuildingSelect_Title=Direction of the Town
 Gen1_Fever_R2_MayorElection_04_BuildingSelect_Directive_NewMayor={playerName[mayor]} receives **3VP** immediately. Then, they receive the **Commemorative Mayoral Coin** from the box. And finally, they will choose if they would like to build a Bank or a Library.
-Gen1_Fever_R2_MayorElection_04_BuildingSelect_Directive_Bank=For each visit to the Bank, **gain $2.** The Mayor player will also **immediately gain 1VP** for building the Bank.
-Gen1_Fever_R2_MayorElection_04_BuildingSelect_Directive_Library=For each visit to the Library, **gain one Knowledge of your choice** _(not Occult)._
-Gen1_Fever_R2_MayorElection_04_BuildingSelect_Prompt=**Which building would the new Mayor like to Build?**
+Gen1_Fever_R2_MayorElection_04_BuildingSelect_Directive_Bank=For each visit to the Bank, **gain $2.** The Mayor player will also **gain 1VP** for building the Bank.
+Gen1_Fever_R2_MayorElection_04_BuildingSelect_Directive_Library=For each visit to the Library, **gain one Knowledge of your choice** _(not Occult)._ You will also gain 1 {icon:creepy_icon}.
+Gen1_Fever_R2_MayorElection_04_BuildingSelect_Prompt=**Which building would the new Mayor like to build?**
 Gen1_Fever_R2_MayorElection_04_BuildingSelect_Choice_Bank=Bank.
 Gen1_Fever_R2_MayorElection_04_BuildingSelect_Choice_Library=Library.
 
 # passages/Gen1_Fever_R3_GenerationEnd_03_MayorsBuildingFate.mws.yaml
 Gen1_Fever_R3_GenerationEnd_03_MayorsBuildingFate_Title=Financial Woes
-Gen1_Fever_R3_GenerationEnd_03_MayorsBuildingFate_Narrative_VillageUnprepared=The village of {townName} was, for lack of a more appropriate term, agricultural in its funds and like many similar small villages, were woefully unprepared for the ravages of disease. Despite the generosity (or lack thereof) of the family, the church's already severely limited resources have been stretched to their limit in their distinctly unscientific attempts to stem the spread of infection. With no more donations to call upon, the diocese turned to the local financial institutions for aide.
+Gen1_Fever_R3_GenerationEnd_03_MayorsBuildingFate_Narrative_VillageUnprepared=The village of {townName} was, for lack of a more appropriate term, agricultural in its funds and like many similar small villages, was woefully unprepared for the ravages of disease. Despite the generosity (or lack thereof) of the family, the church's already severely limited resources had been stretched to their limit in their distinctly unscientific attempts to stem the spread of infection. With no more donations to call upon, the diocese turned to the local financial institutions for aid.
 Gen1_Fever_R3_GenerationEnd_03_MayorsBuildingFate_Narrative_LibraryBuilt=The addition of a **Library** to the already strained finances of the village proved insurmountable, and the church failed to build a Hospital. Perhaps the lifestyle of an aristocrat blinded the mayor to this reality, but it was certain that the village would progress down a darker path.
-Gen1_Fever_R3_GenerationEnd_03_MayorsBuildingFate_Narrative_BankBuilt=With additional financial capital from the **Bank**, the church obtained the funds needed to build a Hospital. 
+Gen1_Fever_R3_GenerationEnd_03_MayorsBuildingFate_Narrative_BankBuilt=With additional financial capital from the **Bank**, the church obtained the funds needed to build a Hospital.
 
 # passages/Gen1_Fever_R3_GenerationEnd_03_CharityFate.mws.yaml
 Gen1_Fever_R3_GenerationEnd_03_CharityFate_Title=FATE of the Infected
 Gen1_Fever_R3_GenerationEnd_03_CharityFate_Narrative_MeagerSum=The congregation and citizenry, stricken with the weight of those lost in the battle with Yellow Fever, could only provide a meager sum, which placed the financial future of the village into the hands of the most charitable scientists.
 Gen1_Fever_R3_GenerationEnd_03_CharityFate_Heading_Failure=**FAILURE!**
-Gen1_Fever_R3_GenerationEnd_03_CharityFate_Narrative_Failure=With charitable contributions failing to exceed **{hospitalHeartTokenThreshold}**{icon:s1_hearttoken}, the Hospital was not built. This ill-timed news was delivered just as several new cases of influenza spread across the region. Without the Hospital, the results were drastic.
+Gen1_Fever_R3_GenerationEnd_03_CharityFate_Narrative_Failure=With charitable contributions failing to exceed **{hospitalHeartTokenThreshold}** {icon:s1_hearttoken}, the Hospital was not built. This ill-timed news was delivered just as several new cases of influenza spread across the region. Without the Hospital, the results were drastic.
 Gen1_Fever_R3_GenerationEnd_03_CharityFate_Click_Failure=Failed to Build the Hospital
 Gen1_Fever_R3_GenerationEnd_03_CharityFate_Heading_Success=**SUCCESS!**
-Gen1_Fever_R3_GenerationEnd_03_CharityFate_Narrative_Success=With charitable contributions totaling over **{hospitalHeartTokenThreshold}**{icon:s1_hearttoken}, the Hospital was built. The additional medical infrastructure provided the town a respite from another severe outbreak and ushered in a new era.
+Gen1_Fever_R3_GenerationEnd_03_CharityFate_Narrative_Success=With charitable contributions totaling over **{hospitalHeartTokenThreshold}** {icon:s1_hearttoken}, the Hospital was built. The additional medical infrastructure provided the town a respite from another severe outbreak and ushered in a new era.
 Gen1_Fever_R3_GenerationEnd_03_CharityFate_Click_Success=Succeeded in Building the Hospital
 
 # passages/Gen3_NoUniversity_R1_Hub.mws.yaml
@@ -558,17 +558,16 @@ Gen3_NoUniversity_Barventure_Visit_BarventureIntro_2=_As your historical curator
 # passages/Gen1_Fever_R3_GenerationEnd_01_CharityCount.mws.yaml
 Gen1_Fever_R3_GenerationEnd_01_CharityCount_Title=Legacy of Charity
 Gen1_Fever_R3_GenerationEnd_01_CharityCount_Prompt=Count up all the heart tokens collected by ALL players. Please enter the total number here.
-Gen1_Fever_R3_GenerationEnd_01_CharityCount_Directive=Now count up the {icon:s1_hearttoken} tokens collected by each indivdual player. The player(s) with the most {icon:s1_hearttoken} tokens gains **5VP**. _(All tied players gain this bonus.)_
+Gen1_Fever_R3_GenerationEnd_01_CharityCount_Directive=Now count up the {icon:s1_hearttoken} tokens collected by each individual player. The player(s) with the most {icon:s1_hearttoken} tokens gain **5VP**. _(All tied players gain this bonus.)_
 
 # passages/Gen1_Fever_R2_Hub.mws.yaml
 Gen1_Fever_R2_Hub_Directive=The Middle Years of the First Generation have ended. Perform all End of Round actions.
 
 # passages/Gen1_Fever_R3_Hub.mws.yaml
-Gen1_Fever_R3_Hub_Directive_PageThree_Fragment=**3**
-Gen1_Fever_R3_Hub_Directive_PageTwo_Fragment=**2**
-Gen1_Fever_R3_Hub_Directive_VillageChronicle_Fragment= of the Village Chronicle.
+Gen1_Fever_R3_Hub_Directive_TurnToPageTwo=Turn to page **2** of the Village Chronicle.
+Gen1_Fever_R3_Hub_Directive_TurnToPageThree=Turn to page **3** of the Village Chronicle.
 Gen1_Fever_R3_Hub_Directive_MayorGains1VP={playerName[mayor]} gains 1VP.
-Gen1_Fever_R3_Hub_Directive_LibraryBuilt=A new Library has been built in town. For each visit to the Library, **gain one Knowledge of your choice** _(not Occult)._You will also gain 1{icon:creepy_icon}.
+Gen1_Fever_R3_Hub_Directive_LibraryBuilt=A new Library has been built in town. For each visit to the Library, **gain one Knowledge of your choice** _(not Occult)._ You will also gain 1 {icon:creepy_icon}.
 Gen1_Fever_R3_Hub_Directive_BankBuilt=A new Bank has been built in town. For each visit to the Bank, **gain $2.**
 Gen1_Fever_R3_Hub_Directive_GenerationEnded=The Late Years of the First Generation have ended.
 
@@ -1243,22 +1242,22 @@ Gen1_Fever_CreepyEvent_02_Offer_Narrative_01=It was unorthodox for {playerName[c
 Gen1_Fever_CreepyEvent_02_Offer_Narrative_04="Your reputation is known across the region for vehemently challenging the established norms," the representative from the Order of St. Hubertus was noted as saying with a wide grin. They leaned in conspiratorially, an expensive perfume loud enough in fragrance to draw water from the eyes. "From what I hear, you are unwilling to allow the rules of academia to hold your work back from its true excellence. Please, let me admire your experimentation."
 Gen1_Fever_CreepyEvent_02_Offer_Narrative_05=This was highly controversial! And to be so brazen about it! It was left to the scientist to decide if being granted the opportunity to **perform an extra experiment** was worth the possible consequences of revealing one's work.
 Gen1_Fever_CreepyEvent_02_Offer_Choice_HuntersGood_Accept=Accept.
-Gen1_Fever_CreepyEvent_02_Offer_Directive_HuntersGood_AcceptResult=(To take a Perform Experiment Action.)
+Gen1_Fever_CreepyEvent_02_Offer_Directive_HuntersGood_AcceptResult= (To take a Perform Experiment Action.)
 Gen1_Fever_CreepyEvent_02_Offer_Choice_HuntersGood_Refuse=Refuse.
-Gen1_Fever_CreepyEvent_02_Offer_Directive_HuntersGood_RefuseResult=(If you cannot or choose not to take the action.)
+Gen1_Fever_CreepyEvent_02_Offer_Directive_HuntersGood_RefuseResult= (If you cannot or choose not to take the action.)
 Gen1_Fever_CreepyEvent_02_Offer_Narrative_02="Your estate is simply exquisite," the representative was noted as saying with an unsettling grin. "I am impressed to find a rarefied jewel nestled in such a remote place. But, as you will no doubt agree, it can always use improvement and I would like to offer you support in this." In fact, it was noted that the individual's mannerisms were especially secretive and plotting.
 Gen1_Fever_CreepyEvent_02_Offer_Narrative_03=The representative from the Fraternity of Hunters offered their support with substantial funds. With the "hope" that this kindness would be repaid in the future.
 Gen1_Fever_CreepyEvent_02_Offer_Choice_HuntersEvil_Accept=Accept the offer.
-Gen1_Fever_CreepyEvent_02_Offer_Directive_HuntersEvil_AcceptResult=(To gain $2.)
+Gen1_Fever_CreepyEvent_02_Offer_Directive_HuntersEvil_AcceptResult= (To gain $2.)
 Gen1_Fever_CreepyEvent_02_Offer_Choice_HuntersEvil_Refuse=Refuse the offer.
-Gen1_Fever_CreepyEvent_02_Offer_Directive_HuntersEvil_RefuseResult=(To avoid a debt in the future.)
+Gen1_Fever_CreepyEvent_02_Offer_Directive_HuntersEvil_RefuseResult= (To avoid a debt in the future.)
 
 # passages/Gen1_Fever_SanityEvent_02_Offer.mws.yaml
 Gen1_Fever_SanityEvent_02_Offer_Title=A Letter From an Old Friend
 Gen1_Fever_SanityEvent_02_Offer_Directive_HandStorybook=**Carefully hand this storybook device to {playerName[sanityEventPlayer]} and do not allow any other players to see the screen.**
 Gen1_Fever_SanityEvent_02_Offer_Narrative_01="You shouldn't drive yourself so hard," the letter stated. "It is unsustainable. For each night you toil away until dawn's light, it takes years from your mind."
 Gen1_Fever_SanityEvent_02_Offer_Narrative_02=While the nature of their work ensured that it was performed in solitude, {playerName[sanityEventPlayer]}, and their spouse especially, still enjoyed writing letters to the few friends who would receive them. This particular letter from an old colleague at university recommended a specific retreat in Rovinj, where the warm Mediterranean air would rejuvenate the body and quiet the mind. For a small price, they could own a vacation home.
-Gen1_Fever_SanityEvent_02_Offer_Narrative_03=While this time away could have a negative affect on their child, it would also allow them to **gain knowledge** and **calm their sanity**. Refusal, however, would carry no risk and maybe give them more time to complete their labors.
+Gen1_Fever_SanityEvent_02_Offer_Narrative_03=While this time away could have a negative effect on their child, it would also allow them to **gain knowledge** and **calm their sanity**. Refusal, however, would carry no risk and maybe give them more time to complete their labors.
 Gen1_Fever_SanityEvent_02_Offer_Choice_Accept=Accept the offer and pay $1. (Calm your sanity and gain 1 Knowledge.)
 Gen1_Fever_SanityEvent_02_Offer_Choice_Refuse=Refuse. (Avoid the penalties of laziness.)
 
@@ -1865,8 +1864,8 @@ Gen3_GloomyGothic_R2_WolvesDonation_02_Rewards_Directive=Any player that chose n
 
 # passages/Gen2_Devastation_R2_CreepyAcceptanceVisit_01_Visit.mws.yaml
 Gen2_Devastation_R2_CreepyAcceptanceVisit_01_Visit_Heading=**Under Cover of Darkness**
-Gen2_Devastation_R2_CreepyAcceptanceVisit_01_Visit_Narrative_Opening_Fragment=On an unseasonably warm evening with a thick fog obscuring their arrival, an operative from the 
-Gen2_Devastation_R2_CreepyAcceptanceVisit_01_Visit_Narrative_Closing_Fragment= knocked upon the estate door. There, at the entranceway with no intent to venture further, the man addressed {playerName[creepyEventPlayer]} II in an authoritative tone.
+Gen2_Devastation_R2_CreepyAcceptanceVisit_01_Visit_Narrative_HuntersEvil=On an unseasonably warm evening with a thick fog obscuring their arrival, an operative from the Fraternity of Hunters knocked upon the estate door. There, at the entranceway with no intent to venture further, the man addressed {playerName[creepyEventPlayer]} II in an authoritative tone.
+Gen2_Devastation_R2_CreepyAcceptanceVisit_01_Visit_Narrative_WolvesEvil=On an unseasonably warm evening with a thick fog obscuring their arrival, an operative from the Order of St. Hubertus knocked upon the estate door. There, at the entranceway with no intent to venture further, the man addressed {playerName[creepyEventPlayer]} II in an authoritative tone.
 Gen2_Devastation_R2_CreepyAcceptanceVisit_01_Visit_Narrative_DebtForgiven="We have decided to forgive your family's debt to us due to your recent pledge of loyalty. I was sent to offer this word of salutation and reminder that we are pleased. Consider this canceled debt as our gift to you." The man, with a ceremonial air, then lifted a piece of parchment before him and, with a quick slice, let the cleaved paper fall to the stone steps.
 Gen2_Devastation_R2_CreepyAcceptanceVisit_01_Visit_Narrative_SecretHandshake=After {playerName[creepyEventPlayer]} and the man exchanged their secret handshake, the meeting was over and the carriage was once again swallowed by the mists.
 Gen2_Devastation_R2_CreepyAcceptanceVisit_01_Visit_Directive_HuntersEvil_PayOrDiscard=Pay $2 to the supply OR **discard an Estate Upgrade Tile** (not a Storage Shed).

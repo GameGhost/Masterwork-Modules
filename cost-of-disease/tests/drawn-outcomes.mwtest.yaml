@@ -14,7 +14,7 @@ tests:
     Gen1_Fever_CreepyEvent_03_Refuse_Next: 0
   steps:
   - expect:
-      vars: { creepyOfferResponse: 'refused', creepyEventResolved: false }
+      vars: { creepyOfferResponse: 'refused' }
       shows: [Gen1_Fever_CreepyEvent_03_Refuse_Directive]
   - accept: Click_ToContinue
   - expect: { passage: Gen1_Fever_R1_Hub, vars: { creepyEventResolved: true } }
@@ -32,6 +32,7 @@ tests:
   steps:
   - expect:
       vars: { creepyOfferResponse: 'refused' }
+      shows: [Directive_ReturnStorybookToken]
       hides: [Gen1_Fever_CreepyEvent_03_Refuse_Directive]
   - follow: Click_Return
   - expect: { passage: Gen1_Fever_R1_Hub, vars: { creepyEventResolved: true } }
@@ -48,7 +49,7 @@ tests:
     Gen1_Fever_SanityEvent_03_Refuse_Next: 0
   steps:
   - expect:
-      vars: { vacationOfferResponse: 'refused', sanityEventResolved: false }
+      vars: { vacationOfferResponse: 'refused' }
       shows: [Gen1_Fever_SanityEvent_03_Refuse_Directive]
   - accept: Click_ToContinue
   - expect: { passage: Gen1_Fever_R2_Hub, vars: { sanityEventResolved: true } }
@@ -66,6 +67,7 @@ tests:
   steps:
   - expect:
       vars: { vacationOfferResponse: 'refused' }
+      shows: [Directive_ReturnStorybookToken]
       hides: [Gen1_Fever_SanityEvent_03_Refuse_Directive]
   - follow: Click_Return
   - expect: { passage: Gen1_Fever_R2_Hub, vars: { sanityEventResolved: true } }
