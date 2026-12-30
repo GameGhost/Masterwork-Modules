@@ -39,6 +39,9 @@ what was kept as shipped and what is deferred.
 - **Pages 17 and 20 in the Warning hubs** (`Gen3_Warning_R2_Hub`, `Gen3_Warning_R3_Hub`) show the Church explanation, as
   Monarch Reign 3 does, since the printed pages carry its variable action. On all three hubs it opens as a
   popup, where the original had a page to return from.
+- **The timeline** has an entry for each hub, each screen where players choose or answer, and the first screen of a
+  story passage, each with a title players can read. As extracted, it had almost twice as many entries, some named only by
+  a passage ID.
 - **Text slips**: "against" no longer shows literal markup, "When the the round" and "{faction}'s noble
   cause" (on plural faction names) are corrected, and a missing space after the village
   name and after the Crown directions is restored. `Gen3_Paradox_R1_Intro_01_BrighterFuture` and `Gen3_Warning_R1_Intro_01_ModernFuture`, which share

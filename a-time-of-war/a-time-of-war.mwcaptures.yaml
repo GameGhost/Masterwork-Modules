@@ -1,0 +1,610 @@
+# Passages to capture for review: every hub, every setup popup and every ending. The format is in
+# docs/passage-captures.md in the code repo; make the images with its scripts/capture-passages.cs. Never packed.
+# A setup popup inside another popup can't be opened here, so the outer one is captured, with its button.
+# Gen3_Warning_R2_Hub and Gen3_Warning_R3_Hub always open with their setup popup.
+format: 'mwcaptures/0.1'
+captures:
+# Generation 1: Taking Sides
+- name: 'Generation 1, Taking Sides, round 1: Hub'
+  start: Gen1_TakeSides_R1_Hub
+  vars: { playerCount: 4, players: ['A', 'B', 'C', 'D'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }, takeSidesR1SetupDone: true }
+- name: 'Generation 1, Taking Sides, round 1: Hub, setup popup'
+  start: Gen1_TakeSides_R1_Hub
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' } }
+- name: 'Generation 1, Taking Sides, round 1: Village Meeting 02 Conversation, with its title'
+  start: Gen1_TakeSides_R1_VillageMeeting_02_Conversation
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' } }
+- name: 'Generation 1, Taking Sides, round 2: Barracks Vote 01 Vote, vote popup'
+  start: Gen1_TakeSides_R2_BarracksVote_01_Vote
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, winningFaction: 'unifiedMonarchists' }
+  popup: { key: Gen1_TakeSides_R2_BarracksVote_01_Vote_Button, layout: 'countdown_instructions' }
+- name: 'Generation 1, Taking Sides, round 2: Barracks Vote 03 Reaction, setup popup'
+  start: Gen1_TakeSides_R2_BarracksVote_03_Reaction
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, barracksBuilt: true, losingFaction: 'unifiedMonarchists', monarchistBonusSide: 'lose', separatistBonusSide: 'win', winningFaction: 'separatists' }
+  popup: { key: Click_ToContinue, layout: 'setup' }
+- name: 'Generation 1, Taking Sides, round 2: Hub'
+  start: Gen1_TakeSides_R2_Hub
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, competitiveBonus: 'knowledge' }
+- name: 'Generation 1, Taking Sides, round 3: Generation End 02 Investment Bonus, setup popup'
+  start: Gen1_TakeSides_R3_GenerationEnd_02_InvestmentBonus
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, competitiveBonus: 'ingredients' }
+  popup: { key: Click_ToContinue, layout: 'setup' }
+- name: 'Generation 1, Taking Sides, round 3: Generation End 04 Village Defended, setup popup'
+  start: Gen1_TakeSides_R3_GenerationEnd_04_VillageDefended
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, barracksBuilt: true, winningFaction: 'unifiedMonarchists' }
+- name: 'Generation 1, Taking Sides, round 3: Generation End 04 Village Devastated, setup popup'
+  start: Gen1_TakeSides_R3_GenerationEnd_04_VillageDevastated
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, barracksBuilt: true }
+- name: 'Generation 1, Taking Sides, round 3: Hub, setup popup, Barracks built'
+  start: Gen1_TakeSides_R3_Hub
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, barracksBuilt: true, competitiveBonus: 'knowledge' }
+- name: 'Generation 1, Taking Sides, round 3: Hub, setup popup, no Barracks'
+  start: Gen1_TakeSides_R3_Hub
+  vars: { playerCount: 4, players: ['A', 'B', 'C', 'D'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }, competitiveBonus: 'money' }
+- name: 'Generation 1, Taking Sides, round 3: Hub, Barracks built, mean guards'
+  start: Gen1_TakeSides_R3_Hub
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, barracksBuilt: true, barracksMood: 'mean', takeSidesR3SetupDone: true }
+- name: 'Generation 1, Taking Sides, round 3: Hub, Barracks built, nice guards'
+  start: Gen1_TakeSides_R3_Hub
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, barracksBuilt: true, barracksMood: 'nice', takeSidesR3SetupDone: true }
+- name: 'Generation 1, Taking Sides, round 3: Hub, no Barracks'
+  start: Gen1_TakeSides_R3_Hub
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, takeSidesR3SetupDone: true }
+- name: 'Generation 1, Taking Sides: Town Hall 02 Gentleman, conversation, with its setup popup''s button'
+  start: Gen1_TakeSides_TownHall_02_Gentleman
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, losingFactionCrest: 'sickle', winningFactionCrest: 'shield' }
+  popup: { key: Click_RevealSecretConversation }
+- name: 'Generation 1, Taking Sides: Town Hall 02 Guard, conversation, with its setup popup''s button'
+  start: Gen1_TakeSides_TownHall_02_Guard
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, losingFactionCrest: 'sickle', winningFactionCrest: 'shield' }
+  popup: { key: Click_RevealSecretConversation }
+- name: 'Generation 1, Taking Sides: Town Hall 02 Hunched Figure, conversation, with its setup popup''s button'
+  start: Gen1_TakeSides_TownHall_02_HunchedFigure
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, losingFactionCrest: 'sickle', winningFactionCrest: 'shield' }
+  popup: { key: Click_RevealSecretConversation }
+- name: 'Generation 1, Taking Sides: Town Hall 04 Creepy Reward, setup popup'
+  start: Gen1_TakeSides_TownHall_04_CreepyReward
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' } }
+  popup: { key: Click_ToContinue, layout: 'setup' }
+- name: 'Generation 1, Taking Sides: Town Hall 04 Ingredient Reward, setup popup'
+  start: Gen1_TakeSides_TownHall_04_IngredientReward
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' } }
+  popup: { key: Click_ToContinue, layout: 'setup' }
+- name: 'Generation 1, Taking Sides: Town Hall 04 Knowledge Reward, setup popup'
+  start: Gen1_TakeSides_TownHall_04_KnowledgeReward
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' } }
+  popup: { key: Click_ToContinue, layout: 'setup' }
+- name: 'Generation 1, Taking Sides: Town Hall 04 Public Speaking Reward, setup popup'
+  start: Gen1_TakeSides_TownHall_04_PublicSpeakingReward
+  vars: { playerCount: 4, players: ['A', 'B', 'C', 'D'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' } }
+  popup: { key: Click_ToContinue, layout: 'setup' }
+# Generation 2: Martial Law
+- name: 'Generation 2, Martial Law: Duel 02 Denounce, setup popup'
+  start: Gen2_Martial_Duel_02_Denounce
+  vars: { playerCount: 4, players: ['A', 'B', 'C', 'D'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }, saboteur: 'C' }
+  popup: { key: Click_ToContinue, layout: 'setup' }
+- name: 'Generation 2, Martial Law: Duel 03 Decline, setup popup'
+  start: Gen2_Martial_Duel_03_Decline
+  vars: { playerCount: 4, players: ['A', 'B', 'C', 'D'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }, saboteur: 'C' }
+  popup: { key: Click_ToContinue, layout: 'setup' }
+- name: 'Generation 2, Martial Law: Duel 05 Moment Of Truth, setup popup'
+  start: Gen2_Martial_Duel_05_MomentOfTruth
+  vars: { playerCount: 4, players: ['A', 'B', 'C', 'D'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }, duel: { type: 'science' }, sabotagedPlayer: 'C', saboteur: 'B' }
+  popup: { key: Click_ToContinue, layout: 'setup' }
+- name: 'Generation 2, Martial Law: Duel 07 Outcome, setup popup'
+  start: Gen2_Martial_Duel_07_Outcome
+  vars: { playerCount: 4, players: ['A', 'B', 'C', 'D'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }, duel: { type: 'pistols' }, saboteur: 'C' }
+  popup: { key: Click_ToContinue, layout: 'setup' }
+- name: 'Generation 2, Martial Law: Duel 07 Science Tie, setup popup'
+  start: Gen2_Martial_Duel_07_ScienceTie
+  vars: { playerCount: 4, players: ['A', 'B', 'C', 'D'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }, sabotagedPlayer: 'C', saboteur: 'B' }
+  popup: { key: Click_ToContinue, layout: 'setup' }
+- name: 'Generation 2, Martial Law, round 1: Barracks Service, setup popup'
+  start: Gen2_Martial_R1_BarracksService
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, winningFaction: 'unifiedMonarchists' }
+  popup: { key: Click_ToContinue, layout: 'setup' }
+- name: 'Generation 2, Martial Law, round 1: End Of Round, setup popup'
+  start: Gen2_Martial_R1_EndOfRound
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' } }
+- name: 'Generation 2, Martial Law, round 1: Hub'
+  start: Gen2_Martial_R1_Hub
+  vars: { playerCount: 4, players: ['A', 'B', 'C', 'D'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }, losingFaction: 'separatists', martialLawStarted: true, winningFaction: 'unifiedMonarchists' }
+- name: 'Generation 2, Martial Law, round 1: Hub, setup popup'
+  start: Gen2_Martial_R1_Hub
+  vars: { playerCount: 3, players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }, suspicionMarkerSpace: 8 }
+- name: 'Generation 2, Martial Law, round 1: Intro 02 Weapon Tokens, setup popup'
+  start: Gen2_Martial_R1_Intro_02_WeaponTokens
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, winningFaction: 'unifiedMonarchists' }
+  popup: { key: Click_ToContinue, layout: 'setup' }
+- name: 'Generation 2, Martial Law, round 1: Intro 03 Advanced Weaponry, setup popup'
+  start: Gen2_Martial_R1_Intro_03_AdvancedWeaponry
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' } }
+  popup: { key: Click_ToContinue, layout: 'setup' }
+- name: 'Generation 2, Martial Law, round 1: Messenger 02 Dismissed, setup popup'
+  start: Gen2_Martial_R1_Messenger_02_Dismissed
+  vars: { playerCount: 4, players: ['A', 'B', 'C', 'D'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' } }
+  popup: { key: Click_ToContinue, layout: 'setup' }
+- name: 'Generation 2, Martial Law, round 1: Messenger 03 Suspicious Barn, setup popup'
+  start: Gen2_Martial_R1_Messenger_03_SuspiciousBarn
+  vars: { playerCount: 4, players: ['A', 'B', 'C', 'D'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' } }
+  popup: { key: Click_ToContinue, layout: 'setup' }
+- name: 'Generation 2, Martial Law, round 2: Afternoon Tea 04 Destroy, setup popup'
+  start: Gen2_Martial_R2_AfternoonTea_04_Destroy
+  vars: { playerCount: 4, players: ['A', 'B', 'C', 'D'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }, afternoonTeaTarget: 'barracks' }
+  popup: { key: Click_ToContinue, layout: 'setup' }
+- name: 'Generation 2, Martial Law, round 2: Afternoon Tea 04 Keep, setup popup'
+  start: Gen2_Martial_R2_AfternoonTea_04_Keep
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' } }
+  popup: { key: Click_ToContinue, layout: 'setup' }
+- name: 'Generation 2, Martial Law, round 2: Barracks Service, setup popup'
+  start: Gen2_Martial_R2_BarracksService
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, winningFaction: 'unifiedMonarchists' }
+  popup: { key: Click_ToContinue, layout: 'setup' }
+- name: 'Generation 2, Martial Law, round 2: End Of Round, setup popup'
+  start: Gen2_Martial_R2_EndOfRound
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' } }
+- name: 'Generation 2, Martial Law, round 2: Fortuitous Letter 02 Enemy Defenses, letter, with its setup popup''s button'
+  start: Gen2_Martial_R2_FortuitousLetter_02_EnemyDefenses
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, losingFaction: 'unifiedMonarchists', losingFactionCrest: 'sickle', winningFaction: 'separatists', winningFactionCrest: 'shield', resistanceVictoryThreshold: 2 }
+  popup: { key: Click_RevealSecretConversation }
+- name: 'Generation 2, Martial Law, round 2: Fortuitous Letter 02 No Consequence, setup popup'
+  start: Gen2_Martial_R2_FortuitousLetter_02_NoConsequence
+  vars: { playerCount: 4, players: ['A', 'B', 'C', 'D'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }, losingFactionCrest: 'sickle' }
+  popup: { key: Click_ToContinue, layout: 'setup' }
+- name: 'Generation 2, Martial Law, round 2: Hub'
+  start: Gen2_Martial_R2_Hub
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, losingFaction: 'separatists', winningFaction: 'unifiedMonarchists' }
+- name: 'Generation 2, Martial Law, round 2: Hub, setup popup'
+  start: Gen2_Martial_R2_Hub
+  vars: { playerCount: 3, players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }, destroyedBuildingCount: 1, losingFaction: 'unifiedMonarchists', sabotagePage: 5, sabotagedBuilding1: 'barracks' }
+- name: 'Generation 2, Martial Law, round 2: Military Bribe 04 Failure, setup popup'
+  start: Gen2_Martial_R2_MilitaryBribe_04_Failure
+  vars: { playerCount: 4, players: ['A', 'B', 'C', 'D'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }, townName: 'Ashford' }
+  popup: { key: Click_ToContinue, layout: 'setup' }
+- name: 'Generation 2, Martial Law, round 2: Military Bribe 04 Success, setup popup'
+  start: Gen2_Martial_R2_MilitaryBribe_04_Success
+  vars: { playerCount: 3, players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' } }
+  popup: { key: Click_ToContinue, layout: 'setup' }
+- name: 'Generation 2, Martial Law, round 2: Quartering 01 Request, setup popup'
+  start: Gen2_Martial_R2_Quartering_01_Request
+  vars: { playerCount: 3, players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' } }
+  popup: { key: Click_ToContinue, layout: 'setup' }
+- name: 'Generation 2, Martial Law, round 2: Quartering 02 Enforced, setup popup'
+  start: Gen2_Martial_R2_Quartering_02_Enforced
+  vars: { playerCount: 4, players: ['A', 'B', 'C', 'D'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' } }
+  popup: { key: Click_ToContinue, layout: 'setup' }
+- name: 'Generation 2, Martial Law, round 2: Quartering 02 Voluntary, setup popup'
+  start: Gen2_Martial_R2_Quartering_02_Voluntary
+  vars: { playerCount: 3, players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' } }
+  popup: { key: Click_ToContinue, layout: 'setup' }
+- name: 'Generation 2, Martial Law, round 3: Generation End 01 Barracks Service, setup popup'
+  start: Gen2_Martial_R3_GenerationEnd_01_BarracksService
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, winningFaction: 'unifiedMonarchists' }
+  popup: { key: Click_ToContinue, layout: 'setup' }
+- name: 'Generation 2, Martial Law, round 3: Hub'
+  start: Gen2_Martial_R3_Hub
+  vars: { playerCount: 3, players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }, bribeSucceeded: true, martialR3SetupDone: true }
+- name: 'Generation 2, Martial Law, round 3: Hub, setup popup'
+  start: Gen2_Martial_R3_Hub
+  vars: { playerCount: 3, players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }, bribeSucceeded: true, destroyedBuildingCount: 2, losingFaction: 'unifiedMonarchists', sabotagePage: 8, sabotagedBuilding1: 'barracks', secondBuildingDestroyed: true, weaponsBonusClaimed: true }
+- name: 'Generation 2, Martial Law: Sabotage Aftermath 01 Damage, setup popup'
+  start: Gen2_Martial_SabotageAftermath_01_Damage
+  vars: { playerCount: 4, players: ['A', 'B', 'C', 'D'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }, sabotagedPlayer: 'C' }
+  popup: { key: Click_ToContinue, layout: 'setup' }
+- name: 'Generation 2, Martial Law: Sabotage 04 Abstain, setup popup'
+  start: Gen2_Martial_Sabotage_04_Abstain
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' } }
+  popup: { key: Click_ToContinue, layout: 'setup' }
+- name: 'Generation 2, Martial Law: Weapons Bonus 02 Reward, setup popup'
+  start: Gen2_Martial_WeaponsBonus_02_Reward
+  vars: { playerCount: 3, players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }, armedPlayer: 'C', losingFaction: 'unifiedMonarchists' }
+  popup: { key: Click_ToContinue, layout: 'setup' }
+# Generation 2: Time Travel
+- name: 'Generation 2, Time Travel: Paradoxical Mending, setup popup'
+  start: Gen2_TimeTravel_ParadoxicalMending
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' } }
+  popup: { key: Click_ToContinue, layout: 'setup' }
+- name: 'Generation 2, Time Travel, round 1: Duplicate 02 Decline, setup popup'
+  start: Gen2_TimeTravel_R1_Duplicate_02_Decline
+  vars: { playerCount: 4, players: ['A', 'B', 'C', 'D'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }, winningFactionCrest: 'sickle' }
+  popup: { key: Click_ToContinue, layout: 'setup' }
+- name: 'Generation 2, Time Travel, round 1: Duplicate 02 Follow, setup popup'
+  start: Gen2_TimeTravel_R1_Duplicate_02_Follow
+  vars: { playerCount: 3, players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }, winningFactionCrest: 'sickle' }
+  popup: { key: Click_ToContinue, layout: 'setup' }
+- name: 'Generation 2, Time Travel, round 1: Hub'
+  start: Gen2_TimeTravel_R1_Hub
+  vars: { playerCount: 4, players: ['A', 'B', 'C', 'D'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }, timeTravelR1SetupDone: true }
+- name: 'Generation 2, Time Travel, round 1: Hub, setup popup'
+  start: Gen2_TimeTravel_R1_Hub
+  vars: { playerCount: 3, players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' } }
+- name: 'Generation 2, Time Travel, round 1: Intro 01 Town In Shambles, setup popup'
+  start: Gen2_TimeTravel_R1_Intro_01_TownInShambles
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' } }
+  popup: { key: Click_ToContinue, layout: 'setup' }
+- name: 'Generation 2, Time Travel, round 1: Intro 05 Time Loop, setup popup'
+  start: Gen2_TimeTravel_R1_Intro_05_TimeLoop
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' } }
+  popup: { key: Click_ToContinue, layout: 'setup' }
+- name: 'Generation 2, Time Travel, round 1: Intro 07 Paradox Tokens, setup popup'
+  start: Gen2_TimeTravel_R1_Intro_07_ParadoxTokens
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' } }
+  popup: { key: Click_ToContinue, layout: 'setup' }
+- name: 'Generation 2, Time Travel, round 1: Repair Schematics, setup popup'
+  start: Gen2_TimeTravel_R1_RepairSchematics
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' } }
+  popup: { key: Click_ToContinue, layout: 'setup' }
+- name: 'Generation 2, Time Travel, round 2: Blame Game 06 Reveal, setup popup, Separatists in power, one flag'
+  start: Gen2_TimeTravel_R2_BlameGame_06_Reveal
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, flagPurchaseCount: 1, winningFaction: 'separatists' }
+  popup: { key: Click_ToContinue, layout: 'setup' }
+- name: 'Generation 2, Time Travel, round 2: Blame Game 06 Reveal, setup popup, Separatists in power, several flags'
+  start: Gen2_TimeTravel_R2_BlameGame_06_Reveal
+  vars: { playerCount: 4, players: ['A', 'B', 'C', 'D'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }, flagPurchaseCount: 3, winningFaction: 'separatists' }
+  popup: { key: Click_ToContinue, layout: 'setup' }
+- name: 'Generation 2, Time Travel, round 2: Blame Game 06 Reveal, setup popup, Unified Monarchists in power, one flag'
+  start: Gen2_TimeTravel_R2_BlameGame_06_Reveal
+  vars: { playerCount: 3, players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }, flagPurchaseCount: 1, winningFaction: 'unifiedMonarchists' }
+  popup: { key: Click_ToContinue, layout: 'setup' }
+- name: 'Generation 2, Time Travel, round 2: Blame Game 06 Reveal, setup popup, Unified Monarchists in power, several flags'
+  start: Gen2_TimeTravel_R2_BlameGame_06_Reveal
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, flagPurchaseCount: 2, winningFaction: 'unifiedMonarchists' }
+  popup: { key: Click_ToContinue, layout: 'setup' }
+- name: 'Generation 2, Time Travel, round 2: Blame Game 07 None Singled Out, setup popup'
+  start: Gen2_TimeTravel_R2_BlameGame_07_NoneSingledOut
+  vars: { playerCount: 4, players: ['A', 'B', 'C', 'D'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }, remainedSilent: { A: true, C: true } }
+  popup: { key: Click_ToContinue, layout: 'setup' }
+- name: 'Generation 2, Time Travel, round 2: Blame Game 07 One Blamed, setup popup'
+  start: Gen2_TimeTravel_R2_BlameGame_07_OneBlamed
+  vars: { playerCount: 3, players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }, blamedPlayer: 'C' }
+  popup: { key: Click_ToContinue, layout: 'setup' }
+- name: 'Generation 2, Time Travel, round 2: Hub'
+  start: Gen2_TimeTravel_R2_Hub
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' } }
+- name: 'Generation 2, Time Travel, round 2: Investment Result, setup popup'
+  start: Gen2_TimeTravel_R2_InvestmentResult
+  vars: { playerCount: 4, players: ['A', 'B', 'C', 'D'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }, townName: 'Ashford', competitiveBonus: 'knowledge' }
+  popup: { key: Click_ToContinue, layout: 'setup' }
+- name: 'Generation 2, Time Travel, round 3: Generation End 02 Paradox Bonus, setup popup'
+  start: Gen2_TimeTravel_R3_GenerationEnd_02_ParadoxBonus
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' } }
+  popup: { key: Click_ToContinue, layout: 'setup' }
+- name: 'Generation 2, Time Travel, round 3: Generation End 04 Paradox Count, setup popup'
+  start: Gen2_TimeTravel_R3_GenerationEnd_04_ParadoxCount
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' } }
+- name: 'Generation 2, Time Travel, round 3: Generation End 04 Time Machine Check, setup popup'
+  start: Gen2_TimeTravel_R3_GenerationEnd_04_TimeMachineCheck
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' } }
+- name: 'Generation 2, Time Travel, round 3: Generation End 05 Time Paradox Cards, setup popup'
+  start: Gen2_TimeTravel_R3_GenerationEnd_05_TimeParadoxCards
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' } }
+  popup: { key: Click_ToContinue, layout: 'setup' }
+- name: 'Generation 2, Time Travel, round 3: Hub'
+  start: Gen2_TimeTravel_R3_Hub
+  vars: { playerCount: 4, players: ['A', 'B', 'C', 'D'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }, timeTravelR3SetupDone: true }
+- name: 'Generation 2, Time Travel, round 3: Hub, setup popup'
+  start: Gen2_TimeTravel_R3_Hub
+  vars: { playerCount: 4, players: ['A', 'B', 'C', 'D'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }, paradoxicalMendingRewardClaimed: true }
+# Generation 3: Monarch's Reign
+- name: 'Generation 3, Monarch''s Reign: First Crown Consequence, setup popup'
+  start: Gen3_MonarchReign_FirstCrownConsequence
+  vars: { playerCount: 4, players: ['A', 'B', 'C', 'D'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' } }
+  popup: { key: Click_ToContinue, layout: 'setup' }
+- name: 'Generation 3, Monarch''s Reign: Later Crown Consequence, setup popup'
+  start: Gen3_MonarchReign_LaterCrownConsequence
+  vars: { playerCount: 4, players: ['A', 'B', 'C', 'D'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' } }
+  popup: { key: Click_ToContinue, layout: 'setup' }
+- name: 'Generation 3, Monarch''s Reign, round 1: Hub'
+  start: Gen3_MonarchReign_R1_Hub
+  vars: { playerCount: 4, players: ['A', 'B', 'C', 'D'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }, crownConsequenceCount: 2, monarchReignR1SetupDone: true, weaponReward: 'vp' }
+- name: 'Generation 3, Monarch''s Reign, round 1: Hub, end of round popup'
+  start: Gen3_MonarchReign_R1_Hub
+  vars: { playerCount: 4, players: ['A', 'B', 'C', 'D'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }, monarchReignR1SetupDone: true }
+  popup: { key: Click_EndRound_NextRound, layout: 'end_of_round' }
+- name: 'Generation 3, Monarch''s Reign, round 1: Hub, setup popup'
+  start: Gen3_MonarchReign_R1_Hub
+  vars: { playerCount: 3, players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' } }
+- name: 'Generation 3, Monarch''s Reign, round 1: Intro 02 Suspicious Barn, setup popup'
+  start: Gen3_MonarchReign_R1_Intro_02_SuspiciousBarn
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, consortedWithEnemy: true, losingFaction: 'unifiedMonarchists' }
+  popup: { key: Click_ToContinue, layout: 'setup' }
+- name: 'Generation 3, Monarch''s Reign, round 1: Intro 03 Weapon Token Rule Ends, setup popup'
+  start: Gen3_MonarchReign_R1_Intro_03_WeaponTokenRuleEnds
+  vars: { playerCount: 3, players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }, bribeSucceeded: true }
+  popup: { key: Click_ToContinue, layout: 'setup' }
+- name: 'Generation 3, Monarch''s Reign, round 1: Intro 05 Crown Token, setup popup'
+  start: Gen3_MonarchReign_R1_Intro_05_CrownToken
+  vars: { playerCount: 4, players: ['A', 'B', 'C', 'D'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }, suspicionMarkerSpace: 10 }
+  popup: { key: Click_ToContinue, layout: 'setup' }
+- name: 'Generation 3, Monarch''s Reign, round 1: Wooden Figures, setup popup'
+  start: Gen3_MonarchReign_R1_WoodenFigures
+  vars: { playerCount: 3, players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' } }
+  popup: { key: Click_ToContinue, layout: 'setup' }
+- name: 'Generation 3, Monarch''s Reign, round 1: Wooden Figures, setup popup, old man visited'
+  start: Gen3_MonarchReign_R1_WoodenFigures
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, oldManVisitCount: 2 }
+  popup: { key: Click_ToContinue, layout: 'setup' }
+- name: 'Generation 3, Monarch''s Reign, round 2: Commemorative Statue 04 Result, setup popup'
+  start: Gen3_MonarchReign_R2_CommemorativeStatue_04_Result
+  vars: { playerCount: 4, players: ['A', 'B', 'C', 'D'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }, statuePlayer: 'C' }
+- name: 'Generation 3, Monarch''s Reign, round 2: Hub'
+  start: Gen3_MonarchReign_R2_Hub
+  vars: { playerCount: 4, players: ['A', 'B', 'C', 'D'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }, crownConsequenceCount: 1, decreeBonusKind: 'benevolent', decreeBonusVP: 7, weaponReward: 'vp' }
+- name: 'Generation 3, Monarch''s Reign, round 3: Generation End 03 Decree Bonus, setup popup'
+  start: Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus
+  vars: { playerCount: 3, players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }, decreeBonusKind: 'benevolent', decreeBonusVP: 7 }
+  popup: { key: Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus_Button, layout: 'setup' }
+- name: 'Generation 3, Monarch''s Reign, round 3: Hub'
+  start: Gen3_MonarchReign_R3_Hub
+  vars: { playerCount: 3, players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }, crownConsequenceCount: 1, decreeBonusKind: 'benevolent', decreeBonusVP: 7, statuePlayer: 'A', weaponReward: 'vp' }
+- name: 'Generation 3, Monarch''s Reign, round 3: Statue Visit 02 Own Statue, setup popup'
+  start: Gen3_MonarchReign_R3_StatueVisit_02_OwnStatue
+  vars: { playerCount: 4, players: ['A', 'B', 'C', 'D'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }, statueVisitor: 'C' }
+  popup: { key: Click_ToContinue, layout: 'setup' }
+- name: 'Generation 3, Monarch''s Reign, round 3: Statue Visit 02 Rival Statue, setup popup'
+  start: Gen3_MonarchReign_R3_StatueVisit_02_RivalStatue
+  vars: { playerCount: 3, players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }, statueVisitor: 'C' }
+  popup: { key: Click_ToContinue, layout: 'setup' }
+- name: 'Generation 3, Monarch''s Reign: Royal Advisor 04 Dilemma Result, setup popup'
+  start: Gen3_MonarchReign_RoyalAdvisor_04_DilemmaResult
+  vars: { playerCount: 4, players: ['A', 'B', 'C', 'D'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }, decree: { benevolentEffect: 'discountedEstateUpgrade', ironFistEffect: 'performExperiment', benevolentMovesCrown: true, ironFistMovesCrown: true, ruling: 'ironFist' } }
+  popup: { key: Click_ToContinue, layout: 'setup' }
+- name: 'Generation 3, Monarch''s Reign: Royal Advisor 04 Drifters Result, setup popup'
+  start: Gen3_MonarchReign_RoyalAdvisor_04_DriftersResult
+  vars: { playerCount: 4, players: ['A', 'B', 'C', 'D'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }, decree: { benevolentEffect: 'discountedEstateUpgrade', ironFistEffect: 'performExperiment', benevolentMovesCrown: true, ironFistMovesCrown: true, ruling: 'ironFist' } }
+  popup: { key: Click_ToContinue, layout: 'setup' }
+- name: 'Generation 3, Monarch''s Reign: Royal Advisor 04 Freedom Of Speech Result, setup popup'
+  start: Gen3_MonarchReign_RoyalAdvisor_04_FreedomOfSpeechResult
+  vars: { playerCount: 3, players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }, decree: { benevolentEffect: 'gainKnowledge', ironFistEffect: 'gainTwoKnowledge', benevolentMovesCrown: true, ironFistMovesCrown: true, ruling: 'benevolent' } }
+  popup: { key: Click_ToContinue, layout: 'setup' }
+- name: 'Generation 3, Monarch''s Reign: Royal Advisor 04 Hunting Grounds Result, setup popup'
+  start: Gen3_MonarchReign_RoyalAdvisor_04_HuntingGroundsResult
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, decree: { benevolentEffect: 'gainVP', ironFistEffect: 'discountedEstateUpgrade', benevolentMovesCrown: true, ironFistMovesCrown: true, ruling: 'benevolent' } }
+  popup: { key: Click_ToContinue, layout: 'setup' }
+- name: 'Generation 3, Monarch''s Reign: Royal Advisor 04 Recognition Money, setup popup'
+  start: Gen3_MonarchReign_RoyalAdvisor_04_RecognitionMoney
+  vars: { playerCount: 3, players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }, decree: { benevolentEffect: 'performExperiment', ironFistEffect: 'recordKnowledge', benevolentMovesCrown: true, ruling: 'benevolent' } }
+  popup: { key: Click_ToContinue, layout: 'setup' }
+- name: 'Generation 3, Monarch''s Reign: Royal Advisor 04 Recognition Title Entry, setup popup'
+  start: Gen3_MonarchReign_RoyalAdvisor_04_RecognitionTitleEntry
+  vars: { playerCount: 4, players: ['A', 'B', 'C', 'D'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' } }
+- name: 'Generation 3, Monarch''s Reign: Royal Advisor 04 Spiritualism Result, setup popup'
+  start: Gen3_MonarchReign_RoyalAdvisor_04_SpiritualismResult
+  vars: { playerCount: 3, players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }, decree: { benevolentEffect: 'discountedEstateUpgrade', ironFistEffect: 'gainMoney', ironFistMovesCrown: true, ruling: 'ironFist' } }
+  popup: { key: Click_ToContinue, layout: 'setup' }
+- name: 'Generation 3, Monarch''s Reign: Royal Advisor 04 Weapon Technology Result, setup popup'
+  start: Gen3_MonarchReign_RoyalAdvisor_04_WeaponTechnologyResult
+  vars: { playerCount: 4, players: ['A', 'B', 'C', 'D'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }, decree: { benevolentEffect: 'gainCompulsions', ironFistEffect: 'gainKnowledge', benevolentMovesCrown: true, ironFistMovesCrown: true, ruling: 'benevolent' } }
+  popup: { key: Click_ToContinue, layout: 'setup' }
+- name: 'Generation 3, Monarch''s Reign: Royal Advisor 05 Recognition Title, setup popup'
+  start: Gen3_MonarchReign_RoyalAdvisor_05_RecognitionTitle
+  vars: { playerCount: 4, players: ['A', 'B', 'C', 'D'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }, decree: { benevolentEffect: 'discountedEstateUpgrade', ironFistEffect: 'loseCreepy', benevolentMovesCrown: true, ironFistMovesCrown: true, ruling: 'ironFist' }, reigningPlayer: 'D', titledName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Baroness Dov' } }
+  popup: { key: Click_ToContinue, layout: 'setup' }
+# Generation 3: Paradox
+- name: 'Generation 3, Paradox, round 1: Giant Masterwork, setup popup'
+  start: Gen3_Paradox_R1_GiantMasterwork
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' } }
+  popup: { key: Click_ToContinue, layout: 'setup' }
+- name: 'Generation 3, Paradox, round 1: Hub'
+  start: Gen3_Paradox_R1_Hub
+  vars: { playerCount: 3, players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }, losingFactionCrest: 'sickle', paradoxR1SetupDone: true, winningFaction: 'unifiedMonarchists' }
+- name: 'Generation 3, Paradox, round 1: Hub, setup popup'
+  start: Gen3_Paradox_R1_Hub
+  vars: { playerCount: 3, players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' } }
+- name: 'Generation 3, Paradox, round 1: Intro 04 Nostalgic Guests, conversation, with its setup popup''s button'
+  start: Gen3_Paradox_R1_Intro_04_NostalgicGuests
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, losingFaction: 'unifiedMonarchists', losingFactionCrest: 'sickle' }
+  popup: { key: Click_RevealSecretConversation }
+- name: 'Generation 3, Paradox, round 1: Intro 02 Utopian Experiments, setup popup'
+  start: Gen3_Paradox_R1_Intro_02_UtopianExperiments
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' } }
+  popup: { key: Click_ToContinue, layout: 'setup' }
+- name: 'Generation 3, Paradox, round 1: Intro 03 Advanced Ingredients, setup popup'
+  start: Gen3_Paradox_R1_Intro_03_AdvancedIngredients
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' } }
+  popup: { key: Click_ToContinue, layout: 'setup' }
+- name: 'Generation 3, Paradox, round 1: Intro 04 Accolades, setup popup'
+  start: Gen3_Paradox_R1_Intro_04_Accolades
+  vars: { playerCount: 3, players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }, losingFactionCrest: 'sickle', winningFaction: 'unifiedMonarchists' }
+  popup: { key: Click_ToContinue, layout: 'setup' }
+- name: 'Generation 3, Paradox, round 1: Intro 05 Legacy Of Intrigue, setup popup'
+  start: Gen3_Paradox_R1_Intro_05_LegacyOfIntrigue
+  vars: { playerCount: 3, players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }, losingFactionCrest: 'sickle', winningFaction: 'unifiedMonarchists' }
+  popup: { key: Click_ToContinue, layout: 'setup' }
+- name: 'Generation 3, Paradox, round 1: Intro 06 Gift Of Silence, setup popup'
+  start: Gen3_Paradox_R1_Intro_06_GiftOfSilence
+  vars: { playerCount: 3, players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }, blameOutcome: 'allSilent' }
+  popup: { key: Click_ToContinue, layout: 'setup' }
+- name: 'Generation 3, Paradox, round 1: Time Machine Vote 03 Result, setup popup'
+  start: Gen3_Paradox_R1_TimeMachineVote_03_Result
+  vars: { playerCount: 4, players: ['A', 'B', 'C', 'D'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' } }
+  popup: { key: Click_ToContinue, layout: 'setup' }
+- name: 'Generation 3, Paradox, round 1: Wooden Figure Artist, setup popup'
+  start: Gen3_Paradox_R1_WoodenFigureArtist
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' } }
+  popup: { key: Click_ToContinue, layout: 'setup' }
+- name: 'Generation 3, Paradox, round 1: Wooden Figure Key, setup popup'
+  start: Gen3_Paradox_R1_WoodenFigureKey
+  vars: { playerCount: 3, players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' } }
+  popup: { key: Click_ToContinue, layout: 'setup' }
+- name: 'Generation 3, Paradox, round 2: Hub'
+  start: Gen3_Paradox_R2_Hub
+  vars: { playerCount: 3, players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }, losingFactionCrest: 'sickle', schematicsReleaseCount: 1, winningFaction: 'unifiedMonarchists' }
+- name: 'Generation 3, Paradox, round 2: New Paradox 02 Outcome, setup popup'
+  start: Gen3_Paradox_R2_NewParadox_02_Outcome
+  vars: { playerCount: 4, players: ['A', 'B', 'C', 'D'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }, releasedSchematics: { A: true, B: true, C: true, D: true } }
+  popup: { key: Click_ToContinue, layout: 'setup' }
+- name: 'Generation 3, Paradox, round 3: Generation End 02 In Memoriam, setup popup'
+  start: Gen3_Paradox_R3_GenerationEnd_02_InMemoriam
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, schematicsReleaseCount: 2 }
+  popup: { key: Click_ToContinue, layout: 'setup' }
+- name: 'Generation 3, Paradox, round 3: Hub'
+  start: Gen3_Paradox_R3_Hub
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, losingFactionCrest: 'sickle', schematicsReleaseCount: 1, winningFaction: 'unifiedMonarchists' }
+- name: 'Generation 3, Paradox, round 3: Hub After Disaster'
+  start: Gen3_Paradox_R3_HubAfterDisaster
+  vars: { playerCount: 3, players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' } }
+# Generation 3: Peace
+- name: 'Generation 3, Peace, round 1: Famine 03 Bid Result, setup popup'
+  start: Gen3_Peace_R1_Famine_03_BidResult
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' } }
+- name: 'Generation 3, Peace, round 1: Famine 04 Empty Promises, setup popup'
+  start: Gen3_Peace_R1_Famine_04_EmptyPromises
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' } }
+  popup: { key: Click_ToContinue, layout: 'setup' }
+- name: 'Generation 3, Peace, round 1: Famine 04 New Meat, setup popup'
+  start: Gen3_Peace_R1_Famine_04_NewMeat
+  vars: { playerCount: 3, players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' } }
+- name: 'Generation 3, Peace, round 1: Hub'
+  start: Gen3_Peace_R1_Hub
+  vars: { playerCount: 4, players: ['A', 'B', 'C', 'D'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }, bribeSucceeded: true, worldConquestStarted: true }
+- name: 'Generation 3, Peace, round 1: Hub, setup popup'
+  start: Gen3_Peace_R1_Hub
+  vars: { playerCount: 3, players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }, destroyedBuildingCount: 1, suspicionMarkerSpace: 9 }
+- name: 'Generation 3, Peace, round 1: Intro 02 Suspicious Barn, setup popup'
+  start: Gen3_Peace_R1_Intro_02_SuspiciousBarn
+  vars: { playerCount: 3, players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }, consortedWithEnemy: true, losingFaction: 'separatists' }
+  popup: { key: Click_ToContinue, layout: 'setup' }
+- name: 'Generation 3, Peace, round 1: Intro 03 World Conquest, setup popup'
+  start: Gen3_Peace_R1_Intro_03_WorldConquest
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' } }
+  popup: { key: Click_ToContinue, layout: 'setup' }
+- name: 'Generation 3, Peace, round 1: Intro 04 Preparation, setup popup'
+  start: Gen3_Peace_R1_Intro_04_Preparation
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' } }
+  popup: { key: Click_ToContinue, layout: 'setup' }
+- name: 'Generation 3, Peace, round 1: Intro 06 Weapon Token Limit, setup popup'
+  start: Gen3_Peace_R1_Intro_06_WeaponTokenLimit
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' } }
+  popup: { key: Click_ToContinue, layout: 'setup' }
+- name: 'Generation 3, Peace, round 1: Wooden Figure, setup popup'
+  start: Gen3_Peace_R1_WoodenFigure
+  vars: { playerCount: 4, players: ['A', 'B', 'C', 'D'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }, oldManVisitCount: 1 }
+  popup: { key: Click_ToContinue, layout: 'setup' }
+- name: 'Generation 3, Peace, round 2: Gas Vote 04 Released, setup popup'
+  start: Gen3_Peace_R2_GasVote_04_Released
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' } }
+  popup: { key: Click_ToContinue, layout: 'setup' }
+- name: 'Generation 3, Peace, round 2: Gas Vote 04 Withheld, setup popup'
+  start: Gen3_Peace_R2_GasVote_04_Withheld
+  vars: { playerCount: 4, players: ['A', 'B', 'C', 'D'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' } }
+  popup: { key: Click_ToContinue, layout: 'setup' }
+- name: 'Generation 3, Peace, round 2: Hub'
+  start: Gen3_Peace_R2_Hub
+  vars: { playerCount: 3, players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }, bribeSucceeded: true, peaceR2SetupDone: true }
+- name: 'Generation 3, Peace, round 2: Hub, setup popup'
+  start: Gen3_Peace_R2_Hub
+  vars: { playerCount: 4, players: ['A', 'B', 'C', 'D'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }, destroyedBuildingCount: 2 }
+- name: 'Generation 3, Peace, round 3: Final Battle 01 Fight, setup popup'
+  start: Gen3_Peace_R3_FinalBattle_01_Fight
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' } }
+  popup: { key: Click_ToContinue, layout: 'setup' }
+- name: 'Generation 3, Peace, round 3: Hub'
+  start: Gen3_Peace_R3_Hub
+  vars: { playerCount: 4, players: ['A', 'B', 'C', 'D'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }, bribeSucceeded: true, peaceEventOutcome: 'gasReleased', peaceR3SetupDone: true }
+- name: 'Generation 3, Peace, round 3: Hub, setup popup'
+  start: Gen3_Peace_R3_Hub
+  vars: { playerCount: 4, players: ['A', 'B', 'C', 'D'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }, destroyedBuildingCount: 2, peaceEventOutcome: 'gasWithheld' }
+# Generation 3: Warning
+- name: 'Generation 3, Warning, round 1: Hub'
+  start: Gen3_Warning_R1_Hub
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, warningR1SetupDone: true }
+- name: 'Generation 3, Warning, round 1: Hub, setup popup'
+  start: Gen3_Warning_R1_Hub
+  vars: { playerCount: 3, players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' } }
+- name: 'Generation 3, Warning, round 1: Intro 02 Good Fortune, setup popup'
+  start: Gen3_Warning_R1_Intro_02_GoodFortune
+  vars: { playerCount: 4, players: ['A', 'B', 'C', 'D'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' } }
+  popup: { key: Click_ToContinue, layout: 'setup' }
+- name: 'Generation 3, Warning, round 1: Intro 02 Ill Fortune, setup popup'
+  start: Gen3_Warning_R1_Intro_02_IllFortune
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' } }
+  popup: { key: Click_ToContinue, layout: 'setup' }
+- name: 'Generation 3, Warning, round 1: Intro 03 Gift Of Silence, setup popup'
+  start: Gen3_Warning_R1_Intro_03_GiftOfSilence
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, blameOutcome: 'allSilent' }
+  popup: { key: Click_ToContinue, layout: 'setup' }
+- name: 'Generation 3, Warning, round 1: Intro 05 Utopian Experiments, setup popup'
+  start: Gen3_Warning_R1_Intro_05_UtopianExperiments
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' } }
+  popup: { key: Click_ToContinue, layout: 'setup' }
+- name: 'Generation 3, Warning, round 1: Intro 06 Advanced Ingredients, setup popup'
+  start: Gen3_Warning_R1_Intro_06_AdvancedIngredients
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' } }
+  popup: { key: Click_ToContinue, layout: 'setup' }
+- name: 'Generation 3, Warning, round 1: Time Travelers 03 Last Opportunity, setup popup'
+  start: Gen3_Warning_R1_TimeTravelers_03_LastOpportunity
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' } }
+  popup: { key: Click_ToContinue, layout: 'setup' }
+- name: 'Generation 3, Warning, round 2: Fortuitous Letter 02 No Consequence, setup popup'
+  start: Gen3_Warning_R2_FortuitousLetter_02_NoConsequence
+  vars: { playerCount: 4, players: ['A', 'B', 'C', 'D'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' } }
+  popup: { key: Click_ToContinue, layout: 'setup' }
+- name: 'Generation 3, Warning, round 2: Fortuitous Letter 02 Underground Contacts, setup popup'
+  start: Gen3_Warning_R2_FortuitousLetter_02_UndergroundContacts
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' } }
+  popup: { key: Click_ToContinue, layout: 'setup' }
+- name: 'Generation 3, Warning, round 2: Hub, setup popup'
+  start: Gen3_Warning_R2_Hub
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, timeShiftPage: 17 }
+- name: 'Generation 3, Warning, round 2: Hub After Stasis'
+  start: Gen3_Warning_R2_HubAfterStasis
+  vars: { playerCount: 3, players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }, greatGrandfathersMasterworkCompleted: true, warningR2StasisSetupDone: true }
+- name: 'Generation 3, Warning, round 2: Hub After Stasis, setup popup'
+  start: Gen3_Warning_R2_HubAfterStasis
+  vars: { playerCount: 3, players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' } }
+- name: 'Generation 3, Warning, round 2: Natural Time Shift, setup popup'
+  start: Gen3_Warning_R2_NaturalTimeShift
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' } }
+  popup: { key: Click_ToContinue, layout: 'setup' }
+- name: 'Generation 3, Warning, round 3: Hub, setup popup'
+  start: Gen3_Warning_R3_Hub
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, timeShiftPage: 20 }
+- name: 'Generation 3, Warning, round 3: Hub After Stasis'
+  start: Gen3_Warning_R3_HubAfterStasis
+  vars: { playerCount: 3, players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }, greatGrandfathersMasterworkCompleted: true }
+- name: 'Generation 3, Warning, round 3: Hub After Stasis, setup popup'
+  start: Gen3_Warning_R3_HubAfterStasis
+  vars: { playerCount: 3, players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' } }
+- name: 'Generation 3, Warning: Time Shift 01 Shift, setup popup'
+  start: Gen3_Warning_TimeShift_01_Shift
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' } }
+  popup: { key: Click_ToContinue, layout: 'setup' }
+- name: 'Generation 3, Warning: Timeline Stabilized, setup popup'
+  start: Gen3_Warning_TimelineStabilized
+  vars: { playerCount: 3, players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' } }
+  popup: { key: Click_ToContinue, layout: 'setup' }
+# Intro
+- name: 'Intro, 03: War On The Horizon, setup popup'
+  start: Intro_03_WarOnTheHorizon
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' } }
+  popup: { key: Click_ToContinue, layout: 'setup' }
+# Final scoring
+- name: 'Final scoring, with its title'
+  start: Gen3_Shared_R3_FinalScoring
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' } }
+# The endings
+- name: 'Ending: Behind The Curve'
+  start: Ending_BehindTheCurve
+  vars: { playerCount: 3, winner: 'A', players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' } }
+- name: 'Ending: Giant Success'
+  start: Ending_GiantSuccess
+  vars: { playerCount: 2, winner: 'A', players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, schematicsReleaseCount: 2 }
+- name: 'Ending: History Of Applied Sciences'
+  start: Ending_HistoryOfAppliedSciences
+  vars: { playerCount: 4, winner: 'A', players: ['A', 'B', 'C', 'D'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }, townName: 'Ashford', newMeatName: 'Savoury Surprise' }
+- name: 'Ending: Local Legend'
+  start: Ending_LocalLegend
+  vars: { playerCount: 3, winner: 'A', players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }, peaceEventYesCount: 1 }
+- name: 'Ending: Royal Praise'
+  start: Ending_RoyalPraise
+  vars: { playerCount: 4, winner: 'A', players: ['A', 'B', 'C', 'D'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }, decreeBonusKind: 'benevolent' }
+- name: 'Ending: Timeline Unbound'
+  start: Ending_TimelineUnbound
+  vars: { playerCount: 2, winner: 'A', players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, winningFaction: 'unifiedMonarchists' }
+- name: 'Ending: Tipping The Scales'
+  start: Ending_TippingTheScales
+  vars: { playerCount: 3, winner: 'A', players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' } }
+- name: 'Ending: Wrinkle Within Time'
+  start: Ending_WrinkleWithinTime
+  vars: { playerCount: 3, winner: 'A', players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }, townName: 'Ashford' }

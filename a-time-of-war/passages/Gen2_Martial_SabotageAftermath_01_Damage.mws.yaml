@@ -2,7 +2,7 @@
 ---
 format: 'mws/0.6'
 passage_id: 'Gen2_Martial_SabotageAftermath_01_Damage'
-# ../en-US.restext:1434 | "Cruel Betrayal"
+# ../en-US.restext:1449 | "Cruel Betrayal"
 title: 'restext://Gen2_Martial_SabotageAftermath_01_Damage_Title'
 layout: 'narration'
 nodes:
@@ -14,18 +14,18 @@ nodes:
   else:
   - type: 'let'
     var: '_rnd_sabotageDamage'
-    # ../en-US.restext:1435 | Gen2_Martial_SabotageAftermath_01_Damage_SabotageDamage_1 | "The exterior wall near th..."
-    # ../en-US.restext:1436 | Gen2_Martial_SabotageAftermath_01_Damage_SabotageDamage_2 | "The papers within my labo..."
+    # ../en-US.restext:1450 | Gen2_Martial_SabotageAftermath_01_Damage_SabotageDamage_1 | "The exterior wall near th..."
+    # ../en-US.restext:1451 | Gen2_Martial_SabotageAftermath_01_Damage_SabotageDamage_2 | "The papers within my labo..."
     expr: '["restext://Gen2_Martial_SabotageAftermath_01_Damage_SabotageDamage_1", "restext://Gen2_Martial_SabotageAftermath_01_Damage_SabotageDamage_2"].shuffled("Gen2_Martial_SabotageAftermath_01_Damage_SabotageDamage")[0]'
   - type: 'text'
-    # ../en-US.restext:1437 | "I awoke to discover a sec..."
+    # ../en-US.restext:1452 | "I awoke to discover a sec..."
     value: 'restext://Gen2_Martial_SabotageAftermath_01_Damage_Narrative_01'
     lets:
     - '_rnd_sabotageDamage'
   - type: 'break'
     style: 'paragraph'
   - type: 'text'
-    # ../en-US.restext:1438 | "Though the repairs would ..."
+    # ../en-US.restext:1453 | "Though the repairs would ..."
     value: 'restext://Gen2_Martial_SabotageAftermath_01_Damage_Narrative_02'
   - type: 'break'
     style: 'paragraph'
@@ -34,9 +34,10 @@ nodes:
     # ../en-US.restext:22 | "Click to continue..."
     label: 'restext://Click_ToContinue'
     target: 'Gen2_Martial_SabotageAftermath_02_Response' # ./Gen2_Martial_SabotageAftermath_02_Response.mws.yaml
-    # ../en-US.restext:270 | "Close"
+    # ../en-US.restext:275 | "Close"
     okay: 'restext://UIButton_Close'
-    snapshot: true
+    # ../en-US.restext:1456 | "A Noble Retort"
+    snapshot: 'restext://Gen2_Martial_SabotageAftermath_01_Damage_Timeline'
     header:
     - type: 'image'
       asset: 'image://setup/ScoreTrackMarker'
@@ -46,9 +47,9 @@ nodes:
       if: 'rand_between(0, 1, "Gen2_Martial_SabotageAftermath_01_Damage_ExperimentLoss") == 1'
       then:
       - type: 'text'
-        # ../en-US.restext:1440 | "{playerName[sabotagedPlay..."
+        # ../en-US.restext:1455 | "{playerName[sabotagedPlay..."
         value: 'restext://Gen2_Martial_SabotageAftermath_01_Damage_Directive_LoseVPAndExperiment'
       else:
       - type: 'text'
-        # ../en-US.restext:1439 | "{playerName[sabotagedPlay..."
+        # ../en-US.restext:1454 | "{playerName[sabotagedPlay..."
         value: 'restext://Gen2_Martial_SabotageAftermath_01_Damage_Directive_LoseVP'

@@ -226,3 +226,26 @@ tests:
   steps:
   - follow: { target: Gen2_TimeTravel_R3_GenerationEnd_05_TimeParadoxCards }
   - expect: { passage: Gen2_TimeTravel_R3_GenerationEnd_05_TimeParadoxCards }
+
+- name: 'The schematics are repaired, and the guard was visited, so the duplicate comes before round 2'
+  start: Gen2_TimeTravel_R1_RepairSchematics
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 4
+    guardVisited: true
+  steps:
+  - accept: Click_ToContinue
+  - expect: { passage: Gen2_TimeTravel_R1_Duplicate_01_Encounter }
+
+- name: 'The schematics are repaired, and nobody visited the guard, so round 2 is next'
+  start: Gen2_TimeTravel_R1_RepairSchematics
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 4
+  steps:
+  - accept: Click_ToContinue
+  - expect: { passage: Gen2_TimeTravel_R2_Hub }

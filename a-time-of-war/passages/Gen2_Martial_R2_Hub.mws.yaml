@@ -2,9 +2,9 @@
 ---
 format: 'mws/0.6'
 passage_id: 'Gen2_Martial_R2_Hub'
-# ../en-US.restext:244 | "Martial Law"
+# ../en-US.restext:249 | "Martial Law"
 title: 'restext://Title_MartialLaw'
-# ../en-US.restext:246 | "Middle Years"
+# ../en-US.restext:251 | "Middle Years"
 subtitle: 'restext://Title_MiddleYears'
 tags:
 - 'HUB'
@@ -12,8 +12,8 @@ layout: 'hub_middle'
 nodes:
 - type: 'let'
   var: 'losingFactionText'
-  # ../en-US.restext:266 | Faction_UnifiedMonarchists | "Unified Monarchists"
-  # ../en-US.restext:254 | Faction_Separatists | "Separatists"
+  # ../en-US.restext:271 | Faction_UnifiedMonarchists | "Unified Monarchists"
+  # ../en-US.restext:259 | Faction_Separatists | "Separatists"
   expr: 'losingFaction == "unifiedMonarchists" ? "restext://Faction_UnifiedMonarchists" : "restext://Faction_Separatists"'
 # ../.source/ATimeofWar_Eng_v8.cs:3861
 - type: 'assign'
@@ -43,7 +43,7 @@ nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:3870
     - type: 'popup'
       layout: 'setup'
-      # ../en-US.restext:269 | "Accept"
+      # ../en-US.restext:274 | "Accept"
       okay: 'restext://UIButton_Accept'
       header:
       # ../.source/ATimeofWar_Eng_v8.cs:3874
@@ -120,7 +120,7 @@ nodes:
         value: 'restext://Directive_PlaceOnBarracksNoBonus'
     else:
     - type: 'section'
-      # ../en-US.restext:451 | "**NEW Incentive - Barracks**"
+      # ../en-US.restext:457 | "**NEW Incentive - Barracks**"
       title: 'restext://Gen2_Martial_R2_Hub_Heading'
       style: 'hub-card'
       content:
@@ -133,11 +133,11 @@ nodes:
         if: 'separatistBarracksIncentive2 == "gainKnowledge"'
         then:
         - type: 'text'
-          # ../en-US.restext:449 | "When placing a piece on t..."
+          # ../en-US.restext:455 | "When placing a piece on t..."
           value: 'restext://Gen2_Martial_R2_Hub_Directive_SeparatistIncentive_GainKnowledge'
         else:
         - type: 'text'
-          # ../en-US.restext:450 | "When placing a piece on t..."
+          # ../en-US.restext:456 | "When placing a piece on t..."
           value: 'restext://Gen2_Martial_R2_Hub_Directive_SeparatistIncentive_BuyCaretaker'
   - type: 'break'
     style: 'paragraph'
@@ -156,7 +156,7 @@ nodes:
     # ../en-US.restext:29 | "Click here for an explana..."
     label: 'restext://Click_HereForOutpostExplanation'
     target: 'Gen2_Martial_OutpostRules' # ./Gen2_Martial_OutpostRules.mws.yaml
-    snapshot: true
+    snapshot: false
   # ../.source/ATimeofWar_Eng_v8.cs:4030
   - type: 'break'
     style: 'paragraph'
@@ -166,9 +166,9 @@ nodes:
     # ../en-US.restext:24 | "Click here at the end of ..."
     label: 'restext://Click_EndRound_NextRound'
     target: '${nextPassage}'
-    # ../en-US.restext:270 | "Close"
+    # ../en-US.restext:275 | "Close"
     okay: 'restext://UIButton_Close'
-    snapshot: true
+    snapshot: '{timelineTitle}'
     onclose:
     - type: 'conditional'
       if: 'winningFaction == "unifiedMonarchists"'
@@ -179,10 +179,18 @@ nodes:
         - type: 'let'
           var: 'nextPassage'
           expr: '"Gen2_Martial_R2_FortuitousLetter_01_Delivery"'
+        - type: 'let'
+          var: 'timelineTitle'
+          # ../en-US.restext:458 | "A Fortuitous Letter"
+          expr: '"restext://Gen2_Martial_R2_Hub_Timeline_FortuitousLetter"'
         else:
         - type: 'let'
           var: 'nextPassage'
           expr: '"Gen2_Martial_R2_AfternoonTea_01_Invitation"'
+        - type: 'let'
+          var: 'timelineTitle'
+          # ../en-US.restext:978 | "Afternoon Tea"
+          expr: '"restext://Gen2_Martial_R2_AfternoonTea_01_Invitation_Title"'
       else:
       - type: 'conditional'
         if: 'destroyedBuildingCount == 1'
@@ -190,14 +198,22 @@ nodes:
         - type: 'let'
           var: 'nextPassage'
           expr: '"Gen2_Martial_R2_Sabotage_01_SecondOffer"'
+        - type: 'let'
+          var: 'timelineTitle'
+          # ../en-US.restext:231 | "A Time for Sabotage"
+          expr: '"restext://Timeline_ATimeForSabotage"'
         else:
         - type: 'let'
           var: 'nextPassage'
           expr: '"Gen2_Martial_R2_Sabotage_01_Offer"'
+        - type: 'let'
+          var: 'timelineTitle'
+          # ../en-US.restext:231 | "A Time for Sabotage"
+          expr: '"restext://Timeline_ATimeForSabotage"'
     content:
     - type: 'let'
       var: 'title'
-      # ../en-US.restext:256 | "Special Setup"
+      # ../en-US.restext:261 | "Special Setup"
       expr: '"restext://Title_SpecialSetup"'
     - type: 'let'
       var: 'completedRound'

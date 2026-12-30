@@ -6,12 +6,12 @@ layout: 'narration'
 nodes:
 - type: 'let'
   var: 'losingFactionText'
-  # ../en-US.restext:266 | Faction_UnifiedMonarchists | "Unified Monarchists"
-  # ../en-US.restext:254 | Faction_Separatists | "Separatists"
+  # ../en-US.restext:271 | Faction_UnifiedMonarchists | "Unified Monarchists"
+  # ../en-US.restext:259 | Faction_Separatists | "Separatists"
   expr: 'losingFaction == "unifiedMonarchists" ? "restext://Faction_UnifiedMonarchists" : "restext://Faction_Separatists"'
 # ../.source/ATimeofWar_Eng_v8.cs:17891
 - type: 'text'
-  # ../en-US.restext:1134 | "**Carefully hand this Sto..."
+  # ../en-US.restext:1148 | "**Carefully hand this Sto..."
   value: 'restext://Gen2_Martial_R1_Sabotage_01_Offer_Directive'
 # ../.source/ATimeofWar_Eng_v8.cs:17899
 - type: 'break'
@@ -21,7 +21,7 @@ nodes:
   # ../en-US.restext:33 | "Once you are ready, click..."
   label: 'restext://Click_RevealSecretConversation'
   layout: 'reveal'
-  # ../en-US.restext:270 | "Close"
+  # ../en-US.restext:275 | "Close"
   cancel: 'restext://UIButton_Close'
   snapshot: true
   content:
@@ -40,7 +40,7 @@ nodes:
     style: 'paragraph'
   # ../.source/ATimeofWar_Eng_v8.cs:17919
   - type: 'text'
-    # ../en-US.restext:1135 | "It was time to strike whi..."
+    # ../en-US.restext:1149 | "It was time to strike whi..."
     value: 'restext://Gen2_Martial_R1_Sabotage_01_Offer_Narrative'
     lets:
     - 'losingFactionText'
@@ -66,7 +66,7 @@ nodes:
     if: 'playerCount > 2'
     then:
     - type: 'link'
-      # ../en-US.restext:1136 | "I chose to sabotage one o..."
+      # ../en-US.restext:1150 | "I chose to sabotage one o..."
       label: 'restext://Gen2_Martial_R1_Sabotage_01_Offer_Choice_SabotageCousin'
       target: 'Gen2_Martial_Sabotage_02_SignIn' # ./Gen2_Martial_Sabotage_02_SignIn.mws.yaml
       snapshot: true
@@ -77,4 +77,4 @@ nodes:
     # ../en-US.restext:8 | "Instead, I chose to absta..."
     label: 'restext://Choice_AbstainFocusStudies'
     target: 'Gen2_Martial_Sabotage_04_Abstain' # ./Gen2_Martial_Sabotage_04_Abstain.mws.yaml
-    snapshot: true
+    snapshot: false

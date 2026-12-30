@@ -6,8 +6,8 @@ layout: 'narration'
 nodes:
 - type: 'let'
   var: 'losingFactionCrestText'
-  # ../en-US.restext:288 | Crest_Sickle | "Sickle"
-  # ../en-US.restext:287 | Crest_Shield | "Shield"
+  # ../en-US.restext:293 | Crest_Sickle | "Sickle"
+  # ../en-US.restext:292 | Crest_Shield | "Shield"
   expr: 'losingFactionCrest == "sickle" ? "restext://Crest_Sickle" : "restext://Crest_Shield"'
 # ../.source/ATimeofWar_Eng_v8.cs:12327
 - type: 'text'
@@ -23,26 +23,26 @@ nodes:
   # ../en-US.restext:33 | "Once you are ready, click..."
   label: 'restext://Click_RevealSecretConversation'
   layout: 'reveal'
-  # ../en-US.restext:270 | "Close"
+  # ../en-US.restext:275 | "Close"
   cancel: 'restext://UIButton_Close'
   snapshot: true
   content:
   # ../.source/ATimeofWar_Eng_v8.cs:12348
   - type: 'text'
-    # ../en-US.restext:825 | "**A Fortuitous Letter?**"
+    # ../en-US.restext:832 | "**A Fortuitous Letter?**"
     value: 'restext://Gen3_Warning_R2_FortuitousLetter_01_Delivery_Heading'
   # ../.source/ATimeofWar_Eng_v8.cs:12350
   - type: 'break'
   # ../.source/ATimeofWar_Eng_v8.cs:12351
   - type: 'text'
-    # ../en-US.restext:826 | "One morning under a swirl..."
+    # ../en-US.restext:833 | "One morning under a swirl..."
     value: 'restext://Gen3_Warning_R2_FortuitousLetter_01_Delivery_Narrative'
   # ../.source/ATimeofWar_Eng_v8.cs:12352
   - type: 'break'
     style: 'paragraph'
   # ../.source/ATimeofWar_Eng_v8.cs:12354
   - type: 'text'
-    # ../en-US.restext:827 | "\"Which flag do you fly?\..."
+    # ../en-US.restext:834 | "\"Which flag do you fly?\..."
     value: 'restext://Gen3_Warning_R2_FortuitousLetter_01_Delivery_Prompt'
   # ../.source/ATimeofWar_Eng_v8.cs:12359
   - type: 'break'
@@ -51,7 +51,7 @@ nodes:
     # ../en-US.restext:17 | "Separatists."
     label: 'restext://Choice_SeparatistsPeriod'
     target: '${losingFaction == "separatists" ? "Gen3_Warning_R2_FortuitousLetter_02_UndergroundContacts" : "Gen3_Warning_R2_FortuitousLetter_02_NoConsequence"}' # ./Gen3_Warning_R2_FortuitousLetter_02_UndergroundContacts.mws.yaml, ./Gen3_Warning_R2_FortuitousLetter_02_NoConsequence.mws.yaml
-    snapshot: true
+    snapshot: false
   # ../.source/ATimeofWar_Eng_v8.cs:12363
   - type: 'break'
   # ../.source/ATimeofWar_Eng_v8.cs:12364
@@ -59,4 +59,4 @@ nodes:
     # ../en-US.restext:19 | "Unified Monarchists."
     label: 'restext://Choice_UnifiedMonarchistsPeriod'
     target: '${losingFaction == "unifiedMonarchists" ? "Gen3_Warning_R2_FortuitousLetter_02_UndergroundContacts" : "Gen3_Warning_R2_FortuitousLetter_02_NoConsequence"}' # ./Gen3_Warning_R2_FortuitousLetter_02_UndergroundContacts.mws.yaml, ./Gen3_Warning_R2_FortuitousLetter_02_NoConsequence.mws.yaml
-    snapshot: true
+    snapshot: false

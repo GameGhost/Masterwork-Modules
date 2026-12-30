@@ -2,7 +2,7 @@
 ---
 format: 'mws/0.6'
 passage_id: 'Gen1_TakeSides_R3_GenerationEnd_04_VillageDevastated'
-# ../en-US.restext:1302 | "Under Unfortunate Circums..."
+# ../en-US.restext:1317 | "Under Unfortunate Circums..."
 title: 'restext://Gen1_TakeSides_R3_GenerationEnd_04_VillageDevastated_Title'
 tags:
 - 'END'
@@ -10,24 +10,24 @@ layout: 'narration'
 nodes:
 - type: 'let'
   var: 'winningFactionText'
-  # ../en-US.restext:266 | Faction_UnifiedMonarchists | "Unified Monarchists"
-  # ../en-US.restext:254 | Faction_Separatists | "Separatists"
+  # ../en-US.restext:271 | Faction_UnifiedMonarchists | "Unified Monarchists"
+  # ../en-US.restext:259 | Faction_Separatists | "Separatists"
   expr: 'winningFaction == "unifiedMonarchists" ? "restext://Faction_UnifiedMonarchists" : "restext://Faction_Separatists"'
 # ../.source/ATimeofWar_Eng_v8.cs:20138
 - type: 'popup'
   layout: 'end_of_generation'
-  # ../en-US.restext:271 | "Confirm"
+  # ../en-US.restext:276 | "Confirm"
   okay: 'restext://UIButton_Confirm'
   content:
   - type: 'text'
-    # ../en-US.restext:1303 | "Perform the End of the Ge..."
+    # ../en-US.restext:1318 | "Perform the End of the Ge..."
     value: 'restext://Gen1_TakeSides_R3_GenerationEnd_04_VillageDevastated_Directive'
   - type: 'let'
     var: 'generation'
     expr: '3'
 # ../.source/ATimeofWar_Eng_v8.cs:20140
 - type: 'text'
-  # ../en-US.restext:1304 | "Today, I write these word..."
+  # ../en-US.restext:1319 | "Today, I write these word..."
   value: 'restext://Gen1_TakeSides_R3_GenerationEnd_04_VillageDevastated_Narrative_01'
 # ../.source/ATimeofWar_Eng_v8.cs:20141
 - type: 'break'
@@ -38,14 +38,14 @@ nodes:
   then:
   # ../.source/ATimeofWar_Eng_v8.cs:20145
   - type: 'text'
-    # ../en-US.restext:1306 | "Unfortunately, the {winni..."
+    # ../en-US.restext:1321 | "Unfortunately, the {winni..."
     value: 'restext://Gen1_TakeSides_R3_GenerationEnd_04_VillageDevastated_Narrative_BarracksBuilt'
     lets:
     - 'winningFactionText'
   else:
   # ../.source/ATimeofWar_Eng_v8.cs:20154
   - type: 'text'
-    # ../en-US.restext:1305 | "Without the support of th..."
+    # ../en-US.restext:1320 | "Without the support of th..."
     value: 'restext://Gen1_TakeSides_R3_GenerationEnd_04_VillageDevastated_Narrative_BarracksNotBuilt'
     lets:
     - 'winningFactionText'
@@ -54,7 +54,7 @@ nodes:
   style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:20161
 - type: 'text'
-  # ../en-US.restext:1307 | "But even with my final br..."
+  # ../en-US.restext:1322 | "But even with my final br..."
   value: 'restext://Gen1_TakeSides_R3_GenerationEnd_04_VillageDevastated_Narrative_02'
 # ../.source/ATimeofWar_Eng_v8.cs:20164
 - type: 'break'
@@ -64,4 +64,4 @@ nodes:
   # ../en-US.restext:22 | "Click to continue..."
   label: 'restext://Click_ToContinue'
   target: 'Gen2_TimeTravel_R1_Intro_01_TownInShambles' # ./Gen2_TimeTravel_R1_Intro_01_TownInShambles.mws.yaml
-  snapshot: true
+  snapshot: false
