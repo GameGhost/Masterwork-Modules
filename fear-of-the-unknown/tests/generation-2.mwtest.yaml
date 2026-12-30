@@ -318,9 +318,29 @@ tests:
   - follow: { target: Gen2_Foreign_TownHallRules }
   - follow: Click_ToContinue
   - expect: { passage: Gen2_Foreign_R1_Hub }
-  - follow: { target: Gen2_Foreign_R1_BankAndLibraryRules }
+  - follow: { target: Gen2_Foreign_BankAndLibraryRules }
   - follow: Click_ToContinue
   - expect: { passage: Gen2_Foreign_R1_Hub }
+
+- name: 'Foreign, round 2: the rules for the Bank and the Library lead back to round 2'
+  start: Gen2_Foreign_R2_Hub
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, secondHexedLocation: 'park', killedTownsperson: 'butcher' }
+  steps:
+  - expect: { shows: [Gen2_Foreign_R1_Hub_Heading_BankAndLibrary] }
+  - follow: { target: Gen2_Foreign_BankAndLibraryRules }
+  - expect: { shows: [Gen2_Foreign_BankAndLibraryRules_Directive_ButcherKilled], hides: [Gen2_Foreign_BankAndLibraryRules_Directive_BlacksmithKilled] }
+  - follow: Click_ToContinue
+  - expect: { passage: Gen2_Foreign_R2_Hub }
+
+- name: 'Foreign, round 3: the rules for the Bank and the Library lead back to round 3'
+  start: Gen2_Foreign_R3_Hub
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, witchHuntOutcome: 'innocentKilled', killedTownsperson: 'blacksmith' }
+  steps:
+  - expect: { shows: [Gen2_Foreign_R1_Hub_Heading_BankAndLibrary] }
+  - follow: { target: Gen2_Foreign_BankAndLibraryRules }
+  - expect: { shows: [Gen2_Foreign_BankAndLibraryRules_Directive_BlacksmithKilled], hides: [Gen2_Foreign_BankAndLibraryRules_Directive_ButcherKilled] }
+  - follow: Click_ToContinue
+  - expect: { passage: Gen2_Foreign_R3_Hub }
 
 - name: 'Foreign, round 1: fortune at 35VP comes once, and play goes back to round 1'
   start: Gen2_Foreign_R1_Hub
