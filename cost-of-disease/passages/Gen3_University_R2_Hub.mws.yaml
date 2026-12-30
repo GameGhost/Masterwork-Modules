@@ -10,6 +10,23 @@ tags:
 - 'HUB'
 layout: 'hub_middle'
 nodes:
+- type: 'switch'
+  on: 'playerCount'
+  cases:
+  - match: 2
+    nodes:
+    - type: 'let'
+      var: 'playerCountText'
+      expr: '"restext://Number_Two_Lower"'
+  - match: 3
+    nodes:
+    - type: 'let'
+      var: 'playerCountText'
+      expr: '"restext://Number_Three_Lower"'
+  default:
+  - type: 'let'
+    var: 'playerCountText'
+    expr: '"restext://Number_Four_Lower"'
 # ../.source/TheCostofDisease_Eng_v10.cs:5579
 - type: 'assign'
   var: 'round'
@@ -37,6 +54,8 @@ nodes:
   - type: 'text'
     # ../en-US.restext:266 | "The scientific world has ..."
     value: 'restext://Narrative_ScientificWorldNotices'
+    lets:
+    - 'playerCountText'
   # ../.source/TheCostofDisease_Eng_v10.cs:5620
   - type: 'break'
     style: 'paragraph'

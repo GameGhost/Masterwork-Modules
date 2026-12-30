@@ -9,16 +9,16 @@ tags:
 layout: 'narration'
 nodes:
 # ../.source/TheCostofDisease_Eng_v10.cs:24150
-- type: 'assign'
+- type: 'let'
   var: 'angryMobStory'
-  expr: 'rand_between(1, 2, "Gen3_Prosperity_AngryMobMessage_AngryMobStory")'
+  expr: '["werewolfVisit", "screamingWoman"][rand_between(0, 1, "Gen3_Prosperity_AngryMobMessage_AngryMobStory")]'
 # ../.source/TheCostofDisease_Eng_v10.cs:24151
 - type: 'assign'
   var: 'generationThreeSetupShown'
-  expr: '1'
+  expr: 'true'
 # ../.source/TheCostofDisease_Eng_v10.cs:24153
 - type: 'conditional'
-  if: 'angryMobStory == 1'
+  if: 'angryMobStory == "werewolfVisit"'
   then:
   # ../.source/TheCostofDisease_Eng_v10.cs:24155
   - type: 'text'

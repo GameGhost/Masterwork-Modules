@@ -21,15 +21,15 @@ nodes:
   - '_rnd_caseNumber3'
   - '_rnd_caseFileNumber3'
 # ../.source/TheCostofDisease_Eng_v10.cs:6418
-- type: 'assign'
-  var: 'barventureStory3'
-  expr: 'rand_between(1, 2, "Gen3_NoUniversity_Barventure_FortuneTeller_BarventureStory3")'
+- type: 'let'
+  var: 'barventureStory'
+  expr: '["romanticAdvances", "tobaccoErrand"][rand_between(0, 1, "Gen3_NoUniversity_Barventure_FortuneTeller_BarventureStory3")]'
 # ../.source/TheCostofDisease_Eng_v10.cs:6417
 - type: 'break'
   style: 'paragraph'
 # ../.source/TheCostofDisease_Eng_v10.cs:6420
 - type: 'conditional'
-  if: 'barventureStory3 == 1'
+  if: 'barventureStory == "romanticAdvances"'
   then:
   # ../.source/TheCostofDisease_Eng_v10.cs:6422
   - type: 'text'

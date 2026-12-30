@@ -1,45 +1,50 @@
 ﻿---
+types:
+  alignment: { values: ['good', 'evil'] }
+  # The Fraternity of Hunters and the Order of St. Hubertus.
+  faction: { values: ['hunters', 'wolves'] }
+  # The suspicious buildings that open in the epidemic.
+  building: { values: ['hardwareStore', 'wireService', 'bookStore', 'warehouse', 'petStore'] }
+  discipline: { values: ['biology', 'chemistry', 'engineering', 'occult'] }
+  # A letter of the secret meetings. Its password works once.
+  letterCard:
+    fields:
+      number: 'int'
+      holder: 'player'
+      used: 'bool'
+  masterworkType: { values: ['creature', 'power', 'robot', 'weapon', 'medicine', 'drug', 'demon', 'ritual'] }
+  # The Masterwork a player plans in Generation III.
+  masterwork:
+    fields:
+      name: 'string'
+      focus: 'discipline'
+      type: 'masterworkType'
+      # The second kind of Knowledge it costs.
+      costKnowledge: 'discipline'
+  # Where a Hunt can go from the crossroads.
+  direction: { values: ['north', 'east', 'west', 'south'] }
+  huntReward:
+    values: ['occultKnowledge', 'chemistryKnowledge', 'biologyKnowledge', 'engineeringKnowledge', 'chemicals', 'animals', 'gears', 'money']
+  # What becomes of the players with an Immortality card.
+  deleteriousEffect: { values: ['caretakerLoss', 'ingredientLoss', 'vpLoss', 'noEffect'] }
 variables:
-  _icon: 'string'
   _ProgressRound: 'int'
-  joinedFaction: { type: 'map', keyType: 'player', itemType: 'string' }
-  angryMobStory: 'int'
-  spotABuilding: 'string'
-  barventureStory1: 'int'
-  barventureStory2: 'int'
-  barventureStory3: 'int'
-  barventureStory4: 'int'
-  barventureStory5: 'int'
-  barventureIntro: 'int'
-  spotBBuilding: 'string'
-  spotCBuilding: 'string'
-  buildingTileNumbers: 'string_array'
-  spotABuildingNumber: 'string'
-  spotBBuildingNumber: 'string'
-  spotCBuildingNumber: 'int'
-  mayorsBuilding: 'string'
+  joinedFaction: { type: 'map', keyType: 'player', itemType: 'faction' }
+  spotABuilding: 'building'
+  spotBBuilding: 'building'
+  spotCBuilding: 'building'
+  mayorsBuilding: { type: 'string', values: ['bank', 'library'] }
   mostCharitablePlayer: 'player'
   charityHeartTokenCount: 'int'
   charityHeartTokenCount_submitted: 'bool'
-  confrontedHunters: 'string'
-  patronageOutcome: 'int'
-  masterworkCostResource: { type: 'map', keyType: 'player', itemType: 'string' }
-  masterworkCostKnowledge: { type: 'map', keyType: 'player', itemType: 'string' }
-  masterworkName: { type: 'map', keyType: 'player', itemType: 'string' }
-  creepyEventResolved: 'int'
-  cureOutcome: 'int'
-  deleteriousEffectSeen1: 'string'
-  deleteriousEffectSeen2: 'string'
-  deleteriousEffectSeen3: 'string'
-  deleteriousEffectSeen4: 'string'
-  devastationStarted: 'int'
-  devastationSetupShown: 'int'
-  huntDirection: 'string'
-  masterworkFocus: { type: 'map', keyType: 'player', itemType: 'string' }
-  diseaseEventOutcome1: 'int'
-  diseaseEventOutcome2: 'string'
-  Gen2_Devastation_R2_DiseaseEvent_next: 'string'
-  deleteriousEffects: 'string_array'
+  confrontedHunters: 'bool'
+  creepyEventResolved: 'bool'
+  cureOutcome: { type: 'string', values: ['yellowFeverCure', 'panacea'] }
+  deleteriousEffectSeen: { type: 'map', keyType: 'deleteriousEffect', itemType: 'bool' }
+  devastationStarted: 'bool'
+  devastationSetupShown: 'bool'
+  huntDirection: 'direction'
+  masterwork: { type: 'map', keyType: 'player', itemType: 'masterwork' }
   Ending_Start_next: 'string'
   spotAExposureCount: 'int'
   spotBExposureCount: 'int'
@@ -49,13 +54,9 @@ variables:
   yellowFeverPatentMoney: 'int'
   yellowFeverPublishVP: 'int'
   creepyEventPlayer: 'player'
-  Gen1_Fever_CreepyEvent_03_Refuse_next: 'string'
-  Gen2_Hospital_R1_Intro_05_AbsentParent_next: 'string'
-  Gen2_Devastation_R1_Intro_04_AbsentParent_next: 'string'
   sanityEventPlayer: 'player'
-  Gen1_Fever_SanityEvent_03_Refuse_next: 'string'
   threeExperimentsPlayer: 'player'
-  generationThreeSetupShown: 'int'
+  generationThreeSetupShown: 'bool'
   exposedBuildingCount: 'int'
   firstHuntPlayer1: 'player'
   firstHuntPlayer2: 'player'
@@ -63,97 +64,85 @@ variables:
   secondHuntPlayer2: 'player'
   huntersJoinedCount: 'int'
   hospitalHeartTokenBase: 'int'
-  hospitalHeartTokenThreshold: 'string'
+  hospitalHeartTokenThreshold: 'int'
   hospitalVisited: { type: 'map', keyType: 'player', itemType: 'bool' }
   hospitalVisitCount: 'int'
-  hospitalVisitReport: 'int'
-  hospitalStarted: 'int'
+  hospitalStarted: 'bool'
   Gen2_Hospital_R3_GenerationEnd_01_NoVisitPenalty_next: 'string'
   hospitalVisitor: 'player'
-  huntBeast: 'string'
+  huntBeast: { type: 'string', values: ['golem', 'manticore', 'moonlightPresence', 'pricolici', 'priest', 'strigoi', 'troll', 'wight'] }
   successfulHuntCount: 'int'
   Gen3_Prosperity_HuntDirection_East_next: 'string'
-  huntersAlignment: 'string'
+  huntersAlignment: 'alignment'
   huntPerspectivePlayer: 'player'
   Gen3_Prosperity_HuntDirection_North_next: 'string'
   unleashedExperimentThreshold: 'int'
-  huntOutcome: 'string'
-  firstHuntChosenReward: 'string'
-  secondHuntChosenReward: 'string'
+  huntOutcome: { type: 'string', values: ['success', 'failure'] }
   Gen3_Prosperity_HuntDirection_South_next: 'string'
   huntExperimentBonusVP: 'int'
   Gen3_Prosperity_HuntDirection_West_next: 'string'
-  immortalityCardStatus: 'string'
-  immortalityMasterworkExperimentInPlay: 'string'
-  absentParentOutcome: 'string'
-  investigatedBuilding: 'string'
-  deathEffectApplied: 'string'
-  letterCardHolders: { type: 'array', itemType: 'player' }
-  letterCardNumbers: 'string_array'
-  letterCardsDealt: 'int'
+  # Set when the players say nobody has an Immortality card.
+  noImmortalityCards: 'bool'
+  immortalityMasterworkExperimentInPlay: 'bool'
+  investigatedBuilding: 'building'
+  deathEffectApplied: 'bool'
+  # The letters dealt, in order: one for each player, then those nobody collects.
+  letterCards: { type: 'array', itemType: 'letterCard' }
+  letterCardsDealt: 'bool'
   immortalScientistCount: 'int'
   achievedImmortality: { type: 'map', keyType: 'player', itemType: 'bool' }
-  lycanthropicStrengthInPlay: 'string'
+  lycanthropicStrengthInPlay: 'bool'
   mayor: 'player'
   secretMeetingPlayer: 'player'
   insanityBonusSpace: 'int'
-  symposiumQuote: 'string'
   mostInvestigationsPlayer: 'player'
   Gen2_Hospital_R3_GenerationEnd_02_NoVisitReward_next: 'string'
-  townOverrun: 'string'
+  townOverrun: 'bool'
   letterCardNumber: { type: 'map', keyType: 'player', itemType: 'int' }
   exposedSpotA: { type: 'map', keyType: 'player', itemType: 'bool' }
   exposedSpotB: { type: 'map', keyType: 'player', itemType: 'bool' }
   exposedSpotC: { type: 'map', keyType: 'player', itemType: 'bool' }
   investigator: 'player'
-  panaceaChoice: 'string'
+  panaceaChoice: { type: 'string', values: ['publish', 'unleash'] }
   panaceaCreator: 'player'
   envelopePassword: 'string'
   envelopePassword_submitted: 'bool'
-  electricalGridVotedDown: 'int'
+  electricalGridVotedDown: 'bool'
   investigationCount: { type: 'map', keyType: 'player', itemType: 'int' }
-  prosperityStarted: 'int'
-  yellowFeverCurePublished: 'string'
-  refusalOutcome: 'string'
-  huntRewards: 'string_array'
-  firstHuntRewardNorth: 'string'
-  firstHuntRewardEast: 'string'
-  firstHuntRewardWest: 'string'
-  firstHuntRewardSouth: 'string'
-  secondHuntRewardNorth: 'string'
-  secondHuntRewardEast: 'string'
-  secondHuntRewardWest: 'string'
-  secondHuntRewardSouth: 'string'
+  prosperityStarted: 'bool'
+  yellowFeverCurePublished: 'bool'
+  # What each direction offers in the two Hunts.
+  firstHuntReward: { type: 'map', keyType: 'direction', itemType: 'huntReward' }
+  secondHuntReward: { type: 'map', keyType: 'direction', itemType: 'huntReward' }
   round: 'int'
   Gen2_Hospital_R3_GenerationEnd_03_ImmortalityFate_next: 'string'
-  sanityEventResolved: 'int'
+  sanityEventResolved: 'bool'
   insanitySpaceChooser: 'player'
-  symposiumField: 'string'
-  scienceAdvancementClaimed: 'int'
-  creepyOfferAccepted: 'string'
-  immortalityMasterworkAsked: 'int'
-  winningFaction: 'string'
+  symposiumField: { type: 'string', values: ['biology', 'chemistry', 'engineering'] }
+  scienceAdvancementClaimed: 'bool'
+  # Unset until the event happens, which it may not.
+  creepyOfferResponse: { type: 'string', values: ['accepted', 'refused'] }
+  immortalityMasterworkAsked: 'bool'
+  winningFaction: 'faction'
   symposiumExperimentThreshold: 'int'
-  Gen2_Hospital_R2_Symposium_04_YellowFeverCheck_next: 'string'
-  hunterConfrontationFailed: 'string'
+  hunterConfrontationWon: 'bool'
   Gen3_GloomyGothic_R2_HuntersTax_01_Payment_next: 'string'
-  yellowFeverSetupShown: 'int'
+  yellowFeverSetupShown: 'bool'
   masterworkPlayer: 'player'
-  inheritedDiseaseOutcome: 'int'
-  Gen3_Shared_ImmortalityEffect_02_Draw_next: 'string'
   infinityResearcher: 'player'
   panaceaJournalWriter: 'player'
-  thirtyFiveVPPenalty: 'string'
-  immortalityMasterworkUpgradeInPlay: 'string'
+  thirtyFiveVPPenalty: { type: 'string', values: ['nastyRumors', 'unfortunateAccident'] }
+  immortalityMasterworkUpgradeInPlay: 'bool'
   suspicionMarkerSpace: 'int'
   newMasterworkPlayerNumber: 'int'
-  thirtyFiveVPReached: 'int'
-  hospitalSetupShown: 'int'
-  masterworkType: { type: 'map', keyType: 'player', itemType: 'string' }
-  ultimateDiseaseSucceeded: 'string'
-  universityBuilt: 'string'
-  universityStarted: 'int'
-  vacationOfferAccepted: 'string'
-  vialUsedForChange: 'string'
+  thirtyFiveVPReached: 'bool'
+  hospitalSetupShown: 'bool'
+  ultimateDiseaseSucceeded: 'bool'
+  # Success builds the University. Unset until the Symposium.
+  symposiumOutcome: { type: 'string', values: ['success', 'failure'] }
+  universityStarted: 'bool'
+  # Unset until the event happens, which it may not. extraTurnTaken: a player who refused used their extra turn.
+  vacationOfferResponse: { type: 'string', values: ['accepted', 'refused', 'extraTurnTaken'] }
+  vialUsedForChange: 'bool'
   wolvesJoinedCount: 'int'
-  wolvesAlignment: 'string'
+  wolvesAlignment: 'alignment'

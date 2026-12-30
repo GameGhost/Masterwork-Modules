@@ -5,13 +5,12 @@ passage_id: 'Gen3_Prosperity_R1_Intro_03_Forgiveness'
 # ../en-US.restext:114 | Faction_OrderOfStHubertus_Plain | "Order of St. Hubertus"
 # ../en-US.restext:1573 | Gen3_Prosperity_R1_Intro_03_Forgiveness_Title_WolvesWon | "Forgiveness"
 # ../en-US.restext:1574 | Gen3_Prosperity_R1_Intro_03_Forgiveness_Title_HuntersWon | "Still Wary"
-title: '{winningFaction == "restext://Faction_OrderOfStHubertus_Plain" ? "restext://Gen3_Prosperity_R1_Intro_03_Forgiveness_Title_WolvesWon" : "restext://Gen3_Prosperity_R1_Intro_03_Forgiveness_Title_HuntersWon"}'
+title: '{winningFaction == "wolves" ? "restext://Gen3_Prosperity_R1_Intro_03_Forgiveness_Title_WolvesWon" : "restext://Gen3_Prosperity_R1_Intro_03_Forgiveness_Title_HuntersWon"}'
 layout: 'narration'
 nodes:
 # ../.source/TheCostofDisease_Eng_v10.cs:25445
 - type: 'conditional'
-  # ../en-US.restext:114 | "Order of St. Hubertus"
-  if: 'winningFaction == "restext://Faction_OrderOfStHubertus_Plain"'
+  if: 'winningFaction == "wolves"'
   then:
   # ../.source/TheCostofDisease_Eng_v10.cs:25452
   - type: 'text'
@@ -118,8 +117,7 @@ nodes:
           in: 'players'
           do:
           - type: 'conditional'
-            # ../en-US.restext:116 | "wolves"
-            if: 'joinedFaction[player] == "restext://Faction_Wolves_Lower"'
+            if: 'joinedFaction[player] == "wolves"'
             then:
             - type: 'text'
               # ../en-US.restext:1576 | "{playerName[player]} III ..."

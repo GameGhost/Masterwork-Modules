@@ -7,24 +7,24 @@ title: 'restext://Gen3_NoUniversity_Barventure_Visit_Title'
 layout: 'narration'
 nodes:
 # ../.source/TheCostofDisease_Eng_v10.cs:3673
-- type: 'assign'
+- type: 'let'
   var: 'barventureIntro'
-  expr: 'rand_between(1, 3, "Gen3_NoUniversity_Barventure_Visit_BarventureIntro")'
+  expr: '["localRecords", "legalDocument", "legalNote"][rand_between(0, 2, "Gen3_NoUniversity_Barventure_Visit_BarventureIntro")]'
 # ../.source/TheCostofDisease_Eng_v10.cs:3674
 - type: 'assign'
   var: 'generationThreeSetupShown'
-  expr: '1'
+  expr: 'true'
 # ../.source/TheCostofDisease_Eng_v10.cs:3676
 - type: 'switch'
   on: 'barventureIntro'
   cases:
-  - match: 1
+  - match: 'localRecords'
     nodes:
     # ../.source/TheCostofDisease_Eng_v10.cs:3680
     - type: 'text'
       # ../en-US.restext:558 | "_Local records from this ..."
       value: 'restext://Gen3_NoUniversity_Barventure_Visit_BarventureIntro_1'
-  - match: 2
+  - match: 'legalDocument'
     nodes:
     # ../.source/TheCostofDisease_Eng_v10.cs:3689
     - type: 'text'

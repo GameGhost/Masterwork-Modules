@@ -21,17 +21,17 @@ nodes:
   - '_rnd_caseNumber5'
   - '_rnd_caseFileNumber5'
 # ../.source/TheCostofDisease_Eng_v10.cs:6582
-- type: 'assign'
-  var: 'barventureStory5'
-  expr: 'rand_between(1, 2, "Gen3_NoUniversity_Barventure_Argument_BarventureStory5")'
+- type: 'let'
+  var: 'barventureStory'
+  expr: '["brawl", "surgery"][rand_between(0, 1, "Gen3_NoUniversity_Barventure_Argument_BarventureStory5")]'
 # ../.source/TheCostofDisease_Eng_v10.cs:6581
 - type: 'break'
   style: 'paragraph'
 # ../.source/TheCostofDisease_Eng_v10.cs:6584
 - type: 'switch'
-  on: 'barventureStory5'
+  on: 'barventureStory'
   cases:
-  - match: 1
+  - match: 'brawl'
     nodes:
     # ../.source/TheCostofDisease_Eng_v10.cs:6586
     - type: 'text'
@@ -44,7 +44,7 @@ nodes:
     - type: 'text'
       # ../en-US.restext:682 | "My displeased spouse info..."
       value: 'restext://Gen3_NoUniversity_Barventure_Argument_Narrative_02'
-  - match: 2
+  - match: 'surgery'
     nodes:
     # ../.source/TheCostofDisease_Eng_v10.cs:6598
     - type: 'text'

@@ -4,28 +4,21 @@ format: 'mws/0.6'
 passage_id: 'Gen2_Devastation_R2_DiseaseEvent'
 # ../en-US.restext:1541 | Gen2_Devastation_R2_DiseaseEvent_Title_Cleansing | "A Cleansing"
 # ../en-US.restext:1542 | Gen2_Devastation_R2_DiseaseEvent_Title_WastedPotential | "Wasted Potential"
-title: '{diseaseEventOutcome2 == 1 ? "restext://Gen2_Devastation_R2_DiseaseEvent_Title_Cleansing" : "restext://Gen2_Devastation_R2_DiseaseEvent_Title_WastedPotential"}'
+title: '{diseaseEvent == "cleansing" ? "restext://Gen2_Devastation_R2_DiseaseEvent_Title_Cleansing" : "restext://Gen2_Devastation_R2_DiseaseEvent_Title_WastedPotential"}'
 layout: 'narration'
 nodes:
 # ../.source/TheCostofDisease_Eng_v10.cs:24768
-- type: 'conditional'
-  if: 'Gen2_Devastation_R2_DiseaseEvent_next == "" || Gen2_Devastation_R2_DiseaseEvent_next == 0'
-  then:
-  # ../.source/TheCostofDisease_Eng_v10.cs:24769
-  - type: 'assign'
-    var: 'Gen2_Devastation_R2_DiseaseEvent_next'
-    expr: 'rand_between(1, 2, "Gen2_Devastation_R2_DiseaseEvent_Next")'
 # ../.source/TheCostofDisease_Eng_v10.cs:24770
-- type: 'assign'
-  var: 'diseaseEventOutcome2'
-  expr: 'Gen2_Devastation_R2_DiseaseEvent_next'
+- type: 'let'
+  var: 'diseaseEvent'
+  expr: '["cleansing", "wastedPotential"][rand_between(0, 1, "Gen2_Devastation_R2_DiseaseEvent_Next")]'
 # ../.source/TheCostofDisease_Eng_v10.cs:24771
 - type: 'assign'
   var: 'devastationSetupShown'
-  expr: '0'
+  expr: 'false'
 # ../.source/TheCostofDisease_Eng_v10.cs:24772
 - type: 'conditional'
-  if: 'diseaseEventOutcome2 == 1'
+  if: 'diseaseEvent == "cleansing"'
   then:
   # ../.source/TheCostofDisease_Eng_v10.cs:24779
   - type: 'text'
@@ -39,8 +32,7 @@ nodes:
     layout: 'setup'
     # ../en-US.restext:31 | "Click to continue..."
     label: 'restext://Click_ToContinue'
-    # ../en-US.restext:26 | "yes"
-    target: '${creepyOfferAccepted == "restext://YesNo_Yes" ? "Gen2_Devastation_R2_CreepyAcceptanceVisit_01_Visit" : "Gen2_Devastation_R3_Hub"}' # ./Gen2_Devastation_R2_CreepyAcceptanceVisit_01_Visit.mws.yaml, ./Gen2_Devastation_R3_Hub.mws.yaml
+    target: '${creepyOfferResponse == "accepted" ? "Gen2_Devastation_R2_CreepyAcceptanceVisit_01_Visit" : "Gen2_Devastation_R3_Hub"}' # ./Gen2_Devastation_R2_CreepyAcceptanceVisit_01_Visit.mws.yaml, ./Gen2_Devastation_R3_Hub.mws.yaml
     # ../en-US.restext:340 | "Close"
     okay: 'restext://UIButton_Close'
     snapshot: true
@@ -67,8 +59,7 @@ nodes:
     layout: 'setup'
     # ../en-US.restext:31 | "Click to continue..."
     label: 'restext://Click_ToContinue'
-    # ../en-US.restext:26 | "yes"
-    target: '${creepyOfferAccepted == "restext://YesNo_Yes" ? "Gen2_Devastation_R2_CreepyAcceptanceVisit_01_Visit" : "Gen2_Devastation_R3_Hub"}' # ./Gen2_Devastation_R2_CreepyAcceptanceVisit_01_Visit.mws.yaml, ./Gen2_Devastation_R3_Hub.mws.yaml
+    target: '${creepyOfferResponse == "accepted" ? "Gen2_Devastation_R2_CreepyAcceptanceVisit_01_Visit" : "Gen2_Devastation_R3_Hub"}' # ./Gen2_Devastation_R2_CreepyAcceptanceVisit_01_Visit.mws.yaml, ./Gen2_Devastation_R3_Hub.mws.yaml
     # ../en-US.restext:340 | "Close"
     okay: 'restext://UIButton_Close'
     snapshot: true

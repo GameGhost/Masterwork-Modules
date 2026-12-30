@@ -10,6 +10,87 @@ tags:
 - 'HUB'
 layout: 'hub_late'
 nodes:
+- type: 'switch'
+  on: 'spotABuilding'
+  cases:
+  - match: 'hardwareStore'
+    nodes:
+    - type: 'let'
+      var: 'spotABuildingText'
+      expr: '"restext://Building_HardwareStore"'
+  - match: 'wireService'
+    nodes:
+    - type: 'let'
+      var: 'spotABuildingText'
+      expr: '"restext://Building_WireService"'
+  - match: 'bookStore'
+    nodes:
+    - type: 'let'
+      var: 'spotABuildingText'
+      expr: '"restext://Building_BookStore"'
+  - match: 'warehouse'
+    nodes:
+    - type: 'let'
+      var: 'spotABuildingText'
+      expr: '"restext://Building_Warehouse"'
+  default:
+  - type: 'let'
+    var: 'spotABuildingText'
+    expr: '"restext://Building_PetStore"'
+- type: 'switch'
+  on: 'spotBBuilding'
+  cases:
+  - match: 'hardwareStore'
+    nodes:
+    - type: 'let'
+      var: 'spotBBuildingText'
+      expr: '"restext://Building_HardwareStore"'
+  - match: 'wireService'
+    nodes:
+    - type: 'let'
+      var: 'spotBBuildingText'
+      expr: '"restext://Building_WireService"'
+  - match: 'bookStore'
+    nodes:
+    - type: 'let'
+      var: 'spotBBuildingText'
+      expr: '"restext://Building_BookStore"'
+  - match: 'warehouse'
+    nodes:
+    - type: 'let'
+      var: 'spotBBuildingText'
+      expr: '"restext://Building_Warehouse"'
+  default:
+  - type: 'let'
+    var: 'spotBBuildingText'
+    expr: '"restext://Building_PetStore"'
+- type: 'switch'
+  on: 'spotCBuilding'
+  cases:
+  - match: 'hardwareStore'
+    nodes:
+    - type: 'let'
+      var: 'spotCBuildingText'
+      expr: '"restext://Building_HardwareStore"'
+  - match: 'wireService'
+    nodes:
+    - type: 'let'
+      var: 'spotCBuildingText'
+      expr: '"restext://Building_WireService"'
+  - match: 'bookStore'
+    nodes:
+    - type: 'let'
+      var: 'spotCBuildingText'
+      expr: '"restext://Building_BookStore"'
+  - match: 'warehouse'
+    nodes:
+    - type: 'let'
+      var: 'spotCBuildingText'
+      expr: '"restext://Building_Warehouse"'
+  default:
+  - type: 'let'
+    var: 'spotCBuildingText'
+    expr: '"restext://Building_PetStore"'
 # ../.source/TheCostofDisease_Eng_v10.cs:4467
 - type: 'assign'
   var: 'round'

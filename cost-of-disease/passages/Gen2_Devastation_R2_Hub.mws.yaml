@@ -10,6 +10,87 @@ tags:
 - 'HUB'
 layout: 'hub_middle'
 nodes:
+- type: 'switch'
+  on: 'spotABuilding'
+  cases:
+  - match: 'hardwareStore'
+    nodes:
+    - type: 'let'
+      var: 'spotABuildingText'
+      expr: '"restext://Building_HardwareStore"'
+  - match: 'wireService'
+    nodes:
+    - type: 'let'
+      var: 'spotABuildingText'
+      expr: '"restext://Building_WireService"'
+  - match: 'bookStore'
+    nodes:
+    - type: 'let'
+      var: 'spotABuildingText'
+      expr: '"restext://Building_BookStore"'
+  - match: 'warehouse'
+    nodes:
+    - type: 'let'
+      var: 'spotABuildingText'
+      expr: '"restext://Building_Warehouse"'
+  default:
+  - type: 'let'
+    var: 'spotABuildingText'
+    expr: '"restext://Building_PetStore"'
+- type: 'switch'
+  on: 'spotBBuilding'
+  cases:
+  - match: 'hardwareStore'
+    nodes:
+    - type: 'let'
+      var: 'spotBBuildingText'
+      expr: '"restext://Building_HardwareStore"'
+  - match: 'wireService'
+    nodes:
+    - type: 'let'
+      var: 'spotBBuildingText'
+      expr: '"restext://Building_WireService"'
+  - match: 'bookStore'
+    nodes:
+    - type: 'let'
+      var: 'spotBBuildingText'
+      expr: '"restext://Building_BookStore"'
+  - match: 'warehouse'
+    nodes:
+    - type: 'let'
+      var: 'spotBBuildingText'
+      expr: '"restext://Building_Warehouse"'
+  default:
+  - type: 'let'
+    var: 'spotBBuildingText'
+    expr: '"restext://Building_PetStore"'
+- type: 'switch'
+  on: 'spotCBuilding'
+  cases:
+  - match: 'hardwareStore'
+    nodes:
+    - type: 'let'
+      var: 'spotCBuildingText'
+      expr: '"restext://Building_HardwareStore"'
+  - match: 'wireService'
+    nodes:
+    - type: 'let'
+      var: 'spotCBuildingText'
+      expr: '"restext://Building_WireService"'
+  - match: 'bookStore'
+    nodes:
+    - type: 'let'
+      var: 'spotCBuildingText'
+      expr: '"restext://Building_BookStore"'
+  - match: 'warehouse'
+    nodes:
+    - type: 'let'
+      var: 'spotCBuildingText'
+      expr: '"restext://Building_Warehouse"'
+  default:
+  - type: 'let'
+    var: 'spotCBuildingText'
+    expr: '"restext://Building_PetStore"'
 # ../.source/TheCostofDisease_Eng_v10.cs:4611
 - type: 'assign'
   var: 'round'
@@ -47,18 +128,24 @@ nodes:
     - type: 'text'
       # ../en-US.restext:591 | "Place the Building marked..."
       value: 'restext://Gen2_Devastation_R2_Hub_Directive_03'
+      lets:
+      - 'spotABuildingText'
     # ../.source/TheCostofDisease_Eng_v10.cs:4654
     - type: 'break'
     # ../.source/TheCostofDisease_Eng_v10.cs:4655
     - type: 'text'
       # ../en-US.restext:592 | "Place the Building marked..."
       value: 'restext://Gen2_Devastation_R2_Hub_Directive_04'
+      lets:
+      - 'spotBBuildingText'
     # ../.source/TheCostofDisease_Eng_v10.cs:4662
     - type: 'break'
     # ../.source/TheCostofDisease_Eng_v10.cs:4663
     - type: 'text'
       # ../en-US.restext:593 | "Place the Building marked..."
       value: 'restext://Gen2_Devastation_R2_Hub_Directive_05'
+      lets:
+      - 'spotCBuildingText'
     # ../.source/TheCostofDisease_Eng_v10.cs:4670
     - type: 'break'
       style: 'paragraph'

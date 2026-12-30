@@ -6,6 +6,23 @@ passage_id: 'Gen2_Hospital_R2_Symposium_02_Lectures'
 title: 'restext://Gen2_Hospital_R2_Symposium_02_Lectures_Title'
 layout: 'narration'
 nodes:
+- type: 'switch'
+  on: 'symposiumField'
+  cases:
+  - match: 'biology'
+    nodes:
+    - type: 'let'
+      var: 'symposiumFieldText'
+      expr: '"restext://Focus_Biology"'
+  - match: 'chemistry'
+    nodes:
+    - type: 'let'
+      var: 'symposiumFieldText'
+      expr: '"restext://Focus_Chemistry"'
+  default:
+  - type: 'let'
+    var: 'symposiumFieldText'
+    expr: '"restext://Focus_Engineering"'
 # ../.source/TheCostofDisease_Eng_v10.cs:27434
 - type: 'switch'
   on: 'playerCount'
@@ -36,15 +53,13 @@ nodes:
 - type: 'switch'
   on: 'symposiumField'
   cases:
-  # ../en-US.restext:118 | "Biology"
-  - match: 'restext://Focus_Biology'
+  - match: 'biology'
     nodes:
     # ../.source/TheCostofDisease_Eng_v10.cs:27459
     - type: 'text'
       # ../en-US.restext:1671 | "biologists"
       value: 'restext://Gen2_Hospital_R2_Symposium_02_Lectures_Narrative_Biology_Fragment'
-  # ../en-US.restext:121 | "Chemistry"
-  - match: 'restext://Focus_Chemistry'
+  - match: 'chemistry'
     nodes:
     # ../.source/TheCostofDisease_Eng_v10.cs:27463
     - type: 'text'

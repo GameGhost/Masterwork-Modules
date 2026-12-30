@@ -16,7 +16,14 @@ tests:
       vars: { letterCardNumber: { A: 3, B: 1, C: 5, D: 2 } }
   - accept: Click_HereToContinue
   - expect:
-      vars: { letterCardNumber: { A: 3, B: 1, C: 5, D: 2 }, letterCardHolders: ['A', 'B', 'C', 'D', 'C'] }
+      vars:
+        letterCardNumber: { A: 3, B: 1, C: 5, D: 2 }
+        letterCards:
+        - { number: 3, holder: 'A' }
+        - { number: 1, holder: 'B' }
+        - { number: 5, holder: 'C' }
+        - { number: 2, holder: 'D' }
+        - { number: 6, holder: 'C' }
 
 - name: 'Two players: each holds the letter the popup gave them'
   start: Gen2_Devastation_R1_Intro_03_LetterCards
@@ -30,7 +37,13 @@ tests:
   steps:
   - accept: Click_HereToContinue
   - expect:
-      vars: { letterCardHolders: ['A', 'B', 'B', 'B', 'B'] }
+      vars:
+        letterCards:
+        - { number: 6, holder: 'A' }
+        - { number: 2, holder: 'B' }
+        - { number: 4, holder: 'B' }
+        - { number: 1, holder: 'B' }
+        - { number: 3, holder: 'B' }
 
 - name: 'Three players: each holds the letter the popup gave them'
   start: Gen2_Devastation_R1_Intro_03_LetterCards
@@ -44,4 +57,10 @@ tests:
   steps:
   - accept: Click_HereToContinue
   - expect:
-      vars: { letterCardHolders: ['A', 'B', 'C', 'A', 'A'] }
+      vars:
+        letterCards:
+        - { number: 2, holder: 'A' }
+        - { number: 5, holder: 'B' }
+        - { number: 1, holder: 'C' }
+        - { number: 6, holder: 'A' }
+        - { number: 4, holder: 'A' }

@@ -6,6 +6,48 @@ passage_id: 'Gen3_Prosperity_Hunt_04_Success'
 title: 'restext://Gen3_Prosperity_Hunt_04_Success_Title'
 layout: 'narration'
 nodes:
+- type: 'switch'
+  on: 'huntBeast'
+  cases:
+  - match: 'golem'
+    nodes:
+    - type: 'let'
+      var: 'huntBeastText'
+      expr: '"restext://HuntBeast_Golem"'
+  - match: 'manticore'
+    nodes:
+    - type: 'let'
+      var: 'huntBeastText'
+      expr: '"restext://HuntBeast_Manticore"'
+  - match: 'moonlightPresence'
+    nodes:
+    - type: 'let'
+      var: 'huntBeastText'
+      expr: '"restext://HuntBeast_MoonlightPresence"'
+  - match: 'pricolici'
+    nodes:
+    - type: 'let'
+      var: 'huntBeastText'
+      expr: '"restext://HuntBeast_Pricolici"'
+  - match: 'priest'
+    nodes:
+    - type: 'let'
+      var: 'huntBeastText'
+      expr: '"restext://HuntBeast_Priest"'
+  - match: 'strigoi'
+    nodes:
+    - type: 'let'
+      var: 'huntBeastText'
+      expr: '"restext://HuntBeast_Strigoi"'
+  - match: 'troll'
+    nodes:
+    - type: 'let'
+      var: 'huntBeastText'
+      expr: '"restext://HuntBeast_Troll"'
+  default:
+  - type: 'let'
+    var: 'huntBeastText'
+    expr: '"restext://HuntBeast_Wight"'
 # ../.source/TheCostofDisease_Eng_v10.cs:28780
 - type: 'let'
   var: '_rnd_huntSuccessReward'
@@ -31,6 +73,7 @@ nodes:
   # ../en-US.restext:1771 | "The foul {huntBeast} emit..."
   value: 'restext://Gen3_Prosperity_Hunt_04_Success_Narrative'
   lets:
+  - 'huntBeastText'
   - '_rnd_beastDeathCry'
 # ../.source/TheCostofDisease_Eng_v10.cs:28799
 - type: 'break'

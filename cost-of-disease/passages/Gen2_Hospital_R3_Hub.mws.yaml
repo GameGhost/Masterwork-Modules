@@ -10,18 +10,34 @@ tags:
 - 'HUB'
 layout: 'hub_late'
 nodes:
+- type: 'switch'
+  on: 'symposiumField'
+  cases:
+  - match: 'biology'
+    nodes:
+    - type: 'let'
+      var: 'symposiumFieldText'
+      expr: '"restext://Focus_Biology"'
+  - match: 'chemistry'
+    nodes:
+    - type: 'let'
+      var: 'symposiumFieldText'
+      expr: '"restext://Focus_Chemistry"'
+  default:
+  - type: 'let'
+    var: 'symposiumFieldText'
+    expr: '"restext://Focus_Engineering"'
 # ../.source/TheCostofDisease_Eng_v10.cs:5011
 - type: 'assign'
   var: 'round'
   expr: '9'
 # ../.source/TheCostofDisease_Eng_v10.cs:5014
 - type: 'conditional'
-  # ../en-US.restext:26 | "yes"
-  if: 'universityBuilt == "restext://YesNo_Yes"'
+  if: 'symposiumOutcome == "success"'
   then:
   # ../.source/TheCostofDisease_Eng_v10.cs:5016
   - type: 'conditional'
-    if: 'hospitalSetupShown == 0'
+    if: '!hospitalSetupShown'
     then:
     # ../.source/TheCostofDisease_Eng_v10.cs:5020
     - type: 'popup'
@@ -36,8 +52,7 @@ nodes:
       content:
       # ../.source/TheCostofDisease_Eng_v10.cs:5026
       - type: 'conditional'
-        # ../en-US.restext:190 | "bank"
-        if: 'mayorsBuilding == "restext://Location_Bank_Lower"'
+        if: 'mayorsBuilding == "bank"'
         then:
         # ../.source/TheCostofDisease_Eng_v10.cs:5028
         - type: 'text'
@@ -78,7 +93,7 @@ nodes:
 - type: 'switch'
   on: 'cureOutcome'
   cases:
-  - match: 0
+  - match: ''
     nodes:
     # ../.source/TheCostofDisease_Eng_v10.cs:5080
     - type: 'section'
@@ -96,7 +111,7 @@ nodes:
         label: 'restext://Click_HereForSpecialMessage_Period'
         target: 'Gen2_Hospital_YellowFeverCure_01_PlayerSelect' # ./Gen2_Hospital_YellowFeverCure_01_PlayerSelect.mws.yaml
         snapshot: true
-  - match: 1
+  - match: 'yellowFeverCure'
     nodes:
     # ../.source/TheCostofDisease_Eng_v10.cs:5101
     - type: 'section'
@@ -114,12 +129,13 @@ nodes:
         label: 'restext://Click_HereForSpecialMessage_Ellipsis'
         target: 'Gen2_Hospital_Panacea_01_PlayerSelect' # ./Gen2_Hospital_Panacea_01_PlayerSelect.mws.yaml
         snapshot: true
+  default: []
 # ../.source/TheCostofDisease_Eng_v10.cs:5118
 - type: 'break'
   style: 'paragraph'
 # ../.source/TheCostofDisease_Eng_v10.cs:5120
 - type: 'conditional'
-  if: 'thirtyFiveVPReached == 0'
+  if: '!thirtyFiveVPReached'
   then:
   # ../.source/TheCostofDisease_Eng_v10.cs:5125
   - type: 'section'
@@ -145,7 +161,7 @@ nodes:
   style: 'paragraph'
 # ../.source/TheCostofDisease_Eng_v10.cs:5143
 - type: 'conditional'
-  if: 'scienceAdvancementClaimed == 0'
+  if: '!scienceAdvancementClaimed'
   then:
   # ../.source/TheCostofDisease_Eng_v10.cs:5147
   - type: 'section'
@@ -157,6 +173,8 @@ nodes:
     - type: 'text'
       # ../en-US.restext:103 | "If a player completes a t..."
       value: 'restext://Disease_3Experiments_Lead'
+      lets:
+      - 'symposiumFieldText'
     # ../.source/TheCostofDisease_Eng_v10.cs:5159
     - type: 'link'
       # ../en-US.restext:607 | "Click here for a special ..."

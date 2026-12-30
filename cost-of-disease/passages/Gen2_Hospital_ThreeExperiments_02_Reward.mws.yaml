@@ -6,6 +6,23 @@ passage_id: 'Gen2_Hospital_ThreeExperiments_02_Reward'
 title: 'restext://Title_AdvancementsIn'
 layout: 'narration'
 nodes:
+- type: 'switch'
+  on: 'symposiumField'
+  cases:
+  - match: 'biology'
+    nodes:
+    - type: 'let'
+      var: 'symposiumFieldText'
+      expr: '"restext://Focus_Biology"'
+  - match: 'chemistry'
+    nodes:
+    - type: 'let'
+      var: 'symposiumFieldText'
+      expr: '"restext://Focus_Chemistry"'
+  default:
+  - type: 'let'
+    var: 'symposiumFieldText'
+    expr: '"restext://Focus_Engineering"'
 # ../.source/TheCostofDisease_Eng_v10.cs:26918
 - type: 'text'
   # ../en-US.restext:1633 | "As the years ambled onwar..."
@@ -21,22 +38,19 @@ nodes:
 - type: 'switch'
   on: 'symposiumField'
   cases:
-  # ../en-US.restext:118 | "Biology"
-  - match: 'restext://Focus_Biology'
+  - match: 'biology'
     nodes:
     # ../.source/TheCostofDisease_Eng_v10.cs:26927
     - type: 'text'
       # ../en-US.restext:1635 | "display of colorful Chemi..."
       value: 'restext://Gen2_Hospital_ThreeExperiments_02_Reward_Narrative_Biology_Fragment'
-  # ../en-US.restext:121 | "Chemistry"
-  - match: 'restext://Focus_Chemistry'
+  - match: 'chemistry'
     nodes:
     # ../.source/TheCostofDisease_Eng_v10.cs:26932
     - type: 'text'
       # ../en-US.restext:1636 | "labyrinthine weaving of r..."
       value: 'restext://Gen2_Hospital_ThreeExperiments_02_Reward_Narrative_Chemistry_Fragment'
-  # ../en-US.restext:124 | "Engineering"
-  - match: 'restext://Focus_Engineering'
+  - match: 'engineering'
     nodes:
     # ../.source/TheCostofDisease_Eng_v10.cs:26937
     - type: 'text'
@@ -46,6 +60,8 @@ nodes:
 - type: 'text'
   # ../en-US.restext:1638 | " Certainly immense stride..."
   value: 'restext://Gen2_Hospital_ThreeExperiments_02_Reward_Narrative_Closing_Fragment'
+  lets:
+  - 'symposiumFieldText'
 # ../.source/TheCostofDisease_Eng_v10.cs:26944
 - type: 'break'
   style: 'paragraph'
@@ -74,10 +90,12 @@ nodes:
   # ../.source/TheCostofDisease_Eng_v10.cs:26986
   - type: 'assign'
     var: 'scienceAdvancementClaimed'
-    expr: '1'
+    expr: 'true'
   # ../.source/TheCostofDisease_Eng_v10.cs:26995
   - type: 'break'
   # ../.source/TheCostofDisease_Eng_v10.cs:26998
   - type: 'text'
     # ../en-US.restext:1640 | "**Retrieve the {symposium..."
     value: 'restext://Gen2_Hospital_ThreeExperiments_02_Reward_Directive'
+    lets:
+    - 'symposiumFieldText'

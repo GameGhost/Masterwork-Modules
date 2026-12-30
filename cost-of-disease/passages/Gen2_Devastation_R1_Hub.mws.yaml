@@ -25,8 +25,7 @@ nodes:
     okay: 'restext://UIButton_Accept'
     header:
     - type: 'conditional'
-      # ../en-US.restext:26 | "yes"
-      if: 'creepyOfferAccepted == "restext://YesNo_Yes"'
+      if: 'creepyOfferResponse == "accepted"'
       then:
       # ../.source/TheCostofDisease_Eng_v10.cs:2113
       - type: 'image'
@@ -44,8 +43,7 @@ nodes:
       value: 'restext://Directive_TurnToPage'
     # ../.source/TheCostofDisease_Eng_v10.cs:2122
     - type: 'conditional'
-      # ../en-US.restext:190 | "bank"
-      if: 'mayorsBuilding == "restext://Location_Bank_Lower"'
+      if: 'mayorsBuilding == "bank"'
       then:
       # ../.source/TheCostofDisease_Eng_v10.cs:2126
       - type: 'text'
@@ -67,7 +65,7 @@ nodes:
       # ../.source/TheCostofDisease_Eng_v10.cs:2142
       - type: 'assign'
         var: 'devastationStarted'
-        expr: '1'
+        expr: 'true'
       # ../.source/TheCostofDisease_Eng_v10.cs:2143
       - type: 'assign'
         var: 'suspicionMarkerSpace'
@@ -88,8 +86,7 @@ nodes:
       value: 'restext://Gen2_Devastation_R1_Hub_Directive_SuspicionMarkerSpace_Fragment'
     # ../.source/TheCostofDisease_Eng_v10.cs:2158
     - type: 'conditional'
-      # ../en-US.restext:26 | "yes"
-      if: 'creepyOfferAccepted == "restext://YesNo_Yes"'
+      if: 'creepyOfferResponse == "accepted"'
       then:
       # ../.source/TheCostofDisease_Eng_v10.cs:2162
       - type: 'text'

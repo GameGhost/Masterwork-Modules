@@ -34,61 +34,58 @@ nodes:
       # ../en-US.restext:616 | "Remove all {icon:creepy_i..."
       value: 'restext://Gen3_NoUniversity_R3_Hub_Directive_RemoveCreepyTokens'
 # ../.source/TheCostofDisease_Eng_v10.cs:5386
-- type: 'switch'
-  on: 'electricalGridVotedDown'
-  cases:
-  - match: 1
-    nodes:
-    # ../.source/TheCostofDisease_Eng_v10.cs:5390
-    - type: 'section'
-      # ../en-US.restext:617 | "**Like Us**"
-      title: 'restext://Gen3_NoUniversity_R3_Hub_Heading_LikeUs'
-      style: 'hub-card'
-      content:
-      # ../.source/TheCostofDisease_Eng_v10.cs:5398
-      - type: 'text'
-        # ../en-US.restext:618 | "The townspeople express r..."
-        value: 'restext://Gen3_NoUniversity_R3_Hub_Narrative_ElectricalGridVotedDown'
-      # ../.source/TheCostofDisease_Eng_v10.cs:5402
-      - type: 'assign'
-        var: 'Ending_Start_next'
-        expr: '"Ending_LegacyLivesOn"' # ./Ending_LegacyLivesOn.mws.yaml
-      # ../.source/TheCostofDisease_Eng_v10.cs:5400
-      - type: 'break'
-        style: 'paragraph'
-      # ../.source/TheCostofDisease_Eng_v10.cs:5403
-      - type: 'text'
-        # ../en-US.restext:619 | "Any player with a token t..."
-        value: 'restext://Gen3_NoUniversity_R3_Hub_Directive_ElectricalGridVotedDown'
-  - match: 0
-    nodes:
-    # ../.source/TheCostofDisease_Eng_v10.cs:5417
-    - type: 'section'
-      # ../en-US.restext:620 | "**A Step Forward**"
-      title: 'restext://Gen3_NoUniversity_R3_Hub_Heading_AStepForward'
-      style: 'hub-card'
-      content:
-      # ../.source/TheCostofDisease_Eng_v10.cs:5425
-      - type: 'text'
-        # ../en-US.restext:621 | "The townspeople begrudgin..."
-        value: 'restext://Gen3_NoUniversity_R3_Hub_Narrative_ElectricalGridBuilt'
-    # ../.source/TheCostofDisease_Eng_v10.cs:5431
+- type: 'conditional'
+  if: 'electricalGridVotedDown'
+  then:
+  # ../.source/TheCostofDisease_Eng_v10.cs:5390
+  - type: 'section'
+    # ../en-US.restext:617 | "**Like Us**"
+    title: 'restext://Gen3_NoUniversity_R3_Hub_Heading_LikeUs'
+    style: 'hub-card'
+    content:
+    # ../.source/TheCostofDisease_Eng_v10.cs:5398
+    - type: 'text'
+      # ../en-US.restext:618 | "The townspeople express r..."
+      value: 'restext://Gen3_NoUniversity_R3_Hub_Narrative_ElectricalGridVotedDown'
+    # ../.source/TheCostofDisease_Eng_v10.cs:5402
     - type: 'assign'
       var: 'Ending_Start_next'
       expr: '"Ending_LegacyLivesOn"' # ./Ending_LegacyLivesOn.mws.yaml
-    # ../.source/TheCostofDisease_Eng_v10.cs:5429
+    # ../.source/TheCostofDisease_Eng_v10.cs:5400
     - type: 'break'
       style: 'paragraph'
-    # ../.source/TheCostofDisease_Eng_v10.cs:5434
-    - type: 'section'
-      # ../en-US.restext:622 | "**The Power of Electricity**"
-      title: 'restext://Gen3_NoUniversity_R3_Hub_Heading_PowerOfElectricity'
-      style: 'hub-card'
-      content:
-      # ../.source/TheCostofDisease_Eng_v10.cs:5442
-      - type: 'text'
-        # ../en-US.restext:623 | "During a **Perform Experi..."
-        value: 'restext://Gen3_NoUniversity_R3_Hub_Directive_ElectricalGridBuilt'
+    # ../.source/TheCostofDisease_Eng_v10.cs:5403
+    - type: 'text'
+      # ../en-US.restext:619 | "Any player with a token t..."
+      value: 'restext://Gen3_NoUniversity_R3_Hub_Directive_ElectricalGridVotedDown'
+  else:
+  # ../.source/TheCostofDisease_Eng_v10.cs:5417
+  - type: 'section'
+    # ../en-US.restext:620 | "**A Step Forward**"
+    title: 'restext://Gen3_NoUniversity_R3_Hub_Heading_AStepForward'
+    style: 'hub-card'
+    content:
+    # ../.source/TheCostofDisease_Eng_v10.cs:5425
+    - type: 'text'
+      # ../en-US.restext:621 | "The townspeople begrudgin..."
+      value: 'restext://Gen3_NoUniversity_R3_Hub_Narrative_ElectricalGridBuilt'
+  # ../.source/TheCostofDisease_Eng_v10.cs:5431
+  - type: 'assign'
+    var: 'Ending_Start_next'
+    expr: '"Ending_LegacyLivesOn"' # ./Ending_LegacyLivesOn.mws.yaml
+  # ../.source/TheCostofDisease_Eng_v10.cs:5429
+  - type: 'break'
+    style: 'paragraph'
+  # ../.source/TheCostofDisease_Eng_v10.cs:5434
+  - type: 'section'
+    # ../en-US.restext:622 | "**The Power of Electricity**"
+    title: 'restext://Gen3_NoUniversity_R3_Hub_Heading_PowerOfElectricity'
+    style: 'hub-card'
+    content:
+    # ../.source/TheCostofDisease_Eng_v10.cs:5442
+    - type: 'text'
+      # ../en-US.restext:623 | "During a **Perform Experi..."
+      value: 'restext://Gen3_NoUniversity_R3_Hub_Directive_ElectricalGridBuilt'
 # ../.source/TheCostofDisease_Eng_v10.cs:5459
 - type: 'break'
   style: 'paragraph'
@@ -167,7 +164,7 @@ nodes:
     layout: 'end_of_round'
     # ../en-US.restext:38 | "Click here at the end of ..."
     label: 'restext://Click_EndGeneration_FinalScoringFateOfTown'
-    target: '${electricalGridVotedDown == 1 ? "Gen3_NoUniversity_R3_LastAttempt" : "Gen3_Shared_R3_FinalScoring"}' # ./Gen3_NoUniversity_R3_LastAttempt.mws.yaml, ./Gen3_Shared_R3_FinalScoring.mws.yaml
+    target: '${electricalGridVotedDown ? "Gen3_NoUniversity_R3_LastAttempt" : "Gen3_Shared_R3_FinalScoring"}' # ./Gen3_NoUniversity_R3_LastAttempt.mws.yaml, ./Gen3_Shared_R3_FinalScoring.mws.yaml
     # ../en-US.restext:344 | "End of Round"
     okay: 'restext://UIButton_EndOfRound'
     onclose:

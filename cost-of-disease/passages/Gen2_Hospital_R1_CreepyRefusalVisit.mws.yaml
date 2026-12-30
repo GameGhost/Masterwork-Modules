@@ -22,8 +22,7 @@ nodes:
   content:
   # ../.source/TheCostofDisease_Eng_v10.cs:31024
   - type: 'conditional'
-    # ../en-US.restext:21 | "good"
-    if: 'wolvesAlignment == "restext://Alignment_Good"'
+    if: 'wolvesAlignment == "good"'
     then:
     # ../.source/TheCostofDisease_Eng_v10.cs:31028
     - type: 'text'
@@ -50,8 +49,7 @@ nodes:
       layout: 'setup'
       # ../en-US.restext:31 | "Click to continue..."
       label: 'restext://Click_ToContinue'
-      # ../en-US.restext:26 | "yes"
-      target: '${(creepyOfferAccepted == "restext://YesNo_Yes") ? "Gen2_Hospital_R1_CreepyAcceptanceVisit" : "Gen2_Hospital_R2_Hub"}' # ./Gen2_Hospital_R1_CreepyAcceptanceVisit.mws.yaml, ./Gen2_Hospital_R2_Hub.mws.yaml
+      target: '${(creepyOfferResponse == "accepted") ? "Gen2_Hospital_R1_CreepyAcceptanceVisit" : "Gen2_Hospital_R2_Hub"}' # ./Gen2_Hospital_R1_CreepyAcceptanceVisit.mws.yaml, ./Gen2_Hospital_R2_Hub.mws.yaml
       # ../en-US.restext:340 | "Close"
       okay: 'restext://UIButton_Close'
       snapshot: true
@@ -98,8 +96,7 @@ nodes:
       layout: 'setup'
       # ../en-US.restext:31 | "Click to continue..."
       label: 'restext://Click_ToContinue'
-      # ../en-US.restext:26 | "yes"
-      target: '${(creepyOfferAccepted == "restext://YesNo_Yes") ? "Gen2_Hospital_R1_CreepyAcceptanceVisit" : "Gen2_Hospital_R2_Hub"}' # ./Gen2_Hospital_R1_CreepyAcceptanceVisit.mws.yaml, ./Gen2_Hospital_R2_Hub.mws.yaml
+      target: '${(creepyOfferResponse == "accepted") ? "Gen2_Hospital_R1_CreepyAcceptanceVisit" : "Gen2_Hospital_R2_Hub"}' # ./Gen2_Hospital_R1_CreepyAcceptanceVisit.mws.yaml, ./Gen2_Hospital_R2_Hub.mws.yaml
       # ../en-US.restext:340 | "Close"
       okay: 'restext://UIButton_Close'
       snapshot: true

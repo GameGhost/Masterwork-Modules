@@ -6,6 +6,87 @@ passage_id: 'Gen2_Devastation_R3_GenerationEnd_01_InvestigationResults'
 title: 'restext://Gen2_Devastation_R3_GenerationEnd_01_InvestigationResults_Title'
 layout: 'narration'
 nodes:
+- type: 'switch'
+  on: 'spotABuilding'
+  cases:
+  - match: 'hardwareStore'
+    nodes:
+    - type: 'let'
+      var: 'spotABuildingText'
+      expr: '"restext://Building_HardwareStore"'
+  - match: 'wireService'
+    nodes:
+    - type: 'let'
+      var: 'spotABuildingText'
+      expr: '"restext://Building_WireService"'
+  - match: 'bookStore'
+    nodes:
+    - type: 'let'
+      var: 'spotABuildingText'
+      expr: '"restext://Building_BookStore"'
+  - match: 'warehouse'
+    nodes:
+    - type: 'let'
+      var: 'spotABuildingText'
+      expr: '"restext://Building_Warehouse"'
+  default:
+  - type: 'let'
+    var: 'spotABuildingText'
+    expr: '"restext://Building_PetStore"'
+- type: 'switch'
+  on: 'spotBBuilding'
+  cases:
+  - match: 'hardwareStore'
+    nodes:
+    - type: 'let'
+      var: 'spotBBuildingText'
+      expr: '"restext://Building_HardwareStore"'
+  - match: 'wireService'
+    nodes:
+    - type: 'let'
+      var: 'spotBBuildingText'
+      expr: '"restext://Building_WireService"'
+  - match: 'bookStore'
+    nodes:
+    - type: 'let'
+      var: 'spotBBuildingText'
+      expr: '"restext://Building_BookStore"'
+  - match: 'warehouse'
+    nodes:
+    - type: 'let'
+      var: 'spotBBuildingText'
+      expr: '"restext://Building_Warehouse"'
+  default:
+  - type: 'let'
+    var: 'spotBBuildingText'
+    expr: '"restext://Building_PetStore"'
+- type: 'switch'
+  on: 'spotCBuilding'
+  cases:
+  - match: 'hardwareStore'
+    nodes:
+    - type: 'let'
+      var: 'spotCBuildingText'
+      expr: '"restext://Building_HardwareStore"'
+  - match: 'wireService'
+    nodes:
+    - type: 'let'
+      var: 'spotCBuildingText'
+      expr: '"restext://Building_WireService"'
+  - match: 'bookStore'
+    nodes:
+    - type: 'let'
+      var: 'spotCBuildingText'
+      expr: '"restext://Building_BookStore"'
+  - match: 'warehouse'
+    nodes:
+    - type: 'let'
+      var: 'spotCBuildingText'
+      expr: '"restext://Building_Warehouse"'
+  default:
+  - type: 'let'
+    var: 'spotCBuildingText'
+    expr: '"restext://Building_PetStore"'
 # ../.source/TheCostofDisease_Eng_v10.cs:8798
 - type: 'text'
   # ../en-US.restext:833 | "As they entered their twi..."
@@ -13,7 +94,7 @@ nodes:
 # ../.source/TheCostofDisease_Eng_v10.cs:8800
 - type: 'assign'
   var: 'generationThreeSetupShown'
-  expr: '0'
+  expr: 'false'
 # ../.source/TheCostofDisease_Eng_v10.cs:8799
 - type: 'break'
   style: 'paragraph'
@@ -29,6 +110,8 @@ nodes:
   - type: 'text'
     # ../en-US.restext:835 | "The evil activities of th..."
     value: 'restext://Gen2_Devastation_R3_GenerationEnd_01_InvestigationResults_Narrative_SpotA_Thwarted'
+    lets:
+    - 'spotABuildingText'
   # ../.source/TheCostofDisease_Eng_v10.cs:8815
   - type: 'break'
   # ../.source/TheCostofDisease_Eng_v10.cs:8816
@@ -48,6 +131,8 @@ nodes:
   - type: 'text'
     # ../en-US.restext:834 | "The evil activities of th..."
     value: 'restext://Gen2_Devastation_R3_GenerationEnd_01_InvestigationResults_Narrative_SpotA_Successful'
+    lets:
+    - 'spotABuildingText'
   # ../.source/TheCostofDisease_Eng_v10.cs:8859
   - type: 'break'
 # ../.source/TheCostofDisease_Eng_v10.cs:8861
@@ -64,6 +149,8 @@ nodes:
   - type: 'text'
     # ../en-US.restext:838 | "The evil activities of th..."
     value: 'restext://Gen2_Devastation_R3_GenerationEnd_01_InvestigationResults_Narrative_SpotB_Thwarted'
+    lets:
+    - 'spotBBuildingText'
   # ../.source/TheCostofDisease_Eng_v10.cs:8875
   - type: 'break'
   # ../.source/TheCostofDisease_Eng_v10.cs:8876
@@ -83,6 +170,8 @@ nodes:
   - type: 'text'
     # ../en-US.restext:837 | "The evil activities of th..."
     value: 'restext://Gen2_Devastation_R3_GenerationEnd_01_InvestigationResults_Narrative_SpotB_Successful'
+    lets:
+    - 'spotBBuildingText'
   # ../.source/TheCostofDisease_Eng_v10.cs:8919
   - type: 'break'
 # ../.source/TheCostofDisease_Eng_v10.cs:8921
@@ -99,6 +188,8 @@ nodes:
   - type: 'text'
     # ../en-US.restext:840 | "The evil activities of th..."
     value: 'restext://Gen2_Devastation_R3_GenerationEnd_01_InvestigationResults_Narrative_SpotC_Thwarted'
+    lets:
+    - 'spotCBuildingText'
   # ../.source/TheCostofDisease_Eng_v10.cs:8935
   - type: 'break'
   # ../.source/TheCostofDisease_Eng_v10.cs:8936
@@ -118,6 +209,8 @@ nodes:
   - type: 'text'
     # ../en-US.restext:839 | "The evil activities of th..."
     value: 'restext://Gen2_Devastation_R3_GenerationEnd_01_InvestigationResults_Narrative_SpotC_Successful'
+    lets:
+    - 'spotCBuildingText'
   # ../.source/TheCostofDisease_Eng_v10.cs:8979
   - type: 'break'
 # ../.source/TheCostofDisease_Eng_v10.cs:8981

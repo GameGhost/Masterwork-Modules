@@ -39,9 +39,7 @@ nodes:
   layout: 'setup'
   # ../en-US.restext:31 | "Click to continue..."
   label: 'restext://Click_ToContinue'
-  # ../en-US.restext:22 | YesNo_No | "no"
-  # ../en-US.restext:26 | YesNo_Yes | "yes"
-  target: '${(creepyOfferAccepted == "restext://YesNo_No") ? "Gen2_Hospital_R1_CreepyRefusalVisit" : (creepyOfferAccepted == "restext://YesNo_Yes") ? "Gen2_Hospital_R1_CreepyAcceptanceVisit" : "Gen2_Hospital_R2_Hub"}' # ./Gen2_Hospital_R1_CreepyRefusalVisit.mws.yaml, ./Gen2_Hospital_R1_CreepyAcceptanceVisit.mws.yaml, ./Gen2_Hospital_R2_Hub.mws.yaml
+  target: '${(creepyOfferResponse == "refused") ? "Gen2_Hospital_R1_CreepyRefusalVisit" : (creepyOfferResponse == "accepted") ? "Gen2_Hospital_R1_CreepyAcceptanceVisit" : "Gen2_Hospital_R2_Hub"}' # ./Gen2_Hospital_R1_CreepyRefusalVisit.mws.yaml, ./Gen2_Hospital_R1_CreepyAcceptanceVisit.mws.yaml, ./Gen2_Hospital_R2_Hub.mws.yaml
   # ../en-US.restext:340 | "Close"
   okay: 'restext://UIButton_Close'
   snapshot: true

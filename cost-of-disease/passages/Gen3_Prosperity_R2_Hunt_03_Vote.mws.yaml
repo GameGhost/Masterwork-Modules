@@ -7,8 +7,69 @@ title: 'restext://Gen3_Prosperity_R2_Hunt_03_Vote_Title'
 layout: 'narration'
 nodes:
 # ../.source/TheCostofDisease_Eng_v10.cs:33089
-- type: 'include_passage'
-  target: '${huntDirection}'
+- type: 'let'
+  var: 'huntReward'
+  expr: 'secondHuntReward[huntDirection]'
+- type: 'switch'
+  on: 'huntReward'
+  cases:
+  - match: 'occultKnowledge'
+    nodes:
+    - type: 'let'
+      var: 'huntRewardText'
+      expr: '"restext://HuntReward_OccultKnowledge"'
+  - match: 'chemistryKnowledge'
+    nodes:
+    - type: 'let'
+      var: 'huntRewardText'
+      expr: '"restext://HuntReward_ChemistryKnowledge"'
+  - match: 'biologyKnowledge'
+    nodes:
+    - type: 'let'
+      var: 'huntRewardText'
+      expr: '"restext://HuntReward_BiologyKnowledge"'
+  - match: 'engineeringKnowledge'
+    nodes:
+    - type: 'let'
+      var: 'huntRewardText'
+      expr: '"restext://HuntReward_EngineeringKnowledge"'
+  - match: 'chemicals'
+    nodes:
+    - type: 'let'
+      var: 'huntRewardText'
+      expr: '"restext://HuntReward_Chemicals"'
+  - match: 'animals'
+    nodes:
+    - type: 'let'
+      var: 'huntRewardText'
+      expr: '"restext://HuntReward_Animals"'
+  - match: 'gears'
+    nodes:
+    - type: 'let'
+      var: 'huntRewardText'
+      expr: '"restext://HuntReward_Gears"'
+  default:
+  - type: 'let'
+    var: 'huntRewardText'
+    expr: '"restext://HuntReward_Money"'
+- type: 'switch'
+  on: 'huntDirection'
+  cases:
+  - match: 'north'
+    nodes:
+    - type: 'include_passage'
+      target: 'Gen3_Prosperity_HuntDirection_North' # ./Gen3_Prosperity_HuntDirection_North.mws.yaml
+  - match: 'east'
+    nodes:
+    - type: 'include_passage'
+      target: 'Gen3_Prosperity_HuntDirection_East' # ./Gen3_Prosperity_HuntDirection_East.mws.yaml
+  - match: 'west'
+    nodes:
+    - type: 'include_passage'
+      target: 'Gen3_Prosperity_HuntDirection_West' # ./Gen3_Prosperity_HuntDirection_West.mws.yaml
+  default:
+  - type: 'include_passage'
+    target: 'Gen3_Prosperity_HuntDirection_South' # ./Gen3_Prosperity_HuntDirection_South.mws.yaml
 # ../.source/TheCostofDisease_Eng_v10.cs:33090
 - type: 'break'
   style: 'paragraph'
@@ -42,6 +103,8 @@ nodes:
 - type: 'text'
   # ../en-US.restext:2073 | "If BOTH players choose to..."
   value: 'restext://Gen3_Prosperity_R2_Hunt_03_Vote_Directive_02'
+  lets:
+  - 'huntRewardText'
 # ../.source/TheCostofDisease_Eng_v10.cs:33145
 - type: 'break'
   style: 'paragraph'
@@ -49,6 +112,8 @@ nodes:
 - type: 'text'
   # ../en-US.restext:2074 | "If 1 player chooses to co..."
   value: 'restext://Gen3_Prosperity_R2_Hunt_03_Vote_Directive_03'
+  lets:
+  - 'huntRewardText'
 # ../.source/TheCostofDisease_Eng_v10.cs:33156
 - type: 'break'
   style: 'paragraph'

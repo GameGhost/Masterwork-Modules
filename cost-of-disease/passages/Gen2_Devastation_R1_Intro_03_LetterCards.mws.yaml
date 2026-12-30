@@ -27,18 +27,13 @@ nodes:
   if: '!letterCardsDealt'
   then:
   # ../.source/TheCostofDisease_Eng_v10.cs:8344
-  - type: 'assign'
+  - type: 'let'
     var: 'letterCardNumbers'
-    expr: '[1, 2, 3, 4, 5, 6]'
-  # ../.source/TheCostofDisease_Eng_v10.cs:8345
-  - type: 'assign'
-    var: 'letterCardNumbers'
-    expr: 'letterCardNumbers.shuffled("Gen2_Devastation_R1_Intro_03_LetterCards_LetterCardNumbers")'
+    expr: '[1, 2, 3, 4, 5, 6].shuffled("Gen2_Devastation_R1_Intro_03_LetterCards_LetterCardNumbers")'
   # Each player holds one letter, in the order of players. A letter nobody collects still belongs to one of
-  # them, drawn at random, except the last, which has no holder. letterCardHolders is in the same order as
-  # letterCardNumbers.
+  # them, drawn at random, except the last, which isn't dealt.
   - type: 'assign'
-    var: 'letterCardHolders'
+    var: 'letterCards'
     expr: '[]'
   - type: 'let'
     var: 'positions'
@@ -61,8 +56,8 @@ nodes:
         var: 'holder'
         expr: 'players.shuffled("Gen2_Devastation_R1_Intro_03_LetterCards_ExtraLetterHolder")[0]'
     - type: 'assign'
-      var: 'letterCardHolders'
-      expr: '[..letterCardHolders, holder]'
+      var: 'letterCards'
+      expr: '[..letterCards, { number: letterCardNumbers[position], holder: holder, used: false }]'
 # ../.source/TheCostofDisease_Eng_v10.cs:8340
 - type: 'popup'
   layout: 'setup'

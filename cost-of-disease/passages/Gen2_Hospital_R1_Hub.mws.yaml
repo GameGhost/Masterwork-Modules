@@ -10,6 +10,23 @@ tags:
 - 'HUB'
 layout: 'hub_early'
 nodes:
+- type: 'switch'
+  on: 'symposiumField'
+  cases:
+  - match: 'biology'
+    nodes:
+    - type: 'let'
+      var: 'symposiumFieldText'
+      expr: '"restext://Focus_Biology"'
+  - match: 'chemistry'
+    nodes:
+    - type: 'let'
+      var: 'symposiumFieldText'
+      expr: '"restext://Focus_Chemistry"'
+  default:
+  - type: 'let'
+    var: 'symposiumFieldText'
+    expr: '"restext://Focus_Engineering"'
 # ../.source/TheCostofDisease_Eng_v10.cs:1829
 - type: 'assign'
   var: 'round'
@@ -25,8 +42,7 @@ nodes:
     okay: 'restext://UIButton_Accept'
     header:
     - type: 'conditional'
-      # ../en-US.restext:26 | "yes"
-      if: 'creepyOfferAccepted == "restext://YesNo_Yes"'
+      if: 'creepyOfferResponse == "accepted"'
       then:
       # ../.source/TheCostofDisease_Eng_v10.cs:1841
       - type: 'image'
@@ -40,8 +56,7 @@ nodes:
     content:
     # ../.source/TheCostofDisease_Eng_v10.cs:1850
     - type: 'conditional'
-      # ../en-US.restext:190 | "bank"
-      if: 'mayorsBuilding == "restext://Location_Bank_Lower"'
+      if: 'mayorsBuilding == "bank"'
       then:
       # ../.source/TheCostofDisease_Eng_v10.cs:1852
       - type: 'text'
@@ -54,12 +69,12 @@ nodes:
         value: 'restext://Gen2_Hospital_R1_Hub_Directive_TurnToPageFive'
     # ../.source/TheCostofDisease_Eng_v10.cs:1863
     - type: 'conditional'
-      if: 'playerCount > 3 && (!hospitalStarted)'
+      if: 'playerCount > 3 && !hospitalStarted'
       then:
       # ../.source/TheCostofDisease_Eng_v10.cs:1865
       - type: 'assign'
         var: 'hospitalStarted'
-        expr: '1'
+        expr: 'true'
       # ../.source/TheCostofDisease_Eng_v10.cs:1866
       - type: 'assign'
         var: 'suspicionMarkerSpace'
@@ -72,8 +87,7 @@ nodes:
       value: 'restext://Gen2_Hospital_R1_Hub_Directive_PlaceSuspicionMarker_Fragment'
     # ../.source/TheCostofDisease_Eng_v10.cs:1875
     - type: 'conditional'
-      # ../en-US.restext:26 | "yes"
-      if: 'creepyOfferAccepted == "restext://YesNo_Yes"'
+      if: 'creepyOfferResponse == "accepted"'
       then:
       # ../.source/TheCostofDisease_Eng_v10.cs:1879
       - type: 'text'
@@ -155,7 +169,7 @@ nodes:
 - type: 'switch'
   on: 'cureOutcome'
   cases:
-  - match: 0
+  - match: ''
     nodes:
     # ../.source/TheCostofDisease_Eng_v10.cs:1960
     - type: 'section'
@@ -173,7 +187,7 @@ nodes:
         label: 'restext://Click_HereForSpecialMessage_Period'
         target: 'Gen2_Hospital_YellowFeverCure_01_PlayerSelect' # ./Gen2_Hospital_YellowFeverCure_01_PlayerSelect.mws.yaml
         snapshot: true
-  - match: 1
+  - match: 'yellowFeverCure'
     nodes:
     # ../.source/TheCostofDisease_Eng_v10.cs:1982
     - type: 'section'
@@ -191,12 +205,13 @@ nodes:
         label: 'restext://Click_HereForSpecialMessage_Ellipsis'
         target: 'Gen2_Hospital_Panacea_01_PlayerSelect' # ./Gen2_Hospital_Panacea_01_PlayerSelect.mws.yaml
         snapshot: true
+  default: []
 # ../.source/TheCostofDisease_Eng_v10.cs:1999
 - type: 'break'
   style: 'paragraph'
 # ../.source/TheCostofDisease_Eng_v10.cs:2001
 - type: 'conditional'
-  if: 'scienceAdvancementClaimed == 0'
+  if: '!scienceAdvancementClaimed'
   then:
   # ../.source/TheCostofDisease_Eng_v10.cs:2005
   - type: 'section'
@@ -208,6 +223,8 @@ nodes:
     - type: 'text'
       # ../en-US.restext:103 | "If a player completes a t..."
       value: 'restext://Disease_3Experiments_Lead'
+      lets:
+      - 'symposiumFieldText'
     # ../.source/TheCostofDisease_Eng_v10.cs:2017
     - type: 'link'
       # ../en-US.restext:385 | "click here for a special ..."
@@ -219,7 +236,7 @@ nodes:
     style: 'paragraph'
 # ../.source/TheCostofDisease_Eng_v10.cs:2023
 - type: 'conditional'
-  if: 'thirtyFiveVPReached == 0'
+  if: '!thirtyFiveVPReached'
   then:
   # ../.source/TheCostofDisease_Eng_v10.cs:2027
   - type: 'section'
@@ -249,6 +266,8 @@ nodes:
   - type: 'text'
     # ../en-US.restext:309 | "At the end of the second ..."
     value: 'restext://Symposium_Rule'
+    lets:
+    - 'symposiumFieldText'
   # ../.source/TheCostofDisease_Eng_v10.cs:2068
   - type: 'break'
     style: 'paragraph'

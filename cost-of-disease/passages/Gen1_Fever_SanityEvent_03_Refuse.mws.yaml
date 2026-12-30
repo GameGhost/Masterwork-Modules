@@ -8,31 +8,23 @@ layout: 'narration'
 nodes:
 # ../.source/TheCostofDisease_Eng_v10.cs:30803
 - type: 'assign'
-  var: 'vacationOfferAccepted'
-  # ../en-US.restext:22 | "no"
-  expr: '"restext://YesNo_No"'
+  var: 'vacationOfferResponse'
+  expr: '"refused"'
 # ../.source/TheCostofDisease_Eng_v10.cs:30805
 - type: 'text'
   # ../en-US.restext:1913 | "There was no time to rest..."
   value: 'restext://Gen1_Fever_SanityEvent_03_Refuse_Narrative'
 # ../.source/TheCostofDisease_Eng_v10.cs:30812
-- type: 'conditional'
-  if: 'Gen1_Fever_SanityEvent_03_Refuse_next == "" || Gen1_Fever_SanityEvent_03_Refuse_next == 0'
-  then:
-  # ../.source/TheCostofDisease_Eng_v10.cs:30814
-  - type: 'assign'
-    var: 'Gen1_Fever_SanityEvent_03_Refuse_next'
-    expr: 'rand_between(1, 2, "Gen1_Fever_SanityEvent_03_Refuse_Next")'
 # ../.source/TheCostofDisease_Eng_v10.cs:30816
-- type: 'assign'
+- type: 'let'
   var: 'refusalOutcome'
-  expr: 'Gen1_Fever_SanityEvent_03_Refuse_next'
+  expr: '["gainMoneyAndCreepy", "none"][rand_between(0, 1, "Gen1_Fever_SanityEvent_03_Refuse_Next")]'
 # ../.source/TheCostofDisease_Eng_v10.cs:30810
 - type: 'break'
   style: 'paragraph'
 # ../.source/TheCostofDisease_Eng_v10.cs:30817
 - type: 'conditional'
-  if: 'refusalOutcome == 1'
+  if: 'refusalOutcome == "gainMoneyAndCreepy"'
   then:
   # ../.source/TheCostofDisease_Eng_v10.cs:30821
   - type: 'popup'
@@ -52,7 +44,7 @@ nodes:
     # ../.source/TheCostofDisease_Eng_v10.cs:30849
     - type: 'assign'
       var: 'sanityEventResolved'
-      expr: '1'
+      expr: 'true'
     # ../.source/TheCostofDisease_Eng_v10.cs:30858
     - type: 'break'
       style: 'paragraph'
@@ -70,7 +62,7 @@ nodes:
       # ../.source/TheCostofDisease_Eng_v10.cs:30828
       - type: 'assign'
         var: 'sanityEventResolved'
-        expr: '1'
+        expr: 'true'
       # ../.source/TheCostofDisease_Eng_v10.cs:30829
       - type: 'link'
         # ../en-US.restext:46 | "Click to return..."
@@ -82,7 +74,7 @@ nodes:
       # ../.source/TheCostofDisease_Eng_v10.cs:30833
       - type: 'assign'
         var: 'sanityEventResolved'
-        expr: '1'
+        expr: 'true'
       # ../.source/TheCostofDisease_Eng_v10.cs:30834
       - type: 'link'
         # ../en-US.restext:46 | "Click to return..."
@@ -93,7 +85,7 @@ nodes:
     # ../.source/TheCostofDisease_Eng_v10.cs:30839
     - type: 'assign'
       var: 'sanityEventResolved'
-      expr: '1'
+      expr: 'true'
     # ../.source/TheCostofDisease_Eng_v10.cs:30840
     - type: 'link'
       # ../en-US.restext:46 | "Click to return..."

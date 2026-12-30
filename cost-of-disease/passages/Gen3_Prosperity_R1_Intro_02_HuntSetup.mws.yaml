@@ -8,52 +8,33 @@ layout: 'narration'
 nodes:
 # ../.source/TheCostofDisease_Eng_v10.cs:28031-28040 shuffled the beasts into monster1-monster5,
 # which nothing reads: each Hunt direction passage picks its own beast. Removed.
-# ../.source/TheCostofDisease_Eng_v10.cs:28041
-- type: 'assign'
+# ../.source/TheCostofDisease_Eng_v10.cs:28041-28050. Four rewards for each hunt, one for each direction.
+- type: 'let'
   var: 'huntRewards'
-  # ../en-US.restext:2314 | HuntReward_OccultKnowledge | "Occult Knowledge"
-  # ../en-US.restext:2310 | HuntReward_ChemistryKnowledge | "Chemistry Knowledge"
-  # ../en-US.restext:2309 | HuntReward_BiologyKnowledge | "Biology Knowledge"
-  # ../en-US.restext:2312 | HuntReward_EngineeringKnowledge | "Engineering Knowledge"
-  # ../en-US.restext:2311 | HuntReward_Chemicals | "Chemicals"
-  # ../en-US.restext:2308 | HuntReward_Animals | "Animals"
-  # ../en-US.restext:2313 | HuntReward_Gears | "Gears"
-  expr: '["restext://HuntReward_OccultKnowledge", "restext://HuntReward_ChemistryKnowledge", "restext://HuntReward_BiologyKnowledge", "restext://HuntReward_EngineeringKnowledge", "restext://HuntReward_Chemicals", "restext://HuntReward_Animals", "restext://HuntReward_Gears", "$"]'
-# ../.source/TheCostofDisease_Eng_v10.cs:28042
+  expr: '["occultKnowledge", "chemistryKnowledge", "biologyKnowledge", "engineeringKnowledge", "chemicals", "animals", "gears", "money"].shuffled("Gen3_Prosperity_R1_Intro_02_HuntSetup_HuntRewards")'
 - type: 'assign'
-  var: 'huntRewards'
-  expr: 'huntRewards.shuffled("Gen3_Prosperity_R1_Intro_02_HuntSetup_HuntRewards")'
-# ../.source/TheCostofDisease_Eng_v10.cs:28043
-- type: 'assign'
-  var: 'firstHuntRewardNorth'
+  var: 'firstHuntReward["north"]'
   expr: 'huntRewards[0]'
-# ../.source/TheCostofDisease_Eng_v10.cs:28044
 - type: 'assign'
-  var: 'firstHuntRewardEast'
+  var: 'firstHuntReward["east"]'
   expr: 'huntRewards[1]'
-# ../.source/TheCostofDisease_Eng_v10.cs:28045
 - type: 'assign'
-  var: 'firstHuntRewardWest'
+  var: 'firstHuntReward["west"]'
   expr: 'huntRewards[2]'
-# ../.source/TheCostofDisease_Eng_v10.cs:28046
 - type: 'assign'
-  var: 'firstHuntRewardSouth'
+  var: 'firstHuntReward["south"]'
   expr: 'huntRewards[3]'
-# ../.source/TheCostofDisease_Eng_v10.cs:28047
 - type: 'assign'
-  var: 'secondHuntRewardNorth'
+  var: 'secondHuntReward["north"]'
   expr: 'huntRewards[4]'
-# ../.source/TheCostofDisease_Eng_v10.cs:28048
 - type: 'assign'
-  var: 'secondHuntRewardEast'
+  var: 'secondHuntReward["east"]'
   expr: 'huntRewards[5]'
-# ../.source/TheCostofDisease_Eng_v10.cs:28049
 - type: 'assign'
-  var: 'secondHuntRewardWest'
+  var: 'secondHuntReward["west"]'
   expr: 'huntRewards[6]'
-# ../.source/TheCostofDisease_Eng_v10.cs:28050
 - type: 'assign'
-  var: 'secondHuntRewardSouth'
+  var: 'secondHuntReward["south"]'
   expr: 'huntRewards[7]'
 # ../.source/TheCostofDisease_Eng_v10.cs:28051-28185, simplified. Two players share each hunt. With two
 # players, both go on both hunts. With three, the second one drawn does.

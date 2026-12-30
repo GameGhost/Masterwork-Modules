@@ -16,7 +16,7 @@ tests:
   - follow: Focus_Biology_Period
   - follow: Masterwork_Type_Creature
   - input:
-      masterworkName: { A: 'Golem' }
+      masterwork: { A: { name: 'Golem' } }
   - accept: UIButton_Continue
   - follow: Click_ToContinue
   - expect:
@@ -25,14 +25,15 @@ tests:
   - follow: Focus_Engineering_Period
   - follow: Masterwork_Type_Robot
   - input:
-      masterworkName: { B: 'Automaton' }
+      masterwork: { B: { name: 'Automaton' } }
   - accept: UIButton_Continue
   - follow: Click_ToContinue
   - expect:
       passage: Gen3_NoUniversity_R1_Hub
       vars:
-        masterworkType: { A: 'creature', B: 'robot' }
-        masterworkName: { A: 'Golem', B: 'Automaton' }
+        masterwork:
+          A: { name: 'Golem', type: 'creature' }
+          B: { name: 'Automaton', type: 'robot' }
 
 - name: 'Each of three players designs a masterwork of their own'
   start: Gen3_NoUniversity_R1_Intro_05_NewMasterwork
@@ -48,7 +49,7 @@ tests:
   - follow: Focus_Biology_Period
   - follow: Masterwork_Type_Creature
   - input:
-      masterworkName: { A: 'Golem' }
+      masterwork: { A: { name: 'Golem' } }
   - accept: UIButton_Continue
   - follow: Click_ToContinue
   - expect:
@@ -57,7 +58,7 @@ tests:
   - follow: Focus_Engineering_Period
   - follow: Masterwork_Type_Robot
   - input:
-      masterworkName: { B: 'Automaton' }
+      masterwork: { B: { name: 'Automaton' } }
   - accept: UIButton_Continue
   - follow: Click_ToContinue
   - expect:
@@ -66,14 +67,16 @@ tests:
   - follow: Focus_Chemistry_Period
   - follow: Masterwork_Type_Drug
   - input:
-      masterworkName: { C: 'Elixir' }
+      masterwork: { C: { name: 'Elixir' } }
   - accept: UIButton_Continue
   - follow: Click_ToContinue
   - expect:
       passage: Gen3_NoUniversity_R1_Hub
       vars:
-        masterworkType: { A: 'creature', B: 'robot', C: 'drug' }
-        masterworkName: { A: 'Golem', B: 'Automaton', C: 'Elixir' }
+        masterwork:
+          A: { name: 'Golem', type: 'creature' }
+          B: { name: 'Automaton', type: 'robot' }
+          C: { name: 'Elixir', type: 'drug' }
 
 - name: 'Each of four players designs a masterwork of their own'
   start: Gen3_NoUniversity_R1_Intro_05_NewMasterwork
@@ -89,7 +92,7 @@ tests:
   - follow: Focus_Biology_Period
   - follow: Masterwork_Type_Creature
   - input:
-      masterworkName: { A: 'Golem' }
+      masterwork: { A: { name: 'Golem' } }
   - accept: UIButton_Continue
   - follow: Click_ToContinue
   - expect:
@@ -98,7 +101,7 @@ tests:
   - follow: Focus_Engineering_Period
   - follow: Masterwork_Type_Robot
   - input:
-      masterworkName: { B: 'Automaton' }
+      masterwork: { B: { name: 'Automaton' } }
   - accept: UIButton_Continue
   - follow: Click_ToContinue
   - expect:
@@ -107,7 +110,7 @@ tests:
   - follow: Focus_Chemistry_Period
   - follow: Masterwork_Type_Drug
   - input:
-      masterworkName: { C: 'Elixir' }
+      masterwork: { C: { name: 'Elixir' } }
   - accept: UIButton_Continue
   - follow: Click_ToContinue
   - expect:
@@ -116,14 +119,17 @@ tests:
   - follow: Focus_Occult_Period
   - follow: Masterwork_Type_Ritual
   - input:
-      masterworkName: { D: 'Seance' }
+      masterwork: { D: { name: 'Seance' } }
   - accept: UIButton_Continue
   - follow: Click_ToContinue
   - expect:
       passage: Gen3_NoUniversity_R1_Hub
       vars:
-        masterworkType: { A: 'creature', B: 'robot', C: 'drug', D: 'ritual' }
-        masterworkName: { A: 'Golem', B: 'Automaton', C: 'Elixir', D: 'Seance' }
+        masterwork:
+          A: { name: 'Golem', type: 'creature' }
+          B: { name: 'Automaton', type: 'robot' }
+          C: { name: 'Elixir', type: 'drug' }
+          D: { name: 'Seance', type: 'ritual' }
 
 - name: 'The recipe shows the masterwork of the player who signed in'
   start: Gen3_NoUniversity_MasterworkRecipe_01_SignIn
@@ -131,9 +137,9 @@ tests:
     playerCount: 2
     players: ['A', 'B']
     playerName: { A: 'Ada', B: 'Ben' }
-    masterworkName: { A: 'Golem', B: 'Automaton' }
-    masterworkType: { A: 'creature', B: 'robot' }
-    masterworkCostKnowledge: { A: 'restext://Focus_Chemistry', B: 'restext://Focus_Biology' }
+    masterwork:
+      A: { name: 'Golem', type: 'creature', costKnowledge: 'chemistry' }
+      B: { name: 'Automaton', type: 'robot', costKnowledge: 'biology' }
   steps:
   - follow: { target: 'Gen3_NoUniversity_MasterworkRecipe_02_Recipe', with: { player: 'B' } }
   - expect:
@@ -146,9 +152,9 @@ tests:
     playerCount: 2
     players: ['A', 'B']
     playerName: { A: 'Ada', B: 'Ben' }
-    masterworkName: { A: 'Golem', B: 'Automaton' }
-    masterworkType: { A: 'creature', B: 'robot' }
-    masterworkCostKnowledge: { A: 'restext://Focus_Chemistry', B: 'restext://Focus_Biology' }
+    masterwork:
+      A: { name: 'Golem', type: 'creature', costKnowledge: 'chemistry' }
+      B: { name: 'Automaton', type: 'robot', costKnowledge: 'biology' }
   steps:
   - follow: { target: 'Gen3_NoUniversity_MasterworkComplete_02_Confirm', with: { player: 'B' } }
   - follow: Click_HereToContinue_Lower

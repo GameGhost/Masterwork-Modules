@@ -10,14 +10,94 @@ tags:
 - 'checkinfinal'
 layout: 'hub_late'
 nodes:
+- type: 'switch'
+  on: 'spotABuilding'
+  cases:
+  - match: 'hardwareStore'
+    nodes:
+    - type: 'let'
+      var: 'spotABuildingText'
+      expr: '"restext://Building_HardwareStore"'
+  - match: 'wireService'
+    nodes:
+    - type: 'let'
+      var: 'spotABuildingText'
+      expr: '"restext://Building_WireService"'
+  - match: 'bookStore'
+    nodes:
+    - type: 'let'
+      var: 'spotABuildingText'
+      expr: '"restext://Building_BookStore"'
+  - match: 'warehouse'
+    nodes:
+    - type: 'let'
+      var: 'spotABuildingText'
+      expr: '"restext://Building_Warehouse"'
+  default:
+  - type: 'let'
+    var: 'spotABuildingText'
+    expr: '"restext://Building_PetStore"'
+- type: 'switch'
+  on: 'spotBBuilding'
+  cases:
+  - match: 'hardwareStore'
+    nodes:
+    - type: 'let'
+      var: 'spotBBuildingText'
+      expr: '"restext://Building_HardwareStore"'
+  - match: 'wireService'
+    nodes:
+    - type: 'let'
+      var: 'spotBBuildingText'
+      expr: '"restext://Building_WireService"'
+  - match: 'bookStore'
+    nodes:
+    - type: 'let'
+      var: 'spotBBuildingText'
+      expr: '"restext://Building_BookStore"'
+  - match: 'warehouse'
+    nodes:
+    - type: 'let'
+      var: 'spotBBuildingText'
+      expr: '"restext://Building_Warehouse"'
+  default:
+  - type: 'let'
+    var: 'spotBBuildingText'
+    expr: '"restext://Building_PetStore"'
+- type: 'switch'
+  on: 'spotCBuilding'
+  cases:
+  - match: 'hardwareStore'
+    nodes:
+    - type: 'let'
+      var: 'spotCBuildingText'
+      expr: '"restext://Building_HardwareStore"'
+  - match: 'wireService'
+    nodes:
+    - type: 'let'
+      var: 'spotCBuildingText'
+      expr: '"restext://Building_WireService"'
+  - match: 'bookStore'
+    nodes:
+    - type: 'let'
+      var: 'spotCBuildingText'
+      expr: '"restext://Building_BookStore"'
+  - match: 'warehouse'
+    nodes:
+    - type: 'let'
+      var: 'spotCBuildingText'
+      expr: '"restext://Building_Warehouse"'
+  default:
+  - type: 'let'
+    var: 'spotCBuildingText'
+    expr: '"restext://Building_PetStore"'
 # ../.source/TheCostofDisease_Eng_v10.cs:32442
 - type: 'assign'
   var: 'round'
   expr: '15'
 # ../.source/TheCostofDisease_Eng_v10.cs:32444
 - type: 'conditional'
-  # ../en-US.restext:26 | "yes"
-  if: 'townOverrun == "restext://YesNo_Yes"'
+  if: 'townOverrun'
   then:
   # ../.source/TheCostofDisease_Eng_v10.cs:32448
   - type: 'popup'
@@ -52,6 +132,8 @@ nodes:
       - type: 'text'
         # ../en-US.restext:92 | "Place the {spotABuilding}..."
         value: 'restext://Directive_PlaceTile_SpotA'
+        lets:
+        - 'spotABuildingText'
       # ../.source/TheCostofDisease_Eng_v10.cs:32475
       - type: 'break'
     # ../.source/TheCostofDisease_Eng_v10.cs:32477
@@ -62,6 +144,8 @@ nodes:
       - type: 'text'
         # ../en-US.restext:93 | "Place the {spotBBuilding}..."
         value: 'restext://Directive_PlaceTile_SpotB'
+        lets:
+        - 'spotBBuildingText'
       # ../.source/TheCostofDisease_Eng_v10.cs:32482
       - type: 'break'
     # ../.source/TheCostofDisease_Eng_v10.cs:32484
@@ -72,6 +156,8 @@ nodes:
       - type: 'text'
         # ../en-US.restext:94 | "Place the {spotCBuilding}..."
         value: 'restext://Directive_PlaceTile_SpotC'
+        lets:
+        - 'spotCBuildingText'
   # ../.source/TheCostofDisease_Eng_v10.cs:32493
   - type: 'section'
     # ../en-US.restext:158 | "**MONSTER SPAWN**"
@@ -150,6 +236,8 @@ nodes:
       - type: 'text'
         # ../en-US.restext:92 | "Place the {spotABuilding}..."
         value: 'restext://Directive_PlaceTile_SpotA'
+        lets:
+        - 'spotABuildingText'
       # ../.source/TheCostofDisease_Eng_v10.cs:32564
       - type: 'break'
     # ../.source/TheCostofDisease_Eng_v10.cs:32566
@@ -160,6 +248,8 @@ nodes:
       - type: 'text'
         # ../en-US.restext:93 | "Place the {spotBBuilding}..."
         value: 'restext://Directive_PlaceTile_SpotB'
+        lets:
+        - 'spotBBuildingText'
       # ../.source/TheCostofDisease_Eng_v10.cs:32571
       - type: 'break'
     # ../.source/TheCostofDisease_Eng_v10.cs:32573
@@ -170,6 +260,8 @@ nodes:
       - type: 'text'
         # ../en-US.restext:94 | "Place the {spotCBuilding}..."
         value: 'restext://Directive_PlaceTile_SpotC'
+        lets:
+        - 'spotCBuildingText'
   # ../.source/TheCostofDisease_Eng_v10.cs:32582
   - type: 'section'
     # ../en-US.restext:158 | "**MONSTER SPAWN**"

@@ -4,18 +4,18 @@ format: 'mws/0.6'
 passage_id: 'Gen2_Devastation_R1_DiseaseEvent'
 # ../en-US.restext:952 | Gen2_Devastation_R1_DiseaseEvent_Title_YearOfSickness | "A Year of Sickness"
 # ../en-US.restext:953 | Gen2_Devastation_R1_DiseaseEvent_Title_RestAndTime | "Rest and Time"
-title: '{diseaseEventOutcome1 == 1 ? "restext://Gen2_Devastation_R1_DiseaseEvent_Title_YearOfSickness" : diseaseEventOutcome1 == 2 ? "restext://Gen2_Devastation_R1_DiseaseEvent_Title_RestAndTime" : ""}'
+title: '{diseaseEvent == "yearOfSickness" ? "restext://Gen2_Devastation_R1_DiseaseEvent_Title_YearOfSickness" : "restext://Gen2_Devastation_R1_DiseaseEvent_Title_RestAndTime"}'
 layout: 'narration'
 nodes:
 # ../.source/TheCostofDisease_Eng_v10.cs:11337
-- type: 'assign'
-  var: 'diseaseEventOutcome1'
-  expr: 'rand_between(1, 2, "Gen2_Devastation_R1_DiseaseEvent_DiseaseEventOutcome1")'
+- type: 'let'
+  var: 'diseaseEvent'
+  expr: '["yearOfSickness", "restAndTime"][rand_between(0, 1, "Gen2_Devastation_R1_DiseaseEvent_DiseaseEventOutcome1")]'
 # ../.source/TheCostofDisease_Eng_v10.cs:11338
 - type: 'switch'
-  on: 'diseaseEventOutcome1'
+  on: 'diseaseEvent'
   cases:
-  - match: 1
+  - match: 'yearOfSickness'
     nodes:
     # ../.source/TheCostofDisease_Eng_v10.cs:11345
     - type: 'text'
@@ -29,8 +29,7 @@ nodes:
       layout: 'setup'
       # ../en-US.restext:31 | "Click to continue..."
       label: 'restext://Click_ToContinue'
-      # ../en-US.restext:22 | "no"
-      target: '${creepyOfferAccepted == "restext://YesNo_No" ? "Gen2_Devastation_R1_CreepyRefusalVisit" : "Gen2_Devastation_R2_Hub"}' # ./Gen2_Devastation_R1_CreepyRefusalVisit.mws.yaml, ./Gen2_Devastation_R2_Hub.mws.yaml
+      target: '${creepyOfferResponse == "refused" ? "Gen2_Devastation_R1_CreepyRefusalVisit" : "Gen2_Devastation_R2_Hub"}' # ./Gen2_Devastation_R1_CreepyRefusalVisit.mws.yaml, ./Gen2_Devastation_R2_Hub.mws.yaml
       # ../en-US.restext:340 | "Close"
       okay: 'restext://UIButton_Close'
       snapshot: true
@@ -44,7 +43,7 @@ nodes:
       - type: 'text'
         # ../en-US.restext:955 | "All players that have not..."
         value: 'restext://Gen2_Devastation_R1_DiseaseEvent_Directive_YearOfSickness'
-  - match: 2
+  - match: 'restAndTime'
     nodes:
     # ../.source/TheCostofDisease_Eng_v10.cs:11361
     - type: 'text'
@@ -58,8 +57,7 @@ nodes:
       layout: 'setup'
       # ../en-US.restext:31 | "Click to continue..."
       label: 'restext://Click_ToContinue'
-      # ../en-US.restext:22 | "no"
-      target: '${creepyOfferAccepted == "restext://YesNo_No" ? "Gen2_Devastation_R1_CreepyRefusalVisit" : "Gen2_Devastation_R2_Hub"}' # ./Gen2_Devastation_R1_CreepyRefusalVisit.mws.yaml, ./Gen2_Devastation_R2_Hub.mws.yaml
+      target: '${creepyOfferResponse == "refused" ? "Gen2_Devastation_R1_CreepyRefusalVisit" : "Gen2_Devastation_R2_Hub"}' # ./Gen2_Devastation_R1_CreepyRefusalVisit.mws.yaml, ./Gen2_Devastation_R2_Hub.mws.yaml
       # ../en-US.restext:340 | "Close"
       okay: 'restext://UIButton_Close'
       snapshot: true

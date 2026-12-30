@@ -10,6 +10,23 @@ tags:
 - 'HUB'
 layout: 'hub_middle'
 nodes:
+- type: 'switch'
+  on: 'symposiumField'
+  cases:
+  - match: 'biology'
+    nodes:
+    - type: 'let'
+      var: 'symposiumFieldText'
+      expr: '"restext://Focus_Biology"'
+  - match: 'chemistry'
+    nodes:
+    - type: 'let'
+      var: 'symposiumFieldText'
+      expr: '"restext://Focus_Chemistry"'
+  default:
+  - type: 'let'
+    var: 'symposiumFieldText'
+    expr: '"restext://Focus_Engineering"'
 # ../.source/TheCostofDisease_Eng_v10.cs:4821
 - type: 'assign'
   var: 'round'
@@ -44,7 +61,7 @@ nodes:
 - type: 'switch'
   on: 'cureOutcome'
   cases:
-  - match: 0
+  - match: ''
     nodes:
     # ../.source/TheCostofDisease_Eng_v10.cs:4852
     - type: 'section'
@@ -62,7 +79,7 @@ nodes:
         label: 'restext://Click_HereForSpecialMessage_Period'
         target: 'Gen2_Hospital_YellowFeverCure_01_PlayerSelect' # ./Gen2_Hospital_YellowFeverCure_01_PlayerSelect.mws.yaml
         snapshot: true
-  - match: 1
+  - match: 'yellowFeverCure'
     nodes:
     # ../.source/TheCostofDisease_Eng_v10.cs:4871
     - type: 'break'
@@ -83,9 +100,10 @@ nodes:
         label: 'restext://Click_HereForSpecialMessage_Ellipsis'
         target: 'Gen2_Hospital_Panacea_01_PlayerSelect' # ./Gen2_Hospital_Panacea_01_PlayerSelect.mws.yaml
         snapshot: true
+  default: []
 # ../.source/TheCostofDisease_Eng_v10.cs:4892
 - type: 'conditional'
-  if: 'thirtyFiveVPReached == 0'
+  if: '!thirtyFiveVPReached'
   then:
   # ../.source/TheCostofDisease_Eng_v10.cs:4894
   - type: 'break'
@@ -133,7 +151,7 @@ nodes:
   style: 'paragraph'
 # ../.source/TheCostofDisease_Eng_v10.cs:4934
 - type: 'conditional'
-  if: 'scienceAdvancementClaimed == 0'
+  if: '!scienceAdvancementClaimed'
   then:
   # ../.source/TheCostofDisease_Eng_v10.cs:4938
   - type: 'section'
@@ -145,6 +163,8 @@ nodes:
     - type: 'text'
       # ../en-US.restext:103 | "If a player completes a t..."
       value: 'restext://Disease_3Experiments_Lead'
+      lets:
+      - 'symposiumFieldText'
     # ../.source/TheCostofDisease_Eng_v10.cs:4950
     - type: 'link'
       # ../en-US.restext:600 | "Click here for a special ..."
@@ -164,6 +184,8 @@ nodes:
   - type: 'text'
     # ../en-US.restext:309 | "At the end of the second ..."
     value: 'restext://Symposium_Rule'
+    lets:
+    - 'symposiumFieldText'
   # ../.source/TheCostofDisease_Eng_v10.cs:4979
   - type: 'break'
     style: 'paragraph'

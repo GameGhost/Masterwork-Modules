@@ -5,15 +5,14 @@ passage_id: 'Gen3_GloomyGothic_R1_Intro_05_LosingFactionAid'
 # ../en-US.restext:114 | Faction_OrderOfStHubertus_Plain | "Order of St. Hubertus"
 # ../en-US.restext:766 | Gen3_GloomyGothic_R1_Intro_05_LosingFactionAid_Title_HuntersLost | "Despite the Hunters' Loss"
 # ../en-US.restext:767 | Gen3_GloomyGothic_R1_Intro_05_LosingFactionAid_Title_WolvesLost | "Despite the wolves' Loss"
-title: '{winningFaction == "restext://Faction_OrderOfStHubertus_Plain" ? "restext://Gen3_GloomyGothic_R1_Intro_05_LosingFactionAid_Title_HuntersLost" : "restext://Gen3_GloomyGothic_R1_Intro_05_LosingFactionAid_Title_WolvesLost"}'
+title: '{winningFaction == "wolves" ? "restext://Gen3_GloomyGothic_R1_Intro_05_LosingFactionAid_Title_HuntersLost" : "restext://Gen3_GloomyGothic_R1_Intro_05_LosingFactionAid_Title_WolvesLost"}'
 tags:
 - 'code'
 layout: 'narration'
 nodes:
 # ../.source/TheCostofDisease_Eng_v10.cs:7553
 - type: 'conditional'
-  # ../en-US.restext:114 | "Order of St. Hubertus"
-  if: 'winningFaction == "restext://Faction_OrderOfStHubertus_Plain"'
+  if: 'winningFaction == "wolves"'
   then:
   # ../.source/TheCostofDisease_Eng_v10.cs:7555
   - type: 'conditional'
@@ -46,8 +45,7 @@ nodes:
       in: 'players'
       do:
       - type: 'conditional'
-        # ../en-US.restext:111 | "hunters"
-        if: 'joinedFaction[player] == "restext://Faction_Hunters_Lower"'
+        if: 'joinedFaction[player] == "hunters"'
         then:
         - type: 'let'
           var: 'losingMembers'
@@ -114,8 +112,7 @@ nodes:
       in: 'players'
       do:
       - type: 'conditional'
-        # ../en-US.restext:116 | "wolves"
-        if: 'joinedFaction[player] == "restext://Faction_Wolves_Lower"'
+        if: 'joinedFaction[player] == "wolves"'
         then:
         - type: 'let'
           var: 'losingMembers'

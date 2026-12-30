@@ -2,18 +2,16 @@
 ---
 format: 'mws/0.6'
 passage_id: 'Gen2_Hospital_R3_GenerationEnd_03_UniversityFate'
-# ../en-US.restext:26 | YesNo_Yes | "yes"
 # ../en-US.restext:1149 | Gen2_Hospital_R3_GenerationEnd_03_UniversityFate_Title_UniversityBuilt | "A Foundation for Science"
 # ../en-US.restext:1150 | Gen2_Hospital_R3_GenerationEnd_03_UniversityFate_Title_UniversityNotBuilt | "The Foundation Crumbles"
-title: '{universityBuilt == "restext://YesNo_Yes" ? "restext://Gen2_Hospital_R3_GenerationEnd_03_UniversityFate_Title_UniversityBuilt" : "restext://Gen2_Hospital_R3_GenerationEnd_03_UniversityFate_Title_UniversityNotBuilt"}'
+title: '{symposiumOutcome == "success" ? "restext://Gen2_Hospital_R3_GenerationEnd_03_UniversityFate_Title_UniversityBuilt" : "restext://Gen2_Hospital_R3_GenerationEnd_03_UniversityFate_Title_UniversityNotBuilt"}'
 tags:
 - 'END'
 layout: 'narration'
 nodes:
 # ../.source/TheCostofDisease_Eng_v10.cs:19168
 - type: 'conditional'
-  # ../en-US.restext:26 | "yes"
-  if: 'universityBuilt == "restext://YesNo_Yes"'
+  if: 'symposiumOutcome == "success"'
   then:
   # ../.source/TheCostofDisease_Eng_v10.cs:19177
   - type: 'text'

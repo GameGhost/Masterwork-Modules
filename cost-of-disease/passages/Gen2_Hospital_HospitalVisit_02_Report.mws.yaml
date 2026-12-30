@@ -9,15 +9,15 @@ nodes:
   # ../en-US.restext:307 | "**Carefully pick up the S..."
   value: 'restext://Storybook_PickUpPrivate_Bold'
 # ../.source/TheCostofDisease_Eng_v10.cs:14750
-- type: 'assign'
+- type: 'let'
   var: 'hospitalVisitReport'
-  expr: 'rand_between(1, 2, "Gen2_Hospital_HospitalVisit_02_Report_HospitalVisitReport")'
+  expr: '["operatingRoom", "wards"][rand_between(0, 1, "Gen2_Hospital_HospitalVisit_02_Report_HospitalVisitReport")]'
 # ../.source/TheCostofDisease_Eng_v10.cs:14749
 - type: 'break'
   style: 'paragraph'
 # ../.source/TheCostofDisease_Eng_v10.cs:14752
 - type: 'conditional'
-  if: 'hospitalVisitReport == 1'
+  if: 'hospitalVisitReport == "operatingRoom"'
   then:
   # ../.source/TheCostofDisease_Eng_v10.cs:14756
   - type: 'text'

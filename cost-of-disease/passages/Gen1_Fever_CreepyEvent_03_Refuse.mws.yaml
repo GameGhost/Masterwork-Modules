@@ -8,9 +8,8 @@ layout: 'narration'
 nodes:
 # ../.source/TheCostofDisease_Eng_v10.cs:30603
 - type: 'assign'
-  var: 'creepyOfferAccepted'
-  # ../en-US.restext:22 | "no"
-  expr: '"restext://YesNo_No"'
+  var: 'creepyOfferResponse'
+  expr: '"refused"'
 # ../.source/TheCostofDisease_Eng_v10.cs:30605
 - type: 'text'
   # ../en-US.restext:1899 | "As one might expect, the ..."
@@ -30,23 +29,16 @@ nodes:
   # ../en-US.restext:1901 | "However, unbeknownst to t..."
   value: 'restext://Gen1_Fever_CreepyEvent_03_Refuse_Narrative_03'
 # ../.source/TheCostofDisease_Eng_v10.cs:30622
-- type: 'conditional'
-  if: 'Gen1_Fever_CreepyEvent_03_Refuse_next == "" || Gen1_Fever_CreepyEvent_03_Refuse_next == 0'
-  then:
-  # ../.source/TheCostofDisease_Eng_v10.cs:30622
-  - type: 'assign'
-    var: 'Gen1_Fever_CreepyEvent_03_Refuse_next'
-    expr: 'rand_between(1, 2, "Gen1_Fever_CreepyEvent_03_Refuse_Next")'
 # ../.source/TheCostofDisease_Eng_v10.cs:30623
-- type: 'assign'
+- type: 'let'
   var: 'refusalOutcome'
-  expr: 'Gen1_Fever_CreepyEvent_03_Refuse_next'
+  expr: '["loseCreepy", "none"][rand_between(0, 1, "Gen1_Fever_CreepyEvent_03_Refuse_Next")]'
 # ../.source/TheCostofDisease_Eng_v10.cs:30620
 - type: 'break'
   style: 'paragraph'
 # ../.source/TheCostofDisease_Eng_v10.cs:30624
 - type: 'conditional'
-  if: 'refusalOutcome == 1'
+  if: 'refusalOutcome == "loseCreepy"'
   then:
   # ../.source/TheCostofDisease_Eng_v10.cs:30628
   - type: 'popup'
@@ -66,7 +58,7 @@ nodes:
     # ../.source/TheCostofDisease_Eng_v10.cs:30654
     - type: 'assign'
       var: 'creepyEventResolved'
-      expr: '1'
+      expr: 'true'
     # ../.source/TheCostofDisease_Eng_v10.cs:30663
     - type: 'break'
       style: 'paragraph'
@@ -84,7 +76,7 @@ nodes:
       # ../.source/TheCostofDisease_Eng_v10.cs:30634
       - type: 'assign'
         var: 'creepyEventResolved'
-        expr: '1'
+        expr: 'true'
       # ../.source/TheCostofDisease_Eng_v10.cs:30635
       - type: 'link'
         # ../en-US.restext:46 | "Click to return..."
@@ -96,7 +88,7 @@ nodes:
       # ../.source/TheCostofDisease_Eng_v10.cs:30639
       - type: 'assign'
         var: 'creepyEventResolved'
-        expr: '1'
+        expr: 'true'
       # ../.source/TheCostofDisease_Eng_v10.cs:30640
       - type: 'link'
         # ../en-US.restext:46 | "Click to return..."
@@ -107,7 +99,7 @@ nodes:
     # ../.source/TheCostofDisease_Eng_v10.cs:30645
     - type: 'assign'
       var: 'creepyEventResolved'
-      expr: '1'
+      expr: 'true'
     # ../.source/TheCostofDisease_Eng_v10.cs:30646
     - type: 'link'
       # ../en-US.restext:46 | "Click to return..."

@@ -44,78 +44,103 @@ nodes:
 - type: 'text'
   # ../en-US.restext:135 | "**CHOOSE**"
   value: 'restext://Heading_Choose'
-# ../.source/TheCostofDisease_Eng_v10.cs:32827
-- type: 'break'
-  style: 'paragraph'
-# ../.source/TheCostofDisease_Eng_v10.cs:32830
-- type: 'link'
-  # ../en-US.restext:2049 | "North to the moors. Both ..."
-  label: 'restext://Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_North'
-  target: 'Gen3_Prosperity_R1_Hunt_03_Vote' # ./Gen3_Prosperity_R1_Hunt_03_Vote.mws.yaml
-  snapshot: true
-  onclick:
-  # ../.source/TheCostofDisease_Eng_v10.cs:32850
-  - type: 'assign'
-    var: 'firstHuntChosenReward'
-    expr: 'firstHuntRewardNorth'
-  # ../.source/TheCostofDisease_Eng_v10.cs:32851
-  - type: 'assign'
-    var: 'huntDirection'
-    expr: '"Gen3_Prosperity_HuntDirection_North"' # ./Gen3_Prosperity_HuntDirection_North.mws.yaml
-# ../.source/TheCostofDisease_Eng_v10.cs:32831
-- type: 'break'
-  style: 'paragraph'
-# ../.source/TheCostofDisease_Eng_v10.cs:32834
-- type: 'link'
-  # ../en-US.restext:2050 | "East to the dark forest. ..."
-  label: 'restext://Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_East'
-  target: 'Gen3_Prosperity_R1_Hunt_03_Vote' # ./Gen3_Prosperity_R1_Hunt_03_Vote.mws.yaml
-  snapshot: true
-  onclick:
-  # ../.source/TheCostofDisease_Eng_v10.cs:32858
-  - type: 'assign'
-    var: 'firstHuntChosenReward'
-    expr: 'firstHuntRewardEast'
-  # ../.source/TheCostofDisease_Eng_v10.cs:32859
-  - type: 'assign'
-    var: 'huntDirection'
-    expr: '"Gen3_Prosperity_HuntDirection_East"' # ./Gen3_Prosperity_HuntDirection_East.mws.yaml
-# ../.source/TheCostofDisease_Eng_v10.cs:32835
-- type: 'break'
-  style: 'paragraph'
-# ../.source/TheCostofDisease_Eng_v10.cs:32838
-- type: 'link'
-  # ../en-US.restext:2051 | "West to the mountains. Bo..."
-  label: 'restext://Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_West'
-  target: 'Gen3_Prosperity_R1_Hunt_03_Vote' # ./Gen3_Prosperity_R1_Hunt_03_Vote.mws.yaml
-  snapshot: true
-  onclick:
-  # ../.source/TheCostofDisease_Eng_v10.cs:32866
-  - type: 'assign'
-    var: 'firstHuntChosenReward'
-    expr: 'firstHuntRewardWest'
-  # ../.source/TheCostofDisease_Eng_v10.cs:32867
-  - type: 'assign'
-    var: 'huntDirection'
-    expr: '"Gen3_Prosperity_HuntDirection_West"' # ./Gen3_Prosperity_HuntDirection_West.mws.yaml
-# ../.source/TheCostofDisease_Eng_v10.cs:32839
-- type: 'break'
-  style: 'paragraph'
-# ../.source/TheCostofDisease_Eng_v10.cs:32842
-- type: 'link'
-  # ../en-US.restext:2052 | "South, back to the town. ..."
-  label: 'restext://Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_South'
-  target: 'Gen3_Prosperity_R1_Hunt_03_Vote' # ./Gen3_Prosperity_R1_Hunt_03_Vote.mws.yaml
-  snapshot: true
-  onclick:
-  # ../.source/TheCostofDisease_Eng_v10.cs:32874
-  - type: 'assign'
-    var: 'firstHuntChosenReward'
-    expr: 'firstHuntRewardSouth'
-  # ../.source/TheCostofDisease_Eng_v10.cs:32875
-  - type: 'assign'
-    var: 'huntDirection'
-    expr: '"Gen3_Prosperity_HuntDirection_South"' # ./Gen3_Prosperity_HuntDirection_South.mws.yaml
+# One link for each direction, with the reward drawn for it.
+- type: 'let'
+  var: 'directions'
+  expr: '["north", "east", "west", "south"]'
+- type: 'foreach'
+  var: 'direction'
+  in: 'directions'
+  do:
+  - type: 'let'
+    var: 'huntReward'
+    expr: 'firstHuntReward[direction]'
+  - type: 'switch'
+    on: 'huntReward'
+    cases:
+    - match: 'occultKnowledge'
+      nodes:
+      - type: 'let'
+        var: 'huntRewardText'
+        expr: '"restext://HuntReward_OccultKnowledge"'
+    - match: 'chemistryKnowledge'
+      nodes:
+      - type: 'let'
+        var: 'huntRewardText'
+        expr: '"restext://HuntReward_ChemistryKnowledge"'
+    - match: 'biologyKnowledge'
+      nodes:
+      - type: 'let'
+        var: 'huntRewardText'
+        expr: '"restext://HuntReward_BiologyKnowledge"'
+    - match: 'engineeringKnowledge'
+      nodes:
+      - type: 'let'
+        var: 'huntRewardText'
+        expr: '"restext://HuntReward_EngineeringKnowledge"'
+    - match: 'chemicals'
+      nodes:
+      - type: 'let'
+        var: 'huntRewardText'
+        expr: '"restext://HuntReward_Chemicals"'
+    - match: 'animals'
+      nodes:
+      - type: 'let'
+        var: 'huntRewardText'
+        expr: '"restext://HuntReward_Animals"'
+    - match: 'gears'
+      nodes:
+      - type: 'let'
+        var: 'huntRewardText'
+        expr: '"restext://HuntReward_Gears"'
+    default:
+    - type: 'let'
+      var: 'huntRewardText'
+      expr: '"restext://HuntReward_Money"'
+  - type: 'break'
+    style: 'paragraph'
+  - type: 'switch'
+    on: 'direction'
+    cases:
+    - match: 'north'
+      nodes:
+      - type: 'link'
+        label: 'restext://Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_North'
+        target: 'Gen3_Prosperity_R1_Hunt_03_Vote' # ./Gen3_Prosperity_R1_Hunt_03_Vote.mws.yaml
+        snapshot: true
+        onclick:
+        - type: 'assign'
+          var: 'huntDirection'
+          expr: '"north"'
+    - match: 'east'
+      nodes:
+      - type: 'link'
+        label: 'restext://Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_East'
+        target: 'Gen3_Prosperity_R1_Hunt_03_Vote' # ./Gen3_Prosperity_R1_Hunt_03_Vote.mws.yaml
+        snapshot: true
+        onclick:
+        - type: 'assign'
+          var: 'huntDirection'
+          expr: '"east"'
+    - match: 'west'
+      nodes:
+      - type: 'link'
+        label: 'restext://Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_West'
+        target: 'Gen3_Prosperity_R1_Hunt_03_Vote' # ./Gen3_Prosperity_R1_Hunt_03_Vote.mws.yaml
+        snapshot: true
+        onclick:
+        - type: 'assign'
+          var: 'huntDirection'
+          expr: '"west"'
+    default:
+    - type: 'link'
+      label: 'restext://Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_South'
+      target: 'Gen3_Prosperity_R1_Hunt_03_Vote' # ./Gen3_Prosperity_R1_Hunt_03_Vote.mws.yaml
+      snapshot: true
+      onclick:
+      - type: 'assign'
+        var: 'huntDirection'
+        expr: '"south"'
 # ../.source/TheCostofDisease_Eng_v10.cs:32844
 - type: 'assign'
   var: 'huntPerspectivePlayer'

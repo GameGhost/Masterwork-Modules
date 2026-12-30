@@ -6,40 +6,9 @@ passage_id: 'Gen3_NoUniversity_R1_Intro_08_MasterworkName'
 title: 'restext://Gen3_NoUniversity_R1_Intro_08_MasterworkName_Title'
 layout: 'narration'
 nodes:
-# ../.source/TheCostofDisease_Eng_v10.cs:15299
-- type: 'let'
-  var: 'costKnowledge'
-  expr: 'masterworkCostKnowledge[masterworkPlayer]'
-- type: 'switch'
-  on: 'costKnowledge'
-  cases:
-  # ../en-US.restext:118 | "Biology"
-  - match: 'restext://Focus_Biology'
-    nodes:
-    # ../.source/TheCostofDisease_Eng_v10.cs:15301
-    - type: 'assign'
-      var: 'masterworkCostResource[masterworkPlayer]'
-      # ../en-US.restext:212 | "Animal"
-      expr: '"restext://MasterworkCostResource_Animal"'
-  # ../en-US.restext:124 | "Engineering"
-  - match: 'restext://Focus_Engineering'
-    nodes:
-    # ../.source/TheCostofDisease_Eng_v10.cs:15305
-    - type: 'assign'
-      var: 'masterworkCostResource[masterworkPlayer]'
-      # ../en-US.restext:217 | "Gear"
-      expr: '"restext://MasterworkCostResource_Gear"'
-  # ../en-US.restext:121 | "Chemistry"
-  - match: 'restext://Focus_Chemistry'
-    nodes:
-    # ../.source/TheCostofDisease_Eng_v10.cs:15309
-    - type: 'assign'
-      var: 'masterworkCostResource[masterworkPlayer]'
-      # ../en-US.restext:213 | "Bottle"
-      expr: '"restext://MasterworkCostResource_Bottle"'
 # ../.source/TheCostofDisease_Eng_v10.cs:15313
 - type: 'conditional'
-  if: 'masterworkName[masterworkPlayer] == ""'
+  if: 'masterwork[masterworkPlayer].name == ""'
   then:
   - type: 'popup'
     layout: 'prompt'
@@ -49,7 +18,7 @@ nodes:
       value: 'restext://Masterwork_NamePrompt'
     - type: 'input'
       label: ''
-      var: 'masterworkName[masterworkPlayer]'
+      var: 'masterwork[masterworkPlayer].name'
     # ../en-US.restext:342 | "Continue"
     okay: 'restext://UIButton_Continue'
     snapshot: true

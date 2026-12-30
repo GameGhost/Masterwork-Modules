@@ -9,11 +9,11 @@ nodes:
 # ../.source/TheCostofDisease_Eng_v10.cs:20636
 - type: 'assign'
   var: 'generationThreeSetupShown'
-  expr: '0'
+  expr: 'false'
 # ../.source/TheCostofDisease_Eng_v10.cs:20637
-- type: 'assign'
+- type: 'let'
   var: 'patronageOutcome'
-  expr: 'rand_between(1, 2, "Gen3_GloomyGothic_R1_Intro_07_CharityPenalty_PatronageOutcome")'
+  expr: '["payMoney", "gainCreepy"][rand_between(0, 1, "Gen3_GloomyGothic_R1_Intro_07_CharityPenalty_PatronageOutcome")]'
 # ../.source/TheCostofDisease_Eng_v10.cs:20639
 - type: 'text'
   # ../en-US.restext:1227 | "It should be expected tha..."
@@ -51,13 +51,13 @@ nodes:
   - type: 'switch'
     on: 'patronageOutcome'
     cases:
-    - match: 1
+    - match: 'payMoney'
       nodes:
       # ../.source/TheCostofDisease_Eng_v10.cs:20679
       - type: 'text'
         # ../en-US.restext:1230 | "pay $1 to the supply."
         value: 'restext://Gen3_GloomyGothic_R1_Intro_07_CharityPenalty_PatronageOutcome_1'
-    - match: 2
+    - match: 'gainCreepy'
       nodes:
       # ../.source/TheCostofDisease_Eng_v10.cs:20683
       - type: 'text'

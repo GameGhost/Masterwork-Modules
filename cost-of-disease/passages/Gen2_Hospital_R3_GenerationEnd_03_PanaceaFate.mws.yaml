@@ -5,7 +5,7 @@ passage_id: 'Gen2_Hospital_R3_GenerationEnd_03_PanaceaFate'
 # ../en-US.restext:1609 | Gen2_Hospital_R3_GenerationEnd_03_PanaceaFate_Title_RelentlessOpposition | "Relentless Opposition"
 # ../en-US.restext:1609 | Gen2_Hospital_R3_GenerationEnd_03_PanaceaFate_Title_RelentlessOpposition | "Relentless Opposition"
 # ../en-US.restext:1610 | Gen2_Hospital_R3_GenerationEnd_03_PanaceaFate_Title_AllureOfDiscovery | "The Allure of Discovery"
-title: '{!panaceaChoice ? "restext://Gen2_Hospital_R3_GenerationEnd_03_PanaceaFate_Title_RelentlessOpposition" : panaceaChoice == "unleash" ? "restext://Gen2_Hospital_R3_GenerationEnd_03_PanaceaFate_Title_RelentlessOpposition" : "restext://Gen2_Hospital_R3_GenerationEnd_03_PanaceaFate_Title_AllureOfDiscovery"}'
+title: '{panaceaChoice == "publish" ? "restext://Gen2_Hospital_R3_GenerationEnd_03_PanaceaFate_Title_AllureOfDiscovery" : "restext://Gen2_Hospital_R3_GenerationEnd_03_PanaceaFate_Title_RelentlessOpposition"}'
 tags:
 - 'END'
 layout: 'narration'
@@ -13,7 +13,7 @@ nodes:
 # ../.source/TheCostofDisease_Eng_v10.cs:26043
 - type: 'conditional'
   conditions:
-  - if: '!panaceaChoice'
+  - if: 'panaceaChoice == ""'
     then:
     # ../.source/TheCostofDisease_Eng_v10.cs:26050
     - type: 'text'

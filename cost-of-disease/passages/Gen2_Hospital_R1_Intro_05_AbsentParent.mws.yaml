@@ -8,21 +8,13 @@ layout: 'narration'
 nodes:
 # ../.source/TheCostofDisease_Eng_v10.cs:31368
 - type: 'conditional'
-  # ../en-US.restext:26 | "yes"
-  if: 'vacationOfferAccepted == "restext://YesNo_Yes"'
+  if: 'vacationOfferResponse == "accepted"'
   then:
   # ../.source/TheCostofDisease_Eng_v10.cs:31377
   - type: 'text'
     # ../en-US.restext:305 | "**Carefully hand this sto..."
     value: 'restext://Storybook_HandToSanityEventPlayer'
   # ../.source/TheCostofDisease_Eng_v10.cs:31391
-  - type: 'conditional'
-    if: 'Gen2_Hospital_R1_Intro_05_AbsentParent_next == "" || Gen2_Hospital_R1_Intro_05_AbsentParent_next == 0'
-    then:
-    # ../.source/TheCostofDisease_Eng_v10.cs:31393
-    - type: 'assign'
-      var: 'Gen2_Hospital_R1_Intro_05_AbsentParent_next'
-      expr: 'rand_between(1, 2, "Gen2_Hospital_R1_Intro_05_AbsentParent_Next")'
   # ../.source/TheCostofDisease_Eng_v10.cs:31381
   - type: 'break'
     style: 'paragraph'
@@ -31,9 +23,9 @@ nodes:
     # ../en-US.restext:1938 | "An investment in a summer..."
     value: 'restext://Gen2_Hospital_R1_Intro_05_AbsentParent_Narrative'
   # ../.source/TheCostofDisease_Eng_v10.cs:31395
-  - type: 'assign'
+  - type: 'let'
     var: 'absentParentOutcome'
-    expr: 'Gen2_Hospital_R1_Intro_05_AbsentParent_next'
+    expr: '["gainMaladjustment", "loseVP"][rand_between(0, 1, "Gen2_Hospital_R1_Intro_05_AbsentParent_Next")]'
   # ../.source/TheCostofDisease_Eng_v10.cs:31396
   - type: 'break'
     style: 'paragraph'
@@ -48,7 +40,7 @@ nodes:
     snapshot: true
     header:
     - type: 'conditional'
-      if: 'absentParentOutcome == 1'
+      if: 'absentParentOutcome == "gainMaladjustment"'
       then:
       # ../.source/TheCostofDisease_Eng_v10.cs:31421
       - type: 'image'
@@ -61,7 +53,7 @@ nodes:
         style: 'setup-image'
     content:
     - type: 'conditional'
-      if: 'absentParentOutcome == 1'
+      if: 'absentParentOutcome == "gainMaladjustment"'
       then:
       # ../.source/TheCostofDisease_Eng_v10.cs:31422
       - type: 'break'

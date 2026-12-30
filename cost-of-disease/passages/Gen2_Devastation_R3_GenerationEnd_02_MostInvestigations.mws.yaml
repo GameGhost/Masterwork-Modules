@@ -31,8 +31,7 @@ nodes:
 - type: 'switch'
   on: 'huntersAlignment'
   cases:
-  # ../en-US.restext:20 | "evil"
-  - match: 'restext://Alignment_Evil'
+  - match: 'evil'
     nodes:
     # ../.source/TheCostofDisease_Eng_v10.cs:12935
     - type: 'conditional'
@@ -41,16 +40,13 @@ nodes:
       # ../.source/TheCostofDisease_Eng_v10.cs:12937
       - type: 'assign'
         var: 'winningFaction'
-        # ../en-US.restext:110 | "Fraternity of Hunters"
-        expr: '"restext://Faction_FraternityOfHunters_Plain"'
+        expr: '"hunters"'
       else:
       # ../.source/TheCostofDisease_Eng_v10.cs:12941
       - type: 'assign'
         var: 'winningFaction'
-        # ../en-US.restext:114 | "Order of St. Hubertus"
-        expr: '"restext://Faction_OrderOfStHubertus_Plain"'
-  # ../en-US.restext:21 | "good"
-  - match: 'restext://Alignment_Good'
+        expr: '"wolves"'
+  - match: 'good'
     nodes:
     # ../.source/TheCostofDisease_Eng_v10.cs:12946
     - type: 'conditional'
@@ -59,14 +55,15 @@ nodes:
       # ../.source/TheCostofDisease_Eng_v10.cs:12948
       - type: 'assign'
         var: 'winningFaction'
-        # ../en-US.restext:110 | "Fraternity of Hunters"
-        expr: '"restext://Faction_FraternityOfHunters_Plain"'
+        expr: '"hunters"'
       else:
       # ../.source/TheCostofDisease_Eng_v10.cs:12952
       - type: 'assign'
         var: 'winningFaction'
-        # ../en-US.restext:114 | "Order of St. Hubertus"
-        expr: '"restext://Faction_OrderOfStHubertus_Plain"'
+        expr: '"wolves"'
+- type: 'let'
+  var: 'winningFactionText'
+  expr: 'winningFaction == "hunters" ? "restext://Faction_FraternityOfHunters_Plain" : "restext://Faction_OrderOfStHubertus_Plain"'
 # ../.source/TheCostofDisease_Eng_v10.cs:12955
 - type: 'conditional'
   if: 'mostInvestigationsPlayer == ""'
@@ -79,6 +76,8 @@ nodes:
   - type: 'text'
     # ../en-US.restext:1000 | "{playerName[mostInvestiga..."
     value: 'restext://Gen2_Devastation_R3_GenerationEnd_02_MostInvestigations_Narrative'
+    lets:
+    - 'winningFactionText'
   # ../.source/TheCostofDisease_Eng_v10.cs:12973
   - type: 'break'
     style: 'paragraph'

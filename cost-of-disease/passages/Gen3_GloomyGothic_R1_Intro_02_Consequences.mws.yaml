@@ -8,8 +8,7 @@ layout: 'narration'
 nodes:
 # ../.source/TheCostofDisease_Eng_v10.cs:19499
 - type: 'conditional'
-  # ../en-US.restext:110 | "Fraternity of Hunters"
-  if: 'winningFaction == "restext://Faction_FraternityOfHunters_Plain"'
+  if: 'winningFaction == "hunters"'
   then:
   # ../.source/TheCostofDisease_Eng_v10.cs:19501
   - type: 'text'
@@ -37,14 +36,6 @@ nodes:
 # ../.source/TheCostofDisease_Eng_v10.cs:19516
 - type: 'break'
   style: 'paragraph'
-# ../.source/TheCostofDisease_Eng_v10.cs:19521
-# Everyone who isn't in the winning faction pays for it.
-- type: 'let'
-  var: 'winningMembership'
-  # ../en-US.restext:110 | Faction_FraternityOfHunters_Plain | "Fraternity of Hunters"
-  # ../en-US.restext:111 | Faction_Hunters_Lower | "hunters"
-  # ../en-US.restext:116 | Faction_Wolves_Lower | "wolves"
-  expr: 'winningFaction == "restext://Faction_FraternityOfHunters_Plain" ? "restext://Faction_Hunters_Lower" : "restext://Faction_Wolves_Lower"'
 - type: 'let'
   var: 'nonMembers'
   expr: '[]'
@@ -53,7 +44,7 @@ nodes:
   in: 'players'
   do:
   - type: 'conditional'
-    if: 'joinedFaction[player] != winningMembership'
+    if: 'joinedFaction[player] != winningFaction'
     then:
     - type: 'let'
       var: 'nonMembers'
