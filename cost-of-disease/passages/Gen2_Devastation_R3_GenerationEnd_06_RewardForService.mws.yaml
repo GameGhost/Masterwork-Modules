@@ -2,18 +2,18 @@
 ---
 format: 'mws/0.6'
 passage_id: 'Gen2_Devastation_R3_GenerationEnd_06_RewardForService'
-# ../en-US.restext:1539 | "A Reward for Service"
+# ../en-US.restext:1532 | "A Reward for Service"
 title: 'restext://Gen2_Devastation_R3_GenerationEnd_06_RewardForService_Title'
 layout: 'narration'
 nodes:
 - type: 'let'
   var: 'winningFactionText'
-  # ../en-US.restext:109 | Faction_FraternityOfHunters_Plain | "Fraternity of Hunters"
-  # ../en-US.restext:112 | Faction_OrderOfStHubertus_Plain | "Order of St. Hubertus"
+  # ../en-US.restext:107 | Faction_FraternityOfHunters_Plain | "Fraternity of Hunters"
+  # ../en-US.restext:110 | Faction_OrderOfStHubertus_Plain | "Order of St. Hubertus"
   expr: 'winningFaction == "hunters" ? "restext://Faction_FraternityOfHunters_Plain" : "restext://Faction_OrderOfStHubertus_Plain"'
 # ../.source/TheCostofDisease_Eng_v10.cs:25052
 - type: 'text'
-  # ../en-US.restext:1540 | "Upon receipt of their inh..."
+  # ../en-US.restext:1533 | "Upon receipt of their inh..."
   value: 'restext://Gen2_Devastation_R3_GenerationEnd_06_RewardForService_Narrative'
   lets:
   - 'winningFactionText'
@@ -23,10 +23,10 @@ nodes:
 # ../.source/TheCostofDisease_Eng_v10.cs:25062
 - type: 'popup'
   layout: 'setup'
-  # ../en-US.restext:30 | "Click to continue..."
+  # ../en-US.restext:29 | "Click to continue..."
   label: 'restext://Click_ToContinue'
   target: 'Gen2_Devastation_R3_GenerationEnd_07_MastersStudySelect' # ./Gen2_Devastation_R3_GenerationEnd_07_MastersStudySelect.mws.yaml
-  # ../en-US.restext:337 | "Close"
+  # ../en-US.restext:335 | "Close"
   okay: 'restext://UIButton_Close'
   snapshot: true
   header:
@@ -43,7 +43,7 @@ nodes:
   content:
   # ../.source/TheCostofDisease_Eng_v10.cs:25078
   - type: 'text'
-    # ../en-US.restext:1541 | "Retrieve the **{winningFa..."
+    # ../en-US.restext:1534 | "Retrieve the **{winningFa..."
     value: 'restext://Gen2_Devastation_R3_GenerationEnd_06_RewardForService_Directive_RetrieveTokens'
     lets:
     - 'winningFactionText'
@@ -58,7 +58,7 @@ nodes:
       if: 'joinedFaction[player] == winningFaction'
       then:
       - type: 'text'
-        # ../en-US.restext:1542 | "{playerName[player]} III ..."
+        # ../en-US.restext:1535 | "{playerName[player]} III ..."
         value: 'restext://Gen2_Devastation_R3_GenerationEnd_06_RewardForService_Directive_FactionReward'
         lets:
         - 'winningFactionText'
