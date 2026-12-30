@@ -111,3 +111,11 @@ nodes:
   label: 'restext://Click_ToContinue'
   target: 'Gen2_Creature_R3_GenerationEnd_10_CreaturesRevenge' # ./Gen2_Creature_R3_GenerationEnd_10_CreaturesRevenge.mws.yaml
   snapshot: true
+  onclick:
+  # The revenge ends this Generation, so it makes no timeline entry. Without it, the next Generation opens.
+  - type: 'conditional'
+    if: 'creatureRequestOutcome != "met"'
+    then:
+    - type: 'goto'
+      target: 'Gen2_Creature_R3_GenerationEnd_10_CreaturesRevenge' # ./Gen2_Creature_R3_GenerationEnd_10_CreaturesRevenge.mws.yaml
+      snapshot: false

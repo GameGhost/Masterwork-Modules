@@ -50,7 +50,7 @@ nodes:
   - type: 'link'
     label: '{playerName[player]}'
     target: '${Gen3_Isolation_Smuggling_01_SignIn_next}'
-    snapshot: true
+    snapshot: false
     onclick:
     - type: 'assign'
       var: 'letterWriter'
@@ -62,5 +62,12 @@ nodes:
       - type: 'assign'
         var: 'Gen3_Isolation_Smuggling_01_SignIn_next'
         expr: '["Gen3_Isolation_Smuggling_02_CaughtInTheAct", "Gen3_Isolation_Smuggling_02_Trial", "Gen3_Isolation_Smuggling_02_PoliticsAsUsual"].shuffled("Gen3_Isolation_Smuggling_01_SignIn_Next")[0]'
+    # Only the trial has something to choose, so only it makes a timeline entry.
+    - type: 'conditional'
+      if: 'Gen3_Isolation_Smuggling_01_SignIn_next == "Gen3_Isolation_Smuggling_02_Trial"'
+      then:
+      - type: 'goto'
+        target: 'Gen3_Isolation_Smuggling_02_Trial' # ./Gen3_Isolation_Smuggling_02_Trial.mws.yaml
+        snapshot: true
   - type: 'break'
     style: 'paragraph'

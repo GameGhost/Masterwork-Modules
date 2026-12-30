@@ -51,17 +51,11 @@ nodes:
 - type: 'break'
   style: 'paragraph'
 - type: 'conditional'
-  conditions:
-  - if: 'businessmanCureRequest == ""'
-    then:
-    - type: 'let'
-      var: 'nextPassage'
-      expr: '"Gen2_Creature_CountMeeting_06_CureQuestion"' # ./Gen2_Creature_CountMeeting_06_CureQuestion.mws.yaml
-  - if: 'round == 8'
-    then:
-    - type: 'let'
-      var: 'nextPassage'
-      expr: '"Gen2_Creature_R2_Hub"' # ./Gen2_Creature_R2_Hub.mws.yaml
+  if: 'round == 8'
+  then:
+  - type: 'let'
+    var: 'nextPassage'
+    expr: '"Gen2_Creature_R2_Hub"' # ./Gen2_Creature_R2_Hub.mws.yaml
   else:
   - type: 'let'
     var: 'nextPassage'
@@ -78,6 +72,14 @@ nodes:
     # ../en-US.restext:329 | "Close"
     okay: 'restext://UIButton_Close'
     snapshot: true
+    onclose:
+    # His question is part of the same meeting, so it makes no timeline entry.
+    - type: 'conditional'
+      if: 'businessmanCureRequest == ""'
+      then:
+      - type: 'goto'
+        target: 'Gen2_Creature_CountMeeting_06_CureQuestion' # ./Gen2_Creature_CountMeeting_06_CureQuestion.mws.yaml
+        snapshot: false
     header:
     - type: 'conditional'
       if: 'ballAndChainBought'
@@ -115,3 +117,11 @@ nodes:
     label: 'restext://Click_ToContinue'
     target: '${nextPassage}'
     snapshot: true
+    onclick:
+    # His question is part of the same meeting, so it makes no timeline entry.
+    - type: 'conditional'
+      if: 'businessmanCureRequest == ""'
+      then:
+      - type: 'goto'
+        target: 'Gen2_Creature_CountMeeting_06_CureQuestion' # ./Gen2_Creature_CountMeeting_06_CureQuestion.mws.yaml
+        snapshot: false

@@ -4,11 +4,6 @@ format: 'mws/0.6'
 passage_id: 'Gen2_Foreign_R1_Hex_01_LocationSelect'
 layout: 'narration'
 nodes:
-- type: 'conditional'
-  if: 'waitingPlayers.count() == 0'
-  then:
-  - type: 'goto'
-    target: 'Gen2_Foreign_R1_Hex_02_Placement' # ./Gen2_Foreign_R1_Hex_02_Placement.mws.yaml
 - type: 'assign'
   var: 'deviceHolder'
   expr: 'waitingPlayers[0]'
@@ -40,6 +35,13 @@ nodes:
   - type: 'assign'
     var: 'waitingPlayers'
     expr: 'waitingPlayers.except(deviceHolder)'
+  # The hex follows the last player's choice, so it makes no timeline entry.
+  - type: 'conditional'
+    if: 'waitingPlayers.count() == 0'
+    then:
+    - type: 'goto'
+      target: 'Gen2_Foreign_R1_Hex_02_Placement' # ./Gen2_Foreign_R1_Hex_02_Placement.mws.yaml
+      snapshot: false
 # ../.source/FearoftheUnknown_Eng_v15.cs:9423
 - type: 'break'
   style: 'paragraph'
@@ -57,6 +59,13 @@ nodes:
   - type: 'assign'
     var: 'waitingPlayers'
     expr: 'waitingPlayers.except(deviceHolder)'
+  # The hex follows the last player's choice, so it makes no timeline entry.
+  - type: 'conditional'
+    if: 'waitingPlayers.count() == 0'
+    then:
+    - type: 'goto'
+      target: 'Gen2_Foreign_R1_Hex_02_Placement' # ./Gen2_Foreign_R1_Hex_02_Placement.mws.yaml
+      snapshot: false
 # ../.source/FearoftheUnknown_Eng_v15.cs:9427
 - type: 'break'
   style: 'paragraph'
@@ -74,3 +83,10 @@ nodes:
   - type: 'assign'
     var: 'waitingPlayers'
     expr: 'waitingPlayers.except(deviceHolder)'
+  # The hex follows the last player's choice, so it makes no timeline entry.
+  - type: 'conditional'
+    if: 'waitingPlayers.count() == 0'
+    then:
+    - type: 'goto'
+      target: 'Gen2_Foreign_R1_Hex_02_Placement' # ./Gen2_Foreign_R1_Hex_02_Placement.mws.yaml
+      snapshot: false

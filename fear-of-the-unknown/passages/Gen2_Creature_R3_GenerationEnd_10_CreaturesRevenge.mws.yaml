@@ -63,6 +63,14 @@ nodes:
   # ../en-US.restext:329 | "Close"
   okay: 'restext://UIButton_Close'
   snapshot: true
+  onclose:
+  # The compassion ends this Generation, so it makes no timeline entry. Without it, the next Generation opens.
+  - type: 'conditional'
+    if: 'creatureGuiltCount == 1'
+    then:
+    - type: 'goto'
+      target: 'Gen2_Creature_R3_GenerationEnd_11_MinorCompassion' # ./Gen2_Creature_R3_GenerationEnd_11_MinorCompassion.mws.yaml
+      snapshot: false
   header:
   # ../.source/FearoftheUnknown_Eng_v15.cs:4954
   - type: 'image'
