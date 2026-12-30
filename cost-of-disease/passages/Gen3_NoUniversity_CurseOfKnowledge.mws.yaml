@@ -27,10 +27,28 @@ nodes:
   layout: 'setup'
   # ../en-US.restext:31 | "Click to continue..."
   label: 'restext://Click_ToContinue'
-  target: '${round == 16 ? "Gen3_NoUniversity_R1_DistrustInMedicine" : "Gen3_NoUniversity_R2_SomberEnd"}' # ./Gen3_NoUniversity_R1_DistrustInMedicine.mws.yaml, ./Gen3_NoUniversity_R2_SomberEnd.mws.yaml
+  target: '${nextPassage}'
   # ../en-US.restext:340 | "Close"
   okay: 'restext://UIButton_Close'
   snapshot: true
+  onclose:
+  - type: 'conditional'
+    conditions:
+    # Nobody to blame when nobody made the cure
+    - if: 'round == 16 && yellowFeverCurePlayer == ""'
+      then:
+      - type: 'let'
+        var: 'nextPassage'
+        expr: '"Gen3_NoUniversity_R1_ParentStudy_01_JournalEntries"' # ./Gen3_NoUniversity_R1_ParentStudy_01_JournalEntries.mws.yaml
+    - if: 'round == 16'
+      then:
+      - type: 'let'
+        var: 'nextPassage'
+        expr: '"Gen3_NoUniversity_R1_DistrustInMedicine"' # ./Gen3_NoUniversity_R1_DistrustInMedicine.mws.yaml
+    else:
+    - type: 'let'
+      var: 'nextPassage'
+      expr: '"Gen3_NoUniversity_R2_SomberEnd"' # ./Gen3_NoUniversity_R2_SomberEnd.mws.yaml
   header:
   # ../.source/TheCostofDisease_Eng_v10.cs:27985
   - type: 'image'

@@ -190,6 +190,7 @@ tests:
     playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
     joinedFaction: { A: 'restext://Faction_Wolves_Lower', B: 'restext://Faction_Hunters_Lower' }
     huntersJoinedCount: 1
+    wolvesJoinedCount: 1
     winningFaction: 'restext://Faction_FraternityOfHunters_Plain'
   steps:
   - expect:
@@ -305,3 +306,99 @@ tests:
       - { key: Gen3_NoUniversity_R1_Intro_03_Immortality_Directive_RetrieveCaretaker, with: { player: 'A' } }
       - { key: Gen3_NoUniversity_R1_Intro_03_Immortality_Directive_RetrieveCaretaker, with: { player: 'C' } }
       hides: [{ key: Gen3_NoUniversity_R1_Intro_03_Immortality_Directive_RetrieveCaretaker, with: { player: 'B' } }]
+
+- name: 'The Distrust in Medicine falls on whoever made the cure'
+  start: Gen3_NoUniversity_CurseOfKnowledge
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 16
+    yellowFeverCurePlayer: 'B'
+  steps:
+  - accept: Click_ToContinue
+  - expect:
+      passage: Gen3_NoUniversity_R1_DistrustInMedicine
+      shows: [Gen3_NoUniversity_R1_DistrustInMedicine_Directive]
+      vars: { yellowFeverCurePlayer: 'B' }
+
+- name: 'There is no Distrust in Medicine when nobody made the cure'
+  start: Gen3_NoUniversity_CurseOfKnowledge
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 16
+  steps:
+  - accept: Click_ToContinue
+  - expect:
+      passage: Gen3_NoUniversity_R1_ParentStudy_01_JournalEntries
+
+- name: 'Players in the wolves still gain a creepy when nobody joined the winning hunters'
+  start: Gen3_Prosperity_R1_Intro_03_Forgiveness
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    joinedFaction: { A: 'restext://Faction_Wolves_Lower' }
+    wolvesJoinedCount: 1
+    winningFaction: 'restext://Faction_FraternityOfHunters_Plain'
+  steps:
+  - expect:
+      passage: Gen3_Prosperity_R1_Intro_03_Forgiveness
+      shows: [{ key: Gen3_Prosperity_R1_Intro_03_Forgiveness_Directive_GainCreepy, with: { player: 'A' } }]
+  - accept: Click_ToContinue
+  - expect:
+      passage: Gen3_Prosperity_R1_Intro_04_EquitableValues
+
+- name: 'The winning hunters are wary, but penalise nobody, when nobody joined the wolves'
+  start: Gen3_Prosperity_R1_Intro_03_Forgiveness
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    joinedFaction: { A: 'restext://Faction_Hunters_Lower' }
+    huntersJoinedCount: 1
+    winningFaction: 'restext://Faction_FraternityOfHunters_Plain'
+  steps:
+  - expect:
+      shows: [Gen3_Prosperity_R1_Intro_03_Forgiveness_Narrative_04]
+  - follow: Click_ToContinue
+  - expect:
+      passage: Gen3_Prosperity_R1_Intro_04_EquitableValues
+
+- name: 'The winning hunters have nothing to say when nobody joined a faction'
+  start: Gen3_Prosperity_R1_Intro_03_Forgiveness
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winningFaction: 'restext://Faction_FraternityOfHunters_Plain'
+  steps:
+  - expect:
+      passage: Gen3_Prosperity_R1_Intro_04_EquitableValues
+
+- name: 'Any player can be the one who presented at the Symposium'
+  start: Gen2_Hospital_R2_Symposium_05_Success
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+  draws:
+    Gen2_Hospital_R2_Symposium_05_Success_Presenter: ['C', 'A', 'B']
+  steps:
+  - expect:
+      shows: [{ key: Gen2_Hospital_R2_Symposium_05_Success_Narrative_01, with: { _rnd_presenter: 'C' } }]
+
+- name: 'The panacea journal is written by a player who did not make the panacea'
+  start: Gen2_Hospital_R2_PanaceaUnleashed
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    panaceaCreator: 'B'
+  draws:
+    Gen2_Hospital_R2_PanaceaUnleashed_JournalWriter: ['C', 'A']
+  steps:
+  - expect:
+      vars: { panaceaJournalWriter: 'C' }

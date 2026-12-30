@@ -9,18 +9,22 @@ subtitle: 'restext://Gen2_Hospital_R2_PanaceaUnleashed_Subtitle'
 layout: 'narration'
 nodes:
 # ../.source/TheCostofDisease_Eng_v10.cs:7226
-- type: 'conditional'
-  if: 'panaceaCreator == players[0]'
-  then:
-  # ../.source/TheCostofDisease_Eng_v10.cs:7228
-  - type: 'assign'
-    var: 'panaceaJournalWriter'
-    expr: 'players[1]'
-  else:
-  # ../.source/TheCostofDisease_Eng_v10.cs:7232
-  - type: 'assign'
-    var: 'panaceaJournalWriter'
-    expr: 'players[0]'
+- type: 'let'
+  var: 'otherPlayers'
+  expr: '[]'
+- type: 'foreach'
+  var: 'player'
+  in: 'players'
+  do:
+  - type: 'conditional'
+    if: 'player != panaceaCreator'
+    then:
+    - type: 'let'
+      var: 'otherPlayers'
+      expr: '[..otherPlayers, player]'
+- type: 'assign'
+  var: 'panaceaJournalWriter'
+  expr: 'otherPlayers.shuffled("Gen2_Hospital_R2_PanaceaUnleashed_JournalWriter")[0]'
 # ../.source/TheCostofDisease_Eng_v10.cs:7240
 - type: 'text'
   # ../en-US.restext:732 | "It was a fine summer morn..."

@@ -69,7 +69,7 @@ nodes:
   else:
   # ../.source/TheCostofDisease_Eng_v10.cs:25470
   - type: 'conditional'
-    if: 'huntersJoinedCount == 0'
+    if: 'huntersJoinedCount == 0 && wolvesJoinedCount == 0'
     then:
     # ../.source/TheCostofDisease_Eng_v10.cs:25472
     - type: 'goto'
@@ -90,30 +90,38 @@ nodes:
     - type: 'break'
       style: 'paragraph'
     # ../.source/TheCostofDisease_Eng_v10.cs:25491
-    - type: 'popup'
-      layout: 'setup'
-      # ../en-US.restext:31 | "Click to continue..."
-      label: 'restext://Click_ToContinue'
-      target: 'Gen3_Prosperity_R1_Intro_04_EquitableValues' # ./Gen3_Prosperity_R1_Intro_04_EquitableValues.mws.yaml
-      # ../en-US.restext:340 | "Close"
-      okay: 'restext://UIButton_Close'
-      snapshot: true
-      header:
-      # ../.source/TheCostofDisease_Eng_v10.cs:25557
-      - type: 'image'
-        asset: 'image://setup/Creepy_Icon'
-        style: 'setup-image'
-      content:
-      # ../.source/TheCostofDisease_Eng_v10.cs:25559
-      - type: 'foreach'
-        var: 'player'
-        in: 'players'
-        do:
-        - type: 'conditional'
-          # ../en-US.restext:116 | "wolves"
-          if: 'joinedFaction[player] == "restext://Faction_Wolves_Lower"'
-          then:
-          - type: 'text'
-            # ../en-US.restext:1576 | "{playerName[player]} III ..."
-            value: 'restext://Gen3_Prosperity_R1_Intro_03_Forgiveness_Directive_GainCreepy'
-          - type: 'break'
+    - type: 'conditional'
+      if: 'wolvesJoinedCount == 0'
+      then:
+      - type: 'link'
+        label: 'restext://Click_ToContinue'
+        target: 'Gen3_Prosperity_R1_Intro_04_EquitableValues' # ./Gen3_Prosperity_R1_Intro_04_EquitableValues.mws.yaml
+        snapshot: true
+      else:
+      - type: 'popup'
+        layout: 'setup'
+        # ../en-US.restext:31 | "Click to continue..."
+        label: 'restext://Click_ToContinue'
+        target: 'Gen3_Prosperity_R1_Intro_04_EquitableValues' # ./Gen3_Prosperity_R1_Intro_04_EquitableValues.mws.yaml
+        # ../en-US.restext:340 | "Close"
+        okay: 'restext://UIButton_Close'
+        snapshot: true
+        header:
+        # ../.source/TheCostofDisease_Eng_v10.cs:25557
+        - type: 'image'
+          asset: 'image://setup/Creepy_Icon'
+          style: 'setup-image'
+        content:
+        # ../.source/TheCostofDisease_Eng_v10.cs:25559
+        - type: 'foreach'
+          var: 'player'
+          in: 'players'
+          do:
+          - type: 'conditional'
+            # ../en-US.restext:116 | "wolves"
+            if: 'joinedFaction[player] == "restext://Faction_Wolves_Lower"'
+            then:
+            - type: 'text'
+              # ../en-US.restext:1576 | "{playerName[player]} III ..."
+              value: 'restext://Gen3_Prosperity_R1_Intro_03_Forgiveness_Directive_GainCreepy'
+            - type: 'break'
