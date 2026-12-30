@@ -66,6 +66,12 @@ $PK checktranslation <module>/en-US.restext <module>/fr.restext \
 - Don't edit the module while a check reads it.
 - Run `scripts/verify-mechanical.ps1` for each mechanical commit, with `-Base` set to the commit before it.
 
+## Screen captures
+
+- Take each capture's variables from a state reached in play, not from guesses. Set `lastDate` for passages that use `Shared_NextMonth`, and the `_submitted` flags where a prompt would cover the screen.
+- To save time, capture from a copy of the module in which the passages that aren't captured or included have `nodes: []`. Each capture then takes about 5 seconds instead of 25.
+- Run at most two captures at once, and nothing heavy while they start.
+
 ## Traps
 
 - An unknown key in a node, such as `branches:` for `conditions:`, passes `check`, and the `else` always shows. Only a passage test catches it.
@@ -78,6 +84,9 @@ $PK checktranslation <module>/en-US.restext <module>/fr.restext \
 - translate-verify removes anything the English doesn't say, including useful advice in the official French. Put it back from the official text.
 - On a phone, a title of three lines or a subtitle under a two-line title covers the first lines of the text. Keep titles short, and put a journal's heading in the text, in bold.
 - Look at the pictures of a card or token in the module before asking what is printed on it.
+- A setup popup shows its "SETUP" heading only beside a picture. Taking the picture away takes the heading too.
+- A title or subtitle is evaluated even when the passage goes straight on to another, so a variable that isn't set yet fails the play check there.
+- When a title takes two lines in either language, give the player's name in a timeline label instead of a subtitle.
 
 ## Branch and PR
 

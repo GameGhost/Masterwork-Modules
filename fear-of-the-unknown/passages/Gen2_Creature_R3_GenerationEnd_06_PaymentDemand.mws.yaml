@@ -2,8 +2,15 @@
 ---
 format: 'mws/0.6'
 passage_id: 'Gen2_Creature_R3_GenerationEnd_06_PaymentDemand'
+# ../en-US.restext:310 | "A Private Matter"
+title: 'restext://Title_PrivateMatter'
+subtitle: '{debtorName}'
 layout: 'narration'
 nodes:
+# The subtitle is read even when the page is skipped, and then there is nobody to name.
+- type: 'let'
+  var: 'debtorName'
+  expr: '""'
 - type: 'conditional'
   if: 'waitingPlayers.count() == 0'
   then:
@@ -15,6 +22,9 @@ nodes:
 - type: 'assign'
   var: 'deviceHolder'
   expr: 'waitingPlayers[0]'
+- type: 'let'
+  var: 'debtorName'
+  expr: 'playerName[deviceHolder]'
 # ../.source/FearoftheUnknown_Eng_v15.cs:19486
 - type: 'text'
   # ../en-US.restext:274 | "**Carefully hand this Sto..."
@@ -27,7 +37,7 @@ nodes:
   # ../en-US.restext:48 | "Once you are ready, click..."
   label: 'restext://Click_RevealSecretConversation'
   layout: 'reveal'
-  # ../en-US.restext:329 | "Close"
+  # ../en-US.restext:332 | "Close"
   cancel: 'restext://UIButton_Close'
   snapshot: true
   content:
@@ -54,7 +64,7 @@ nodes:
     style: 'paragraph'
   # ../.source/FearoftheUnknown_Eng_v15.cs:19533
   - type: 'text'
-    # ../en-US.restext:1212 | "One of them began to spea..."
+    # ../en-US.restext:1215 | "One of them began to spea..."
     value: 'restext://Gen2_Creature_R3_GenerationEnd_06_PaymentDemand_Narrative'
   # ../.source/FearoftheUnknown_Eng_v15.cs:19537
   - type: 'break'
@@ -64,7 +74,7 @@ nodes:
     # ../en-US.restext:25 | "Yes, I will pay the entir..."
     label: 'restext://Choice_YesWillPayEntireAmount'
     target: 'Gen2_Creature_R3_GenerationEnd_07_PaymentMade' # ./Gen2_Creature_R3_GenerationEnd_07_PaymentMade.mws.yaml
-    snapshot: true
+    snapshot: false
   # ../.source/FearoftheUnknown_Eng_v15.cs:19541
   - type: 'break'
     style: 'paragraph'
@@ -73,4 +83,4 @@ nodes:
     # ../en-US.restext:22 | "No, I will not pay. (You ..."
     label: 'restext://Choice_NoWillNotPay_CannotAfford'
     target: 'Gen2_Creature_R3_GenerationEnd_07_PaymentRefused' # ./Gen2_Creature_R3_GenerationEnd_07_PaymentRefused.mws.yaml
-    snapshot: true
+    snapshot: false

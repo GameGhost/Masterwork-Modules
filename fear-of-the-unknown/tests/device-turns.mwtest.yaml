@@ -41,6 +41,50 @@ tests:
         secondHexLocation: { A: 'park', B: 'cemetery', C: 'buildersOffice', D: 'park' }
         secondHexedLocation: 'buildersOffice'
 
+- name: 'The first hex is placed when the last player chooses the Church'
+  start: Gen2_Foreign_R1_Intro_07_HexLocationSelect
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    waitingPlayers: ['B']
+  steps:
+  - follow: Choice_TheChurch
+  - expect: { passage: Gen2_Foreign_R1_Intro_08_HexPlacement, vars: { firstHexLocation: { B: 'church' } } }
+
+- name: 'The first hex is placed when the last player chooses the Traveling Caravan'
+  start: Gen2_Foreign_R1_Intro_07_HexLocationSelect
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    waitingPlayers: ['B']
+  steps:
+  - follow: Choice_TheTravelingCaravan
+  - expect: { passage: Gen2_Foreign_R1_Intro_08_HexPlacement, vars: { firstHexLocation: { B: 'travelingCaravan' } } }
+
+- name: 'The second hex is placed when the last player chooses the Builder''s Office'
+  start: Gen2_Foreign_R1_Hex_01_LocationSelect
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    waitingPlayers: ['B']
+  steps:
+  - follow: Choice_TheBuildersOffice
+  - expect: { passage: Gen2_Foreign_R1_Hex_02_Placement, vars: { secondHexLocation: { B: 'buildersOffice' } } }
+
+- name: 'The second hex is placed when the last player chooses the Cemetery'
+  start: Gen2_Foreign_R1_Hex_01_LocationSelect
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    waitingPlayers: ['B']
+  steps:
+  - follow: Choice_TheCemetery
+  - expect: { passage: Gen2_Foreign_R1_Hex_02_Placement, vars: { secondHexLocation: { B: 'cemetery' } } }
+
 - name: 'When the apprentice is the witch, the apprentice''s own Location is hexed'
   start: Gen2_Foreign_R1_Intro_08_HexPlacement
   vars:

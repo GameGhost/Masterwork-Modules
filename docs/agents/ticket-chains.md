@@ -44,6 +44,10 @@ An answer that covers only part of a question leaves the rest open. Ask again wi
 - Restack with `git rebase --onto <new base> <old base tip>`, and push with `--force-with-lease=<branch>:<old tip>`.
 - Conflicts in preview comments are expected. Drop the branch's last preview commit, rebase with `-X theirs`, then run `previews` and commit.
 - `-X theirs` can silently drop a lower branch's change where both branches touched the same lines, tests included. Afterwards, diff against the old tip, ignoring preview comments: every change of the lower branches should show, and nothing else.
+- It can also mangle a file: when the lower branch re-indented what the upper one changed, the result may be the two versions run together. For each file both branches changed, look at the result. Where it's wrong, take the lower branch's version and make the upper branch's change again.
+- A passage renamed in one branch and edited in the other stops the rebase with a modify/delete conflict, which `-X theirs` doesn't settle. Keep the deletion, continue, and check that the edit is in the renamed passage.
+- In a scratch worktree, give `verify-mechanical.ps1` the code repo with `-CodeRepoPath`. It otherwise looks beside the worktree.
+- A PR that conflicts with its base gets no CI. Restack it first, or start `modules.yml` by hand on the branch.
 
 ## Proving that nothing changed
 
@@ -52,6 +56,8 @@ For a change meant to leave play the same:
 - `scripts/verify-mechanical.ps1 -Base <commit before>`. Without `-Base` on a clean tree, it compares the commit with itself and proves nothing.
 - Replay stops each walk at its first difference. When an expected difference hides the rest, such as a rewritten `target`, `record` both versions, unpack the traces, blank out that one field and compare everything else.
 - New tests should fail on the old passages. Run them there once.
+- Before reporting that a value was never set, or that a case is new, trace every passage that writes it. A wrong "before" in a PR sends the maintainer looking for a bug that wasn't there.
+- For a change to the timeline, play the same seeds on the old and new modules: each must end on the same passage with the same variables. Passage tests can't see whether a screen makes an entry.
 
 ## When the chain is done
 

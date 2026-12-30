@@ -2,7 +2,7 @@
 ---
 format: 'mws/0.6'
 passage_id: 'Gen3_Isolation_Smuggling_01_SignIn'
-# ../en-US.restext:845 | "Consequences of Smuggling"
+# ../en-US.restext:849 | "Consequences of Smuggling"
 title: 'restext://Gen3_Isolation_Smuggling_01_SignIn_Title'
 layout: 'narration'
 nodes:
@@ -10,7 +10,7 @@ nodes:
 - type: 'text'
   # The source named the last letter's writer here, left over from an earlier passage: the player picks their
   # name only further down.
-  # ../en-US.restext:2376 | "**Letter from** _name ill..."
+  # ../en-US.restext:2382 | "**Letter from** _name ill..."
   value: 'restext://Gen3_Isolation_Smuggling_01_SignIn_Heading_Lead'
 - type: 'include_passage'
   target: 'Shared_NextDate' # ./Shared_NextDate.mws.yaml
@@ -20,9 +20,9 @@ nodes:
 # ../.source/FearoftheUnknown_Eng_v15.cs:11849
 - type: 'let'
   var: 'smugglingConfession'
-  # ../en-US.restext:846 | Gen3_Isolation_Smuggling_01_SignIn_SmugglingConfession_1 | "This fortified district o..."
-  # ../en-US.restext:847 | Gen3_Isolation_Smuggling_01_SignIn_SmugglingConfession_2 | "What is this place? It is..."
-  # ../en-US.restext:848 | Gen3_Isolation_Smuggling_01_SignIn_SmugglingConfession_3 | "I ask you to disregard th..."
+  # ../en-US.restext:850 | Gen3_Isolation_Smuggling_01_SignIn_SmugglingConfession_1 | "This fortified district o..."
+  # ../en-US.restext:851 | Gen3_Isolation_Smuggling_01_SignIn_SmugglingConfession_2 | "What is this place? It is..."
+  # ../en-US.restext:852 | Gen3_Isolation_Smuggling_01_SignIn_SmugglingConfession_3 | "I ask you to disregard th..."
   expr: '["restext://Gen3_Isolation_Smuggling_01_SignIn_SmugglingConfession_1", "restext://Gen3_Isolation_Smuggling_01_SignIn_SmugglingConfession_2", "restext://Gen3_Isolation_Smuggling_01_SignIn_SmugglingConfession_3"].shuffled("Gen3_Isolation_Smuggling_01_SignIn_SmugglingConfession")[0]'
 # ../.source/FearoftheUnknown_Eng_v15.cs:11847
 - type: 'break'
@@ -37,7 +37,7 @@ nodes:
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:11854
 - type: 'text'
-  # ../en-US.restext:849 | "**Please choose your name..."
+  # ../en-US.restext:853 | "**Please choose your name..."
   value: 'restext://Gen3_Isolation_Smuggling_01_SignIn_Prompt'
 # ../.source/FearoftheUnknown_Eng_v15.cs:11856
 - type: 'break'
@@ -50,7 +50,7 @@ nodes:
   - type: 'link'
     label: '{playerName[player]}'
     target: '${Gen3_Isolation_Smuggling_01_SignIn_next}'
-    snapshot: true
+    snapshot: false
     onclick:
     - type: 'assign'
       var: 'letterWriter'
@@ -62,5 +62,12 @@ nodes:
       - type: 'assign'
         var: 'Gen3_Isolation_Smuggling_01_SignIn_next'
         expr: '["Gen3_Isolation_Smuggling_02_CaughtInTheAct", "Gen3_Isolation_Smuggling_02_Trial", "Gen3_Isolation_Smuggling_02_PoliticsAsUsual"].shuffled("Gen3_Isolation_Smuggling_01_SignIn_Next")[0]'
+    # Only the trial has something to choose, so only it makes a timeline entry.
+    - type: 'conditional'
+      if: 'Gen3_Isolation_Smuggling_01_SignIn_next == "Gen3_Isolation_Smuggling_02_Trial"'
+      then:
+      - type: 'goto'
+        target: 'Gen3_Isolation_Smuggling_02_Trial' # ./Gen3_Isolation_Smuggling_02_Trial.mws.yaml
+        snapshot: true
   - type: 'break'
     style: 'paragraph'

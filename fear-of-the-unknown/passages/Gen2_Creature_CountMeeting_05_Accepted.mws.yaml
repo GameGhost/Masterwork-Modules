@@ -2,7 +2,7 @@
 ---
 format: 'mws/0.6'
 passage_id: 'Gen2_Creature_CountMeeting_05_Accepted'
-# ../en-US.restext:1168 | "Thanks Are In Order"
+# ../en-US.restext:1171 | "Thanks Are In Order"
 title: 'restext://Gen2_Creature_CountMeeting_05_Accepted_Title'
 layout: 'narration'
 nodes:
@@ -15,7 +15,7 @@ nodes:
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:18810
 - type: 'text'
-  # ../en-US.restext:1169 | "The old man stood abruptl..."
+  # ../en-US.restext:1172 | "The old man stood abruptl..."
   value: 'restext://Gen2_Creature_CountMeeting_05_Accepted_Narrative_Handshake'
 # ../.source/FearoftheUnknown_Eng_v15.cs:18812
 - type: 'break'
@@ -26,42 +26,36 @@ nodes:
   then:
   # ../.source/FearoftheUnknown_Eng_v15.cs:18817
   - type: 'text'
-    # ../en-US.restext:1172 | "\"Thank you for your cont..."
+    # ../en-US.restext:1175 | "\"Thank you for your cont..."
     value: 'restext://Gen2_Creature_CountMeeting_05_Accepted_Narrative_ThanksGoodbye'
   # ../.source/FearoftheUnknown_Eng_v15.cs:18819
   - type: 'break'
     style: 'paragraph'
   # ../.source/FearoftheUnknown_Eng_v15.cs:18821
   - type: 'text'
-    # ../en-US.restext:1173 | "I was offered a pastry an..."
+    # ../en-US.restext:1176 | "I was offered a pastry an..."
     value: 'restext://Gen2_Creature_CountMeeting_05_Accepted_Narrative_CureDeclined'
   else:
   # ../.source/FearoftheUnknown_Eng_v15.cs:18825
   - type: 'text'
-    # ../en-US.restext:1170 | "\"Thank you for your cont..."
+    # ../en-US.restext:1173 | "\"Thank you for your cont..."
     value: 'restext://Gen2_Creature_CountMeeting_05_Accepted_Narrative_ThanksAnotherTopic'
   # ../.source/FearoftheUnknown_Eng_v15.cs:18826
   - type: 'break'
     style: 'paragraph'
   # ../.source/FearoftheUnknown_Eng_v15.cs:18828
   - type: 'text'
-    # ../en-US.restext:1171 | "The old man then smiled i..."
+    # ../en-US.restext:1174 | "The old man then smiled i..."
     value: 'restext://Gen2_Creature_CountMeeting_05_Accepted_Narrative_CureNotDeclined'
 # ../.source/FearoftheUnknown_Eng_v15.cs:18831
 - type: 'break'
   style: 'paragraph'
 - type: 'conditional'
-  conditions:
-  - if: 'businessmanCureRequest == ""'
-    then:
-    - type: 'let'
-      var: 'nextPassage'
-      expr: '"Gen2_Creature_CountMeeting_06_CureQuestion"' # ./Gen2_Creature_CountMeeting_06_CureQuestion.mws.yaml
-  - if: 'round == 8'
-    then:
-    - type: 'let'
-      var: 'nextPassage'
-      expr: '"Gen2_Creature_R2_Hub"' # ./Gen2_Creature_R2_Hub.mws.yaml
+  if: 'round == 8'
+  then:
+  - type: 'let'
+    var: 'nextPassage'
+    expr: '"Gen2_Creature_R2_Hub"' # ./Gen2_Creature_R2_Hub.mws.yaml
   else:
   - type: 'let'
     var: 'nextPassage'
@@ -75,9 +69,17 @@ nodes:
     # ../en-US.restext:27 | "Click to continue..."
     label: 'restext://Click_ToContinue'
     target: '${nextPassage}'
-    # ../en-US.restext:329 | "Close"
+    # ../en-US.restext:332 | "Close"
     okay: 'restext://UIButton_Close'
     snapshot: true
+    onclose:
+    # His question is part of the same meeting, so it makes no timeline entry.
+    - type: 'conditional'
+      if: 'businessmanCureRequest == ""'
+      then:
+      - type: 'goto'
+        target: 'Gen2_Creature_CountMeeting_06_CureQuestion' # ./Gen2_Creature_CountMeeting_06_CureQuestion.mws.yaml
+        snapshot: false
     header:
     - type: 'conditional'
       if: 'ballAndChainBought'
@@ -94,7 +96,7 @@ nodes:
       if: 'ballAndChainBought'
       then:
       - type: 'text'
-        # ../en-US.restext:1174 | "Immediately gain the **Ba..."
+        # ../en-US.restext:1177 | "Immediately gain the **Ba..."
         value: 'restext://Gen2_Creature_CountMeeting_05_Accepted_Directive_GainBallAndChain'
       - type: 'break'
         style: 'paragraph'
@@ -105,7 +107,7 @@ nodes:
         var: 'investmentVP'
         expr: 'rand_between(2, 3, "Gen2_Creature_CountMeeting_05_Accepted_InvestmentVP")'
       - type: 'text'
-        # ../en-US.restext:1175 | "**Immediately gain {inves..."
+        # ../en-US.restext:1178 | "**Immediately gain {inves..."
         value: 'restext://Gen2_Creature_CountMeeting_05_Accepted_Directive_GainInvestmentVP'
         lets:
         - 'investmentVP'
@@ -115,3 +117,11 @@ nodes:
     label: 'restext://Click_ToContinue'
     target: '${nextPassage}'
     snapshot: true
+    onclick:
+    # His question is part of the same meeting, so it makes no timeline entry.
+    - type: 'conditional'
+      if: 'businessmanCureRequest == ""'
+      then:
+      - type: 'goto'
+        target: 'Gen2_Creature_CountMeeting_06_CureQuestion' # ./Gen2_Creature_CountMeeting_06_CureQuestion.mws.yaml
+        snapshot: false

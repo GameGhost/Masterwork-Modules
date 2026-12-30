@@ -2,14 +2,14 @@
 ---
 format: 'mws/0.6'
 passage_id: 'Gen2_Foreign_R2_WitchHunt_04_CurseRemoved'
-# ../en-US.restext:727 | "Curse Removal"
+# ../en-US.restext:731 | "Curse Removal"
 title: 'restext://Gen2_Foreign_R2_WitchHunt_04_CurseRemoved_Title'
 layout: 'narration'
 nodes:
 - type: 'let'
   var: 'apprenticeText'
-  # ../en-US.restext:432 | Townsperson_ButchersApprentice | "Butcher's Apprentice"
-  # ../en-US.restext:433 | Townsperson_BlacksmithsApprentice | "Blacksmith's Apprentice"
+  # ../en-US.restext:436 | Townsperson_ButchersApprentice | "Butcher's Apprentice"
+  # ../en-US.restext:437 | Townsperson_BlacksmithsApprentice | "Blacksmith's Apprentice"
   expr: 'apprenticeSuspect == "butchersApprentice" ? "restext://Townsperson_ButchersApprentice" : "restext://Townsperson_BlacksmithsApprentice"'
 # A player's name, or what the apprentice is called.
 - type: 'foreach'
@@ -34,14 +34,14 @@ nodes:
     then:
     - type: 'let'
       var: 'hexLocationText'
-      # ../en-US.restext:434 | Townsperson_FarmersApprentice | "Farmer's Apprentice"
-      # ../en-US.restext:297 | Location_LaborersUnion | "Laborer's Union"
+      # ../en-US.restext:438 | Townsperson_FarmersApprentice | "Farmer's Apprentice"
+      # ../en-US.restext:298 | Location_LaborersUnion | "Laborer's Union"
       expr: '["restext://Townsperson_FarmersApprentice", "restext://Location_LaborersUnion"].shuffled("Gen2_Foreign_R2_WitchHunt_04_CurseRemoved_ApprenticeLastHexLocationButcher")[0]'
     else:
     - type: 'let'
       var: 'hexLocationText'
-      # ../en-US.restext:433 | Townsperson_BlacksmithsApprentice | "Blacksmith's Apprentice"
-      # ../en-US.restext:297 | Location_LaborersUnion | "Laborer's Union"
+      # ../en-US.restext:437 | Townsperson_BlacksmithsApprentice | "Blacksmith's Apprentice"
+      # ../en-US.restext:298 | Location_LaborersUnion | "Laborer's Union"
       expr: '["restext://Townsperson_BlacksmithsApprentice", "restext://Location_LaborersUnion"].shuffled("Gen2_Foreign_R2_WitchHunt_04_CurseRemoved_ApprenticeLastHexLocationBlacksmith")[0]'
 # ../.source/FearoftheUnknown_Eng_v15.cs:10115
 - type: 'assign'
@@ -61,39 +61,39 @@ nodes:
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:10132
     - type: 'text'
-      # ../en-US.restext:730 | "It was I who was chosen. ..."
+      # ../en-US.restext:734 | "It was I who was chosen. ..."
       value: 'restext://Gen2_Foreign_R2_WitchHunt_04_CurseRemoved_Narrative_01'
     # ../.source/FearoftheUnknown_Eng_v15.cs:10133
     - type: 'break'
       style: 'paragraph'
     # ../.source/FearoftheUnknown_Eng_v15.cs:10135
     - type: 'text'
-      # ../en-US.restext:731 | "I would never harm anyone..."
+      # ../en-US.restext:735 | "I would never harm anyone..."
       value: 'restext://Gen2_Foreign_R2_WitchHunt_04_CurseRemoved_Narrative_02'
   - if: 'witch == "apprentice"'
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:10140
     - type: 'text'
-      # ../en-US.restext:732 | "The town was appeased by ..."
+      # ../en-US.restext:736 | "The town was appeased by ..."
       value: 'restext://Gen2_Foreign_R2_WitchHunt_04_CurseRemoved_Narrative_03'
     # ../.source/FearoftheUnknown_Eng_v15.cs:10143
     - type: 'break'
       style: 'paragraph'
     # ../.source/FearoftheUnknown_Eng_v15.cs:10145
     - type: 'text'
-      # ../en-US.restext:733 | "I only wish the wretch wo..."
+      # ../en-US.restext:737 | "I only wish the wretch wo..."
       value: 'restext://Gen2_Foreign_R2_WitchHunt_04_CurseRemoved_Narrative_04'
   else:
   # ../.source/FearoftheUnknown_Eng_v15.cs:10153
   - type: 'text'
-    # ../en-US.restext:728 | "The town was appeased by ..."
+    # ../en-US.restext:732 | "The town was appeased by ..."
     value: 'restext://Gen2_Foreign_R2_WitchHunt_04_CurseRemoved_Narrative_05'
   # ../.source/FearoftheUnknown_Eng_v15.cs:10156
   - type: 'break'
     style: 'paragraph'
   # ../.source/FearoftheUnknown_Eng_v15.cs:10158
   - type: 'text'
-    # ../en-US.restext:729 | "I only wish they would ha..."
+    # ../en-US.restext:733 | "I only wish they would ha..."
     value: 'restext://Gen2_Foreign_R2_WitchHunt_04_CurseRemoved_Narrative_06'
 # ../.source/FearoftheUnknown_Eng_v15.cs:10163
 - type: 'break'
@@ -104,7 +104,7 @@ nodes:
   # ../en-US.restext:27 | "Click to continue..."
   label: 'restext://Click_ToContinue'
   target: 'Shared_CaravanVisit_01_Check' # ./Shared_CaravanVisit_01_Check.mws.yaml
-  # ../en-US.restext:329 | "Close"
+  # ../en-US.restext:332 | "Close"
   okay: 'restext://UIButton_Close'
   snapshot: true
   header:
@@ -119,24 +119,24 @@ nodes:
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:10187
     - type: 'text'
-      # ../en-US.restext:736 | "The vile {apprenticeText}..."
+      # ../en-US.restext:740 | "The vile {apprenticeText}..."
       value: 'restext://Gen2_Foreign_R2_WitchHunt_04_CurseRemoved_Narrative_ApprenticeWitch'
     # ../.source/FearoftheUnknown_Eng_v15.cs:10190
     - type: 'break'
       style: 'paragraph'
     # ../.source/FearoftheUnknown_Eng_v15.cs:10192
     - type: 'text'
-      # ../en-US.restext:737 | "Place the Witch's Hex {ic..."
+      # ../en-US.restext:741 | "Place the Witch's Hex {ic..."
       value: 'restext://Gen2_Foreign_R2_WitchHunt_04_CurseRemoved_Directive_ApprenticeWitch_PlaceHex'
     else:
     # ../.source/FearoftheUnknown_Eng_v15.cs:10205
     - type: 'text'
-      # ../en-US.restext:734 | "**{witchText}** must plac..."
+      # ../en-US.restext:738 | "**{witchText}** must plac..."
       value: 'restext://Gen2_Foreign_R2_WitchHunt_04_CurseRemoved_Directive_PlayerWitch_SelfToLost'
     # ../.source/FearoftheUnknown_Eng_v15.cs:10211
     - type: 'break'
       style: 'paragraph'
     # ../.source/FearoftheUnknown_Eng_v15.cs:10213
     - type: 'text'
-      # ../en-US.restext:735 | "Then, {witchText} places ..."
+      # ../en-US.restext:739 | "Then, {witchText} places ..."
       value: 'restext://Gen2_Foreign_R2_WitchHunt_04_CurseRemoved_Directive_PlayerWitch_PlaceHex'

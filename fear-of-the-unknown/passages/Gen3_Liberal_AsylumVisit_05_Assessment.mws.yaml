@@ -4,6 +4,8 @@ format: 'mws/0.6'
 passage_id: 'Gen3_Liberal_AsylumVisit_05_Assessment'
 tags:
 - 'revised'
+# ../en-US.restext:2321 | "Assessment Question No. {..."
+title: 'restext://Gen3_Liberal_AsylumVisit_05_Assessment_Title'
 layout: 'narration'
 nodes:
 # Four questions are asked, and then the results come.
@@ -14,11 +16,6 @@ nodes:
   conditions:
   - if: 'assessmentQuestionCurrent <= 4'
     then:
-    - type: 'text'
-      # ../en-US.restext:2315 | "**Assessment Question No...."
-      value: 'restext://Gen3_Liberal_AsylumVisit_05_Assessment_Heading_Question'
-    - type: 'break'
-      style: 'paragraph'
     - type: 'include_passage'
       target: '${assessmentQuestions[assessmentQuestionCurrent - 1]}'
   - if: 'businessmanCureRequest == "accepted"'

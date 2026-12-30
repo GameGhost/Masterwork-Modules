@@ -62,3 +62,6 @@ what was kept as shipped and what is deferred.
   original has the passage but nothing leads to it.
 - **The Church explanation** (`Shared_ChurchRules`) opens as a popup, and also on the *Private Investors* and *Acceptance* hubs,
   whose printed pages have that Church too.
+- **The timeline** has an entry for each hub, each screen where players choose or answer, and the first screen of a story
+  passage, each with a title players can read. As extracted, it had nearly twice as many entries, some named only by a passage
+  ID.
