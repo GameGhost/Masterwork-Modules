@@ -2,14 +2,14 @@
 ---
 format: 'mws/0.6'
 passage_id: 'Gen2_Foreign_R2_WitchHunt_03_Reveal'
-# ../en-US.restext:731 | "Death and Resolution"
+# ../en-US.restext:725 | "Death and Resolution"
 title: 'restext://Gen2_Foreign_R2_WitchHunt_03_Reveal_Title'
 layout: 'narration'
 nodes:
 - type: 'let'
   var: 'apprenticeText'
-  # ../en-US.restext:438 | Townsperson_ButchersApprentice | "Butcher's Apprentice"
-  # ../en-US.restext:439 | Townsperson_BlacksmithsApprentice | "Blacksmith's Apprentice"
+  # ../en-US.restext:436 | Townsperson_ButchersApprentice | "Butcher's Apprentice"
+  # ../en-US.restext:437 | Townsperson_BlacksmithsApprentice | "Blacksmith's Apprentice"
   expr: 'apprenticeSuspect == "butchersApprentice" ? "restext://Townsperson_ButchersApprentice" : "restext://Townsperson_BlacksmithsApprentice"'
 # A player's name, or what the apprentice is called.
 - type: 'foreach'
@@ -30,7 +30,7 @@ nodes:
     expr: 'apprenticeText'
 # ../.source/FearoftheUnknown_Eng_v15.cs:9848
 - type: 'text'
-  # ../en-US.restext:732 | "Each player with a finger..."
+  # ../en-US.restext:726 | "Each player with a finger..."
   value: 'restext://Gen2_Foreign_R2_WitchHunt_03_Reveal_Directive_01'
 # ../.source/FearoftheUnknown_Eng_v15.cs:9856
 - type: 'break'
@@ -44,20 +44,21 @@ nodes:
     var: 'apprenticeAccusedPlayer'
     expr: 'players.shuffled("Gen2_Foreign_R2_WitchHunt_03_Reveal_ApprenticeAccusedPlayer")[0]'
   - type: 'text'
+    # ../en-US.restext:727 | "The {apprenticeText} poin..."
     value: 'restext://Gen2_Foreign_R2_WitchHunt_03_Reveal_Narrative'
     lets:
     - 'apprenticeAccusedPlayer'
   # ../.source/FearoftheUnknown_Eng_v15.cs:9869
   - type: 'let'
     var: 'apprenticeAccusation'
-    # ../en-US.restext:734 | Gen2_Foreign_R2_WitchHunt_03_Reveal_ApprenticeAccusation_1 | "They claim to have seen t..."
-    # ../en-US.restext:735 | Gen2_Foreign_R2_WitchHunt_03_Reveal_ApprenticeAccusation_2 | "They state that they hope..."
+    # ../en-US.restext:728 | Gen2_Foreign_R2_WitchHunt_03_Reveal_ApprenticeAccusation_1 | "They claim to have seen t..."
+    # ../en-US.restext:729 | Gen2_Foreign_R2_WitchHunt_03_Reveal_ApprenticeAccusation_2 | "They state that they hope..."
     expr: '["restext://Gen2_Foreign_R2_WitchHunt_03_Reveal_ApprenticeAccusation_1", "restext://Gen2_Foreign_R2_WitchHunt_03_Reveal_ApprenticeAccusation_2"].shuffled("Gen2_Foreign_R2_WitchHunt_03_Reveal_ApprenticeAccusation")[0]'
   # ../.source/FearoftheUnknown_Eng_v15.cs:9868
   - type: 'break'
   # ../.source/FearoftheUnknown_Eng_v15.cs:9869
   - type: 'text'
-    # ../en-US.restext:736 | "{apprenticeAccusatio..."
+    # ../en-US.restext:730 | "{apprenticeAccusation} In..."
     value: 'restext://Gen2_Foreign_R2_WitchHunt_03_Reveal_Directive_02'
     lets:
     - 'apprenticeAccusation'
@@ -65,7 +66,7 @@ nodes:
     style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:9876
 - type: 'text'
-  # ../en-US.restext:737 | "Click on the player below..."
+  # ../en-US.restext:731 | "Click on the player below..."
   value: 'restext://Gen2_Foreign_R2_WitchHunt_03_Reveal_Prompt'
 # ../.source/FearoftheUnknown_Eng_v15.cs:9883
 - type: 'break'
