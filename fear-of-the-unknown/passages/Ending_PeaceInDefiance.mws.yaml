@@ -8,11 +8,6 @@ passage_id: 'Ending_PeaceInDefiance'
 title: 'restext://Ending_PeaceInDefiance_Title'
 layout: 'narration'
 nodes:
-- type: 'let'
-  var: 'wardenName'
-  # ../en-US.restext:316 | Warden_TheButcher | "The Butcher"
-  # ../en-US.restext:524 | Warden_TheBloodsmith | "The Bloodsmith"
-  expr: 'warden == "butcher" ? "restext://Warden_TheButcher" : "restext://Warden_TheBloodsmith"'
 # ../.source/FearoftheUnknown_Eng_v15.cs:31018
 - type: 'conditional'
   if: 'winner == ""'
@@ -37,22 +32,34 @@ nodes:
 # ../.source/FearoftheUnknown_Eng_v15.cs:31028
 - type: 'break'
   style: 'paragraph'
-# ../.source/FearoftheUnknown_Eng_v15.cs:31030
 # On a shared win no one warrior is the winner's, so the sentence goes on without a name.
 - type: 'conditional'
-  if: 'winner == ""'
+  if: 'warden == "butcher"'
   then:
-  - type: 'text'
-    # ../en-US.restext:1892 | "I watch with steady eyes ..."
-    value: 'restext://Ending_PeaceInDefiance_Narrative_FamilyCreation_SharedWin_Fragment'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:31030
+  - type: 'conditional'
+    if: 'winner == ""'
+    then:
+    - type: 'text'
+      # ../en-US.restext:1892 | "I watch with steady eyes ..."
+      value: 'restext://Ending_PeaceInDefiance_Narrative_FamilyCreation_Butcher_SharedWin'
+    else:
+    - type: 'text'
+      # ../en-US.restext:1891 | "I watch with steady eyes ..."
+      value: 'restext://Ending_PeaceInDefiance_Narrative_FamilyCreation_Butcher'
   else:
-  - type: 'text'
-    # ../en-US.restext:1891 | "I watch with steady eyes ..."
-    value: 'restext://Ending_PeaceInDefiance_Narrative_FamilyCreation_Fragment'
+  - type: 'conditional'
+    if: 'winner == ""'
+    then:
+    - type: 'text'
+      value: 'restext://Ending_PeaceInDefiance_Narrative_FamilyCreation_Bloodsmith_SharedWin'
+    else:
+    - type: 'text'
+      value: 'restext://Ending_PeaceInDefiance_Narrative_FamilyCreation_Bloodsmith'
 # ../.source/FearoftheUnknown_Eng_v15.cs:31067
 - type: 'text'
   # ../en-US.restext:1893 | ", with cathartic ambivale..."
-  value: 'restext://Ending_PeaceInDefiance_Narrative_LiftsSeveredHead_Fragment'
+  value: 'restext://Ending_PeaceInDefiance_Narrative_CrowdedArena'
 # ../.source/FearoftheUnknown_Eng_v15.cs:31071
 - type: 'break'
   style: 'paragraph'
@@ -98,6 +105,9 @@ nodes:
   # ../en-US.restext:2347 | "The End"
   label: 'restext://Common_TheEnd'
   style: 'btn-forward'
+  target: 'app::gameover'
+  # ../en-US.restext:2345 | "Close"
+  okay: 'restext://Common_Close'
   header:
   - type: 'image'
     asset: 'image://picture_fotu_dirty'
@@ -112,6 +122,3 @@ nodes:
     style: 'popup-title'
     lets:
     - 'endingTitle'
-  # ../en-US.restext:2345 | "Close"
-  okay: 'restext://Common_Close'
-  target: 'app::gameover'

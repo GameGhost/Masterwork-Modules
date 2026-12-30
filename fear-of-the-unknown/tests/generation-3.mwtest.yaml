@@ -1048,3 +1048,461 @@ tests:
   vars: { playerCount: 4, players: ['A', 'B', 'C', 'D'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }, creepyRewardClaimCount: 2, lastDate: { day: 4, month: 5, year: 1905 } }
   steps:
   - expect: { vars: { Ending_Start_next: 'Ending_WardenForever' } }
+
+# --- One text for each case ---
+
+- name: 'Isolation, round 1: the biology experiment is set up and asks for Biology tokens'
+  start: Gen3_Isolation_R1_ControlledExperiment_03_Preparations
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, smugglingExperimentField: 'biology' }
+  steps:
+  - expect: { shows: [Gen3_Isolation_R1_ControlledExperiment_03_Preparations_Directive_TokensNeeded_Biology], hides: [Gen3_Isolation_R1_ControlledExperiment_03_Preparations_Directive_TokensNeeded_Chemistry] }
+  - expect: { shows: [Gen3_Isolation_R1_ControlledExperiment_03_Preparations_Directive_PlaceExperiment_Biology], hides: [Gen3_Isolation_R1_ControlledExperiment_03_Preparations_Directive_PlaceExperiment_Chemistry] }
+
+- name: 'Isolation, round 2: the hub names Biology as the field that gains Collaboration tokens'
+  start: Gen3_Isolation_R2_Hub
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, smugglingExperimentField: 'biology' }
+  steps:
+  - expect: { shows: [Gen3_Isolation_R2_Hub_Directive_Experiment_Biology, Gen3_Isolation_R2_Hub_Directive_TwoPlayers], hides: [Gen3_Isolation_R2_Hub_Directive_Experiment_Chemistry, Gen3_Isolation_R2_Hub_Directive_ThreeOrMorePlayers] }
+
+- name: 'Isolation, round 1: the chemistry experiment is set up and asks for Chemistry tokens'
+  start: Gen3_Isolation_R1_ControlledExperiment_03_Preparations
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, smugglingExperimentField: 'chemistry' }
+  steps:
+  - expect: { shows: [Gen3_Isolation_R1_ControlledExperiment_03_Preparations_Directive_TokensNeeded_Chemistry], hides: [Gen3_Isolation_R1_ControlledExperiment_03_Preparations_Directive_TokensNeeded_Biology] }
+  - expect: { shows: [Gen3_Isolation_R1_ControlledExperiment_03_Preparations_Directive_PlaceExperiment_Chemistry], hides: [Gen3_Isolation_R1_ControlledExperiment_03_Preparations_Directive_PlaceExperiment_Biology] }
+
+- name: 'Isolation, round 2: the hub names Chemistry as the field that gains Collaboration tokens'
+  start: Gen3_Isolation_R2_Hub
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, smugglingExperimentField: 'chemistry' }
+  steps:
+  - expect: { shows: [Gen3_Isolation_R2_Hub_Directive_Experiment_Chemistry, Gen3_Isolation_R2_Hub_Directive_TwoPlayers], hides: [Gen3_Isolation_R2_Hub_Directive_Experiment_Biology, Gen3_Isolation_R2_Hub_Directive_ThreeOrMorePlayers] }
+
+- name: 'Isolation, round 1: the engineering experiment is set up and asks for Engineering tokens'
+  start: Gen3_Isolation_R1_ControlledExperiment_03_Preparations
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, smugglingExperimentField: 'engineering' }
+  steps:
+  - expect: { shows: [Gen3_Isolation_R1_ControlledExperiment_03_Preparations_Directive_TokensNeeded_Engineering], hides: [Gen3_Isolation_R1_ControlledExperiment_03_Preparations_Directive_TokensNeeded_Biology] }
+  - expect: { shows: [Gen3_Isolation_R1_ControlledExperiment_03_Preparations_Directive_PlaceExperiment_Engineering], hides: [Gen3_Isolation_R1_ControlledExperiment_03_Preparations_Directive_PlaceExperiment_Biology] }
+
+- name: 'Isolation, round 2: the hub names Engineering as the field that gains Collaboration tokens'
+  start: Gen3_Isolation_R2_Hub
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, smugglingExperimentField: 'engineering' }
+  steps:
+  - expect: { shows: [Gen3_Isolation_R2_Hub_Directive_Experiment_Engineering, Gen3_Isolation_R2_Hub_Directive_TwoPlayers], hides: [Gen3_Isolation_R2_Hub_Directive_Experiment_Biology, Gen3_Isolation_R2_Hub_Directive_ThreeOrMorePlayers] }
+
+- name: 'Isolation, round 2: two players gain Knowledge for each token, and the most gains VP'
+  start: Gen3_Isolation_R2_ControlledExperiment_02_MissedOpportunity
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, lastDate: { day: 1, month: 3, year: 1912 } }
+  steps:
+  - expect: { shows: [Gen3_Isolation_R2_ControlledExperiment_02_MissedOpportunity_Directive_GainKnowledge_TwoPlayers, Gen3_Isolation_R2_ControlledExperiment_02_MissedOpportunity_Directive_MostCollaborationTokens], hides: [Gen3_Isolation_R2_ControlledExperiment_02_MissedOpportunity_Directive_GainKnowledge] }
+
+- name: 'Isolation, round 2: three players gain Knowledge once'
+  start: Gen3_Isolation_R2_ControlledExperiment_02_MissedOpportunity
+  vars: { playerCount: 3, players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }, lastDate: { day: 1, month: 3, year: 1912 } }
+  steps:
+  - expect: { shows: [Gen3_Isolation_R2_ControlledExperiment_02_MissedOpportunity_Directive_GainKnowledge], hides: [Gen3_Isolation_R2_ControlledExperiment_02_MissedOpportunity_Directive_GainKnowledge_TwoPlayers, Gen3_Isolation_R2_ControlledExperiment_02_MissedOpportunity_Directive_MostCollaborationTokens] }
+
+- name: 'Liberal, the Asylum: Vlad is the director when his cure was accepted'
+  start: Gen3_Liberal_AsylumVisit_02_CaseFile
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, patient: 'A', businessmanCureRequest: 'accepted' }
+  steps:
+  - expect: { shows: [Gen3_Liberal_AsylumVisit_02_CaseFile_Narrative_DirectorVladIntervened], hides: [Gen3_Liberal_AsylumVisit_02_CaseFile_Narrative_DirectorIntervened] }
+  - follow: { target: Gen3_Liberal_AsylumVisit_03_AssessmentNotice }
+  - expect: { shows: [Gen3_Liberal_AsylumVisit_03_AssessmentNotice_Narrative_FormalEvaluation_DirectorVladIII], hides: [Gen3_Liberal_AsylumVisit_03_AssessmentNotice_Narrative_FormalEvaluation] }
+
+- name: 'Liberal, the Asylum: otherwise the director has no name'
+  start: Gen3_Liberal_AsylumVisit_02_CaseFile
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, patient: 'A', businessmanCureRequest: 'refused' }
+  steps:
+  - expect: { shows: [Gen3_Liberal_AsylumVisit_02_CaseFile_Narrative_DirectorIntervened], hides: [Gen3_Liberal_AsylumVisit_02_CaseFile_Narrative_DirectorVladIntervened] }
+  - follow: { target: Gen3_Liberal_AsylumVisit_03_AssessmentNotice }
+  - expect: { shows: [Gen3_Liberal_AsylumVisit_03_AssessmentNotice_Narrative_FormalEvaluation], hides: [Gen3_Liberal_AsylumVisit_03_AssessmentNotice_Narrative_FormalEvaluation_DirectorVladIII] }
+
+- name: 'Liberal, round 1: with three players one Menagerie is retrieved'
+  start: Gen3_Liberal_R1_AsylumProgram_04_ProgramName
+  vars: { playerCount: 3, players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }, menagerieField: 'occult', menagerieName: 'Hope', menagerieName_submitted: true }
+  steps:
+  - expect: { shows: [Gen3_Liberal_R1_AsylumProgram_04_ProgramName_Narrative_Occult] }
+  - expect: { shows: [Gen3_Liberal_R1_AsylumProgram_04_ProgramName_Directive_RetrieveMenagerie], hides: [Gen3_Liberal_R1_AsylumProgram_04_ProgramName_Directive_RetrieveMenagerie_FourOrMorePlayers, Reward_SecondMostExperiments_WhoHas] }
+
+- name: 'Liberal, round 1: with four players both Menageries are retrieved'
+  start: Gen3_Liberal_R1_AsylumProgram_04_ProgramName
+  vars: { playerCount: 4, players: ['A', 'B', 'C', 'D'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dev' }, menagerieField: 'biology', menagerieName: 'Hope', menagerieName_submitted: true }
+  steps:
+  - expect: { shows: [Gen3_Liberal_R1_AsylumProgram_04_ProgramName_Narrative_Biology] }
+  - expect: { shows: [Gen3_Liberal_R1_AsylumProgram_04_ProgramName_Directive_RetrieveMenagerie_FourOrMorePlayers, Reward_SecondMostExperiments_WhoHas], hides: [Gen3_Liberal_R1_AsylumProgram_04_ProgramName_Directive_RetrieveMenagerie] }
+
+- name: 'Privatized, introduction: the Count runs the jail when he received the most'
+  start: Gen3_Privatized_R1_Intro_02_AsylumDeteriorated
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, donationOutcome: 'count', lastDate: { day: 9, month: 8, year: 1892 } }
+  steps:
+  - expect: { shows: [Gen3_Privatized_R1_Intro_02_AsylumDeteriorated_Narrative_Visit_CountReceivedMore] }
+
+- name: 'Privatized, introduction: otherwise the jail is only named'
+  start: Gen3_Privatized_R1_Intro_02_AsylumDeteriorated
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, donationOutcome: 'asylum', lastDate: { day: 9, month: 8, year: 1892 } }
+  steps:
+  - expect: { shows: [Gen3_Privatized_R1_Intro_02_AsylumDeteriorated_Narrative_Visit], hides: [Gen3_Privatized_R1_Intro_02_AsylumDeteriorated_Narrative_Visit_CountReceivedMore] }
+
+- name: 'Privatized, the reward for being creepy: the Butcher seals your fate'
+  start: Gen3_Privatized_CreepyReward_02_JunkyardScrap
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, warden: 'butcher', signedInPlayer: 'A', round: 17, lastDate: { day: 9, month: 8, year: 1892 } }
+  steps:
+  - expect: { shows: [Gen3_Privatized_CreepyReward_02_JunkyardScrap_Narrative_FateSealed_Butcher], hides: [Gen3_Privatized_CreepyReward_02_JunkyardScrap_Narrative_FateSealed_Bloodsmith] }
+
+- name: 'Privatized, the reward for being creepy: the Bloodsmith seals your fate'
+  start: Gen3_Privatized_CreepyReward_02_JunkyardScrap
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, warden: 'bloodsmith', signedInPlayer: 'A', round: 17, lastDate: { day: 9, month: 8, year: 1892 } }
+  steps:
+  - expect: { shows: [Gen3_Privatized_CreepyReward_02_JunkyardScrap_Narrative_FateSealed_Bloodsmith], hides: [Gen3_Privatized_CreepyReward_02_JunkyardScrap_Narrative_FateSealed_Butcher] }
+
+- name: 'Peace in Defiance: the Bloodsmith''s head, held by the winner''s warrior'
+  start: Ending_PeaceInDefiance
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, winner: 'B', warden: 'bloodsmith', warriors: { A: { name: 'Titan_1' }, B: { name: 'Goliath_2' } } }
+  steps:
+  - expect: { shows: [Ending_PeaceInDefiance_Narrative_FamilyCreation_Bloodsmith, Ending_PeaceInDefiance_Narrative_CrowdedArena], hides: [Ending_PeaceInDefiance_Narrative_FamilyCreation_Bloodsmith_SharedWin] }
+
+- name: 'Peace in Defiance: the Bloodsmith''s head on a shared win, with no warrior named'
+  start: Ending_PeaceInDefiance
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, winner: '', warden: 'bloodsmith', warriors: { A: { name: 'Titan_1' }, B: { name: 'Goliath_2' } } }
+  steps:
+  - expect: { shows: [Ending_PeaceInDefiance_Narrative_FamilyCreation_Bloodsmith_SharedWin], hides: [Ending_PeaceInDefiance_Narrative_FamilyCreation_Bloodsmith] }
+
+# --- The caravan ---
+
+- name: 'The caravan doesn''t visit: Foreigners go on to round 3, three times in four'
+  start: Shared_CaravanVisit_01_Check
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, caravanPath: 'foreign', round: 2 }
+  draws: { Shared_CaravanVisit_01_Check_VisitRoll: 4 }
+  steps:
+  - expect: { passage: Gen2_Foreign_R3_Hub }
+
+- name: 'The caravan doesn''t visit: Isolation goes on to round 1'
+  start: Shared_CaravanVisit_01_Check
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, caravanPath: 'isolation', round: 6 }
+  draws: { Shared_CaravanVisit_01_Check_VisitRoll: 3 }
+  steps:
+  - expect: { passage: Gen3_Isolation_R1_Hub }
+
+- name: 'The caravan doesn''t visit: Isolation goes on to the experiment after round 1'
+  start: Shared_CaravanVisit_01_Check
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, caravanPath: 'isolation', round: 10 }
+  draws: { Shared_CaravanVisit_01_Check_VisitRoll: 3 }
+  steps:
+  - expect: { passage: Gen3_Isolation_R1_ControlledExperiment_01_SmugglingOffer }
+
+- name: 'The caravan doesn''t visit: Isolation goes on to round 3'
+  start: Shared_CaravanVisit_01_Check
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, caravanPath: 'isolation', round: 11 }
+  draws: { Shared_CaravanVisit_01_Check_VisitRoll: 3 }
+  steps:
+  - expect: { passage: Gen3_Isolation_R3_Hub }
+
+- name: 'The caravan doesn''t visit: Tension goes on to round 1'
+  start: Shared_CaravanVisit_01_Check
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, caravanPath: 'tension', round: 6 }
+  draws: { Shared_CaravanVisit_01_Check_VisitRoll: 3 }
+  steps:
+  - expect: { passage: Gen3_Tension_R1_Hub }
+
+- name: 'The caravan doesn''t visit: Tension goes on to round 2'
+  start: Shared_CaravanVisit_01_Check
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, caravanPath: 'tension', round: 13 }
+  draws: { Shared_CaravanVisit_01_Check_VisitRoll: 3 }
+  steps:
+  - expect: { passage: Gen3_Tension_R2_Hub }
+
+- name: 'The caravan doesn''t visit: Tension goes on to round 3'
+  start: Shared_CaravanVisit_01_Check
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, caravanPath: 'tension', round: 14 }
+  draws: { Shared_CaravanVisit_01_Check_VisitRoll: 3 }
+  steps:
+  - expect: { passage: Gen3_Tension_R3_Hub }
+
+- name: 'The caravan visits'
+  start: Shared_CaravanVisit_01_Check
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, caravanPath: 'isolation', round: 11, lastDate: { day: 1, month: 3, year: 1912 } }
+  draws: { Shared_CaravanVisit_01_Check_VisitRoll: 1 }
+  steps:
+  - expect: { passage: Shared_CaravanVisit_02_Visit }
+
+# --- More texts by case ---
+
+- name: 'Isolation, round 1: four players need 2 or 3 Collaboration tokens, as drawn'
+  start: Gen3_Isolation_R1_ControlledExperiment_03_Preparations
+  vars: { playerCount: 4, players: ['A', 'B', 'C', 'D'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dev' }, smugglingExperimentField: 'biology' }
+  draws: { Gen3_Isolation_R1_ControlledExperiment_03_Preparations_CollaborationTokenCount: 3 }
+  steps:
+  - expect: { vars: { collaborationTokenCount: 3 } }
+
+- name: 'Isolation, the experiment: two players reward the most Collaboration tokens, and the ending is set'
+  start: Gen3_Isolation_R2_ControlledExperiment_02_TownHallDestroyed
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' } }
+  steps:
+  - expect: { vars: { Ending_Start_next: 'Ending_FadedIntoObscurity' }, shows: [Gen3_Isolation_R2_ControlledExperiment_02_TownHallDestroyed_Directive_MostCollaborationTokens] }
+
+- name: 'Isolation, the experiment: three players don''t reward the most tokens'
+  start: Gen3_Isolation_R2_ControlledExperiment_02_TownHallDestroyed
+  vars: { playerCount: 3, players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }, identified: { B: true }, identifiedPlayerCount: 1 }
+  steps:
+  - expect: { shows: [Gen3_Isolation_R2_ControlledExperiment_02_TownHallDestroyed_Directive_TownHallVisitorsBonus], hides: [Gen3_Isolation_R2_ControlledExperiment_02_TownHallDestroyed_Directive_MostCollaborationTokens] }
+
+- name: 'Isolation, the experiment never happens: the ending is A Model City'
+  start: Gen3_Isolation_R2_ControlledExperiment_02_MissedOpportunity
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, lastDate: { day: 1, month: 3, year: 1912 } }
+  steps:
+  - expect: { vars: { Ending_Start_next: 'Ending_ModelCity' } }
+
+- name: 'Isolation, the biology experiment gets loose'
+  start: Gen3_Isolation_R2_ControlledExperiment_03_ExperimentNotes
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, smugglingExperimentField: 'biology' }
+  steps:
+  - expect: { shows: [Gen3_Isolation_R2_ControlledExperiment_03_ExperimentNotes_Narrative_Biology], hides: [Gen3_Isolation_R2_ControlledExperiment_03_ExperimentNotes_Narrative_Chemistry] }
+
+- name: 'Isolation, the rampage of the biology experiment ends'
+  start: Gen3_Isolation_R2_ControlledExperiment_05_RampageEnds
+  vars: { featuredPlayer: 'A', playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, smugglingExperimentField: 'biology' }
+  steps:
+  - expect: { shows: [Gen3_Isolation_R2_ControlledExperiment_05_RampageEnds_Narrative_Biology], hides: [Gen3_Isolation_R2_ControlledExperiment_05_RampageEnds_Narrative_Chemistry] }
+
+- name: 'Isolation, the chemistry experiment gets loose'
+  start: Gen3_Isolation_R2_ControlledExperiment_03_ExperimentNotes
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, smugglingExperimentField: 'chemistry' }
+  steps:
+  - expect: { shows: [Gen3_Isolation_R2_ControlledExperiment_03_ExperimentNotes_Narrative_Chemistry], hides: [Gen3_Isolation_R2_ControlledExperiment_03_ExperimentNotes_Narrative_Engineering] }
+
+- name: 'Isolation, the rampage of the chemistry experiment ends'
+  start: Gen3_Isolation_R2_ControlledExperiment_05_RampageEnds
+  vars: { featuredPlayer: 'A', playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, smugglingExperimentField: 'chemistry' }
+  steps:
+  - expect: { shows: [Gen3_Isolation_R2_ControlledExperiment_05_RampageEnds_Narrative_Chemistry], hides: [Gen3_Isolation_R2_ControlledExperiment_05_RampageEnds_Narrative_Engineering] }
+
+- name: 'Isolation, the engineering experiment gets loose'
+  start: Gen3_Isolation_R2_ControlledExperiment_03_ExperimentNotes
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, smugglingExperimentField: 'engineering' }
+  steps:
+  - expect: { shows: [Gen3_Isolation_R2_ControlledExperiment_03_ExperimentNotes_Narrative_Engineering], hides: [Gen3_Isolation_R2_ControlledExperiment_03_ExperimentNotes_Narrative_Biology] }
+
+- name: 'Isolation, the rampage of the engineering experiment ends'
+  start: Gen3_Isolation_R2_ControlledExperiment_05_RampageEnds
+  vars: { featuredPlayer: 'A', playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, smugglingExperimentField: 'engineering' }
+  steps:
+  - expect: { shows: [Gen3_Isolation_R2_ControlledExperiment_05_RampageEnds_Narrative_Engineering], hides: [Gen3_Isolation_R2_ControlledExperiment_05_RampageEnds_Narrative_Biology] }
+
+- name: 'Tension, round 1: good neighbours lead to Springtime'
+  start: Gen3_Tension_R1_TownMeeting_03_GoodNeighbors
+  vars: { featuredPlayer: 'A', playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' } }
+  steps:
+  - expect: { vars: { Ending_Start_next: 'Ending_Springtime' } }
+
+- name: 'Tension, round 1: with four players a second Cabinet of Curiosities is awarded, and without the wall bricks still pay for plots'
+  start: Gen3_Tension_R1_Hub
+  vars: { playerCount: 4, players: ['A', 'B', 'C', 'D'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dev' }, wallBuilt: false }
+  steps:
+  - expect: { shows: [Reward_SecondMostExperiments_With, Directive_BricksExpandEstatePlot] }
+
+- name: 'Tension, round 1: with three players only one is awarded, and with the wall bricks pay for nothing'
+  start: Gen3_Tension_R1_Hub
+  vars: { playerCount: 3, players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }, wallBuilt: true }
+  steps:
+  - expect: { shows: [Reward_MostOccultExperiments_CabinetOfCuriosities], hides: [Reward_SecondMostExperiments_With, Directive_BricksExpandEstatePlot] }
+
+- name: 'Tension, round 2: with four players a second Cabinet of Curiosities is awarded, and without the wall bricks still pay for plots'
+  start: Gen3_Tension_R2_Hub
+  vars: { playerCount: 4, players: ['A', 'B', 'C', 'D'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dev' }, wallBuilt: false }
+  steps:
+  - expect: { shows: [Reward_SecondMostExperiments_With, Directive_BricksExpandEstatePlot] }
+
+- name: 'Tension, round 2: with three players only one is awarded, and with the wall bricks pay for nothing'
+  start: Gen3_Tension_R2_Hub
+  vars: { playerCount: 3, players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }, wallBuilt: true }
+  steps:
+  - expect: { shows: [Reward_MostOccultExperiments_CabinetOfCuriosities], hides: [Reward_SecondMostExperiments_With, Directive_BricksExpandEstatePlot] }
+
+- name: 'Tension, round 3: with four players a second Cabinet of Curiosities is awarded, and without the wall bricks still pay for plots'
+  start: Gen3_Tension_R3_Hub
+  vars: { playerCount: 4, players: ['A', 'B', 'C', 'D'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dev' }, wallBuilt: false }
+  steps:
+  - expect: { shows: [Reward_SecondMostExperiments_With, Directive_BricksExpandEstatePlot] }
+
+- name: 'Tension, round 3: with three players only one is awarded, and with the wall bricks pay for nothing'
+  start: Gen3_Tension_R3_Hub
+  vars: { playerCount: 3, players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }, wallBuilt: true }
+  steps:
+  - expect: { shows: [Reward_MostOccultExperiments_CabinetOfCuriosities], hides: [Reward_SecondMostExperiments_With, Directive_BricksExpandEstatePlot] }
+
+- name: 'Tension, round 1: three players pass the First Player marker'
+  start: Gen3_Tension_R1_Hub
+  vars: { playerCount: 3, players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' } }
+  steps:
+  - expect: { shows: [Directive_3Player_PassMarker] }
+
+- name: 'Tension, round 1: two players don''t pass the First Player marker'
+  start: Gen3_Tension_R1_Hub
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' } }
+  steps:
+  - expect: { hides: [Directive_3Player_PassMarker] }
+
+- name: 'Tension, the end: with four players the second-most Occult Experiments win a Cabinet too'
+  start: Gen3_Tension_R3_GenerationEnd_01_CabinetOfCuriosities
+  vars: { playerCount: 4, players: ['A', 'B', 'C', 'D'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dev' } }
+  steps:
+  - expect: { shows: [Reward_SecondMostExperiments_With] }
+
+- name: 'Tension, the end: with three players only the most do'
+  start: Gen3_Tension_R3_GenerationEnd_01_CabinetOfCuriosities
+  vars: { playerCount: 3, players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' } }
+  steps:
+  - expect: { hides: [Reward_SecondMostExperiments_With] }
+
+- name: 'Liberal, round 2: the hub names Biology as the Menagerie''s field'
+  start: Gen3_Liberal_R2_Hub
+  vars: { playerCount: 4, players: ['A', 'B', 'C', 'D'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dev' }, menagerieField: 'biology' }
+  steps:
+  - expect: { shows: [{ key: Reward_MostMenagerieFieldExperiments_Menagerie, with: { menagerieFieldText: 'restext://Focus_Biology' } }, Reward_SecondMostExperiments_WhoHas] }
+
+- name: 'Liberal, round 2: the hub names Chemistry as the Menagerie''s field'
+  start: Gen3_Liberal_R2_Hub
+  vars: { playerCount: 4, players: ['A', 'B', 'C', 'D'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dev' }, menagerieField: 'chemistry' }
+  steps:
+  - expect: { shows: [{ key: Reward_MostMenagerieFieldExperiments_Menagerie, with: { menagerieFieldText: 'restext://Focus_Chemistry' } }, Reward_SecondMostExperiments_WhoHas] }
+
+- name: 'Liberal, round 2: the hub names Engineering as the Menagerie''s field'
+  start: Gen3_Liberal_R2_Hub
+  vars: { playerCount: 4, players: ['A', 'B', 'C', 'D'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dev' }, menagerieField: 'engineering' }
+  steps:
+  - expect: { shows: [{ key: Reward_MostMenagerieFieldExperiments_Menagerie, with: { menagerieFieldText: 'restext://Focus_Engineering' } }, Reward_SecondMostExperiments_WhoHas] }
+
+- name: 'Liberal, round 2: with three players only one Menagerie is awarded'
+  start: Gen3_Liberal_R2_Hub
+  vars: { playerCount: 3, players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }, menagerieField: 'occult' }
+  steps:
+  - expect: { hides: [Reward_SecondMostExperiments_WhoHas] }
+
+- name: 'Liberal, round 3: the hub names Biology as the Menagerie''s field'
+  start: Gen3_Liberal_R3_Hub
+  vars: { playerCount: 4, players: ['A', 'B', 'C', 'D'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dev' }, menagerieField: 'biology' }
+  steps:
+  - expect: { shows: [{ key: Reward_MostMenagerieFieldExperiments_Menagerie, with: { menagerieFieldText: 'restext://Focus_Biology' } }, Reward_SecondMostExperiments_WhoHas] }
+
+- name: 'Liberal, round 3: the hub names Chemistry as the Menagerie''s field'
+  start: Gen3_Liberal_R3_Hub
+  vars: { playerCount: 4, players: ['A', 'B', 'C', 'D'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dev' }, menagerieField: 'chemistry' }
+  steps:
+  - expect: { shows: [{ key: Reward_MostMenagerieFieldExperiments_Menagerie, with: { menagerieFieldText: 'restext://Focus_Chemistry' } }, Reward_SecondMostExperiments_WhoHas] }
+
+- name: 'Liberal, round 3: the hub names Engineering as the Menagerie''s field'
+  start: Gen3_Liberal_R3_Hub
+  vars: { playerCount: 4, players: ['A', 'B', 'C', 'D'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dev' }, menagerieField: 'engineering' }
+  steps:
+  - expect: { shows: [{ key: Reward_MostMenagerieFieldExperiments_Menagerie, with: { menagerieFieldText: 'restext://Focus_Engineering' } }, Reward_SecondMostExperiments_WhoHas] }
+
+- name: 'Liberal, round 3: with three players only one Menagerie is awarded'
+  start: Gen3_Liberal_R3_Hub
+  vars: { playerCount: 3, players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }, menagerieField: 'occult' }
+  steps:
+  - expect: { hides: [Reward_SecondMostExperiments_WhoHas] }
+
+- name: 'Liberal, the end: with four players the second-most Experiments win a Menagerie too'
+  start: Gen3_Liberal_R3_GenerationEnd_01_MenagerieAward
+  vars: { playerCount: 4, players: ['A', 'B', 'C', 'D'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dev' } }
+  steps:
+  - expect: { shows: [Gen3_Liberal_R3_GenerationEnd_01_MenagerieAward_Directive_SecondMostExperiments] }
+
+- name: 'Liberal, the end: with three players only the most do'
+  start: Gen3_Liberal_R3_GenerationEnd_01_MenagerieAward
+  vars: { playerCount: 3, players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' } }
+  steps:
+  - expect: { hides: [Gen3_Liberal_R3_GenerationEnd_01_MenagerieAward_Directive_SecondMostExperiments] }
+
+- name: 'Liberal, round 1: the newspaper reports on the chemistry program'
+  start: Gen3_Liberal_R1_AsylumProgram_04_ProgramName
+  vars: { playerCount: 3, players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }, menagerieField: 'chemistry', menagerieName: 'Hope', menagerieName_submitted: true }
+  steps:
+  - expect: { shows: [Gen3_Liberal_R1_AsylumProgram_04_ProgramName_Narrative_Chemistry, { key: Reward_MostMenagerieFieldExperiments_Menagerie, with: { menagerieFieldText: 'restext://Focus_Chemistry' } }], hides: [Gen3_Liberal_R1_AsylumProgram_04_ProgramName_Narrative_Engineering] }
+
+- name: 'Liberal, round 1: the newspaper reports on the engineering program'
+  start: Gen3_Liberal_R1_AsylumProgram_04_ProgramName
+  vars: { playerCount: 3, players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }, menagerieField: 'engineering', menagerieName: 'Hope', menagerieName_submitted: true }
+  steps:
+  - expect: { shows: [Gen3_Liberal_R1_AsylumProgram_04_ProgramName_Narrative_Engineering, { key: Reward_MostMenagerieFieldExperiments_Menagerie, with: { menagerieFieldText: 'restext://Focus_Engineering' } }], hides: [Gen3_Liberal_R1_AsylumProgram_04_ProgramName_Narrative_Chemistry] }
+
+- name: 'Privatized, the takeover: the letter tells of the blacksmith''s death'
+  start: Gen3_Privatized_R1_HostileTakeover_02_Escape
+  vars: { featuredPlayer: 'A', playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, killedTownsperson: 'blacksmith' }
+  steps:
+  - expect: { shows: [Gen3_Privatized_R1_HostileTakeover_02_Escape_Narrative_BlacksmithKilled], hides: [Gen3_Privatized_R1_HostileTakeover_02_Escape_Narrative_ButcherKilled] }
+
+- name: 'Privatized, the takeover: the letter tells of the butcher''s death'
+  start: Gen3_Privatized_R1_HostileTakeover_02_Escape
+  vars: { featuredPlayer: 'A', playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, killedTownsperson: 'butcher' }
+  steps:
+  - expect: { shows: [Gen3_Privatized_R1_HostileTakeover_02_Escape_Narrative_ButcherKilled], hides: [Gen3_Privatized_R1_HostileTakeover_02_Escape_Narrative_BlacksmithKilled] }
+
+- name: 'Privatized, the battle''s rules count 2 warriors'
+  start: Gen3_Privatized_BattledomeRules
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, round: 17 }
+  steps:
+  - expect: { shows: [{ key: Gen3_Privatized_BattledomeRules_Directive_01, with: { playerCountText: 'restext://Number_Two_Lower' } }] }
+
+- name: 'Privatized, the battle''s rules count 3 warriors'
+  start: Gen3_Privatized_BattledomeRules
+  vars: { playerCount: 3, players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }, round: 17 }
+  steps:
+  - expect: { shows: [{ key: Gen3_Privatized_BattledomeRules_Directive_01, with: { playerCountText: 'restext://Number_Three_Lower' } }] }
+
+- name: 'Privatized, the battle''s rules count 4 warriors'
+  start: Gen3_Privatized_BattledomeRules
+  vars: { playerCount: 4, players: ['A', 'B', 'C', 'D'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dev' }, round: 17 }
+  steps:
+  - expect: { shows: [{ key: Gen3_Privatized_BattledomeRules_Directive_01, with: { playerCountText: 'restext://Number_Four_Lower' } }] }
+
+- name: 'Privatized, round 2: an Asylum that received more keeps its ability at the Junk Palace'
+  start: Gen3_Privatized_R2_Hub
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, donationOutcome: 'asylum', asylumProgram: 'laborUnion' }
+  steps:
+  - expect: { shows: [{ key: Directive_VisitActivateAsylumProgramAbility, with: { asylumProgramText: 'restext://AsylumProgram_AsylumLaborUnion' } }], hides: [Directive_VisitsJunkPalace_Fragment] }
+
+- name: 'Privatized, round 2: otherwise players talk to the warden there'
+  start: Gen3_Privatized_R2_Hub
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, donationOutcome: 'count' }
+  steps:
+  - expect: { shows: [Directive_VisitsJunkPalace_Fragment], hides: [Directive_VisitActivateAsylumProgramAbility] }
+
+- name: 'Privatized, round 3: an Asylum that received more keeps its ability at the Junk Palace'
+  start: Gen3_Privatized_R3_Hub
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, donationOutcome: 'asylum', asylumProgram: 'laborUnion' }
+  steps:
+  - expect: { shows: [{ key: Directive_VisitActivateAsylumProgramAbility, with: { asylumProgramText: 'restext://AsylumProgram_AsylumLaborUnion' } }], hides: [Directive_VisitsJunkPalace_Fragment] }
+
+- name: 'Privatized, round 3: otherwise players talk to the warden there'
+  start: Gen3_Privatized_R3_Hub
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, donationOutcome: 'count' }
+  steps:
+  - expect: { shows: [Directive_VisitsJunkPalace_Fragment], hides: [Directive_VisitActivateAsylumProgramAbility] }
+
+- name: 'A letter''s heading names Romania when drawn'
+  start: Gen3_Tension_R1_Intro_04_InvestmentReward
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, lastDate: { day: 1, month: 3, year: 1912 } }
+  draws: { Shared_LetterHeading_ShowRomania: [true, false] }
+  steps:
+  - expect: { shows: [Shared_LetterHeading_Heading_FromRomania] }
+
+- name: 'A letter''s heading leaves Romania out when drawn'
+  start: Gen3_Tension_R1_Intro_04_InvestmentReward
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, lastDate: { day: 1, month: 3, year: 1912 } }
+  draws: { Shared_LetterHeading_ShowRomania: [false, true] }
+  steps:
+  - expect: { hides: [Shared_LetterHeading_Heading_FromRomania] }
+
+- name: 'Peace in Defiance: a creature that was helped still visits'
+  start: Ending_PeaceInDefiance
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, winner: 'B', warden: 'butcher', creatureRequestOutcome: 'met', warriors: { A: { name: 'Titan_1' }, B: { name: 'Goliath_2' } } }
+  steps:
+  - expect: { shows: [Ending_PeaceInDefiance_Narrative_04] }
+
+- name: 'Peace in Defiance: a creature that wasn''t doesn''t'
+  start: Ending_PeaceInDefiance
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, winner: 'B', warden: 'butcher', creatureRequestOutcome: 'notMet', warriors: { A: { name: 'Titan_1' }, B: { name: 'Goliath_2' } } }
+  steps:
+  - expect: { hides: [Ending_PeaceInDefiance_Narrative_04] }
