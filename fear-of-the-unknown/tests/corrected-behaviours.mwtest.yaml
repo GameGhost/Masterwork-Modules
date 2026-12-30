@@ -1,0 +1,169 @@
+# Passage tests for behaviour corrected in v0.4.2: refusing the Essential Salts, what an expedition leaves behind when the
+# Creature escapes, the Obsession penalty for stealing, and the first town meeting of the Tension path.
+# The format is in docs/passage-tests.md in the code repo; run them with `ModulePacker test`.
+format: 'mwtest/0.1'
+tests:
+- name: 'Refusing the Essential Salts in the Early Years leads to the asylum program'
+  start: Gen3_Liberal_EssentialSalts_02_Choice
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, featuredPlayer: 'A', round: 19 }
+  steps:
+  - follow: Click_ToContinue_Lower
+  - expect: { passage: Gen3_Liberal_EssentialSalts_03_TooRisky, shows: [Gen3_Liberal_EssentialSalts_03_TooRisky_Directive] }
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Liberal_R1_AsylumProgram_01_Aid }
+
+- name: 'Refusing the Essential Salts in the Middle Years leads to the economic stimulus when it is drawn'
+  start: Gen3_Liberal_EssentialSalts_02_Choice
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, featuredPlayer: 'A', round: 20 }
+  draws:
+    Gen3_Liberal_EssentialSalts_03_TooRisky_Next: ['Gen3_Liberal_R2_EconomicStimulus_01_Proposal', 'Gen3_Liberal_R2_DeathAndTaxes_01_Levy']
+  steps:
+  - follow: Click_ToContinue_Lower
+  - expect: { passage: Gen3_Liberal_EssentialSalts_03_TooRisky, shows: [Gen3_Liberal_EssentialSalts_03_TooRisky_Directive] }
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Liberal_R2_EconomicStimulus_01_Proposal }
+
+- name: 'Refusing the Essential Salts in the Middle Years leads to the tax when it is drawn'
+  start: Gen3_Liberal_EssentialSalts_02_Choice
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, featuredPlayer: 'A', round: 20 }
+  draws:
+    Gen3_Liberal_EssentialSalts_03_TooRisky_Next: ['Gen3_Liberal_R2_DeathAndTaxes_01_Levy', 'Gen3_Liberal_R2_EconomicStimulus_01_Proposal']
+  steps:
+  - follow: Click_ToContinue_Lower
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Liberal_R2_DeathAndTaxes_01_Levy }
+
+- name: 'The Creature''s escape on the Warden''s path ends the hunt, and the Hunt tokens go back to the box'
+  start: Gen3_Shared_Hunt_04_CreatureEscapes
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, featuredPlayer: 'A', warden: 'butcher', round: 16 }
+  steps:
+  - expect:
+      shows: [Gen3_Shared_Hunt_04_CreatureEscapes_Directive_01]
+      hides: [Gen3_Shared_Hunt_04_CreatureEscapes_Directive_02, Gen3_Shared_Hunt_04_CreatureEscapes_Directive_03]
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Privatized_R1_HostileTakeover_01_Takeover }
+
+- name: 'The Creature''s escape in the Early Years sets up another expedition'
+  start: Gen3_Shared_Hunt_04_CreatureEscapes
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, featuredPlayer: 'A', warden: 'butcher', round: 19 }
+  steps:
+  - expect:
+      shows: [Gen3_Shared_Hunt_04_CreatureEscapes_Directive_02, Gen3_Shared_Hunt_04_CreatureEscapes_Directive_03]
+      hides: [Gen3_Shared_Hunt_04_CreatureEscapes_Directive_01]
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Liberal_R1_AsylumProgram_01_Aid }
+
+- name: 'The Creature''s escape in the Middle Years sets up another expedition'
+  start: Gen3_Shared_Hunt_04_CreatureEscapes
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, featuredPlayer: 'A', warden: 'butcher', round: 20 }
+  draws:
+    Gen3_Shared_Hunt_04_CreatureEscapes_Next: ['Gen3_Liberal_R2_DeathAndTaxes_01_Levy', 'Gen3_Liberal_R2_EconomicStimulus_01_Proposal']
+  steps:
+  - expect:
+      shows: [Gen3_Shared_Hunt_04_CreatureEscapes_Directive_02, Gen3_Shared_Hunt_04_CreatureEscapes_Directive_03]
+      hides: [Gen3_Shared_Hunt_04_CreatureEscapes_Directive_01]
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Liberal_R2_DeathAndTaxes_01_Levy }
+
+- name: 'The Creature''s escape in the Late Years ends the hunt, and the Hunt tokens go back to the box'
+  start: Gen3_Shared_Hunt_04_CreatureEscapes
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, featuredPlayer: 'A', warden: 'butcher', round: 21 }
+  steps:
+  - expect:
+      shows: [Gen3_Shared_Hunt_04_CreatureEscapes_Directive_01]
+      hides: [Gen3_Shared_Hunt_04_CreatureEscapes_Directive_02, Gen3_Shared_Hunt_04_CreatureEscapes_Directive_03]
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Liberal_R3_GenerationEnd_01_MenagerieAward }
+
+- name: 'With 2 players, the winner of the bid can steal'
+  start: Gen3_Tension_R2_Theft_03_BidResult
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, featuredPlayer: 'A', tensionResult: 'bad', caravanPath: 'tension', round: 14, obsessionPenaltyVP: 5 }
+  draws:
+    Shared_CaravanVisit_01_Check_CaravanOrTensionR3: ['Gen3_Tension_R3_Hub', 'Gen3_Tension_R3_Hub', 'Shared_CaravanVisit_02_Visit']
+  steps:
+  - follow: Gen3_Tension_R2_Theft_03_BidResult_Choice_StealResources
+  - expect: { vars: { resourcesStolen: true } }
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Tension_R3_Hub, shows: [Gen3_Tension_R3_Hub_Heading_ObsessionPenalty, Gen3_Tension_R3_Hub_Directive_ObsessionPenalty] }
+
+- name: 'With 2 players, the winner of the bid can refuse to steal'
+  start: Gen3_Tension_R2_Theft_03_BidResult
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, featuredPlayer: 'A', tensionResult: 'bad', caravanPath: 'tension', round: 14, obsessionPenaltyVP: 5 }
+  draws:
+    Shared_CaravanVisit_01_Check_CaravanOrTensionR3: ['Gen3_Tension_R3_Hub', 'Gen3_Tension_R3_Hub', 'Shared_CaravanVisit_02_Visit']
+  steps:
+  - follow: Gen3_Tension_R2_Theft_03_BidResult_Choice_RemainEthical
+  - expect: { vars: { resourcesStolen: false } }
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Tension_R3_Hub, hides: [Gen3_Tension_R3_Hub_Heading_ObsessionPenalty, Gen3_Tension_R3_Hub_Directive_ObsessionPenalty] }
+
+- name: 'With 3 players, the vote can be to steal'
+  start: Gen3_Tension_R2_Theft_03_VoteResult
+  vars: { playerCount: 3, players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }, featuredPlayer: 'A', tensionResult: 'bad', caravanPath: 'tension', round: 14, obsessionPenaltyVP: 5 }
+  draws:
+    Shared_CaravanVisit_01_Check_CaravanOrTensionR3: ['Gen3_Tension_R3_Hub', 'Gen3_Tension_R3_Hub', 'Shared_CaravanVisit_02_Visit']
+  steps:
+  - follow: Gen3_Tension_R2_Theft_03_VoteResult_Choice_VotedToSteal
+  - expect: { vars: { resourcesStolen: true } }
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Tension_R3_Hub, shows: [Gen3_Tension_R3_Hub_Heading_ObsessionPenalty, Gen3_Tension_R3_Hub_Directive_ObsessionPenalty] }
+
+- name: 'With 3 players, the vote can be against stealing'
+  start: Gen3_Tension_R2_Theft_03_VoteResult
+  vars: { playerCount: 3, players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }, featuredPlayer: 'A', tensionResult: 'bad', caravanPath: 'tension', round: 14, obsessionPenaltyVP: 5 }
+  draws:
+    Shared_CaravanVisit_01_Check_CaravanOrTensionR3: ['Gen3_Tension_R3_Hub', 'Gen3_Tension_R3_Hub', 'Shared_CaravanVisit_02_Visit']
+  steps:
+  - follow: Gen3_Tension_R2_Theft_03_VoteResult_Choice_VotedAgainst
+  - expect: { vars: { resourcesStolen: false } }
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Tension_R3_Hub, hides: [Gen3_Tension_R3_Hub_Heading_ObsessionPenalty, Gen3_Tension_R3_Hub_Directive_ObsessionPenalty] }
+
+- name: 'After a theft, resolving the Obsessions applies the penalty'
+  start: Gen3_Shared_R3_ObsessionResolution
+  vars: { playerCount: 3, players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }, featuredPlayer: 'A', tensionResult: 'bad', resourcesStolen: true, obsessionPenaltyVP: 5 }
+  steps:
+  - expect: { shows: [Gen3_Shared_R3_ObsessionResolution_Directive_02] }
+
+- name: 'Without a theft, resolving the Obsessions applies no penalty'
+  start: Gen3_Shared_R3_ObsessionResolution
+  vars: { playerCount: 3, players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }, featuredPlayer: 'A', tensionResult: 'bad', resourcesStolen: false, obsessionPenaltyVP: 5 }
+  steps:
+  - expect: { hides: [Gen3_Shared_R3_ObsessionResolution_Directive_02] }
+
+- name: 'On the peaceful path there is no theft, and no Obsession penalty'
+  start: Gen3_Tension_R2_Hub
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, featuredPlayer: 'A', tensionResult: 'good', tensionR2SetupDone: true, caravanPath: 'tension' }
+  draws:
+    Shared_CaravanVisit_01_Check_CaravanOrTensionR3: ['Gen3_Tension_R3_Hub', 'Gen3_Tension_R3_Hub', 'Shared_CaravanVisit_02_Visit']
+  steps:
+  - accept: Click_EndRound_NextRound
+  - expect: { passage: Gen3_Tension_R3_Hub, vars: { resourcesStolen: false }, hides: [Gen3_Tension_R3_Hub_Heading_ObsessionPenalty, Gen3_Tension_R3_Hub_Directive_ObsessionPenalty] }
+
+- name: 'An overtake during the round removes the Romani token, and the town meeting waits for the end of the round'
+  start: Gen3_Tension_R1_Hub
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, featuredPlayer: 'A', tensionR1SetupDone: true }
+  steps:
+  - follow: Gen3_Tension_R1_Hub_Click_SpecialEventResolution
+  - expect:
+      passage: Gen3_Tension_R1_TownMeeting_01_CalmBeforeTheTempest
+      vars: { tensionConfirmed: true, tensionRoundEnded: false }
+      shows: [Gen3_Tension_R1_TownMeeting_01_CalmBeforeTheTempest_Directive_RemoveRomaniToken, Gen3_Tension_R1_TownMeeting_01_CalmBeforeTheTempest_Directive_AngryMobStays]
+      hides: [Gen3_Tension_R1_TownMeeting_01_CalmBeforeTheTempest_Directive_MoveAngryMobToRomaniToken]
+  - accept: Click_Return
+  - expect: { passage: Gen3_Tension_R1_Hub, hides: [Gen3_Tension_R1_Hub_Click_SpecialEventResolution] }
+  - accept: Click_EndRound_NextRound
+  - expect: { passage: Gen3_Tension_R1_TownMeeting_02_Comeuppance }
+
+- name: 'Without an overtake, the end of the round moves the Angry Mob to the Romani token'
+  start: Gen3_Tension_R1_Hub
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, featuredPlayer: 'A', tensionR1SetupDone: true }
+  steps:
+  - accept: Click_EndRound_NextRound
+  - expect:
+      passage: Gen3_Tension_R1_TownMeeting_01_CalmBeforeTheTempest
+      vars: { tensionConfirmed: true, tensionRoundEnded: true }
+      shows: [Gen3_Tension_R1_TownMeeting_01_CalmBeforeTheTempest_Directive_MoveAngryMobToRomaniToken]
+      hides: [Gen3_Tension_R1_TownMeeting_01_CalmBeforeTheTempest_Directive_RemoveRomaniToken, Gen3_Tension_R1_TownMeeting_01_CalmBeforeTheTempest_Directive_AngryMobStays]
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Tension_R1_TownMeeting_02_Comeuppance }

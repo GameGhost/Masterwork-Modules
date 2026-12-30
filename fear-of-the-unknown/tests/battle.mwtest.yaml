@@ -1,0 +1,282 @@
+# Passage tests for the battle of the warriors that ends the Warden's path: who fights, what a hit does, who is
+# destroyed, and who wins. A warrior is known by its player, so two with the same name stay apart.
+# The format is in docs/passage-tests.md in the code repo; run them with `ModulePacker test`.
+format: 'mwtest/0.1'
+tests:
+- name: 'A warrior with 0 Life fights, and any hit destroys it, one that does no damage included'
+  start: Gen3_Privatized_R3_GenerationEnd_09_MainEvent
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    warriorNameA: 'Anvil'
+    agilityA: 0
+    strengthA: 0
+    lifeA: 5
+    warriorNameB: 'Bellows'
+    agilityB: 10
+    strengthB: 3
+    lifeB: 0
+  draws:
+    Gen3_Privatized_R3_GenerationEnd_10_WarriorDraw_StandingWarriors: ['A', 'B']
+    Gen3_Privatized_R3_GenerationEnd_11_BattleRound_DodgeRoll: 11
+    Gen3_Privatized_R3_GenerationEnd_11_BattleRound_AttackerStrength: 0
+  steps:
+  - expect: { vars: { standingWarriors: ['A', 'B'] } }
+  - follow: Click_ToContinue
+  - expect:
+      passage: Gen3_Privatized_R3_GenerationEnd_11_BattleRound
+      vars: { attackingWarrior: 'A', defendingWarrior: 'B', standingWarriors: ['A'] }
+      shows: [{ key: Gen3_Privatized_R3_GenerationEnd_11_BattleRound_Narrative_Hit, with: { attackerStrength: 0 } }, Gen3_Privatized_R3_GenerationEnd_11_BattleRound_Narrative_Eliminated]
+  - follow: Gen3_Privatized_R3_GenerationEnd_11_BattleRound_Click
+  - expect: { passage: Gen3_Privatized_R3_GenerationEnd_12_BattleEnd }
+
+- name: 'A warrior with 0 Life that dodges every attack stands until the end'
+  start: Gen3_Privatized_R3_GenerationEnd_09_MainEvent
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    warriorNameA: 'Anvil'
+    agilityA: 0
+    strengthA: 3
+    lifeA: 2
+    warriorNameB: 'Bellows'
+    agilityB: 10
+    strengthB: 2
+    lifeB: 0
+  draws:
+    Gen3_Privatized_R3_GenerationEnd_10_WarriorDraw_StandingWarriors: [['A', 'B'], ['B', 'A']]
+    Gen3_Privatized_R3_GenerationEnd_11_BattleRound_DodgeRoll: 10
+  steps:
+  - follow: Click_ToContinue
+  - expect:
+      vars: { standingWarriors: ['A', 'B'] }
+      shows: [Gen3_Privatized_R3_GenerationEnd_11_BattleRound_Narrative_Dodged]
+      hides: [Gen3_Privatized_R3_GenerationEnd_11_BattleRound_Narrative_Hit, Gen3_Privatized_R3_GenerationEnd_11_BattleRound_Narrative_Eliminated]
+  - follow: Gen3_Privatized_R3_GenerationEnd_11_BattleRound_Click
+  - expect:
+      vars: { attackingWarrior: 'B', defendingWarrior: 'A', standingWarriors: ['B'] }
+      shows: [Gen3_Privatized_R3_GenerationEnd_11_BattleRound_Narrative_Eliminated]
+
+- name: 'A warrior with 0 Strength does 1 damage on a hit, or none'
+  start: Gen3_Privatized_R3_GenerationEnd_09_MainEvent
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    warriorNameA: 'Anvil'
+    agilityA: 5
+    strengthA: 0
+    lifeA: 5
+    warriorNameB: 'Bellows'
+    agilityB: 0
+    strengthB: 3
+    lifeB: 2
+  draws:
+    Gen3_Privatized_R3_GenerationEnd_10_WarriorDraw_StandingWarriors: ['A', 'B']
+    Gen3_Privatized_R3_GenerationEnd_11_BattleRound_DodgeRoll: 20
+    Gen3_Privatized_R3_GenerationEnd_11_BattleRound_AttackerStrength: [1, 0, 1]
+  steps:
+  - follow: Click_ToContinue
+  - expect:
+      vars: { lifeB: 1, standingWarriors: ['A', 'B'] }
+      shows: [{ key: Gen3_Privatized_R3_GenerationEnd_11_BattleRound_Narrative_Hit, with: { attackerStrength: 1 } }]
+      hides: [Gen3_Privatized_R3_GenerationEnd_11_BattleRound_Narrative_Eliminated]
+  - follow: Gen3_Privatized_R3_GenerationEnd_11_BattleRound_Click
+  - expect:
+      vars: { lifeB: 1, standingWarriors: ['A', 'B'] }
+      shows: [{ key: Gen3_Privatized_R3_GenerationEnd_11_BattleRound_Narrative_Hit, with: { attackerStrength: 0 } }]
+      hides: [Gen3_Privatized_R3_GenerationEnd_11_BattleRound_Narrative_Eliminated]
+  - follow: Gen3_Privatized_R3_GenerationEnd_11_BattleRound_Click
+  - expect:
+      vars: { lifeB: 0, standingWarriors: ['A'] }
+      shows: [{ key: Gen3_Privatized_R3_GenerationEnd_11_BattleRound_Narrative_Hit, with: { attackerStrength: 1 } }, Gen3_Privatized_R3_GenerationEnd_11_BattleRound_Narrative_Eliminated]
+
+- name: 'A roll equal to the defender''s Agility misses'
+  start: Gen3_Privatized_R3_GenerationEnd_09_MainEvent
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    warriorNameA: 'Anvil'
+    agilityA: 5
+    strengthA: 4
+    lifeA: 5
+    warriorNameB: 'Bellows'
+    agilityB: 12
+    strengthB: 3
+    lifeB: 9
+  draws:
+    Gen3_Privatized_R3_GenerationEnd_10_WarriorDraw_StandingWarriors: ['A', 'B']
+    Gen3_Privatized_R3_GenerationEnd_11_BattleRound_DodgeRoll: [12, 13]
+  steps:
+  - follow: Click_ToContinue
+  - expect:
+      vars: { lifeB: 9 }
+      shows: [Gen3_Privatized_R3_GenerationEnd_11_BattleRound_Narrative_Dodged]
+      hides: [Gen3_Privatized_R3_GenerationEnd_11_BattleRound_Narrative_Hit]
+  - follow: Gen3_Privatized_R3_GenerationEnd_11_BattleRound_Click
+  - expect:
+      vars: { lifeB: 5 }
+      shows: [Gen3_Privatized_R3_GenerationEnd_11_BattleRound_Narrative_Hit]
+
+- name: 'A roll of 40 always hits, however agile the defender'
+  start: Gen3_Privatized_R3_GenerationEnd_09_MainEvent
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    warriorNameA: 'Anvil'
+    agilityA: 5
+    strengthA: 4
+    lifeA: 5
+    warriorNameB: 'Bellows'
+    agilityB: 60
+    strengthB: 3
+    lifeB: 4
+  draws:
+    Gen3_Privatized_R3_GenerationEnd_10_WarriorDraw_StandingWarriors: ['A', 'B']
+    Gen3_Privatized_R3_GenerationEnd_11_BattleRound_DodgeRoll: [39, 40]
+  steps:
+  - follow: Click_ToContinue
+  - expect: { vars: { lifeB: 4 }, shows: [Gen3_Privatized_R3_GenerationEnd_11_BattleRound_Narrative_Dodged] }
+  - follow: Gen3_Privatized_R3_GenerationEnd_11_BattleRound_Click
+  - expect: { vars: { lifeB: 0, standingWarriors: ['A'] }, shows: [Gen3_Privatized_R3_GenerationEnd_11_BattleRound_Narrative_Eliminated] }
+
+- name: 'A warrior with all three stats at 0 is left out of the battle'
+  start: Gen3_Privatized_R3_GenerationEnd_09_MainEvent
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    warriorNameA: 'Anvil'
+    agilityA: 1
+    strengthA: 0
+    lifeA: 0
+    warriorNameB: 'Bellows'
+    agilityB: 0
+    strengthB: 0
+    lifeB: 0
+    warriorNameC: 'Crank'
+    agilityC: 0
+    strengthC: 1
+    lifeC: 0
+  steps:
+  - expect:
+      vars: { standingWarriors: ['A', 'C'] }
+      shows: [Gen3_Privatized_R3_GenerationEnd_09_MainEvent_Narrative_Combatant_A, Gen3_Privatized_R3_GenerationEnd_09_MainEvent_Narrative_Combatant_C]
+      hides: [{ key: Gen3_Privatized_R3_GenerationEnd_09_MainEvent_Narrative_Combatant_B, with: { _rpl_introWarriorNameB: 'Bellows' } }]
+  - follow: Click_ToContinue
+  - expect: { passage: Gen3_Privatized_R3_GenerationEnd_11_BattleRound }
+
+- name: 'The only warrior able to fight wins at once'
+  start: Gen3_Privatized_R3_GenerationEnd_09_MainEvent
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    warden: 'butcher'
+    warriorNameA: 'Anvil'
+    warriorNameB: 'Bellows'
+    lifeB: 1
+    warriorNameC: 'Crank'
+  steps:
+  - expect: { vars: { standingWarriors: ['B'] } }
+  - follow: Click_ToContinue
+  - expect:
+      passage: Gen3_Privatized_R3_GenerationEnd_12_BattleEnd
+      shows: [Gen3_Privatized_R3_GenerationEnd_12_BattleEnd_Heading_WinningPlayer_Fragment_B, Gen3_Privatized_R3_GenerationEnd_12_BattleEnd_Directive_WinnerGainsVP_Fragment]
+      hides: [Gen3_Privatized_R3_GenerationEnd_12_BattleEnd_Directive_NoWinner]
+
+- name: 'With no warrior able to fight, nobody wins the battle'
+  start: Gen3_Privatized_R3_GenerationEnd_09_MainEvent
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    warden: 'butcher'
+    warriorNameA: 'Anvil'
+    warriorNameB: 'Bellows'
+  steps:
+  - expect:
+      vars: { standingWarriors: [] }
+      hides:
+      - { key: Gen3_Privatized_R3_GenerationEnd_09_MainEvent_Narrative_Combatant_A, with: { _rpl_introWarriorNameA: 'Anvil' } }
+      - { key: Gen3_Privatized_R3_GenerationEnd_09_MainEvent_Narrative_Combatant_B, with: { _rpl_introWarriorNameB: 'Bellows' } }
+  - follow: Click_ToContinue
+  - expect:
+      passage: Gen3_Privatized_R3_GenerationEnd_12_BattleEnd
+      shows: [Gen3_Privatized_R3_GenerationEnd_12_BattleEnd_Directive_NoWinner]
+      hides: [Gen3_Privatized_R3_GenerationEnd_12_BattleEnd_Narrative_CousinsDisciplined, Gen3_Privatized_R3_GenerationEnd_12_BattleEnd_Directive_WinnerGainsVP_Fragment]
+  - follow: Click_ToContinue
+  - expect: { passage: Gen3_Shared_R3_ObsessionResolution }
+
+- name: 'Two warriors with the same name are told apart by their players'
+  start: Gen3_Privatized_R3_GenerationEnd_09_MainEvent
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    warden: 'butcher'
+    warriorNameA: 'Crusher'
+    agilityA: 5
+    strengthA: 2
+    lifeA: 5
+    warriorNameB: 'Crusher'
+    agilityB: 5
+    strengthB: 5
+    lifeB: 9
+  draws:
+    Gen3_Privatized_R3_GenerationEnd_10_WarriorDraw_StandingWarriors: ['B', 'A']
+    Gen3_Privatized_R3_GenerationEnd_11_BattleRound_DodgeRoll: 20
+  steps:
+  - follow: Click_ToContinue
+  - expect:
+      vars: { lifeA: 0, lifeB: 9, standingWarriors: ['B'] }
+      shows: [Gen3_Privatized_R3_GenerationEnd_11_BattleRound_Narrative_Eliminated]
+  - follow: Gen3_Privatized_R3_GenerationEnd_11_BattleRound_Click
+  - expect:
+      shows: [Gen3_Privatized_R3_GenerationEnd_12_BattleEnd_Heading_WinningPlayer_Fragment_B]
+      hides: [Gen3_Privatized_R3_GenerationEnd_12_BattleEnd_Heading_WinningPlayer_Fragment_A]
+
+- name: 'The battle goes on until one warrior of four stands, and its player gains the 9VP'
+  start: Gen3_Privatized_R3_GenerationEnd_09_MainEvent
+  vars:
+    playerCount: 4
+    players: ['A', 'B', 'C', 'D']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
+    warden: 'bloodsmith'
+    warriorNameA: 'Anvil'
+    agilityA: 1
+    strengthA: 5
+    lifeA: 5
+    warriorNameB: 'Bellows'
+    agilityB: 1
+    strengthB: 5
+    lifeB: 5
+    warriorNameC: 'Crank'
+    agilityC: 1
+    strengthC: 5
+    lifeC: 5
+    warriorNameD: 'Dynamo'
+    agilityD: 1
+    strengthD: 5
+    lifeD: 5
+  draws:
+    Gen3_Privatized_R3_GenerationEnd_10_WarriorDraw_StandingWarriors: [['A', 'B', 'C', 'D'], ['D', 'A', 'C'], ['C', 'D']]
+    Gen3_Privatized_R3_GenerationEnd_11_BattleRound_DodgeRoll: 20
+  steps:
+  - expect: { vars: { standingWarriors: ['A', 'B', 'C', 'D'] } }
+  - follow: Click_ToContinue
+  - expect: { vars: { standingWarriors: ['A', 'C', 'D'] } }
+  - follow: Gen3_Privatized_R3_GenerationEnd_11_BattleRound_Click
+  - expect: { passage: Gen3_Privatized_R3_GenerationEnd_11_BattleRound, vars: { standingWarriors: ['D', 'C'] } }
+  - follow: Gen3_Privatized_R3_GenerationEnd_11_BattleRound_Click
+  - expect: { passage: Gen3_Privatized_R3_GenerationEnd_11_BattleRound, vars: { standingWarriors: ['C'] } }
+  - follow: Gen3_Privatized_R3_GenerationEnd_11_BattleRound_Click
+  - expect:
+      passage: Gen3_Privatized_R3_GenerationEnd_12_BattleEnd
+      shows: [Gen3_Privatized_R3_GenerationEnd_12_BattleEnd_Heading_WinningPlayer_Fragment_C, Gen3_Privatized_R3_GenerationEnd_12_BattleEnd_Directive_WinnerGainsVP_Fragment]
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Shared_R3_ObsessionResolution }
