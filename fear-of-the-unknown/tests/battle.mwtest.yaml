@@ -160,8 +160,27 @@ tests:
   - follow: Click_ToContinue
   - expect:
       passage: Gen3_Privatized_R3_GenerationEnd_12_BattleEnd
-      shows: [{ key: Gen3_Privatized_R3_GenerationEnd_12_BattleEnd_Heading, with: { battleWinner: 'B' } }, Gen3_Privatized_R3_GenerationEnd_12_BattleEnd_Directive_WinnerGainsVP]
+      shows: [{ key: Gen3_Privatized_R3_GenerationEnd_12_BattleEnd_Heading_Lead, with: { battleWinner: 'B' } }, Gen3_Privatized_R3_GenerationEnd_12_BattleEnd_Directive_WinnerGainsVP]
       hides: [Gen3_Privatized_R3_GenerationEnd_12_BattleEnd_Directive_NoWinner]
+
+- name: 'The winner''s journal has the battle''s date'
+  start: Gen3_Privatized_R3_GenerationEnd_09_MainEvent
+  vars:
+    lastDate: { day: 11, month: 5, year: 1914 }
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    warden: 'butcher'
+    warriors:
+      A: { name: 'Anvil' }
+      B: { name: 'Bellows', life: 1 }
+  steps:
+  - expect: { shows: [{ key: Shared_JournalHeading_Heading_WriterAndDate_Fragment, with: { monthName: 'restext://Calendar_May' } }] }
+  - follow: Click_ToContinue
+  - expect:
+      passage: Gen3_Privatized_R3_GenerationEnd_12_BattleEnd
+      vars: { lastDate: { day: 11, month: 5, year: 1914 } }
+      shows: [{ key: Shared_DateText_Heading_Date_Fragment, with: { monthName: 'restext://Calendar_May', lastDate: { day: 11, month: 5, year: 1914 } } }]
 
 - name: 'With no warrior able to fight, nobody wins the battle'
   start: Gen3_Privatized_R3_GenerationEnd_09_MainEvent
@@ -209,8 +228,8 @@ tests:
       shows: [Gen3_Privatized_R3_GenerationEnd_11_BattleRound_Narrative_Eliminated]
   - follow: Gen3_Privatized_R3_GenerationEnd_11_BattleRound_Click
   - expect:
-      shows: [{ key: Gen3_Privatized_R3_GenerationEnd_12_BattleEnd_Heading, with: { battleWinner: 'B' } }]
-      hides: [{ key: Gen3_Privatized_R3_GenerationEnd_12_BattleEnd_Heading, with: { battleWinner: 'A' } }]
+      shows: [{ key: Gen3_Privatized_R3_GenerationEnd_12_BattleEnd_Heading_Lead, with: { battleWinner: 'B' } }]
+      hides: [{ key: Gen3_Privatized_R3_GenerationEnd_12_BattleEnd_Heading_Lead, with: { battleWinner: 'A' } }]
 
 - name: 'The battle goes on until one warrior of four stands, and its player gains the 9VP'
   start: Gen3_Privatized_R3_GenerationEnd_09_MainEvent
@@ -239,7 +258,7 @@ tests:
   - follow: Gen3_Privatized_R3_GenerationEnd_11_BattleRound_Click
   - expect:
       passage: Gen3_Privatized_R3_GenerationEnd_12_BattleEnd
-      shows: [{ key: Gen3_Privatized_R3_GenerationEnd_12_BattleEnd_Heading, with: { battleWinner: 'C' } }, Gen3_Privatized_R3_GenerationEnd_12_BattleEnd_Directive_WinnerGainsVP]
+      shows: [{ key: Gen3_Privatized_R3_GenerationEnd_12_BattleEnd_Heading_Lead, with: { battleWinner: 'C' } }, Gen3_Privatized_R3_GenerationEnd_12_BattleEnd_Directive_WinnerGainsVP]
   - accept: Click_ToContinue
   - expect: { passage: Gen3_Shared_R3_ObsessionResolution }
 
