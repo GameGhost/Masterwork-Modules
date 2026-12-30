@@ -39,8 +39,26 @@ nodes:
   layout: 'setup'
   # ../en-US.restext:30 | "Click to continue..."
   label: 'restext://Click_ToContinue'
-  target: '${(creepyOfferResponse == "refused") ? "Gen2_Hospital_R1_CreepyRefusalVisit" : (creepyOfferResponse == "accepted") ? "Gen2_Hospital_R1_CreepyAcceptanceVisit" : "Gen2_Hospital_R2_Hub"}' # ./Gen2_Hospital_R1_CreepyRefusalVisit.mws.yaml, ./Gen2_Hospital_R1_CreepyAcceptanceVisit.mws.yaml, ./Gen2_Hospital_R2_Hub.mws.yaml
-  # ../en-US.restext:337 | "Close"
+  target: '${nextPassage}'
+  onclose:
+  - type: 'switch'
+    on: 'creepyOfferResponse'
+    cases:
+    - match: 'refused'
+      nodes:
+      - type: 'let'
+        var: 'nextPassage'
+        expr: '"Gen2_Hospital_R1_CreepyRefusalVisit"' # ./Gen2_Hospital_R1_CreepyRefusalVisit.mws.yaml
+    - match: 'accepted'
+      nodes:
+      - type: 'let'
+        var: 'nextPassage'
+        expr: '"Gen2_Hospital_R1_CreepyAcceptanceVisit"' # ./Gen2_Hospital_R1_CreepyAcceptanceVisit.mws.yaml
+    default:
+    - type: 'let'
+      var: 'nextPassage'
+      expr: '"Gen2_Hospital_R2_Hub"' # ./Gen2_Hospital_R2_Hub.mws.yaml
+  # ../en-US.restext:336 | "Close"
   okay: 'restext://UIButton_Close'
   snapshot: true
   header:

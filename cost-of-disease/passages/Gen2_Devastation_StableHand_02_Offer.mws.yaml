@@ -112,18 +112,19 @@ nodes:
   # ../.source/TheCostofDisease_Eng_v10.cs:21619
   - type: 'break'
     style: 'paragraph'
-  # ../.source/TheCostofDisease_Eng_v10.cs:21622
-  - type: 'conditional'
-    if: 'round == 5'
-    then:
-    - type: 'link'
-      # ../en-US.restext:1285 | "Leave and do Nothing."
-      label: 'restext://Gen2_Devastation_StableHand_02_Offer_Choice_LeaveAndDoNothing'
-      target: 'Gen2_Devastation_R2_Hub' # ./Gen2_Devastation_R2_Hub.mws.yaml
-      snapshot: true
-    else:
-    - type: 'link'
-      # ../en-US.restext:1285 | "Leave and do Nothing."
-      label: 'restext://Gen2_Devastation_StableHand_02_Offer_Choice_LeaveAndDoNothing'
-      target: 'Gen2_Devastation_R3_Hub' # ./Gen2_Devastation_R3_Hub.mws.yaml
-      snapshot: true
+  - type: 'link'
+    # ../en-US.restext:1284 | "Leave and do Nothing."
+    label: 'restext://Gen2_Devastation_StableHand_02_Offer_Choice_LeaveAndDoNothing'
+    target: '${nextPassage}'
+    snapshot: true
+    onclick:
+    - type: 'conditional'
+      if: 'round == 5'
+      then:
+      - type: 'let'
+        var: 'nextPassage'
+        expr: '"Gen2_Devastation_R2_Hub"' # ./Gen2_Devastation_R2_Hub.mws.yaml
+      else:
+      - type: 'let'
+        var: 'nextPassage'
+        expr: '"Gen2_Devastation_R3_Hub"' # ./Gen2_Devastation_R3_Hub.mws.yaml

@@ -77,17 +77,13 @@ nodes:
       okay: 'restext://UIButton_Close'
       snapshot: true
       header:
-      - type: 'conditional'
-        if: 'wolvesAlignment == "evil"'
-        then:
-        - type: 'image'
-          asset: 'image://setup/DiscardEstateUpgrade_Icon'
-          style: 'setup-image'
+      - type: 'image'
+        asset: 'image://setup/DiscardEstateUpgrade_Icon'
+        style: 'setup-image'
       content:
       - type: 'conditional'
         if: 'wolvesAlignment == "evil"'
         then:
-        - type: 'break'
         - type: 'text'
           # ../en-US.restext:75 | "Discard a **completed Exp..."
           value: 'restext://Directive_DiscardExperimentOrUpgrade'
@@ -97,20 +93,11 @@ nodes:
           # ../en-US.restext:1873 | "Also, **Lose 1VP.**"
           value: 'restext://Gen2_Devastation_R2_CreepyAcceptanceVisit_01_Visit_Directive_WolvesEvil_LoseOneVP'
         else:
-        - type: 'popup'
-          layout: 'setup'
-          # ../en-US.restext:336 | "Accept"
-          okay: 'restext://UIButton_Accept'
-          header:
-          - type: 'image'
-            asset: 'image://setup/DiscardEstateUpgrade_Icon'
-            style: 'setup-image'
-          content:
-          - type: 'text'
-            # ../en-US.restext:1871 | "Pay $2 to the supply OR *..."
-            value: 'restext://Gen2_Devastation_R2_CreepyAcceptanceVisit_01_Visit_Directive_HuntersEvil_PayOrDiscard'
-          - type: 'break'
-            style: 'paragraph'
-          - type: 'text'
-            # ../en-US.restext:1872 | "Also, **Gain 1** {icon:in..."
-            value: 'restext://Gen2_Devastation_R2_CreepyAcceptanceVisit_01_Visit_Directive_HuntersEvil_GainInsanity'
+        - type: 'text'
+          # ../en-US.restext:1870 | "Pay $2 to the supply OR *..."
+          value: 'restext://Gen2_Devastation_R2_CreepyAcceptanceVisit_01_Visit_Directive_HuntersEvil_PayOrDiscard'
+        - type: 'break'
+          style: 'paragraph'
+        - type: 'text'
+          # ../en-US.restext:1871 | "Also, **Gain 1** {icon:in..."
+          value: 'restext://Gen2_Devastation_R2_CreepyAcceptanceVisit_01_Visit_Directive_HuntersEvil_GainInsanity'

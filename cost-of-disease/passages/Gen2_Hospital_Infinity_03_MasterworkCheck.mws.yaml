@@ -6,21 +6,10 @@ passage_id: 'Gen2_Hospital_Infinity_03_MasterworkCheck'
 title: 'restext://Gen2_Hospital_Infinity_03_MasterworkCheck_Title'
 layout: 'narration'
 nodes:
-# ../.source/TheCostofDisease_Eng_v10.cs:27158
-- type: 'conditional'
-  if: 'immortalityMasterworkAsked'
-  then:
-  # ../.source/TheCostofDisease_Eng_v10.cs:27160
-  - type: 'conditional'
-    if: 'round == 8'
-    then:
-    # ../.source/TheCostofDisease_Eng_v10.cs:27162
-    - type: 'goto'
-      target: 'Gen2_Hospital_R2_Hub' # ./Gen2_Hospital_R2_Hub.mws.yaml
-    else:
-    # ../.source/TheCostofDisease_Eng_v10.cs:27167
-    - type: 'goto'
-      target: 'Gen2_Hospital_R3_Hub' # ./Gen2_Hospital_R3_Hub.mws.yaml
+# ../.source/TheCostofDisease_Eng_v10.cs:27208
+- type: 'assign'
+  var: 'immortalityMasterworkAsked'
+  expr: 'true'
 # ../.source/TheCostofDisease_Eng_v10.cs:27175
 - type: 'text'
   # ../en-US.restext:1649 | "The family's pursuit of e..."
@@ -53,20 +42,17 @@ nodes:
 - type: 'link'
   # ../en-US.restext:22 | "No."
   label: 'restext://Choice_No_Period'
+  target: '${nextPassage}'
   snapshot: true
   onclick:
-  # ../.source/TheCostofDisease_Eng_v10.cs:27208
-  - type: 'assign'
-    var: 'immortalityMasterworkAsked'
-    expr: 'true'
   # ../.source/TheCostofDisease_Eng_v10.cs:27209
   - type: 'conditional'
     if: 'round == 8'
     then:
-    # ../.source/TheCostofDisease_Eng_v10.cs:27211
-    - type: 'goto'
-      target: 'Gen2_Hospital_R2_Hub' # ./Gen2_Hospital_R2_Hub.mws.yaml
+    - type: 'let'
+      var: 'nextPassage'
+      expr: '"Gen2_Hospital_R2_Hub"' # ./Gen2_Hospital_R2_Hub.mws.yaml
     else:
-    # ../.source/TheCostofDisease_Eng_v10.cs:27216
-    - type: 'goto'
-      target: 'Gen2_Hospital_R3_Hub' # ./Gen2_Hospital_R3_Hub.mws.yaml
+    - type: 'let'
+      var: 'nextPassage'
+      expr: '"Gen2_Hospital_R3_Hub"' # ./Gen2_Hospital_R3_Hub.mws.yaml

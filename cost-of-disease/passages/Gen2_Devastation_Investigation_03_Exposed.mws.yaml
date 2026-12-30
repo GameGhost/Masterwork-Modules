@@ -13,20 +13,19 @@ nodes:
 # ../.source/TheCostofDisease_Eng_v10.cs:12350
 - type: 'break'
   style: 'paragraph'
-# ../.source/TheCostofDisease_Eng_v10.cs:12352
-- type: 'conditional'
-  if: 'round == 5'
-  then:
-  # ../.source/TheCostofDisease_Eng_v10.cs:12354
-  - type: 'link'
-    # ../en-US.restext:29 | "Click here to continue..."
-    label: 'restext://Click_HereToContinue'
-    target: 'Gen2_Devastation_R2_Hub' # ./Gen2_Devastation_R2_Hub.mws.yaml
-    snapshot: true
-  else:
-  # ../.source/TheCostofDisease_Eng_v10.cs:12360
-  - type: 'link'
-    # ../en-US.restext:29 | "Click here to continue..."
-    label: 'restext://Click_HereToContinue'
-    target: 'Gen2_Devastation_R3_Hub' # ./Gen2_Devastation_R3_Hub.mws.yaml
-    snapshot: true
+- type: 'link'
+  # ../en-US.restext:29 | "Click here to continue..."
+  label: 'restext://Click_HereToContinue'
+  target: '${nextPassage}'
+  snapshot: true
+  onclick:
+  - type: 'conditional'
+    if: 'round == 5'
+    then:
+    - type: 'let'
+      var: 'nextPassage'
+      expr: '"Gen2_Devastation_R2_Hub"' # ./Gen2_Devastation_R2_Hub.mws.yaml
+    else:
+    - type: 'let'
+      var: 'nextPassage'
+      expr: '"Gen2_Devastation_R3_Hub"' # ./Gen2_Devastation_R3_Hub.mws.yaml

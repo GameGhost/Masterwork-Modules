@@ -20,13 +20,34 @@ nodes:
 # ../.source/TheCostofDisease_Eng_v10.cs:7083
 - type: 'break'
   style: 'paragraph'
+- type: 'let'
+  var: 'panaceaVP'
+  expr: 'rand_between(2, 4, "Gen2_Hospital_Panacea_03_Published_PanaceaVP")'
 # ../.source/TheCostofDisease_Eng_v10.cs:7087
 - type: 'popup'
   layout: 'setup'
   # ../en-US.restext:30 | "Click to continue..."
   label: 'restext://Click_ToContinue'
-  target: '${round == 7 ? "Gen2_Hospital_R1_Hub" : round == 8 ? "Gen2_Hospital_R2_Hub" : "Gen2_Hospital_R3_Hub"}' # ./Gen2_Hospital_R1_Hub.mws.yaml, ./Gen2_Hospital_R2_Hub.mws.yaml, ./Gen2_Hospital_R3_Hub.mws.yaml
-  # ../en-US.restext:337 | "Close"
+  target: '${nextPassage}'
+  onclose:
+  - type: 'switch'
+    on: 'round'
+    cases:
+    - match: 7
+      nodes:
+      - type: 'let'
+        var: 'nextPassage'
+        expr: '"Gen2_Hospital_R1_Hub"' # ./Gen2_Hospital_R1_Hub.mws.yaml
+    - match: 8
+      nodes:
+      - type: 'let'
+        var: 'nextPassage'
+        expr: '"Gen2_Hospital_R2_Hub"' # ./Gen2_Hospital_R2_Hub.mws.yaml
+    default:
+    - type: 'let'
+      var: 'nextPassage'
+      expr: '"Gen2_Hospital_R3_Hub"' # ./Gen2_Hospital_R3_Hub.mws.yaml
+  # ../en-US.restext:336 | "Close"
   okay: 'restext://UIButton_Close'
   snapshot: true
   header:
@@ -35,16 +56,8 @@ nodes:
     asset: 'image://setup/S1_Pancea'
     style: 'setup-image'
   content:
-  # ../.source/TheCostofDisease_Eng_v10.cs:7108
-  - type: 'let'
-    var: '_rnd_panaceaVP'
-    expr: 'rand_between(2, 4, "Gen2_Hospital_Panacea_03_Published_PanaceaVP")'
-  # ../.source/TheCostofDisease_Eng_v10.cs:7103
-  - type: 'break'
-    style: 'paragraph'
-  # ../.source/TheCostofDisease_Eng_v10.cs:7107
   - type: 'text'
-    # ../en-US.restext:717 | "**Gain {_rnd_panaceaVP}VP..."
+    # ../en-US.restext:716 | "**Gain {panaceaVP}VP.** A..."
     value: 'restext://Gen2_Hospital_Panacea_03_Published_Directive'
     lets:
-    - '_rnd_panaceaVP'
+    - 'panaceaVP'

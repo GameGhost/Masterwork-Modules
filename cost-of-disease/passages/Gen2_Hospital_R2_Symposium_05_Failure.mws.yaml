@@ -28,16 +28,16 @@ nodes:
     expr: '"restext://Focus_Engineering"'
 # ../.source/TheCostofDisease_Eng_v10.cs:3382
 - type: 'let'
-  var: '_rnd_failedDemonstration'
-  # ../en-US.restext:513 | Gen2_Hospital_R2_Symposium_05_Failure_FailedDemonstration_1 | "Then, we were treated to ..."
-  # ../en-US.restext:514 | Gen2_Hospital_R2_Symposium_05_Failure_FailedDemonstration_2 | "Steam shot from the abomi..."
+  var: 'failedDemonstration'
+  # ../en-US.restext:512 | Gen2_Hospital_R2_Symposium_05_Failure_FailedDemonstration_1 | "Then, we were treated to ..."
+  # ../en-US.restext:513 | Gen2_Hospital_R2_Symposium_05_Failure_FailedDemonstration_2 | "Steam shot from the abomi..."
   expr: '["restext://Gen2_Hospital_R2_Symposium_05_Failure_FailedDemonstration_1", "restext://Gen2_Hospital_R2_Symposium_05_Failure_FailedDemonstration_2"].shuffled("Gen2_Hospital_R2_Symposium_05_Failure_FailedDemonstration")[0]'
 # ../.source/TheCostofDisease_Eng_v10.cs:3380
 - type: 'text'
   # ../en-US.restext:515 | "\"Preposterous. A vaudevi..."
   value: 'restext://Gen2_Hospital_R2_Symposium_05_Failure_Narrative_01'
   lets:
-  - '_rnd_failedDemonstration'
+  - 'failedDemonstration'
 # ../.source/TheCostofDisease_Eng_v10.cs:3387
 - type: 'break'
   style: 'paragraph'
@@ -61,20 +61,19 @@ nodes:
 # ../.source/TheCostofDisease_Eng_v10.cs:3400
 - type: 'break'
   style: 'paragraph'
-# ../.source/TheCostofDisease_Eng_v10.cs:3404
-- type: 'conditional'
-  if: 'panaceaChoice == "unleash"'
-  then:
-  # ../.source/TheCostofDisease_Eng_v10.cs:3406
-  - type: 'link'
-    # ../en-US.restext:30 | "Click to continue..."
-    label: 'restext://Click_ToContinue'
-    target: 'Gen2_Hospital_R2_PanaceaUnleashed' # ./Gen2_Hospital_R2_PanaceaUnleashed.mws.yaml
-    snapshot: true
-  else:
-  # ../.source/TheCostofDisease_Eng_v10.cs:3410
-  - type: 'link'
-    # ../en-US.restext:30 | "Click to continue..."
-    label: 'restext://Click_ToContinue'
-    target: 'Gen2_Hospital_R3_Hub' # ./Gen2_Hospital_R3_Hub.mws.yaml
-    snapshot: true
+- type: 'link'
+  # ../en-US.restext:30 | "Click to continue..."
+  label: 'restext://Click_ToContinue'
+  target: '${nextPassage}'
+  snapshot: true
+  onclick:
+  - type: 'conditional'
+    if: 'panaceaChoice == "unleash"'
+    then:
+    - type: 'let'
+      var: 'nextPassage'
+      expr: '"Gen2_Hospital_R2_PanaceaUnleashed"' # ./Gen2_Hospital_R2_PanaceaUnleashed.mws.yaml
+    else:
+    - type: 'let'
+      var: 'nextPassage'
+      expr: '"Gen2_Hospital_R3_Hub"' # ./Gen2_Hospital_R3_Hub.mws.yaml

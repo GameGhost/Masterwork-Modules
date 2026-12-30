@@ -10,17 +10,13 @@ nodes:
 - type: 'conditional'
   if: 'hospitalVisitCount == playerCount'
   then:
-  # ../.source/TheCostofDisease_Eng_v10.cs:14940
-  - type: 'conditional'
-    if: 'Gen2_Hospital_R3_GenerationEnd_01_NoVisitPenalty_next == ""'
-    then:
-    # ../.source/TheCostofDisease_Eng_v10.cs:14942
-    - type: 'assign'
-      var: 'Gen2_Hospital_R3_GenerationEnd_01_NoVisitPenalty_next'
-      expr: '["Gen2_Hospital_R3_GenerationEnd_03_ImmortalityFate", "Gen2_Hospital_R3_GenerationEnd_03_UniversityFate", "Gen2_Hospital_R3_GenerationEnd_03_PanaceaFate"].shuffled("Gen2_Hospital_R3_GenerationEnd_01_NoVisitPenalty_Next")[0]'
+  # ../.source/TheCostofDisease_Eng_v10.cs:14942
+  - type: 'let'
+    var: 'nextPassage'
+    expr: '["Gen2_Hospital_R3_GenerationEnd_03_ImmortalityFate", "Gen2_Hospital_R3_GenerationEnd_03_UniversityFate", "Gen2_Hospital_R3_GenerationEnd_03_PanaceaFate"].shuffled("Gen2_Hospital_R3_GenerationEnd_01_NoVisitPenalty_Next")[0]'
   # ../.source/TheCostofDisease_Eng_v10.cs:14944
   - type: 'goto'
-    target: '${Gen2_Hospital_R3_GenerationEnd_01_NoVisitPenalty_next}'
+    target: '${nextPassage}'
   else:
   # ../.source/TheCostofDisease_Eng_v10.cs:14953
   - type: 'text'

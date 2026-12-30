@@ -4,67 +4,35 @@ format: 'mws/0.6'
 passage_id: 'Gen2_Hospital_R3_GenerationEnd_03_ImmortalityFate'
 layout: 'narration'
 nodes:
-# ../.source/TheCostofDisease_Eng_v10.cs:10952
+# ../.source/TheCostofDisease_Eng_v10.cs:10954
+- type: 'switch'
+  on: 'playerCount'
+  cases:
+  - match: 2
+    nodes:
+    # ../.source/TheCostofDisease_Eng_v10.cs:10956
+    - type: 'let'
+      var: 'scientistsNeeded'
+      expr: 'rand_between(1, 2, "Gen2_Hospital_R3_GenerationEnd_03_ImmortalityFate_ImmortalScientistThreshold2")'
+  - match: 3
+    nodes:
+    # ../.source/TheCostofDisease_Eng_v10.cs:10969
+    - type: 'let'
+      var: 'scientistsNeeded'
+      expr: '2'
+  - match: 4
+    nodes:
+    # ../.source/TheCostofDisease_Eng_v10.cs:10982
+    - type: 'let'
+      var: 'scientistsNeeded'
+      expr: 'rand_between(2, 3, "Gen2_Hospital_R3_GenerationEnd_03_ImmortalityFate_ImmortalScientistThreshold4")'
 - type: 'conditional'
-  if: 'Gen2_Hospital_R3_GenerationEnd_03_ImmortalityFate_next == ""'
+  if: 'immortalScientistCount >= scientistsNeeded'
   then:
-  # ../.source/TheCostofDisease_Eng_v10.cs:10954
-  - type: 'switch'
-    on: 'playerCount'
-    cases:
-    - match: 2
-      nodes:
-      # ../.source/TheCostofDisease_Eng_v10.cs:10956
-      - type: 'let'
-        var: '_rnd_immortalScientistThreshold2'
-        expr: 'rand_between(1, 2, "Gen2_Hospital_R3_GenerationEnd_03_ImmortalityFate_ImmortalScientistThreshold2")'
-      # ../.source/TheCostofDisease_Eng_v10.cs:10956
-      - type: 'conditional'
-        if: 'immortalScientistCount >= _rnd_immortalScientistThreshold2'
-        then:
-        # ../.source/TheCostofDisease_Eng_v10.cs:10959
-        - type: 'assign'
-          var: 'Gen2_Hospital_R3_GenerationEnd_03_ImmortalityFate_next'
-          expr: '"Gen2_Hospital_R3_GenerationEnd_04_ImmortalityAdvances"' # ./Gen2_Hospital_R3_GenerationEnd_04_ImmortalityAdvances.mws.yaml
-        else:
-        # ../.source/TheCostofDisease_Eng_v10.cs:10964
-        - type: 'assign'
-          var: 'Gen2_Hospital_R3_GenerationEnd_03_ImmortalityFate_next'
-          expr: '"Gen2_Hospital_R3_GenerationEnd_04_DeathBecomesUs"' # ./Gen2_Hospital_R3_GenerationEnd_04_DeathBecomesUs.mws.yaml
-    - match: 3
-      nodes:
-      # ../.source/TheCostofDisease_Eng_v10.cs:10969
-      - type: 'conditional'
-        if: 'immortalScientistCount >= 2'
-        then:
-        # ../.source/TheCostofDisease_Eng_v10.cs:10972
-        - type: 'assign'
-          var: 'Gen2_Hospital_R3_GenerationEnd_03_ImmortalityFate_next'
-          expr: '"Gen2_Hospital_R3_GenerationEnd_04_ImmortalityAdvances"' # ./Gen2_Hospital_R3_GenerationEnd_04_ImmortalityAdvances.mws.yaml
-        else:
-        # ../.source/TheCostofDisease_Eng_v10.cs:10977
-        - type: 'assign'
-          var: 'Gen2_Hospital_R3_GenerationEnd_03_ImmortalityFate_next'
-          expr: '"Gen2_Hospital_R3_GenerationEnd_04_DeathBecomesUs"' # ./Gen2_Hospital_R3_GenerationEnd_04_DeathBecomesUs.mws.yaml
-    - match: 4
-      nodes:
-      # ../.source/TheCostofDisease_Eng_v10.cs:10982
-      - type: 'let'
-        var: '_rnd_immortalScientistThreshold4'
-        expr: 'rand_between(2, 3, "Gen2_Hospital_R3_GenerationEnd_03_ImmortalityFate_ImmortalScientistThreshold4")'
-      # ../.source/TheCostofDisease_Eng_v10.cs:10982
-      - type: 'conditional'
-        if: 'immortalScientistCount >= _rnd_immortalScientistThreshold4'
-        then:
-        # ../.source/TheCostofDisease_Eng_v10.cs:10985
-        - type: 'assign'
-          var: 'Gen2_Hospital_R3_GenerationEnd_03_ImmortalityFate_next'
-          expr: '"Gen2_Hospital_R3_GenerationEnd_04_ImmortalityAdvances"' # ./Gen2_Hospital_R3_GenerationEnd_04_ImmortalityAdvances.mws.yaml
-        else:
-        # ../.source/TheCostofDisease_Eng_v10.cs:10990
-        - type: 'assign'
-          var: 'Gen2_Hospital_R3_GenerationEnd_03_ImmortalityFate_next'
-          expr: '"Gen2_Hospital_R3_GenerationEnd_04_DeathBecomesUs"' # ./Gen2_Hospital_R3_GenerationEnd_04_DeathBecomesUs.mws.yaml
-# ../.source/TheCostofDisease_Eng_v10.cs:11012
-- type: 'goto'
-  target: '${Gen2_Hospital_R3_GenerationEnd_03_ImmortalityFate_next}'
+  # ../.source/TheCostofDisease_Eng_v10.cs:10959
+  - type: 'goto'
+    target: 'Gen2_Hospital_R3_GenerationEnd_04_ImmortalityAdvances' # ./Gen2_Hospital_R3_GenerationEnd_04_ImmortalityAdvances.mws.yaml
+  else:
+  # ../.source/TheCostofDisease_Eng_v10.cs:10964
+  - type: 'goto'
+    target: 'Gen2_Hospital_R3_GenerationEnd_04_DeathBecomesUs' # ./Gen2_Hospital_R3_GenerationEnd_04_DeathBecomesUs.mws.yaml

@@ -16,29 +16,26 @@ nodes:
 - type: 'break'
   style: 'paragraph'
 # ../.source/TheCostofDisease_Eng_v10.cs:14752
+- type: 'text'
+  # ../en-US.restext:1057 | "**Visitation Report: Dr. ..."
+  value: 'restext://Gen2_Hospital_HospitalVisit_02_Report_Heading'
+- type: 'break'
 - type: 'conditional'
   if: 'hospitalVisitReport == "operatingRoom"'
   then:
-  # ../.source/TheCostofDisease_Eng_v10.cs:14756
-  - type: 'text'
-    # ../en-US.restext:1058 | "**Visitation Report: Dr. ..."
-    value: 'restext://Gen2_Hospital_HospitalVisit_02_Report_Heading'
-  # ../.source/TheCostofDisease_Eng_v10.cs:14760
-  - type: 'break'
-  # ../.source/TheCostofDisease_Eng_v10.cs:14761
   - type: 'text'
     # ../en-US.restext:1063 | "Dr. {playerName[hospitalV..."
     value: 'restext://Gen2_Hospital_HospitalVisit_02_Report_Narrative_01'
   # ../.source/TheCostofDisease_Eng_v10.cs:14768
   - type: 'let'
-    var: '_rnd_hospitalReportOneEnding'
+    var: 'hospitalReportOneEnding'
     expr: 'rand_between(1, 2, "Gen2_Hospital_HospitalVisit_02_Report_HospitalReportOneEnding")'
   # ../.source/TheCostofDisease_Eng_v10.cs:14766
   - type: 'break'
     style: 'paragraph'
   # ../.source/TheCostofDisease_Eng_v10.cs:14768
   - type: 'conditional'
-    if: '_rnd_hospitalReportOneEnding == 1'
+    if: 'hospitalReportOneEnding == 1'
     then:
     # ../.source/TheCostofDisease_Eng_v10.cs:14770
     - type: 'text'
@@ -57,26 +54,19 @@ nodes:
     # ../en-US.restext:1066 | "At this point, {playerNam..."
     value: 'restext://Gen2_Hospital_HospitalVisit_02_Report_Narrative_02'
   else:
-  # ../.source/TheCostofDisease_Eng_v10.cs:14792
-  - type: 'text'
-    # ../en-US.restext:1058 | "**Visitation Report: Dr. ..."
-    value: 'restext://Gen2_Hospital_HospitalVisit_02_Report_Heading'
-  # ../.source/TheCostofDisease_Eng_v10.cs:14796
-  - type: 'break'
-  # ../.source/TheCostofDisease_Eng_v10.cs:14797
   - type: 'text'
     # ../en-US.restext:1059 | "Relatively uneventful vis..."
     value: 'restext://Gen2_Hospital_HospitalVisit_02_Report_Narrative_03'
   # ../.source/TheCostofDisease_Eng_v10.cs:14802
   - type: 'let'
-    var: '_rnd_hospitalReportTwoEnding'
+    var: 'hospitalReportTwoEnding'
     expr: 'rand_between(1, 2, "Gen2_Hospital_HospitalVisit_02_Report_HospitalReportTwoEnding")'
   # ../.source/TheCostofDisease_Eng_v10.cs:14800
   - type: 'break'
     style: 'paragraph'
   # ../.source/TheCostofDisease_Eng_v10.cs:14802
   - type: 'conditional'
-    if: '_rnd_hospitalReportTwoEnding == 1'
+    if: 'hospitalReportTwoEnding == 1'
     then:
     # ../.source/TheCostofDisease_Eng_v10.cs:14804
     - type: 'text'

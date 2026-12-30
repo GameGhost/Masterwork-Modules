@@ -6,6 +6,11 @@ passage_id: 'Gen2_Hospital_Infinity_04_MasterworkUpdate'
 title: 'restext://Gen2_Hospital_Infinity_04_MasterworkUpdate_Title'
 layout: 'narration'
 nodes:
+# Not in the source, which never set immortalityMasterworkUpgradeInPlay, so Gen2_Hospital_R3_GenerationEnd_05_RippedMasterwork never
+# told the holder of this tile to discard it.
+- type: 'assign'
+  var: 'immortalityMasterworkUpgradeInPlay'
+  expr: 'true'
 # ../.source/TheCostofDisease_Eng_v10.cs:27236
 - type: 'text'
   # ../en-US.restext:1654 | "The thoughts consumed the..."
@@ -18,8 +23,19 @@ nodes:
   layout: 'setup'
   # ../en-US.restext:30 | "Click to continue..."
   label: 'restext://Click_ToContinue'
-  target: '${round == 8 ? "Gen2_Hospital_R2_Hub" : "Gen2_Hospital_R3_Hub"}' # ./Gen2_Hospital_R2_Hub.mws.yaml, ./Gen2_Hospital_R3_Hub.mws.yaml
-  # ../en-US.restext:337 | "Close"
+  target: '${nextPassage}'
+  onclose:
+  - type: 'conditional'
+    if: 'round == 8'
+    then:
+    - type: 'let'
+      var: 'nextPassage'
+      expr: '"Gen2_Hospital_R2_Hub"' # ./Gen2_Hospital_R2_Hub.mws.yaml
+    else:
+    - type: 'let'
+      var: 'nextPassage'
+      expr: '"Gen2_Hospital_R3_Hub"' # ./Gen2_Hospital_R3_Hub.mws.yaml
+  # ../en-US.restext:336 | "Close"
   okay: 'restext://UIButton_Close'
   snapshot: true
   header:
@@ -28,17 +44,6 @@ nodes:
     asset: 'image://setup/S1_MWUpdateImmortality'
     style: 'setup-image'
   content:
-  # ../.source/TheCostofDisease_Eng_v10.cs:27273
-  - type: 'assign'
-    var: 'immortalityMasterworkAsked'
-    expr: 'true'
-  # Not in the source, which never set immortalityMasterworkUpgradeInPlay, so Gen2_Hospital_R3_GenerationEnd_05_RippedMasterwork never
-  # told the holder of this tile to discard it.
-  - type: 'assign'
-    var: 'immortalityMasterworkUpgradeInPlay'
-    expr: 'true'
-  # ../.source/TheCostofDisease_Eng_v10.cs:27282
-  - type: 'break'
   # ../.source/TheCostofDisease_Eng_v10.cs:27283
   - type: 'text'
     # ../en-US.restext:1655 | "Retrieve the **Immortalit..."

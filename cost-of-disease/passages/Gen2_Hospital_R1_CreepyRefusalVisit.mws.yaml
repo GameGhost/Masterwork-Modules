@@ -20,45 +20,60 @@ nodes:
   cancel: 'restext://UIButton_Close'
   snapshot: true
   content:
-  # ../.source/TheCostofDisease_Eng_v10.cs:31024
+  # ../.source/TheCostofDisease_Eng_v10.cs:31028
+  - type: 'text'
+    # ../en-US.restext:1912 | "**A Strange Visit**"
+    value: 'restext://Gen2_Hospital_R1_CreepyRefusalVisit_Heading'
+  # ../.source/TheCostofDisease_Eng_v10.cs:31030
+  - type: 'break'
+  # ../.source/TheCostofDisease_Eng_v10.cs:31031
+  - type: 'text'
+    # ../en-US.restext:1913 | "Consumed by the immense s..."
+    value: 'restext://Gen2_Hospital_R1_CreepyRefusalVisit_Narrative_IgnoredMissives'
+  # ../.source/TheCostofDisease_Eng_v10.cs:31036
+  - type: 'break'
+    style: 'paragraph'
   - type: 'conditional'
     if: 'wolvesAlignment == "good"'
     then:
-    # ../.source/TheCostofDisease_Eng_v10.cs:31028
-    - type: 'text'
-      # ../en-US.restext:1913 | "**A Strange Visit**"
-      value: 'restext://Gen2_Hospital_R1_CreepyRefusalVisit_Heading'
-    # ../.source/TheCostofDisease_Eng_v10.cs:31030
-    - type: 'break'
-    # ../.source/TheCostofDisease_Eng_v10.cs:31031
-    - type: 'text'
-      # ../en-US.restext:1914 | "Consumed by the immense s..."
-      value: 'restext://Gen2_Hospital_R1_CreepyRefusalVisit_Narrative_IgnoredMissives'
-    # ../.source/TheCostofDisease_Eng_v10.cs:31036
-    - type: 'break'
-      style: 'paragraph'
     # ../.source/TheCostofDisease_Eng_v10.cs:31038
     - type: 'text'
       # ../en-US.restext:1918 | "It appeared that they wer..."
       value: 'restext://Gen2_Hospital_R1_CreepyRefusalVisit_Narrative_WolvesGood'
-    # ../.source/TheCostofDisease_Eng_v10.cs:31049
-    - type: 'break'
-      style: 'paragraph'
-    # ../.source/TheCostofDisease_Eng_v10.cs:31053
-    - type: 'popup'
-      layout: 'setup'
-      # ../en-US.restext:30 | "Click to continue..."
-      label: 'restext://Click_ToContinue'
-      target: '${(creepyOfferResponse == "accepted") ? "Gen2_Hospital_R1_CreepyAcceptanceVisit" : "Gen2_Hospital_R2_Hub"}' # ./Gen2_Hospital_R1_CreepyAcceptanceVisit.mws.yaml, ./Gen2_Hospital_R2_Hub.mws.yaml
-      # ../en-US.restext:337 | "Close"
-      okay: 'restext://UIButton_Close'
-      snapshot: true
-      header:
+    else:
+    # ../.source/TheCostofDisease_Eng_v10.cs:31070
+    - type: 'text'
+      # ../en-US.restext:1914 | "It appeared that they wer..."
+      value: 'restext://Gen2_Hospital_R1_CreepyRefusalVisit_Narrative_WolvesEvil'
+  # ../.source/TheCostofDisease_Eng_v10.cs:31049
+  - type: 'break'
+    style: 'paragraph'
+  # ../.source/TheCostofDisease_Eng_v10.cs:31053
+  - type: 'popup'
+    layout: 'setup'
+    # ../en-US.restext:30 | "Click to continue..."
+    label: 'restext://Click_ToContinue'
+    target: 'Gen2_Hospital_R2_Hub' # ./Gen2_Hospital_R2_Hub.mws.yaml
+    # ../en-US.restext:336 | "Close"
+    okay: 'restext://UIButton_Close'
+    snapshot: true
+    header:
+    - type: 'conditional'
+      if: 'wolvesAlignment == "good"'
+      then:
       # ../.source/TheCostofDisease_Eng_v10.cs:30931
       - type: 'image'
         asset: 'image://setup/Insanity_Icon'
         style: 'setup-image'
-      content:
+      else:
+      # ../.source/TheCostofDisease_Eng_v10.cs:30981
+      - type: 'image'
+        asset: 'image://setup/Creepy_Icon'
+        style: 'setup-image'
+    content:
+    - type: 'conditional'
+      if: 'wolvesAlignment == "good"'
+      then:
       # ../.source/TheCostofDisease_Eng_v10.cs:30933
       - type: 'text'
         # ../en-US.restext:1919 | "You may choose to immedia..."
@@ -70,42 +85,7 @@ nodes:
       - type: 'text'
         # ../en-US.restext:1920 | "The **Reading Room** acts..."
         value: 'restext://Gen2_Hospital_R1_CreepyRefusalVisit_Directive_ReadingRoomAction'
-    else:
-    # ../.source/TheCostofDisease_Eng_v10.cs:31060
-    - type: 'text'
-      # ../en-US.restext:1913 | "**A Strange Visit**"
-      value: 'restext://Gen2_Hospital_R1_CreepyRefusalVisit_Heading'
-    # ../.source/TheCostofDisease_Eng_v10.cs:31062
-    - type: 'break'
-    # ../.source/TheCostofDisease_Eng_v10.cs:31063
-    - type: 'text'
-      # ../en-US.restext:1914 | "Consumed by the immense s..."
-      value: 'restext://Gen2_Hospital_R1_CreepyRefusalVisit_Narrative_IgnoredMissives'
-    # ../.source/TheCostofDisease_Eng_v10.cs:31068
-    - type: 'break'
-      style: 'paragraph'
-    # ../.source/TheCostofDisease_Eng_v10.cs:31070
-    - type: 'text'
-      # ../en-US.restext:1915 | "It appeared that they wer..."
-      value: 'restext://Gen2_Hospital_R1_CreepyRefusalVisit_Narrative_WolvesEvil'
-    # ../.source/TheCostofDisease_Eng_v10.cs:31080
-    - type: 'break'
-      style: 'paragraph'
-    # ../.source/TheCostofDisease_Eng_v10.cs:31084
-    - type: 'popup'
-      layout: 'setup'
-      # ../en-US.restext:30 | "Click to continue..."
-      label: 'restext://Click_ToContinue'
-      target: '${(creepyOfferResponse == "accepted") ? "Gen2_Hospital_R1_CreepyAcceptanceVisit" : "Gen2_Hospital_R2_Hub"}' # ./Gen2_Hospital_R1_CreepyAcceptanceVisit.mws.yaml, ./Gen2_Hospital_R2_Hub.mws.yaml
-      # ../en-US.restext:337 | "Close"
-      okay: 'restext://UIButton_Close'
-      snapshot: true
-      header:
-      # ../.source/TheCostofDisease_Eng_v10.cs:30981
-      - type: 'image'
-        asset: 'image://setup/Creepy_Icon'
-        style: 'setup-image'
-      content:
+      else:
       # ../.source/TheCostofDisease_Eng_v10.cs:30983
       - type: 'text'
         # ../en-US.restext:1916 | "You may choose to immedia..."

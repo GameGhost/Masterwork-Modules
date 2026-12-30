@@ -18,8 +18,13 @@ nodes:
   layout: 'setup'
   # ../en-US.restext:30 | "Click to continue..."
   label: 'restext://Click_ToContinue'
-  target: '${Gen2_Hospital_R3_GenerationEnd_02_NoVisitReward_next}'
-  # ../en-US.restext:337 | "Close"
+  target: '${nextPassage}'
+  onclose:
+  # ../.source/TheCostofDisease_Eng_v10.cs:25901
+  - type: 'let'
+    var: 'nextPassage'
+    expr: '["Gen2_Hospital_R3_GenerationEnd_03_ImmortalityFate", "Gen2_Hospital_R3_GenerationEnd_03_UniversityFate", "Gen2_Hospital_R3_GenerationEnd_03_PanaceaFate"].shuffled("Gen2_Hospital_R3_GenerationEnd_02_NoVisitReward_Next")[0]'
+  # ../en-US.restext:336 | "Close"
   okay: 'restext://UIButton_Close'
   snapshot: true
   header:
@@ -28,17 +33,6 @@ nodes:
     asset: 'image://setup/AdvanceJournalTrack'
     style: 'setup-image'
   content:
-  # ../.source/TheCostofDisease_Eng_v10.cs:25899
-  - type: 'conditional'
-    if: 'Gen2_Hospital_R3_GenerationEnd_02_NoVisitReward_next == ""'
-    then:
-    # ../.source/TheCostofDisease_Eng_v10.cs:25901
-    - type: 'assign'
-      var: 'Gen2_Hospital_R3_GenerationEnd_02_NoVisitReward_next'
-      expr: '["Gen2_Hospital_R3_GenerationEnd_03_ImmortalityFate", "Gen2_Hospital_R3_GenerationEnd_03_UniversityFate", "Gen2_Hospital_R3_GenerationEnd_03_PanaceaFate"].shuffled("Gen2_Hospital_R3_GenerationEnd_02_NoVisitReward_Next")[0]'
-  # ../.source/TheCostofDisease_Eng_v10.cs:25911
-  - type: 'break'
-    style: 'paragraph'
   - type: 'foreach'
     var: 'player'
     in: 'players'
