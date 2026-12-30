@@ -69,8 +69,7 @@ tests:
   steps:
   - expect:
       passage: Gen2_Devastation_R3_GenerationEnd_02_MostInvestigations
-      vars: { mostInvestigationsPlayer: 'C' }
-      shows: [Gen2_Devastation_R3_GenerationEnd_02_MostInvestigations_Directive]
+      shows: [{ key: Gen2_Devastation_R3_GenerationEnd_02_MostInvestigations_Directive, with: { mostInvestigationsPlayer: 'C' } }]
 
 - name: 'Nobody is rewarded when two players tie for the most investigations'
   start: Gen2_Devastation_R3_GenerationEnd_02_MostInvestigations
@@ -83,7 +82,6 @@ tests:
   steps:
   - expect:
       passage: Gen2_Devastation_R3_GenerationEnd_03_StasisChamber
-      vars: { mostInvestigationsPlayer: '' }
 
 - name: 'Only players who never visited the hospital are penalised'
   start: Gen2_Hospital_R3_GenerationEnd_01_NoVisitPenalty
@@ -99,7 +97,7 @@ tests:
       - { key: Gen2_Hospital_R3_GenerationEnd_01_NoVisitPenalty_Directive_LoseVPAndEstateUpgrade, with: { player: 'A' } }
       - { key: Gen2_Hospital_R3_GenerationEnd_01_NoVisitPenalty_Directive_LoseVPAndEstateUpgrade, with: { player: 'C' } }
       hides: [{ key: Gen2_Hospital_R3_GenerationEnd_01_NoVisitPenalty_Directive_LoseVPAndEstateUpgrade, with: { player: 'B' } }]
-  - accept: Click_HereToContinue
+  - accept: Click_ToContinue
   - expect:
       passage: Gen2_Hospital_R3_GenerationEnd_02_NoVisitReward
       shows:
@@ -412,7 +410,7 @@ tests:
     Gen2_Hospital_R2_Symposium_05_Success_Presenter: ['C', 'A', 'B']
   steps:
   - expect:
-      shows: [{ key: Gen2_Hospital_R2_Symposium_05_Success_Narrative_01, with: { _rnd_presenter: 'C' } }]
+      shows: [{ key: Gen2_Hospital_R2_Symposium_05_Success_Narrative_01, with: { presenter: 'C' } }]
 
 - name: 'The panacea journal is written by a player who did not make the panacea'
   start: Gen2_Hospital_R2_PanaceaUnleashed
@@ -425,4 +423,4 @@ tests:
     Gen2_Hospital_R2_PanaceaUnleashed_JournalWriter: ['C', 'A']
   steps:
   - expect:
-      vars: { panaceaJournalWriter: 'C' }
+      shows: [{ key: Gen2_Hospital_R2_PanaceaUnleashed_Subtitle, with: { panaceaJournalWriter: 'C' } }]

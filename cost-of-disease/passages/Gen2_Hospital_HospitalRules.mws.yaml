@@ -1,0 +1,61 @@
+﻿# ../.source/TheCostofDisease_Eng_v10.cs:9484
+---
+format: 'mws/0.6'
+passage_id: 'Gen2_Hospital_HospitalRules'
+# ../en-US.restext:849 | "Hospital"
+title: 'restext://Gen2_Hospital_HospitalRules_Title'
+layout: 'narration'
+nodes:
+# ../.source/TheCostofDisease_Eng_v10.cs:9496
+- type: 'image'
+  asset: 'icon://hospital1'
+  size: '200'
+  align: 'center'
+# ../.source/TheCostofDisease_Eng_v10.cs:9500
+- type: 'break'
+  style: 'paragraph'
+# ../.source/TheCostofDisease_Eng_v10.cs:9502
+- type: 'text'
+  # ../en-US.restext:850 | "Look through the Experime..."
+  value: 'restext://Gen2_Hospital_HospitalRules_Directive_01'
+# ../.source/TheCostofDisease_Eng_v10.cs:9508
+- type: 'break'
+  style: 'paragraph'
+# ../.source/TheCostofDisease_Eng_v10.cs:9511
+- type: 'text'
+  # ../en-US.restext:100 | "You have until the beginn..."
+  value: 'restext://Directive_UntilNextTurn_Rule'
+# ../.source/TheCostofDisease_Eng_v10.cs:9516
+- type: 'break'
+  style: 'paragraph'
+# ../.source/TheCostofDisease_Eng_v10.cs:9518
+- type: 'text'
+  # ../en-US.restext:851 | "NOTE: You may take the Ho..."
+  value: 'restext://Gen2_Hospital_HospitalRules_Directive_02'
+# ../.source/TheCostofDisease_Eng_v10.cs:9519
+- type: 'break'
+  style: 'paragraph'
+# ../.source/TheCostofDisease_Eng_v10.cs:9521
+- type: 'link'
+  # ../en-US.restext:852 | "Click here to return..."
+  label: 'restext://Gen2_Hospital_HospitalRules_Click'
+  target: '${nextPassage}'
+  snapshot: true
+  onclick:
+  - type: 'switch'
+    on: 'round'
+    cases:
+    - match: 7
+      nodes:
+      - type: 'let'
+        var: 'nextPassage'
+        expr: '"Gen2_Hospital_R1_Hub"' # ./Gen2_Hospital_R1_Hub.mws.yaml
+    - match: 8
+      nodes:
+      - type: 'let'
+        var: 'nextPassage'
+        expr: '"Gen2_Hospital_R2_Hub"' # ./Gen2_Hospital_R2_Hub.mws.yaml
+    default:
+    - type: 'let'
+      var: 'nextPassage'
+      expr: '"Gen2_Hospital_R3_Hub"' # ./Gen2_Hospital_R3_Hub.mws.yaml

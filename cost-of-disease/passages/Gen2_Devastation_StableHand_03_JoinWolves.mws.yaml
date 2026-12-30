@@ -6,17 +6,28 @@ passage_id: 'Gen2_Devastation_StableHand_03_JoinWolves'
 title: 'restext://Faction_OrderOfStHubertus_Plain'
 layout: 'narration'
 nodes:
+- type: 'conditional'
+  if: 'round == 5'
+  then:
+  - type: 'let'
+    var: 'nextPassage'
+    expr: '"Gen2_Devastation_R2_Hub"' # ./Gen2_Devastation_R2_Hub.mws.yaml
+  else:
+  - type: 'let'
+    var: 'nextPassage'
+    expr: '"Gen2_Devastation_R3_Hub"' # ./Gen2_Devastation_R3_Hub.mws.yaml
 # ../.source/TheCostofDisease_Eng_v10.cs:24973
 - type: 'text'
-  # ../en-US.restext:1552 | "A messenger in a gray clo..."
+  # ../en-US.restext:1535 | "A messenger in a gray clo..."
   value: 'restext://Gen2_Devastation_StableHand_03_JoinWolves_Narrative'
 # ../.source/TheCostofDisease_Eng_v10.cs:24976
 - type: 'break'
   style: 'paragraph'
 # ../.source/TheCostofDisease_Eng_v10.cs:24979
 - type: 'link'
-  # ../en-US.restext:1553 | "Pledge your service to th..."
+  # ../en-US.restext:1536 | "Pledge your service to th..."
   label: 'restext://Gen2_Devastation_StableHand_03_JoinWolves_Choice_PledgeService'
+  target: '${nextPassage}'
   snapshot: true
   onclick:
   # ../.source/TheCostofDisease_Eng_v10.cs:24990
@@ -27,32 +38,11 @@ nodes:
   - type: 'assign'
     var: 'joinedFaction[secretMeetingPlayer]'
     expr: '"wolves"'
-  # ../.source/TheCostofDisease_Eng_v10.cs:25011
-  - type: 'conditional'
-    if: 'round == 5'
-    then:
-    # ../.source/TheCostofDisease_Eng_v10.cs:25013
-    - type: 'goto'
-      target: 'Gen2_Devastation_R2_Hub' # ./Gen2_Devastation_R2_Hub.mws.yaml
-    else:
-    # ../.source/TheCostofDisease_Eng_v10.cs:25018
-    - type: 'goto'
-      target: 'Gen2_Devastation_R3_Hub' # ./Gen2_Devastation_R3_Hub.mws.yaml
 # ../.source/TheCostofDisease_Eng_v10.cs:24980
 - type: 'break'
   style: 'paragraph'
-# ../.source/TheCostofDisease_Eng_v10.cs:24983
-- type: 'conditional'
-  if: 'round == 5'
-  then:
-  - type: 'link'
-    # ../en-US.restext:76 | "Decide to do nothing instead."
-    label: 'restext://Choice_DoNothingInstead'
-    target: 'Gen2_Devastation_R2_Hub' # ./Gen2_Devastation_R2_Hub.mws.yaml
-    snapshot: true
-  else:
-  - type: 'link'
-    # ../en-US.restext:76 | "Decide to do nothing instead."
-    label: 'restext://Choice_DoNothingInstead'
-    target: 'Gen2_Devastation_R3_Hub' # ./Gen2_Devastation_R3_Hub.mws.yaml
-    snapshot: true
+- type: 'link'
+  # ../en-US.restext:76 | "Decide to do nothing instead."
+  label: 'restext://Choice_DoNothingInstead'
+  target: '${nextPassage}'
+  snapshot: true

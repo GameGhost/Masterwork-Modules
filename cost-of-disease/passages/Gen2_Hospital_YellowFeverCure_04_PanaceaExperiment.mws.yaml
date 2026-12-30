@@ -2,20 +2,20 @@
 ---
 format: 'mws/0.6'
 passage_id: 'Gen2_Hospital_YellowFeverCure_04_PanaceaExperiment'
-# ../en-US.restext:1163 | "Eradication Forever"
+# ../en-US.restext:1149 | "Eradication Forever"
 title: 'restext://Gen2_Hospital_YellowFeverCure_04_PanaceaExperiment_Title'
 layout: 'narration'
 nodes:
 # ../.source/TheCostofDisease_Eng_v10.cs:19277
 - type: 'text'
-  # ../en-US.restext:1164 | "Were they still not satis..."
+  # ../en-US.restext:1150 | "Were they still not satis..."
   value: 'restext://Gen2_Hospital_YellowFeverCure_04_PanaceaExperiment_Narrative_01'
 # ../.source/TheCostofDisease_Eng_v10.cs:19278
 - type: 'break'
   style: 'paragraph'
 # ../.source/TheCostofDisease_Eng_v10.cs:19280
 - type: 'text'
-  # ../en-US.restext:1165 | "A Cure-All, or Grecian Pa..."
+  # ../en-US.restext:1151 | "A Cure-All, or Grecian Pa..."
   value: 'restext://Gen2_Hospital_YellowFeverCure_04_PanaceaExperiment_Narrative_02'
 # ../.source/TheCostofDisease_Eng_v10.cs:19283
 - type: 'break'
@@ -25,7 +25,25 @@ nodes:
   layout: 'setup'
   # ../en-US.restext:30 | "Click to continue..."
   label: 'restext://Click_ToContinue'
-  target: '${round == 7 ? "Gen2_Hospital_R1_Hub" : round == 8 ? "Gen2_Hospital_R2_Hub" : "Gen2_Hospital_R3_Hub"}' # ./Gen2_Hospital_R1_Hub.mws.yaml, ./Gen2_Hospital_R2_Hub.mws.yaml, ./Gen2_Hospital_R3_Hub.mws.yaml
+  target: '${nextPassage}'
+  onclose:
+  - type: 'switch'
+    on: 'round'
+    cases:
+    - match: 7
+      nodes:
+      - type: 'let'
+        var: 'nextPassage'
+        expr: '"Gen2_Hospital_R1_Hub"' # ./Gen2_Hospital_R1_Hub.mws.yaml
+    - match: 8
+      nodes:
+      - type: 'let'
+        var: 'nextPassage'
+        expr: '"Gen2_Hospital_R2_Hub"' # ./Gen2_Hospital_R2_Hub.mws.yaml
+    default:
+    - type: 'let'
+      var: 'nextPassage'
+      expr: '"Gen2_Hospital_R3_Hub"' # ./Gen2_Hospital_R3_Hub.mws.yaml
   # ../en-US.restext:337 | "Close"
   okay: 'restext://UIButton_Close'
   snapshot: true
@@ -37,5 +55,5 @@ nodes:
   content:
   # ../.source/TheCostofDisease_Eng_v10.cs:19304
   - type: 'text'
-    # ../en-US.restext:1166 | "Retrieve the **Panacea: C..."
+    # ../en-US.restext:1152 | "Retrieve the **Panacea: C..."
     value: 'restext://Gen2_Hospital_YellowFeverCure_04_PanaceaExperiment_Directive'

@@ -22,7 +22,7 @@ nodes:
   content:
   # ../.source/TheCostofDisease_Eng_v10.cs:29849
   - type: 'text'
-    # ../en-US.restext:1866 | "**Under Cover of Darkness**"
+    # ../en-US.restext:1846 | "**Under Cover of Darkness**"
     value: 'restext://Gen2_Devastation_R2_CreepyAcceptanceVisit_01_Visit_Heading'
   # ../.source/TheCostofDisease_Eng_v10.cs:29851
   - type: 'break'
@@ -31,11 +31,11 @@ nodes:
     if: 'wolvesAlignment == "evil"'
     then:
     - type: 'text'
-      # ../en-US.restext:1868 | "On an unseasonably warm e..."
+      # ../en-US.restext:1848 | "On an unseasonably warm e..."
       value: 'restext://Gen2_Devastation_R2_CreepyAcceptanceVisit_01_Visit_Narrative_WolvesEvil'
     else:
     - type: 'text'
-      # ../en-US.restext:1867 | "On an unseasonably warm e..."
+      # ../en-US.restext:1847 | "On an unseasonably warm e..."
       value: 'restext://Gen2_Devastation_R2_CreepyAcceptanceVisit_01_Visit_Narrative_HuntersEvil'
   # ../.source/TheCostofDisease_Eng_v10.cs:29868
   - type: 'break'
@@ -49,12 +49,12 @@ nodes:
     if: 'joinedFaction[creepyEventPlayer] == evilFaction'
     then:
     - type: 'text'
-      # ../en-US.restext:1869 | "\"We have decided to forg..."
+      # ../en-US.restext:1849 | "\"We have decided to forg..."
       value: 'restext://Gen2_Devastation_R2_CreepyAcceptanceVisit_01_Visit_Narrative_DebtForgiven'
     - type: 'break'
       style: 'paragraph'
     - type: 'text'
-      # ../en-US.restext:1870 | "After {playerName[creepyE..."
+      # ../en-US.restext:1850 | "After {playerName[creepyE..."
       value: 'restext://Gen2_Devastation_R2_CreepyAcceptanceVisit_01_Visit_Narrative_SecretHandshake'
     - type: 'break'
       style: 'paragraph'
@@ -77,40 +77,27 @@ nodes:
       okay: 'restext://UIButton_Close'
       snapshot: true
       header:
-      - type: 'conditional'
-        if: 'wolvesAlignment == "evil"'
-        then:
-        - type: 'image'
-          asset: 'image://setup/DiscardEstateUpgrade_Icon'
-          style: 'setup-image'
+      - type: 'image'
+        asset: 'image://setup/DiscardEstateUpgrade_Icon'
+        style: 'setup-image'
       content:
       - type: 'conditional'
         if: 'wolvesAlignment == "evil"'
         then:
-        - type: 'break'
         - type: 'text'
           # ../en-US.restext:75 | "Discard a **completed Exp..."
           value: 'restext://Directive_DiscardExperimentOrUpgrade'
         - type: 'break'
           style: 'paragraph'
         - type: 'text'
-          # ../en-US.restext:1873 | "Also, **Lose 1VP.**"
+          # ../en-US.restext:1853 | "Also, **lose 1VP.**"
           value: 'restext://Gen2_Devastation_R2_CreepyAcceptanceVisit_01_Visit_Directive_WolvesEvil_LoseOneVP'
         else:
-        - type: 'popup'
-          layout: 'setup'
-          # ../en-US.restext:336 | "Accept"
-          okay: 'restext://UIButton_Accept'
-          header:
-          - type: 'image'
-            asset: 'image://setup/DiscardEstateUpgrade_Icon'
-            style: 'setup-image'
-          content:
-          - type: 'text'
-            # ../en-US.restext:1871 | "Pay $2 to the supply OR *..."
-            value: 'restext://Gen2_Devastation_R2_CreepyAcceptanceVisit_01_Visit_Directive_HuntersEvil_PayOrDiscard'
-          - type: 'break'
-            style: 'paragraph'
-          - type: 'text'
-            # ../en-US.restext:1872 | "Also, **Gain 1** {icon:in..."
-            value: 'restext://Gen2_Devastation_R2_CreepyAcceptanceVisit_01_Visit_Directive_HuntersEvil_GainInsanity'
+        - type: 'text'
+          # ../en-US.restext:1851 | "Pay $2 to the supply OR *..."
+          value: 'restext://Gen2_Devastation_R2_CreepyAcceptanceVisit_01_Visit_Directive_HuntersEvil_PayOrDiscard'
+        - type: 'break'
+          style: 'paragraph'
+        - type: 'text'
+          # ../en-US.restext:1852 | "Also, **gain 1** {icon:in..."
+          value: 'restext://Gen2_Devastation_R2_CreepyAcceptanceVisit_01_Visit_Directive_HuntersEvil_GainInsanity'

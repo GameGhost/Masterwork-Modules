@@ -45,7 +45,7 @@ nodes:
   style: 'paragraph'
 # ../.source/TheCostofDisease_Eng_v10.cs:12232
 - type: 'text'
-  # ../en-US.restext:983 | "**Continuing Investigatio..."
+  # ../en-US.restext:970 | "**Continuing Investigatio..."
   value: 'restext://Gen2_Devastation_Investigation_02_Discovery_Heading'
 # ../.source/TheCostofDisease_Eng_v10.cs:12235
 - type: 'break'
@@ -72,16 +72,16 @@ nodes:
   else:
   # ../.source/TheCostofDisease_Eng_v10.cs:12258
   - type: 'let'
-    var: '_rnd_buildingGuard'
+    var: 'buildingGuard'
     # ../en-US.restext:61 | Common_Gentleman | "gentleman"
     # ../en-US.restext:62 | Common_Gentlewoman | "gentlewoman"
     expr: '["restext://Common_Gentleman", "restext://Common_Gentlewoman"].shuffled("Gen2_Devastation_Investigation_02_Discovery_BuildingGuard")[0]'
   # ../.source/TheCostofDisease_Eng_v10.cs:12257
   - type: 'text'
-    # ../en-US.restext:984 | "To my chagrin, a {_rnd_bu..."
+    # ../en-US.restext:971 | "To my chagrin, a {buildin..."
     value: 'restext://Gen2_Devastation_Investigation_02_Discovery_Narrative_SpotC_Arrival'
     lets:
-    - '_rnd_buildingGuard'
+    - 'buildingGuard'
 # ../.source/TheCostofDisease_Eng_v10.cs:12261
 - type: 'break'
   style: 'paragraph'
@@ -103,39 +103,28 @@ nodes:
   target: 'Gen2_Devastation_Investigation_03_Exposed' # ./Gen2_Devastation_Investigation_03_Exposed.mws.yaml
   snapshot: true
   onclick:
-  # ../.source/TheCostofDisease_Eng_v10.cs:12295
   - type: 'conditional'
-    if: 'investigatedBuilding == spotABuilding'
-    then:
-    # ../.source/TheCostofDisease_Eng_v10.cs:12297
-    - type: 'assign'
-      var: 'exposedSpotA[investigator]'
-      expr: 'true'
-    # ../.source/TheCostofDisease_Eng_v10.cs:12298
-    - type: 'assign'
-      var: 'spotAExposureCount'
-      expr: 'spotAExposureCount + 1'
-  # ../.source/TheCostofDisease_Eng_v10.cs:12300
-  - type: 'conditional'
-    if: 'investigatedBuilding == spotBBuilding'
-    then:
-    # ../.source/TheCostofDisease_Eng_v10.cs:12302
-    - type: 'assign'
-      var: 'exposedSpotB[investigator]'
-      expr: 'true'
-    # ../.source/TheCostofDisease_Eng_v10.cs:12303
-    - type: 'assign'
-      var: 'spotBExposureCount'
-      expr: 'spotBExposureCount + 1'
-  # ../.source/TheCostofDisease_Eng_v10.cs:12305
-  - type: 'conditional'
-    if: 'investigatedBuilding == spotCBuilding'
-    then:
-    # ../.source/TheCostofDisease_Eng_v10.cs:12307
+    conditions:
+    - if: 'investigatedBuilding == spotABuilding'
+      then:
+      - type: 'assign'
+        var: 'exposedSpotA[investigator]'
+        expr: 'true'
+      - type: 'assign'
+        var: 'spotAExposureCount'
+        expr: 'spotAExposureCount + 1'
+    - if: 'investigatedBuilding == spotBBuilding'
+      then:
+      - type: 'assign'
+        var: 'exposedSpotB[investigator]'
+        expr: 'true'
+      - type: 'assign'
+        var: 'spotBExposureCount'
+        expr: 'spotBExposureCount + 1'
+    else:
     - type: 'assign'
       var: 'exposedSpotC[investigator]'
       expr: 'true'
-    # ../.source/TheCostofDisease_Eng_v10.cs:12308
     - type: 'assign'
       var: 'spotCExposureCount'
       expr: 'spotCExposureCount + 1'
@@ -149,27 +138,19 @@ nodes:
   target: 'Gen2_Devastation_Investigation_03_Concealed' # ./Gen2_Devastation_Investigation_03_Concealed.mws.yaml
   snapshot: true
   onclick:
-  # ../.source/TheCostofDisease_Eng_v10.cs:12316
   - type: 'conditional'
-    if: 'investigatedBuilding == spotABuilding'
-    then:
-    # ../.source/TheCostofDisease_Eng_v10.cs:12318
-    - type: 'assign'
-      var: 'spotAExposureCount'
-      expr: 'spotAExposureCount - 1'
-  # ../.source/TheCostofDisease_Eng_v10.cs:12320
-  - type: 'conditional'
-    if: 'investigatedBuilding == spotBBuilding'
-    then:
-    # ../.source/TheCostofDisease_Eng_v10.cs:12322
-    - type: 'assign'
-      var: 'spotBExposureCount'
-      expr: 'spotBExposureCount - 1'
-  # ../.source/TheCostofDisease_Eng_v10.cs:12324
-  - type: 'conditional'
-    if: 'investigatedBuilding == spotCBuilding'
-    then:
-    # ../.source/TheCostofDisease_Eng_v10.cs:12326
+    conditions:
+    - if: 'investigatedBuilding == spotABuilding'
+      then:
+      - type: 'assign'
+        var: 'spotAExposureCount'
+        expr: 'spotAExposureCount - 1'
+    - if: 'investigatedBuilding == spotBBuilding'
+      then:
+      - type: 'assign'
+        var: 'spotBExposureCount'
+        expr: 'spotBExposureCount - 1'
+    else:
     - type: 'assign'
       var: 'spotCExposureCount'
       expr: 'spotCExposureCount - 1'

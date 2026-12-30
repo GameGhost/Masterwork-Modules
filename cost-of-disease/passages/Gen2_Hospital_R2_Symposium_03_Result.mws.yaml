@@ -2,7 +2,7 @@
 ---
 format: 'mws/0.6'
 passage_id: 'Gen2_Hospital_R2_Symposium_03_Result'
-# ../en-US.restext:736 | "The Fate of the Lecture Series"
+# ../en-US.restext:731 | "The Fate of the Lecture Series"
 title: 'restext://Gen2_Hospital_R2_Symposium_03_Result_Title'
 layout: 'narration'
 nodes:
@@ -26,29 +26,63 @@ nodes:
     var: 'symposiumFieldText'
     # ../en-US.restext:121 | "Engineering"
     expr: '"restext://Focus_Engineering"'
+# ../.source/TheCostofDisease_Eng_v10.cs:27434
+- type: 'switch'
+  on: 'playerCount'
+  cases:
+  - match: 2
+    nodes:
+    # ../.source/TheCostofDisease_Eng_v10.cs:27436
+    - type: 'let'
+      var: 'middleThreshold'
+      expr: 'rand_between(3, 4, "Gen2_Hospital_R2_Symposium_03_Result_MiddleThresholdTwoPlayers")'
+    # ../.source/TheCostofDisease_Eng_v10.cs:7363
+    - type: 'let'
+      var: 'successThreshold'
+      expr: 'middleThreshold + 2'
+  - match: 3
+    nodes:
+    # ../.source/TheCostofDisease_Eng_v10.cs:27440
+    - type: 'let'
+      var: 'middleThreshold'
+      expr: 'rand_between(4, 6, "Gen2_Hospital_R2_Symposium_03_Result_MiddleThresholdThreePlayers")'
+    # ../.source/TheCostofDisease_Eng_v10.cs:7367
+    - type: 'let'
+      var: 'successThreshold'
+      expr: 'middleThreshold + 2'
+  - match: 4
+    nodes:
+    # ../.source/TheCostofDisease_Eng_v10.cs:27444
+    - type: 'let'
+      var: 'middleThreshold'
+      expr: 'rand_between(6, 8, "Gen2_Hospital_R2_Symposium_03_Result_MiddleThresholdFourPlayers")'
+    # ../.source/TheCostofDisease_Eng_v10.cs:7371
+    - type: 'let'
+      var: 'successThreshold'
+      expr: 'middleThreshold + 3'
 # ../.source/TheCostofDisease_Eng_v10.cs:7319
 - type: 'text'
-  # ../en-US.restext:737 | "If it amounted to anythin..."
+  # ../en-US.restext:732 | "If it amounted to anythin..."
   value: 'restext://Gen2_Hospital_R2_Symposium_03_Result_Narrative_01'
 # ../.source/TheCostofDisease_Eng_v10.cs:7320
 - type: 'break'
   style: 'paragraph'
 # ../.source/TheCostofDisease_Eng_v10.cs:7322
 - type: 'text'
-  # ../en-US.restext:738 | "But, were their efforts e..."
+  # ../en-US.restext:733 | "But, were their efforts e..."
   value: 'restext://Gen2_Hospital_R2_Symposium_03_Result_Narrative_02'
 # ../.source/TheCostofDisease_Eng_v10.cs:7324
 - type: 'break'
   style: 'paragraph'
 # ../.source/TheCostofDisease_Eng_v10.cs:7328
 - type: 'text'
-  # ../en-US.restext:739 | "**SYMPOSIUM RESULT**"
+  # ../en-US.restext:734 | "**SYMPOSIUM RESULT**"
   value: 'restext://Gen2_Hospital_R2_Symposium_03_Result_Heading'
 # ../.source/TheCostofDisease_Eng_v10.cs:7330
 - type: 'break'
 # ../.source/TheCostofDisease_Eng_v10.cs:7333
 - type: 'text'
-  # ../en-US.restext:740 | "**Add up the total number..."
+  # ../en-US.restext:735 | "**Add up the total number..."
   value: 'restext://Gen2_Hospital_R2_Symposium_03_Result_Directive_AddUpExperiments'
   lets:
   - 'symposiumFieldText'
@@ -57,8 +91,10 @@ nodes:
   style: 'paragraph'
 # ../.source/TheCostofDisease_Eng_v10.cs:7340
 - type: 'text'
-  # ../en-US.restext:741 | "If the total is less than..."
+  # ../en-US.restext:736 | "If the total is less than..."
   value: 'restext://Gen2_Hospital_R2_Symposium_03_Result_Directive_Failure_Fragment'
+  lets:
+  - 'middleThreshold'
 # ../.source/TheCostofDisease_Eng_v10.cs:7346
 - type: 'link'
   # ../en-US.restext:41 | "click here."
@@ -70,12 +106,14 @@ nodes:
   style: 'paragraph'
 # ../.source/TheCostofDisease_Eng_v10.cs:7349
 - type: 'text'
-  # ../en-US.restext:742 | "If the total is equal to ..."
+  # ../en-US.restext:737 | "If the total is equal to ..."
   value: 'restext://Gen2_Hospital_R2_Symposium_03_Result_Directive_Middle_Fragment'
+  lets:
+  - 'middleThreshold'
 # ../.source/TheCostofDisease_Eng_v10.cs:7355
 - type: 'link'
-  # ../en-US.restext:743 | "click here..."
-  label: 'restext://Gen2_Hospital_R2_Symposium_03_Result_Choice_Middle'
+  # ../en-US.restext:41 | "click here."
+  label: 'restext://Click_Here_Period'
   target: 'Gen2_Hospital_R2_Symposium_04_YellowFeverCheck' # ./Gen2_Hospital_R2_Symposium_04_YellowFeverCheck.mws.yaml
   snapshot: true
 # ../.source/TheCostofDisease_Eng_v10.cs:7356
@@ -83,36 +121,13 @@ nodes:
   style: 'paragraph'
 # ../.source/TheCostofDisease_Eng_v10.cs:7358
 - type: 'text'
-  # ../en-US.restext:744 | "However, if the total is ..."
+  # ../en-US.restext:738 | "However, if the total is ..."
   value: 'restext://Gen2_Hospital_R2_Symposium_03_Result_Directive_Success_Fragment'
-# ../.source/TheCostofDisease_Eng_v10.cs:7361
-- type: 'switch'
-  on: 'playerCount'
-  cases:
-  - match: 2
-    nodes:
-    # ../.source/TheCostofDisease_Eng_v10.cs:7363
-    - type: 'text'
-      # ../en-US.restext:745 | "**{symposiumExperimentThr..."
-      value: 'restext://Gen2_Hospital_R2_Symposium_03_Result_Directive_Success_TwoOrThreePlayers_Fragment'
-  - match: 3
-    nodes:
-    # ../.source/TheCostofDisease_Eng_v10.cs:7367
-    - type: 'text'
-      # ../en-US.restext:745 | "**{symposiumExperimentThr..."
-      value: 'restext://Gen2_Hospital_R2_Symposium_03_Result_Directive_Success_TwoOrThreePlayers_Fragment'
-  - match: 4
-    nodes:
-    # ../.source/TheCostofDisease_Eng_v10.cs:7371
-    - type: 'text'
-      # ../en-US.restext:746 | "**{symposiumExperimentThr..."
-      value: 'restext://Gen2_Hospital_R2_Symposium_03_Result_Directive_Success_FourPlayers_Fragment'
-# ../.source/TheCostofDisease_Eng_v10.cs:7382
-- type: 'text'
-  value: ', '
+  lets:
+  - 'successThreshold'
 # ../.source/TheCostofDisease_Eng_v10.cs:7383
 - type: 'link'
-  # ../en-US.restext:747 | "click here instead."
+  # ../en-US.restext:739 | "click here instead."
   label: 'restext://Gen2_Hospital_R2_Symposium_03_Result_Choice_Success'
   target: 'Gen2_Hospital_R2_Symposium_05_Success' # ./Gen2_Hospital_R2_Symposium_05_Success.mws.yaml
   snapshot: true

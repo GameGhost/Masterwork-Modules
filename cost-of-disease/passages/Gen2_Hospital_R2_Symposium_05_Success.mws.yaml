@@ -8,22 +8,22 @@ layout: 'narration'
 nodes:
 # ../.source/TheCostofDisease_Eng_v10.cs:3437
 - type: 'let'
-  var: '_rnd_successfulDemonstration'
+  var: 'successfulDemonstration'
   # ../en-US.restext:521 | Gen2_Hospital_R2_Symposium_05_Success_SuccessfulDemonstration_1 | "strumming a popular tune ..."
   # ../en-US.restext:522 | Gen2_Hospital_R2_Symposium_05_Success_SuccessfulDemonstration_2 | "winding up the gear mecha..."
   # ../en-US.restext:523 | Gen2_Hospital_R2_Symposium_05_Success_SuccessfulDemonstration_3 | "creating a salt circle wi..."
   # ../en-US.restext:524 | Gen2_Hospital_R2_Symposium_05_Success_SuccessfulDemonstration_4 | "exploding a vial of acid ..."
   expr: '["restext://Gen2_Hospital_R2_Symposium_05_Success_SuccessfulDemonstration_1", "restext://Gen2_Hospital_R2_Symposium_05_Success_SuccessfulDemonstration_2", "restext://Gen2_Hospital_R2_Symposium_05_Success_SuccessfulDemonstration_3", "restext://Gen2_Hospital_R2_Symposium_05_Success_SuccessfulDemonstration_4"].shuffled("Gen2_Hospital_R2_Symposium_05_Success_SuccessfulDemonstration")[0]'
 - type: 'let'
-  var: '_rnd_presenter'
+  var: 'presenter'
   expr: 'players.shuffled("Gen2_Hospital_R2_Symposium_05_Success_Presenter")[0]'
 # ../.source/TheCostofDisease_Eng_v10.cs:3432
 - type: 'text'
   # ../en-US.restext:525 | "\"Eccentric, but certainl..."
   value: 'restext://Gen2_Hospital_R2_Symposium_05_Success_Narrative_01'
   lets:
-  - '_rnd_successfulDemonstration'
-  - '_rnd_presenter'
+  - 'successfulDemonstration'
+  - 'presenter'
 # ../.source/TheCostofDisease_Eng_v10.cs:3442
 - type: 'break'
   style: 'paragraph'
@@ -45,20 +45,19 @@ nodes:
 # ../.source/TheCostofDisease_Eng_v10.cs:3450
 - type: 'break'
   style: 'paragraph'
-# ../.source/TheCostofDisease_Eng_v10.cs:3454
-- type: 'conditional'
-  if: 'panaceaChoice == "unleash"'
-  then:
-  # ../.source/TheCostofDisease_Eng_v10.cs:3456
-  - type: 'link'
-    # ../en-US.restext:30 | "Click to continue..."
-    label: 'restext://Click_ToContinue'
-    target: 'Gen2_Hospital_R2_PanaceaUnleashed' # ./Gen2_Hospital_R2_PanaceaUnleashed.mws.yaml
-    snapshot: true
-  else:
-  # ../.source/TheCostofDisease_Eng_v10.cs:3460
-  - type: 'link'
-    # ../en-US.restext:30 | "Click to continue..."
-    label: 'restext://Click_ToContinue'
-    target: 'Gen2_Hospital_R3_Hub' # ./Gen2_Hospital_R3_Hub.mws.yaml
-    snapshot: true
+- type: 'link'
+  # ../en-US.restext:30 | "Click to continue..."
+  label: 'restext://Click_ToContinue'
+  target: '${nextPassage}'
+  snapshot: true
+  onclick:
+  - type: 'conditional'
+    if: 'panaceaChoice == "unleash"'
+    then:
+    - type: 'let'
+      var: 'nextPassage'
+      expr: '"Gen2_Hospital_R2_PanaceaUnleashed"' # ./Gen2_Hospital_R2_PanaceaUnleashed.mws.yaml
+    else:
+    - type: 'let'
+      var: 'nextPassage'
+      expr: '"Gen2_Hospital_R3_Hub"' # ./Gen2_Hospital_R3_Hub.mws.yaml

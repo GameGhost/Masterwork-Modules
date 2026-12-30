@@ -6,82 +6,59 @@ passage_id: 'Gen2_Hospital_HospitalVisit_03_ExtraTurn'
 title: 'restext://Title_MoreTimeThanEver'
 layout: 'narration'
 nodes:
-# ../.source/TheCostofDisease_Eng_v10.cs:31457
+- type: 'switch'
+  on: 'round'
+  cases:
+  - match: 7
+    nodes:
+    - type: 'let'
+      var: 'nextPassage'
+      expr: '"Gen2_Hospital_R1_Hub"' # ./Gen2_Hospital_R1_Hub.mws.yaml
+  - match: 8
+    nodes:
+    - type: 'let'
+      var: 'nextPassage'
+      expr: '"Gen2_Hospital_R2_Hub"' # ./Gen2_Hospital_R2_Hub.mws.yaml
+  default:
+  - type: 'let'
+    var: 'nextPassage'
+    expr: '"Gen2_Hospital_R3_Hub"' # ./Gen2_Hospital_R3_Hub.mws.yaml
 - type: 'conditional'
-  if: 'hospitalVisitor == sanityEventPlayer'
+  if: 'hospitalVisitor == sanityEventPlayer && vacationOfferResponse == "refused"'
   then:
-  # ../.source/TheCostofDisease_Eng_v10.cs:31460
-  - type: 'conditional'
-    if: 'vacationOfferResponse == "refused"'
-    then:
-    # ../.source/TheCostofDisease_Eng_v10.cs:31467
+  # ../.source/TheCostofDisease_Eng_v10.cs:31467
+  - type: 'text'
+    # ../en-US.restext:237 | "{playerName[sanityEventPl..."
+    value: 'restext://Narrative_StrictWorkEthic'
+  # ../.source/TheCostofDisease_Eng_v10.cs:31472
+  - type: 'break'
+    style: 'paragraph'
+  # ../.source/TheCostofDisease_Eng_v10.cs:31474
+  - type: 'text'
+    # ../en-US.restext:1916 | "And so this matter of adm..."
+    value: 'restext://Gen2_Hospital_HospitalVisit_03_ExtraTurn_Narrative'
+  # ../.source/TheCostofDisease_Eng_v10.cs:31476
+  - type: 'break'
+    style: 'paragraph'
+  # ../.source/TheCostofDisease_Eng_v10.cs:31480
+  - type: 'popup'
+    layout: 'setup'
+    # ../en-US.restext:30 | "Click to continue..."
+    label: 'restext://Click_ToContinue'
+    target: '${nextPassage}'
+    # ../en-US.restext:337 | "Close"
+    okay: 'restext://UIButton_Close'
+    snapshot: true
+    header:
+    # ../.source/TheCostofDisease_Eng_v10.cs:31539
+    - type: 'image'
+      asset: 'image://setup/Self'
+      style: 'setup-image'
+    content:
+    # ../.source/TheCostofDisease_Eng_v10.cs:31541
     - type: 'text'
-      # ../en-US.restext:237 | "{playerName[sanityEventPl..."
-      value: 'restext://Narrative_StrictWorkEthic'
-    # ../.source/TheCostofDisease_Eng_v10.cs:31472
-    - type: 'break'
-      style: 'paragraph'
-    # ../.source/TheCostofDisease_Eng_v10.cs:31474
-    - type: 'text'
-      # ../en-US.restext:1937 | "And so this matter of adm..."
-      value: 'restext://Gen2_Hospital_HospitalVisit_03_ExtraTurn_Narrative'
-    # ../.source/TheCostofDisease_Eng_v10.cs:31476
-    - type: 'break'
-      style: 'paragraph'
-    # ../.source/TheCostofDisease_Eng_v10.cs:31480
-    - type: 'popup'
-      layout: 'setup'
-      # ../en-US.restext:30 | "Click to continue..."
-      label: 'restext://Click_ToContinue'
-      target: '${round == 7 ? "Gen2_Hospital_R1_Hub" : round == 8 ? "Gen2_Hospital_R2_Hub" : "Gen2_Hospital_R3_Hub"}' # ./Gen2_Hospital_R1_Hub.mws.yaml, ./Gen2_Hospital_R2_Hub.mws.yaml, ./Gen2_Hospital_R3_Hub.mws.yaml
-      # ../en-US.restext:337 | "Close"
-      okay: 'restext://UIButton_Close'
-      snapshot: true
-      header:
-      # ../.source/TheCostofDisease_Eng_v10.cs:31539
-      - type: 'image'
-        asset: 'image://setup/Self'
-        style: 'setup-image'
-      content:
-      # ../.source/TheCostofDisease_Eng_v10.cs:31541
-      - type: 'text'
-        # ../en-US.restext:1938 | "You may immediately retur..."
-        value: 'restext://Gen2_Hospital_HospitalVisit_03_ExtraTurn_Directive'
-    else:
-    # ../.source/TheCostofDisease_Eng_v10.cs:31485
-    - type: 'switch'
-      on: 'round'
-      cases:
-      - match: 7
-        nodes:
-        # ../.source/TheCostofDisease_Eng_v10.cs:31487
-        - type: 'goto'
-          target: 'Gen2_Hospital_R1_Hub' # ./Gen2_Hospital_R1_Hub.mws.yaml
-      - match: 8
-        nodes:
-        # ../.source/TheCostofDisease_Eng_v10.cs:31492
-        - type: 'goto'
-          target: 'Gen2_Hospital_R2_Hub' # ./Gen2_Hospital_R2_Hub.mws.yaml
-      default:
-      # ../.source/TheCostofDisease_Eng_v10.cs:31498
-      - type: 'goto'
-        target: 'Gen2_Hospital_R3_Hub' # ./Gen2_Hospital_R3_Hub.mws.yaml
+      # ../en-US.restext:1917 | "You may immediately retur..."
+      value: 'restext://Gen2_Hospital_HospitalVisit_03_ExtraTurn_Directive'
   else:
-  # ../.source/TheCostofDisease_Eng_v10.cs:31507
-  - type: 'switch'
-    on: 'round'
-    cases:
-    - match: 7
-      nodes:
-      # ../.source/TheCostofDisease_Eng_v10.cs:31509
-      - type: 'goto'
-        target: 'Gen2_Hospital_R1_Hub' # ./Gen2_Hospital_R1_Hub.mws.yaml
-    - match: 8
-      nodes:
-      # ../.source/TheCostofDisease_Eng_v10.cs:31514
-      - type: 'goto'
-        target: 'Gen2_Hospital_R2_Hub' # ./Gen2_Hospital_R2_Hub.mws.yaml
-    default:
-    # ../.source/TheCostofDisease_Eng_v10.cs:31520
-    - type: 'goto'
-      target: 'Gen2_Hospital_R3_Hub' # ./Gen2_Hospital_R3_Hub.mws.yaml
+  - type: 'goto'
+    target: '${nextPassage}'
