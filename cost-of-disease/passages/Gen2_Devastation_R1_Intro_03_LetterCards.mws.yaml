@@ -60,6 +60,14 @@ nodes:
   # ../en-US.restext:29 | "Click to continue..."
   label: 'restext://Click_ToContinue'
   target: 'Gen2_Devastation_R1_Intro_04_AbsentParent' # ./Gen2_Devastation_R1_Intro_04_AbsentParent.mws.yaml
+  onclose:
+  # The absent parent is part of the same scene, so it makes no timeline entry.
+  - type: 'conditional'
+    if: 'vacationOfferResponse == "accepted"'
+    then:
+    - type: 'goto'
+      target: 'Gen2_Devastation_R1_Intro_04_AbsentParent' # ./Gen2_Devastation_R1_Intro_04_AbsentParent.mws.yaml
+      snapshot: false
   # ../en-US.restext:335 | "Close"
   okay: 'restext://UIButton_Close'
   snapshot: true

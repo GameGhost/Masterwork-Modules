@@ -44,5 +44,12 @@ nodes:
     - type: 'let'
       var: 'nextPassage'
       expr: '["Gen1_Fever_R3_GenerationEnd_03_MayorsBuildingFate", "Gen1_Fever_R3_GenerationEnd_03_CharityFate"].shuffled("Gen1_Fever_R3_GenerationEnd_02_CharityAwarded_Next")[0]'
+    # The fate of the mayor's building asks nothing of the players, so it makes no timeline entry.
+    - type: 'conditional'
+      if: 'nextPassage == "Gen1_Fever_R3_GenerationEnd_03_MayorsBuildingFate"'
+      then:
+      - type: 'goto'
+        target: 'Gen1_Fever_R3_GenerationEnd_03_MayorsBuildingFate' # ./Gen1_Fever_R3_GenerationEnd_03_MayorsBuildingFate.mws.yaml
+        snapshot: false
   - type: 'break'
     style: 'paragraph'

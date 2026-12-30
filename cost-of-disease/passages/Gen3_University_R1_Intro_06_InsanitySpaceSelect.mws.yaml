@@ -77,3 +77,10 @@ nodes:
     - type: 'assign'
       var: 'insanityBonusSpace'
       expr: 'space'
+    # The end of the panacea is part of the same scene, so it makes no timeline entry.
+    - type: 'conditional'
+      if: 'panaceaChoice == "unleash"'
+      then:
+      - type: 'goto'
+        target: 'Gen3_University_R1_Intro_07_PanaceaAftermath' # ./Gen3_University_R1_Intro_07_PanaceaAftermath.mws.yaml
+        snapshot: false

@@ -27,21 +27,18 @@ nodes:
   do:
   - type: 'link'
     label: '{playerName[player]}'
-    target: '${nextPassage}'
-    snapshot: true
+    target: 'Gen2_Devastation_StableHand_02_Offer' # ./Gen2_Devastation_StableHand_02_Offer.mws.yaml
+    snapshot: 'restext://Timeline_SecretConversation'
     onclick:
     - type: 'assign'
       var: 'secretMeetingPlayer'
       expr: 'player'
+    # There is nothing to choose for a player who already joined a side, so it makes no timeline entry.
     - type: 'conditional'
       if: 'joinedFaction[player] != ""'
       then:
-      - type: 'let'
-        var: 'nextPassage'
-        expr: '"Gen2_Devastation_StableHand_02_AlreadyJoined"' # ./Gen2_Devastation_StableHand_02_AlreadyJoined.mws.yaml
-      else:
-      - type: 'let'
-        var: 'nextPassage'
-        expr: '"Gen2_Devastation_StableHand_02_Offer"' # ./Gen2_Devastation_StableHand_02_Offer.mws.yaml
+      - type: 'goto'
+        target: 'Gen2_Devastation_StableHand_02_AlreadyJoined' # ./Gen2_Devastation_StableHand_02_AlreadyJoined.mws.yaml
+        snapshot: false
   - type: 'break'
     style: 'paragraph'

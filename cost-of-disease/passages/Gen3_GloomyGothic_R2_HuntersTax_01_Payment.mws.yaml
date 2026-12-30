@@ -23,6 +23,13 @@ nodes:
   - type: 'let'
     var: 'nextPassage'
     expr: '["Gen3_GloomyGothic_R2_HuntersTax_02_Pittance", "Gen3_GloomyGothic_R3_Hub"].shuffled("Gen3_GloomyGothic_R2_HuntersTax_01_Payment_Next")[0]' # ./Gen3_GloomyGothic_R2_HuntersTax_02_Pittance.mws.yaml, ./Gen3_GloomyGothic_R3_Hub.mws.yaml
+  # A pittance is part of the same scene, so it makes no timeline entry.
+  - type: 'conditional'
+    if: 'nextPassage == "Gen3_GloomyGothic_R2_HuntersTax_02_Pittance"'
+    then:
+    - type: 'goto'
+      target: 'Gen3_GloomyGothic_R2_HuntersTax_02_Pittance' # ./Gen3_GloomyGothic_R2_HuntersTax_02_Pittance.mws.yaml
+      snapshot: false
   # ../en-US.restext:335 | "Close"
   okay: 'restext://UIButton_Close'
   snapshot: true

@@ -39,25 +39,22 @@ nodes:
   layout: 'setup'
   # ../en-US.restext:29 | "Click to continue..."
   label: 'restext://Click_ToContinue'
-  target: '${nextPassage}'
+  target: 'Gen2_Hospital_R2_Hub' # ./Gen2_Hospital_R2_Hub.mws.yaml
   onclose:
+  # The visit is part of the same scene, so it makes no timeline entry.
   - type: 'switch'
     on: 'creepyOfferResponse'
     cases:
     - match: 'refused'
       nodes:
-      - type: 'let'
-        var: 'nextPassage'
-        expr: '"Gen2_Hospital_R1_CreepyRefusalVisit"' # ./Gen2_Hospital_R1_CreepyRefusalVisit.mws.yaml
+      - type: 'goto'
+        target: 'Gen2_Hospital_R1_CreepyRefusalVisit' # ./Gen2_Hospital_R1_CreepyRefusalVisit.mws.yaml
+        snapshot: false
     - match: 'accepted'
       nodes:
-      - type: 'let'
-        var: 'nextPassage'
-        expr: '"Gen2_Hospital_R1_CreepyAcceptanceVisit"' # ./Gen2_Hospital_R1_CreepyAcceptanceVisit.mws.yaml
-    default:
-    - type: 'let'
-      var: 'nextPassage'
-      expr: '"Gen2_Hospital_R2_Hub"' # ./Gen2_Hospital_R2_Hub.mws.yaml
+      - type: 'goto'
+        target: 'Gen2_Hospital_R1_CreepyAcceptanceVisit' # ./Gen2_Hospital_R1_CreepyAcceptanceVisit.mws.yaml
+        snapshot: false
   # ../en-US.restext:335 | "Close"
   okay: 'restext://UIButton_Close'
   snapshot: true

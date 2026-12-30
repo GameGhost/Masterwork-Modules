@@ -101,3 +101,10 @@ nodes:
   - type: 'assign'
     var: 'hospitalVisited[hospitalVisitor]'
     expr: 'true'
+  # The extra turn is part of the same scene, so it makes no timeline entry.
+  - type: 'conditional'
+    if: 'hospitalVisitor == sanityEventPlayer && vacationOfferResponse == "refused"'
+    then:
+    - type: 'goto'
+      target: 'Gen2_Hospital_HospitalVisit_03_ExtraTurn' # ./Gen2_Hospital_HospitalVisit_03_ExtraTurn.mws.yaml
+      snapshot: false

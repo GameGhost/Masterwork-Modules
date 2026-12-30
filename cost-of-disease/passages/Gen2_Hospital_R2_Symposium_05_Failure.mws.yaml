@@ -64,16 +64,13 @@ nodes:
 - type: 'link'
   # ../en-US.restext:29 | "Click to continue..."
   label: 'restext://Click_ToContinue'
-  target: '${nextPassage}'
+  target: 'Gen2_Hospital_R3_Hub' # ./Gen2_Hospital_R3_Hub.mws.yaml
   snapshot: true
   onclick:
+  # The news of the panacea is part of the same scene, so it makes no timeline entry.
   - type: 'conditional'
     if: 'panaceaChoice == "unleash"'
     then:
-    - type: 'let'
-      var: 'nextPassage'
-      expr: '"Gen2_Hospital_R2_PanaceaUnleashed"' # ./Gen2_Hospital_R2_PanaceaUnleashed.mws.yaml
-    else:
-    - type: 'let'
-      var: 'nextPassage'
-      expr: '"Gen2_Hospital_R3_Hub"' # ./Gen2_Hospital_R3_Hub.mws.yaml
+    - type: 'goto'
+      target: 'Gen2_Hospital_R2_PanaceaUnleashed' # ./Gen2_Hospital_R2_PanaceaUnleashed.mws.yaml
+      snapshot: false

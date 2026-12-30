@@ -91,18 +91,15 @@ nodes:
   layout: 'setup'
   # ../en-US.restext:29 | "Click to continue..."
   label: 'restext://Click_ToContinue'
-  target: '${nextPassage}'
+  target: 'Gen3_Prosperity_R2_Hub' # ./Gen3_Prosperity_R2_Hub.mws.yaml
   onclose:
+  # What the two hunts came to is part of the same scene, so it makes no timeline entry.
   - type: 'conditional'
-    if: 'round == 13'
+    if: 'round == 14'
     then:
-    - type: 'let'
-      var: 'nextPassage'
-      expr: '"Gen3_Prosperity_R2_Hub"' # ./Gen3_Prosperity_R2_Hub.mws.yaml
-    else:
-    - type: 'let'
-      var: 'nextPassage'
-      expr: '"Gen3_Prosperity_R2_Hunt_05_Fate"' # ./Gen3_Prosperity_R2_Hunt_05_Fate.mws.yaml
+    - type: 'goto'
+      target: 'Gen3_Prosperity_R2_Hunt_05_Fate' # ./Gen3_Prosperity_R2_Hunt_05_Fate.mws.yaml
+      snapshot: false
   # ../en-US.restext:335 | "Close"
   okay: 'restext://UIButton_Close'
   snapshot: true

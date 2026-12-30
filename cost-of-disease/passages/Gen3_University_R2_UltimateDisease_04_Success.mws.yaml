@@ -43,6 +43,14 @@ nodes:
   # ../en-US.restext:29 | "Click to continue..."
   label: 'restext://Click_ToContinue'
   target: 'Gen3_Shared_ImmortalityEffect_01_Announcement' # ./Gen3_Shared_ImmortalityEffect_01_Announcement.mws.yaml
+  onclose:
+  # The effects of immortality are part of the same scene, so they make no timeline entry.
+  - type: 'conditional'
+    if: '!deathEffectApplied'
+    then:
+    - type: 'goto'
+      target: 'Gen3_Shared_ImmortalityEffect_01_Announcement' # ./Gen3_Shared_ImmortalityEffect_01_Announcement.mws.yaml
+      snapshot: false
   # ../en-US.restext:335 | "Close"
   okay: 'restext://UIButton_Close'
   snapshot: true

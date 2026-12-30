@@ -65,7 +65,7 @@ nodes:
     # ../en-US.restext:1619 | "Publish my findings for fame."
     label: 'restext://Gen2_Hospital_Panacea_02_PublishOrUnleash_Choice_Publish'
     target: 'Gen2_Hospital_Panacea_03_Published' # ./Gen2_Hospital_Panacea_03_Published.mws.yaml
-    snapshot: true
+    snapshot: false
     onclick:
     # ../.source/TheCostofDisease_Eng_v10.cs:27056
     - type: 'assign'
@@ -105,6 +105,7 @@ nodes:
           var: 'nextPassage'
           expr: '"Gen2_Hospital_R2_Hub"' # ./Gen2_Hospital_R2_Hub.mws.yaml
       default:
-      - type: 'let'
-        var: 'nextPassage'
-        expr: '"Gen2_Hospital_R3_Panacea_03_UnleashedTooLate"' # ./Gen2_Hospital_R3_Panacea_03_UnleashedTooLate.mws.yaml
+      # Learning that it came too late is part of the same scene, so it makes no timeline entry.
+      - type: 'goto'
+        target: 'Gen2_Hospital_R3_Panacea_03_UnleashedTooLate' # ./Gen2_Hospital_R3_Panacea_03_UnleashedTooLate.mws.yaml
+        snapshot: false
