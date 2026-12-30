@@ -71,6 +71,28 @@ nodes:
   label: 'restext://Demo_Hub_Click_Rumors'
   target: 'Demo_Rumors'
   snapshot: false
+# A once-per-player event (AUTHORING.md): the link goes once every player has signed.
+- type: 'let'
+  var: 'everyoneSigned'
+  expr: 'true'
+- type: 'foreach'
+  var: 'player'
+  in: 'players'
+  do:
+  - type: 'conditional'
+    if: '!demoGuestBookSigned[player]'
+    then:
+    - type: 'let'
+      var: 'everyoneSigned'
+      expr: 'false'
+- type: 'conditional'
+  if: '!everyoneSigned'
+  then:
+  - type: 'break'
+  - type: 'link'
+    label: 'restext://Demo_Hub_Click_GuestBook'
+    target: 'Demo_GuestBook_01_SignIn'
+    snapshot: true
 - type: 'conditional'
   if: 'demoWellVisitCount >= 3'
   then:
