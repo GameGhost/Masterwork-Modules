@@ -165,7 +165,7 @@ tests:
   steps:
   - expect:
       vars: { standingWarriors: ['A', 'C'] }
-      shows: [Gen3_Privatized_R3_GenerationEnd_09_MainEvent_Narrative_Combatant_A, Gen3_Privatized_R3_GenerationEnd_09_MainEvent_Narrative_Combatant_C]
+      shows: [Gen3_Privatized_R3_GenerationEnd_09_MainEvent_Narrative_Combatant, Gen3_Privatized_R3_GenerationEnd_09_MainEvent_Narrative_Combatant_C]
       hides: [{ key: Gen3_Privatized_R3_GenerationEnd_09_MainEvent_Narrative_Combatant_B, with: { _rpl_introWarriorNameB: 'Bellows' } }]
   - follow: Click_ToContinue
   - expect: { passage: Gen3_Privatized_R3_GenerationEnd_11_BattleRound }
@@ -186,7 +186,7 @@ tests:
   - follow: Click_ToContinue
   - expect:
       passage: Gen3_Privatized_R3_GenerationEnd_12_BattleEnd
-      shows: [Gen3_Privatized_R3_GenerationEnd_12_BattleEnd_Heading_WinningPlayer_Fragment_B, Gen3_Privatized_R3_GenerationEnd_12_BattleEnd_Directive_WinnerGainsVP_Fragment]
+      shows: [Gen3_Privatized_R3_GenerationEnd_12_BattleEnd_Heading_WinningPlayer_Fragment_B, Gen3_Privatized_R3_GenerationEnd_12_BattleEnd_Directive_WinnerGainsVP]
       hides: [Gen3_Privatized_R3_GenerationEnd_12_BattleEnd_Directive_NoWinner]
 
 - name: 'With no warrior able to fight, nobody wins the battle'
@@ -202,13 +202,13 @@ tests:
   - expect:
       vars: { standingWarriors: [] }
       hides:
-      - { key: Gen3_Privatized_R3_GenerationEnd_09_MainEvent_Narrative_Combatant_A, with: { _rpl_introWarriorNameA: 'Anvil' } }
+      - { key: Gen3_Privatized_R3_GenerationEnd_09_MainEvent_Narrative_Combatant, with: { _rpl_introWarriorNameA: 'Anvil' } }
       - { key: Gen3_Privatized_R3_GenerationEnd_09_MainEvent_Narrative_Combatant_B, with: { _rpl_introWarriorNameB: 'Bellows' } }
   - follow: Click_ToContinue
   - expect:
       passage: Gen3_Privatized_R3_GenerationEnd_12_BattleEnd
       shows: [Gen3_Privatized_R3_GenerationEnd_12_BattleEnd_Directive_NoWinner]
-      hides: [Gen3_Privatized_R3_GenerationEnd_12_BattleEnd_Narrative_CousinsDisciplined, Gen3_Privatized_R3_GenerationEnd_12_BattleEnd_Directive_WinnerGainsVP_Fragment]
+      hides: [Gen3_Privatized_R3_GenerationEnd_12_BattleEnd_Narrative_CousinsDisciplined, Gen3_Privatized_R3_GenerationEnd_12_BattleEnd_Directive_WinnerGainsVP]
   - follow: Click_ToContinue
   - expect: { passage: Gen3_Shared_R3_ObsessionResolution }
 
@@ -277,6 +277,6 @@ tests:
   - follow: Gen3_Privatized_R3_GenerationEnd_11_BattleRound_Click
   - expect:
       passage: Gen3_Privatized_R3_GenerationEnd_12_BattleEnd
-      shows: [Gen3_Privatized_R3_GenerationEnd_12_BattleEnd_Heading_WinningPlayer_Fragment_C, Gen3_Privatized_R3_GenerationEnd_12_BattleEnd_Directive_WinnerGainsVP_Fragment]
+      shows: [Gen3_Privatized_R3_GenerationEnd_12_BattleEnd_Heading_WinningPlayer_Fragment_C, Gen3_Privatized_R3_GenerationEnd_12_BattleEnd_Directive_WinnerGainsVP]
   - accept: Click_ToContinue
   - expect: { passage: Gen3_Shared_R3_ObsessionResolution }

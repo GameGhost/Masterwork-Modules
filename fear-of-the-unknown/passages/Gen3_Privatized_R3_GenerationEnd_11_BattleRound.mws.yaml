@@ -41,7 +41,7 @@ nodes:
   - '_rpl_defenderNameAttacked'
 # ../.source/FearoftheUnknown_Eng_v15.cs:25807
 - type: 'assign'
-  var: 'attackerStrength'
+  var: 'attackDamage'
   expr: 'attackingWarrior == "A" ? strengthA : attackingWarrior == "B" ? strengthB : attackingWarrior == "C" ? strengthC : strengthD'
 # ../.source/FearoftheUnknown_Eng_v15.cs:25828
 - type: 'assign'
@@ -57,12 +57,12 @@ nodes:
 - type: 'conditional'
   if: '_rnd_dodgeRoll > defenderAgility || _rnd_dodgeRoll == 40'
   then:
-  # From here on attackerStrength is the damage dealt. A warrior with no Strength does 1 on half of its hits.
+  # From here on attackDamage is the damage dealt. A warrior with no Strength does 1 on half of its hits.
   - type: 'conditional'
-    if: 'attackerStrength <= 0'
+    if: 'attackDamage <= 0'
     then:
     - type: 'assign'
-      var: 'attackerStrength'
+      var: 'attackDamage'
       expr: 'rand_between(0, 1, "Gen3_Privatized_R3_GenerationEnd_11_BattleRound_AttackerStrength")'
   # ../.source/FearoftheUnknown_Eng_v15.cs:25850
   - type: 'let'
@@ -92,7 +92,7 @@ nodes:
   # ../.source/FearoftheUnknown_Eng_v15.cs:25865
   - type: 'assign'
     var: 'defenderLife'
-    expr: '(defendingWarrior == "A" ? lifeA : defendingWarrior == "B" ? lifeB : defendingWarrior == "C" ? lifeC : lifeD) - attackerStrength'
+    expr: '(defendingWarrior == "A" ? lifeA : defendingWarrior == "B" ? lifeB : defendingWarrior == "C" ? lifeC : lifeD) - attackDamage'
   - type: 'switch'
     on: 'defendingWarrior'
     cases:
