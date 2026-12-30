@@ -7,7 +7,7 @@ tags:
 layout: 'narration'
 nodes:
 # ../.source/FearoftheUnknown_Eng_v15.cs:16628
-- type: 'assign'
+- type: 'let'
   var: 'unclaimedObsessions'
   expr: '["fame", "knowledge", "science", "revenge", "respect", "entertainment"]'
 # ../.source/FearoftheUnknown_Eng_v15.cs:16631
@@ -15,7 +15,7 @@ nodes:
   if: 'tenVPTokenClaimed'
   then:
   # ../.source/FearoftheUnknown_Eng_v15.cs:16633
-  - type: 'assign'
+  - type: 'let'
     var: 'unclaimedObsessions'
     expr: 'unclaimedObsessions.except("fame")'
 # ../.source/FearoftheUnknown_Eng_v15.cs:16637
@@ -23,7 +23,7 @@ nodes:
   if: 'researchLevelTwoTokenClaimed'
   then:
   # ../.source/FearoftheUnknown_Eng_v15.cs:16639
-  - type: 'assign'
+  - type: 'let'
     var: 'unclaimedObsessions'
     expr: 'unclaimedObsessions.except("knowledge")'
 # ../.source/FearoftheUnknown_Eng_v15.cs:16643
@@ -31,7 +31,7 @@ nodes:
   if: 'insanityThreeTokenClaimed'
   then:
   # ../.source/FearoftheUnknown_Eng_v15.cs:16645
-  - type: 'assign'
+  - type: 'let'
     var: 'unclaimedObsessions'
     expr: 'unclaimedObsessions.except("science")'
 # ../.source/FearoftheUnknown_Eng_v15.cs:16649
@@ -39,10 +39,10 @@ nodes:
   if: 'creepyTokenClaimed'
   then:
   # ../.source/FearoftheUnknown_Eng_v15.cs:16651
-  - type: 'assign'
+  - type: 'let'
     var: 'unclaimedObsessions'
     expr: 'unclaimedObsessions.except("revenge")'
-# Each player who hasn't chosen an Obsession is given one that nobody has.
+# Each player who hasn't chosen an Obsession is given one that nobody has. Then each Obsession remembers its player.
 # ../.source/FearoftheUnknown_Eng_v15.cs:16656
 - type: 'foreach'
   var: 'player'
@@ -54,43 +54,55 @@ nodes:
     - type: 'assign'
       var: 'obsession[player]'
       expr: 'unclaimedObsessions.shuffled("Gen1_Mania_R3_GenerationEnd_01_ObsessionDraw_ObsessionNumber")[0]'
-    - type: 'assign'
+    - type: 'let'
       var: 'unclaimedObsessions'
       expr: 'unclaimedObsessions.except(obsession[player])'
-# ../.source/FearoftheUnknown_Eng_v15.cs:16719
+  - type: 'let'
+    var: 'playerObsession'
+    expr: 'obsession[player]'
+  - type: 'switch'
+    on: 'playerObsession'
+    cases:
+    - match: 'fame'
+      nodes:
+      - type: 'assign'
+        var: 'fameObsessionPlayer'
+        expr: 'player'
+    - match: 'knowledge'
+      nodes:
+      - type: 'assign'
+        var: 'knowledgeObsessionPlayer'
+        expr: 'player'
+    - match: 'science'
+      nodes:
+      - type: 'assign'
+        var: 'scienceObsessionPlayer'
+        expr: 'player'
+    - match: 'revenge'
+      nodes:
+      - type: 'assign'
+        var: 'revengeObsessionPlayer'
+        expr: 'player'
+    - match: 'respect'
+      nodes:
+      - type: 'assign'
+        var: 'respectObsessionPlayer'
+        expr: 'player'
+    - match: 'entertainment'
+      nodes:
+      - type: 'assign'
+        var: 'entertainmentObsessionPlayer'
+        expr: 'player'
+# ../.source/FearoftheUnknown_Eng_v15.cs:17144
+- type: 'conditional'
+  if: 'mobOvertookPlayer'
+  then:
+  - type: 'let'
+    var: 'nextPassage'
+    expr: '"Gen1_Mania_R3_GenerationEnd_03_FearOfOurFamily"' # ./Gen1_Mania_R3_GenerationEnd_03_FearOfOurFamily.mws.yaml
+  else:
+  - type: 'let'
+    var: 'nextPassage'
+    expr: '["Gen1_Mania_R3_GenerationEnd_04_ExecutionAftermath", "Gen1_Mania_R3_GenerationEnd_04_MobAftermath"].shuffled("Gen1_Mania_R3_GenerationEnd_01_ObsessionDraw_Next")[0]'
 - type: 'goto'
-  target: 'Gen1_Mania_R3_GenerationEnd_02_ObsessionAssignment' # ./Gen1_Mania_R3_GenerationEnd_02_ObsessionAssignment.mws.yaml
-# ../.source/FearoftheUnknown_Eng_v15.cs:16724
-- type: 'text'
-  # ../en-US.restext:281 | "{tenVPTokenClaimed} fame 1"
-  value: 'restext://Obsession_OneForFame'
-# ../.source/FearoftheUnknown_Eng_v15.cs:16727
-- type: 'break'
-# ../.source/FearoftheUnknown_Eng_v15.cs:16728
-- type: 'text'
-  # ../en-US.restext:282 | "{researchLevelTwoTokenCla..."
-  value: 'restext://Obsession_TwoForKnowledge'
-# ../.source/FearoftheUnknown_Eng_v15.cs:16731
-- type: 'break'
-# ../.source/FearoftheUnknown_Eng_v15.cs:16732
-- type: 'text'
-  # ../en-US.restext:285 | "{insanityThreeTokenClaime..."
-  value: 'restext://Obsession_ThreeForScience'
-# ../.source/FearoftheUnknown_Eng_v15.cs:16735
-- type: 'break'
-# ../.source/FearoftheUnknown_Eng_v15.cs:16736
-- type: 'text'
-  # ../en-US.restext:284 | "{creepyTokenClaimed} revenge 4"
-  value: 'restext://Obsession_FourForRevenge'
-# ../.source/FearoftheUnknown_Eng_v15.cs:16739
-- type: 'break'
-# ../.source/FearoftheUnknown_Eng_v15.cs:16740
-- type: 'text'
-  # ../en-US.restext:283 | "respect 5"
-  value: 'restext://Obsession_FiveForRespect'
-# ../.source/FearoftheUnknown_Eng_v15.cs:16741
-- type: 'break'
-# ../.source/FearoftheUnknown_Eng_v15.cs:16742
-- type: 'text'
-  # ../en-US.restext:280 | "entertainment 6"
-  value: 'restext://Obsession_SixForEntertainment'
+  target: '${nextPassage}'

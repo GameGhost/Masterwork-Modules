@@ -17,17 +17,17 @@ tests:
   steps:
   - expect:
       passage: Gen1_Mania_R3_GenerationEnd_03_FearOfOurFamily
-      vars: { revengeObsessionPlayer: 'A', scienceObsessionPlayer: 'B', fameObsessionPlayer: '', knowledgeObsessionPlayer: '', unclaimedObsessions: [] }
+      vars: { revengeObsessionPlayer: 'A', scienceObsessionPlayer: 'B', fameObsessionPlayer: '', knowledgeObsessionPlayer: '' }
 
 - name: 'Nobody was caught by the mob: the letter says the family is safe'
-  start: Gen1_Mania_R3_GenerationEnd_02_ObsessionAssignment
+  start: Gen1_Mania_R3_GenerationEnd_01_ObsessionDraw
   vars:
     players: ['A', 'B']
     playerName: { A: 'Ada', B: 'Ben' }
     featuredPlayer: 'A'
     obsession: { A: 'respect', B: 'entertainment' }
   draws:
-    Gen1_Mania_R3_GenerationEnd_02_ObsessionAssignment_Next: ['Gen1_Mania_R3_GenerationEnd_04_MobAftermath', 'Gen1_Mania_R3_GenerationEnd_04_ExecutionAftermath']
+    Gen1_Mania_R3_GenerationEnd_01_ObsessionDraw_Next: ['Gen1_Mania_R3_GenerationEnd_04_MobAftermath', 'Gen1_Mania_R3_GenerationEnd_04_ExecutionAftermath']
   steps:
   - expect:
       passage: Gen1_Mania_R3_GenerationEnd_04_MobAftermath

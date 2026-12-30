@@ -2,7 +2,7 @@
 ---
 format: 'mws/0.6'
 passage_id: 'Gen1_Mania_R2_Execution_01_Announcement'
-# ../en-US.restext:378 | "A Public Execution?"
+# ../en-US.restext:370 | "A Public Execution?"
 title: 'restext://Gen1_Mania_R2_Execution_01_Announcement_Title'
 layout: 'narration'
 nodes:
@@ -12,42 +12,42 @@ nodes:
   expr: 'players.shuffled("Gen1_Mania_R2_Execution_01_Announcement_FeaturedPlayer")[0]'
 # ../.source/FearoftheUnknown_Eng_v15.cs:2091
 - type: 'text'
-  # ../en-US.restext:379 | "**{playerName[featuredPla..."
+  # ../en-US.restext:371 | "**{playerName[featuredPla..."
   value: 'restext://Gen1_Mania_R2_Execution_01_Announcement_Heading'
 # ../.source/FearoftheUnknown_Eng_v15.cs:2098
 - type: 'break'
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:2100
 - type: 'text'
-  # ../en-US.restext:380 | "It is nearing midnight no..."
+  # ../en-US.restext:372 | "It is nearing midnight no..."
   value: 'restext://Gen1_Mania_R2_Execution_01_Announcement_Narrative_01'
 # ../.source/FearoftheUnknown_Eng_v15.cs:2101
 - type: 'break'
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:2103
 - type: 'text'
-  # ../en-US.restext:381 | "It began over supper with..."
+  # ../en-US.restext:373 | "It began over supper with..."
   value: 'restext://Gen1_Mania_R2_Execution_01_Announcement_Narrative_02'
 # ../.source/FearoftheUnknown_Eng_v15.cs:2118
 - type: 'break'
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:2120
 - type: 'text'
-  # ../en-US.restext:382 | "As we investigated the co..."
+  # ../en-US.restext:374 | "As we investigated the co..."
   value: 'restext://Gen1_Mania_R2_Execution_01_Announcement_Narrative_03'
 # ../.source/FearoftheUnknown_Eng_v15.cs:2129
 - type: 'break'
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:2131
 - type: 'text'
-  # ../en-US.restext:383 | "The **Butcher** was press..."
+  # ../en-US.restext:375 | "The **Butcher** was press..."
   value: 'restext://Gen1_Mania_R2_Execution_01_Announcement_Narrative_04'
 # ../.source/FearoftheUnknown_Eng_v15.cs:2139
 - type: 'break'
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:2141
 - type: 'text'
-  # ../en-US.restext:384 | "There was no way to slake..."
+  # ../en-US.restext:376 | "There was no way to slake..."
   value: 'restext://Gen1_Mania_R2_Execution_01_Announcement_Narrative_05'
 # ../.source/FearoftheUnknown_Eng_v15.cs:2143
 - type: 'break'
@@ -56,16 +56,15 @@ nodes:
 - type: 'conditional'
   if: 'playerCount == 2'
   then:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:2147
-  - type: 'link'
-    # ../en-US.restext:28 | "Click to continue..."
-    label: 'restext://Click_ToContinue'
-    target: 'Gen1_Mania_R2_Execution_02_Bid' # ./Gen1_Mania_R2_Execution_02_Bid.mws.yaml
-    snapshot: true
+  - type: 'let'
+    var: 'nextPassage'
+    expr: '"Gen1_Mania_R2_Execution_02_Bid"' # ./Gen1_Mania_R2_Execution_02_Bid.mws.yaml
   else:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:2151
-  - type: 'link'
-    # ../en-US.restext:28 | "Click to continue..."
-    label: 'restext://Click_ToContinue'
-    target: 'Gen1_Mania_R2_Execution_02_Vote' # ./Gen1_Mania_R2_Execution_02_Vote.mws.yaml
-    snapshot: true
+  - type: 'let'
+    var: 'nextPassage'
+    expr: '"Gen1_Mania_R2_Execution_02_Vote"' # ./Gen1_Mania_R2_Execution_02_Vote.mws.yaml
+- type: 'link'
+  # ../en-US.restext:28 | "Click to continue..."
+  label: 'restext://Click_ToContinue'
+  target: '${nextPassage}'
+  snapshot: true

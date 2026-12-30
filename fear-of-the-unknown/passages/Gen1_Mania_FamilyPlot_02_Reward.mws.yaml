@@ -2,13 +2,21 @@
 ---
 format: 'mws/0.6'
 passage_id: 'Gen1_Mania_FamilyPlot_02_Reward'
-# ../en-US.restext:1405 | "A Separate Plot"
+# ../en-US.restext:1394 | "A Separate Plot"
 title: 'restext://Gen1_Mania_FamilyPlot_02_Reward_Title'
 layout: 'narration'
 nodes:
+# ../.source/FearoftheUnknown_Eng_v15.cs:23084
+- type: 'assign'
+  var: 'mobOvertookPlayer'
+  expr: 'true'
+# ../.source/FearoftheUnknown_Eng_v15.cs:23085
+- type: 'assign'
+  var: 'familyPlotGained[familyPlotPlayer]'
+  expr: 'true'
 # ../.source/FearoftheUnknown_Eng_v15.cs:23051
 - type: 'text'
-  # ../en-US.restext:1406 | "**Letter from {playerName..."
+  # ../en-US.restext:1395 | "**Letter from {playerName..."
   value: 'restext://Gen1_Mania_FamilyPlot_02_Reward_Heading_Lead'
 - type: 'include_passage'
   target: 'Shared_NextDate' # ./Shared_NextDate.mws.yaml
@@ -20,61 +28,52 @@ nodes:
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:23062
 - type: 'text'
-  # ../en-US.restext:1407 | "You have seen how they st..."
+  # ../en-US.restext:1396 | "You have seen how they st..."
   value: 'restext://Gen1_Mania_FamilyPlot_02_Reward_Narrative'
-# ../.source/FearoftheUnknown_Eng_v15.cs:23067
-- type: 'let'
-  var: '_rnd_familyPlotResolve'
-  # ../en-US.restext:1408 | Gen1_Mania_FamilyPlot_02_Reward_FamilyPlotResolve_1 | "I have planned for a grav..."
-  # ../en-US.restext:1409 | Gen1_Mania_FamilyPlot_02_Reward_FamilyPlotResolve_2 | "I refuse to mend bridges ..."
-  expr: '["restext://Gen1_Mania_FamilyPlot_02_Reward_FamilyPlotResolve_1", "restext://Gen1_Mania_FamilyPlot_02_Reward_FamilyPlotResolve_2"].shuffled("Gen1_Mania_FamilyPlot_02_Reward_FamilyPlotResolve")[0]'
 # ../.source/FearoftheUnknown_Eng_v15.cs:23065
 - type: 'break'
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:23067
+- type: 'let'
+  var: 'familyPlotResolve'
+  # ../en-US.restext:1397 | Gen1_Mania_FamilyPlot_02_Reward_FamilyPlotResolve_1 | "I have planned for a grav..."
+  # ../en-US.restext:1398 | Gen1_Mania_FamilyPlot_02_Reward_FamilyPlotResolve_2 | "I refuse to mend bridges ..."
+  expr: '["restext://Gen1_Mania_FamilyPlot_02_Reward_FamilyPlotResolve_1", "restext://Gen1_Mania_FamilyPlot_02_Reward_FamilyPlotResolve_2"].shuffled("Gen1_Mania_FamilyPlot_02_Reward_FamilyPlotResolve")[0]'
+# ../.source/FearoftheUnknown_Eng_v15.cs:23067
 - type: 'text'
-  value: '{_rnd_familyPlotResolve}'
+  value: '{familyPlotResolve}'
   lets:
-  - '_rnd_familyPlotResolve'
+  - 'familyPlotResolve'
 # ../.source/FearoftheUnknown_Eng_v15.cs:23068
 - type: 'break'
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:23072
 - type: 'text'
-  # ../en-US.restext:1410 | "**At the End of the Gener..."
+  # ../en-US.restext:1399 | "**At the End of the Gener..."
   value: 'restext://Gen1_Mania_FamilyPlot_02_Reward_Directive'
 # ../.source/FearoftheUnknown_Eng_v15.cs:23074
 - type: 'break'
   style: 'paragraph'
+- type: 'switch'
+  on: 'round'
+  cases:
+  - match: 1
+    nodes:
+    - type: 'let'
+      var: 'nextPassage'
+      expr: '"Gen1_Mania_R1_Hub"' # ./Gen1_Mania_R1_Hub.mws.yaml
+  - match: 2
+    nodes:
+    - type: 'let'
+      var: 'nextPassage'
+      expr: '"Gen1_Mania_R2_Hub"' # ./Gen1_Mania_R2_Hub.mws.yaml
+  default:
+  - type: 'let'
+    var: 'nextPassage'
+    expr: '"Gen1_Mania_R3_Hub"' # ./Gen1_Mania_R3_Hub.mws.yaml
 # ../.source/FearoftheUnknown_Eng_v15.cs:23077
 - type: 'link'
   # ../en-US.restext:28 | "Click to continue..."
   label: 'restext://Click_ToContinue'
+  target: '${nextPassage}'
   snapshot: true
-  onclick:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:23084
-  - type: 'assign'
-    var: 'mobOvertookPlayer'
-    expr: 'true'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:23085
-  - type: 'assign'
-    var: 'familyPlotGained[familyPlotPlayer]'
-    expr: 'true'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:23105
-  - type: 'switch'
-    on: 'round'
-    cases:
-    - match: 1
-      nodes:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:23107
-      - type: 'goto'
-        target: 'Gen1_Mania_R1_Hub' # ./Gen1_Mania_R1_Hub.mws.yaml
-    - match: 2
-      nodes:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:23111
-      - type: 'goto'
-        target: 'Gen1_Mania_R2_Hub' # ./Gen1_Mania_R2_Hub.mws.yaml
-    default:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:23115
-    - type: 'goto'
-      target: 'Gen1_Mania_R3_Hub' # ./Gen1_Mania_R3_Hub.mws.yaml

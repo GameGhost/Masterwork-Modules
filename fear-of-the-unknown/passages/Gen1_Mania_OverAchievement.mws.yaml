@@ -2,50 +2,63 @@
 ---
 format: 'mws/0.6'
 passage_id: 'Gen1_Mania_OverAchievement'
-# ../en-US.restext:1137 | "Over-Achievement"
+# ../en-US.restext:1126 | "Over-Achievement"
 title: 'restext://Gen1_Mania_OverAchievement_Title'
 layout: 'narration'
 nodes:
+- type: 'assign'
+  var: 'obsessionTokenClaimCount'
+  expr: 'obsessionTokenClaimCount + 1'
 # ../.source/FearoftheUnknown_Eng_v15.cs:16899
 - type: 'text'
-  # ../en-US.restext:1138 | "**Journal of** _name ille..."
+  # ../en-US.restext:1127 | "**Journal of** _name ille..."
   value: 'restext://Gen1_Mania_OverAchievement_Heading'
-# ../.source/FearoftheUnknown_Eng_v15.cs:16911
-- type: 'let'
-  var: '_rnd_overachieverBoast'
-  # ../en-US.restext:1139 | Gen1_Mania_OverAchievement_OverachieverBoast_1 | "I am nothing if not thorough."
-  # ../en-US.restext:1140 | Gen1_Mania_OverAchievement_OverachieverBoast_2 | "I sometimes cannot contai..."
-  expr: '["restext://Gen1_Mania_OverAchievement_OverachieverBoast_1", "restext://Gen1_Mania_OverAchievement_OverachieverBoast_2"].shuffled("Gen1_Mania_OverAchievement_OverachieverBoast")[0]'
 # ../.source/FearoftheUnknown_Eng_v15.cs:16909
 - type: 'break'
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:16911
+- type: 'let'
+  var: 'overachieverBoast'
+  # ../en-US.restext:1128 | Gen1_Mania_OverAchievement_OverachieverBoast_1 | "I am nothing if not thorough."
+  # ../en-US.restext:1129 | Gen1_Mania_OverAchievement_OverachieverBoast_2 | "I sometimes cannot contai..."
+  expr: '["restext://Gen1_Mania_OverAchievement_OverachieverBoast_1", "restext://Gen1_Mania_OverAchievement_OverachieverBoast_2"].shuffled("Gen1_Mania_OverAchievement_OverachieverBoast")[0]'
+# ../.source/FearoftheUnknown_Eng_v15.cs:16911
 - type: 'text'
-  # ../en-US.restext:1141 | "{_rnd_overachieverBoast} ..."
+  # ../en-US.restext:1130 | "{overachieverBoast} While..."
   value: 'restext://Gen1_Mania_OverAchievement_Narrative'
   lets:
-  - '_rnd_overachieverBoast'
+  - 'overachieverBoast'
 # ../.source/FearoftheUnknown_Eng_v15.cs:16914
 - type: 'break'
   style: 'paragraph'
+- type: 'switch'
+  on: 'round'
+  cases:
+  - match: 1
+    nodes:
+    - type: 'let'
+      var: 'nextPassage'
+      expr: '"Gen1_Mania_R1_Hub"' # ./Gen1_Mania_R1_Hub.mws.yaml
+  - match: 2
+    nodes:
+    - type: 'let'
+      var: 'nextPassage'
+      expr: '"Gen1_Mania_R2_Hub"' # ./Gen1_Mania_R2_Hub.mws.yaml
+  default:
+  - type: 'let'
+    var: 'nextPassage'
+    expr: '"Gen1_Mania_R3_Hub"' # ./Gen1_Mania_R3_Hub.mws.yaml
 # ../.source/FearoftheUnknown_Eng_v15.cs:16918
 - type: 'popup'
   layout: 'setup'
-  # ../en-US.restext:51 | "Click to return..."
+  # ../en-US.restext:49 | "Click to return..."
   label: 'restext://Click_Return'
-  target: '${round == 1 ? "Gen1_Mania_R1_Hub" : round == 2 ? "Gen1_Mania_R2_Hub" : "Gen1_Mania_R3_Hub"}' # ./Gen1_Mania_R1_Hub.mws.yaml, ./Gen1_Mania_R2_Hub.mws.yaml, ./Gen1_Mania_R3_Hub.mws.yaml
-  # ../en-US.restext:342 | "Close"
+  target: '${nextPassage}'
+  # ../en-US.restext:334 | "Close"
   okay: 'restext://UIButton_Close'
   snapshot: true
   content:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:16926
-  - type: 'assign'
-    var: 'obsessionTokenClaimCount'
-    expr: 'obsessionTokenClaimCount + 1'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:16934
-  - type: 'break'
-    style: 'paragraph'
   # ../.source/FearoftheUnknown_Eng_v15.cs:16938
   - type: 'text'
-    # ../en-US.restext:1142 | "**Immediately Gain 3VP** ..."
+    # ../en-US.restext:1131 | "**Immediately gain 3VP** ..."
     value: 'restext://Gen1_Mania_OverAchievement_Directive'

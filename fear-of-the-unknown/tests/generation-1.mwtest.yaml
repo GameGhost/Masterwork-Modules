@@ -1,0 +1,412 @@
+# Passage tests for the introduction and Generation 1 (the Witch Hunt), in play order: the hubs, the four tokens that
+# give an Obsession, the Family Plots, the execution, and the End of the Generation.
+# The format is in docs/passage-tests.md in the code repo; run them with `ModulePacker test`.
+format: 'mwtest/0.1'
+tests:
+- name: 'Round 1: each of the four tokens gives an Obsession and 1VP, and leads back to round 1'
+  start: Gen1_Mania_R1_Hub
+  vars:
+    playerCount: 4
+    players: ['A', 'B', 'C', 'D']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
+    townName: 'Rookford'
+    featuredPlayer: 'A'
+  steps:
+  - follow: { target: Gen1_Mania_FameToken_01_SignIn }
+  - follow: { target: Gen1_Mania_FameToken_02_Claimed, with: { player: 'A' } }
+  - expect: { vars: { obsessionTokenClaimCount: 1, tenVPTokenClaimed: true, obsession: { A: 'fame' } }, shows: [Reward_ImmediatelyGain1VP] }
+  - accept: Click_Return
+  - expect: { passage: Gen1_Mania_R1_Hub }
+  - follow: { target: Gen1_Mania_KnowledgeToken_01_SignIn }
+  - follow: { target: Gen1_Mania_KnowledgeToken_02_Claimed, with: { player: 'B' } }
+  - expect: { vars: { obsessionTokenClaimCount: 2, researchLevelTwoTokenClaimed: true, obsession: { B: 'knowledge' } }, shows: [Reward_ImmediatelyGain1VP] }
+  - accept: Click_Return
+  - expect: { passage: Gen1_Mania_R1_Hub }
+  - follow: { target: Gen1_Mania_ScienceToken_01_SignIn }
+  - follow: { target: Gen1_Mania_ScienceToken_02_Claimed, with: { player: 'C' } }
+  - expect: { vars: { obsessionTokenClaimCount: 3, insanityThreeTokenClaimed: true, obsession: { C: 'science' } }, shows: [Reward_ImmediatelyGain1VP] }
+  - accept: Click_Return
+  - expect: { passage: Gen1_Mania_R1_Hub }
+  - follow: { target: Gen1_Mania_RevengeToken_01_SignIn }
+  - follow: { target: Gen1_Mania_RevengeToken_02_Claimed, with: { player: 'D' } }
+  - expect: { vars: { obsessionTokenClaimCount: 4, creepyTokenClaimed: true, obsession: { D: 'revenge' } }, shows: [Reward_ImmediatelyGain1VP] }
+  - accept: Click_Return
+  - expect: { passage: Gen1_Mania_R1_Hub }
+
+- name: 'Round 1: a player who has an Obsession gains Creepy, and the token stays for the others'
+  start: Gen1_Mania_R1_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    townName: 'Rookford'
+    featuredPlayer: 'A'
+    obsessionTokenClaimCount: 1
+    researchLevelTwoTokenClaimed: true
+    obsession: { A: 'knowledge' }
+  steps:
+  - follow: { target: Gen1_Mania_FameToken_01_SignIn }
+  - follow: { target: Gen1_Mania_ObsessionAlreadyChosen, with: { player: 'A' } }
+  - accept: Click_Return
+  - expect: { passage: Gen1_Mania_R1_Hub, vars: { obsessionTokenClaimCount: 1, tenVPTokenClaimed: false }, offers: [{ target: Gen1_Mania_FameToken_01_SignIn }] }
+
+- name: 'Round 1: once every player has an Obsession, the next token is worth 3VP'
+  start: Gen1_Mania_R1_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    townName: 'Rookford'
+    featuredPlayer: 'A'
+    obsessionTokenClaimCount: 2
+    tenVPTokenClaimed: true
+    researchLevelTwoTokenClaimed: true
+    obsession: { A: 'knowledge', B: 'fame' }
+  steps:
+  - follow: { target: Gen1_Mania_ScienceToken_01_SignIn }
+  - expect: { passage: Gen1_Mania_OverAchievement, vars: { obsessionTokenClaimCount: 3, insanityThreeTokenClaimed: true }, shows: [Gen1_Mania_OverAchievement_Directive] }
+  - accept: Click_Return
+  - expect: { passage: Gen1_Mania_R1_Hub }
+
+- name: 'Round 1: an overtaken player is promised a Family Plot, and play goes back to round 1'
+  start: Gen1_Mania_R1_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    townName: 'Rookford'
+    featuredPlayer: 'A'
+  steps:
+  - follow: { target: Gen1_Mania_FamilyPlot_01_PlayerSelect }
+  - follow: { target: Gen1_Mania_FamilyPlot_02_Reward, with: { player: 'B' } }
+  - expect: { vars: { mobOvertookPlayer: true, familyPlotGained: { A: false, B: true } }, shows: [Gen1_Mania_FamilyPlot_02_Reward_Directive] }
+  - follow: Click_ToContinue
+  - expect: { passage: Gen1_Mania_R1_Hub }
+
+- name: 'Round 2: each of the four tokens gives an Obsession and 1VP, and leads back to round 2'
+  start: Gen1_Mania_R2_Hub
+  vars:
+    playerCount: 4
+    players: ['A', 'B', 'C', 'D']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
+    townName: 'Rookford'
+    featuredPlayer: 'A'
+  steps:
+  - follow: { target: Gen1_Mania_FameToken_01_SignIn }
+  - follow: { target: Gen1_Mania_FameToken_02_Claimed, with: { player: 'A' } }
+  - expect: { vars: { obsessionTokenClaimCount: 1, tenVPTokenClaimed: true, obsession: { A: 'fame' } }, shows: [Reward_ImmediatelyGain1VP] }
+  - accept: Click_Return
+  - expect: { passage: Gen1_Mania_R2_Hub }
+  - follow: { target: Gen1_Mania_KnowledgeToken_01_SignIn }
+  - follow: { target: Gen1_Mania_KnowledgeToken_02_Claimed, with: { player: 'B' } }
+  - expect: { vars: { obsessionTokenClaimCount: 2, researchLevelTwoTokenClaimed: true, obsession: { B: 'knowledge' } }, shows: [Reward_ImmediatelyGain1VP] }
+  - accept: Click_Return
+  - expect: { passage: Gen1_Mania_R2_Hub }
+  - follow: { target: Gen1_Mania_ScienceToken_01_SignIn }
+  - follow: { target: Gen1_Mania_ScienceToken_02_Claimed, with: { player: 'C' } }
+  - expect: { vars: { obsessionTokenClaimCount: 3, insanityThreeTokenClaimed: true, obsession: { C: 'science' } }, shows: [Reward_ImmediatelyGain1VP] }
+  - accept: Click_Return
+  - expect: { passage: Gen1_Mania_R2_Hub }
+  - follow: { target: Gen1_Mania_RevengeToken_01_SignIn }
+  - follow: { target: Gen1_Mania_RevengeToken_02_Claimed, with: { player: 'D' } }
+  - expect: { vars: { obsessionTokenClaimCount: 4, creepyTokenClaimed: true, obsession: { D: 'revenge' } }, shows: [Reward_ImmediatelyGain1VP] }
+  - accept: Click_Return
+  - expect: { passage: Gen1_Mania_R2_Hub }
+
+- name: 'Round 2: a player who has an Obsession gains Creepy, and the token stays for the others'
+  start: Gen1_Mania_R2_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    townName: 'Rookford'
+    featuredPlayer: 'A'
+    obsessionTokenClaimCount: 1
+    researchLevelTwoTokenClaimed: true
+    obsession: { A: 'knowledge' }
+  steps:
+  - follow: { target: Gen1_Mania_FameToken_01_SignIn }
+  - follow: { target: Gen1_Mania_ObsessionAlreadyChosen, with: { player: 'A' } }
+  - accept: Click_Return
+  - expect: { passage: Gen1_Mania_R2_Hub, vars: { obsessionTokenClaimCount: 1, tenVPTokenClaimed: false }, offers: [{ target: Gen1_Mania_FameToken_01_SignIn }] }
+
+- name: 'Round 2: once every player has an Obsession, the next token is worth 3VP'
+  start: Gen1_Mania_R2_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    townName: 'Rookford'
+    featuredPlayer: 'A'
+    obsessionTokenClaimCount: 2
+    tenVPTokenClaimed: true
+    researchLevelTwoTokenClaimed: true
+    obsession: { A: 'knowledge', B: 'fame' }
+  steps:
+  - follow: { target: Gen1_Mania_ScienceToken_01_SignIn }
+  - expect: { passage: Gen1_Mania_OverAchievement, vars: { obsessionTokenClaimCount: 3, insanityThreeTokenClaimed: true }, shows: [Gen1_Mania_OverAchievement_Directive] }
+  - accept: Click_Return
+  - expect: { passage: Gen1_Mania_R2_Hub }
+
+- name: 'Round 2: an overtaken player is promised a Family Plot, and play goes back to round 2'
+  start: Gen1_Mania_R2_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    townName: 'Rookford'
+    featuredPlayer: 'A'
+  steps:
+  - follow: { target: Gen1_Mania_FamilyPlot_01_PlayerSelect }
+  - follow: { target: Gen1_Mania_FamilyPlot_02_Reward, with: { player: 'B' } }
+  - expect: { vars: { mobOvertookPlayer: true, familyPlotGained: { A: false, B: true } }, shows: [Gen1_Mania_FamilyPlot_02_Reward_Directive] }
+  - follow: Click_ToContinue
+  - expect: { passage: Gen1_Mania_R2_Hub }
+
+- name: 'Two players bid for the choice of who dies'
+  start: Gen1_Mania_R2_Execution_01_Announcement
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    townName: 'Rookford'
+    featuredPlayer: 'A'
+  steps:
+  - follow: Click_ToContinue
+  - expect: { passage: Gen1_Mania_R2_Execution_02_Bid, shows: [Directive_TieBreak_LastThisRound] }
+
+- name: 'More than two players vote on who dies'
+  start: Gen1_Mania_R2_Execution_01_Announcement
+  vars:
+    playerCount: 4
+    players: ['A', 'B', 'C', 'D']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
+    townName: 'Rookford'
+    featuredPlayer: 'A'
+  steps:
+  - follow: Click_ToContinue
+  - expect: { passage: Gen1_Mania_R2_Execution_02_Vote }
+
+- name: 'Round 3: after the Blacksmith''s death, the Village Chronicle is turned to page 3'
+  start: Gen1_Mania_R3_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    townName: 'Rookford'
+    featuredPlayer: 'A'
+    killedTownsperson: 'blacksmith'
+  steps:
+  - expect: { shows: [Gen1_Mania_R3_Hub_Directive_TurnToPageThree], hides: [Gen1_Mania_R3_Hub_Directive_TurnToPageTwo] }
+
+- name: 'Round 3: each of the four tokens gives an Obsession and 1VP, and leads back to round 3'
+  start: Gen1_Mania_R3_Hub
+  vars:
+    playerCount: 4
+    players: ['A', 'B', 'C', 'D']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
+    townName: 'Rookford'
+    featuredPlayer: 'A'
+    killedTownsperson: 'blacksmith'
+  steps:
+  - follow: { target: Gen1_Mania_FameToken_01_SignIn }
+  - follow: { target: Gen1_Mania_FameToken_02_Claimed, with: { player: 'A' } }
+  - expect: { vars: { obsessionTokenClaimCount: 1, tenVPTokenClaimed: true, obsession: { A: 'fame' } }, shows: [Reward_ImmediatelyGain1VP] }
+  - accept: Click_Return
+  - expect: { passage: Gen1_Mania_R3_Hub }
+  - follow: { target: Gen1_Mania_KnowledgeToken_01_SignIn }
+  - follow: { target: Gen1_Mania_KnowledgeToken_02_Claimed, with: { player: 'B' } }
+  - expect: { vars: { obsessionTokenClaimCount: 2, researchLevelTwoTokenClaimed: true, obsession: { B: 'knowledge' } }, shows: [Reward_ImmediatelyGain1VP] }
+  - accept: Click_Return
+  - expect: { passage: Gen1_Mania_R3_Hub }
+  - follow: { target: Gen1_Mania_ScienceToken_01_SignIn }
+  - follow: { target: Gen1_Mania_ScienceToken_02_Claimed, with: { player: 'C' } }
+  - expect: { vars: { obsessionTokenClaimCount: 3, insanityThreeTokenClaimed: true, obsession: { C: 'science' } }, shows: [Reward_ImmediatelyGain1VP] }
+  - accept: Click_Return
+  - expect: { passage: Gen1_Mania_R3_Hub }
+  - follow: { target: Gen1_Mania_RevengeToken_01_SignIn }
+  - follow: { target: Gen1_Mania_RevengeToken_02_Claimed, with: { player: 'D' } }
+  - expect: { vars: { obsessionTokenClaimCount: 4, creepyTokenClaimed: true, obsession: { D: 'revenge' } }, shows: [Reward_ImmediatelyGain1VP] }
+  - accept: Click_Return
+  - expect: { passage: Gen1_Mania_R3_Hub }
+
+- name: 'Round 3: a player who has an Obsession gains Creepy, and the token stays for the others'
+  start: Gen1_Mania_R3_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    townName: 'Rookford'
+    featuredPlayer: 'A'
+    killedTownsperson: 'blacksmith'
+    obsessionTokenClaimCount: 1
+    researchLevelTwoTokenClaimed: true
+    obsession: { A: 'knowledge' }
+  steps:
+  - follow: { target: Gen1_Mania_FameToken_01_SignIn }
+  - follow: { target: Gen1_Mania_ObsessionAlreadyChosen, with: { player: 'A' } }
+  - accept: Click_Return
+  - expect: { passage: Gen1_Mania_R3_Hub, vars: { obsessionTokenClaimCount: 1, tenVPTokenClaimed: false }, offers: [{ target: Gen1_Mania_FameToken_01_SignIn }] }
+
+- name: 'Round 3: once every player has an Obsession, the next token is worth 3VP'
+  start: Gen1_Mania_R3_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    townName: 'Rookford'
+    featuredPlayer: 'A'
+    killedTownsperson: 'blacksmith'
+    obsessionTokenClaimCount: 2
+    tenVPTokenClaimed: true
+    researchLevelTwoTokenClaimed: true
+    obsession: { A: 'knowledge', B: 'fame' }
+  steps:
+  - follow: { target: Gen1_Mania_ScienceToken_01_SignIn }
+  - expect: { passage: Gen1_Mania_OverAchievement, vars: { obsessionTokenClaimCount: 3, insanityThreeTokenClaimed: true }, shows: [Gen1_Mania_OverAchievement_Directive] }
+  - accept: Click_Return
+  - expect: { passage: Gen1_Mania_R3_Hub }
+
+- name: 'Round 3: an overtaken player is promised a Family Plot, and play goes back to round 3'
+  start: Gen1_Mania_R3_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    townName: 'Rookford'
+    featuredPlayer: 'A'
+    killedTownsperson: 'blacksmith'
+  steps:
+  - follow: { target: Gen1_Mania_FamilyPlot_01_PlayerSelect }
+  - follow: { target: Gen1_Mania_FamilyPlot_02_Reward, with: { player: 'B' } }
+  - expect: { vars: { mobOvertookPlayer: true, familyPlotGained: { A: false, B: true } }, shows: [Gen1_Mania_FamilyPlot_02_Reward_Directive] }
+  - follow: Click_ToContinue
+  - expect: { passage: Gen1_Mania_R3_Hub }
+
+- name: 'Nobody overtaken: the letter can be about the execution'
+  start: Gen1_Mania_R3_GenerationEnd_01_ObsessionDraw
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    townName: 'Rookford'
+    featuredPlayer: 'A'
+    killedTownsperson: 'butcher'
+  draws:
+    Gen1_Mania_R3_GenerationEnd_01_ObsessionDraw_Next: ['Gen1_Mania_R3_GenerationEnd_04_ExecutionAftermath', 'Gen1_Mania_R3_GenerationEnd_04_MobAftermath']
+  steps:
+  - expect: { passage: Gen1_Mania_R3_GenerationEnd_04_ExecutionAftermath }
+
+- name: 'Somebody overtaken: the Family Plots come before the letter'
+  start: Gen1_Mania_R3_GenerationEnd_01_ObsessionDraw
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    townName: 'Rookford'
+    featuredPlayer: 'A'
+    mobOvertookPlayer: true
+    familyPlotGained: { B: true }
+  steps:
+  - expect: { passage: Gen1_Mania_R3_GenerationEnd_03_FearOfOurFamily }
+
+- name: 'After the Family Plots, the letter can be about the execution'
+  start: Gen1_Mania_R3_GenerationEnd_03_FearOfOurFamily
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    townName: 'Rookford'
+    featuredPlayer: 'A'
+    killedTownsperson: 'butcher'
+    mobOvertookPlayer: true
+    familyPlotGained: { B: true }
+  draws:
+    Gen1_Mania_R3_GenerationEnd_03_FearOfOurFamily_Next: ['Gen1_Mania_R3_GenerationEnd_04_ExecutionAftermath', 'Gen1_Mania_R3_GenerationEnd_04_MobAftermath']
+  steps:
+  - accept: Gen1_Mania_R3_GenerationEnd_03_FearOfOurFamily_Button
+  - expect: { passage: Gen1_Mania_R3_GenerationEnd_04_ExecutionAftermath }
+
+- name: 'After the Family Plots, the letter can be about the mob'
+  start: Gen1_Mania_R3_GenerationEnd_03_FearOfOurFamily
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    townName: 'Rookford'
+    featuredPlayer: 'A'
+    mobOvertookPlayer: true
+    familyPlotGained: { B: true }
+  draws:
+    Gen1_Mania_R3_GenerationEnd_03_FearOfOurFamily_Next: ['Gen1_Mania_R3_GenerationEnd_04_MobAftermath', 'Gen1_Mania_R3_GenerationEnd_04_ExecutionAftermath']
+  steps:
+  - accept: Gen1_Mania_R3_GenerationEnd_03_FearOfOurFamily_Button
+  - expect: { passage: Gen1_Mania_R3_GenerationEnd_04_MobAftermath }
+
+- name: 'The Butcher''s execution leads to Blame it on the Foreigners; unused tokens are returned'
+  start: Gen1_Mania_R3_GenerationEnd_04_ExecutionAftermath
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    townName: 'Rookford'
+    featuredPlayer: 'A'
+    killedTownsperson: 'butcher'
+    obsessionTokenClaimCount: 0
+  draws:
+    Gen1_Mania_R3_GenerationEnd_04_ExecutionAftermath_FeaturedPlayer: ['B', 'A']
+  steps:
+  - expect: { vars: { featuredPlayer: 'B' }, shows: [Gen1_Mania_R3_GenerationEnd_04_ExecutionAftermath_Title_ButcherKilled, Directive_EndGeneration_ReturnUnusedStorybookTokens] }
+  - follow: Gen1_Mania_R3_GenerationEnd_04_ExecutionAftermath_Click_ButcherKilled
+  - expect: { passage: Gen2_Foreign_R1_Intro_01_HexesAndHysteria }
+
+- name: 'The Blacksmith''s execution leads to the creature; with all four tokens claimed, none is left to return'
+  start: Gen1_Mania_R3_GenerationEnd_04_ExecutionAftermath
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    townName: 'Rookford'
+    featuredPlayer: 'A'
+    killedTownsperson: 'blacksmith'
+    obsessionTokenClaimCount: 4
+  draws:
+    Gen1_Mania_R3_GenerationEnd_04_ExecutionAftermath_FeaturedPlayer: ['B', 'A']
+  steps:
+  - expect: { vars: { featuredPlayer: 'B' }, shows: [Gen1_Mania_R3_GenerationEnd_04_ExecutionAftermath_Title_BlacksmithKilled, Directive_EndGeneration], hides: [Directive_EndGeneration_ReturnUnusedStorybookTokens] }
+  - follow: Gen1_Mania_R3_GenerationEnd_04_ExecutionAftermath_Click_BlacksmithKilled
+  - expect: { passage: Gen2_Creature_R1_Intro_01_TowardsCivility }
+
+- name: 'A mob that overtook nobody leads to Blame it on the Foreigners; with all four tokens claimed, none is left to return'
+  start: Gen1_Mania_R3_GenerationEnd_04_MobAftermath
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    townName: 'Rookford'
+    featuredPlayer: 'A'
+    mobOvertookPlayer: false
+    obsessionTokenClaimCount: 4
+  draws:
+    Gen1_Mania_R3_GenerationEnd_04_MobAftermath_FeaturedPlayer: ['B', 'A']
+  steps:
+  - expect: { vars: { featuredPlayer: 'B' }, shows: [Gen1_Mania_R3_GenerationEnd_04_MobAftermath_Title_NoPlayerOvertaken, Directive_EndGeneration], hides: [Directive_EndGeneration_ReturnUnusedStorybookTokens] }
+  - follow: Gen1_Mania_R3_GenerationEnd_04_MobAftermath_Click_NoPlayerOvertaken
+  - expect: { passage: Gen2_Foreign_R1_Intro_01_HexesAndHysteria }
+
+- name: 'A mob that overtook a player leads to the creature; unused tokens are returned'
+  start: Gen1_Mania_R3_GenerationEnd_04_MobAftermath
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    townName: 'Rookford'
+    featuredPlayer: 'A'
+    mobOvertookPlayer: true
+    obsessionTokenClaimCount: 3
+  draws:
+    Gen1_Mania_R3_GenerationEnd_04_MobAftermath_FeaturedPlayer: ['B', 'A']
+  steps:
+  - expect: { vars: { featuredPlayer: 'B' }, shows: [Gen1_Mania_R3_GenerationEnd_04_MobAftermath_Title_PlayerOvertaken, Directive_EndGeneration_ReturnUnusedStorybookTokens] }
+  - follow: Gen1_Mania_R3_GenerationEnd_04_MobAftermath_Click_PlayerOvertaken
+  - expect: { passage: Gen2_Creature_R1_Intro_01_TowardsCivility }
