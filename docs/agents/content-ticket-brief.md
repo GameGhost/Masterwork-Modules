@@ -46,7 +46,7 @@ Authors have little code experience, and a visual editor may show this logic lat
 - A warning about a penalty shows on every card the penalty applies to.
 - After a shared win, an ending names nobody.
 - The Angry Mob token "overtakes" a player when it reaches the player's space. In French, "rejoint", not "dépasse".
-- With two players a vote is a bid, so its result screen doesn't mention votes.
+- Where two players bid instead of voting, the result screen doesn't mention votes.
 
 ## Checks
 
