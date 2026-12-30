@@ -2,9 +2,9 @@
 ---
 format: 'mws/0.6'
 passage_id: 'Gen3_GloomyGothic_R3_Hub'
-# ../en-US.restext:323 | "A Taste of Evil"
+# ../en-US.restext:326 | "A Taste of Evil"
 title: 'restext://Title_TasteOfEvil'
-# ../en-US.restext:315 | "Late Years"
+# ../en-US.restext:318 | "Late Years"
 subtitle: 'restext://Title_LateYears'
 tags:
 - 'HUB'
@@ -110,6 +110,144 @@ nodes:
 - type: 'assign'
   var: 'round'
   expr: '12'
+- type: 'conditional'
+  if: '!gloomyGothicR3SetupDone'
+  then:
+  - type: 'assign'
+    var: 'gloomyGothicR3SetupDone'
+    expr: 'true'
+  - type: 'conditional'
+    conditions:
+    - if: 'winningFaction == "hunters" && hunterConfrontationWon'
+      then:
+      # ../.source/TheCostofDisease_Eng_v10.cs:20200
+      - type: 'popup'
+        layout: 'setup'
+        # ../en-US.restext:336 | "Accept"
+        okay: 'restext://UIButton_Accept'
+        header:
+        # ../.source/TheCostofDisease_Eng_v10.cs:20204
+        - type: 'image'
+          asset: 'image://setup/S1_Suspicious_Building'
+          style: 'setup-image'
+        content:
+        # ../.source/TheCostofDisease_Eng_v10.cs:20206
+        - type: 'text'
+          # ../en-US.restext:1212 | "Temporarily remove all Bu..."
+          value: 'restext://Gen3_GloomyGothic_R3_Hub_Directive_TurnToPageFifteen'
+        # ../.source/TheCostofDisease_Eng_v10.cs:20213
+        - type: 'break'
+          style: 'paragraph'
+        # ../.source/TheCostofDisease_Eng_v10.cs:20215
+        - type: 'conditional'
+          if: 'spotAExposureCount <= 1'
+          then:
+          # ../.source/TheCostofDisease_Eng_v10.cs:20219
+          - type: 'text'
+            # ../en-US.restext:1205 | "_Place the {spotABuilding..."
+            value: 'restext://Gen3_GloomyGothic_R3_Hub_Directive_PlaceTile_SpotA'
+            lets:
+            - 'spotABuildingText'
+          # ../.source/TheCostofDisease_Eng_v10.cs:20223
+          - type: 'break'
+        # ../.source/TheCostofDisease_Eng_v10.cs:20225
+        - type: 'conditional'
+          if: 'spotBExposureCount <= 1'
+          then:
+          # ../.source/TheCostofDisease_Eng_v10.cs:20229
+          - type: 'text'
+            # ../en-US.restext:1206 | "_Place the {spotBBuilding..."
+            value: 'restext://Gen3_GloomyGothic_R3_Hub_Directive_PlaceTile_SpotB'
+            lets:
+            - 'spotBBuildingText'
+          # ../.source/TheCostofDisease_Eng_v10.cs:20233
+          - type: 'break'
+        # ../.source/TheCostofDisease_Eng_v10.cs:20235
+        - type: 'conditional'
+          if: 'spotCExposureCount <= 1'
+          then:
+          # ../.source/TheCostofDisease_Eng_v10.cs:20239
+          - type: 'text'
+            # ../en-US.restext:1207 | "_Place the {spotCBuilding..."
+            value: 'restext://Gen3_GloomyGothic_R3_Hub_Directive_PlaceTile_SpotC'
+            lets:
+            - 'spotCBuildingText'
+          # ../.source/TheCostofDisease_Eng_v10.cs:20243
+          - type: 'break'
+    - if: 'winningFaction == "wolves" && vialUsedForChange'
+      then:
+      # ../.source/TheCostofDisease_Eng_v10.cs:20338
+      - type: 'popup'
+        layout: 'setup'
+        # ../en-US.restext:336 | "Accept"
+        okay: 'restext://UIButton_Accept'
+        header:
+        # ../.source/TheCostofDisease_Eng_v10.cs:20342
+        - type: 'image'
+          asset: 'image://setup/S1_Suspicious_Building'
+          style: 'setup-image'
+        content:
+        # ../.source/TheCostofDisease_Eng_v10.cs:20344
+        - type: 'text'
+          # ../en-US.restext:1204 | "Temporarily remove all Bu..."
+          value: 'restext://Gen3_GloomyGothic_R3_Hub_Directive_TurnToPageSeventeen'
+        # ../.source/TheCostofDisease_Eng_v10.cs:20351
+        - type: 'break'
+          style: 'paragraph'
+        # ../.source/TheCostofDisease_Eng_v10.cs:20353
+        - type: 'conditional'
+          if: 'spotAExposureCount <= 1'
+          then:
+          # ../.source/TheCostofDisease_Eng_v10.cs:20357
+          - type: 'text'
+            # ../en-US.restext:1205 | "_Place the {spotABuilding..."
+            value: 'restext://Gen3_GloomyGothic_R3_Hub_Directive_PlaceTile_SpotA'
+            lets:
+            - 'spotABuildingText'
+          # ../.source/TheCostofDisease_Eng_v10.cs:20361
+          - type: 'break'
+        # ../.source/TheCostofDisease_Eng_v10.cs:20363
+        - type: 'conditional'
+          if: 'spotBExposureCount <= 1'
+          then:
+          # ../.source/TheCostofDisease_Eng_v10.cs:20367
+          - type: 'text'
+            # ../en-US.restext:1206 | "_Place the {spotBBuilding..."
+            value: 'restext://Gen3_GloomyGothic_R3_Hub_Directive_PlaceTile_SpotB'
+            lets:
+            - 'spotBBuildingText'
+          # ../.source/TheCostofDisease_Eng_v10.cs:20371
+          - type: 'break'
+        # ../.source/TheCostofDisease_Eng_v10.cs:20373
+        - type: 'conditional'
+          if: 'spotCExposureCount <= 1'
+          then:
+          # ../.source/TheCostofDisease_Eng_v10.cs:20377
+          - type: 'text'
+            # ../en-US.restext:1207 | "_Place the {spotCBuilding..."
+            value: 'restext://Gen3_GloomyGothic_R3_Hub_Directive_PlaceTile_SpotC'
+            lets:
+            - 'spotCBuildingText'
+# Not in the source: this hub's Village Chronicle page has the Church that takes one of three amounts.
+- type: 'section'
+  # ../en-US.restext:135 | "**Church**"
+  title: 'restext://Heading_Church'
+  style: 'hub-card'
+  content:
+  - type: 'popup'
+    layout: 'note'
+    # ../en-US.restext:27 | "Click here"
+    label: 'restext://Click_ChurchExplanation'
+    # ../en-US.restext:337 | "Close"
+    okay: 'restext://UIButton_Close'
+    content:
+    - type: 'include_passage'
+      target: 'Shared_ChurchRules' # ./Shared_ChurchRules.mws.yaml
+  - type: 'text'
+    # ../en-US.restext:176 | " for an explanation of th..."
+    value: 'restext://Directive_ChurchExplanation_Fragment'
+- type: 'break'
+  style: 'paragraph'
 # ../.source/TheCostofDisease_Eng_v10.cs:20194
 - type: 'conditional'
   if: 'winningFaction == "hunters"'
@@ -118,69 +256,15 @@ nodes:
   - type: 'conditional'
     if: 'hunterConfrontationWon'
     then:
-    # ../.source/TheCostofDisease_Eng_v10.cs:20200
-    - type: 'popup'
-      layout: 'setup'
-      # ../en-US.restext:333 | "Accept"
-      okay: 'restext://UIButton_Accept'
-      header:
-      # ../.source/TheCostofDisease_Eng_v10.cs:20204
-      - type: 'image'
-        asset: 'image://setup/S1_Suspicious_Building'
-        style: 'setup-image'
-      content:
-      # ../.source/TheCostofDisease_Eng_v10.cs:20206
-      - type: 'text'
-        # ../en-US.restext:1209 | "Temporarily remove all Bu..."
-        value: 'restext://Gen3_GloomyGothic_R3_Hub_Directive_TurnToPageFifteen'
-      # ../.source/TheCostofDisease_Eng_v10.cs:20213
-      - type: 'break'
-        style: 'paragraph'
-      # ../.source/TheCostofDisease_Eng_v10.cs:20215
-      - type: 'conditional'
-        if: 'spotAExposureCount <= 1'
-        then:
-        # ../.source/TheCostofDisease_Eng_v10.cs:20219
-        - type: 'text'
-          # ../en-US.restext:1202 | "_Place the {spotABuilding..."
-          value: 'restext://Gen3_GloomyGothic_R3_Hub_Directive_PlaceTile_SpotA'
-          lets:
-          - 'spotABuildingText'
-        # ../.source/TheCostofDisease_Eng_v10.cs:20223
-        - type: 'break'
-      # ../.source/TheCostofDisease_Eng_v10.cs:20225
-      - type: 'conditional'
-        if: 'spotBExposureCount <= 1'
-        then:
-        # ../.source/TheCostofDisease_Eng_v10.cs:20229
-        - type: 'text'
-          # ../en-US.restext:1203 | "_Place the {spotBBuilding..."
-          value: 'restext://Gen3_GloomyGothic_R3_Hub_Directive_PlaceTile_SpotB'
-          lets:
-          - 'spotBBuildingText'
-        # ../.source/TheCostofDisease_Eng_v10.cs:20233
-        - type: 'break'
-      # ../.source/TheCostofDisease_Eng_v10.cs:20235
-      - type: 'conditional'
-        if: 'spotCExposureCount <= 1'
-        then:
-        # ../.source/TheCostofDisease_Eng_v10.cs:20239
-        - type: 'text'
-          # ../en-US.restext:1204 | "_Place the {spotCBuilding..."
-          value: 'restext://Gen3_GloomyGothic_R3_Hub_Directive_PlaceTile_SpotC'
-          lets:
-          - 'spotCBuildingText'
-        # ../.source/TheCostofDisease_Eng_v10.cs:20243
-        - type: 'break'
     # ../.source/TheCostofDisease_Eng_v10.cs:20250
     - type: 'section'
-      # ../en-US.restext:1210 | "**The Hunter's Haven**"
+      # ../en-US.restext:1213 | "**The Hunter's Haven**"
       title: 'restext://Gen3_GloomyGothic_R3_Hub_Heading_HuntersHaven'
       style: 'hub-card'
       content:
       # ../.source/TheCostofDisease_Eng_v10.cs:20257
       - type: 'text'
-        # ../en-US.restext:1211 | "Visiting the remodeled Hu..."
+        # ../en-US.restext:1214 | "Visiting the remodeled Hu..."
         value: 'restext://Gen3_GloomyGothic_R3_Hub_Directive_HuntersHaven'
       # ../.source/TheCostofDisease_Eng_v10.cs:20266
       - type: 'assign'
@@ -192,10 +276,10 @@ nodes:
       # ../.source/TheCostofDisease_Eng_v10.cs:20269
       - type: 'popup'
         layout: 'end_of_round'
-        # ../en-US.restext:1200 | "Click at the end of the G..."
+        # ../en-US.restext:1203 | "Click at the end of the G..."
         label: 'restext://Gen3_GloomyGothic_R3_Hub_Button'
         target: 'Gen3_Shared_R3_FinalScoring' # ./Gen3_Shared_R3_FinalScoring.mws.yaml
-        # ../en-US.restext:338 | "End of Round"
+        # ../en-US.restext:341 | "End of Round"
         okay: 'restext://UIButton_EndOfRound'
         onclose:
         - type: 'assign'
@@ -204,46 +288,46 @@ nodes:
         snapshot: true
         content:
         - type: 'text'
-          # ../en-US.restext:286 | "The Late Years of the Thi..."
+          # ../en-US.restext:289 | "The Late Years of the Thi..."
           value: 'restext://Round_GenerationIII_LateEnded'
         - type: 'break'
           style: 'paragraph'
         - type: 'text'
-          # ../en-US.restext:284 | "Perform any End of Round ..."
+          # ../en-US.restext:287 | "Perform any End of Round ..."
           value: 'restext://Round_EndOfRoundActions_Rule'
     else:
     # ../.source/TheCostofDisease_Eng_v10.cs:20277
     - type: 'section'
-      # ../en-US.restext:161 | "**Safe and Protected**"
+      # ../en-US.restext:163 | "**Safe and Protected**"
       title: 'restext://Heading_SafeAndProtected'
       style: 'hub-card'
       content:
       # ../.source/TheCostofDisease_Eng_v10.cs:20285
       - type: 'text'
-        # ../en-US.restext:1206 | "We have decided to believ..."
+        # ../en-US.restext:1209 | "We have decided to believ..."
         value: 'restext://Gen3_GloomyGothic_R3_Hub_Narrative_SafeAndProtected'
     # ../.source/TheCostofDisease_Eng_v10.cs:20290
     - type: 'section'
-      # ../en-US.restext:145 | "**The Hunter's Rest**"
+      # ../en-US.restext:147 | "**The Hunter's Rest**"
       title: 'restext://Heading_HuntersRest'
       style: 'hub-card'
       content:
       # ../.source/TheCostofDisease_Eng_v10.cs:20298
       - type: 'text'
-        # ../en-US.restext:97 | "You may only place a Serv..."
+        # ../en-US.restext:98 | "You may only place a Serv..."
         value: 'restext://Directive_ServantOnlyBuilding_Rule'
     # ../.source/TheCostofDisease_Eng_v10.cs:20302
     - type: 'break'
       style: 'paragraph'
     # ../.source/TheCostofDisease_Eng_v10.cs:20306
     - type: 'section'
-      # ../en-US.restext:1207 | "**Final Taxation**"
+      # ../en-US.restext:1210 | "**Final Taxation**"
       title: 'restext://Gen3_GloomyGothic_R3_Hub_Heading_FinalTaxation'
       style: 'hub-card'
       content:
       # ../.source/TheCostofDisease_Eng_v10.cs:20314
       - type: 'text'
-        # ../en-US.restext:1208 | "At the end of this round,..."
+        # ../en-US.restext:1211 | "At the end of this round,..."
         value: 'restext://Gen3_GloomyGothic_R3_Hub_Directive_FinalTaxation'
       # ../.source/TheCostofDisease_Eng_v10.cs:20323
       - type: 'assign'
@@ -255,10 +339,10 @@ nodes:
       # ../.source/TheCostofDisease_Eng_v10.cs:20326
       - type: 'popup'
         layout: 'end_of_round'
-        # ../en-US.restext:1200 | "Click at the end of the G..."
+        # ../en-US.restext:1203 | "Click at the end of the G..."
         label: 'restext://Gen3_GloomyGothic_R3_Hub_Button'
         target: 'Gen3_GloomyGothic_R3_HuntersTax' # ./Gen3_GloomyGothic_R3_HuntersTax.mws.yaml
-        # ../en-US.restext:338 | "End of Round"
+        # ../en-US.restext:341 | "End of Round"
         okay: 'restext://UIButton_EndOfRound'
         onclose:
         - type: 'assign'
@@ -267,92 +351,40 @@ nodes:
         snapshot: true
         content:
         - type: 'text'
-          # ../en-US.restext:286 | "The Late Years of the Thi..."
+          # ../en-US.restext:289 | "The Late Years of the Thi..."
           value: 'restext://Round_GenerationIII_LateEnded'
         - type: 'break'
           style: 'paragraph'
         - type: 'text'
-          # ../en-US.restext:284 | "Perform any End of Round ..."
+          # ../en-US.restext:287 | "Perform any End of Round ..."
           value: 'restext://Round_EndOfRoundActions_Rule'
   else:
   # ../.source/TheCostofDisease_Eng_v10.cs:20334
   - type: 'conditional'
     if: 'vialUsedForChange'
     then:
-    # ../.source/TheCostofDisease_Eng_v10.cs:20338
-    - type: 'popup'
-      layout: 'setup'
-      # ../en-US.restext:333 | "Accept"
-      okay: 'restext://UIButton_Accept'
-      header:
-      # ../.source/TheCostofDisease_Eng_v10.cs:20342
-      - type: 'image'
-        asset: 'image://setup/S1_Suspicious_Building'
-        style: 'setup-image'
-      content:
-      # ../.source/TheCostofDisease_Eng_v10.cs:20344
-      - type: 'text'
-        # ../en-US.restext:1201 | "Temporarily remove all Bu..."
-        value: 'restext://Gen3_GloomyGothic_R3_Hub_Directive_TurnToPageSeventeen'
-      # ../.source/TheCostofDisease_Eng_v10.cs:20351
-      - type: 'break'
-        style: 'paragraph'
-      # ../.source/TheCostofDisease_Eng_v10.cs:20353
-      - type: 'conditional'
-        if: 'spotAExposureCount <= 1'
-        then:
-        # ../.source/TheCostofDisease_Eng_v10.cs:20357
-        - type: 'text'
-          # ../en-US.restext:1202 | "_Place the {spotABuilding..."
-          value: 'restext://Gen3_GloomyGothic_R3_Hub_Directive_PlaceTile_SpotA'
-          lets:
-          - 'spotABuildingText'
-        # ../.source/TheCostofDisease_Eng_v10.cs:20361
-        - type: 'break'
-      # ../.source/TheCostofDisease_Eng_v10.cs:20363
-      - type: 'conditional'
-        if: 'spotBExposureCount <= 1'
-        then:
-        # ../.source/TheCostofDisease_Eng_v10.cs:20367
-        - type: 'text'
-          # ../en-US.restext:1203 | "_Place the {spotBBuilding..."
-          value: 'restext://Gen3_GloomyGothic_R3_Hub_Directive_PlaceTile_SpotB'
-          lets:
-          - 'spotBBuildingText'
-        # ../.source/TheCostofDisease_Eng_v10.cs:20371
-        - type: 'break'
-      # ../.source/TheCostofDisease_Eng_v10.cs:20373
-      - type: 'conditional'
-        if: 'spotCExposureCount <= 1'
-        then:
-        # ../.source/TheCostofDisease_Eng_v10.cs:20377
-        - type: 'text'
-          # ../en-US.restext:1204 | "_Place the {spotCBuilding..."
-          value: 'restext://Gen3_GloomyGothic_R3_Hub_Directive_PlaceTile_SpotC'
-          lets:
-          - 'spotCBuildingText'
     # ../.source/TheCostofDisease_Eng_v10.cs:20387
     - type: 'section'
-      # ../en-US.restext:162 | "**School for Hybridized I..."
+      # ../en-US.restext:164 | "**School for Hybridized I..."
       title: 'restext://Heading_SchoolForHybridizedIndividuals'
       style: 'hub-card'
       content:
       # ../.source/TheCostofDisease_Eng_v10.cs:20395
       - type: 'text'
-        # ../en-US.restext:1205 | "When visiting this buildi..."
+        # ../en-US.restext:1208 | "When visiting this buildi..."
         value: 'restext://Gen3_GloomyGothic_R3_Hub_Directive_SchoolForHybridizedIndividuals'
     # ../.source/TheCostofDisease_Eng_v10.cs:20401
     - type: 'break'
       style: 'paragraph'
     # ../.source/TheCostofDisease_Eng_v10.cs:20405
     - type: 'section'
-      # ../en-US.restext:143 | "**A Gift of Spawning**"
+      # ../en-US.restext:145 | "**A Gift of Spawning**"
       title: 'restext://Heading_GiftOfSpawning'
       style: 'hub-card'
       content:
       # ../.source/TheCostofDisease_Eng_v10.cs:20413
       - type: 'text'
-        # ../en-US.restext:282 | "At the end of the Generat..."
+        # ../en-US.restext:285 | "At the end of the Generat..."
         value: 'restext://Reward_MostOccultExperiments_SpawningPods'
       # ../.source/TheCostofDisease_Eng_v10.cs:20426
       - type: 'assign'
@@ -364,10 +396,10 @@ nodes:
       # ../.source/TheCostofDisease_Eng_v10.cs:20429
       - type: 'popup'
         layout: 'end_of_round'
-        # ../en-US.restext:1200 | "Click at the end of the G..."
+        # ../en-US.restext:1203 | "Click at the end of the G..."
         label: 'restext://Gen3_GloomyGothic_R3_Hub_Button'
         target: 'Gen3_GloomyGothic_R3_ResearchAward' # ./Gen3_GloomyGothic_R3_ResearchAward.mws.yaml
-        # ../en-US.restext:338 | "End of Round"
+        # ../en-US.restext:341 | "End of Round"
         okay: 'restext://UIButton_EndOfRound'
         onclose:
         - type: 'assign'
@@ -376,27 +408,27 @@ nodes:
         snapshot: true
         content:
         - type: 'text'
-          # ../en-US.restext:286 | "The Late Years of the Thi..."
+          # ../en-US.restext:289 | "The Late Years of the Thi..."
           value: 'restext://Round_GenerationIII_LateEnded'
         - type: 'break'
           style: 'paragraph'
         - type: 'text'
-          # ../en-US.restext:284 | "Perform any End of Round ..."
+          # ../en-US.restext:287 | "Perform any End of Round ..."
           value: 'restext://Round_EndOfRoundActions_Rule'
     else:
     # ../.source/TheCostofDisease_Eng_v10.cs:20437
     - type: 'section'
-      # ../en-US.restext:151 | "{icon:storybook} **Master..."
+      # ../en-US.restext:153 | "{icon:storybook} **Master..."
       title: 'restext://Heading_MasterworkCompletion'
       style: 'hub-card'
       content:
       # ../.source/TheCostofDisease_Eng_v10.cs:20446
       - type: 'text'
-        # ../en-US.restext:201 | "When a player completes t..."
+        # ../en-US.restext:204 | "When a player completes t..."
         value: 'restext://Masterwork_CompleteLead'
       # ../.source/TheCostofDisease_Eng_v10.cs:20447
       - type: 'link'
-        # ../en-US.restext:50 | "click here for a special ..."
+        # ../en-US.restext:51 | "click here for a special ..."
         label: 'restext://Click_SpecialMessage_Order'
         target: 'Gen3_GloomyGothic_MasterworkMessage' # ./Gen3_GloomyGothic_MasterworkMessage.mws.yaml
         snapshot: true
@@ -405,26 +437,26 @@ nodes:
       style: 'paragraph'
     # ../.source/TheCostofDisease_Eng_v10.cs:20454
     - type: 'section'
-      # ../en-US.restext:154 | "**MONSTER SPAWN**"
+      # ../en-US.restext:156 | "**MONSTER SPAWN**"
       title: 'restext://Heading_MonsterSpawn'
       style: 'hub-card'
       content:
       # ../.source/TheCostofDisease_Eng_v10.cs:20462
       - type: 'text'
-        # ../en-US.restext:257 | "The Town Hall of the vill..."
+        # ../en-US.restext:260 | "The Town Hall of the vill..."
         value: 'restext://Narrative_MonsterSpawn_Flavor'
     # ../.source/TheCostofDisease_Eng_v10.cs:20470
     - type: 'break'
       style: 'paragraph'
     # ../.source/TheCostofDisease_Eng_v10.cs:20474
     - type: 'section'
-      # ../en-US.restext:143 | "**A Gift of Spawning**"
+      # ../en-US.restext:145 | "**A Gift of Spawning**"
       title: 'restext://Heading_GiftOfSpawning'
       style: 'hub-card'
       content:
       # ../.source/TheCostofDisease_Eng_v10.cs:20482
       - type: 'text'
-        # ../en-US.restext:282 | "At the end of the Generat..."
+        # ../en-US.restext:285 | "At the end of the Generat..."
         value: 'restext://Reward_MostOccultExperiments_SpawningPods'
       # ../.source/TheCostofDisease_Eng_v10.cs:20495
       - type: 'assign'
@@ -436,10 +468,10 @@ nodes:
       # ../.source/TheCostofDisease_Eng_v10.cs:20498
       - type: 'popup'
         layout: 'end_of_round'
-        # ../en-US.restext:1200 | "Click at the end of the G..."
+        # ../en-US.restext:1203 | "Click at the end of the G..."
         label: 'restext://Gen3_GloomyGothic_R3_Hub_Button'
         target: 'Gen3_GloomyGothic_R3_ResearchAward' # ./Gen3_GloomyGothic_R3_ResearchAward.mws.yaml
-        # ../en-US.restext:338 | "End of Round"
+        # ../en-US.restext:341 | "End of Round"
         okay: 'restext://UIButton_EndOfRound'
         onclose:
         - type: 'assign'
@@ -448,10 +480,10 @@ nodes:
         snapshot: true
         content:
         - type: 'text'
-          # ../en-US.restext:286 | "The Late Years of the Thi..."
+          # ../en-US.restext:289 | "The Late Years of the Thi..."
           value: 'restext://Round_GenerationIII_LateEnded'
         - type: 'break'
           style: 'paragraph'
         - type: 'text'
-          # ../en-US.restext:284 | "Perform any End of Round ..."
+          # ../en-US.restext:287 | "Perform any End of Round ..."
           value: 'restext://Round_EndOfRoundActions_Rule'

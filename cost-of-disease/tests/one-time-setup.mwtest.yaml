@@ -1,0 +1,337 @@
+# Passage tests for the hubs' one-time setup: play arrives at a hub, goes to a page and comes back. The setup
+# popup shows on the first arrival only, and nothing it set up changes. The hubs without a page to come back
+# from are checked for their popup alone.
+# The format is in docs/passage-tests.md in the code repo; run them with `ModulePacker test`.
+format: 'mwtest/0.1'
+tests:
+- name: 'Yellow Fever, round 1: the start player is drawn once'
+  start: Gen1_Fever_R1_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    huntersAlignment: 'good'
+    suspicionMarkerSpace: 5
+  draws:
+    # A second draw would give Ada.
+    Gen1_Fever_R1_Hub_StartPlayer: [['B', 'A'], ['A', 'B']]
+    Gen1_Fever_CreepyEvent_03_Refuse_Next: 1
+  steps:
+  - expect:
+      vars: { startPlayer: 'B', suspicionMarkerSpace: 5 }
+      shows: [Gen1_Fever_R1_Hub_Directive_01, Gen1_Fever_R1_Hub_Directive_03]
+  - follow: Click_Here_Plain
+  - follow: { target: 'Gen1_Fever_CreepyEvent_02_Offer', with: { player: 'A' } }
+  - follow: Gen1_Fever_CreepyEvent_02_Offer_Choice_HuntersGood_Refuse
+  - follow: Click_Return
+  - expect:
+      passage: Gen1_Fever_R1_Hub
+      vars: { startPlayer: 'B', suspicionMarkerSpace: 5 }
+      hides: [Gen1_Fever_R1_Hub_Directive_01, Gen1_Fever_R1_Hub_Directive_03]
+
+- name: 'Yellow Fever, round 3: the new building''s page shows once'
+  start: Gen1_Fever_R3_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    huntersAlignment: 'good'
+    mayor: 'A'
+    mayorsBuilding: 'bank'
+  draws: { Gen1_Fever_CreepyEvent_03_Refuse_Next: 1 }
+  steps:
+  - expect: { shows: [Gen1_Fever_R3_Hub_Directive_MayorGains1VP] }
+  - follow: Click_Here_Plain
+  - follow: { target: 'Gen1_Fever_CreepyEvent_02_Offer', with: { player: 'A' } }
+  - follow: Gen1_Fever_CreepyEvent_02_Offer_Choice_HuntersGood_Refuse
+  - follow: Click_Return
+  - expect:
+      passage: Gen1_Fever_R3_Hub
+      hides: [Gen1_Fever_R3_Hub_Directive_MayorGains1VP]
+
+- name: 'Hospital, round 1: with four players the Suspicion Marker shifts once'
+  start: Gen2_Hospital_R1_Hub
+  vars:
+    playerCount: 4
+    players: ['A', 'B', 'C', 'D']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
+    mayorsBuilding: 'bank'
+    suspicionMarkerSpace: 9
+    symposiumField: 'biology'
+  steps:
+  - expect:
+      vars: { suspicionMarkerSpace: 8 }
+      shows: [Gen2_Hospital_R1_Hub_Directive_TurnToPageFour]
+  - follow: Gen2_Hospital_R1_Hub_Click_ScientificAdvances
+  - follow: { target: 'Gen2_Hospital_ThreeExperiments_02_Reward', with: { player: 'A' } }
+  - accept: Click_ToContinue
+  - expect:
+      passage: Gen2_Hospital_R1_Hub
+      vars: { suspicionMarkerSpace: 8 }
+      hides: [Gen2_Hospital_R1_Hub_Directive_TurnToPageFour]
+
+- name: 'Hospital, round 1: with three players the Suspicion Marker stays'
+  start: Gen2_Hospital_R1_Hub
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    mayorsBuilding: 'library'
+    suspicionMarkerSpace: 9
+    symposiumField: 'biology'
+  steps:
+  - expect:
+      vars: { suspicionMarkerSpace: 9 }
+      shows: [Gen2_Hospital_R1_Hub_Directive_TurnToPageFive, Directive_3Player_PassMarker]
+
+- name: 'Hospital, round 3: the new University''s page shows once'
+  start: Gen2_Hospital_R3_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    mayorsBuilding: 'bank'
+    symposiumField: 'biology'
+    symposiumOutcome: 'success'
+  steps:
+  - expect: { shows: [Gen2_Hospital_R3_Hub_Directive_TurnToPageSix] }
+  - follow: Gen2_Hospital_R3_Hub_Click_ScientificAdvances
+  - follow: { target: 'Gen2_Hospital_ThreeExperiments_02_Reward', with: { player: 'A' } }
+  - accept: Click_ToContinue
+  - expect:
+      passage: Gen2_Hospital_R3_Hub
+      hides: [Gen2_Hospital_R3_Hub_Directive_TurnToPageSix]
+
+- name: 'Hospital, round 3: no new page when the Symposium failed'
+  start: Gen2_Hospital_R3_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    mayorsBuilding: 'bank'
+    symposiumField: 'biology'
+    symposiumOutcome: 'failure'
+  steps:
+  - expect: { hides: [Gen2_Hospital_R3_Hub_Directive_TurnToPageSix, Gen2_Hospital_R3_Hub_Directive_TurnToPageSeven] }
+
+- name: 'Devastation, round 1: with two players the Suspicion Marker shifts by 2, once'
+  start: Gen2_Devastation_R1_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    suspicionMarkerSpace: 5
+  steps:
+  - expect:
+      vars: { suspicionMarkerSpace: 7 }
+      shows: [Gen2_Devastation_R1_Hub_Directive_SuspicionMarkerSpace_Fragment]
+  - follow: Click_HereForSpecialMessage_Period
+  - accept: Click_ToContinue
+  - expect:
+      passage: Gen2_Devastation_R1_Hub
+      vars: { suspicionMarkerSpace: 7 }
+      hides: [Gen2_Devastation_R1_Hub_Directive_SuspicionMarkerSpace_Fragment]
+
+- name: 'Devastation, round 1: with four players the Suspicion Marker shifts by 5'
+  start: Gen2_Devastation_R1_Hub
+  vars:
+    playerCount: 4
+    players: ['A', 'B', 'C', 'D']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
+    suspicionMarkerSpace: 5
+  steps:
+  - expect: { vars: { suspicionMarkerSpace: 10 } }
+
+- name: 'Devastation, round 2: the suspicious buildings are placed once'
+  start: Gen2_Devastation_R2_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    spotABuilding: 'hardwareStore'
+    spotBBuilding: 'bookStore'
+    spotCBuilding: 'warehouse'
+  steps:
+  - expect: { shows: [Gen2_Devastation_R2_Hub_Directive_01] }
+  - follow: Click_HereForSpecialMessage_Period
+  - accept: Click_ToContinue
+  - expect:
+      passage: Gen2_Devastation_R2_Hub
+      hides: [Gen2_Devastation_R2_Hub_Directive_01]
+
+- name: 'A Taste of Evil, round 1: the setup shows once'
+  start: Gen3_GloomyGothic_R1_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winningFaction: 'wolves'
+  steps:
+  - expect: { shows: [Gen3_GloomyGothic_R1_Hub_Directive_TurnToPageEighteen] }
+  - follow: Click_SpecialMessage_Order
+  - accept: Click_ToContinue
+  - expect:
+      passage: Gen3_GloomyGothic_R1_Hub
+      hides: [Gen3_GloomyGothic_R1_Hub_Directive_TurnToPageEighteen]
+
+- name: 'A Taste of Evil, round 3: page 15 once the players won the confrontation'
+  start: Gen3_GloomyGothic_R3_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    hunterConfrontationWon: true
+    winningFaction: 'hunters'
+  steps:
+  - expect:
+      vars: { gloomyGothicR3SetupDone: true }
+      shows: [Gen3_GloomyGothic_R3_Hub_Directive_TurnToPageFifteen, Gen3_GloomyGothic_R3_Hub_Heading_HuntersHaven]
+      hides: [Gen3_GloomyGothic_R3_Hub_Directive_TurnToPageSeventeen]
+
+- name: 'A Taste of Evil, round 3: page 17 once the vial was used for the change'
+  start: Gen3_GloomyGothic_R3_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    vialUsedForChange: true
+    winningFaction: 'wolves'
+  steps:
+  - expect:
+      vars: { gloomyGothicR3SetupDone: true }
+      shows: [Gen3_GloomyGothic_R3_Hub_Directive_TurnToPageSeventeen, Heading_SchoolForHybridizedIndividuals]
+      hides: [Gen3_GloomyGothic_R3_Hub_Directive_TurnToPageFifteen]
+
+- name: 'A Taste of Evil, round 3: no new page while evil rules'
+  start: Gen3_GloomyGothic_R3_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winningFaction: 'wolves'
+  steps:
+  - expect: { hides: [Gen3_GloomyGothic_R3_Hub_Directive_TurnToPageFifteen, Gen3_GloomyGothic_R3_Hub_Directive_TurnToPageSeventeen] }
+
+- name: 'The Crawl, round 1: the setup shows once'
+  start: Gen3_NoUniversity_R1_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    masterwork: { A: { name: 'Golem', focus: 'biology', type: 'creature', costKnowledge: 'occult' } }
+  steps:
+  - expect: { shows: [Gen3_NoUniversity_R1_Hub_Directive_TurnToPageEight] }
+  - follow: Click_Here_Period
+  - follow: { target: 'Gen3_NoUniversity_MasterworkRecipe_02_Recipe', with: { player: 'A' } }
+  - follow: Click_Return
+  - expect:
+      passage: Gen3_NoUniversity_R1_Hub
+      hides: [Gen3_NoUniversity_R1_Hub_Directive_TurnToPageEight]
+
+- name: 'The Crawl, round 3: the Creepy tokens are removed once'
+  start: Gen3_NoUniversity_R3_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    masterwork: { A: { name: 'Golem', focus: 'biology', type: 'creature', costKnowledge: 'occult' } }
+  steps:
+  - expect: { shows: [Gen3_NoUniversity_R3_Hub_Directive_RemoveCreepyTokens] }
+  - follow: Click_Here_Period
+  - follow: { target: 'Gen3_NoUniversity_MasterworkRecipe_02_Recipe', with: { player: 'A' } }
+  - follow: Click_Return
+  - expect:
+      passage: Gen3_NoUniversity_R3_Hub
+      hides: [Gen3_NoUniversity_R3_Hub_Directive_RemoveCreepyTokens]
+
+- name: 'Prosperity under the Order, round 1: with four players the Suspicion Marker shifts by 3, once'
+  start: Gen3_Prosperity_R1_Hub
+  vars:
+    playerCount: 4
+    players: ['A', 'B', 'C', 'D']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
+    suspicionMarkerSpace: 10
+    winningFaction: 'wolves'
+  steps:
+  - expect:
+      vars: { suspicionMarkerSpace: 7 }
+      shows: [Gen3_Prosperity_R1_Hub_Directive_TurnToPageSeventeen_Fragment]
+  - follow: Click_StorybookMessage
+  - accept: Click_ToContinue
+  - expect:
+      passage: Gen3_Prosperity_R1_Hub
+      vars: { suspicionMarkerSpace: 7 }
+      hides: [Gen3_Prosperity_R1_Hub_Directive_TurnToPageSeventeen_Fragment]
+
+- name: 'Prosperity under the Hunters, round 1: the Suspicion Marker stays'
+  start: Gen3_Prosperity_R1_Hub
+  vars:
+    playerCount: 4
+    players: ['A', 'B', 'C', 'D']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
+    suspicionMarkerSpace: 10
+    winningFaction: 'hunters'
+  steps:
+  - expect:
+      vars: { prosperityStarted: true, suspicionMarkerSpace: 10 }
+      shows: [Gen3_Prosperity_R1_Hub_Directive_TurnToPageFifteen]
+      hides: [Gen3_Prosperity_R1_Hub_Directive_TurnToPageSeventeen_Fragment]
+
+- name: 'The return of evil, round 3: the setup for a town overrun'
+  start: Gen3_Prosperity_R3_HubReturnOfEvil
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    townOverrun: true
+  steps:
+  - expect:
+      vars: { prosperityR3ReturnOfEvilSetupDone: true }
+      shows: [Gen3_Prosperity_R3_HubReturnOfEvil_Directive_TownOverrun_TurnToPageEighteen, Heading_MonsterSpawn]
+      hides: [Gen3_Prosperity_R3_HubReturnOfEvil_Directive_TownNotOverrun_TurnToPageEighteen]
+
+- name: 'The return of evil, round 3: the setup for a town that held'
+  start: Gen3_Prosperity_R3_HubReturnOfEvil
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+  steps:
+  - expect:
+      vars: { prosperityR3ReturnOfEvilSetupDone: true }
+      shows: [Gen3_Prosperity_R3_HubReturnOfEvil_Directive_TownNotOverrun_TurnToPageEighteen, Heading_MonsterSpawn]
+      hides: [Gen3_Prosperity_R3_HubReturnOfEvil_Directive_TownOverrun_TurnToPageEighteen]
+
+- name: 'Search for the Cure, round 1: with two players the Suspicion Marker shifts by 2'
+  start: Gen3_University_R1_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    suspicionMarkerSpace: 5
+  steps:
+  - expect:
+      vars: { suspicionMarkerSpace: 7, universityStarted: true }
+      shows: [Gen3_University_R1_Hub_Directive_TurnToPageTen]
+
+- name: 'Search for the Cure, round 1: with four players the Suspicion Marker shifts by 3'
+  start: Gen3_University_R1_Hub
+  vars:
+    playerCount: 4
+    players: ['A', 'B', 'C', 'D']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
+    suspicionMarkerSpace: 5
+  steps:
+  - expect: { vars: { suspicionMarkerSpace: 8 } }
+
+- name: 'Search for the Cure, round 3: the new page shows once the disease was cured'
+  start: Gen3_University_R3_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    ultimateDiseaseSucceeded: true
+  steps:
+  - expect:
+      vars: { universityR3SetupDone: true }
+      shows: [Gen3_University_R3_Hub_Directive]

@@ -2,9 +2,9 @@
 ---
 format: 'mws/0.6'
 passage_id: 'Gen3_University_R1_Hub'
-# ../en-US.restext:321 | "SEARCH FOR THE CURE"
+# ../en-US.restext:324 | "SEARCH FOR THE CURE"
 title: 'restext://Title_SearchForTheCure'
-# ../en-US.restext:308 | "Early Years"
+# ../en-US.restext:311 | "Early Years"
 subtitle: 'restext://Title_EarlyYears'
 tags:
 - 'HUB'
@@ -17,87 +17,85 @@ nodes:
     nodes:
     - type: 'let'
       var: 'playerCountText'
-      # ../en-US.restext:264 | "two"
+      # ../en-US.restext:267 | "two"
       expr: '"restext://Number_Two_Lower"'
   - match: 3
     nodes:
     - type: 'let'
       var: 'playerCountText'
-      # ../en-US.restext:263 | "three"
+      # ../en-US.restext:266 | "three"
       expr: '"restext://Number_Three_Lower"'
   default:
   - type: 'let'
     var: 'playerCountText'
-    # ../en-US.restext:262 | "four"
+    # ../en-US.restext:265 | "four"
     expr: '"restext://Number_Four_Lower"'
 # ../.source/TheCostofDisease_Eng_v10.cs:27579
 - type: 'assign'
   var: 'round'
   expr: '19'
 # ../.source/TheCostofDisease_Eng_v10.cs:27583
-- type: 'popup'
-  layout: 'setup'
-  # ../en-US.restext:333 | "Accept"
-  okay: 'restext://UIButton_Accept'
-  header:
-  # ../.source/TheCostofDisease_Eng_v10.cs:27587
-  - type: 'image'
-    asset: 'image://setup/AngryMobSetup1'
-    style: 'setup-image'
-  content:
-  # ../.source/TheCostofDisease_Eng_v10.cs:27589
-  - type: 'text'
-    # ../en-US.restext:1677 | "Turn to page **10** of th..."
-    value: 'restext://Gen3_University_R1_Hub_Directive_TurnToPageTen'
-  # ../.source/TheCostofDisease_Eng_v10.cs:27596
-  - type: 'break'
-  # ../.source/TheCostofDisease_Eng_v10.cs:27597
-  - type: 'text'
-    # ../en-US.restext:89 | "Place the Suspicion Marke..."
-    value: 'restext://Directive_PlaceSuspicionMarker_Lead'
-  # ../.source/TheCostofDisease_Eng_v10.cs:27600
-  - type: 'conditional'
-    if: '!universityStarted'
-    then:
-    # ../.source/TheCostofDisease_Eng_v10.cs:27602
-    - type: 'assign'
-      var: 'universityStarted'
-      expr: 'true'
-    # ../.source/TheCostofDisease_Eng_v10.cs:27603
-    - type: 'assign'
-      var: 'suspicionMarkerSpace'
-      expr: 'suspicionMarkerSpace + 2'
-    # ../.source/TheCostofDisease_Eng_v10.cs:27604
-    - type: 'switch'
-      on: 'playerCount'
-      cases:
-      - match: 4
-        nodes:
-        # ../.source/TheCostofDisease_Eng_v10.cs:27606
-        - type: 'assign'
-          var: 'suspicionMarkerSpace'
-          expr: 'suspicionMarkerSpace + 1'
-  # ../.source/TheCostofDisease_Eng_v10.cs:27613
-  - type: 'text'
-    # ../en-US.restext:1678 | "**{suspicionMarkerSpace}*..."
-    value: 'restext://Gen3_University_R1_Hub_Directive_SuspicionMarkerSpace_Fragment'
-  # ../.source/TheCostofDisease_Eng_v10.cs:27620
-  - type: 'conditional'
-    if: 'playerCount == 3'
-    then:
-    # ../.source/TheCostofDisease_Eng_v10.cs:27622
+- type: 'conditional'
+  if: '!universityStarted'
+  then:
+  - type: 'assign'
+    var: 'universityStarted'
+    expr: 'true'
+  # ../.source/TheCostofDisease_Eng_v10.cs:27603
+  - type: 'assign'
+    var: 'suspicionMarkerSpace'
+    expr: 'suspicionMarkerSpace + 2'
+  # ../.source/TheCostofDisease_Eng_v10.cs:27604
+  - type: 'switch'
+    on: 'playerCount'
+    cases:
+    - match: 4
+      nodes:
+      # ../.source/TheCostofDisease_Eng_v10.cs:27606
+      - type: 'assign'
+        var: 'suspicionMarkerSpace'
+        expr: 'suspicionMarkerSpace + 1'
+  - type: 'popup'
+    layout: 'setup'
+    # ../en-US.restext:336 | "Accept"
+    okay: 'restext://UIButton_Accept'
+    header:
+    # ../.source/TheCostofDisease_Eng_v10.cs:27587
+    - type: 'image'
+      asset: 'image://setup/AngryMobSetup1'
+      style: 'setup-image'
+    content:
+    # ../.source/TheCostofDisease_Eng_v10.cs:27589
     - type: 'text'
-      # ../en-US.restext:69 | "Then, since this is a 3-p..."
-      value: 'restext://Directive_3Player_PassMarker_B'
+      # ../en-US.restext:1680 | "Turn to page **10** of th..."
+      value: 'restext://Gen3_University_R1_Hub_Directive_TurnToPageTen'
+    # ../.source/TheCostofDisease_Eng_v10.cs:27596
+    - type: 'break'
+    # ../.source/TheCostofDisease_Eng_v10.cs:27597
+    - type: 'text'
+      # ../en-US.restext:90 | "Place the Suspicion Marke..."
+      value: 'restext://Directive_PlaceSuspicionMarker_Lead'
+    # ../.source/TheCostofDisease_Eng_v10.cs:27613
+    - type: 'text'
+      # ../en-US.restext:1681 | "**{suspicionMarkerSpace}*..."
+      value: 'restext://Gen3_University_R1_Hub_Directive_SuspicionMarkerSpace_Fragment'
+    # ../.source/TheCostofDisease_Eng_v10.cs:27620
+    - type: 'conditional'
+      if: 'playerCount == 3'
+      then:
+      # ../.source/TheCostofDisease_Eng_v10.cs:27622
+      - type: 'text'
+        # ../en-US.restext:70 | "Then, since this is a 3-p..."
+        value: 'restext://Directive_3Player_PassMarker_B'
 # ../.source/TheCostofDisease_Eng_v10.cs:27630
 - type: 'section'
-  # ../en-US.restext:155 | "**Nobel Prize in Medicine**"
+  # ../en-US.restext:157 | "**Nobel Prize in Medicine**"
   title: 'restext://Heading_NobelPrizeInMedicine'
   style: 'hub-card'
   content:
   # ../.source/TheCostofDisease_Eng_v10.cs:27638
   - type: 'text'
-    # ../en-US.restext:260 | "The scientific world has ..."
+    # ../en-US.restext:263 | "The scientific world has ..."
     value: 'restext://Narrative_ScientificWorldNotices'
     lets:
     - 'playerCountText'
@@ -106,20 +104,20 @@ nodes:
     style: 'paragraph'
   # ../.source/TheCostofDisease_Eng_v10.cs:27649
   - type: 'text'
-    # ../en-US.restext:280 | "At the End of the Generat..."
+    # ../en-US.restext:283 | "At the End of the Generat..."
     value: 'restext://Reward_LeastCreepy_NobelPrize_Lose7VP'
 # ../.source/TheCostofDisease_Eng_v10.cs:27662
 - type: 'break'
   style: 'paragraph'
 # ../.source/TheCostofDisease_Eng_v10.cs:27666
 - type: 'section'
-  # ../en-US.restext:157 | "**Perfect Mental Balance**"
+  # ../en-US.restext:159 | "**Perfect Mental Balance**"
   title: 'restext://Heading_PerfectMentalBalance'
   style: 'hub-card'
   content:
   # ../.source/TheCostofDisease_Eng_v10.cs:27674
   - type: 'text'
-    # ../en-US.restext:279 | "At the end of the Generat..."
+    # ../en-US.restext:282 | "At the end of the Generat..."
     value: 'restext://Reward_InsanityTrackSpace_5VP'
   # ../.source/TheCostofDisease_Eng_v10.cs:27686
   - type: 'break'
@@ -127,10 +125,10 @@ nodes:
   # ../.source/TheCostofDisease_Eng_v10.cs:27690
   - type: 'popup'
     layout: 'end_of_round'
-    # ../en-US.restext:38 | "Click here at the end of ..."
+    # ../en-US.restext:39 | "Click here at the end of ..."
     label: 'restext://Click_EndRound_NextRound'
     target: 'Gen3_University_R1_CompetitiveAssessment' # ./Gen3_University_R1_CompetitiveAssessment.mws.yaml
-    # ../en-US.restext:338 | "End of Round"
+    # ../en-US.restext:341 | "End of Round"
     okay: 'restext://UIButton_EndOfRound'
     onclose:
     - type: 'assign'
@@ -139,10 +137,10 @@ nodes:
     snapshot: true
     content:
     - type: 'text'
-      # ../en-US.restext:285 | "The Early Years of the Th..."
+      # ../en-US.restext:288 | "The Early Years of the Th..."
       value: 'restext://Round_GenerationIII_EarlyEnded'
     - type: 'break'
       style: 'paragraph'
     - type: 'text'
-      # ../en-US.restext:292 | "Then, perform all Start o..."
+      # ../en-US.restext:295 | "Then, perform all Start o..."
       value: 'restext://Round_StartMiddleYears_Rule'

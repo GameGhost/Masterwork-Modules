@@ -2,7 +2,7 @@
 ---
 format: 'mws/0.6'
 passage_id: 'Gen3_Prosperity_AngryMobMessage'
-# ../en-US.restext:1484 | "A Frightful Day"
+# ../en-US.restext:1487 | "A Frightful Day"
 title: 'restext://Gen3_Prosperity_AngryMobMessage_Title'
 tags:
 - 'ck2'
@@ -12,64 +12,60 @@ nodes:
 - type: 'let'
   var: 'angryMobStory'
   expr: '["werewolfVisit", "screamingWoman"][rand_between(0, 1, "Gen3_Prosperity_AngryMobMessage_AngryMobStory")]'
-# ../.source/TheCostofDisease_Eng_v10.cs:24151
-- type: 'assign'
-  var: 'generationThreeSetupShown'
-  expr: 'true'
 # ../.source/TheCostofDisease_Eng_v10.cs:24153
 - type: 'conditional'
   if: 'angryMobStory == "werewolfVisit"'
   then:
   # ../.source/TheCostofDisease_Eng_v10.cs:24155
   - type: 'text'
-    # ../en-US.restext:1489 | "There were moments when t..."
+    # ../en-US.restext:1492 | "There were moments when t..."
     value: 'restext://Gen3_Prosperity_AngryMobMessage_Narrative_01'
   # ../.source/TheCostofDisease_Eng_v10.cs:24160
   - type: 'break'
     style: 'paragraph'
   # ../.source/TheCostofDisease_Eng_v10.cs:24162
   - type: 'text'
-    # ../en-US.restext:1490 | "As such, it was a calm Su..."
+    # ../en-US.restext:1493 | "As such, it was a calm Su..."
     value: 'restext://Gen3_Prosperity_AngryMobMessage_Narrative_02'
   # ../.source/TheCostofDisease_Eng_v10.cs:24164
   - type: 'break'
     style: 'paragraph'
   # ../.source/TheCostofDisease_Eng_v10.cs:24166
   - type: 'text'
-    # ../en-US.restext:1491 | "He placed the scrap onto ..."
+    # ../en-US.restext:1494 | "He placed the scrap onto ..."
     value: 'restext://Gen3_Prosperity_AngryMobMessage_Narrative_03'
   # ../.source/TheCostofDisease_Eng_v10.cs:24169
   - type: 'break'
     style: 'paragraph'
   # ../.source/TheCostofDisease_Eng_v10.cs:24171
   - type: 'text'
-    # ../en-US.restext:1492 | "Another good servant gone..."
+    # ../en-US.restext:1495 | "Another good servant gone..."
     value: 'restext://Gen3_Prosperity_AngryMobMessage_Narrative_04'
   else:
   # ../.source/TheCostofDisease_Eng_v10.cs:24177
   - type: 'text'
-    # ../en-US.restext:1485 | "To be awakened early morn..."
+    # ../en-US.restext:1488 | "To be awakened early morn..."
     value: 'restext://Gen3_Prosperity_AngryMobMessage_Narrative_05'
   # ../.source/TheCostofDisease_Eng_v10.cs:24179
   - type: 'break'
     style: 'paragraph'
   # ../.source/TheCostofDisease_Eng_v10.cs:24181
   - type: 'text'
-    # ../en-US.restext:1486 | "A woman in a modest blue ..."
+    # ../en-US.restext:1489 | "A woman in a modest blue ..."
     value: 'restext://Gen3_Prosperity_AngryMobMessage_Narrative_06'
   # ../.source/TheCostofDisease_Eng_v10.cs:24182
   - type: 'break'
     style: 'paragraph'
   # ../.source/TheCostofDisease_Eng_v10.cs:24184
   - type: 'text'
-    # ../en-US.restext:1487 | "A monster stood nearby, c..."
+    # ../en-US.restext:1490 | "A monster stood nearby, c..."
     value: 'restext://Gen3_Prosperity_AngryMobMessage_Narrative_07'
   # ../.source/TheCostofDisease_Eng_v10.cs:24188
   - type: 'break'
     style: 'paragraph'
   # ../.source/TheCostofDisease_Eng_v10.cs:24190
   - type: 'text'
-    # ../en-US.restext:1488 | "Perhaps it was unavoidabl..."
+    # ../en-US.restext:1491 | "Perhaps it was unavoidabl..."
     value: 'restext://Gen3_Prosperity_AngryMobMessage_Narrative_08'
 # ../.source/TheCostofDisease_Eng_v10.cs:24193
 - type: 'break'
@@ -77,10 +73,10 @@ nodes:
 # ../.source/TheCostofDisease_Eng_v10.cs:24197
 - type: 'popup'
   layout: 'setup'
-  # ../en-US.restext:29 | "Click to continue..."
+  # ../en-US.restext:30 | "Click to continue..."
   label: 'restext://Click_ToContinue'
   target: '${round == 13 ? "Gen3_Prosperity_R1_Hub" : round == 14 ? "Gen3_Prosperity_R2_Hub" : "Gen3_Prosperity_R3_Hub"}' # ./Gen3_Prosperity_R1_Hub.mws.yaml, ./Gen3_Prosperity_R2_Hub.mws.yaml, ./Gen3_Prosperity_R3_Hub.mws.yaml
-  # ../en-US.restext:334 | "Close"
+  # ../en-US.restext:337 | "Close"
   okay: 'restext://UIButton_Close'
   snapshot: true
   header:
@@ -91,7 +87,7 @@ nodes:
   content:
   # ../.source/TheCostofDisease_Eng_v10.cs:24231
   - type: 'text'
-    # ../en-US.restext:1493 | "Return a Servant to Lost. "
+    # ../en-US.restext:1496 | "Return a Servant to Lost. "
     value: 'restext://Gen3_Prosperity_AngryMobMessage_Directive_01'
   # ../.source/TheCostofDisease_Eng_v10.cs:24232
   - type: 'conditional'
@@ -103,7 +99,7 @@ nodes:
       expr: 'rand_between(2, 3, "Gen3_Prosperity_AngryMobMessage_AngryMobVPLoss")'
     # ../.source/TheCostofDisease_Eng_v10.cs:24234
     - type: 'text'
-      # ../en-US.restext:1494 | "Then lose **{_rnd_angryMo..."
+      # ../en-US.restext:1497 | "Then lose **{_rnd_angryMo..."
       value: 'restext://Gen3_Prosperity_AngryMobMessage_Directive_02'
       lets:
       - '_rnd_angryMobVPLoss'
@@ -112,5 +108,5 @@ nodes:
     style: 'paragraph'
   # ../.source/TheCostofDisease_Eng_v10.cs:24244
   - type: 'text'
-    # ../en-US.restext:1495 | "Move your {icon:creepy_ic..."
+    # ../en-US.restext:1498 | "Move your {icon:creepy_ic..."
     value: 'restext://Gen3_Prosperity_AngryMobMessage_Directive_03'
