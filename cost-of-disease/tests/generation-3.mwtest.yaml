@@ -758,6 +758,32 @@ tests:
   - accept: Click_ToContinue
   - expect: { passage: Gen3_NoUniversity_R3_Hub }
 
+- name: 'Two players who bid for electricity read nothing about a vote'
+  start: Gen3_NoUniversity_R2_ElectricityVote_04_Obtained
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 17
+    noImmortalityCards: true
+  steps:
+  - expect:
+      shows: [Gen3_NoUniversity_R2_ElectricityVote_04_Obtained_Directive_TwoPlayers]
+      hides: [Gen3_NoUniversity_R2_ElectricityVote_04_Obtained_Directive_01, Gen3_NoUniversity_R2_ElectricityVote_04_Obtained_Directive_02]
+
+- name: 'Three players who voted for electricity read what their vote costs'
+  start: Gen3_NoUniversity_R2_ElectricityVote_04_Obtained
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    round: 17
+    noImmortalityCards: true
+  steps:
+  - expect:
+      shows: [Gen3_NoUniversity_R2_ElectricityVote_04_Obtained_Directive_01, Gen3_NoUniversity_R2_ElectricityVote_04_Obtained_Directive_02]
+      hides: [Gen3_NoUniversity_R2_ElectricityVote_04_Obtained_Directive_TwoPlayers]
+
 - name: 'Without electricity and no Immortality card, round 3 starts'
   start: Gen3_NoUniversity_R2_ElectricityVote_04_Refused
   vars:
