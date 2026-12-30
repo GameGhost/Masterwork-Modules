@@ -283,3 +283,25 @@ tests:
     round: 19
   steps:
   - expect: { shows: [Gen3_Peace_R1_Famine_04_NewMeat_Prompt_Vote], hides: [Gen3_Peace_R1_Famine_04_NewMeat_Prompt_Bid] }
+
+- name: 'One player has a wooden figure: they return it and gain 2 weapons'
+  start: Gen3_Peace_R1_WoodenFigure
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    oldManVisitCount: 1
+  steps:
+  - expect: { shows: [Gen3_Peace_R1_WoodenFigure_Directive_OneFigure], hides: [Gen3_Peace_R1_WoodenFigure_Directive_SeveralFigures] }
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Peace_Battle_01_Fight }
+
+- name: 'Two players have a wooden figure: each returns theirs and gains 1 weapon'
+  start: Gen3_Peace_R1_WoodenFigure
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    oldManVisitCount: 2
+  steps:
+  - expect: { shows: [Gen3_Peace_R1_WoodenFigure_Directive_SeveralFigures], hides: [Gen3_Peace_R1_WoodenFigure_Directive_OneFigure] }
