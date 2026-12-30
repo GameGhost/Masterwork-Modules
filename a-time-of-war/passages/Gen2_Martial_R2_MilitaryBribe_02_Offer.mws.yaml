@@ -24,9 +24,15 @@ nodes:
   # ../en-US.restext:1851 | "Once all players are read..."
   value: 'restext://Gen2_Martial_R2_MilitaryBribe_02_Offer_Directive_02'
 # $1 to $3 with two players, $2 to $6 with three and $3 to $6 with four.
+- type: 'let'
+  var: 'lowestCost'
+  expr: 'playerCount - 1'
+- type: 'let'
+  var: 'highestCost'
+  expr: 'playerCount == 2 ? 3 : 6'
 - type: 'assign'
   var: 'militaryBribeCost'
-  expr: 'rand_between(playerCount - 1, playerCount == 2 ? 3 : 6, "Gen2_Martial_R2_MilitaryBribe_02_Offer_MilitaryBribeCost")'
+  expr: 'rand_between(lowestCost, highestCost, "Gen2_Martial_R2_MilitaryBribe_02_Offer_MilitaryBribeCost")'
 # ../.source/ATimeofWar_Eng_v8.cs:27079
 - type: 'break'
   style: 'paragraph'

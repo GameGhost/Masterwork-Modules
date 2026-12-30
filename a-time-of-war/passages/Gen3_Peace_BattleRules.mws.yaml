@@ -88,5 +88,23 @@ nodes:
 - type: 'link'
   # ../en-US.restext:32 | "Click to return..."
   label: 'restext://Click_Return'
-  target: '${round == 19 ? "Gen3_Peace_R1_Hub" : round == 20 ? "Gen3_Peace_R2_Hub" : "Gen3_Peace_R3_Hub"}' # ./Gen3_Peace_R1_Hub.mws.yaml, ./Gen3_Peace_R2_Hub.mws.yaml, ./Gen3_Peace_R3_Hub.mws.yaml
+  target: '${nextPassage}'
   snapshot: false
+  onclick:
+  - type: 'switch'
+    on: 'round'
+    cases:
+    - match: 19
+      nodes:
+      - type: 'let'
+        var: 'nextPassage'
+        expr: '"Gen3_Peace_R1_Hub"' # ./Gen3_Peace_R1_Hub.mws.yaml
+    - match: 20
+      nodes:
+      - type: 'let'
+        var: 'nextPassage'
+        expr: '"Gen3_Peace_R2_Hub"' # ./Gen3_Peace_R2_Hub.mws.yaml
+    default:
+    - type: 'let'
+      var: 'nextPassage'
+      expr: '"Gen3_Peace_R3_Hub"' # ./Gen3_Peace_R3_Hub.mws.yaml

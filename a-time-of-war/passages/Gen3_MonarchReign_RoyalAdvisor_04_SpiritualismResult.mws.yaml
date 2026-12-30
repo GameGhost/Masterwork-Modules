@@ -41,10 +41,28 @@ nodes:
   layout: 'setup'
   # ../en-US.restext:22 | "Click to continue..."
   label: 'restext://Click_ToContinue'
-  target: '${round == 16 ? "Gen3_MonarchReign_R1_Hub" : round == 17 ? "Gen3_MonarchReign_R2_Hub" : "Gen3_MonarchReign_R3_Hub"}' # ./Gen3_MonarchReign_R1_Hub.mws.yaml, ./Gen3_MonarchReign_R2_Hub.mws.yaml, ./Gen3_MonarchReign_R3_Hub.mws.yaml
+  target: '${nextPassage}'
   # ../en-US.restext:275 | "Close"
   okay: 'restext://UIButton_Close'
   snapshot: true
+  onclose:
+  - type: 'switch'
+    on: 'round'
+    cases:
+    - match: 16
+      nodes:
+      - type: 'let'
+        var: 'nextPassage'
+        expr: '"Gen3_MonarchReign_R1_Hub"' # ./Gen3_MonarchReign_R1_Hub.mws.yaml
+    - match: 17
+      nodes:
+      - type: 'let'
+        var: 'nextPassage'
+        expr: '"Gen3_MonarchReign_R2_Hub"' # ./Gen3_MonarchReign_R2_Hub.mws.yaml
+    default:
+    - type: 'let'
+      var: 'nextPassage'
+      expr: '"Gen3_MonarchReign_R3_Hub"' # ./Gen3_MonarchReign_R3_Hub.mws.yaml
   header:
   # ../.source/ATimeofWar_Eng_v8.cs:28528
   - type: 'image'
