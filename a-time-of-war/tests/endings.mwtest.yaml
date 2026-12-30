@@ -189,3 +189,73 @@ tests:
     decreeBonusKind: 'benevolent'
   steps:
   - expect: { passage: Ending_RoyalPraise, shows: [Ending_RoyalPraise_Narrative_AgainstCostlyBarracks, Ending_RoyalPraise_Narrative_RetainPower, Ending_RoyalPraise_Narrative_NeverFaltered], hides: [Ending_RoyalPraise_Narrative_RefusedWrongSideBarracks, Ending_RoyalPraise_Narrative_InspireRebellion, Ending_RoyalPraise_Narrative_PeacefulTransition] }
+
+- name: 'With a shared win, the ending Giant Success names no one'
+  start: Ending_Start
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    leaders: ['A', 'B']
+    winner: ''
+    townName: 'Ashford'
+    newMeatName: 'Goulash'
+    Ending_Start_next: 'Ending_GiantSuccess'
+  steps:
+  - expect: { passage: Ending_GiantSuccess, shows: [Ending_GiantSuccess_Narrative_02_SharedWin], hides: [FinalScoring_Winner_TheFamily] }
+
+- name: 'With a shared win, the ending Wrinkle Within Time names no one'
+  start: Ending_Start
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    leaders: ['A', 'B']
+    winner: ''
+    townName: 'Ashford'
+    newMeatName: 'Goulash'
+    Ending_Start_next: 'Ending_WrinkleWithinTime'
+  steps:
+  - expect: { passage: Ending_WrinkleWithinTime, shows: [Ending_WrinkleWithinTime_Narrative_03_SharedWin], hides: [FinalScoring_Winner_TheFamily] }
+
+- name: 'With a shared win, the ending Tipping The Scales names no one'
+  start: Ending_Start
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    leaders: ['A', 'B']
+    winner: ''
+    townName: 'Ashford'
+    newMeatName: 'Goulash'
+    Ending_Start_next: 'Ending_TippingTheScales'
+  steps:
+  - expect: { passage: Ending_TippingTheScales, shows: [Ending_TippingTheScales_Narrative_04_SharedWin], hides: [FinalScoring_Winner_TheFamily] }
+
+- name: 'With a shared win, the ending History Of Applied Sciences names no one'
+  start: Ending_Start
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    leaders: ['A', 'B']
+    winner: ''
+    townName: 'Ashford'
+    newMeatName: 'Goulash'
+    Ending_Start_next: 'Ending_HistoryOfAppliedSciences'
+  steps:
+  - expect: { passage: Ending_HistoryOfAppliedSciences, shows: [Ending_HistoryOfAppliedSciences_Narrative_01_SharedWin, Ending_HistoryOfAppliedSciences_Narrative_QuestionOne_SharedWin, Ending_HistoryOfAppliedSciences_Narrative_QuestionThree_SharedWin], hides: [FinalScoring_Winner_TheFamily] }
+
+- name: 'With a shared win, the ending Local Legend names no one'
+  start: Ending_Start
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    leaders: ['A', 'B']
+    winner: ''
+    townName: 'Ashford'
+    newMeatName: 'Goulash'
+    Ending_Start_next: 'Ending_LocalLegend'
+  steps:
+  - expect: { passage: Ending_LocalLegend, shows: [Ending_LocalLegend_Narrative_01_SharedWin, Ending_LocalLegend_Narrative_04_SharedWin], hides: [FinalScoring_Winner_TheFamily] }

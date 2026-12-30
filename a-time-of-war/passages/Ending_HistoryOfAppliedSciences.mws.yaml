@@ -4,51 +4,77 @@
 ---
 format: 'mws/0.6'
 passage_id: 'Ending_HistoryOfAppliedSciences'
-# ../en-US.restext:1680 | "History of Applied Sciences"
+# ../en-US.restext:1686 | "History of Applied Sciences"
 title: 'restext://Ending_HistoryOfAppliedSciences_Title'
 layout: 'narration'
 nodes:
-- type: 'let'
-  var: 'winnerText'
-  # ../en-US.restext:2003 | "The family"
-  expr: 'winner == "" ? "restext://FinalScoring_Winner_TheFamily" : playerName[winner]'
 # ../.source/ATimeofWar_Eng_v8.cs:25373
-- type: 'text'
-  # ../en-US.restext:1681 | "The 11th Edition of this ..."
-  value: 'restext://Ending_HistoryOfAppliedSciences_Narrative_01'
+- type: 'conditional'
+  if: 'winner == ""'
+  then:
+  - type: 'text'
+    # ../en-US.restext:1688 | "The 11th Edition of this ..."
+    value: 'restext://Ending_HistoryOfAppliedSciences_Narrative_01_SharedWin'
+  else:
+  - type: 'let'
+    var: 'winnerText'
+    expr: 'playerName[winner]'
+  - type: 'text'
+    # ../en-US.restext:1687 | "The 11th Edition of this ..."
+    value: 'restext://Ending_HistoryOfAppliedSciences_Narrative_01'
 # ../.source/ATimeofWar_Eng_v8.cs:25381
 - type: 'break'
   style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:25385
 - type: 'text'
-  # ../en-US.restext:1682 | "_Instructors:_ Once readi..."
+  # ../en-US.restext:1689 | "_Instructors:_ Once readi..."
   value: 'restext://Ending_HistoryOfAppliedSciences_Narrative_02'
 # ../.source/ATimeofWar_Eng_v8.cs:25390
 - type: 'break'
   style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:25394
 - type: 'text'
-  # ../en-US.restext:1683 | "**REVIEW QUESTIONS**"
+  # ../en-US.restext:1690 | "**REVIEW QUESTIONS**"
   value: 'restext://Ending_HistoryOfAppliedSciences_Heading'
 # ../.source/ATimeofWar_Eng_v8.cs:25396
 - type: 'break'
   style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:25400
-- type: 'text'
-  # ../en-US.restext:1684 | "**1.** Who is **{winnerTe..."
-  value: 'restext://Ending_HistoryOfAppliedSciences_Narrative_QuestionOne'
+- type: 'conditional'
+  if: 'winner == ""'
+  then:
+  - type: 'text'
+    # ../en-US.restext:1692 | "**1.** Who is **the autho..."
+    value: 'restext://Ending_HistoryOfAppliedSciences_Narrative_QuestionOne_SharedWin'
+  else:
+  - type: 'let'
+    var: 'winnerText'
+    expr: 'playerName[winner]'
+  - type: 'text'
+    # ../en-US.restext:1691 | "**1.** Who is **{winnerTe..."
+    value: 'restext://Ending_HistoryOfAppliedSciences_Narrative_QuestionOne'
 # ../.source/ATimeofWar_Eng_v8.cs:25409
 - type: 'break'
 # ../.source/ATimeofWar_Eng_v8.cs:25412
 - type: 'text'
-  # ../en-US.restext:1685 | "**2.** In what year was *..."
+  # ../en-US.restext:1693 | "**2.** In what year was *..."
   value: 'restext://Ending_HistoryOfAppliedSciences_Narrative_QuestionTwo'
 # ../.source/ATimeofWar_Eng_v8.cs:25427
 - type: 'break'
 # ../.source/ATimeofWar_Eng_v8.cs:25430
-- type: 'text'
-  # ../en-US.restext:1686 | "**3.** {winnerText} was b..."
-  value: 'restext://Ending_HistoryOfAppliedSciences_Narrative_QuestionThree'
+- type: 'conditional'
+  if: 'winner == ""'
+  then:
+  - type: 'text'
+    # ../en-US.restext:1695 | "**3.** The author was bor..."
+    value: 'restext://Ending_HistoryOfAppliedSciences_Narrative_QuestionThree_SharedWin'
+  else:
+  - type: 'let'
+    var: 'winnerText'
+    expr: 'playerName[winner]'
+  - type: 'text'
+    # ../en-US.restext:1694 | "**3.** {winnerText} was b..."
+    value: 'restext://Ending_HistoryOfAppliedSciences_Narrative_QuestionThree'
 - type: 'break'
 # ../.source/ATimeofWar_Eng_v8.cs:25448
 - type: 'let'
@@ -65,7 +91,7 @@ nodes:
   expr: '["restext://Title_TigerLauncher", "restext://Title_PsychicMindbomb", "restext://Title_IrresistibleAphrodisiac", "restext://Title_HelmetMountedFlamethrower", "restext://Title_SteamGrenade", "restext://Title_RemoteControlledPlagueRatSwarm", "restext://Title_FlamingPitchfork", "restext://Title_MechanizedHumanArmorSuit", "restext://Title_DreamStealer"].shuffled("Ending_HistoryOfAppliedSciences_ExamWeapon")[0]'
 # ../.source/ATimeofWar_Eng_v8.cs:25442
 - type: 'text'
-  # ../en-US.restext:1687 | "**4.** What was the criti..."
+  # ../en-US.restext:1696 | "**4.** What was the criti..."
   value: 'restext://Ending_HistoryOfAppliedSciences_Narrative_QuestionFour'
   lets:
   - '_rnd_examWeapon'
@@ -73,7 +99,7 @@ nodes:
 - type: 'break'
 # ../.source/ATimeofWar_Eng_v8.cs:25454
 - type: 'text'
-  # ../en-US.restext:1688 | "**5.** What nation is the..."
+  # ../en-US.restext:1697 | "**5.** What nation is the..."
   value: 'restext://Ending_HistoryOfAppliedSciences_Narrative_QuestionFive'
 # ../.source/ATimeofWar_Eng_v8.cs:25464
 - type: 'break'
@@ -88,7 +114,7 @@ nodes:
 #   id: 'endings_discovered'
 - type: 'popup'
   layout: 'game_complete'
-  # ../en-US.restext:1982 | "The End"
+  # ../en-US.restext:1994 | "The End"
   label: 'restext://Common_TheEnd'
   style: 'btn-forward'
   header:
@@ -97,14 +123,14 @@ nodes:
   content:
   - type: 'let'
     var: 'endingTitle'
-    # ../en-US.restext:1680 | "History of Applied Sciences"
+    # ../en-US.restext:1686 | "History of Applied Sciences"
     expr: '"restext://Ending_HistoryOfAppliedSciences_Title"'
   - type: 'text'
-    # ../en-US.restext:1985 | "You have unlocked **{endi..."
+    # ../en-US.restext:1997 | "You have unlocked **{endi..."
     value: 'restext://Common_YouHaveUnlockedEnding'
     style: 'popup-title'
     lets:
     - 'endingTitle'
-  # ../en-US.restext:1980 | "Close"
+  # ../en-US.restext:1992 | "Close"
   okay: 'restext://Common_Close'
   target: 'app::gameover'

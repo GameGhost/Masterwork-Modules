@@ -11,11 +11,6 @@ tags:
 - 'added'
 layout: 'hub_late'
 nodes:
-- type: 'let'
-  var: 'losingFactionCrestText'
-  # ../en-US.restext:288 | Crest_Sickle | "Sickle"
-  # ../en-US.restext:287 | Crest_Shield | "Shield"
-  expr: 'losingFactionCrest == "sickle" ? "restext://Crest_Sickle" : "restext://Crest_Shield"'
 # ../.source/ATimeofWar_Eng_v8.cs:27277
 - type: 'assign'
   var: 'round'
@@ -30,22 +25,9 @@ nodes:
     title: 'restext://Heading_ScienceAtAnyCost'
     style: 'hub-card'
     content:
-    - type: 'conditional'
-      if: 'winningFaction == "unifiedMonarchists"'
-      then:
-      # ../.source/ATimeofWar_Eng_v8.cs:27292
-      - type: 'text'
-        # ../en-US.restext:75 | "Ignore any {icon:angrymob..."
-        value: 'restext://Directive_IgnoreMobIconsLosingFactionCrestStays_BuildVanityEstateUpgrade'
-        lets:
-        - 'losingFactionCrestText'
-      else:
-      # ../.source/ATimeofWar_Eng_v8.cs:27314
-      - type: 'text'
-        # ../en-US.restext:76 | "Ignore any {icon:angrymob..."
-        value: 'restext://Directive_IgnoreMobIconsLosingFactionCrestStays_TakePerformExperimentAction'
-        lets:
-        - 'losingFactionCrestText'
+    - type: 'text'
+      # ../en-US.restext:1856 | "Ignore any {icon:angrymob..."
+      value: 'restext://Gen3_Paradox_R3_HubAfterDisaster_Directive_IgnoreMobIcons'
   # ../.source/ATimeofWar_Eng_v8.cs:27316
   - type: 'break'
     style: 'paragraph'
@@ -70,18 +52,18 @@ nodes:
     content:
     # ../.source/ATimeofWar_Eng_v8.cs:27343
     - type: 'text'
-      # ../en-US.restext:1844 | "With the near-total destr..."
+      # ../en-US.restext:1855 | "With the near-total destr..."
       value: 'restext://Gen3_Paradox_R3_HubAfterDisaster_Directive_InMemoriamNotAwarded'
   else:
   # ../.source/ATimeofWar_Eng_v8.cs:27357
   - type: 'section'
-    # ../en-US.restext:1842 | "**Angry Mob Return**"
+    # ../en-US.restext:1853 | "**Angry Mob Return**"
     title: 'restext://Gen3_Paradox_R3_HubAfterDisaster_Heading_AngryMobReturn'
     style: 'hub-card'
     content:
     # ../.source/ATimeofWar_Eng_v8.cs:27365
     - type: 'text'
-      # ../en-US.restext:1843 | "All {icon:angrymob_icon} ..."
+      # ../en-US.restext:1854 | "All {icon:angrymob_icon} ..."
       value: 'restext://Gen3_Paradox_R3_HubAfterDisaster_Directive_AngryMobReturn'
   # ../.source/ATimeofWar_Eng_v8.cs:27370
   - type: 'break'

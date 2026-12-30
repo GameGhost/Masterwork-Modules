@@ -231,3 +231,55 @@ tests:
     peaceEventYesCount: 0
   steps:
   - expect: { vars: { Ending_Start_next: 'Ending_LocalLegend' } }
+
+- name: 'The war''s rules tell of the Final Battles'' double value before the vote on the gas'
+  start: Gen3_Peace_BattleRules
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 20
+  steps:
+  - expect: { shows: [Gen3_Peace_BattleRules_Directive_TwoPlayers, Gen3_Peace_BattleRules_Directive_FinalBattlesDouble] }
+
+- name: 'The war''s rules tell of the Final Battles'' double value after the gas is released'
+  start: Gen3_Peace_BattleRules
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 21
+    peaceEventOutcome: 'gasReleased'
+  steps:
+  - expect: { shows: [Gen3_Peace_BattleRules_Directive_TwoPlayers, Gen3_Peace_BattleRules_Directive_FinalBattlesDouble] }
+
+- name: 'The war''s rules leave out the Final Battles'' double value after the gas is withheld'
+  start: Gen3_Peace_BattleRules
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 21
+    peaceEventOutcome: 'gasWithheld'
+  steps:
+  - expect: { shows: [Gen3_Peace_BattleRules_Directive_TwoPlayers], hides: [Gen3_Peace_BattleRules_Directive_FinalBattlesDouble] }
+
+- name: 'With 2 players, the player who won the bid names the new meat'
+  start: Gen3_Peace_R1_Famine_04_NewMeat
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 19
+  steps:
+  - expect: { shows: [Gen3_Peace_R1_Famine_04_NewMeat_Prompt_Bid], hides: [Gen3_Peace_R1_Famine_04_NewMeat_Prompt_Vote] }
+
+- name: 'With 3 players, a player who voted YAY names the new meat'
+  start: Gen3_Peace_R1_Famine_04_NewMeat
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    round: 19
+  steps:
+  - expect: { shows: [Gen3_Peace_R1_Famine_04_NewMeat_Prompt_Vote], hides: [Gen3_Peace_R1_Famine_04_NewMeat_Prompt_Bid] }

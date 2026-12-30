@@ -359,3 +359,19 @@ tests:
     paradoxOutcome: 'futureNotes'
   steps:
   - expect: { vars: { Ending_Start_next: 'Ending_GiantSuccess' } }
+
+- name: 'After an utter catastrophe, the hub no longer speaks of the crest''s token'
+  start: Gen3_Paradox_R3_HubAfterDisaster
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winningFaction: 'separatists'
+    losingFaction: 'unifiedMonarchists'
+    losingFactionCrest: 'shield'
+    schematicsReleaseCount: 1
+    paradoxOutcome: 'utterCatastrophe'
+  steps:
+  - expect:
+      shows: [Gen3_Paradox_R3_HubAfterDisaster_Directive_IgnoreMobIcons]
+      hides: [Directive_IgnoreMobIconsLosingFactionCrestStays_BuildVanityEstateUpgrade, Directive_IgnoreMobIconsLosingFactionCrestStays_TakePerformExperimentAction]

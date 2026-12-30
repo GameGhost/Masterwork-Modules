@@ -4,39 +4,45 @@
 ---
 format: 'mws/0.6'
 passage_id: 'Ending_TippingTheScales'
-# ../en-US.restext:1673 | "Tipping the Scales"
+# ../en-US.restext:1678 | "Tipping the Scales"
 title: 'restext://Ending_TippingTheScales_Title'
 layout: 'narration'
 nodes:
-- type: 'let'
-  var: 'winnerText'
-  # ../en-US.restext:2003 | "The family"
-  expr: 'winner == "" ? "restext://FinalScoring_Winner_TheFamily" : playerName[winner]'
 # ../.source/ATimeofWar_Eng_v8.cs:25324
 - type: 'text'
-  # ../en-US.restext:1674 | "This is not a story of Ic..."
+  # ../en-US.restext:1679 | "This is not a story of Ic..."
   value: 'restext://Ending_TippingTheScales_Narrative_01'
 # ../.source/ATimeofWar_Eng_v8.cs:25325
 - type: 'break'
   style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:25327
 - type: 'text'
-  # ../en-US.restext:1675 | "This is a story of three ..."
+  # ../en-US.restext:1680 | "This is a story of three ..."
   value: 'restext://Ending_TippingTheScales_Narrative_02'
 # ../.source/ATimeofWar_Eng_v8.cs:25334
 - type: 'break'
   style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:25336
 - type: 'text'
-  # ../en-US.restext:1676 | "Oh, how I wish I could vi..."
+  # ../en-US.restext:1681 | "Oh, how I wish I could vi..."
   value: 'restext://Ending_TippingTheScales_Narrative_03'
 # ../.source/ATimeofWar_Eng_v8.cs:25340
 - type: 'break'
   style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:25342
-- type: 'text'
-  # ../en-US.restext:1677 | "But even as I, {winnerTex..."
-  value: 'restext://Ending_TippingTheScales_Narrative_04'
+- type: 'conditional'
+  if: 'winner == ""'
+  then:
+  - type: 'text'
+    # ../en-US.restext:1683 | "But even as I have tasted..."
+    value: 'restext://Ending_TippingTheScales_Narrative_04_SharedWin'
+  else:
+  - type: 'let'
+    var: 'winnerText'
+    expr: 'playerName[winner]'
+  - type: 'text'
+    # ../en-US.restext:1682 | "But even as I, {winnerTex..."
+    value: 'restext://Ending_TippingTheScales_Narrative_04'
 # ../.source/ATimeofWar_Eng_v8.cs:25348
 - type: 'break'
   style: 'paragraph'
@@ -50,7 +56,7 @@ nodes:
 #   id: 'endings_discovered'
 - type: 'popup'
   layout: 'game_complete'
-  # ../en-US.restext:1982 | "The End"
+  # ../en-US.restext:1994 | "The End"
   label: 'restext://Common_TheEnd'
   style: 'btn-forward'
   header:
@@ -59,14 +65,14 @@ nodes:
   content:
   - type: 'let'
     var: 'endingTitle'
-    # ../en-US.restext:1673 | "Tipping the Scales"
+    # ../en-US.restext:1678 | "Tipping the Scales"
     expr: '"restext://Ending_TippingTheScales_Title"'
   - type: 'text'
-    # ../en-US.restext:1985 | "You have unlocked **{endi..."
+    # ../en-US.restext:1997 | "You have unlocked **{endi..."
     value: 'restext://Common_YouHaveUnlockedEnding'
     style: 'popup-title'
     lets:
     - 'endingTitle'
-  # ../en-US.restext:1980 | "Close"
+  # ../en-US.restext:1992 | "Close"
   okay: 'restext://Common_Close'
   target: 'app::gameover'

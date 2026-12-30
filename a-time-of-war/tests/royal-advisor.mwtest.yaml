@@ -169,7 +169,7 @@ tests:
       shows: [{ key: Ending_RoyalPraise_Narrative_02, with: { winnerText: 'Ben' } }]
       hides: [Crest_Shield]
 
-- name: 'With a shared win, the ending names the family'
+- name: 'With a shared win, the ending names no one'
   start: Ending_Start
   vars:
     playerCount: 3
@@ -180,4 +180,5 @@ tests:
   steps:
   - expect:
       passage: Ending_RoyalPraise
-      shows: [FinalScoring_Winner_TheFamily, Ending_RoyalPraise_Narrative_02]
+      shows: [Ending_RoyalPraise_Narrative_02_SharedWin]
+      hides: [FinalScoring_Winner_TheFamily]
