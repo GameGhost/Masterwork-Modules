@@ -12,6 +12,8 @@ types:
   crossroadsChoice: { values: ['kept', 'newPath'] }
   # A player's warrior in the battle. Agility is how likely it is to dodge, Strength the damage it does, and Life what it can take.
   warrior: { fields: { name: 'string', agility: 'int', strength: 'int', life: 'int' } }
+  # The date of a letter, journal or report in the story.
+  storyDate: { fields: { day: 'int', month: 'int', year: 'int' } }
 variables:
   _ProgressRound: 'int'
   # Whether each hub's one-time setup is done. blameForeignersStarted, creatureStarted and privatizedStarted say it for
@@ -120,6 +122,12 @@ variables:
   revengePlot: { type: 'string', values: ['fortune', 'misfortune'] }
   revengePlotResolved: 'bool'
   round: 'int'
+  # The latest date a text has had. It only moves forward: Shared_NextDate, Shared_NextMonth and Shared_FixedDate move it.
+  lastDate: 'storyDate'
+  # A date written in a text, for Shared_FixedDate.
+  fixedDate: 'storyDate'
+  # The last round Shared_NextDate gave a date in.
+  lastDatedRound: 'int'
   investigatedSuspect: 'suspect'
   Gen2_Foreign_R3_GenerationEnd_01_PhilanthropistHonored_next: 'string'
   Gen3_Isolation_Smuggling_01_SignIn_next: 'string'

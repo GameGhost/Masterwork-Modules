@@ -10,6 +10,11 @@ nodes:
 - type: 'conditional'
   if: 'businessmanCureRequest == "accepted"'
   then:
+  - type: 'assign'
+    var: 'fixedDate'
+    expr: '{ day: 1, month: 4, year: 1892 }'
+  - type: 'include_passage'
+    target: 'Shared_FixedDate' # ./Shared_FixedDate.mws.yaml
   # ../.source/FearoftheUnknown_Eng_v15.cs:28527
   - type: 'text'
     # ../en-US.restext:161 | "**Letter from {playerName..."

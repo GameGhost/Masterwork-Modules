@@ -1,0 +1,18 @@
+# include_passage target — spliced into other passages' bodies at render time; never displays its own title
+---
+format: 'mws/0.6'
+passage_id: 'Shared_NextMonth'
+layout: 'narration'
+nodes:
+# Moves lastDate one month forward, for a text between two generations, where some fixed dates are only weeks apart.
+# Include it just before the date is shown.
+- type: 'conditional'
+  if: 'lastDate.month == 12'
+  then:
+  - type: 'assign'
+    var: 'lastDate'
+    expr: '{ day: lastDate.day, month: 1, year: lastDate.year + 1 }'
+  else:
+  - type: 'assign'
+    var: 'lastDate.month'
+    expr: 'lastDate.month + 1'

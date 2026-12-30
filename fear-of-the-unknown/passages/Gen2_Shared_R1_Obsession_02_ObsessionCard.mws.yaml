@@ -16,6 +16,12 @@ nodes:
 - type: 'assign'
   var: 'deviceHolder'
   expr: 'waitingPlayers[0]'
+# The players write their journals on one day, so only the first moves the date.
+- type: 'conditional'
+  if: 'waitingPlayers.count() == players.count()'
+  then:
+  - type: 'include_passage'
+    target: 'Shared_NextMonth' # ./Shared_NextMonth.mws.yaml
 # ../.source/FearoftheUnknown_Eng_v15.cs:24063
 - type: 'text'
   # ../en-US.restext:2287 | "**Journal of {playerName[..."

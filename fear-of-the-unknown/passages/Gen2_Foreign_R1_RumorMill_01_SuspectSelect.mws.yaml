@@ -68,60 +68,14 @@ nodes:
     # ../en-US.restext:309 | "Laborer's Union"
     expr: '"restext://Location_LaborersUnion"'
 # ../.source/FearoftheUnknown_Eng_v15.cs:10659
+- type: 'include_passage'
+  target: 'Shared_NextDate' # ./Shared_NextDate.mws.yaml
 - type: 'let'
-  var: '_rnd_firstReportMonth'
-  # ../en-US.restext:12 | Calendar_January | "January"
-  # ../en-US.restext:11 | Calendar_February | "February"
-  # ../en-US.restext:15 | Calendar_March | "March"
-  # ../en-US.restext:8 | Calendar_April | "April"
-  # ../en-US.restext:16 | Calendar_May | "May"
-  # ../en-US.restext:14 | Calendar_June | "June"
-  # ../en-US.restext:13 | Calendar_July | "July"
-  # ../en-US.restext:9 | Calendar_August | "August"
-  # ../en-US.restext:19 | Calendar_September | "September"
-  # ../en-US.restext:18 | Calendar_October | "October"
-  # ../en-US.restext:17 | Calendar_November | "November"
-  # ../en-US.restext:10 | Calendar_December | "December"
-  expr: '["restext://Calendar_January", "restext://Calendar_February", "restext://Calendar_March", "restext://Calendar_April", "restext://Calendar_May", "restext://Calendar_June", "restext://Calendar_July", "restext://Calendar_August", "restext://Calendar_September", "restext://Calendar_October", "restext://Calendar_November", "restext://Calendar_December"].shuffled("Gen2_Foreign_R1_RumorMill_01_SuspectSelect_FirstReportMonth")[0]'
-# ../.source/FearoftheUnknown_Eng_v15.cs:10661
-- type: 'let'
-  var: '_rnd_firstReportDay'
-  expr: 'rand_between(1, 29, "Gen2_Foreign_R1_RumorMill_01_SuspectSelect_FirstReportDay")'
+  var: 'monthName'
+  expr: '["restext://Calendar_January", "restext://Calendar_February", "restext://Calendar_March", "restext://Calendar_April", "restext://Calendar_May", "restext://Calendar_June", "restext://Calendar_July", "restext://Calendar_August", "restext://Calendar_September", "restext://Calendar_October", "restext://Calendar_November", "restext://Calendar_December"][lastDate.month - 1]'
 # ../.source/FearoftheUnknown_Eng_v15.cs:10653
 - type: 'text'
-  # ../en-US.restext:788 | "**Newsprint - {newspaperN..."
-  value: 'restext://Gen2_Foreign_R1_RumorMill_01_SuspectSelect_Heading_Opening_Fragment'
-  lets:
-  - '_rnd_firstReportMonth'
-  - '_rnd_firstReportDay'
-# ../.source/FearoftheUnknown_Eng_v15.cs:10663
-- type: 'conditional'
-  if: 'round == 4'
-  then:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:10665
-  - type: 'let'
-    var: '_rnd_firstReportYearEarly'
-    expr: 'rand_between(863, 871, "Gen2_Foreign_R1_RumorMill_01_SuspectSelect_FirstReportYearEarly")'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:10665
-  - type: 'text'
-    # ../en-US.restext:790 | "_{_rnd_firstReportYearEarly}_"
-    value: 'restext://Gen2_Foreign_R1_RumorMill_01_SuspectSelect_Heading_YearEarly_Fragment'
-    lets:
-    - '_rnd_firstReportYearEarly'
-  else:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:10670
-  - type: 'let'
-    var: '_rnd_firstReportYearLate'
-    expr: 'rand_between(872, 880, "Gen2_Foreign_R1_RumorMill_01_SuspectSelect_FirstReportYearLate")'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:10670
-  - type: 'text'
-    # ../en-US.restext:789 | "_{_rnd_firstReportYearLate}_"
-    value: 'restext://Gen2_Foreign_R1_RumorMill_01_SuspectSelect_Heading_YearLate_Fragment'
-    lets:
-    - '_rnd_firstReportYearLate'
-# ../.source/FearoftheUnknown_Eng_v15.cs:10672
-- type: 'text'
-  value: '_._'
+  value: 'restext://Heading_Newsprint_FromNewspaper'
 # ../.source/FearoftheUnknown_Eng_v15.cs:10675
 - type: 'break'
   style: 'paragraph'

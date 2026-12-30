@@ -1,0 +1,20 @@
+# include_passage target — spliced into other passages' bodies at render time; never displays its own title
+---
+format: 'mws/0.6'
+passage_id: 'Shared_FixedDate'
+layout: 'narration'
+nodes:
+# Moves lastDate to the date written in a text, if that's later. The passage that includes it sets fixedDate first, a
+# month without a day as its 1st, and a day after the 28th as the 28th.
+- type: 'let'
+  var: 'lastDateNumber'
+  expr: 'lastDate.year * 10000 + lastDate.month * 100 + lastDate.day'
+- type: 'let'
+  var: 'fixedDateNumber'
+  expr: 'fixedDate.year * 10000 + fixedDate.month * 100 + fixedDate.day'
+- type: 'conditional'
+  if: 'fixedDateNumber > lastDateNumber'
+  then:
+  - type: 'assign'
+    var: 'lastDate'
+    expr: 'fixedDate'

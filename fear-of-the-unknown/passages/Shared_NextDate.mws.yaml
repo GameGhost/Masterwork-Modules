@@ -1,0 +1,91 @@
+# include_passage target — spliced into other passages' bodies at render time; never displays its own title
+---
+format: 'mws/0.6'
+passage_id: 'Shared_NextDate'
+layout: 'narration'
+nodes:
+# Moves lastDate forward for a round's next dated text. Include it just before the date is shown. A screen that shows
+# the date of an earlier one again leaves it out.
+- type: 'switch'
+  on: 'round'
+  cases:
+  - match: 1
+    nodes:
+    - type: 'let'
+      var: 'roundFirstYear'
+      expr: '1831'
+  - match: 2
+    nodes:
+    - type: 'let'
+      var: 'roundFirstYear'
+      expr: '1842'
+  - match: 3
+    nodes:
+    - type: 'let'
+      var: 'roundFirstYear'
+      expr: '1852'
+  - match: [4, 7]
+    nodes:
+    - type: 'let'
+      var: 'roundFirstYear'
+      expr: '1863'
+  - match: [5, 8]
+    nodes:
+    - type: 'let'
+      var: 'roundFirstYear'
+      expr: '1872'
+  - match: [6, 9]
+    nodes:
+    - type: 'let'
+      var: 'roundFirstYear'
+      expr: '1881'
+  - match: [10, 13, 16, 19]
+    nodes:
+    - type: 'let'
+      var: 'roundFirstYear'
+      expr: '1892'
+  - match: [11, 14, 17, 20]
+    nodes:
+    - type: 'let'
+      var: 'roundFirstYear'
+      expr: '1902'
+  default:
+  - type: 'let'
+    var: 'roundFirstYear'
+    expr: '1912'
+# Months are counted from the year 0, so 12 is January of the year 1.
+- type: 'let'
+  var: 'lastMonthCount'
+  expr: 'lastDate.year * 12 + lastDate.month - 1'
+# A text comes 1 to 6 months after the one before it.
+- type: 'let'
+  var: 'monthsLater'
+  expr: 'rand_between(1, 6, "Shared_NextDate_MonthsLater")'
+- type: 'let'
+  var: 'nextMonthCount'
+  expr: 'lastMonthCount + monthsLater'
+# The first of a round comes 0 to 36 months after the round's first year begins, if that's later than the last date.
+- type: 'conditional'
+  if: 'lastDatedRound != round'
+  then:
+  - type: 'assign'
+    var: 'lastDatedRound'
+    expr: 'round'
+  - type: 'let'
+    var: 'monthsIntoRound'
+    expr: 'rand_between(0, 36, "Shared_NextDate_MonthsIntoRound")'
+  - type: 'let'
+    var: 'roundMonthCount'
+    expr: 'roundFirstYear * 12 + monthsIntoRound'
+  - type: 'conditional'
+    if: 'roundMonthCount > lastMonthCount'
+    then:
+    - type: 'let'
+      var: 'nextMonthCount'
+      expr: 'roundMonthCount'
+- type: 'let'
+  var: 'nextDay'
+  expr: 'rand_between(1, 28, "Shared_NextDate_Day")'
+- type: 'assign'
+  var: 'lastDate'
+  expr: '{ day: nextDay, month: nextMonthCount % 12 + 1, year: nextMonthCount / 12 }'

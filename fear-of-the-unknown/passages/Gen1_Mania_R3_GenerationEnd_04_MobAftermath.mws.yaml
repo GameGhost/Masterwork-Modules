@@ -13,6 +13,11 @@ nodes:
 - type: 'conditional'
   if: '!mobOvertookPlayer'
   then:
+  - type: 'assign'
+    var: 'fixedDate'
+    expr: '{ day: 1, month: 1, year: 1863 }'
+  - type: 'include_passage'
+    target: 'Shared_FixedDate' # ./Shared_FixedDate.mws.yaml
   # ../.source/FearoftheUnknown_Eng_v15.cs:2521
   - type: 'text'
     # ../en-US.restext:148 | "**Collected Letters -** _..."
@@ -59,6 +64,11 @@ nodes:
     target: 'Gen2_Foreign_R1_Intro_01_HexesAndHysteria' # ./Gen2_Foreign_R1_Intro_01_HexesAndHysteria.mws.yaml
     snapshot: true
   else:
+  - type: 'assign'
+    var: 'fixedDate'
+    expr: '{ day: 1, month: 2, year: 1863 }'
+  - type: 'include_passage'
+    target: 'Shared_FixedDate' # ./Shared_FixedDate.mws.yaml
   # ../.source/FearoftheUnknown_Eng_v15.cs:2585
   - type: 'text'
     # ../en-US.restext:410 | "**Collected Letters -** _..."
