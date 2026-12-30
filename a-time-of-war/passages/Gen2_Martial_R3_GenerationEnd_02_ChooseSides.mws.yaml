@@ -37,6 +37,17 @@ nodes:
 - type: 'link'
   # ../en-US.restext:539 | "Once all players have cho..."
   label: 'restext://Gen2_Martial_R3_GenerationEnd_02_ChooseSides_Click'
-  # The letter told its reader that the destroyed buildings decide the war.
-  target: '${messengerOfferAccepted ? "Gen2_Martial_R3_GenerationEnd_03_BuildingsDestroyed" : ["Gen2_Martial_R3_GenerationEnd_03_BuildingsDestroyed", "Gen2_Martial_R3_GenerationEnd_03_FlagCount", "Gen2_Martial_R3_GenerationEnd_03_WeaponryCount"].shuffled("Gen2_Martial_R3_GenerationEnd_02_ChooseSides_Next")[0]}'
+  target: '${nextPassage}'
   snapshot: true
+  onclick:
+  # The letter told its reader that the destroyed buildings decide the war.
+  - type: 'conditional'
+    if: 'messengerOfferAccepted'
+    then:
+    - type: 'let'
+      var: 'nextPassage'
+      expr: '"Gen2_Martial_R3_GenerationEnd_03_BuildingsDestroyed"'
+    else:
+    - type: 'let'
+      var: 'nextPassage'
+      expr: '["Gen2_Martial_R3_GenerationEnd_03_BuildingsDestroyed", "Gen2_Martial_R3_GenerationEnd_03_FlagCount", "Gen2_Martial_R3_GenerationEnd_03_WeaponryCount"].shuffled("Gen2_Martial_R3_GenerationEnd_02_ChooseSides_Next")[0]'

@@ -165,10 +165,35 @@ nodes:
     layout: 'end_of_generation'
     # ../en-US.restext:28 | "Click here at the end of ..."
     label: 'restext://Click_EndRound_NextRound'
-    target: '${winningFaction == "unifiedMonarchists" ? (gentlemanVisited ? "Gen2_Martial_R2_FortuitousLetter_01_Delivery" : "Gen2_Martial_R2_AfternoonTea_01_Invitation") : (destroyedBuildingCount == 1 ? "Gen2_Martial_R2_Sabotage_01_SecondOffer" : "Gen2_Martial_R2_Sabotage_01_Offer")}' # ./Gen2_Martial_R2_FortuitousLetter_01_Delivery.mws.yaml, ./Gen2_Martial_R2_AfternoonTea_01_Invitation.mws.yaml, ./Gen2_Martial_R2_Sabotage_01_SecondOffer.mws.yaml, ./Gen2_Martial_R2_Sabotage_01_Offer.mws.yaml
+    target: '${nextPassage}'
     # ../en-US.restext:274 | "Close"
     okay: 'restext://UIButton_Close'
     snapshot: true
+    onclose:
+    - type: 'conditional'
+      if: 'winningFaction == "unifiedMonarchists"'
+      then:
+      - type: 'conditional'
+        if: 'gentlemanVisited'
+        then:
+        - type: 'let'
+          var: 'nextPassage'
+          expr: '"Gen2_Martial_R2_FortuitousLetter_01_Delivery"'
+        else:
+        - type: 'let'
+          var: 'nextPassage'
+          expr: '"Gen2_Martial_R2_AfternoonTea_01_Invitation"'
+      else:
+      - type: 'conditional'
+        if: 'destroyedBuildingCount == 1'
+        then:
+        - type: 'let'
+          var: 'nextPassage'
+          expr: '"Gen2_Martial_R2_Sabotage_01_SecondOffer"'
+        else:
+        - type: 'let'
+          var: 'nextPassage'
+          expr: '"Gen2_Martial_R2_Sabotage_01_Offer"'
     content:
     - type: 'let'
       var: 'title'
