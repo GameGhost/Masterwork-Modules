@@ -216,3 +216,16 @@ tests:
   - expect:
       passage: Gen1_Fever_R3_GenerationEnd_03_MayorsBuildingFate
       shows: [Gen1_Fever_R3_GenerationEnd_03_MayorsBuildingFate_Narrative_BankBuilt]
+
+- name: 'Round 3: a Library turns to its own page, and the Mayor gains nothing for it'
+  start: Gen1_Fever_R3_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    mayor: 'A'
+    mayorsBuilding: 'library'
+  steps:
+  - expect:
+      shows: [Gen1_Fever_R3_Hub_Directive_TurnToPageThree, Heading_Library]
+      hides: [Gen1_Fever_R3_Hub_Directive_TurnToPageTwo, Gen1_Fever_R3_Hub_Directive_MayorGains1VP, Heading_Bank]

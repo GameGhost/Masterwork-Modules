@@ -211,7 +211,8 @@ tests:
     huntersAlignment: 'good'
   steps:
   - expect:
-      shows: [Gen2_Devastation_R2_CreepyAcceptanceVisit_01_Visit_Narrative_DebtForgiven]
+      shows: [Gen2_Devastation_R2_CreepyAcceptanceVisit_01_Visit_Narrative_DebtForgiven, Gen2_Devastation_R2_CreepyAcceptanceVisit_01_Visit_Narrative_WolvesEvil]
+      hides: [Gen2_Devastation_R2_CreepyAcceptanceVisit_01_Visit_Narrative_HuntersEvil]
   - follow: Click_ToContinue
   - expect:
       passage: Gen2_Devastation_R3_Hub
@@ -230,6 +231,21 @@ tests:
   - expect:
       shows: [Gen2_Devastation_R2_CreepyAcceptanceVisit_01_Visit_Directive_WolvesEvil_LoseOneVP]
       hides: [Gen2_Devastation_R2_CreepyAcceptanceVisit_01_Visit_Narrative_DebtForgiven]
+
+- name: "The debt collector comes from the Fraternity when it's the evil faction"
+  start: Gen2_Devastation_R2_CreepyAcceptanceVisit_01_Visit
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    creepyEventPlayer: 'A'
+    joinedFaction: { A: 'wolves', B: 'hunters' }
+    wolvesAlignment: 'good'
+    huntersAlignment: 'evil'
+  steps:
+  - expect:
+      shows: [Gen2_Devastation_R2_CreepyAcceptanceVisit_01_Visit_Narrative_HuntersEvil, Gen2_Devastation_R2_CreepyAcceptanceVisit_01_Visit_Directive_HuntersEvil_PayOrDiscard]
+      hides: [Gen2_Devastation_R2_CreepyAcceptanceVisit_01_Visit_Narrative_WolvesEvil, Gen2_Devastation_R2_CreepyAcceptanceVisit_01_Visit_Narrative_DebtForgiven]
 
 - name: "A password opens the meeting for the player holding that letter's number"
   start: Gen2_Devastation_R1_SecretMeeting_03_PasswordCheck

@@ -20,7 +20,7 @@ tests:
   - expect:
       vars: { startPlayer: 'B', suspicionMarkerSpace: 5 }
       shows: [Gen1_Fever_R1_Hub_Directive_01, Gen1_Fever_R1_Hub_Directive_03]
-  - follow: Click_Here_Plain
+  - follow: { key: Click_Here_Period, target: 'Gen1_Fever_CreepyEvent_01_PlayerSelect' }
   - follow: { target: 'Gen1_Fever_CreepyEvent_02_Offer', with: { player: 'A' } }
   - follow: Gen1_Fever_CreepyEvent_02_Offer_Choice_HuntersGood_Refuse
   - follow: Click_Return
@@ -40,8 +40,8 @@ tests:
     mayorsBuilding: 'bank'
   draws: { Gen1_Fever_CreepyEvent_03_Refuse_Next: 1 }
   steps:
-  - expect: { shows: [Gen1_Fever_R3_Hub_Directive_MayorGains1VP] }
-  - follow: Click_Here_Plain
+  - expect: { shows: [Gen1_Fever_R3_Hub_Directive_TurnToPageTwo, Gen1_Fever_R3_Hub_Directive_MayorGains1VP], hides: [Gen1_Fever_R3_Hub_Directive_TurnToPageThree] }
+  - follow: { key: Click_Here_Period, target: 'Gen1_Fever_CreepyEvent_01_PlayerSelect' }
   - follow: { target: 'Gen1_Fever_CreepyEvent_02_Offer', with: { player: 'A' } }
   - follow: Gen1_Fever_CreepyEvent_02_Offer_Choice_HuntersGood_Refuse
   - follow: Click_Return
