@@ -316,6 +316,10 @@ make runs resumable. See its `README.md`; its tests are `tools/translate-verify/
 
 GitHub Issues in this repo, via `gh`. Work that spans Masterwork and Masterwork-Modules gets a parent issue in `GameGhost/Masterwork` with a child issue per repo. See `docs/agents/issue-tracker.md`.
 
+### Ticket chains
+
+A run of content tickets for one scenario is worked by a coordinating agent with one subagent per ticket and stacked PRs, when the user asks for it. See `docs/agents/ticket-chains.md`, and `docs/agents/content-ticket-brief.md` for what each subagent reads.
+
 ### Triage labels
 
 The default five-role vocabulary (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`). See `docs/agents/triage-labels.md`.
