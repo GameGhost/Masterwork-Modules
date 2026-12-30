@@ -38,91 +38,45 @@ nodes:
     - type: 'break'
       style: 'paragraph'
     # ../.source/TheCostofDisease_Eng_v10.cs:7573
+    - type: 'let'
+      var: 'losingMembers'
+      expr: '[]'
+    - type: 'foreach'
+      var: 'player'
+      in: 'players'
+      do:
+      - type: 'conditional'
+        if: 'joinedFaction[player] == "restext://Faction_Hunters_Lower"'
+        then:
+        - type: 'let'
+          var: 'losingMembers'
+          expr: '[..losingMembers, player]'
     - type: 'conditional'
-      # ../en-US.restext:118 | Faction_Hunters_Lower | "hunters"
-      # ../en-US.restext:118 | Faction_Hunters_Lower | "hunters"
-      # ../en-US.restext:118 | Faction_Hunters_Lower | "hunters"
-      # ../en-US.restext:118 | Faction_Hunters_Lower | "hunters"
-      if: '(joinedFactionA != "restext://Faction_Hunters_Lower") && (joinedFactionB != "restext://Faction_Hunters_Lower") && (joinedFactionC != "restext://Faction_Hunters_Lower") && (joinedFactionD != "restext://Faction_Hunters_Lower")'
+      if: 'losingMembers.count() == 0'
       then:
-      # ../.source/TheCostofDisease_Eng_v10.cs:7575
       - type: 'link'
-        # ../en-US.restext:37 | "Click to continue..."
         label: 'restext://Click_ToContinue'
         target: 'Gen3_GloomyGothic_R1_Intro_06_WolvesLodge' # ./Gen3_GloomyGothic_R1_Intro_06_WolvesLodge.mws.yaml
         snapshot: true
       else:
-      # ../.source/TheCostofDisease_Eng_v10.cs:7580
       - type: 'popup'
         layout: 'setup'
-        # ../en-US.restext:37 | "Click to continue..."
         label: 'restext://Click_ToContinue'
         target: 'Gen3_GloomyGothic_R1_Intro_06_WolvesLodge' # ./Gen3_GloomyGothic_R1_Intro_06_WolvesLodge.mws.yaml
-        # ../en-US.restext:347 | "Close"
         okay: 'restext://UIButton_Close'
         snapshot: true
         header:
-        # ../.source/TheCostofDisease_Eng_v10.cs:7629
         - type: 'image'
           asset: 'image://setup/GainServantFromLost'
           style: 'setup-image'
         content:
-        # ../.source/TheCostofDisease_Eng_v10.cs:7631
-        - type: 'conditional'
-          # ../en-US.restext:118 | "hunters"
-          if: 'joinedFactionA == "restext://Faction_Hunters_Lower"'
-          then:
-          # ../.source/TheCostofDisease_Eng_v10.cs:7633
+        - type: 'foreach'
+          var: 'player'
+          in: 'losingMembers'
+          do:
           - type: 'text'
-            # ../en-US.restext:777 | "{playerNameA} III **immed..."
             value: 'restext://Gen3_GloomyGothic_R1_Intro_05_LosingFactionAid_Directive_GainServant'
-          # ../.source/TheCostofDisease_Eng_v10.cs:7640
           - type: 'break'
-        # ../.source/TheCostofDisease_Eng_v10.cs:7642
-        - type: 'conditional'
-          # ../en-US.restext:118 | "hunters"
-          if: 'joinedFactionB == "restext://Faction_Hunters_Lower"'
-          then:
-          # ../.source/TheCostofDisease_Eng_v10.cs:7644
-          - type: 'text'
-            # ../en-US.restext:778 | "{playerNameB} III **immed..."
-            value: 'restext://Gen3_GloomyGothic_R1_Intro_05_LosingFactionAid_Directive_GainServant_B'
-          # ../.source/TheCostofDisease_Eng_v10.cs:7651
-          - type: 'break'
-        # ../.source/TheCostofDisease_Eng_v10.cs:7653
-        - type: 'conditional'
-          # ../en-US.restext:118 | "hunters"
-          if: 'joinedFactionC == "restext://Faction_Hunters_Lower"'
-          then:
-          # ../.source/TheCostofDisease_Eng_v10.cs:7655
-          - type: 'text'
-            # ../en-US.restext:779 | "{playerNameC} III **immed..."
-            value: 'restext://Gen3_GloomyGothic_R1_Intro_05_LosingFactionAid_Directive_GainServant_C'
-          # ../.source/TheCostofDisease_Eng_v10.cs:7662
-          - type: 'break'
-        # ../.source/TheCostofDisease_Eng_v10.cs:7664
-        - type: 'conditional'
-          # ../en-US.restext:118 | "hunters"
-          if: 'joinedFactionD == "restext://Faction_Hunters_Lower"'
-          then:
-          # ../.source/TheCostofDisease_Eng_v10.cs:7666
-          - type: 'text'
-            # ../en-US.restext:780 | "{playerNameD} III **immed..."
-            value: 'restext://Gen3_GloomyGothic_R1_Intro_05_LosingFactionAid_Directive_GainServant_D'
-          # ../.source/TheCostofDisease_Eng_v10.cs:7673
-          - type: 'break'
-        # ../.source/TheCostofDisease_Eng_v10.cs:7686
-        - type: 'conditional'
-          # ../en-US.restext:118 | Faction_Hunters_Lower | "hunters"
-          # ../en-US.restext:118 | Faction_Hunters_Lower | "hunters"
-          # ../en-US.restext:118 | Faction_Hunters_Lower | "hunters"
-          # ../en-US.restext:118 | Faction_Hunters_Lower | "hunters"
-          if: '(joinedFactionA != "restext://Faction_Hunters_Lower") && (joinedFactionB != "restext://Faction_Hunters_Lower") && (joinedFactionC != "restext://Faction_Hunters_Lower") && (joinedFactionD != "restext://Faction_Hunters_Lower")'
-          then:
-          # ../.source/TheCostofDisease_Eng_v10.cs:7688
-          - type: 'text'
-            # ../en-US.restext:777 | "{playerNameA} III **immed..."
-            value: 'restext://Gen3_GloomyGothic_R1_Intro_05_LosingFactionAid_Directive_GainServant'
   else:
   # ../.source/TheCostofDisease_Eng_v10.cs:7587
   - type: 'conditional'
@@ -147,88 +101,42 @@ nodes:
     - type: 'break'
       style: 'paragraph'
     # ../.source/TheCostofDisease_Eng_v10.cs:7605
+    - type: 'let'
+      var: 'losingMembers'
+      expr: '[]'
+    - type: 'foreach'
+      var: 'player'
+      in: 'players'
+      do:
+      - type: 'conditional'
+        if: 'joinedFaction[player] == "restext://Faction_Wolves_Lower"'
+        then:
+        - type: 'let'
+          var: 'losingMembers'
+          expr: '[..losingMembers, player]'
     - type: 'conditional'
-      # ../en-US.restext:123 | Faction_Wolves_Lower | "wolves"
-      # ../en-US.restext:123 | Faction_Wolves_Lower | "wolves"
-      # ../en-US.restext:123 | Faction_Wolves_Lower | "wolves"
-      # ../en-US.restext:123 | Faction_Wolves_Lower | "wolves"
-      if: '(joinedFactionA != "restext://Faction_Wolves_Lower") && (joinedFactionB != "restext://Faction_Wolves_Lower") && (joinedFactionC != "restext://Faction_Wolves_Lower") && (joinedFactionD != "restext://Faction_Wolves_Lower")'
+      if: 'losingMembers.count() == 0'
       then:
-      # ../.source/TheCostofDisease_Eng_v10.cs:7607
       - type: 'link'
-        # ../en-US.restext:40 | "Click to continue."
         label: 'restext://Click_ContinuePeriod_A'
         target: 'Gen3_GloomyGothic_R1_Intro_06_HuntersLodge' # ./Gen3_GloomyGothic_R1_Intro_06_HuntersLodge.mws.yaml
         snapshot: true
       else:
-      # ../.source/TheCostofDisease_Eng_v10.cs:7612
       - type: 'popup'
         layout: 'setup'
-        # ../en-US.restext:37 | "Click to continue..."
         label: 'restext://Click_ToContinue'
         target: 'Gen3_GloomyGothic_R1_Intro_06_HuntersLodge' # ./Gen3_GloomyGothic_R1_Intro_06_HuntersLodge.mws.yaml
-        # ../en-US.restext:347 | "Close"
         okay: 'restext://UIButton_Close'
         snapshot: true
         header:
-        # ../.source/TheCostofDisease_Eng_v10.cs:7718
         - type: 'image'
           asset: 'image://setup/GainServantFromLost'
           style: 'setup-image'
         content:
-        # ../.source/TheCostofDisease_Eng_v10.cs:7720
-        - type: 'conditional'
-          # ../en-US.restext:123 | "wolves"
-          if: 'joinedFactionA == "restext://Faction_Wolves_Lower"'
-          then:
-          # ../.source/TheCostofDisease_Eng_v10.cs:7722
+        - type: 'foreach'
+          var: 'player'
+          in: 'losingMembers'
+          do:
           - type: 'text'
-            # ../en-US.restext:777 | "{playerNameA} III **immed..."
             value: 'restext://Gen3_GloomyGothic_R1_Intro_05_LosingFactionAid_Directive_GainServant'
-          # ../.source/TheCostofDisease_Eng_v10.cs:7729
           - type: 'break'
-        # ../.source/TheCostofDisease_Eng_v10.cs:7731
-        - type: 'conditional'
-          # ../en-US.restext:123 | "wolves"
-          if: 'joinedFactionB == "restext://Faction_Wolves_Lower"'
-          then:
-          # ../.source/TheCostofDisease_Eng_v10.cs:7733
-          - type: 'text'
-            # ../en-US.restext:778 | "{playerNameB} III **immed..."
-            value: 'restext://Gen3_GloomyGothic_R1_Intro_05_LosingFactionAid_Directive_GainServant_B'
-          # ../.source/TheCostofDisease_Eng_v10.cs:7740
-          - type: 'break'
-        # ../.source/TheCostofDisease_Eng_v10.cs:7742
-        - type: 'conditional'
-          # ../en-US.restext:123 | "wolves"
-          if: 'joinedFactionC == "restext://Faction_Wolves_Lower"'
-          then:
-          # ../.source/TheCostofDisease_Eng_v10.cs:7744
-          - type: 'text'
-            # ../en-US.restext:779 | "{playerNameC} III **immed..."
-            value: 'restext://Gen3_GloomyGothic_R1_Intro_05_LosingFactionAid_Directive_GainServant_C'
-          # ../.source/TheCostofDisease_Eng_v10.cs:7751
-          - type: 'break'
-        # ../.source/TheCostofDisease_Eng_v10.cs:7753
-        - type: 'conditional'
-          # ../en-US.restext:123 | "wolves"
-          if: 'joinedFactionD == "restext://Faction_Wolves_Lower"'
-          then:
-          # ../.source/TheCostofDisease_Eng_v10.cs:7755
-          - type: 'text'
-            # ../en-US.restext:780 | "{playerNameD} III **immed..."
-            value: 'restext://Gen3_GloomyGothic_R1_Intro_05_LosingFactionAid_Directive_GainServant_D'
-          # ../.source/TheCostofDisease_Eng_v10.cs:7762
-          - type: 'break'
-        # ../.source/TheCostofDisease_Eng_v10.cs:7775
-        - type: 'conditional'
-          # ../en-US.restext:123 | Faction_Wolves_Lower | "wolves"
-          # ../en-US.restext:123 | Faction_Wolves_Lower | "wolves"
-          # ../en-US.restext:123 | Faction_Wolves_Lower | "wolves"
-          # ../en-US.restext:123 | Faction_Wolves_Lower | "wolves"
-          if: '(joinedFactionA != "restext://Faction_Wolves_Lower") && (joinedFactionB != "restext://Faction_Wolves_Lower") && (joinedFactionC != "restext://Faction_Wolves_Lower") && (joinedFactionD != "restext://Faction_Wolves_Lower")'
-          then:
-          # ../.source/TheCostofDisease_Eng_v10.cs:7777
-          - type: 'text'
-            # ../en-US.restext:777 | "{playerNameA} III **immed..."
-            value: 'restext://Gen3_GloomyGothic_R1_Intro_05_LosingFactionAid_Directive_GainServant'

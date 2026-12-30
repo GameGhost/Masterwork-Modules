@@ -28,62 +28,17 @@ nodes:
 - type: 'break'
   style: 'paragraph'
 # ../.source/TheCostofDisease_Eng_v10.cs:7836
-- type: 'link'
-  label: '{playerNameA}'
-  target: 'Gen1_Fever_R2_MayorElection_04_BuildingSelect' # ./Gen1_Fever_R2_MayorElection_04_BuildingSelect.mws.yaml
-  snapshot: true
-  onclick:
-  # ../.source/TheCostofDisease_Eng_v10.cs:7868
-  - type: 'assign'
-    var: 'mayor'
-    expr: 'playerNameA'
-# ../.source/TheCostofDisease_Eng_v10.cs:7837
-- type: 'break'
-  style: 'paragraph'
-# ../.source/TheCostofDisease_Eng_v10.cs:7840
-- type: 'link'
-  label: '{playerNameB}'
-  target: 'Gen1_Fever_R2_MayorElection_04_BuildingSelect' # ./Gen1_Fever_R2_MayorElection_04_BuildingSelect.mws.yaml
-  snapshot: true
-  onclick:
-  # ../.source/TheCostofDisease_Eng_v10.cs:7875
-  - type: 'assign'
-    var: 'mayor'
-    expr: 'playerNameB'
-# ../.source/TheCostofDisease_Eng_v10.cs:7841
-- type: 'break'
-  style: 'paragraph'
-# ../.source/TheCostofDisease_Eng_v10.cs:7843
-- type: 'conditional'
-  if: 'playerCount > 2'
-  then:
-  # ../.source/TheCostofDisease_Eng_v10.cs:7846
+- type: 'foreach'
+  var: 'player'
+  in: 'players'
+  do:
   - type: 'link'
-    label: '{playerNameC}'
+    label: '{playerName[player]}'
     target: 'Gen1_Fever_R2_MayorElection_04_BuildingSelect' # ./Gen1_Fever_R2_MayorElection_04_BuildingSelect.mws.yaml
     snapshot: true
     onclick:
-    # ../.source/TheCostofDisease_Eng_v10.cs:7882
     - type: 'assign'
       var: 'mayor'
-      expr: 'playerNameC'
-# ../.source/TheCostofDisease_Eng_v10.cs:7848
-- type: 'break'
-  style: 'paragraph'
-# ../.source/TheCostofDisease_Eng_v10.cs:7850
-- type: 'conditional'
-  if: 'playerCount > 3'
-  then:
-  # ../.source/TheCostofDisease_Eng_v10.cs:7853
-  - type: 'link'
-    label: '{playerNameD}'
-    target: 'Gen1_Fever_R2_MayorElection_04_BuildingSelect' # ./Gen1_Fever_R2_MayorElection_04_BuildingSelect.mws.yaml
-    snapshot: true
-    onclick:
-    # ../.source/TheCostofDisease_Eng_v10.cs:7889
-    - type: 'assign'
-      var: 'mayor'
-      expr: 'playerNameD'
-# ../.source/TheCostofDisease_Eng_v10.cs:7855
-- type: 'break'
-  style: 'paragraph'
+      expr: 'player'
+  - type: 'break'
+    style: 'paragraph'

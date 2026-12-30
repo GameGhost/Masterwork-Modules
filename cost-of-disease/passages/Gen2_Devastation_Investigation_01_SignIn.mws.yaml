@@ -25,42 +25,17 @@ nodes:
 - type: 'break'
   style: 'paragraph'
 # ../.source/TheCostofDisease_Eng_v10.cs:12152
-- type: 'link'
-  label: '{playerNameA}'
-  target: 'Gen2_Devastation_Investigation_02_Discovery' # ./Gen2_Devastation_Investigation_02_Discovery.mws.yaml
-  snapshot: true
-# ../.source/TheCostofDisease_Eng_v10.cs:12153
-- type: 'break'
-  style: 'paragraph'
-# ../.source/TheCostofDisease_Eng_v10.cs:12156
-- type: 'link'
-  label: '{playerNameB}'
-  target: 'Gen2_Devastation_Investigation_02_Discovery_B' # ./Gen2_Devastation_Investigation_02_Discovery_B.mws.yaml
-  snapshot: true
-# ../.source/TheCostofDisease_Eng_v10.cs:12157
-- type: 'break'
-  style: 'paragraph'
-# ../.source/TheCostofDisease_Eng_v10.cs:12159
-- type: 'conditional'
-  if: 'playerCount > 2'
-  then:
-  # ../.source/TheCostofDisease_Eng_v10.cs:12162
+- type: 'foreach'
+  var: 'player'
+  in: 'players'
+  do:
   - type: 'link'
-    label: '{playerNameC}'
-    target: 'Gen2_Devastation_Investigation_02_Discovery_C' # ./Gen2_Devastation_Investigation_02_Discovery_C.mws.yaml
+    label: '{playerName[player]}'
+    target: 'Gen2_Devastation_Investigation_02_Discovery' # ./Gen2_Devastation_Investigation_02_Discovery.mws.yaml
     snapshot: true
-# ../.source/TheCostofDisease_Eng_v10.cs:12164
-- type: 'break'
-  style: 'paragraph'
-# ../.source/TheCostofDisease_Eng_v10.cs:12166
-- type: 'conditional'
-  if: 'playerCount > 3'
-  then:
-  # ../.source/TheCostofDisease_Eng_v10.cs:12169
-  - type: 'link'
-    label: '{playerNameD}'
-    target: 'Gen2_Devastation_Investigation_02_Discovery_D' # ./Gen2_Devastation_Investigation_02_Discovery_D.mws.yaml
-    snapshot: true
-# ../.source/TheCostofDisease_Eng_v10.cs:12171
-- type: 'break'
-  style: 'paragraph'
+    onclick:
+    - type: 'assign'
+      var: 'investigator'
+      expr: 'player'
+  - type: 'break'
+    style: 'paragraph'

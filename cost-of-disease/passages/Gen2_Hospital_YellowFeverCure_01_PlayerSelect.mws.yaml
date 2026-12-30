@@ -25,66 +25,17 @@ nodes:
 - type: 'break'
   style: 'paragraph'
 # ../.source/TheCostofDisease_Eng_v10.cs:26653
-- type: 'link'
-  # ../en-US.restext:18 | "Dr. {playerNameA} Jr."
-  label: 'restext://Character_DrName_Jr'
-  target: 'Gen2_Hospital_YellowFeverCure_02_PublishOrPatent' # ./Gen2_Hospital_YellowFeverCure_02_PublishOrPatent.mws.yaml
-  snapshot: true
-  onclick:
-  # ../.source/TheCostofDisease_Eng_v10.cs:26686
-  - type: 'assign'
-    var: 'yellowFeverCurePlayer'
-    expr: 'playerNameA'
-# ../.source/TheCostofDisease_Eng_v10.cs:26654
-- type: 'break'
-  style: 'paragraph'
-# ../.source/TheCostofDisease_Eng_v10.cs:26657
-- type: 'link'
-  # ../en-US.restext:19 | "Dr. {playerNameB} Jr."
-  label: 'restext://Character_DrNameB_Jr'
-  target: 'Gen2_Hospital_YellowFeverCure_02_PublishOrPatent' # ./Gen2_Hospital_YellowFeverCure_02_PublishOrPatent.mws.yaml
-  snapshot: true
-  onclick:
-  # ../.source/TheCostofDisease_Eng_v10.cs:26693
-  - type: 'assign'
-    var: 'yellowFeverCurePlayer'
-    expr: 'playerNameB'
-# ../.source/TheCostofDisease_Eng_v10.cs:26658
-- type: 'break'
-  style: 'paragraph'
-# ../.source/TheCostofDisease_Eng_v10.cs:26660
-- type: 'conditional'
-  if: 'playerCount > 2'
-  then:
-  # ../.source/TheCostofDisease_Eng_v10.cs:26663
+- type: 'foreach'
+  var: 'player'
+  in: 'players'
+  do:
   - type: 'link'
-    # ../en-US.restext:20 | "Dr. {playerNameC} Jr."
-    label: 'restext://Character_DrNameC_Jr'
+    label: 'restext://Character_DrName_Jr'
     target: 'Gen2_Hospital_YellowFeverCure_02_PublishOrPatent' # ./Gen2_Hospital_YellowFeverCure_02_PublishOrPatent.mws.yaml
     snapshot: true
     onclick:
-    # ../.source/TheCostofDisease_Eng_v10.cs:26700
     - type: 'assign'
       var: 'yellowFeverCurePlayer'
-      expr: 'playerNameC'
-  # ../.source/TheCostofDisease_Eng_v10.cs:26664
-  - type: 'break'
-    style: 'paragraph'
-# ../.source/TheCostofDisease_Eng_v10.cs:26667
-- type: 'conditional'
-  if: 'playerCount > 3'
-  then:
-  # ../.source/TheCostofDisease_Eng_v10.cs:26670
-  - type: 'link'
-    # ../en-US.restext:21 | "Dr. {playerNameD} Jr."
-    label: 'restext://Character_DrNameD_Jr'
-    target: 'Gen2_Hospital_YellowFeverCure_02_PublishOrPatent' # ./Gen2_Hospital_YellowFeverCure_02_PublishOrPatent.mws.yaml
-    snapshot: true
-    onclick:
-    # ../.source/TheCostofDisease_Eng_v10.cs:26707
-    - type: 'assign'
-      var: 'yellowFeverCurePlayer'
-      expr: 'playerNameD'
-  # ../.source/TheCostofDisease_Eng_v10.cs:26671
+      expr: 'player'
   - type: 'break'
     style: 'paragraph'

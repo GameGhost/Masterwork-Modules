@@ -21,62 +21,17 @@ nodes:
 - type: 'break'
   style: 'paragraph'
 # ../.source/TheCostofDisease_Eng_v10.cs:32362
-- type: 'link'
-  label: '{playerNameA}'
-  target: 'Gen3_University_R1_Intro_06_InsanitySpaceSelect' # ./Gen3_University_R1_Intro_06_InsanitySpaceSelect.mws.yaml
-  snapshot: true
-  onclick:
-  # ../.source/TheCostofDisease_Eng_v10.cs:32394
-  - type: 'assign'
-    var: 'insanitySpaceChooser'
-    expr: 'playerNameA'
-# ../.source/TheCostofDisease_Eng_v10.cs:32363
-- type: 'break'
-  style: 'paragraph'
-# ../.source/TheCostofDisease_Eng_v10.cs:32366
-- type: 'link'
-  label: '{playerNameB}'
-  target: 'Gen3_University_R1_Intro_06_InsanitySpaceSelect' # ./Gen3_University_R1_Intro_06_InsanitySpaceSelect.mws.yaml
-  snapshot: true
-  onclick:
-  # ../.source/TheCostofDisease_Eng_v10.cs:32401
-  - type: 'assign'
-    var: 'insanitySpaceChooser'
-    expr: 'playerNameB'
-# ../.source/TheCostofDisease_Eng_v10.cs:32367
-- type: 'break'
-  style: 'paragraph'
-# ../.source/TheCostofDisease_Eng_v10.cs:32369
-- type: 'conditional'
-  if: 'playerCount > 2'
-  then:
-  # ../.source/TheCostofDisease_Eng_v10.cs:32372
+- type: 'foreach'
+  var: 'player'
+  in: 'players'
+  do:
   - type: 'link'
-    label: '{playerNameC}'
+    label: '{playerName[player]}'
     target: 'Gen3_University_R1_Intro_06_InsanitySpaceSelect' # ./Gen3_University_R1_Intro_06_InsanitySpaceSelect.mws.yaml
     snapshot: true
     onclick:
-    # ../.source/TheCostofDisease_Eng_v10.cs:32408
     - type: 'assign'
       var: 'insanitySpaceChooser'
-      expr: 'playerNameC'
-  # ../.source/TheCostofDisease_Eng_v10.cs:32373
-  - type: 'break'
-    style: 'paragraph'
-# ../.source/TheCostofDisease_Eng_v10.cs:32376
-- type: 'conditional'
-  if: 'playerCount > 3'
-  then:
-  # ../.source/TheCostofDisease_Eng_v10.cs:32379
-  - type: 'link'
-    label: '{playerNameD}'
-    target: 'Gen3_University_R1_Intro_06_InsanitySpaceSelect' # ./Gen3_University_R1_Intro_06_InsanitySpaceSelect.mws.yaml
-    snapshot: true
-    onclick:
-    # ../.source/TheCostofDisease_Eng_v10.cs:32415
-    - type: 'assign'
-      var: 'insanitySpaceChooser'
-      expr: 'playerNameD'
-  # ../.source/TheCostofDisease_Eng_v10.cs:32380
+      expr: 'player'
   - type: 'break'
     style: 'paragraph'

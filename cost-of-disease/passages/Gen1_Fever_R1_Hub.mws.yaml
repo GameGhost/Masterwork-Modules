@@ -24,27 +24,9 @@ nodes:
     if: 'startPlayer == ""'
     then:
     # ../.source/TheCostofDisease_Eng_v10.cs:1672
-    - type: 'switch'
-      on: 'playerCount'
-      cases:
-      - match: 2
-        nodes:
-        # ../.source/TheCostofDisease_Eng_v10.cs:1674
-        - type: 'assign'
-          var: 'startPlayer'
-          expr: '[playerNameA, playerNameB].shuffled("Gen1_Fever_R1_Hub_StartPlayerNameTwoPlayers")[0]'
-      - match: 3
-        nodes:
-        # ../.source/TheCostofDisease_Eng_v10.cs:1678
-        - type: 'assign'
-          var: 'startPlayer'
-          expr: '[playerNameA, playerNameB, playerNameC].shuffled("Gen1_Fever_R1_Hub_StartPlayerNameThreePlayers")[0]'
-      - match: 4
-        nodes:
-        # ../.source/TheCostofDisease_Eng_v10.cs:1682
-        - type: 'assign'
-          var: 'startPlayer'
-          expr: '[playerNameA, playerNameB, playerNameC, playerNameD].shuffled("Gen1_Fever_R1_Hub_StartPlayerNameFourPlayers")[0]'
+    - type: 'assign'
+      var: 'startPlayer'
+      expr: 'players.shuffled("Gen1_Fever_R1_Hub_StartPlayer")[0]'
   # ../.source/TheCostofDisease_Eng_v10.cs:1631
   - type: 'popup'
     layout: 'setup'
@@ -66,16 +48,11 @@ nodes:
     - type: 'text'
       # ../en-US.restext:377 | "Retrieve the {icon:s1_hea..."
       value: 'restext://Gen1_Fever_R1_Hub_Directive_02'
-    - type: 'let'
-      var: '_rnd_startPlayerName'
-      expr: 'startPlayer'
     # ../.source/TheCostofDisease_Eng_v10.cs:1662
     - type: 'break'
     - type: 'text'
       # ../en-US.restext:378 | "Give the **Start Player**..."
       value: 'restext://Gen1_Fever_R1_Hub_Directive_03'
-      lets:
-      - '_rnd_startPlayerName'
 # ../.source/TheCostofDisease_Eng_v10.cs:1696
 - type: 'section'
   # ../en-US.restext:141 | "**BUILD A HOSPITAL**"

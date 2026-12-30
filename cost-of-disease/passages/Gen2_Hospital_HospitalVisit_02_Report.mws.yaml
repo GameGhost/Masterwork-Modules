@@ -108,34 +108,6 @@ nodes:
   - type: 'assign'
     var: 'hospitalVisitCount'
     expr: 'hospitalVisitCount + 1'
-  # ../.source/TheCostofDisease_Eng_v10.cs:14837
-  - type: 'conditional'
-    conditions:
-    - if: 'hospitalVisitor == playerNameA'
-      then:
-      # ../.source/TheCostofDisease_Eng_v10.cs:14839
-      - type: 'assign'
-        var: 'hospitalVisitedA'
-        # ../en-US.restext:32 | "yes"
-        expr: '"restext://YesNo_Yes"'
-    - if: 'hospitalVisitor == playerNameB'
-      then:
-      # ../.source/TheCostofDisease_Eng_v10.cs:14843
-      - type: 'assign'
-        var: 'hospitalVisitedB'
-        # ../en-US.restext:32 | "yes"
-        expr: '"restext://YesNo_Yes"'
-    - if: 'hospitalVisitor == playerNameC'
-      then:
-      # ../.source/TheCostofDisease_Eng_v10.cs:14847
-      - type: 'assign'
-        var: 'hospitalVisitedC'
-        # ../en-US.restext:32 | "yes"
-        expr: '"restext://YesNo_Yes"'
-    - if: 'hospitalVisitor == playerNameD'
-      then:
-      # ../.source/TheCostofDisease_Eng_v10.cs:14851
-      - type: 'assign'
-        var: 'hospitalVisitedD'
-        # ../en-US.restext:32 | "yes"
-        expr: '"restext://YesNo_Yes"'
+  - type: 'assign'
+    var: 'hospitalVisited[hospitalVisitor]'
+    expr: 'true'

@@ -105,48 +105,13 @@ nodes:
         style: 'setup-image'
       content:
       # ../.source/TheCostofDisease_Eng_v10.cs:25559
-      - type: 'conditional'
-        # ../en-US.restext:123 | "wolves"
-        if: 'joinedFactionA == "restext://Faction_Wolves_Lower"'
-        then:
-        # ../.source/TheCostofDisease_Eng_v10.cs:25561
-        - type: 'text'
-          # ../en-US.restext:1716 | "{playerNameA} III **immed..."
-          value: 'restext://Gen3_Prosperity_R1_Intro_03_Forgiveness_Directive_GainCreepy'
-        # ../.source/TheCostofDisease_Eng_v10.cs:25569
-        - type: 'break'
-      # ../.source/TheCostofDisease_Eng_v10.cs:25571
-      - type: 'conditional'
-        # ../en-US.restext:123 | "wolves"
-        if: 'joinedFactionB == "restext://Faction_Wolves_Lower"'
-        then:
-        # ../.source/TheCostofDisease_Eng_v10.cs:25573
-        - type: 'text'
-          # ../en-US.restext:1717 | "{playerNameB} III **immed..."
-          value: 'restext://Gen3_Prosperity_R1_Intro_03_Forgiveness_Directive_GainCreepy_B'
-        # ../.source/TheCostofDisease_Eng_v10.cs:25581
-        - type: 'break'
-      # ../.source/TheCostofDisease_Eng_v10.cs:25583
-      - type: 'conditional'
-        # ../en-US.restext:123 | "wolves"
-        if: 'joinedFactionC == "restext://Faction_Wolves_Lower"'
-        then:
-        # ../.source/TheCostofDisease_Eng_v10.cs:25585
-        - type: 'text'
-          # ../en-US.restext:1718 | "{playerNameC} III **immed..."
-          value: 'restext://Gen3_Prosperity_R1_Intro_03_Forgiveness_Directive_GainCreepy_C'
-        # ../.source/TheCostofDisease_Eng_v10.cs:25593
-        - type: 'break'
-      # ../.source/TheCostofDisease_Eng_v10.cs:25595
-      - type: 'conditional'
-        # ../en-US.restext:123 | "wolves"
-        if: 'joinedFactionD == "restext://Faction_Wolves_Lower"'
-        then:
-        # ../.source/TheCostofDisease_Eng_v10.cs:25597
-        - type: 'text'
-          # ../en-US.restext:1719 | "{playerNameD} III **immed..."
-          value: 'restext://Gen3_Prosperity_R1_Intro_03_Forgiveness_Directive_GainCreepy_D'
-        # ../.source/TheCostofDisease_Eng_v10.cs:25605
-        - type: 'break'
-      # ../.source/TheCostofDisease_Eng_v10.cs:25618-25628 then repeated nameA's line unless every
-      # player was a Wolves ally, which listed nameA whatever their ally. Removed.
+      - type: 'foreach'
+        var: 'player'
+        in: 'players'
+        do:
+        - type: 'conditional'
+          if: 'joinedFaction[player] == "restext://Faction_Wolves_Lower"'
+          then:
+          - type: 'text'
+            value: 'restext://Gen3_Prosperity_R1_Intro_03_Forgiveness_Directive_GainCreepy'
+          - type: 'break'

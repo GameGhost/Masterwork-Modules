@@ -24,41 +24,9 @@ nodes:
     var: 'huntersJoinedCount'
     expr: 'huntersJoinedCount + 1'
   # ../.source/TheCostofDisease_Eng_v10.cs:23676
-  - type: 'conditional'
-    if: 'secretMeetingPlayer == playerNameA'
-    then:
-    # ../.source/TheCostofDisease_Eng_v10.cs:23678
-    - type: 'assign'
-      var: 'joinedFactionA'
-      # ../en-US.restext:118 | "hunters"
-      expr: '"restext://Faction_Hunters_Lower"'
-  # ../.source/TheCostofDisease_Eng_v10.cs:23680
-  - type: 'conditional'
-    if: 'secretMeetingPlayer == playerNameB'
-    then:
-    # ../.source/TheCostofDisease_Eng_v10.cs:23682
-    - type: 'assign'
-      var: 'joinedFactionB'
-      # ../en-US.restext:118 | "hunters"
-      expr: '"restext://Faction_Hunters_Lower"'
-  # ../.source/TheCostofDisease_Eng_v10.cs:23684
-  - type: 'conditional'
-    if: 'secretMeetingPlayer == playerNameC'
-    then:
-    # ../.source/TheCostofDisease_Eng_v10.cs:23686
-    - type: 'assign'
-      var: 'joinedFactionC'
-      # ../en-US.restext:118 | "hunters"
-      expr: '"restext://Faction_Hunters_Lower"'
-  # ../.source/TheCostofDisease_Eng_v10.cs:23688
-  - type: 'conditional'
-    if: 'secretMeetingPlayer == playerNameD'
-    then:
-    # ../.source/TheCostofDisease_Eng_v10.cs:23690
-    - type: 'assign'
-      var: 'joinedFactionD'
-      # ../en-US.restext:118 | "hunters"
-      expr: '"restext://Faction_Hunters_Lower"'
+  - type: 'assign'
+    var: 'joinedFaction[secretMeetingPlayer]'
+    expr: '"restext://Faction_Hunters_Lower"'
   # ../.source/TheCostofDisease_Eng_v10.cs:23696
   - type: 'conditional'
     if: 'round == 5'

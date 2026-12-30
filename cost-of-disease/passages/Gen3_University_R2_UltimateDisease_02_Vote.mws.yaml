@@ -10,57 +10,16 @@ audio:
 nodes:
 # ../.source/TheCostofDisease_Eng_v10.cs:23183
 - type: 'text'
-  # ../en-US.restext:307 | "Special Event"
   value: 'restext://SpecialEvent_Title'
   style: 'special-event'
 # ../.source/TheCostofDisease_Eng_v10.cs:23184
+- type: 'let'
+  var: '_rnd_studyOwner'
+  expr: 'players.shuffled("Gen3_University_R2_UltimateDisease_02_Vote_StudyOwner")[0]'
 - type: 'text'
-  # ../en-US.restext:1548 | "As the oppressive sunshin..."
-  value: 'restext://Gen3_University_R2_UltimateDisease_02_Vote_Narrative_Opening_Fragment'
-# ../.source/TheCostofDisease_Eng_v10.cs:23185
-- type: 'switch'
-  on: 'playerCount'
-  cases:
-  - match: 2
-    nodes:
-    # ../.source/TheCostofDisease_Eng_v10.cs:23187
-    - type: 'let'
-      var: '_rnd_studyOwnerName2'
-      expr: '[playerNameA, playerNameB].shuffled("Gen3_University_R2_UltimateDisease_02_Vote_StudyOwnerName2")[0]'
-    # ../.source/TheCostofDisease_Eng_v10.cs:23187
-    - type: 'text'
-      # ../en-US.restext:1549 | "{_rnd_studyOwnerName2} "
-      value: 'restext://Gen3_University_R2_UltimateDisease_02_Vote_Narrative_StudyOwner_TwoPlayers_Fragment'
-      lets:
-      - '_rnd_studyOwnerName2'
-  - match: 3
-    nodes:
-    # ../.source/TheCostofDisease_Eng_v10.cs:23192
-    - type: 'let'
-      var: '_rnd_studyOwnerName3'
-      expr: '[playerNameA, playerNameB, playerNameC].shuffled("Gen3_University_R2_UltimateDisease_02_Vote_StudyOwnerName3")[0]'
-    # ../.source/TheCostofDisease_Eng_v10.cs:23192
-    - type: 'text'
-      # ../en-US.restext:1550 | "{_rnd_studyOwnerName3} "
-      value: 'restext://Gen3_University_R2_UltimateDisease_02_Vote_Narrative_StudyOwner_ThreePlayers_Fragment'
-      lets:
-      - '_rnd_studyOwnerName3'
-  - match: 4
-    nodes:
-    # ../.source/TheCostofDisease_Eng_v10.cs:23197
-    - type: 'let'
-      var: '_rnd_studyOwnerName4'
-      expr: '[playerNameA, playerNameB, playerNameC, playerNameD].shuffled("Gen3_University_R2_UltimateDisease_02_Vote_StudyOwnerName4")[0]'
-    # ../.source/TheCostofDisease_Eng_v10.cs:23197
-    - type: 'text'
-      # ../en-US.restext:1551 | "{_rnd_studyOwnerName4} "
-      value: 'restext://Gen3_University_R2_UltimateDisease_02_Vote_Narrative_StudyOwner_FourPlayers_Fragment'
-      lets:
-      - '_rnd_studyOwnerName4'
-# ../.source/TheCostofDisease_Eng_v10.cs:23210
-- type: 'text'
-  # ../en-US.restext:1552 | "III, the cousins assemble..."
-  value: 'restext://Gen3_University_R2_UltimateDisease_02_Vote_Narrative_Closing_Fragment'
+  value: 'restext://Gen3_University_R2_UltimateDisease_02_Vote_Narrative_CousinsAssembled'
+  lets:
+  - '_rnd_studyOwner'
 # ../.source/TheCostofDisease_Eng_v10.cs:23211
 - type: 'break'
   style: 'paragraph'

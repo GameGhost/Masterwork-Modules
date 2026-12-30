@@ -32,49 +32,16 @@ nodes:
   # ../.source/TheCostofDisease_Eng_v10.cs:8815
   - type: 'break'
   # ../.source/TheCostofDisease_Eng_v10.cs:8816
-  - type: 'conditional'
-    # ../en-US.restext:32 | "yes"
-    if: 'spotAInvestigatedByA == "restext://YesNo_Yes"'
-    then:
-    # ../.source/TheCostofDisease_Eng_v10.cs:8818
-    - type: 'text'
-      # ../en-US.restext:849 | "{playerNameA} gains 3VP f..."
-      value: 'restext://Gen2_Devastation_R3_GenerationEnd_01_InvestigationResults_Directive_ExposedThreat'
-    # ../.source/TheCostofDisease_Eng_v10.cs:8820
-    - type: 'break'
-  # ../.source/TheCostofDisease_Eng_v10.cs:8822
-  - type: 'conditional'
-    # ../en-US.restext:32 | "yes"
-    if: 'spotAInvestigatedByB == "restext://YesNo_Yes"'
-    then:
-    # ../.source/TheCostofDisease_Eng_v10.cs:8824
-    - type: 'text'
-      # ../en-US.restext:850 | "{playerNameB} gains 3VP f..."
-      value: 'restext://Gen2_Devastation_R3_GenerationEnd_01_InvestigationResults_Directive_ExposedThreat_B'
-    # ../.source/TheCostofDisease_Eng_v10.cs:8826
-    - type: 'break'
-  # ../.source/TheCostofDisease_Eng_v10.cs:8828
-  - type: 'conditional'
-    # ../en-US.restext:32 | "yes"
-    if: 'spotAInvestigatedByC == "restext://YesNo_Yes"'
-    then:
-    # ../.source/TheCostofDisease_Eng_v10.cs:8830
-    - type: 'text'
-      # ../en-US.restext:851 | "{playerNameC} gains 3VP f..."
-      value: 'restext://Gen2_Devastation_R3_GenerationEnd_01_InvestigationResults_Directive_ExposedThreat_C'
-    # ../.source/TheCostofDisease_Eng_v10.cs:8832
-    - type: 'break'
-  # ../.source/TheCostofDisease_Eng_v10.cs:8834
-  - type: 'conditional'
-    # ../en-US.restext:32 | "yes"
-    if: 'spotAInvestigatedByD == "restext://YesNo_Yes"'
-    then:
-    # ../.source/TheCostofDisease_Eng_v10.cs:8836
-    - type: 'text'
-      # ../en-US.restext:852 | "{playerNameD} gains 3VP f..."
-      value: 'restext://Gen2_Devastation_R3_GenerationEnd_01_InvestigationResults_Directive_ExposedThreat_D'
-    # ../.source/TheCostofDisease_Eng_v10.cs:8838
-    - type: 'break'
+  - type: 'foreach'
+    var: 'player'
+    in: 'players'
+    do:
+    - type: 'conditional'
+      if: 'exposedSpotA[player]'
+      then:
+      - type: 'text'
+        value: 'restext://Gen2_Devastation_R3_GenerationEnd_01_InvestigationResults_Directive_ExposedThreat'
+      - type: 'break'
   else:
   # ../.source/TheCostofDisease_Eng_v10.cs:8849
   - type: 'text'
@@ -99,49 +66,16 @@ nodes:
   # ../.source/TheCostofDisease_Eng_v10.cs:8875
   - type: 'break'
   # ../.source/TheCostofDisease_Eng_v10.cs:8876
-  - type: 'conditional'
-    # ../en-US.restext:32 | "yes"
-    if: 'spotBInvestigatedByA == "restext://YesNo_Yes"'
-    then:
-    # ../.source/TheCostofDisease_Eng_v10.cs:8878
-    - type: 'text'
-      # ../en-US.restext:849 | "{playerNameA} gains 3VP f..."
-      value: 'restext://Gen2_Devastation_R3_GenerationEnd_01_InvestigationResults_Directive_ExposedThreat'
-    # ../.source/TheCostofDisease_Eng_v10.cs:8880
-    - type: 'break'
-  # ../.source/TheCostofDisease_Eng_v10.cs:8882
-  - type: 'conditional'
-    # ../en-US.restext:32 | "yes"
-    if: 'spotBInvestigatedByB == "restext://YesNo_Yes"'
-    then:
-    # ../.source/TheCostofDisease_Eng_v10.cs:8884
-    - type: 'text'
-      # ../en-US.restext:850 | "{playerNameB} gains 3VP f..."
-      value: 'restext://Gen2_Devastation_R3_GenerationEnd_01_InvestigationResults_Directive_ExposedThreat_B'
-    # ../.source/TheCostofDisease_Eng_v10.cs:8886
-    - type: 'break'
-  # ../.source/TheCostofDisease_Eng_v10.cs:8888
-  - type: 'conditional'
-    # ../en-US.restext:32 | "yes"
-    if: 'spotBInvestigatedByC == "restext://YesNo_Yes"'
-    then:
-    # ../.source/TheCostofDisease_Eng_v10.cs:8890
-    - type: 'text'
-      # ../en-US.restext:851 | "{playerNameC} gains 3VP f..."
-      value: 'restext://Gen2_Devastation_R3_GenerationEnd_01_InvestigationResults_Directive_ExposedThreat_C'
-    # ../.source/TheCostofDisease_Eng_v10.cs:8892
-    - type: 'break'
-  # ../.source/TheCostofDisease_Eng_v10.cs:8894
-  - type: 'conditional'
-    # ../en-US.restext:32 | "yes"
-    if: 'spotBInvestigatedByD == "restext://YesNo_Yes"'
-    then:
-    # ../.source/TheCostofDisease_Eng_v10.cs:8896
-    - type: 'text'
-      # ../en-US.restext:852 | "{playerNameD} gains 3VP f..."
-      value: 'restext://Gen2_Devastation_R3_GenerationEnd_01_InvestigationResults_Directive_ExposedThreat_D'
-    # ../.source/TheCostofDisease_Eng_v10.cs:8898
-    - type: 'break'
+  - type: 'foreach'
+    var: 'player'
+    in: 'players'
+    do:
+    - type: 'conditional'
+      if: 'exposedSpotB[player]'
+      then:
+      - type: 'text'
+        value: 'restext://Gen2_Devastation_R3_GenerationEnd_01_InvestigationResults_Directive_ExposedThreat'
+      - type: 'break'
   else:
   # ../.source/TheCostofDisease_Eng_v10.cs:8909
   - type: 'text'
@@ -166,49 +100,16 @@ nodes:
   # ../.source/TheCostofDisease_Eng_v10.cs:8935
   - type: 'break'
   # ../.source/TheCostofDisease_Eng_v10.cs:8936
-  - type: 'conditional'
-    # ../en-US.restext:32 | "yes"
-    if: 'spotCInvestigatedByA == "restext://YesNo_Yes"'
-    then:
-    # ../.source/TheCostofDisease_Eng_v10.cs:8938
-    - type: 'text'
-      # ../en-US.restext:849 | "{playerNameA} gains 3VP f..."
-      value: 'restext://Gen2_Devastation_R3_GenerationEnd_01_InvestigationResults_Directive_ExposedThreat'
-    # ../.source/TheCostofDisease_Eng_v10.cs:8940
-    - type: 'break'
-  # ../.source/TheCostofDisease_Eng_v10.cs:8942
-  - type: 'conditional'
-    # ../en-US.restext:32 | "yes"
-    if: 'spotCInvestigatedByB == "restext://YesNo_Yes"'
-    then:
-    # ../.source/TheCostofDisease_Eng_v10.cs:8944
-    - type: 'text'
-      # ../en-US.restext:850 | "{playerNameB} gains 3VP f..."
-      value: 'restext://Gen2_Devastation_R3_GenerationEnd_01_InvestigationResults_Directive_ExposedThreat_B'
-    # ../.source/TheCostofDisease_Eng_v10.cs:8946
-    - type: 'break'
-  # ../.source/TheCostofDisease_Eng_v10.cs:8948
-  - type: 'conditional'
-    # ../en-US.restext:32 | "yes"
-    if: 'spotCInvestigatedByC == "restext://YesNo_Yes"'
-    then:
-    # ../.source/TheCostofDisease_Eng_v10.cs:8950
-    - type: 'text'
-      # ../en-US.restext:851 | "{playerNameC} gains 3VP f..."
-      value: 'restext://Gen2_Devastation_R3_GenerationEnd_01_InvestigationResults_Directive_ExposedThreat_C'
-    # ../.source/TheCostofDisease_Eng_v10.cs:8952
-    - type: 'break'
-  # ../.source/TheCostofDisease_Eng_v10.cs:8954
-  - type: 'conditional'
-    # ../en-US.restext:32 | "yes"
-    if: 'spotCInvestigatedByD == "restext://YesNo_Yes"'
-    then:
-    # ../.source/TheCostofDisease_Eng_v10.cs:8956
-    - type: 'text'
-      # ../en-US.restext:852 | "{playerNameD} gains 3VP f..."
-      value: 'restext://Gen2_Devastation_R3_GenerationEnd_01_InvestigationResults_Directive_ExposedThreat_D'
-    # ../.source/TheCostofDisease_Eng_v10.cs:8958
-    - type: 'break'
+  - type: 'foreach'
+    var: 'player'
+    in: 'players'
+    do:
+    - type: 'conditional'
+      if: 'exposedSpotC[player]'
+      then:
+      - type: 'text'
+        value: 'restext://Gen2_Devastation_R3_GenerationEnd_01_InvestigationResults_Directive_ExposedThreat'
+      - type: 'break'
   else:
   # ../.source/TheCostofDisease_Eng_v10.cs:8969
   - type: 'text'

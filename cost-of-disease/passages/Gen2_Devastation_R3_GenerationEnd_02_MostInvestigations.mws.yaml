@@ -7,48 +7,26 @@ title: 'restext://Gen2_Devastation_R3_GenerationEnd_02_MostInvestigations_Title'
 layout: 'narration'
 nodes:
 # ../.source/TheCostofDisease_Eng_v10.cs:12892
-- type: 'let'
-  var: 'investigationCounts'
-  expr: '[investigationCountA, investigationCountB, investigationCountC, investigationCountD]'
-# ../.source/TheCostofDisease_Eng_v10.cs:12893
+# The player who investigated most. A tie rewards nobody.
 - type: 'let'
   var: 'maxInvestigationCount'
-  expr: 'max(investigationCountA, investigationCountB, investigationCountC, investigationCountD)'
-# ../.source/TheCostofDisease_Eng_v10.cs:12902
-- type: 'conditional'
-  if: 'investigationCounts.countif("=" + maxInvestigationCount) > 1'
-  then:
-  # ../.source/TheCostofDisease_Eng_v10.cs:12904
-  - type: 'assign'
-    var: 'mostInvestigationsPlayer'
-    expr: '0'
-  else:
-  # ../.source/TheCostofDisease_Eng_v10.cs:12908
+  expr: 'max(investigationCount["A"], investigationCount["B"], investigationCount["C"], investigationCount["D"])'
+- type: 'let'
+  var: 'topInvestigators'
+  expr: '[]'
+- type: 'foreach'
+  var: 'player'
+  in: 'players'
+  do:
   - type: 'conditional'
-    conditions:
-    - if: 'investigationCountA > max(investigationCountB, investigationCountC, investigationCountD)'
-      then:
-      # ../.source/TheCostofDisease_Eng_v10.cs:12910
-      - type: 'assign'
-        var: 'mostInvestigationsPlayer'
-        expr: 'playerNameA'
-    - if: 'investigationCountB > max(investigationCountC, investigationCountD)'
-      then:
-      # ../.source/TheCostofDisease_Eng_v10.cs:12914
-      - type: 'assign'
-        var: 'mostInvestigationsPlayer'
-        expr: 'playerNameB'
-    - if: 'investigationCountC > investigationCountD'
-      then:
-      # ../.source/TheCostofDisease_Eng_v10.cs:12918
-      - type: 'assign'
-        var: 'mostInvestigationsPlayer'
-        expr: 'playerNameC'
-    else:
-    # ../.source/TheCostofDisease_Eng_v10.cs:12922
-    - type: 'assign'
-      var: 'mostInvestigationsPlayer'
-      expr: 'playerNameD'
+    if: 'investigationCount[player] == maxInvestigationCount'
+    then:
+    - type: 'let'
+      var: 'topInvestigators'
+      expr: '[..topInvestigators, player]'
+- type: 'assign'
+  var: 'mostInvestigationsPlayer'
+  expr: 'topInvestigators.count() == 1 ? topInvestigators[0] : ""'
 # ../.source/TheCostofDisease_Eng_v10.cs:12933
 - type: 'switch'
   on: 'huntersAlignment'
@@ -91,7 +69,7 @@ nodes:
         expr: '"restext://Faction_OrderOfStHubertus_Plain"'
 # ../.source/TheCostofDisease_Eng_v10.cs:12955
 - type: 'conditional'
-  if: '!mostInvestigationsPlayer'
+  if: 'mostInvestigationsPlayer == ""'
   then:
   # ../.source/TheCostofDisease_Eng_v10.cs:12957
   - type: 'goto'

@@ -44,49 +44,16 @@ nodes:
       style: 'setup-image'
     content:
     # ../.source/TheCostofDisease_Eng_v10.cs:10884
-    - type: 'conditional'
-      # ../en-US.restext:32 | "yes"
-      if: 'achievedImmortalityA == "restext://YesNo_Yes"'
-      then:
-      # ../.source/TheCostofDisease_Eng_v10.cs:10886
-      - type: 'text'
-        # ../en-US.restext:949 | "{playerNameA} III retriev..."
-        value: 'restext://Gen3_NoUniversity_R1_Intro_03_Immortality_Directive_RetrieveCaretaker'
-      # ../.source/TheCostofDisease_Eng_v10.cs:10888
-      - type: 'break'
-    # ../.source/TheCostofDisease_Eng_v10.cs:10890
-    - type: 'conditional'
-      # ../en-US.restext:32 | "yes"
-      if: 'achievedImmortalityB == "restext://YesNo_Yes"'
-      then:
-      # ../.source/TheCostofDisease_Eng_v10.cs:10892
-      - type: 'text'
-        # ../en-US.restext:950 | "{playerNameB} III retriev..."
-        value: 'restext://Gen3_NoUniversity_R1_Intro_03_Immortality_Directive_RetrieveCaretaker_B'
-      # ../.source/TheCostofDisease_Eng_v10.cs:10894
-      - type: 'break'
-    # ../.source/TheCostofDisease_Eng_v10.cs:10896
-    - type: 'conditional'
-      # ../en-US.restext:32 | "yes"
-      if: 'achievedImmortalityC == "restext://YesNo_Yes"'
-      then:
-      # ../.source/TheCostofDisease_Eng_v10.cs:10898
-      - type: 'text'
-        # ../en-US.restext:951 | "{playerNameC} III retriev..."
-        value: 'restext://Gen3_NoUniversity_R1_Intro_03_Immortality_Directive_RetrieveCaretaker_C'
-      # ../.source/TheCostofDisease_Eng_v10.cs:10900
-      - type: 'break'
-    # ../.source/TheCostofDisease_Eng_v10.cs:10902
-    - type: 'conditional'
-      # ../en-US.restext:32 | "yes"
-      if: 'achievedImmortalityD == "restext://YesNo_Yes"'
-      then:
-      # ../.source/TheCostofDisease_Eng_v10.cs:10904
-      - type: 'text'
-        # ../en-US.restext:952 | "{playerNameD} III retriev..."
-        value: 'restext://Gen3_NoUniversity_R1_Intro_03_Immortality_Directive_RetrieveCaretaker_D'
-      # ../.source/TheCostofDisease_Eng_v10.cs:10906
-      - type: 'break'
+    - type: 'foreach'
+      var: 'player'
+      in: 'players'
+      do:
+      - type: 'conditional'
+        if: 'achievedImmortality[player]'
+        then:
+        - type: 'text'
+          value: 'restext://Gen3_NoUniversity_R1_Intro_03_Immortality_Directive_RetrieveCaretaker'
+        - type: 'break'
     # ../.source/TheCostofDisease_Eng_v10.cs:10914
     - type: 'break'
       style: 'paragraph'

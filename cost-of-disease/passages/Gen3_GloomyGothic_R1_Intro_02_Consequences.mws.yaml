@@ -38,216 +38,46 @@ nodes:
 - type: 'break'
   style: 'paragraph'
 # ../.source/TheCostofDisease_Eng_v10.cs:19521
+# Everyone who isn't in the winning faction pays for it.
+- type: 'let'
+  var: 'winningMembership'
+  expr: 'winningFaction == "restext://Faction_FraternityOfHunters_Plain" ? "restext://Faction_Hunters_Lower" : "restext://Faction_Wolves_Lower"'
+- type: 'let'
+  var: 'nonMembers'
+  expr: '[]'
+- type: 'foreach'
+  var: 'player'
+  in: 'players'
+  do:
+  - type: 'conditional'
+    if: 'joinedFaction[player] != winningMembership'
+    then:
+    - type: 'let'
+      var: 'nonMembers'
+      expr: '[..nonMembers, player]'
 - type: 'conditional'
-  # ../en-US.restext:117 | "Fraternity of Hunters"
-  if: 'winningFaction == "restext://Faction_FraternityOfHunters_Plain"'
+  if: 'nonMembers.count() == 0'
   then:
-  # ../.source/TheCostofDisease_Eng_v10.cs:19524
-  - type: 'conditional'
-    # ../en-US.restext:118 | Faction_Hunters_Lower | "hunters"
-    # ../en-US.restext:118 | Faction_Hunters_Lower | "hunters"
-    # ../en-US.restext:118 | Faction_Hunters_Lower | "hunters"
-    # ../en-US.restext:118 | Faction_Hunters_Lower | "hunters"
-    # ../en-US.restext:118 | Faction_Hunters_Lower | "hunters"
-    # ../en-US.restext:118 | Faction_Hunters_Lower | "hunters"
-    # ../en-US.restext:118 | Faction_Hunters_Lower | "hunters"
-    # ../en-US.restext:118 | Faction_Hunters_Lower | "hunters"
-    # ../en-US.restext:118 | Faction_Hunters_Lower | "hunters"
-    if: 'playerCount > 3 ? joinedFactionA == "restext://Faction_Hunters_Lower" && joinedFactionB == "restext://Faction_Hunters_Lower" && joinedFactionC == "restext://Faction_Hunters_Lower" && joinedFactionD == "restext://Faction_Hunters_Lower" : playerCount > 2 ? joinedFactionA == "restext://Faction_Hunters_Lower" && joinedFactionB == "restext://Faction_Hunters_Lower" && joinedFactionC == "restext://Faction_Hunters_Lower" : joinedFactionA == "restext://Faction_Hunters_Lower" && joinedFactionB == "restext://Faction_Hunters_Lower"'
-    then:
-    # ../.source/TheCostofDisease_Eng_v10.cs:19529
-    - type: 'link'
-      # ../en-US.restext:38 | "click here to continue..."
-      label: 'restext://Click_HereToContinue_Lower'
-      target: 'Gen3_GloomyGothic_R1_Intro_03_BankMayor' # ./Gen3_GloomyGothic_R1_Intro_03_BankMayor.mws.yaml
-      snapshot: true
-    else:
-    # ../.source/TheCostofDisease_Eng_v10.cs:19534
-    - type: 'popup'
-      layout: 'setup'
-      # ../en-US.restext:37 | "Click to continue..."
-      label: 'restext://Click_ToContinue'
-      target: 'Gen3_GloomyGothic_R1_Intro_03_BankMayor' # ./Gen3_GloomyGothic_R1_Intro_03_BankMayor.mws.yaml
-      # ../en-US.restext:347 | "Close"
-      okay: 'restext://UIButton_Close'
-      snapshot: true
-      header:
-      # ../.source/TheCostofDisease_Eng_v10.cs:19567
-      - type: 'image'
-        asset: 'image://setup/Creepy_Icon'
-        style: 'setup-image'
-      content:
-      # ../.source/TheCostofDisease_Eng_v10.cs:19569
-      - type: 'conditional'
-        # ../en-US.restext:118 | "hunters"
-        if: 'joinedFactionA != "restext://Faction_Hunters_Lower"'
-        then:
-        # ../.source/TheCostofDisease_Eng_v10.cs:19571
-        - type: 'text'
-          # ../en-US.restext:1321 | "{playerNameA} III gains 1..."
-          value: 'restext://Gen3_GloomyGothic_R1_Intro_02_Consequences_Directive_GainCreepy'
-      # ../.source/TheCostofDisease_Eng_v10.cs:19576
-      - type: 'break'
-      # ../.source/TheCostofDisease_Eng_v10.cs:19577
-      - type: 'conditional'
-        # ../en-US.restext:118 | "hunters"
-        if: 'joinedFactionB != "restext://Faction_Hunters_Lower"'
-        then:
-        # ../.source/TheCostofDisease_Eng_v10.cs:19579
-        - type: 'text'
-          # ../en-US.restext:1322 | "{playerNameB} III gains 1..."
-          value: 'restext://Gen3_GloomyGothic_R1_Intro_02_Consequences_Directive_GainCreepy_B'
-      # ../.source/TheCostofDisease_Eng_v10.cs:19584
-      - type: 'break'
-      # ../.source/TheCostofDisease_Eng_v10.cs:19585
-      - type: 'conditional'
-        if: 'playerCount >= 3'
-        then:
-        # ../.source/TheCostofDisease_Eng_v10.cs:19587
-        - type: 'conditional'
-          # ../en-US.restext:118 | "hunters"
-          if: 'joinedFactionC != "restext://Faction_Hunters_Lower"'
-          then:
-          # ../.source/TheCostofDisease_Eng_v10.cs:19589
-          - type: 'text'
-            # ../en-US.restext:1323 | "{playerNameC} III gains 1..."
-            value: 'restext://Gen3_GloomyGothic_R1_Intro_02_Consequences_Directive_GainCreepy_C'
-        # ../.source/TheCostofDisease_Eng_v10.cs:19594
-        - type: 'break'
-      # ../.source/TheCostofDisease_Eng_v10.cs:19596
-      - type: 'conditional'
-        if: 'playerCount >= 4'
-        then:
-        # ../.source/TheCostofDisease_Eng_v10.cs:19598
-        - type: 'conditional'
-          # ../en-US.restext:118 | "hunters"
-          if: 'joinedFactionD != "restext://Faction_Hunters_Lower"'
-          then:
-          # ../.source/TheCostofDisease_Eng_v10.cs:19600
-          - type: 'text'
-            # ../en-US.restext:1324 | "{playerNameD} III gains 1..."
-            value: 'restext://Gen3_GloomyGothic_R1_Intro_02_Consequences_Directive_GainCreepy_D'
-        # ../.source/TheCostofDisease_Eng_v10.cs:19605
-        - type: 'break'
-      # ../.source/TheCostofDisease_Eng_v10.cs:19618
-      - type: 'conditional'
-        # ../en-US.restext:118 | Faction_Hunters_Lower | "hunters"
-        # ../en-US.restext:118 | Faction_Hunters_Lower | "hunters"
-        # ../en-US.restext:118 | Faction_Hunters_Lower | "hunters"
-        # ../en-US.restext:118 | Faction_Hunters_Lower | "hunters"
-        # ../en-US.restext:118 | Faction_Hunters_Lower | "hunters"
-        # ../en-US.restext:118 | Faction_Hunters_Lower | "hunters"
-        # ../en-US.restext:118 | Faction_Hunters_Lower | "hunters"
-        # ../en-US.restext:118 | Faction_Hunters_Lower | "hunters"
-        # ../en-US.restext:118 | Faction_Hunters_Lower | "hunters"
-        if: 'playerCount > 3 ? joinedFactionA == "restext://Faction_Hunters_Lower" && joinedFactionB == "restext://Faction_Hunters_Lower" && joinedFactionC == "restext://Faction_Hunters_Lower" && joinedFactionD == "restext://Faction_Hunters_Lower" : playerCount > 2 ? joinedFactionA == "restext://Faction_Hunters_Lower" && joinedFactionB == "restext://Faction_Hunters_Lower" && joinedFactionC == "restext://Faction_Hunters_Lower" : joinedFactionA == "restext://Faction_Hunters_Lower" && joinedFactionB == "restext://Faction_Hunters_Lower"'
-        then:
-        # ../.source/TheCostofDisease_Eng_v10.cs:19623
-        - type: 'text'
-          # ../en-US.restext:1321 | "{playerNameA} III gains 1..."
-          value: 'restext://Gen3_GloomyGothic_R1_Intro_02_Consequences_Directive_GainCreepy'
+  - type: 'link'
+    label: 'restext://Click_HereToContinue_Lower'
+    target: 'Gen3_GloomyGothic_R1_Intro_03_BankMayor' # ./Gen3_GloomyGothic_R1_Intro_03_BankMayor.mws.yaml
+    snapshot: true
   else:
-  # ../.source/TheCostofDisease_Eng_v10.cs:19541
-  - type: 'conditional'
-    # ../en-US.restext:123 | Faction_Wolves_Lower | "wolves"
-    # ../en-US.restext:123 | Faction_Wolves_Lower | "wolves"
-    # ../en-US.restext:123 | Faction_Wolves_Lower | "wolves"
-    # ../en-US.restext:123 | Faction_Wolves_Lower | "wolves"
-    # ../en-US.restext:123 | Faction_Wolves_Lower | "wolves"
-    # ../en-US.restext:123 | Faction_Wolves_Lower | "wolves"
-    # ../en-US.restext:123 | Faction_Wolves_Lower | "wolves"
-    # ../en-US.restext:123 | Faction_Wolves_Lower | "wolves"
-    # ../en-US.restext:123 | Faction_Wolves_Lower | "wolves"
-    if: 'playerCount > 3 ? joinedFactionA == "restext://Faction_Wolves_Lower" && joinedFactionB == "restext://Faction_Wolves_Lower" && joinedFactionC == "restext://Faction_Wolves_Lower" && joinedFactionD == "restext://Faction_Wolves_Lower" : playerCount > 2 ? joinedFactionA == "restext://Faction_Wolves_Lower" && joinedFactionB == "restext://Faction_Wolves_Lower" && joinedFactionC == "restext://Faction_Wolves_Lower" : joinedFactionA == "restext://Faction_Wolves_Lower" && joinedFactionB == "restext://Faction_Wolves_Lower"'
-    then:
-    # ../.source/TheCostofDisease_Eng_v10.cs:19546
-    - type: 'link'
-      # ../en-US.restext:38 | "click here to continue..."
-      label: 'restext://Click_HereToContinue_Lower'
-      target: 'Gen3_GloomyGothic_R1_Intro_03_BankMayor' # ./Gen3_GloomyGothic_R1_Intro_03_BankMayor.mws.yaml
-      snapshot: true
-    else:
-    # ../.source/TheCostofDisease_Eng_v10.cs:19551
-    - type: 'popup'
-      layout: 'setup'
-      # ../en-US.restext:37 | "Click to continue..."
-      label: 'restext://Click_ToContinue'
-      target: 'Gen3_GloomyGothic_R1_Intro_03_BankMayor' # ./Gen3_GloomyGothic_R1_Intro_03_BankMayor.mws.yaml
-      # ../en-US.restext:347 | "Close"
-      okay: 'restext://UIButton_Close'
-      snapshot: true
-      header:
-      # ../.source/TheCostofDisease_Eng_v10.cs:19650
-      - type: 'image'
-        asset: 'image://setup/Creepy_Icon'
-        style: 'setup-image'
-      content:
-      # ../.source/TheCostofDisease_Eng_v10.cs:19652
-      - type: 'conditional'
-        # ../en-US.restext:123 | "wolves"
-        if: 'joinedFactionA != "restext://Faction_Wolves_Lower"'
-        then:
-        # ../.source/TheCostofDisease_Eng_v10.cs:19654
-        - type: 'text'
-          # ../en-US.restext:1321 | "{playerNameA} III gains 1..."
-          value: 'restext://Gen3_GloomyGothic_R1_Intro_02_Consequences_Directive_GainCreepy'
-      # ../.source/TheCostofDisease_Eng_v10.cs:19659
+  - type: 'popup'
+    layout: 'setup'
+    label: 'restext://Click_ToContinue'
+    target: 'Gen3_GloomyGothic_R1_Intro_03_BankMayor' # ./Gen3_GloomyGothic_R1_Intro_03_BankMayor.mws.yaml
+    okay: 'restext://UIButton_Close'
+    snapshot: true
+    header:
+    - type: 'image'
+      asset: 'image://setup/Creepy_Icon'
+      style: 'setup-image'
+    content:
+    - type: 'foreach'
+      var: 'player'
+      in: 'nonMembers'
+      do:
+      - type: 'text'
+        value: 'restext://Gen3_GloomyGothic_R1_Intro_02_Consequences_Directive_GainCreepy'
       - type: 'break'
-      # ../.source/TheCostofDisease_Eng_v10.cs:19660
-      - type: 'conditional'
-        # ../en-US.restext:123 | "wolves"
-        if: 'joinedFactionB != "restext://Faction_Wolves_Lower"'
-        then:
-        # ../.source/TheCostofDisease_Eng_v10.cs:19662
-        - type: 'text'
-          # ../en-US.restext:1322 | "{playerNameB} III gains 1..."
-          value: 'restext://Gen3_GloomyGothic_R1_Intro_02_Consequences_Directive_GainCreepy_B'
-      # ../.source/TheCostofDisease_Eng_v10.cs:19667
-      - type: 'break'
-      # ../.source/TheCostofDisease_Eng_v10.cs:19668
-      - type: 'conditional'
-        if: 'playerCount >= 3'
-        then:
-        # ../.source/TheCostofDisease_Eng_v10.cs:19670
-        - type: 'conditional'
-          # ../en-US.restext:123 | "wolves"
-          if: 'joinedFactionC != "restext://Faction_Wolves_Lower"'
-          then:
-          # ../.source/TheCostofDisease_Eng_v10.cs:19672
-          - type: 'text'
-            # ../en-US.restext:1323 | "{playerNameC} III gains 1..."
-            value: 'restext://Gen3_GloomyGothic_R1_Intro_02_Consequences_Directive_GainCreepy_C'
-        # ../.source/TheCostofDisease_Eng_v10.cs:19677
-        - type: 'break'
-      # ../.source/TheCostofDisease_Eng_v10.cs:19679
-      - type: 'conditional'
-        if: 'playerCount >= 4'
-        then:
-        # ../.source/TheCostofDisease_Eng_v10.cs:19681
-        - type: 'conditional'
-          # ../en-US.restext:123 | "wolves"
-          if: 'joinedFactionD != "restext://Faction_Wolves_Lower"'
-          then:
-          # ../.source/TheCostofDisease_Eng_v10.cs:19683
-          - type: 'text'
-            # ../en-US.restext:1324 | "{playerNameD} III gains 1..."
-            value: 'restext://Gen3_GloomyGothic_R1_Intro_02_Consequences_Directive_GainCreepy_D'
-        # ../.source/TheCostofDisease_Eng_v10.cs:19688
-        - type: 'break'
-      # ../.source/TheCostofDisease_Eng_v10.cs:19701
-      - type: 'conditional'
-        # ../en-US.restext:123 | Faction_Wolves_Lower | "wolves"
-        # ../en-US.restext:123 | Faction_Wolves_Lower | "wolves"
-        # ../en-US.restext:123 | Faction_Wolves_Lower | "wolves"
-        # ../en-US.restext:123 | Faction_Wolves_Lower | "wolves"
-        # ../en-US.restext:123 | Faction_Wolves_Lower | "wolves"
-        # ../en-US.restext:123 | Faction_Wolves_Lower | "wolves"
-        # ../en-US.restext:123 | Faction_Wolves_Lower | "wolves"
-        # ../en-US.restext:123 | Faction_Wolves_Lower | "wolves"
-        # ../en-US.restext:123 | Faction_Wolves_Lower | "wolves"
-        if: 'playerCount > 3 ? joinedFactionA == "restext://Faction_Wolves_Lower" && joinedFactionB == "restext://Faction_Wolves_Lower" && joinedFactionC == "restext://Faction_Wolves_Lower" && joinedFactionD == "restext://Faction_Wolves_Lower" : playerCount > 2 ? joinedFactionA == "restext://Faction_Wolves_Lower" && joinedFactionB == "restext://Faction_Wolves_Lower" && joinedFactionC == "restext://Faction_Wolves_Lower" : joinedFactionA == "restext://Faction_Wolves_Lower" && joinedFactionB == "restext://Faction_Wolves_Lower"'
-        then:
-        # ../.source/TheCostofDisease_Eng_v10.cs:19706
-        - type: 'text'
-          # ../en-US.restext:1321 | "{playerNameA} III gains 1..."
-          value: 'restext://Gen3_GloomyGothic_R1_Intro_02_Consequences_Directive_GainCreepy'

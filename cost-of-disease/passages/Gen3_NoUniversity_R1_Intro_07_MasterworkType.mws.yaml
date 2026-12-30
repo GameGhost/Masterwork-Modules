@@ -21,18 +21,21 @@ nodes:
 - type: 'break'
   style: 'paragraph'
 # ../.source/TheCostofDisease_Eng_v10.cs:15185
+- type: 'let'
+  var: 'chosenFocus'
+  expr: 'masterworkFocus[masterworkPlayer]'
 - type: 'switch'
-  on: 'masterworkFocusA'
+  on: 'chosenFocus'
   cases:
   # ../en-US.restext:126 | "biology"
   - match: 'restext://Focus_Biology_Lower'
     nodes:
     # ../.source/TheCostofDisease_Eng_v10.cs:15187
     - type: 'assign'
-      var: 'masterworkCostKnowledgeA'
+      var: 'masterworkCostKnowledge[masterworkPlayer]'
       # ../en-US.restext:131 | Focus_Engineering | "Engineering"
       # ../en-US.restext:128 | Focus_Chemistry | "Chemistry"
-      expr: '["restext://Focus_Engineering", "restext://Focus_Chemistry"].shuffled("Gen3_NoUniversity_R1_Intro_07_MasterworkType_A_MasterworkCostKnowledgeBiologyFocus")[0]'
+      expr: '["restext://Focus_Engineering", "restext://Focus_Chemistry"].shuffled("Gen3_NoUniversity_R1_Intro_07_MasterworkType_MasterworkCostKnowledgeBiologyFocus")[0]'
     # ../.source/TheCostofDisease_Eng_v10.cs:15189
     - type: 'link'
       # ../en-US.restext:221 | "Creature."
@@ -42,7 +45,7 @@ nodes:
       onclick:
       # ../.source/TheCostofDisease_Eng_v10.cs:15235
       - type: 'assign'
-        var: 'masterworkTypeA'
+        var: 'masterworkType[masterworkPlayer]'
         expr: '"creature"'
     # ../.source/TheCostofDisease_Eng_v10.cs:15190
     - type: 'break'
@@ -56,17 +59,17 @@ nodes:
       onclick:
       # ../.source/TheCostofDisease_Eng_v10.cs:15242
       - type: 'assign'
-        var: 'masterworkTypeA'
+        var: 'masterworkType[masterworkPlayer]'
         expr: '"power"'
   # ../en-US.restext:132 | "engineering"
   - match: 'restext://Focus_Engineering_Lower'
     nodes:
     # ../.source/TheCostofDisease_Eng_v10.cs:15198
     - type: 'assign'
-      var: 'masterworkCostKnowledgeA'
+      var: 'masterworkCostKnowledge[masterworkPlayer]'
       # ../en-US.restext:125 | Focus_Biology | "Biology"
       # ../en-US.restext:128 | Focus_Chemistry | "Chemistry"
-      expr: '["restext://Focus_Biology", "restext://Focus_Chemistry"].shuffled("Gen3_NoUniversity_R1_Intro_07_MasterworkType_A_MasterworkCostKnowledgeEngineeringFocus")[0]'
+      expr: '["restext://Focus_Biology", "restext://Focus_Chemistry"].shuffled("Gen3_NoUniversity_R1_Intro_07_MasterworkType_MasterworkCostKnowledgeEngineeringFocus")[0]'
     # ../.source/TheCostofDisease_Eng_v10.cs:15200
     - type: 'link'
       # ../en-US.restext:227 | "Robot."
@@ -76,7 +79,7 @@ nodes:
       onclick:
       # ../.source/TheCostofDisease_Eng_v10.cs:15249
       - type: 'assign'
-        var: 'masterworkTypeA'
+        var: 'masterworkType[masterworkPlayer]'
         expr: '"robot"'
     # ../.source/TheCostofDisease_Eng_v10.cs:15201
     - type: 'break'
@@ -90,17 +93,17 @@ nodes:
       onclick:
       # ../.source/TheCostofDisease_Eng_v10.cs:15256
       - type: 'assign'
-        var: 'masterworkTypeA'
+        var: 'masterworkType[masterworkPlayer]'
         expr: '"weapon"'
   # ../en-US.restext:129 | "chemistry"
   - match: 'restext://Focus_Chemistry_Lower'
     nodes:
     # ../.source/TheCostofDisease_Eng_v10.cs:15209
     - type: 'assign'
-      var: 'masterworkCostKnowledgeA'
+      var: 'masterworkCostKnowledge[masterworkPlayer]'
       # ../en-US.restext:131 | Focus_Engineering | "Engineering"
       # ../en-US.restext:125 | Focus_Biology | "Biology"
-      expr: '["restext://Focus_Engineering", "restext://Focus_Biology"].shuffled("Gen3_NoUniversity_R1_Intro_07_MasterworkType_A_MasterworkCostKnowledgeChemistryFocus")[0]'
+      expr: '["restext://Focus_Engineering", "restext://Focus_Biology"].shuffled("Gen3_NoUniversity_R1_Intro_07_MasterworkType_MasterworkCostKnowledgeChemistryFocus")[0]'
     # ../.source/TheCostofDisease_Eng_v10.cs:15211
     - type: 'link'
       # ../en-US.restext:225 | "Medicine."
@@ -110,7 +113,7 @@ nodes:
       onclick:
       # ../.source/TheCostofDisease_Eng_v10.cs:15263
       - type: 'assign'
-        var: 'masterworkTypeA'
+        var: 'masterworkType[masterworkPlayer]'
         expr: '"medicine"'
     # ../.source/TheCostofDisease_Eng_v10.cs:15212
     - type: 'break'
@@ -124,16 +127,16 @@ nodes:
       onclick:
       # ../.source/TheCostofDisease_Eng_v10.cs:15270
       - type: 'assign'
-        var: 'masterworkTypeA'
+        var: 'masterworkType[masterworkPlayer]'
         expr: '"drug"'
   default:
   # ../.source/TheCostofDisease_Eng_v10.cs:15220
   - type: 'assign'
-    var: 'masterworkCostKnowledgeA'
+    var: 'masterworkCostKnowledge[masterworkPlayer]'
     # ../en-US.restext:131 | Focus_Engineering | "Engineering"
     # ../en-US.restext:128 | Focus_Chemistry | "Chemistry"
     # ../en-US.restext:125 | Focus_Biology | "Biology"
-    expr: '["restext://Focus_Engineering", "restext://Focus_Chemistry", "restext://Focus_Biology"].shuffled("Gen3_NoUniversity_R1_Intro_07_MasterworkType_A_MasterworkCostKnowledgeOccultFocus")[0]'
+    expr: '["restext://Focus_Engineering", "restext://Focus_Chemistry", "restext://Focus_Biology"].shuffled("Gen3_NoUniversity_R1_Intro_07_MasterworkType_MasterworkCostKnowledgeOccultFocus")[0]'
   # ../.source/TheCostofDisease_Eng_v10.cs:15222
   - type: 'link'
     # ../en-US.restext:222 | "Demonic Creature."
@@ -143,7 +146,7 @@ nodes:
     onclick:
     # ../.source/TheCostofDisease_Eng_v10.cs:15277
     - type: 'assign'
-      var: 'masterworkTypeA'
+      var: 'masterworkType[masterworkPlayer]'
       expr: '"demon"'
   # ../.source/TheCostofDisease_Eng_v10.cs:15223
   - type: 'break'
@@ -157,5 +160,5 @@ nodes:
     onclick:
     # ../.source/TheCostofDisease_Eng_v10.cs:15284
     - type: 'assign'
-      var: 'masterworkTypeA'
+      var: 'masterworkType[masterworkPlayer]'
       expr: '"ritual"'

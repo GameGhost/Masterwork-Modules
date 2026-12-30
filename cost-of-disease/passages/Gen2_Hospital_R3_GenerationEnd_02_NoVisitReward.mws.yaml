@@ -39,79 +39,17 @@ nodes:
   # ../.source/TheCostofDisease_Eng_v10.cs:25911
   - type: 'break'
     style: 'paragraph'
-  # ../.source/TheCostofDisease_Eng_v10.cs:25913
-  - type: 'conditional'
-    if: '!hospitalVisitedA'
-    then:
-    # ../.source/TheCostofDisease_Eng_v10.cs:25917
-    - type: 'text'
-      # ../en-US.restext:1748 | "**Dr. {playerNameA} III**"
-      value: 'restext://Gen2_Hospital_R3_GenerationEnd_02_NoVisitReward_Heading'
-    # ../.source/TheCostofDisease_Eng_v10.cs:25921
-    - type: 'break'
-    # ../.source/TheCostofDisease_Eng_v10.cs:25922
-    - type: 'text'
-      # ../en-US.restext:1749 | "Move forward **1 level on..."
-      value: 'restext://Gen2_Hospital_R3_GenerationEnd_02_NoVisitReward_Directive'
-    # ../.source/TheCostofDisease_Eng_v10.cs:25928
-    - type: 'break'
-      style: 'paragraph'
-  # ../.source/TheCostofDisease_Eng_v10.cs:25931
-  - type: 'conditional'
-    if: '!hospitalVisitedB'
-    then:
-    # ../.source/TheCostofDisease_Eng_v10.cs:25935
-    - type: 'text'
-      # ../en-US.restext:1750 | "**Dr. {playerNameB} III**"
-      value: 'restext://Gen2_Hospital_R3_GenerationEnd_02_NoVisitReward_Heading_B'
-    # ../.source/TheCostofDisease_Eng_v10.cs:25939
-    - type: 'break'
-    # ../.source/TheCostofDisease_Eng_v10.cs:25940
-    - type: 'text'
-      # ../en-US.restext:1749 | "Move forward **1 level on..."
-      value: 'restext://Gen2_Hospital_R3_GenerationEnd_02_NoVisitReward_Directive'
-    # ../.source/TheCostofDisease_Eng_v10.cs:25946
-    - type: 'break'
-      style: 'paragraph'
-  # ../.source/TheCostofDisease_Eng_v10.cs:25949
-  - type: 'conditional'
-    if: 'playerCount > 2'
-    then:
-    # ../.source/TheCostofDisease_Eng_v10.cs:25951
+  - type: 'foreach'
+    var: 'player'
+    in: 'players'
+    do:
     - type: 'conditional'
-      if: '!hospitalVisitedC'
+      if: '!hospitalVisited[player]'
       then:
-      # ../.source/TheCostofDisease_Eng_v10.cs:25955
       - type: 'text'
-        # ../en-US.restext:1751 | "**Dr. {playerNameC} III**"
-        value: 'restext://Gen2_Hospital_R3_GenerationEnd_02_NoVisitReward_Heading_C'
-      # ../.source/TheCostofDisease_Eng_v10.cs:25959
+        value: 'restext://Gen2_Hospital_R3_GenerationEnd_02_NoVisitReward_Heading'
       - type: 'break'
-      # ../.source/TheCostofDisease_Eng_v10.cs:25960
       - type: 'text'
-        # ../en-US.restext:1749 | "Move forward **1 level on..."
         value: 'restext://Gen2_Hospital_R3_GenerationEnd_02_NoVisitReward_Directive'
-      # ../.source/TheCostofDisease_Eng_v10.cs:25966
-      - type: 'break'
-        style: 'paragraph'
-  # ../.source/TheCostofDisease_Eng_v10.cs:25970
-  - type: 'conditional'
-    if: 'playerCount > 3'
-    then:
-    # ../.source/TheCostofDisease_Eng_v10.cs:25972
-    - type: 'conditional'
-      if: '!hospitalVisitedD'
-      then:
-      # ../.source/TheCostofDisease_Eng_v10.cs:25976
-      - type: 'text'
-        # ../en-US.restext:1752 | "**Dr. {playerNameD} III**"
-        value: 'restext://Gen2_Hospital_R3_GenerationEnd_02_NoVisitReward_Heading_D'
-      # ../.source/TheCostofDisease_Eng_v10.cs:25980
-      - type: 'break'
-      # ../.source/TheCostofDisease_Eng_v10.cs:25981
-      - type: 'text'
-        # ../en-US.restext:1749 | "Move forward **1 level on..."
-        value: 'restext://Gen2_Hospital_R3_GenerationEnd_02_NoVisitReward_Directive'
-      # ../.source/TheCostofDisease_Eng_v10.cs:25987
       - type: 'break'
         style: 'paragraph'

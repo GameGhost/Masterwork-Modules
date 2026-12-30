@@ -25,62 +25,17 @@ nodes:
 - type: 'break'
   style: 'paragraph'
 # ../.source/TheCostofDisease_Eng_v10.cs:20955
-- type: 'link'
-  label: '{playerNameA}'
-  target: 'Gen1_Fever_CreepyEvent_02_Offer' # ./Gen1_Fever_CreepyEvent_02_Offer.mws.yaml
-  snapshot: true
-  onclick:
-  # ../.source/TheCostofDisease_Eng_v10.cs:20988
-  - type: 'assign'
-    var: 'creepyEventPlayer'
-    expr: 'playerNameA'
-# ../.source/TheCostofDisease_Eng_v10.cs:20956
-- type: 'break'
-  style: 'paragraph'
-# ../.source/TheCostofDisease_Eng_v10.cs:20959
-- type: 'link'
-  label: '{playerNameB}'
-  target: 'Gen1_Fever_CreepyEvent_02_Offer' # ./Gen1_Fever_CreepyEvent_02_Offer.mws.yaml
-  snapshot: true
-  onclick:
-  # ../.source/TheCostofDisease_Eng_v10.cs:20995
-  - type: 'assign'
-    var: 'creepyEventPlayer'
-    expr: 'playerNameB'
-# ../.source/TheCostofDisease_Eng_v10.cs:20960
-- type: 'break'
-  style: 'paragraph'
-# ../.source/TheCostofDisease_Eng_v10.cs:20962
-- type: 'conditional'
-  if: 'playerCount > 2'
-  then:
-  # ../.source/TheCostofDisease_Eng_v10.cs:20965
+- type: 'foreach'
+  var: 'player'
+  in: 'players'
+  do:
   - type: 'link'
-    label: '{playerNameC}'
+    label: '{playerName[player]}'
     target: 'Gen1_Fever_CreepyEvent_02_Offer' # ./Gen1_Fever_CreepyEvent_02_Offer.mws.yaml
     snapshot: true
     onclick:
-    # ../.source/TheCostofDisease_Eng_v10.cs:21002
     - type: 'assign'
       var: 'creepyEventPlayer'
-      expr: 'playerNameC'
-  # ../.source/TheCostofDisease_Eng_v10.cs:20966
-  - type: 'break'
-    style: 'paragraph'
-# ../.source/TheCostofDisease_Eng_v10.cs:20969
-- type: 'conditional'
-  if: 'playerCount > 3'
-  then:
-  # ../.source/TheCostofDisease_Eng_v10.cs:20972
-  - type: 'link'
-    label: '{playerNameD}'
-    target: 'Gen1_Fever_CreepyEvent_02_Offer' # ./Gen1_Fever_CreepyEvent_02_Offer.mws.yaml
-    snapshot: true
-    onclick:
-    # ../.source/TheCostofDisease_Eng_v10.cs:21009
-    - type: 'assign'
-      var: 'creepyEventPlayer'
-      expr: 'playerNameD'
-  # ../.source/TheCostofDisease_Eng_v10.cs:20973
+      expr: 'player'
   - type: 'break'
     style: 'paragraph'

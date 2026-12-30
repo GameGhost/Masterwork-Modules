@@ -39,7 +39,7 @@ nodes:
     var: '_rnd_buildingGuard'
     # ../en-US.restext:69 | Common_Gentleman | "gentleman"
     # ../en-US.restext:70 | Common_Gentlewoman | "gentlewoman"
-    expr: '["restext://Common_Gentleman", "restext://Common_Gentlewoman"].shuffled("Gen2_Devastation_Investigation_02_Discovery_A_BuildingGuardA")[0]'
+    expr: '["restext://Common_Gentleman", "restext://Common_Gentlewoman"].shuffled("Gen2_Devastation_Investigation_02_Discovery_BuildingGuard")[0]'
   # ../.source/TheCostofDisease_Eng_v10.cs:12257
   - type: 'text'
     # ../en-US.restext:1013 | "To my chagrin, a {_rnd_bu..."
@@ -55,8 +55,8 @@ nodes:
   value: 'restext://Narrative_Investigate_ExposeOrConceal'
 # ../.source/TheCostofDisease_Eng_v10.cs:12282
 - type: 'assign'
-  var: 'investigationCountA'
-  expr: 'investigationCountA + 1'
+  var: 'investigationCount[investigator]'
+  expr: 'investigationCount[investigator] + 1'
 # ../.source/TheCostofDisease_Eng_v10.cs:12280
 - type: 'break'
   style: 'paragraph'
@@ -73,9 +73,8 @@ nodes:
     then:
     # ../.source/TheCostofDisease_Eng_v10.cs:12297
     - type: 'assign'
-      var: 'spotAInvestigatedByA'
-      # ../en-US.restext:32 | "yes"
-      expr: '"restext://YesNo_Yes"'
+      var: 'exposedSpotA[investigator]'
+      expr: 'true'
     # ../.source/TheCostofDisease_Eng_v10.cs:12298
     - type: 'assign'
       var: 'spotAExposureCount'
@@ -86,9 +85,8 @@ nodes:
     then:
     # ../.source/TheCostofDisease_Eng_v10.cs:12302
     - type: 'assign'
-      var: 'spotBInvestigatedByA'
-      # ../en-US.restext:32 | "yes"
-      expr: '"restext://YesNo_Yes"'
+      var: 'exposedSpotB[investigator]'
+      expr: 'true'
     # ../.source/TheCostofDisease_Eng_v10.cs:12303
     - type: 'assign'
       var: 'spotBExposureCount'
@@ -99,9 +97,8 @@ nodes:
     then:
     # ../.source/TheCostofDisease_Eng_v10.cs:12307
     - type: 'assign'
-      var: 'spotCInvestigatedByA'
-      # ../en-US.restext:32 | "yes"
-      expr: '"restext://YesNo_Yes"'
+      var: 'exposedSpotC[investigator]'
+      expr: 'true'
     # ../.source/TheCostofDisease_Eng_v10.cs:12308
     - type: 'assign'
       var: 'spotCExposureCount'

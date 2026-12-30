@@ -4,32 +4,44 @@ format: 'mwtest/0.1'
 tests:
 - name: 'Four players: each holds the letter the popup gave them'
   start: Gen2_Devastation_R1_Intro_03_LetterCards
-  vars: { playerCount: 4, playerNameA: 'Ada', playerNameB: 'Ben', playerNameC: 'Cora', playerNameD: 'Dov' }
+  vars:
+    playerCount: 4
+    players: ['A', 'B', 'C', 'D']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
   draws:
     Gen2_Devastation_R1_Intro_03_LetterCards_LetterCardNumbers: [3, 1, 5, 2, 6, 4]
+    Gen2_Devastation_R1_Intro_03_LetterCards_ExtraLetterHolder: ['C', 'A', 'B', 'D']
   steps:
   - expect:
-      vars: { letterCardNumberA: 3, letterCardNumberB: 1, letterCardNumberC: 5, letterCardNumberD: 2 }
+      vars: { letterCardNumber: { A: 3, B: 1, C: 5, D: 2 } }
   - accept: Click_HereToContinue
   - expect:
-      vars: { letterCardNumberA: 3, letterCardNumberB: 1, letterCardNumberC: 5, letterCardNumberD: 2, letterCardHolderName3: 'Ada', letterCardHolderName1: 'Ben', letterCardHolderName5: 'Cora', letterCardHolderName2: 'Dov', letterCardHolderName4: '' }
+      vars: { letterCardNumber: { A: 3, B: 1, C: 5, D: 2 }, letterCardHolders: ['A', 'B', 'C', 'D', 'C'] }
 
 - name: 'Two players: each holds the letter the popup gave them'
   start: Gen2_Devastation_R1_Intro_03_LetterCards
-  vars: { playerCount: 2, playerNameA: 'Ada', playerNameB: 'Ben' }
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
   draws:
     Gen2_Devastation_R1_Intro_03_LetterCards_LetterCardNumbers: [6, 2, 4, 1, 3, 5]
+    Gen2_Devastation_R1_Intro_03_LetterCards_ExtraLetterHolder: ['B', 'A']
   steps:
   - accept: Click_HereToContinue
   - expect:
-      vars: { letterCardNumberA: 6, letterCardNumberB: 2, letterCardHolderName6: 'Ada', letterCardHolderName2: 'Ben', letterCardHolderName5: '' }
+      vars: { letterCardHolders: ['A', 'B', 'B', 'B', 'B'] }
 
 - name: 'Three players: each holds the letter the popup gave them'
   start: Gen2_Devastation_R1_Intro_03_LetterCards
-  vars: { playerCount: 3, playerNameA: 'Ada', playerNameB: 'Ben', playerNameC: 'Cora' }
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
   draws:
     Gen2_Devastation_R1_Intro_03_LetterCards_LetterCardNumbers: [2, 5, 1, 6, 4, 3]
+    Gen2_Devastation_R1_Intro_03_LetterCards_ExtraLetterHolder: ['A', 'C', 'B']
   steps:
   - accept: Click_HereToContinue
   - expect:
-      vars: { letterCardNumberC: 1, letterCardHolderName2: 'Ada', letterCardHolderName5: 'Ben', letterCardHolderName1: 'Cora', letterCardHolderName3: '' }
+      vars: { letterCardHolders: ['A', 'B', 'C', 'A', 'A'] }
