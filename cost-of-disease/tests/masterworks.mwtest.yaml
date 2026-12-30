@@ -1,0 +1,156 @@
+# Passage tests for the masterworks players design in turn: every player gets one turn, and each keeps their own.
+# The format is in docs/passage-tests.md in the code repo; run them with `ModulePacker test`.
+format: 'mwtest/0.1'
+tests:
+- name: 'Each of two players designs a masterwork of their own'
+  start: Gen3_NoUniversity_R1_Intro_05_NewMasterwork
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+  steps:
+  - follow: Gen3_NoUniversity_R1_Intro_05_NewMasterwork_Click
+  - expect:
+      passage: Gen3_NoUniversity_R1_Intro_06_MasterworkFocus
+      vars: { masterworkPlayer: 'A' }
+  - follow: Focus_Biology_Period
+  - follow: Masterwork_Type_Creature
+  - input:
+      masterworkName: { A: 'Golem' }
+  - accept: UIButton_Continue
+  - follow: Click_ToContinue
+  - expect:
+      passage: Gen3_NoUniversity_R1_Intro_06_MasterworkFocus
+      vars: { masterworkPlayer: 'B' }
+  - follow: Focus_Engineering_Period
+  - follow: Masterwork_Type_Robot
+  - input:
+      masterworkName: { B: 'Automaton' }
+  - accept: UIButton_Continue
+  - follow: Click_ToContinue
+  - expect:
+      passage: Gen3_NoUniversity_R1_Hub
+      vars:
+        masterworkType: { A: 'creature', B: 'robot' }
+        masterworkName: { A: 'Golem', B: 'Automaton' }
+
+- name: 'Each of three players designs a masterwork of their own'
+  start: Gen3_NoUniversity_R1_Intro_05_NewMasterwork
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+  steps:
+  - follow: Gen3_NoUniversity_R1_Intro_05_NewMasterwork_Click
+  - expect:
+      passage: Gen3_NoUniversity_R1_Intro_06_MasterworkFocus
+      vars: { masterworkPlayer: 'A' }
+  - follow: Focus_Biology_Period
+  - follow: Masterwork_Type_Creature
+  - input:
+      masterworkName: { A: 'Golem' }
+  - accept: UIButton_Continue
+  - follow: Click_ToContinue
+  - expect:
+      passage: Gen3_NoUniversity_R1_Intro_06_MasterworkFocus
+      vars: { masterworkPlayer: 'B' }
+  - follow: Focus_Engineering_Period
+  - follow: Masterwork_Type_Robot
+  - input:
+      masterworkName: { B: 'Automaton' }
+  - accept: UIButton_Continue
+  - follow: Click_ToContinue
+  - expect:
+      passage: Gen3_NoUniversity_R1_Intro_06_MasterworkFocus
+      vars: { masterworkPlayer: 'C' }
+  - follow: Focus_Chemistry_Period
+  - follow: Masterwork_Type_Drug
+  - input:
+      masterworkName: { C: 'Elixir' }
+  - accept: UIButton_Continue
+  - follow: Click_ToContinue
+  - expect:
+      passage: Gen3_NoUniversity_R1_Hub
+      vars:
+        masterworkType: { A: 'creature', B: 'robot', C: 'drug' }
+        masterworkName: { A: 'Golem', B: 'Automaton', C: 'Elixir' }
+
+- name: 'Each of four players designs a masterwork of their own'
+  start: Gen3_NoUniversity_R1_Intro_05_NewMasterwork
+  vars:
+    playerCount: 4
+    players: ['A', 'B', 'C', 'D']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
+  steps:
+  - follow: Gen3_NoUniversity_R1_Intro_05_NewMasterwork_Click
+  - expect:
+      passage: Gen3_NoUniversity_R1_Intro_06_MasterworkFocus
+      vars: { masterworkPlayer: 'A' }
+  - follow: Focus_Biology_Period
+  - follow: Masterwork_Type_Creature
+  - input:
+      masterworkName: { A: 'Golem' }
+  - accept: UIButton_Continue
+  - follow: Click_ToContinue
+  - expect:
+      passage: Gen3_NoUniversity_R1_Intro_06_MasterworkFocus
+      vars: { masterworkPlayer: 'B' }
+  - follow: Focus_Engineering_Period
+  - follow: Masterwork_Type_Robot
+  - input:
+      masterworkName: { B: 'Automaton' }
+  - accept: UIButton_Continue
+  - follow: Click_ToContinue
+  - expect:
+      passage: Gen3_NoUniversity_R1_Intro_06_MasterworkFocus
+      vars: { masterworkPlayer: 'C' }
+  - follow: Focus_Chemistry_Period
+  - follow: Masterwork_Type_Drug
+  - input:
+      masterworkName: { C: 'Elixir' }
+  - accept: UIButton_Continue
+  - follow: Click_ToContinue
+  - expect:
+      passage: Gen3_NoUniversity_R1_Intro_06_MasterworkFocus
+      vars: { masterworkPlayer: 'D' }
+  - follow: Focus_Occult_Period
+  - follow: Masterwork_Type_Ritual
+  - input:
+      masterworkName: { D: 'Seance' }
+  - accept: UIButton_Continue
+  - follow: Click_ToContinue
+  - expect:
+      passage: Gen3_NoUniversity_R1_Hub
+      vars:
+        masterworkType: { A: 'creature', B: 'robot', C: 'drug', D: 'ritual' }
+        masterworkName: { A: 'Golem', B: 'Automaton', C: 'Elixir', D: 'Seance' }
+
+- name: 'The recipe shows the masterwork of the player who signed in'
+  start: Gen3_NoUniversity_MasterworkRecipe_01_SignIn
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    masterworkName: { A: 'Golem', B: 'Automaton' }
+    masterworkType: { A: 'creature', B: 'robot' }
+    masterworkCostKnowledge: { A: 'restext://Focus_Chemistry', B: 'restext://Focus_Biology' }
+  steps:
+  - follow: { target: 'Gen3_NoUniversity_MasterworkRecipe_02_Recipe', with: { player: 'B' } }
+  - expect:
+      shows: [Gen3_NoUniversity_MasterworkRecipe_Details_Heading, Gen3_NoUniversity_MasterworkRecipe_Details_Directive_Cost_Robot]
+      hides: [Gen3_NoUniversity_MasterworkRecipe_Details_Directive_Cost_Creature]
+
+- name: 'Completing a masterwork shows the journal entry of its own maker'
+  start: Gen3_NoUniversity_MasterworkComplete_01_SignIn
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    masterworkName: { A: 'Golem', B: 'Automaton' }
+    masterworkType: { A: 'creature', B: 'robot' }
+    masterworkCostKnowledge: { A: 'restext://Focus_Chemistry', B: 'restext://Focus_Biology' }
+  steps:
+  - follow: { target: 'Gen3_NoUniversity_MasterworkComplete_02_Confirm', with: { player: 'B' } }
+  - follow: Click_HereToContinue_Lower
+  - expect:
+      shows: [Gen3_NoUniversity_MasterworkComplete_Journal_Heading, Gen3_NoUniversity_MasterworkComplete_Journal_Narrative_MasterworkCreation_Robot]

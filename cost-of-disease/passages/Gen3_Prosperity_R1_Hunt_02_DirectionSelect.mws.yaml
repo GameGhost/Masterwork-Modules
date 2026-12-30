@@ -2,54 +2,54 @@
 ---
 format: 'mws/0.6'
 passage_id: 'Gen3_Prosperity_R1_Hunt_02_DirectionSelect'
-# ../en-US.restext:2194 | "The First Night of the Hunt"
+# ../en-US.restext:2047 | "The First Night of the Hunt"
 title: 'restext://Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Title'
 layout: 'narration'
 nodes:
 # ../.source/TheCostofDisease_Eng_v10.cs:32802
 - type: 'text'
-  # ../en-US.restext:237 | "The horses reared as a bl..."
+  # ../en-US.restext:230 | "The horses reared as a bl..."
   value: 'restext://Narrative_Crossroads_Storm'
 # ../.source/TheCostofDisease_Eng_v10.cs:32803
 - type: 'break'
   style: 'paragraph'
 # ../.source/TheCostofDisease_Eng_v10.cs:32805
 - type: 'text'
-  # ../en-US.restext:235 | "To the north, a thick fog..."
+  # ../en-US.restext:228 | "To the north, a thick fog..."
   value: 'restext://Narrative_Crossroads_Directions'
 # ../.source/TheCostofDisease_Eng_v10.cs:32806
 - type: 'break'
   style: 'paragraph'
 # ../.source/TheCostofDisease_Eng_v10.cs:32808
 - type: 'text'
-  # ../en-US.restext:236 | "It was also possible to r..."
+  # ../en-US.restext:229 | "It was also possible to r..."
   value: 'restext://Narrative_Crossroads_ReturnSouth'
 # ../.source/TheCostofDisease_Eng_v10.cs:32814
 - type: 'let'
-  var: '_rnd_firstHuntDirectionChooserName'
-  expr: '[firstHuntPlayerName1, firstHuntPlayerName2].shuffled("Gen3_Prosperity_R1_Hunt_02_DirectionSelect_FirstHuntDirectionChooserName")[0]'
+  var: '_rnd_firstHuntDirectionChooser'
+  expr: '[firstHuntPlayer1, firstHuntPlayer2].shuffled("Gen3_Prosperity_R1_Hunt_02_DirectionSelect_FirstHuntDirectionChooserName")[0]'
 # ../.source/TheCostofDisease_Eng_v10.cs:32810
 - type: 'break'
   style: 'paragraph'
 # ../.source/TheCostofDisease_Eng_v10.cs:32814
 - type: 'text'
-  # ../en-US.restext:2195 | "**{_rnd_firstHuntDirectio..."
+  # ../en-US.restext:2048 | "**{playerName[_rnd_firstH..."
   value: 'restext://Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Directive'
   lets:
-  - '_rnd_firstHuntDirectionChooserName'
+  - '_rnd_firstHuntDirectionChooser'
 # ../.source/TheCostofDisease_Eng_v10.cs:32821
 - type: 'break'
   style: 'paragraph'
 # ../.source/TheCostofDisease_Eng_v10.cs:32825
 - type: 'text'
-  # ../en-US.restext:142 | "**CHOOSE**"
+  # ../en-US.restext:135 | "**CHOOSE**"
   value: 'restext://Heading_Choose'
 # ../.source/TheCostofDisease_Eng_v10.cs:32827
 - type: 'break'
   style: 'paragraph'
 # ../.source/TheCostofDisease_Eng_v10.cs:32830
 - type: 'link'
-  # ../en-US.restext:2196 | "North to the moors. Both ..."
+  # ../en-US.restext:2049 | "North to the moors. Both ..."
   label: 'restext://Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_North'
   target: 'Gen3_Prosperity_R1_Hunt_03_Vote' # ./Gen3_Prosperity_R1_Hunt_03_Vote.mws.yaml
   snapshot: true
@@ -67,7 +67,7 @@ nodes:
   style: 'paragraph'
 # ../.source/TheCostofDisease_Eng_v10.cs:32834
 - type: 'link'
-  # ../en-US.restext:2197 | "East to the dark forest. ..."
+  # ../en-US.restext:2050 | "East to the dark forest. ..."
   label: 'restext://Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_East'
   target: 'Gen3_Prosperity_R1_Hunt_03_Vote' # ./Gen3_Prosperity_R1_Hunt_03_Vote.mws.yaml
   snapshot: true
@@ -85,7 +85,7 @@ nodes:
   style: 'paragraph'
 # ../.source/TheCostofDisease_Eng_v10.cs:32838
 - type: 'link'
-  # ../en-US.restext:2198 | "West to the mountains. Bo..."
+  # ../en-US.restext:2051 | "West to the mountains. Bo..."
   label: 'restext://Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_West'
   target: 'Gen3_Prosperity_R1_Hunt_03_Vote' # ./Gen3_Prosperity_R1_Hunt_03_Vote.mws.yaml
   snapshot: true
@@ -103,7 +103,7 @@ nodes:
   style: 'paragraph'
 # ../.source/TheCostofDisease_Eng_v10.cs:32842
 - type: 'link'
-  # ../en-US.restext:2199 | "South, back to the town. ..."
+  # ../en-US.restext:2052 | "South, back to the town. ..."
   label: 'restext://Gen3_Prosperity_R1_Hunt_02_DirectionSelect_Choice_South'
   target: 'Gen3_Prosperity_R1_Hunt_03_Vote' # ./Gen3_Prosperity_R1_Hunt_03_Vote.mws.yaml
   snapshot: true
@@ -118,5 +118,5 @@ nodes:
     expr: '"Gen3_Prosperity_HuntDirection_South"' # ./Gen3_Prosperity_HuntDirection_South.mws.yaml
 # ../.source/TheCostofDisease_Eng_v10.cs:32844
 - type: 'assign'
-  var: 'huntPerspectivePlayerName'
-  expr: '[firstHuntPlayerName1, firstHuntPlayerName2].shuffled("Gen3_Prosperity_R1_Hunt_02_DirectionSelect_HuntPerspectivePlayerName")[0]'
+  var: 'huntPerspectivePlayer'
+  expr: '[firstHuntPlayer1, firstHuntPlayer2].shuffled("Gen3_Prosperity_R1_Hunt_02_DirectionSelect_HuntPerspectivePlayer")[0]'

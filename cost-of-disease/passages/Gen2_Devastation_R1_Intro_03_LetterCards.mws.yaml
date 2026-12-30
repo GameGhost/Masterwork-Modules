@@ -2,20 +2,20 @@
 ---
 format: 'mws/0.6'
 passage_id: 'Gen2_Devastation_R1_Intro_03_LetterCards'
-# ../en-US.restext:825 | "Surprising Correspondence"
+# ../en-US.restext:815 | "Surprising Correspondence"
 title: 'restext://Gen2_Devastation_R1_Intro_03_LetterCards_Title'
 layout: 'narration'
 nodes:
 # ../.source/TheCostofDisease_Eng_v10.cs:8331
 - type: 'text'
-  # ../en-US.restext:826 | "As the welcome from the t..."
+  # ../en-US.restext:816 | "As the welcome from the t..."
   value: 'restext://Gen2_Devastation_R1_Intro_03_LetterCards_Narrative_01'
 # ../.source/TheCostofDisease_Eng_v10.cs:8332
 - type: 'break'
   style: 'paragraph'
 # ../.source/TheCostofDisease_Eng_v10.cs:8334
 - type: 'text'
-  # ../en-US.restext:827 | "Little did they realize h..."
+  # ../en-US.restext:817 | "Little did they realize h..."
   value: 'restext://Gen2_Devastation_R1_Intro_03_LetterCards_Narrative_02'
 # ../.source/TheCostofDisease_Eng_v10.cs:8336
 - type: 'break'
@@ -34,443 +34,42 @@ nodes:
   - type: 'assign'
     var: 'letterCardNumbers'
     expr: 'letterCardNumbers.shuffled("Gen2_Devastation_R1_Intro_03_LetterCards_LetterCardNumbers")'
-  # ../.source/TheCostofDisease_Eng_v10.cs:8346
+  # Each player holds one letter, in the order of players. A letter nobody collects still belongs to one of
+  # them, drawn at random, except the last, which has no holder. letterCardHolders is in the same order as
+  # letterCardNumbers.
   - type: 'assign'
-    var: 'letterCardNumberA'
-    expr: 'letterCardNumbers[0]'
-  # ../.source/TheCostofDisease_Eng_v10.cs:8347
-  - type: 'assign'
-    var: 'letterCardNumberB'
-    expr: 'letterCardNumbers[1]'
-  # ../.source/TheCostofDisease_Eng_v10.cs:8348
-  - type: 'assign'
-    var: 'letterCardNumberC'
-    expr: 'letterCardNumbers[2]'
-  # ../.source/TheCostofDisease_Eng_v10.cs:8349
-  - type: 'assign'
-    var: 'letterCardNumberD'
-    expr: 'letterCardNumbers[3]'
-  # ../.source/TheCostofDisease_Eng_v10.cs:8350
-  - type: 'assign'
-    var: 'letterCardNumberE'
-    expr: 'letterCardNumbers[4]'
-# ../.source/TheCostofDisease_Eng_v10.cs:8352
-- type: 'switch'
-  on: 'letterCardNumberA'
-  cases:
-  - match: 1
-    nodes:
-    # ../.source/TheCostofDisease_Eng_v10.cs:8354
-    - type: 'assign'
-      var: 'letterCardHolderName1'
-      expr: 'playerNameA'
-  - match: 2
-    nodes:
-    # ../.source/TheCostofDisease_Eng_v10.cs:8358
-    - type: 'assign'
-      var: 'letterCardHolderName2'
-      expr: 'playerNameA'
-  - match: 3
-    nodes:
-    # ../.source/TheCostofDisease_Eng_v10.cs:8362
-    - type: 'assign'
-      var: 'letterCardHolderName3'
-      expr: 'playerNameA'
-  - match: 4
-    nodes:
-    # ../.source/TheCostofDisease_Eng_v10.cs:8366
-    - type: 'assign'
-      var: 'letterCardHolderName4'
-      expr: 'playerNameA'
-  - match: 5
-    nodes:
-    # ../.source/TheCostofDisease_Eng_v10.cs:8370
-    - type: 'assign'
-      var: 'letterCardHolderName5'
-      expr: 'playerNameA'
-  - match: 6
-    nodes:
-    # ../.source/TheCostofDisease_Eng_v10.cs:8374
-    - type: 'assign'
-      var: 'letterCardHolderName6'
-      expr: 'playerNameA'
-# ../.source/TheCostofDisease_Eng_v10.cs:8376
-- type: 'switch'
-  on: 'letterCardNumberB'
-  cases:
-  - match: 1
-    nodes:
-    # ../.source/TheCostofDisease_Eng_v10.cs:8378
-    - type: 'assign'
-      var: 'letterCardHolderName1'
-      expr: 'playerNameB'
-  - match: 2
-    nodes:
-    # ../.source/TheCostofDisease_Eng_v10.cs:8382
-    - type: 'assign'
-      var: 'letterCardHolderName2'
-      expr: 'playerNameB'
-  - match: 3
-    nodes:
-    # ../.source/TheCostofDisease_Eng_v10.cs:8386
-    - type: 'assign'
-      var: 'letterCardHolderName3'
-      expr: 'playerNameB'
-  - match: 4
-    nodes:
-    # ../.source/TheCostofDisease_Eng_v10.cs:8390
-    - type: 'assign'
-      var: 'letterCardHolderName4'
-      expr: 'playerNameB'
-  - match: 5
-    nodes:
-    # ../.source/TheCostofDisease_Eng_v10.cs:8394
-    - type: 'assign'
-      var: 'letterCardHolderName5'
-      expr: 'playerNameB'
-  - match: 6
-    nodes:
-    # ../.source/TheCostofDisease_Eng_v10.cs:8398
-    - type: 'assign'
-      var: 'letterCardHolderName6'
-      expr: 'playerNameB'
-# ../.source/TheCostofDisease_Eng_v10.cs:8400
-- type: 'switch'
-  on: 'letterCardNumberC'
-  cases:
-  - match: 1
-    nodes:
-    # ../.source/TheCostofDisease_Eng_v10.cs:8402
+    var: 'letterCardHolders'
+    expr: '[]'
+  - type: 'let'
+    var: 'positions'
+    expr: '[0, 1, 2, 3, 4]'
+  - type: 'foreach'
+    var: 'position'
+    in: 'positions'
+    do:
     - type: 'conditional'
-      if: 'playerCount >= 3'
+      if: 'position < players.count()'
       then:
+      - type: 'let'
+        var: 'holder'
+        expr: 'players[position]'
       - type: 'assign'
-        var: 'letterCardHolderName1'
-        expr: 'playerNameC'
+        var: 'letterCardNumber[holder]'
+        expr: 'letterCardNumbers[position]'
       else:
-      - type: 'assign'
-        var: 'letterCardHolderName1'
-        expr: '[playerNameA, playerNameB].shuffled("Gen2_Devastation_R1_Intro_03_LetterCards_LetterCardHolderName1CardCTwoPlayers")[0]'
-  - match: 2
-    nodes:
-    # ../.source/TheCostofDisease_Eng_v10.cs:8406
-    - type: 'conditional'
-      if: 'playerCount >= 3'
-      then:
-      - type: 'assign'
-        var: 'letterCardHolderName2'
-        expr: 'playerNameC'
-      else:
-      - type: 'assign'
-        var: 'letterCardHolderName2'
-        expr: '[playerNameA, playerNameB].shuffled("Gen2_Devastation_R1_Intro_03_LetterCards_LetterCardHolderName2CardCTwoPlayers")[0]'
-  - match: 3
-    nodes:
-    # ../.source/TheCostofDisease_Eng_v10.cs:8410
-    - type: 'conditional'
-      if: 'playerCount >= 3'
-      then:
-      - type: 'assign'
-        var: 'letterCardHolderName3'
-        expr: 'playerNameC'
-      else:
-      - type: 'assign'
-        var: 'letterCardHolderName3'
-        expr: '[playerNameA, playerNameB].shuffled("Gen2_Devastation_R1_Intro_03_LetterCards_LetterCardHolderName3CardCTwoPlayers")[0]'
-  - match: 4
-    nodes:
-    # ../.source/TheCostofDisease_Eng_v10.cs:8414
-    - type: 'conditional'
-      if: 'playerCount >= 3'
-      then:
-      - type: 'assign'
-        var: 'letterCardHolderName4'
-        expr: 'playerNameC'
-      else:
-      - type: 'assign'
-        var: 'letterCardHolderName4'
-        expr: '[playerNameA, playerNameB].shuffled("Gen2_Devastation_R1_Intro_03_LetterCards_LetterCardHolderName4CardCTwoPlayers")[0]'
-  - match: 5
-    nodes:
-    # ../.source/TheCostofDisease_Eng_v10.cs:8418
-    - type: 'conditional'
-      if: 'playerCount >= 3'
-      then:
-      - type: 'assign'
-        var: 'letterCardHolderName5'
-        expr: 'playerNameC'
-      else:
-      - type: 'assign'
-        var: 'letterCardHolderName5'
-        expr: '[playerNameA, playerNameB].shuffled("Gen2_Devastation_R1_Intro_03_LetterCards_LetterCardHolderName5CardCTwoPlayers")[0]'
-  - match: 6
-    nodes:
-    # ../.source/TheCostofDisease_Eng_v10.cs:8422
-    - type: 'conditional'
-      if: 'playerCount >= 3'
-      then:
-      - type: 'assign'
-        var: 'letterCardHolderName6'
-        expr: 'playerNameC'
-      else:
-      - type: 'assign'
-        var: 'letterCardHolderName6'
-        expr: '[playerNameA, playerNameB].shuffled("Gen2_Devastation_R1_Intro_03_LetterCards_LetterCardHolderName6CardCTwoPlayers")[0]'
-# ../.source/TheCostofDisease_Eng_v10.cs:8424
-- type: 'switch'
-  on: 'letterCardNumberD'
-  cases:
-  - match: 1
-    nodes:
-    # ../.source/TheCostofDisease_Eng_v10.cs:8426
-    - type: 'switch'
-      on: 'playerCount'
-      cases:
-      - match: 4
-        nodes:
-        - type: 'assign'
-          var: 'letterCardHolderName1'
-          expr: 'playerNameD'
-      - match: 3
-        nodes:
-        - type: 'assign'
-          var: 'letterCardHolderName1'
-          expr: '[playerNameA, playerNameB, playerNameC].shuffled("Gen2_Devastation_R1_Intro_03_LetterCards_LetterCardHolderName1CardDThreePlayers")[0]'
-      default:
-      - type: 'assign'
-        var: 'letterCardHolderName1'
-        expr: '[playerNameA, playerNameB].shuffled("Gen2_Devastation_R1_Intro_03_LetterCards_LetterCardHolderName1CardDTwoPlayers")[0]'
-  - match: 2
-    nodes:
-    # ../.source/TheCostofDisease_Eng_v10.cs:8430
-    - type: 'switch'
-      on: 'playerCount'
-      cases:
-      - match: 4
-        nodes:
-        - type: 'assign'
-          var: 'letterCardHolderName2'
-          expr: 'playerNameD'
-      - match: 3
-        nodes:
-        - type: 'assign'
-          var: 'letterCardHolderName2'
-          expr: '[playerNameA, playerNameB, playerNameC].shuffled("Gen2_Devastation_R1_Intro_03_LetterCards_LetterCardHolderName2CardDThreePlayers")[0]'
-      default:
-      - type: 'assign'
-        var: 'letterCardHolderName2'
-        expr: '[playerNameA, playerNameB].shuffled("Gen2_Devastation_R1_Intro_03_LetterCards_LetterCardHolderName2CardDTwoPlayers")[0]'
-  - match: 3
-    nodes:
-    # ../.source/TheCostofDisease_Eng_v10.cs:8434
-    - type: 'switch'
-      on: 'playerCount'
-      cases:
-      - match: 4
-        nodes:
-        - type: 'assign'
-          var: 'letterCardHolderName3'
-          expr: 'playerNameD'
-      - match: 3
-        nodes:
-        - type: 'assign'
-          var: 'letterCardHolderName3'
-          expr: '[playerNameA, playerNameB, playerNameC].shuffled("Gen2_Devastation_R1_Intro_03_LetterCards_LetterCardHolderName3CardDThreePlayers")[0]'
-      default:
-      - type: 'assign'
-        var: 'letterCardHolderName3'
-        expr: '[playerNameA, playerNameB].shuffled("Gen2_Devastation_R1_Intro_03_LetterCards_LetterCardHolderName3CardDTwoPlayers")[0]'
-  - match: 4
-    nodes:
-    # ../.source/TheCostofDisease_Eng_v10.cs:8438
-    - type: 'switch'
-      on: 'playerCount'
-      cases:
-      - match: 4
-        nodes:
-        - type: 'assign'
-          var: 'letterCardHolderName4'
-          expr: 'playerNameD'
-      - match: 3
-        nodes:
-        - type: 'assign'
-          var: 'letterCardHolderName4'
-          expr: '[playerNameA, playerNameB, playerNameC].shuffled("Gen2_Devastation_R1_Intro_03_LetterCards_LetterCardHolderName4CardDThreePlayers")[0]'
-      default:
-      - type: 'assign'
-        var: 'letterCardHolderName4'
-        expr: '[playerNameA, playerNameB].shuffled("Gen2_Devastation_R1_Intro_03_LetterCards_LetterCardHolderName4CardDTwoPlayers")[0]'
-  - match: 5
-    nodes:
-    # ../.source/TheCostofDisease_Eng_v10.cs:8442
-    - type: 'switch'
-      on: 'playerCount'
-      cases:
-      - match: 4
-        nodes:
-        - type: 'assign'
-          var: 'letterCardHolderName5'
-          expr: 'playerNameD'
-      - match: 3
-        nodes:
-        - type: 'assign'
-          var: 'letterCardHolderName5'
-          expr: '[playerNameA, playerNameB, playerNameC].shuffled("Gen2_Devastation_R1_Intro_03_LetterCards_LetterCardHolderName5CardDThreePlayers")[0]'
-      default:
-      - type: 'assign'
-        var: 'letterCardHolderName5'
-        expr: '[playerNameA, playerNameB].shuffled("Gen2_Devastation_R1_Intro_03_LetterCards_LetterCardHolderName5CardDTwoPlayers")[0]'
-  - match: 6
-    nodes:
-    # ../.source/TheCostofDisease_Eng_v10.cs:8446
-    - type: 'switch'
-      on: 'playerCount'
-      cases:
-      - match: 4
-        nodes:
-        - type: 'assign'
-          var: 'letterCardHolderName6'
-          expr: 'playerNameD'
-      - match: 3
-        nodes:
-        - type: 'assign'
-          var: 'letterCardHolderName6'
-          expr: '[playerNameA, playerNameB, playerNameC].shuffled("Gen2_Devastation_R1_Intro_03_LetterCards_LetterCardHolderName6CardDThreePlayers")[0]'
-      default:
-      - type: 'assign'
-        var: 'letterCardHolderName6'
-        expr: '[playerNameA, playerNameB].shuffled("Gen2_Devastation_R1_Intro_03_LetterCards_LetterCardHolderName6CardDTwoPlayers")[0]'
-# ../.source/TheCostofDisease_Eng_v10.cs:8448
-- type: 'switch'
-  on: 'letterCardNumberE'
-  cases:
-  - match: 1
-    nodes:
-    # ../.source/TheCostofDisease_Eng_v10.cs:8450
-    - type: 'switch'
-      on: 'playerCount'
-      cases:
-      - match: 4
-        nodes:
-        - type: 'assign'
-          var: 'letterCardHolderName1'
-          expr: '[playerNameA, playerNameB, playerNameC, playerNameD].shuffled("Gen2_Devastation_R1_Intro_03_LetterCards_LetterCardHolderName1CardEFourPlayers")[0]'
-      - match: 3
-        nodes:
-        - type: 'assign'
-          var: 'letterCardHolderName1'
-          expr: '[playerNameA, playerNameB, playerNameC].shuffled("Gen2_Devastation_R1_Intro_03_LetterCards_LetterCardHolderName1CardEThreePlayers")[0]'
-      default:
-      - type: 'assign'
-        var: 'letterCardHolderName1'
-        expr: '[playerNameA, playerNameB].shuffled("Gen2_Devastation_R1_Intro_03_LetterCards_LetterCardHolderName1CardETwoPlayers")[0]'
-  - match: 2
-    nodes:
-    # ../.source/TheCostofDisease_Eng_v10.cs:8454
-    - type: 'switch'
-      on: 'playerCount'
-      cases:
-      - match: 4
-        nodes:
-        - type: 'assign'
-          var: 'letterCardHolderName2'
-          expr: '[playerNameA, playerNameB, playerNameC, playerNameD].shuffled("Gen2_Devastation_R1_Intro_03_LetterCards_LetterCardHolderName2CardEFourPlayers")[0]'
-      - match: 3
-        nodes:
-        - type: 'assign'
-          var: 'letterCardHolderName2'
-          expr: '[playerNameA, playerNameB, playerNameC].shuffled("Gen2_Devastation_R1_Intro_03_LetterCards_LetterCardHolderName2CardEThreePlayers")[0]'
-      default:
-      - type: 'assign'
-        var: 'letterCardHolderName2'
-        expr: '[playerNameA, playerNameB].shuffled("Gen2_Devastation_R1_Intro_03_LetterCards_LetterCardHolderName2CardETwoPlayers")[0]'
-  - match: 3
-    nodes:
-    # ../.source/TheCostofDisease_Eng_v10.cs:8458
-    - type: 'switch'
-      on: 'playerCount'
-      cases:
-      - match: 4
-        nodes:
-        - type: 'assign'
-          var: 'letterCardHolderName3'
-          expr: '[playerNameA, playerNameB, playerNameC, playerNameD].shuffled("Gen2_Devastation_R1_Intro_03_LetterCards_LetterCardHolderName3CardEFourPlayers")[0]'
-      - match: 3
-        nodes:
-        - type: 'assign'
-          var: 'letterCardHolderName3'
-          expr: '[playerNameA, playerNameB, playerNameC].shuffled("Gen2_Devastation_R1_Intro_03_LetterCards_LetterCardHolderName3CardEThreePlayers")[0]'
-      default:
-      - type: 'assign'
-        var: 'letterCardHolderName3'
-        expr: '[playerNameA, playerNameB].shuffled("Gen2_Devastation_R1_Intro_03_LetterCards_LetterCardHolderName3CardETwoPlayers")[0]'
-  - match: 4
-    nodes:
-    # ../.source/TheCostofDisease_Eng_v10.cs:8462
-    - type: 'switch'
-      on: 'playerCount'
-      cases:
-      - match: 4
-        nodes:
-        - type: 'assign'
-          var: 'letterCardHolderName4'
-          expr: '[playerNameA, playerNameB, playerNameC, playerNameD].shuffled("Gen2_Devastation_R1_Intro_03_LetterCards_LetterCardHolderName4CardEFourPlayers")[0]'
-      - match: 3
-        nodes:
-        - type: 'assign'
-          var: 'letterCardHolderName4'
-          expr: '[playerNameA, playerNameB, playerNameC].shuffled("Gen2_Devastation_R1_Intro_03_LetterCards_LetterCardHolderName4CardEThreePlayers")[0]'
-      default:
-      - type: 'assign'
-        var: 'letterCardHolderName4'
-        expr: '[playerNameA, playerNameB].shuffled("Gen2_Devastation_R1_Intro_03_LetterCards_LetterCardHolderName4CardETwoPlayers")[0]'
-  - match: 5
-    nodes:
-    # ../.source/TheCostofDisease_Eng_v10.cs:8466
-    - type: 'switch'
-      on: 'playerCount'
-      cases:
-      - match: 4
-        nodes:
-        - type: 'assign'
-          var: 'letterCardHolderName5'
-          expr: '[playerNameA, playerNameB, playerNameC, playerNameD].shuffled("Gen2_Devastation_R1_Intro_03_LetterCards_LetterCardHolderName5CardEFourPlayers")[0]'
-      - match: 3
-        nodes:
-        - type: 'assign'
-          var: 'letterCardHolderName5'
-          expr: '[playerNameA, playerNameB, playerNameC].shuffled("Gen2_Devastation_R1_Intro_03_LetterCards_LetterCardHolderName5CardEThreePlayers")[0]'
-      default:
-      - type: 'assign'
-        var: 'letterCardHolderName5'
-        expr: '[playerNameA, playerNameB].shuffled("Gen2_Devastation_R1_Intro_03_LetterCards_LetterCardHolderName5CardETwoPlayers")[0]'
-  - match: 6
-    nodes:
-    # ../.source/TheCostofDisease_Eng_v10.cs:8470
-    - type: 'switch'
-      on: 'playerCount'
-      cases:
-      - match: 4
-        nodes:
-        - type: 'assign'
-          var: 'letterCardHolderName6'
-          expr: '[playerNameA, playerNameB, playerNameC, playerNameD].shuffled("Gen2_Devastation_R1_Intro_03_LetterCards_LetterCardHolderName6CardEFourPlayers")[0]'
-      - match: 3
-        nodes:
-        - type: 'assign'
-          var: 'letterCardHolderName6'
-          expr: '[playerNameA, playerNameB, playerNameC].shuffled("Gen2_Devastation_R1_Intro_03_LetterCards_LetterCardHolderName6CardEThreePlayers")[0]'
-      default:
-      - type: 'assign'
-        var: 'letterCardHolderName6'
-        expr: '[playerNameA, playerNameB].shuffled("Gen2_Devastation_R1_Intro_03_LetterCards_LetterCardHolderName6CardETwoPlayers")[0]'
+      - type: 'let'
+        var: 'holder'
+        expr: 'players.shuffled("Gen2_Devastation_R1_Intro_03_LetterCards_ExtraLetterHolder")[0]'
+    - type: 'assign'
+      var: 'letterCardHolders'
+      expr: '[..letterCardHolders, holder]'
 # ../.source/TheCostofDisease_Eng_v10.cs:8340
 - type: 'popup'
   layout: 'setup'
-  # ../en-US.restext:36 | "Click here to continue..."
+  # ../en-US.restext:30 | "Click here to continue..."
   label: 'restext://Click_HereToContinue'
   target: 'Gen2_Devastation_R1_Intro_04_AbsentParent' # ./Gen2_Devastation_R1_Intro_04_AbsentParent.mws.yaml
-  # ../en-US.restext:347 | "Close"
+  # ../en-US.restext:340 | "Close"
   okay: 'restext://UIButton_Close'
   snapshot: true
   header:
@@ -481,46 +80,20 @@ nodes:
   content:
   # ../.source/TheCostofDisease_Eng_v10.cs:8488
   - type: 'text'
-    # ../en-US.restext:828 | "Retrieve the **Letter** c..."
+    # ../en-US.restext:818 | "Retrieve the **Letter** c..."
     value: 'restext://Gen2_Devastation_R1_Intro_03_LetterCards_Directive_RetrieveLetterCards'
   # ../.source/TheCostofDisease_Eng_v10.cs:8496
   - type: 'break'
     style: 'paragraph'
-  # ../.source/TheCostofDisease_Eng_v10.cs:8510
-  - type: 'text'
-    # ../en-US.restext:829 | "**{playerNameA} collects ..."
-    value: 'restext://Gen2_Devastation_R1_Intro_03_LetterCards_Directive_CollectLetter_A'
-  # ../.source/TheCostofDisease_Eng_v10.cs:8516
-  - type: 'break'
-  # ../.source/TheCostofDisease_Eng_v10.cs:8519
-  - type: 'text'
-    # ../en-US.restext:830 | "**{playerNameB} collects ..."
-    value: 'restext://Gen2_Devastation_R1_Intro_03_LetterCards_Directive_CollectLetter_B'
-  # ../.source/TheCostofDisease_Eng_v10.cs:8525
-  - type: 'break'
-  # ../.source/TheCostofDisease_Eng_v10.cs:8526
-  - type: 'conditional'
-    if: 'playerCount > 2'
-    then:
-    # ../.source/TheCostofDisease_Eng_v10.cs:8530
+  - type: 'foreach'
+    var: 'player'
+    in: 'players'
+    do:
     - type: 'text'
-      # ../en-US.restext:831 | "**{playerNameC} collects ..."
-      value: 'restext://Gen2_Devastation_R1_Intro_03_LetterCards_Directive_CollectLetter_C'
-    # ../.source/TheCostofDisease_Eng_v10.cs:8535
+      # ../en-US.restext:819 | "**{playerName[player]} co..."
+      value: 'restext://Gen2_Devastation_R1_Intro_03_LetterCards_Directive_CollectLetter'
     - type: 'break'
-  # ../.source/TheCostofDisease_Eng_v10.cs:8537
-  - type: 'conditional'
-    if: 'playerCount > 3'
-    then:
-    # ../.source/TheCostofDisease_Eng_v10.cs:8541
-    - type: 'text'
-      # ../en-US.restext:832 | "**{playerNameD} collects ..."
-      value: 'restext://Gen2_Devastation_R1_Intro_03_LetterCards_Directive_CollectLetter_D'
-    # ../.source/TheCostofDisease_Eng_v10.cs:8546
-    - type: 'break'
-  # ../.source/TheCostofDisease_Eng_v10.cs:8559
   - type: 'break'
-  # ../.source/TheCostofDisease_Eng_v10.cs:8560
   - type: 'text'
-    # ../en-US.restext:833 | "Once all players have rec..."
+    # ../en-US.restext:820 | "Once all players have rec..."
     value: 'restext://Gen2_Devastation_R1_Intro_03_LetterCards_Directive_ReadSecretly'

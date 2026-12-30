@@ -2,58 +2,36 @@
 ---
 format: 'mws/0.6'
 passage_id: 'Gen2_Devastation_R3_GenerationEnd_02_MostInvestigations'
-# ../en-US.restext:1036 | "Most Investigations"
+# ../en-US.restext:999 | "Most Investigations"
 title: 'restext://Gen2_Devastation_R3_GenerationEnd_02_MostInvestigations_Title'
 layout: 'narration'
 nodes:
 # ../.source/TheCostofDisease_Eng_v10.cs:12892
-- type: 'let'
-  var: 'investigationCounts'
-  expr: '[investigationCountA, investigationCountB, investigationCountC, investigationCountD]'
-# ../.source/TheCostofDisease_Eng_v10.cs:12893
+# The player who investigated most. A tie rewards nobody.
 - type: 'let'
   var: 'maxInvestigationCount'
-  expr: 'max(investigationCountA, investigationCountB, investigationCountC, investigationCountD)'
-# ../.source/TheCostofDisease_Eng_v10.cs:12902
-- type: 'conditional'
-  if: 'investigationCounts.countif("=" + maxInvestigationCount) > 1'
-  then:
-  # ../.source/TheCostofDisease_Eng_v10.cs:12904
-  - type: 'assign'
-    var: 'mostInvestigationsPlayerName'
-    expr: '0'
-  else:
-  # ../.source/TheCostofDisease_Eng_v10.cs:12908
+  expr: 'max(investigationCount["A"], investigationCount["B"], investigationCount["C"], investigationCount["D"])'
+- type: 'let'
+  var: 'topInvestigators'
+  expr: '[]'
+- type: 'foreach'
+  var: 'player'
+  in: 'players'
+  do:
   - type: 'conditional'
-    conditions:
-    - if: 'investigationCountA > max(investigationCountB, investigationCountC, investigationCountD)'
-      then:
-      # ../.source/TheCostofDisease_Eng_v10.cs:12910
-      - type: 'assign'
-        var: 'mostInvestigationsPlayerName'
-        expr: 'playerNameA'
-    - if: 'investigationCountB > max(investigationCountC, investigationCountD)'
-      then:
-      # ../.source/TheCostofDisease_Eng_v10.cs:12914
-      - type: 'assign'
-        var: 'mostInvestigationsPlayerName'
-        expr: 'playerNameB'
-    - if: 'investigationCountC > investigationCountD'
-      then:
-      # ../.source/TheCostofDisease_Eng_v10.cs:12918
-      - type: 'assign'
-        var: 'mostInvestigationsPlayerName'
-        expr: 'playerNameC'
-    else:
-    # ../.source/TheCostofDisease_Eng_v10.cs:12922
-    - type: 'assign'
-      var: 'mostInvestigationsPlayerName'
-      expr: 'playerNameD'
+    if: 'investigationCount[player] == maxInvestigationCount'
+    then:
+    - type: 'let'
+      var: 'topInvestigators'
+      expr: '[..topInvestigators, player]'
+- type: 'assign'
+  var: 'mostInvestigationsPlayer'
+  expr: 'topInvestigators.count() == 1 ? topInvestigators[0] : ""'
 # ../.source/TheCostofDisease_Eng_v10.cs:12933
 - type: 'switch'
   on: 'huntersAlignment'
   cases:
-  # ../en-US.restext:26 | "evil"
+  # ../en-US.restext:20 | "evil"
   - match: 'restext://Alignment_Evil'
     nodes:
     # ../.source/TheCostofDisease_Eng_v10.cs:12935
@@ -63,15 +41,15 @@ nodes:
       # ../.source/TheCostofDisease_Eng_v10.cs:12937
       - type: 'assign'
         var: 'winningFaction'
-        # ../en-US.restext:117 | "Fraternity of Hunters"
+        # ../en-US.restext:110 | "Fraternity of Hunters"
         expr: '"restext://Faction_FraternityOfHunters_Plain"'
       else:
       # ../.source/TheCostofDisease_Eng_v10.cs:12941
       - type: 'assign'
         var: 'winningFaction'
-        # ../en-US.restext:121 | "Order of St. Hubertus"
+        # ../en-US.restext:114 | "Order of St. Hubertus"
         expr: '"restext://Faction_OrderOfStHubertus_Plain"'
-  # ../en-US.restext:27 | "good"
+  # ../en-US.restext:21 | "good"
   - match: 'restext://Alignment_Good'
     nodes:
     # ../.source/TheCostofDisease_Eng_v10.cs:12946
@@ -81,17 +59,17 @@ nodes:
       # ../.source/TheCostofDisease_Eng_v10.cs:12948
       - type: 'assign'
         var: 'winningFaction'
-        # ../en-US.restext:117 | "Fraternity of Hunters"
+        # ../en-US.restext:110 | "Fraternity of Hunters"
         expr: '"restext://Faction_FraternityOfHunters_Plain"'
       else:
       # ../.source/TheCostofDisease_Eng_v10.cs:12952
       - type: 'assign'
         var: 'winningFaction'
-        # ../en-US.restext:121 | "Order of St. Hubertus"
+        # ../en-US.restext:114 | "Order of St. Hubertus"
         expr: '"restext://Faction_OrderOfStHubertus_Plain"'
 # ../.source/TheCostofDisease_Eng_v10.cs:12955
 - type: 'conditional'
-  if: '!mostInvestigationsPlayerName'
+  if: 'mostInvestigationsPlayer == ""'
   then:
   # ../.source/TheCostofDisease_Eng_v10.cs:12957
   - type: 'goto'
@@ -99,21 +77,21 @@ nodes:
   else:
   # ../.source/TheCostofDisease_Eng_v10.cs:12967
   - type: 'text'
-    # ../en-US.restext:1037 | "{mostInvestigationsPlayer..."
+    # ../en-US.restext:1000 | "{playerName[mostInvestiga..."
     value: 'restext://Gen2_Devastation_R3_GenerationEnd_02_MostInvestigations_Narrative'
   # ../.source/TheCostofDisease_Eng_v10.cs:12973
   - type: 'break'
     style: 'paragraph'
   # ../.source/TheCostofDisease_Eng_v10.cs:12977
   - type: 'text'
-    # ../en-US.restext:1038 | "**{mostInvestigationsPlay..."
+    # ../en-US.restext:1001 | "**{playerName[mostInvesti..."
     value: 'restext://Gen2_Devastation_R3_GenerationEnd_02_MostInvestigations_Directive'
 # ../.source/TheCostofDisease_Eng_v10.cs:12982
 - type: 'break'
   style: 'paragraph'
 # ../.source/TheCostofDisease_Eng_v10.cs:12984
 - type: 'link'
-  # ../en-US.restext:36 | "Click here to continue..."
+  # ../en-US.restext:30 | "Click here to continue..."
   label: 'restext://Click_HereToContinue'
   target: 'Gen2_Devastation_R3_GenerationEnd_03_StasisChamber' # ./Gen2_Devastation_R3_GenerationEnd_03_StasisChamber.mws.yaml
   snapshot: true

@@ -6,28 +6,17 @@ layout: 'narration'
 nodes:
 # ../.source/TheCostofDisease_Eng_v10.cs:17361
 - type: 'conditional'
-  conditions:
-  - if: 'newMasterworkPlayerNumber == playerCount'
-    then:
-    # ../.source/TheCostofDisease_Eng_v10.cs:17363
-    - type: 'goto'
-      target: 'Gen3_NoUniversity_R1_Hub' # ./Gen3_NoUniversity_R1_Hub.mws.yaml
-  - if: 'newMasterworkPlayerNumber == 1'
-    then:
-    # ../.source/TheCostofDisease_Eng_v10.cs:17367
-    - type: 'goto'
-      target: 'Gen3_NoUniversity_R1_Intro_06_MasterworkFocus_B' # ./Gen3_NoUniversity_R1_Intro_06_MasterworkFocus_B.mws.yaml
-  - if: 'newMasterworkPlayerNumber == 2'
-    then:
-    # ../.source/TheCostofDisease_Eng_v10.cs:17371
-    - type: 'goto'
-      target: 'Gen3_NoUniversity_R1_Intro_06_MasterworkFocus_C' # ./Gen3_NoUniversity_R1_Intro_06_MasterworkFocus_C.mws.yaml
-  - if: 'newMasterworkPlayerNumber == 3'
-    then:
-    # ../.source/TheCostofDisease_Eng_v10.cs:17375
-    - type: 'goto'
-      target: 'Gen3_NoUniversity_R1_Intro_06_MasterworkFocus_D' # ./Gen3_NoUniversity_R1_Intro_06_MasterworkFocus_D.mws.yaml
-  else:
-  # ../.source/TheCostofDisease_Eng_v10.cs:17383
+  if: 'newMasterworkPlayerNumber == players.count()'
+  then:
   - type: 'goto'
     target: 'Gen3_NoUniversity_R1_Hub' # ./Gen3_NoUniversity_R1_Hub.mws.yaml
+  else:
+  # Positions in players start at 0, so this is the player after the one who just finished.
+  - type: 'assign'
+    var: 'masterworkPlayer'
+    expr: 'players[newMasterworkPlayerNumber]'
+  - type: 'assign'
+    var: 'newMasterworkPlayerNumber'
+    expr: 'newMasterworkPlayerNumber + 1'
+  - type: 'goto'
+    target: 'Gen3_NoUniversity_R1_Intro_06_MasterworkFocus' # ./Gen3_NoUniversity_R1_Intro_06_MasterworkFocus.mws.yaml

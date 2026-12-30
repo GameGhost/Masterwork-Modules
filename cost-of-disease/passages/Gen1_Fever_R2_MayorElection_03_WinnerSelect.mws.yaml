@@ -2,88 +2,43 @@
 ---
 format: 'mws/0.6'
 passage_id: 'Gen1_Fever_R2_MayorElection_03_WinnerSelect'
-# ../en-US.restext:785 | "Humble Beginnings"
+# ../en-US.restext:775 | "Humble Beginnings"
 title: 'restext://Gen1_Fever_R2_MayorElection_03_WinnerSelect_Title'
 layout: 'narration'
 nodes:
 # ../.source/TheCostofDisease_Eng_v10.cs:7813
 - type: 'text'
-  # ../en-US.restext:786 | "The family had made their..."
+  # ../en-US.restext:776 | "The family had made their..."
   value: 'restext://Gen1_Fever_R2_MayorElection_03_WinnerSelect_Narrative'
 # ../.source/TheCostofDisease_Eng_v10.cs:7819
 - type: 'break'
   style: 'paragraph'
 # ../.source/TheCostofDisease_Eng_v10.cs:7823
 - type: 'text'
-  # ../en-US.restext:787 | "**The player that bid the..."
+  # ../en-US.restext:777 | "**The player that bid the..."
   value: 'restext://Gen1_Fever_R2_MayorElection_03_WinnerSelect_Directive'
 # ../.source/TheCostofDisease_Eng_v10.cs:7830
 - type: 'break'
   style: 'paragraph'
 # ../.source/TheCostofDisease_Eng_v10.cs:7832
 - type: 'text'
-  # ../en-US.restext:788 | "Which player became the e..."
+  # ../en-US.restext:778 | "Which player became the e..."
   value: 'restext://Gen1_Fever_R2_MayorElection_03_WinnerSelect_Prompt'
 # ../.source/TheCostofDisease_Eng_v10.cs:7833
 - type: 'break'
   style: 'paragraph'
 # ../.source/TheCostofDisease_Eng_v10.cs:7836
-- type: 'link'
-  label: '{playerNameA}'
-  target: 'Gen1_Fever_R2_MayorElection_04_BuildingSelect' # ./Gen1_Fever_R2_MayorElection_04_BuildingSelect.mws.yaml
-  snapshot: true
-  onclick:
-  # ../.source/TheCostofDisease_Eng_v10.cs:7868
-  - type: 'assign'
-    var: 'mayorName'
-    expr: 'playerNameA'
-# ../.source/TheCostofDisease_Eng_v10.cs:7837
-- type: 'break'
-  style: 'paragraph'
-# ../.source/TheCostofDisease_Eng_v10.cs:7840
-- type: 'link'
-  label: '{playerNameB}'
-  target: 'Gen1_Fever_R2_MayorElection_04_BuildingSelect' # ./Gen1_Fever_R2_MayorElection_04_BuildingSelect.mws.yaml
-  snapshot: true
-  onclick:
-  # ../.source/TheCostofDisease_Eng_v10.cs:7875
-  - type: 'assign'
-    var: 'mayorName'
-    expr: 'playerNameB'
-# ../.source/TheCostofDisease_Eng_v10.cs:7841
-- type: 'break'
-  style: 'paragraph'
-# ../.source/TheCostofDisease_Eng_v10.cs:7843
-- type: 'conditional'
-  if: 'playerCount > 2'
-  then:
-  # ../.source/TheCostofDisease_Eng_v10.cs:7846
+- type: 'foreach'
+  var: 'player'
+  in: 'players'
+  do:
   - type: 'link'
-    label: '{playerNameC}'
+    label: '{playerName[player]}'
     target: 'Gen1_Fever_R2_MayorElection_04_BuildingSelect' # ./Gen1_Fever_R2_MayorElection_04_BuildingSelect.mws.yaml
     snapshot: true
     onclick:
-    # ../.source/TheCostofDisease_Eng_v10.cs:7882
     - type: 'assign'
-      var: 'mayorName'
-      expr: 'playerNameC'
-# ../.source/TheCostofDisease_Eng_v10.cs:7848
-- type: 'break'
-  style: 'paragraph'
-# ../.source/TheCostofDisease_Eng_v10.cs:7850
-- type: 'conditional'
-  if: 'playerCount > 3'
-  then:
-  # ../.source/TheCostofDisease_Eng_v10.cs:7853
-  - type: 'link'
-    label: '{playerNameD}'
-    target: 'Gen1_Fever_R2_MayorElection_04_BuildingSelect' # ./Gen1_Fever_R2_MayorElection_04_BuildingSelect.mws.yaml
-    snapshot: true
-    onclick:
-    # ../.source/TheCostofDisease_Eng_v10.cs:7889
-    - type: 'assign'
-      var: 'mayorName'
-      expr: 'playerNameD'
-# ../.source/TheCostofDisease_Eng_v10.cs:7855
-- type: 'break'
-  style: 'paragraph'
+      var: 'mayor'
+      expr: 'player'
+  - type: 'break'
+    style: 'paragraph'

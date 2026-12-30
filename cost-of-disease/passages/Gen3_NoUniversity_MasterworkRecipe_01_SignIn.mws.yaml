@@ -6,7 +6,7 @@ layout: 'narration'
 nodes:
 # ../.source/TheCostofDisease_Eng_v10.cs:15957
 - type: 'text'
-  # ../en-US.restext:1161 | "**Click on your name belo..."
+  # ../en-US.restext:1117 | "**Click on your name belo..."
   value: 'restext://Gen3_NoUniversity_MasterworkRecipe_01_SignIn_Prompt'
 # ../.source/TheCostofDisease_Eng_v10.cs:15959
 - type: 'assign'
@@ -16,66 +16,18 @@ nodes:
 - type: 'break'
   style: 'paragraph'
 # ../.source/TheCostofDisease_Eng_v10.cs:15964
-- type: 'link'
-  # ../en-US.restext:22 | "{playerNameA} III"
-  label: 'restext://Character_NameA_III'
-  target: 'Gen3_NoUniversity_MasterworkRecipe_02_Recipe' # ./Gen3_NoUniversity_MasterworkRecipe_02_Recipe.mws.yaml
-  snapshot: true
-  onclick:
-  # ../.source/TheCostofDisease_Eng_v10.cs:15997
-  - type: 'assign'
-    var: 'masterworkRecipePlayerName'
-    expr: 'playerNameA'
-# ../.source/TheCostofDisease_Eng_v10.cs:15965
-- type: 'break'
-  style: 'paragraph'
-# ../.source/TheCostofDisease_Eng_v10.cs:15968
-- type: 'link'
-  # ../en-US.restext:23 | "{playerNameB} III"
-  label: 'restext://Character_NameB_III'
-  target: 'Gen3_NoUniversity_MasterworkRecipe_02_Recipe' # ./Gen3_NoUniversity_MasterworkRecipe_02_Recipe.mws.yaml
-  snapshot: true
-  onclick:
-  # ../.source/TheCostofDisease_Eng_v10.cs:16004
-  - type: 'assign'
-    var: 'masterworkRecipePlayerName'
-    expr: 'playerNameB'
-# ../.source/TheCostofDisease_Eng_v10.cs:15969
-- type: 'break'
-  style: 'paragraph'
-# ../.source/TheCostofDisease_Eng_v10.cs:15971
-- type: 'conditional'
-  if: 'playerCount > 2'
-  then:
-  # ../.source/TheCostofDisease_Eng_v10.cs:15974
+- type: 'foreach'
+  var: 'player'
+  in: 'players'
+  do:
   - type: 'link'
-    # ../en-US.restext:24 | "{playerNameC} III"
-    label: 'restext://Character_NameC_III'
+    # ../en-US.restext:19 | "{playerName[player]} III"
+    label: 'restext://Character_Name_III'
     target: 'Gen3_NoUniversity_MasterworkRecipe_02_Recipe' # ./Gen3_NoUniversity_MasterworkRecipe_02_Recipe.mws.yaml
     snapshot: true
     onclick:
-    # ../.source/TheCostofDisease_Eng_v10.cs:16011
     - type: 'assign'
-      var: 'masterworkRecipePlayerName'
-      expr: 'playerNameC'
-  # ../.source/TheCostofDisease_Eng_v10.cs:15975
-  - type: 'break'
-    style: 'paragraph'
-# ../.source/TheCostofDisease_Eng_v10.cs:15978
-- type: 'conditional'
-  if: 'playerCount > 3'
-  then:
-  # ../.source/TheCostofDisease_Eng_v10.cs:15981
-  - type: 'link'
-    # ../en-US.restext:25 | "{playerNameD} III"
-    label: 'restext://Character_NameD_III'
-    target: 'Gen3_NoUniversity_MasterworkRecipe_02_Recipe' # ./Gen3_NoUniversity_MasterworkRecipe_02_Recipe.mws.yaml
-    snapshot: true
-    onclick:
-    # ../.source/TheCostofDisease_Eng_v10.cs:16018
-    - type: 'assign'
-      var: 'masterworkRecipePlayerName'
-      expr: 'playerNameD'
-  # ../.source/TheCostofDisease_Eng_v10.cs:15982
+      var: 'masterworkPlayer'
+      expr: 'player'
   - type: 'break'
     style: 'paragraph'

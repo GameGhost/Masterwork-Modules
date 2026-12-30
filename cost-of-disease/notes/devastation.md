@@ -44,7 +44,7 @@ Go back and be more SPECIFIC on the gains for each group. Can even make them var
 ### Buildings
 
 Passages: [`Gen2_Devastation_Investigation_01_SignIn`](../passages/Gen2_Devastation_Investigation_01_SignIn.mws.yaml),
-[`Gen2_Devastation_Investigation_02_Discovery_A`](../passages/Gen2_Devastation_Investigation_02_Discovery_A.mws.yaml),
+[`Gen2_Devastation_Investigation_02_Discovery`](../passages/Gen2_Devastation_Investigation_02_Discovery.mws.yaml),
 [`Gen2_Devastation_R3_GenerationEnd_01_InvestigationResults`](../passages/Gen2_Devastation_R3_GenerationEnd_01_InvestigationResults.mws.yaml)
 
 - The game assigns three Buildings to be built randomly.

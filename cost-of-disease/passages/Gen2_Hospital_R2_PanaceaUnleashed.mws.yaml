@@ -2,49 +2,43 @@
 ---
 format: 'mws/0.6'
 passage_id: 'Gen2_Hospital_R2_PanaceaUnleashed'
-# ../en-US.restext:737 | "\"April Fools Day\""
+# ../en-US.restext:730 | "\"April Fools Day\""
 title: 'restext://Gen2_Hospital_R2_PanaceaUnleashed_Title'
-# ../en-US.restext:738 | "Journal Entry - 1882 {pan..."
+# ../en-US.restext:731 | "Journal Entry - 1882 {pla..."
 subtitle: 'restext://Gen2_Hospital_R2_PanaceaUnleashed_Subtitle'
 layout: 'narration'
 nodes:
 # ../.source/TheCostofDisease_Eng_v10.cs:7226
-- type: 'conditional'
-  if: 'panaceaCreatorName == playerNameA'
-  then:
-  # ../.source/TheCostofDisease_Eng_v10.cs:7228
-  - type: 'assign'
-    var: 'panaceaJournalWriterName'
-    expr: 'playerNameB'
-  else:
-  # ../.source/TheCostofDisease_Eng_v10.cs:7232
-  - type: 'assign'
-    var: 'panaceaJournalWriterName'
-    expr: 'playerNameA'
+- type: 'let'
+  var: 'otherPlayers'
+  expr: 'players.except(panaceaCreator)'
+- type: 'assign'
+  var: 'panaceaJournalWriter'
+  expr: 'otherPlayers.shuffled("Gen2_Hospital_R2_PanaceaUnleashed_JournalWriter")[0]'
 # ../.source/TheCostofDisease_Eng_v10.cs:7240
 - type: 'text'
-  # ../en-US.restext:739 | "It was a fine summer morn..."
+  # ../en-US.restext:732 | "It was a fine summer morn..."
   value: 'restext://Gen2_Hospital_R2_PanaceaUnleashed_Narrative_01'
 # ../.source/TheCostofDisease_Eng_v10.cs:7243
 - type: 'break'
   style: 'paragraph'
 # ../.source/TheCostofDisease_Eng_v10.cs:7245
 - type: 'text'
-  # ../en-US.restext:740 | "After sashing my robe abo..."
+  # ../en-US.restext:733 | "After sashing my robe abo..."
   value: 'restext://Gen2_Hospital_R2_PanaceaUnleashed_Narrative_02'
 # ../.source/TheCostofDisease_Eng_v10.cs:7246
 - type: 'break'
   style: 'paragraph'
 # ../.source/TheCostofDisease_Eng_v10.cs:7248
 - type: 'text'
-  # ../en-US.restext:741 | "I took a sip of coffee an..."
+  # ../en-US.restext:734 | "I took a sip of coffee an..."
   value: 'restext://Gen2_Hospital_R2_PanaceaUnleashed_Narrative_03'
 # ../.source/TheCostofDisease_Eng_v10.cs:7251
 - type: 'break'
   style: 'paragraph'
 # ../.source/TheCostofDisease_Eng_v10.cs:7253
 - type: 'text'
-  # ../en-US.restext:742 | "However, unfortunately, a..."
+  # ../en-US.restext:735 | "However, unfortunately, a..."
   value: 'restext://Gen2_Hospital_R2_PanaceaUnleashed_Narrative_04'
 # ../.source/TheCostofDisease_Eng_v10.cs:7255
 - type: 'break'
@@ -52,10 +46,10 @@ nodes:
 # ../.source/TheCostofDisease_Eng_v10.cs:7259
 - type: 'popup'
   layout: 'setup'
-  # ../en-US.restext:37 | "Click to continue..."
+  # ../en-US.restext:31 | "Click to continue..."
   label: 'restext://Click_ToContinue'
   target: 'Gen2_Hospital_R3_Hub' # ./Gen2_Hospital_R3_Hub.mws.yaml
-  # ../en-US.restext:347 | "Close"
+  # ../en-US.restext:340 | "Close"
   okay: 'restext://UIButton_Close'
   snapshot: true
   header:
@@ -66,12 +60,12 @@ nodes:
   content:
   # ../.source/TheCostofDisease_Eng_v10.cs:7278
   - type: 'text'
-    # ../en-US.restext:743 | "**The player who complete..."
+    # ../en-US.restext:736 | "**The player who complete..."
     value: 'restext://Gen2_Hospital_R2_PanaceaUnleashed_Directive_01'
   # ../.source/TheCostofDisease_Eng_v10.cs:7283
   - type: 'break'
     style: 'paragraph'
   # ../.source/TheCostofDisease_Eng_v10.cs:7287
   - type: 'text'
-    # ../en-US.restext:744 | "**All other players must ..."
+    # ../en-US.restext:737 | "**All other players must ..."
     value: 'restext://Gen2_Hospital_R2_PanaceaUnleashed_Directive_02'
