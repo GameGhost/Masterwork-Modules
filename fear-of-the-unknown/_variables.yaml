@@ -8,8 +8,21 @@ types:
   earlyYearsLocation: { values: ['church', 'travelingCaravan', 'laborersUnion'] }
   middleYearsLocation: { values: ['park', 'buildersOffice', 'cemetery'] }
   discipline: { values: ['biology', 'chemistry', 'engineering', 'occult'] }
+  # At the crossroads: keep the Obsession, or claim a new path.
+  crossroadsChoice: { values: ['kept', 'newPath'] }
 variables:
   _ProgressRound: 'int'
+  # Whether each hub's one-time setup is done. blameForeignersStarted, creatureStarted and privatizedStarted say it for
+  # the first hub of their paths.
+  maniaR1SetupDone: 'bool'
+  maniaR3SetupDone: 'bool'
+  creatureR2SetupDone: 'bool'
+  isolationR1SetupDone: 'bool'
+  isolationR3SetupDone: 'bool'
+  tensionR1SetupDone: 'bool'
+  tensionR2SetupDone: 'bool'
+  privatizedR2SetupDone: 'bool'
+  liberalR1SetupDone: 'bool'
   obsessionChosen: { type: 'map', keyType: 'player', itemType: 'bool' }
   businessmanDebt: { type: 'map', keyType: 'player', itemType: 'int' }
   attackingWarrior: 'player'
@@ -45,7 +58,6 @@ variables:
   creepyRewardClaimed: { type: 'map', keyType: 'player', itemType: 'bool' }
   creepyRewardClaimCount: 'int'
   crossroadsCreepySpace: 'int'
-  creatureSetupShown: 'bool'
   # Whether the Count has asked for a cure, and the answer.
   businessmanCureRequest: { type: 'string', values: ['asked', 'accepted', 'refused'] }
   businessmanCurePlayer: 'player'
@@ -69,7 +81,6 @@ variables:
   respectObsessionPlayer: 'player'
   entertainmentObsessionPlayer: 'player'
   blameForeignersStarted: 'bool'
-  blameForeignersSetupShown: 'bool'
   tenVPTokenClaimed: 'bool'
   creepyTokenClaimed: 'bool'
   unclaimedObsessions: { type: 'array', itemType: 'obsession' }
@@ -78,7 +89,6 @@ variables:
   insanityThreeTokenClaimed: 'bool'
   generationTwoEnding: { type: 'string', values: ['asylum', 'jail'] }
   generationTwoOutcome: { type: 'string', values: ['creature', 'money', 'wall', 'witch'] }
-  generationThreeSetupShown: 'bool'
   # Where the hex goes once the apprentice is found out. The two apprentices are also Locations on the board.
   apprenticeLastHexLocation: { type: 'string', values: ['farmersApprentice', 'blacksmithsApprentice', 'laborersUnion'] }
   lifeA: 'int'
@@ -91,7 +101,6 @@ variables:
   lifeD_submitted: 'bool'
   identifiedPlayerCount: 'int'
   identified: { type: 'map', keyType: 'player', itemType: 'bool' }
-  isolationSetupShown: 'bool'
   donationOutcome: { type: 'string', values: ['asylum', 'count'] }
   junkPalacePenalty: { type: 'string', values: ['vpLoss', 'vanityUpgradeLoss'] }
   killedTownsperson: { type: 'string', values: ['butcher', 'blacksmith'] }
@@ -112,7 +121,6 @@ variables:
   obsession: { type: 'map', keyType: 'player', itemType: 'obsession' }
   familyPlotGained: { type: 'map', keyType: 'player', itemType: 'bool' }
   apprenticeAccusedPlayer: 'player'
-  privatizedSetupShown: 'bool'
   privatizedStarted: 'bool'
   # The passages of the assessment's questions, in the order drawn. The first four are asked.
   assessmentQuestions: { type: 'array', itemType: 'string' }
@@ -153,7 +161,8 @@ variables:
   tensionResult: { type: 'string', values: ['bad', 'good'] }
   resourcesStolen: 'bool'
   assessmentScore: 'int'
-  generationThreeTokenClaimed: { type: 'map', keyType: 'player', itemType: 'bool' }
+  # What each player chose at the crossroads. Unset until they've been.
+  crossroadsChoice: { type: 'map', keyType: 'player', itemType: 'crossroadsChoice' }
   suspicionMarkerSpace: 'int'
   trialOutcome: { type: 'string', values: ['success', 'convicted', 'caseDropped'] }
   caravanPath: { type: 'string', values: ['foreign', 'isolation', 'tension'] }
@@ -168,7 +177,6 @@ variables:
   warriorNameC_submitted: 'bool'
   warriorNameD: 'string'
   warriorNameD_submitted: 'bool'
-  witchHuntSetupShown: 'bool'
   firstHexLocation: { type: 'map', keyType: 'player', itemType: 'earlyYearsLocation' }
   secondHexLocation: { type: 'map', keyType: 'player', itemType: 'middleYearsLocation' }
   apprenticeFirstHexLocation: 'earlyYearsLocation'

@@ -1,0 +1,239 @@
+# Passage tests for the once-per-player events (AUTHORING.md): players who have had one aren't listed, and its
+# card goes once everyone has. A `follow` without `with:` fails unless exactly one name is listed, which is how
+# these tests show that the others aren't.
+# The format is in docs/passage-tests.md in the code repo; run them with `ModulePacker test`.
+format: 'mwtest/0.1'
+tests:
+- name: 'Verification of identity, round 1, two players: each has it once, then its rule and penalty go too'
+  start: Gen3_Isolation_R1_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+  steps:
+  - expect: { shows: [Heading_StorybookToken_VerificationOfIdentity, Directive_MustPlaceSelfTownHall_Fragment, Directive_NotVerifiedLose4VP] }
+  - follow: Click_HereToCompleteVerification
+  - expect:
+      offers: [{ target: 'Gen3_Isolation_Verification_02_Completed', with: { player: 'A' } }, { target: 'Gen3_Isolation_Verification_02_Completed', with: { player: 'B' } }]
+  - follow: { target: 'Gen3_Isolation_Verification_02_Completed', with: { player: 'B' } }
+  - follow: Click_ToContinue
+  - expect:
+      passage: Gen3_Isolation_R1_Hub
+      vars: { identified: { A: false, B: true }, identifiedPlayerCount: 1 }
+      shows: [Heading_StorybookToken_VerificationOfIdentity]
+  - follow: Click_HereToCompleteVerification
+  - follow: { target: 'Gen3_Isolation_Verification_02_Completed' }
+  - follow: Click_ToContinue
+  - expect:
+      passage: Gen3_Isolation_R1_Hub
+      vars: { identified: { A: true, B: true }, identifiedPlayerCount: 2 }
+      hides: [Heading_StorybookToken_VerificationOfIdentity, Narrative_RegisteredCitizenBackgroundCheck, Directive_MustPlaceSelfTownHall_Fragment, Click_HereToCompleteVerification, Directive_NotVerifiedLose4VP]
+
+- name: 'Verification of identity, round 2, two players: each has it once, then its rule and penalty go too'
+  start: Gen3_Isolation_R2_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+  steps:
+  - expect: { shows: [Heading_StorybookToken_VerificationOfIdentity, Directive_MustPlaceSelfTownHall_Fragment, Directive_NotVerifiedLose4VP] }
+  - follow: Click_HereToCompleteVerification
+  - expect:
+      offers: [{ target: 'Gen3_Isolation_Verification_02_Completed', with: { player: 'A' } }, { target: 'Gen3_Isolation_Verification_02_Completed', with: { player: 'B' } }]
+  - follow: { target: 'Gen3_Isolation_Verification_02_Completed', with: { player: 'B' } }
+  - follow: Click_ToContinue
+  - expect:
+      passage: Gen3_Isolation_R2_Hub
+      vars: { identified: { A: false, B: true }, identifiedPlayerCount: 1 }
+      shows: [Heading_StorybookToken_VerificationOfIdentity]
+  - follow: Click_HereToCompleteVerification
+  - follow: { target: 'Gen3_Isolation_Verification_02_Completed' }
+  - follow: Click_ToContinue
+  - expect:
+      passage: Gen3_Isolation_R2_Hub
+      vars: { identified: { A: true, B: true }, identifiedPlayerCount: 2 }
+      hides: [Heading_StorybookToken_VerificationOfIdentity, Narrative_RegisteredCitizenBackgroundCheck, Directive_MustPlaceSelfTownHall_Fragment, Click_HereToCompleteVerification, Directive_NotVerifiedLose4VP]
+
+- name: 'Verification of identity, round 3, two players: each has it once, then its rule and penalty go too'
+  start: Gen3_Isolation_R3_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+  steps:
+  - expect: { shows: [Heading_StorybookToken_VerificationOfIdentity, Directive_MustPlaceSelfTownHall_Fragment, Directive_NotVerifiedLose4VP] }
+  - follow: Click_HereToCompleteVerification
+  - expect:
+      offers: [{ target: 'Gen3_Isolation_Verification_02_Completed', with: { player: 'A' } }, { target: 'Gen3_Isolation_Verification_02_Completed', with: { player: 'B' } }]
+  - follow: { target: 'Gen3_Isolation_Verification_02_Completed', with: { player: 'B' } }
+  - follow: Click_ToContinue
+  - expect:
+      passage: Gen3_Isolation_R3_Hub
+      vars: { identified: { A: false, B: true }, identifiedPlayerCount: 1 }
+      shows: [Heading_StorybookToken_VerificationOfIdentity]
+  - follow: Click_HereToCompleteVerification
+  - follow: { target: 'Gen3_Isolation_Verification_02_Completed' }
+  - follow: Click_ToContinue
+  - expect:
+      passage: Gen3_Isolation_R3_Hub
+      vars: { identified: { A: true, B: true }, identifiedPlayerCount: 2 }
+      hides: [Heading_StorybookToken_VerificationOfIdentity, Narrative_RegisteredCitizenBackgroundCheck, Directive_MustPlaceSelfTownHall_Fragment, Click_HereToCompleteVerification, Directive_NotVerifiedLose4VP]
+
+- name: 'Verification of identity, four players: the card stays until the fourth has had it'
+  start: Gen3_Isolation_R2_Hub
+  vars:
+    playerCount: 4
+    players: ['A', 'B', 'C', 'D']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
+    identified: { A: true, B: true, D: true }
+    identifiedPlayerCount: 3
+  steps:
+  - expect: { shows: [Heading_StorybookToken_VerificationOfIdentity] }
+  - follow: Click_HereToCompleteVerification
+  - follow: { target: 'Gen3_Isolation_Verification_02_Completed' }
+  - follow: Click_ToContinue
+  - expect: { vars: { letterWriter: 'C', identifiedPlayerCount: 4 }, hides: [Heading_StorybookToken_VerificationOfIdentity] }
+
+- name: 'The warden''s reward, round 2, two players: each has it once, then the card goes'
+  start: Gen3_Privatized_R2_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    warden: 'butcher'
+  steps:
+  - follow: Click_HereForReward
+  - expect:
+      offers: [{ target: 'Gen3_Privatized_CreepyReward_02_JunkyardScrap', with: { player: 'A' } }, { target: 'Gen3_Privatized_CreepyReward_02_JunkyardScrap', with: { player: 'B' } }]
+  - follow: { target: 'Gen3_Privatized_CreepyReward_02_JunkyardScrap', with: { player: 'B' } }
+  - accept: Click_Return
+  - expect:
+      passage: Gen3_Privatized_R2_Hub
+      vars: { creepyRewardClaimed: { A: false, B: true }, creepyRewardClaimCount: 1 }
+      shows: [Heading_StorybookToken_ImpressingWarden]
+  - follow: Click_HereForReward
+  - follow: { target: 'Gen3_Privatized_CreepyReward_02_JunkyardScrap' }
+  - accept: Click_Return
+  - expect:
+      passage: Gen3_Privatized_R2_Hub
+      vars: { creepyRewardClaimed: { A: true, B: true }, creepyRewardClaimCount: 2 }
+      hides: [Heading_StorybookToken_ImpressingWarden, Directive_CreepyActionsRewarded_Fragment, Click_HereForReward]
+
+- name: 'The warden''s reward, round 3, two players: each has it once, then the card goes'
+  start: Gen3_Privatized_R3_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    warden: 'butcher'
+  steps:
+  - follow: Click_HereForReward
+  - expect:
+      offers: [{ target: 'Gen3_Privatized_CreepyReward_02_JunkyardScrap', with: { player: 'A' } }, { target: 'Gen3_Privatized_CreepyReward_02_JunkyardScrap', with: { player: 'B' } }]
+  - follow: { target: 'Gen3_Privatized_CreepyReward_02_JunkyardScrap', with: { player: 'B' } }
+  - accept: Click_Return
+  - expect:
+      passage: Gen3_Privatized_R3_Hub
+      vars: { creepyRewardClaimed: { A: false, B: true }, creepyRewardClaimCount: 1 }
+      shows: [Heading_StorybookToken_ImpressingWarden]
+  - follow: Click_HereForReward
+  - follow: { target: 'Gen3_Privatized_CreepyReward_02_JunkyardScrap' }
+  - accept: Click_Return
+  - expect:
+      passage: Gen3_Privatized_R3_Hub
+      vars: { creepyRewardClaimed: { A: true, B: true }, creepyRewardClaimCount: 2 }
+      hides: [Heading_StorybookToken_ImpressingWarden, Directive_CreepyActionsRewarded_Fragment, Click_HereForReward]
+
+- name: 'The warden''s reward, three players: the card stays until the third has had it'
+  start: Gen3_Privatized_R3_Hub
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    warden: 'bloodsmith'
+    creepyRewardClaimed: { A: true, B: true }
+    creepyRewardClaimCount: 2
+  steps:
+  - expect: { shows: [Heading_StorybookToken_ImpressingWarden] }
+  - follow: Click_HereForReward
+  - expect: { shows: [Gen3_Privatized_CreepyReward_01_SignIn_Prompt], hides: [Prompt_ChoosePlayerJunkPalace] }
+  - follow: { target: 'Gen3_Privatized_CreepyReward_02_JunkyardScrap' }
+  - accept: Click_Return
+  - expect: { vars: { signedInPlayer: 'C', creepyRewardClaimCount: 3 }, hides: [Heading_StorybookToken_ImpressingWarden] }
+
+- name: 'The crossroads, round 2, two players: either choice is made once, then the card goes'
+  start: Gen3_Tension_R2_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    tensionResult: 'good'
+    crossroadsCreepySpace: 8
+  steps:
+  - expect: { shows: [Gen3_Tension_R2_Hub_Heading_Crossroads, Directive_FirstTimeReachesCrossroads_Fragment] }
+  - follow: { target: 'Gen3_Tension_Crossroads_01_SignIn' }
+  - expect:
+      offers: [{ target: 'Gen3_Tension_Crossroads_02_ObsessionChoice', with: { player: 'A' } }, { target: 'Gen3_Tension_Crossroads_02_ObsessionChoice', with: { player: 'B' } }]
+  - follow: { target: 'Gen3_Tension_Crossroads_02_ObsessionChoice', with: { player: 'B' } }
+  - follow: Gen3_Tension_Crossroads_02_ObsessionChoice_Choice_ClaimNewPath
+  - accept: Click_Return
+  - expect:
+      passage: Gen3_Tension_R2_Hub
+      vars: { crossroadsChoice: { A: '', B: 'newPath' } }
+      shows: [Gen3_Tension_R2_Hub_Heading_Crossroads]
+  - follow: { target: 'Gen3_Tension_Crossroads_01_SignIn' }
+  - follow: { target: 'Gen3_Tension_Crossroads_02_ObsessionChoice' }
+  - follow: Gen3_Tension_Crossroads_02_ObsessionChoice_Choice_KeepObsession
+  - follow: Click_Return
+  - expect:
+      passage: Gen3_Tension_R2_Hub
+      vars: { crossroadsChoice: { A: 'kept', B: 'newPath' } }
+      hides: [Gen3_Tension_R2_Hub_Heading_Crossroads, Directive_FirstTimeReachesCrossroads_Fragment]
+
+- name: 'The crossroads, round 3, two players: either choice is made once, then the card goes'
+  start: Gen3_Tension_R3_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    tensionResult: 'good'
+    crossroadsCreepySpace: 8
+  steps:
+  - expect: { shows: [Gen3_Tension_R3_Hub_Heading_Crossroads, Directive_FirstTimeReachesCrossroads_Fragment] }
+  - follow: { target: 'Gen3_Tension_Crossroads_01_SignIn' }
+  - expect:
+      offers: [{ target: 'Gen3_Tension_Crossroads_02_ObsessionChoice', with: { player: 'A' } }, { target: 'Gen3_Tension_Crossroads_02_ObsessionChoice', with: { player: 'B' } }]
+  - follow: { target: 'Gen3_Tension_Crossroads_02_ObsessionChoice', with: { player: 'B' } }
+  - follow: Gen3_Tension_Crossroads_02_ObsessionChoice_Choice_ClaimNewPath
+  - accept: Click_Return
+  - expect:
+      passage: Gen3_Tension_R3_Hub
+      vars: { crossroadsChoice: { A: '', B: 'newPath' } }
+      shows: [Gen3_Tension_R3_Hub_Heading_Crossroads]
+  - follow: { target: 'Gen3_Tension_Crossroads_01_SignIn' }
+  - follow: { target: 'Gen3_Tension_Crossroads_02_ObsessionChoice' }
+  - follow: Gen3_Tension_Crossroads_02_ObsessionChoice_Choice_KeepObsession
+  - follow: Click_Return
+  - expect:
+      passage: Gen3_Tension_R3_Hub
+      vars: { crossroadsChoice: { A: 'kept', B: 'newPath' } }
+      hides: [Gen3_Tension_R3_Hub_Heading_Crossroads, Directive_FirstTimeReachesCrossroads_Fragment]
+
+- name: 'The crossroads, four players: the card stays until the fourth has chosen'
+  start: Gen3_Tension_R3_Hub
+  vars:
+    playerCount: 4
+    players: ['A', 'B', 'C', 'D']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
+    tensionResult: 'good'
+    crossroadsCreepySpace: 8
+    crossroadsChoice: { B: 'kept', C: 'newPath', D: 'kept' }
+  steps:
+  - expect: { shows: [Gen3_Tension_R3_Hub_Heading_Crossroads] }
+  - follow: { target: 'Gen3_Tension_Crossroads_01_SignIn' }
+  - follow: { target: 'Gen3_Tension_Crossroads_02_ObsessionChoice' }
+  - follow: Gen3_Tension_Crossroads_02_ObsessionChoice_Choice_ClaimNewPath
+  - accept: Click_Return
+  - expect:
+      vars: { crossroadsChoice: { A: 'newPath', B: 'kept', C: 'newPath', D: 'kept' } }
+      hides: [Gen3_Tension_R3_Hub_Heading_Crossroads]

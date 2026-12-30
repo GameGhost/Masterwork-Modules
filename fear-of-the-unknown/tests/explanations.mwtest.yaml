@@ -1,0 +1,290 @@
+# Passage tests for the two explanations the hubs open as a popup, which players close to stay on the hub. The
+# Obsession clarifications are on every hub from Generation II on. The Church's explanation is on the hubs whose
+# Village Chronicle page has the Church that takes one of three amounts (pages 4 to 11 and 14 to 21).
+# The format is in docs/passage-tests.md in the code repo; run them with `ModulePacker test`.
+format: 'mwtest/0.1'
+tests:
+- name: 'Witch Hunt, round 1: neither explanation'
+  start: Gen1_Mania_R1_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    featuredPlayer: 'A'
+    killedTownsperson: 'butcher'
+  steps:
+  - expect: { hides: [Heading_ObsessionClarifications, Shared_ObsessionRules_Heading_WhiteDiamondAbilities, Heading_TheChurch, Shared_ChurchRules_Directive_01] }
+
+- name: 'Witch Hunt, round 2: neither explanation'
+  start: Gen1_Mania_R2_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    featuredPlayer: 'A'
+    killedTownsperson: 'butcher'
+  steps:
+  - expect: { hides: [Heading_ObsessionClarifications, Shared_ObsessionRules_Heading_WhiteDiamondAbilities, Heading_TheChurch, Shared_ChurchRules_Directive_01] }
+
+- name: 'Witch Hunt, round 3: neither explanation'
+  start: Gen1_Mania_R3_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    featuredPlayer: 'A'
+    killedTownsperson: 'butcher'
+  steps:
+  - expect: { hides: [Heading_ObsessionClarifications, Shared_ObsessionRules_Heading_WhiteDiamondAbilities, Heading_TheChurch, Shared_ChurchRules_Directive_01] }
+
+- name: 'Blame it on the Foreigners, round 1: the Obsessions, but not the Church'
+  start: Gen2_Foreign_R1_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    firstHexedLocation: 'laborersUnion'
+  steps:
+  - expect:
+      shows: [Heading_ObsessionClarifications, Shared_ObsessionRules_Heading_WhiteDiamondAbilities, Shared_ObsessionRules_Directive_RisingStar]
+      hides: [Heading_TheChurch, Shared_ChurchRules_Directive_01]
+  - accept: Click_HereForObsessionClarifications
+  - expect: { passage: Gen2_Foreign_R1_Hub }
+
+- name: 'Blame it on the Foreigners, round 2: the Obsessions, but not the Church'
+  start: Gen2_Foreign_R2_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    firstHexedLocation: 'laborersUnion'
+  steps:
+  - expect:
+      shows: [Heading_ObsessionClarifications, Shared_ObsessionRules_Heading_WhiteDiamondAbilities, Shared_ObsessionRules_Directive_RisingStar]
+      hides: [Heading_TheChurch, Shared_ChurchRules_Directive_01]
+  - accept: Click_HereForObsessionClarifications
+  - expect: { passage: Gen2_Foreign_R2_Hub }
+
+- name: 'Blame it on the Foreigners, round 3: the Obsessions, but not the Church'
+  start: Gen2_Foreign_R3_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    firstHexedLocation: 'laborersUnion'
+  steps:
+  - expect:
+      shows: [Heading_ObsessionClarifications, Shared_ObsessionRules_Heading_WhiteDiamondAbilities, Shared_ObsessionRules_Directive_RisingStar]
+      hides: [Heading_TheChurch, Shared_ChurchRules_Directive_01]
+  - accept: Click_HereForObsessionClarifications
+  - expect: { passage: Gen2_Foreign_R3_Hub }
+
+- name: 'The Creature Re-emerges, round 1: the Obsessions and the Church'
+  start: Gen2_Creature_R1_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    killedTownsperson: 'butcher'
+  steps:
+  - expect: { shows: [Heading_ObsessionClarifications, Shared_ObsessionRules_Heading_WhiteDiamondAbilities, Shared_ObsessionRules_Directive_RisingStar, Heading_TheChurch, Shared_ChurchRules_Directive_01, Shared_ChurchRules_Directive_02] }
+  - accept: Click_HereForObsessionClarifications
+  - expect: { passage: Gen2_Creature_R1_Hub }
+  - accept: Click_HereForChurchExplanation
+  - expect: { passage: Gen2_Creature_R1_Hub }
+
+- name: 'The Creature Re-emerges, round 2: the Obsessions and the Church'
+  start: Gen2_Creature_R2_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    killedTownsperson: 'butcher'
+  steps:
+  - expect: { shows: [Heading_ObsessionClarifications, Shared_ObsessionRules_Heading_WhiteDiamondAbilities, Shared_ObsessionRules_Directive_RisingStar, Heading_TheChurch, Shared_ChurchRules_Directive_01, Shared_ChurchRules_Directive_02] }
+  - accept: Click_HereForObsessionClarifications
+  - expect: { passage: Gen2_Creature_R2_Hub }
+  - accept: Click_HereForChurchExplanation
+  - expect: { passage: Gen2_Creature_R2_Hub }
+
+- name: 'The Creature Re-emerges, round 3: the Obsessions and the Church'
+  start: Gen2_Creature_R3_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    killedTownsperson: 'butcher'
+  steps:
+  - expect: { shows: [Heading_ObsessionClarifications, Shared_ObsessionRules_Heading_WhiteDiamondAbilities, Shared_ObsessionRules_Directive_RisingStar, Heading_TheChurch, Shared_ChurchRules_Directive_01, Shared_ChurchRules_Directive_02] }
+  - accept: Click_HereForObsessionClarifications
+  - expect: { passage: Gen2_Creature_R3_Hub }
+  - accept: Click_HereForChurchExplanation
+  - expect: { passage: Gen2_Creature_R3_Hub }
+
+- name: 'Walled City, round 1: the Obsessions and the Church'
+  start: Gen3_Isolation_R1_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+  steps:
+  - expect: { shows: [Heading_ObsessionClarifications, Shared_ObsessionRules_Heading_WhiteDiamondAbilities, Shared_ObsessionRules_Directive_RisingStar, Heading_TheChurch, Shared_ChurchRules_Directive_01, Shared_ChurchRules_Directive_02] }
+  - accept: Click_HereForObsessionClarifications
+  - expect: { passage: Gen3_Isolation_R1_Hub }
+  - accept: Click_HereForChurchExplanation
+  - expect: { passage: Gen3_Isolation_R1_Hub }
+
+- name: 'Walled City, round 2: the Obsessions and the Church'
+  start: Gen3_Isolation_R2_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+  steps:
+  - expect: { shows: [Heading_ObsessionClarifications, Shared_ObsessionRules_Heading_WhiteDiamondAbilities, Shared_ObsessionRules_Directive_RisingStar, Heading_TheChurch, Shared_ChurchRules_Directive_01, Shared_ChurchRules_Directive_02] }
+  - accept: Click_HereForObsessionClarifications
+  - expect: { passage: Gen3_Isolation_R2_Hub }
+  - accept: Click_HereForChurchExplanation
+  - expect: { passage: Gen3_Isolation_R2_Hub }
+
+- name: 'Walled City, round 3: the Obsessions and the Church'
+  start: Gen3_Isolation_R3_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+  steps:
+  - expect: { shows: [Heading_ObsessionClarifications, Shared_ObsessionRules_Heading_WhiteDiamondAbilities, Shared_ObsessionRules_Directive_RisingStar, Heading_TheChurch, Shared_ChurchRules_Directive_01, Shared_ChurchRules_Directive_02] }
+  - accept: Click_HereForObsessionClarifications
+  - expect: { passage: Gen3_Isolation_R3_Hub }
+  - accept: Click_HereForChurchExplanation
+  - expect: { passage: Gen3_Isolation_R3_Hub }
+
+- name: 'Tensions Increase, round 1: the Obsessions and the Church'
+  start: Gen3_Tension_R1_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    tensionResult: 'good'
+  steps:
+  - expect: { shows: [Heading_ObsessionClarifications, Shared_ObsessionRules_Heading_WhiteDiamondAbilities, Shared_ObsessionRules_Directive_RisingStar, Heading_TheChurch, Shared_ChurchRules_Directive_01, Shared_ChurchRules_Directive_02] }
+  - accept: Click_HereForObsessionClarifications
+  - expect: { passage: Gen3_Tension_R1_Hub }
+  - accept: Click_HereForChurchExplanation
+  - expect: { passage: Gen3_Tension_R1_Hub }
+
+- name: 'Tensions Increase, round 2: the Obsessions and the Church'
+  start: Gen3_Tension_R2_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    tensionResult: 'good'
+  steps:
+  - expect: { shows: [Heading_ObsessionClarifications, Shared_ObsessionRules_Heading_WhiteDiamondAbilities, Shared_ObsessionRules_Directive_RisingStar, Heading_TheChurch, Shared_ChurchRules_Directive_01, Shared_ChurchRules_Directive_02] }
+  - accept: Click_HereForObsessionClarifications
+  - expect: { passage: Gen3_Tension_R2_Hub }
+  - accept: Click_HereForChurchExplanation
+  - expect: { passage: Gen3_Tension_R2_Hub }
+
+- name: 'Tensions Increase, round 3: the Obsessions and the Church'
+  start: Gen3_Tension_R3_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    tensionResult: 'good'
+  steps:
+  - expect: { shows: [Heading_ObsessionClarifications, Shared_ObsessionRules_Heading_WhiteDiamondAbilities, Shared_ObsessionRules_Directive_RisingStar, Heading_TheChurch, Shared_ChurchRules_Directive_01, Shared_ChurchRules_Directive_02] }
+  - accept: Click_HereForObsessionClarifications
+  - expect: { passage: Gen3_Tension_R3_Hub }
+  - accept: Click_HereForChurchExplanation
+  - expect: { passage: Gen3_Tension_R3_Hub }
+
+- name: 'Private Investors, round 1: the Obsessions and the Church'
+  start: Gen3_Privatized_R1_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    warden: 'butcher'
+    creatureRequestOutcome: 'met'
+  steps:
+  - expect: { shows: [Heading_ObsessionClarifications, Shared_ObsessionRules_Heading_WhiteDiamondAbilities, Shared_ObsessionRules_Directive_RisingStar, Heading_TheChurch, Shared_ChurchRules_Directive_01, Shared_ChurchRules_Directive_02] }
+  - accept: Click_HereForObsessionClarifications
+  - expect: { passage: Gen3_Privatized_R1_Hub }
+  - accept: Click_HereForChurchExplanation
+  - expect: { passage: Gen3_Privatized_R1_Hub }
+
+- name: 'Private Investors, round 2: the Obsessions and the Church'
+  start: Gen3_Privatized_R2_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    warden: 'butcher'
+    creatureRequestOutcome: 'met'
+  steps:
+  - expect: { shows: [Heading_ObsessionClarifications, Shared_ObsessionRules_Heading_WhiteDiamondAbilities, Shared_ObsessionRules_Directive_RisingStar, Heading_TheChurch, Shared_ChurchRules_Directive_01, Shared_ChurchRules_Directive_02] }
+  - accept: Click_HereForObsessionClarifications
+  - expect: { passage: Gen3_Privatized_R2_Hub }
+  - accept: Click_HereForChurchExplanation
+  - expect: { passage: Gen3_Privatized_R2_Hub }
+
+- name: 'Private Investors, round 3: the Obsessions and the Church'
+  start: Gen3_Privatized_R3_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    warden: 'butcher'
+    creatureRequestOutcome: 'met'
+  steps:
+  - expect: { shows: [Heading_ObsessionClarifications, Shared_ObsessionRules_Heading_WhiteDiamondAbilities, Shared_ObsessionRules_Directive_RisingStar, Heading_TheChurch, Shared_ChurchRules_Directive_01, Shared_ChurchRules_Directive_02] }
+  - accept: Click_HereForObsessionClarifications
+  - expect: { passage: Gen3_Privatized_R3_Hub }
+  - accept: Click_HereForChurchExplanation
+  - expect: { passage: Gen3_Privatized_R3_Hub }
+
+- name: 'Acceptance, round 1: the Obsessions and the Church'
+  start: Gen3_Liberal_R1_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    creatureRequestOutcome: 'met'
+  steps:
+  - expect: { shows: [Heading_ObsessionClarifications, Shared_ObsessionRules_Heading_WhiteDiamondAbilities, Shared_ObsessionRules_Directive_RisingStar, Heading_TheChurch, Shared_ChurchRules_Directive_01, Shared_ChurchRules_Directive_02] }
+  - accept: Click_HereForObsessionClarifications
+  - expect: { passage: Gen3_Liberal_R1_Hub }
+  - accept: Click_HereForChurchExplanation
+  - expect: { passage: Gen3_Liberal_R1_Hub }
+
+- name: 'Acceptance, round 2: the Obsessions and the Church'
+  start: Gen3_Liberal_R2_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    creatureRequestOutcome: 'met'
+  steps:
+  - expect: { shows: [Heading_ObsessionClarifications, Shared_ObsessionRules_Heading_WhiteDiamondAbilities, Shared_ObsessionRules_Directive_RisingStar, Heading_TheChurch, Shared_ChurchRules_Directive_01, Shared_ChurchRules_Directive_02] }
+  - accept: Click_HereForObsessionClarifications
+  - expect: { passage: Gen3_Liberal_R2_Hub }
+  - accept: Click_HereForChurchExplanation
+  - expect: { passage: Gen3_Liberal_R2_Hub }
+
+- name: 'Acceptance, round 3: the Obsessions and the Church'
+  start: Gen3_Liberal_R3_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    creatureRequestOutcome: 'met'
+  steps:
+  - expect: { shows: [Heading_ObsessionClarifications, Shared_ObsessionRules_Heading_WhiteDiamondAbilities, Shared_ObsessionRules_Directive_RisingStar, Heading_TheChurch, Shared_ChurchRules_Directive_01, Shared_ChurchRules_Directive_02] }
+  - accept: Click_HereForObsessionClarifications
+  - expect: { passage: Gen3_Liberal_R3_Hub }
+  - accept: Click_HereForChurchExplanation
+  - expect: { passage: Gen3_Liberal_R3_Hub }

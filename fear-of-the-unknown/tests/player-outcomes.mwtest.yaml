@@ -171,13 +171,13 @@ tests:
   - follow: { target: Gen3_Tension_Crossroads_02_ObsessionChoice, with: { player: 'C' } }
   - expect: { vars: { letterWriter: 'C' } }
 
-- name: 'Only players who kept their Obsession settle it'
+- name: 'Only players who kept their Obsession at the crossroads settle it'
   start: Gen3_Shared_R3_ObsessionResolution
   vars:
     playerCount: 3
     players: ['A', 'B', 'C']
     playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
-    generationThreeTokenClaimed: { C: true }
+    crossroadsChoice: { B: 'newPath', C: 'kept' }
   steps:
   - expect:
       shows:
@@ -194,7 +194,7 @@ tests:
     playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
     letterWriter: 'D'
   steps:
-  - expect: { vars: { generationThreeTokenClaimed: { A: false, B: false, C: false, D: true } } }
+  - expect: { vars: { crossroadsChoice: { A: '', B: '', C: '', D: 'kept' } } }
 
 - name: 'Only Obsessions somebody has are exchanged'
   start: Gen3_Shared_R1_Obsession_03_CardExchange
