@@ -56,16 +56,14 @@ nodes:
 - type: 'conditional'
   if: 'playerCount == 2'
   then:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:2147
-  - type: 'link'
-    # ../en-US.restext:28 | "Click to continue..."
-    label: 'restext://Click_ToContinue'
-    target: 'Gen1_Mania_R2_Execution_02_Bid' # ./Gen1_Mania_R2_Execution_02_Bid.mws.yaml
-    snapshot: true
+  - type: 'let'
+    var: 'nextPassage'
+    expr: '"Gen1_Mania_R2_Execution_02_Bid"' # ./Gen1_Mania_R2_Execution_02_Bid.mws.yaml
   else:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:2151
-  - type: 'link'
-    # ../en-US.restext:28 | "Click to continue..."
-    label: 'restext://Click_ToContinue'
-    target: 'Gen1_Mania_R2_Execution_02_Vote' # ./Gen1_Mania_R2_Execution_02_Vote.mws.yaml
-    snapshot: true
+  - type: 'let'
+    var: 'nextPassage'
+    expr: '"Gen1_Mania_R2_Execution_02_Vote"' # ./Gen1_Mania_R2_Execution_02_Vote.mws.yaml
+- type: 'link'
+  label: 'restext://Click_ToContinue'
+  target: '${nextPassage}'
+  snapshot: true

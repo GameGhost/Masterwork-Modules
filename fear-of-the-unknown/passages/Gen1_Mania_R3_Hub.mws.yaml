@@ -21,43 +21,24 @@ nodes:
   - type: 'assign'
     var: 'maniaR3SetupDone'
     expr: 'true'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:5742
-  - type: 'switch'
-    on: 'killedTownsperson'
-    cases:
-    - match: 'butcher'
-      nodes:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:5746
-      - type: 'popup'
-        layout: 'setup'
-        # ../en-US.restext:341 | "Accept"
-        okay: 'restext://UIButton_Accept'
-        header:
-        # ../.source/FearoftheUnknown_Eng_v15.cs:5750
-        - type: 'image'
-          asset: 'image://setup/VillageChronicleCover'
-          style: 'setup-image'
-        content:
-        # ../.source/FearoftheUnknown_Eng_v15.cs:5752
+  - type: 'popup'
+    layout: 'setup'
+    okay: 'restext://UIButton_Accept'
+    header:
+    - type: 'image'
+      asset: 'image://setup/VillageChronicleCover'
+      style: 'setup-image'
+    content:
+    - type: 'switch'
+      on: 'killedTownsperson'
+      cases:
+      - match: 'butcher'
+        nodes:
         - type: 'text'
-          # ../en-US.restext:626 | "Turn to page **2** of the..."
           value: 'restext://Gen1_Mania_R3_Hub_Directive_TurnToPageTwo'
-    - match: 'blacksmith'
-      nodes:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:5765
-      - type: 'popup'
-        layout: 'setup'
-        # ../en-US.restext:341 | "Accept"
-        okay: 'restext://UIButton_Accept'
-        header:
-        # ../.source/FearoftheUnknown_Eng_v15.cs:5769
-        - type: 'image'
-          asset: 'image://setup/VillageChronicleCover'
-          style: 'setup-image'
-        content:
-        # ../.source/FearoftheUnknown_Eng_v15.cs:5771
+      - match: 'blacksmith'
+        nodes:
         - type: 'text'
-          # ../en-US.restext:627 | "Turn to page **3** of the..."
           value: 'restext://Gen1_Mania_R3_Hub_Directive_TurnToPageThree'
 # ../.source/FearoftheUnknown_Eng_v15.cs:5784
 - type: 'section'

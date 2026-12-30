@@ -9,6 +9,9 @@ tags:
 - 'END'
 layout: 'narration'
 nodes:
+- type: 'assign'
+  var: 'featuredPlayer'
+  expr: 'players.shuffled("Gen1_Mania_R3_GenerationEnd_04_ExecutionAftermath_FeaturedPlayer")[0]'
 # ../.source/FearoftheUnknown_Eng_v15.cs:2352
 - type: 'conditional'
   if: 'killedTownsperson == "butcher"'
@@ -22,10 +25,6 @@ nodes:
   - type: 'text'
     # ../en-US.restext:148 | "**Collected Letters -** _..."
     value: 'restext://Heading_CollectedLetters_StokerVictoria'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:2372
-  - type: 'assign'
-    var: 'featuredPlayer'
-    expr: 'players.shuffled("Gen1_Mania_R3_GenerationEnd_04_ExecutionAftermath_FeaturedPlayerButcherKilled")[0]'
   # ../.source/FearoftheUnknown_Eng_v15.cs:2368
   - type: 'break'
     style: 'paragraph'
@@ -66,10 +65,6 @@ nodes:
   - type: 'text'
     # ../en-US.restext:401 | "**Collected Letters -** _..."
     value: 'restext://Gen1_Mania_R3_GenerationEnd_04_ExecutionAftermath_Heading_BlacksmithKilled'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:2432
-  - type: 'assign'
-    var: 'featuredPlayer'
-    expr: 'players.shuffled("Gen1_Mania_R3_GenerationEnd_04_ExecutionAftermath_FeaturedPlayerBlacksmithKilled")[0]'
   # ../.source/FearoftheUnknown_Eng_v15.cs:2428
   - type: 'break'
     style: 'paragraph'
@@ -100,19 +95,18 @@ nodes:
     label: 'restext://Gen1_Mania_R3_GenerationEnd_04_ExecutionAftermath_Click_BlacksmithKilled'
     target: 'Gen2_Creature_R1_Intro_01_TowardsCivility' # ./Gen2_Creature_R1_Intro_01_TowardsCivility.mws.yaml
     snapshot: true
-# ../.source/FearoftheUnknown_Eng_v15.cs:2475
-- type: 'conditional'
-  if: 'obsessionTokenClaimCount < 4'
-  then: []
 # ../.source/FearoftheUnknown_Eng_v15.cs:2476
 - type: 'popup'
   layout: 'end_of_generation'
   # ../en-US.restext:343 | "Confirm"
   okay: 'restext://UIButton_Confirm'
   content:
-  - type: 'text'
-    # ../en-US.restext:82 | "Remove all player pieces ..."
-    value: 'restext://Directive_EndGeneration_ReturnUnusedStorybookTokens'
-  - type: 'let'
-    var: 'generation'
-    expr: '3'
+  # Once all four tokens have been claimed, none is left to return.
+  - type: 'conditional'
+    if: 'obsessionTokenClaimCount < 4'
+    then:
+    - type: 'text'
+      value: 'restext://Directive_EndGeneration_ReturnUnusedStorybookTokens'
+    else:
+    - type: 'text'
+      value: 'restext://Directive_EndGeneration'

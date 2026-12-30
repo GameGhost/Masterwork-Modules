@@ -25,6 +25,10 @@ nodes:
   expr: '{ day: 14, month: 7, year: 1831 }'
 - type: 'include_passage'
   target: 'Shared_FixedDate' # ./Shared_FixedDate.mws.yaml
+# ../.source/FearoftheUnknown_Eng_v15.cs:1656
+- type: 'assign'
+  var: 'newspaper'
+  expr: '["ledger", "gazette", "mercury", "villageVoice", "examiner"].shuffled("Intro_02_GrievousEvent_NewspaperTitle")[0]'
 # ../.source/FearoftheUnknown_Eng_v15.cs:1609
 - type: 'text'
   # ../en-US.restext:354 | "**Letter from** **{player..."
@@ -73,35 +77,3 @@ nodes:
   label: 'restext://UIButton_ContinueEllipsis'
   target: 'Intro_03_SharedMania' # ./Intro_03_SharedMania.mws.yaml
   snapshot: true
-# ../.source/FearoftheUnknown_Eng_v15.cs:1656
-- type: 'assign'
-  var: 'newspaper'
-  expr: '["ledger", "gazette", "mercury", "villageVoice", "examiner"].shuffled("Intro_02_GrievousEvent_NewspaperTitle")[0]'
-# ../.source/FearoftheUnknown_Eng_v15.cs:1658
-- type: 'assign'
-  var: 'tenVPTokenClaimed'
-  expr: 'false'
-# ../.source/FearoftheUnknown_Eng_v15.cs:1659
-- type: 'assign'
-  var: 'researchLevelTwoTokenClaimed'
-  expr: 'false'
-# ../.source/FearoftheUnknown_Eng_v15.cs:1660
-- type: 'assign'
-  var: 'insanityThreeTokenClaimed'
-  expr: 'false'
-# ../.source/FearoftheUnknown_Eng_v15.cs:1661
-- type: 'assign'
-  var: 'creepyTokenClaimed'
-  expr: 'false'
-# ../.source/FearoftheUnknown_Eng_v15.cs:1663
-- type: 'foreach'
-  var: 'player'
-  in: 'players'
-  do:
-  - type: 'assign'
-    var: 'obsession[player]'
-    expr: '""'
-# ../.source/FearoftheUnknown_Eng_v15.cs:1668
-- type: 'assign'
-  var: 'obsessionTokenClaimCount'
-  expr: '0'

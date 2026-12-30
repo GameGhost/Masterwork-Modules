@@ -9,6 +9,9 @@ tags:
 - 'END'
 layout: 'narration'
 nodes:
+- type: 'assign'
+  var: 'featuredPlayer'
+  expr: 'players.shuffled("Gen1_Mania_R3_GenerationEnd_04_MobAftermath_FeaturedPlayer")[0]'
 # ../.source/FearoftheUnknown_Eng_v15.cs:2511
 - type: 'conditional'
   if: '!mobOvertookPlayer'
@@ -22,10 +25,6 @@ nodes:
   - type: 'text'
     # ../en-US.restext:148 | "**Collected Letters -** _..."
     value: 'restext://Heading_CollectedLetters_StokerVictoria'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:2531
-  - type: 'assign'
-    var: 'featuredPlayer'
-    expr: 'players.shuffled("Gen1_Mania_R3_GenerationEnd_04_MobAftermath_FeaturedPlayerNoOvertake")[0]'
   # ../.source/FearoftheUnknown_Eng_v15.cs:2527
   - type: 'break'
     style: 'paragraph'
@@ -73,10 +72,6 @@ nodes:
   - type: 'text'
     # ../en-US.restext:411 | "**Collected Letters -** _..."
     value: 'restext://Gen1_Mania_R3_GenerationEnd_04_MobAftermath_Heading_PlayerOvertaken'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:2595
-  - type: 'assign'
-    var: 'featuredPlayer'
-    expr: 'players.shuffled("Gen1_Mania_R3_GenerationEnd_04_MobAftermath_FeaturedPlayerOvertaken")[0]'
   # ../.source/FearoftheUnknown_Eng_v15.cs:2591
   - type: 'break'
     style: 'paragraph'
@@ -107,19 +102,18 @@ nodes:
     label: 'restext://Gen1_Mania_R3_GenerationEnd_04_MobAftermath_Click_PlayerOvertaken'
     target: 'Gen2_Creature_R1_Intro_01_TowardsCivility' # ./Gen2_Creature_R1_Intro_01_TowardsCivility.mws.yaml
     snapshot: true
-# ../.source/FearoftheUnknown_Eng_v15.cs:2632
-- type: 'conditional'
-  if: 'obsessionTokenClaimCount < 4'
-  then: []
 # ../.source/FearoftheUnknown_Eng_v15.cs:2633
 - type: 'popup'
   layout: 'end_of_generation'
   # ../en-US.restext:343 | "Confirm"
   okay: 'restext://UIButton_Confirm'
   content:
-  - type: 'text'
-    # ../en-US.restext:82 | "Remove all player pieces ..."
-    value: 'restext://Directive_EndGeneration_ReturnUnusedStorybookTokens'
-  - type: 'let'
-    var: 'generation'
-    expr: '3'
+  # Once all four tokens have been claimed, none is left to return.
+  - type: 'conditional'
+    if: 'obsessionTokenClaimCount < 4'
+    then:
+    - type: 'text'
+      value: 'restext://Directive_EndGeneration_ReturnUnusedStorybookTokens'
+    else:
+    - type: 'text'
+      value: 'restext://Directive_EndGeneration'

@@ -130,14 +130,14 @@ tests:
     players: ['A', 'B']
     playerName: { A: 'Ada', B: 'Ben' }
     obsessionTokenClaimCount: 1
-    obsessionChosen: { A: true }
+    obsession: { A: 'knowledge' }
   steps:
   - expect:
       offers:
       - { target: Gen1_Mania_ObsessionAlreadyChosen, with: { player: 'A' } }
       - { target: Gen1_Mania_FameToken_02_Claimed, with: { player: 'B' } }
   - follow: { target: Gen1_Mania_FameToken_02_Claimed, with: { player: 'B' } }
-  - expect: { passage: Gen1_Mania_FameToken_02_Claimed, vars: { tenVPTokenClaimed: true, obsession: { B: 'fame', A: '' }, obsessionChosen: { B: true } } }
+  - expect: { passage: Gen1_Mania_FameToken_02_Claimed, vars: { tenVPTokenClaimed: true, obsession: { B: 'fame', A: 'knowledge' } } }
 
 - name: 'With two players, fame claimed after an over-achievement is an over-achievement too'
   start: Gen1_Mania_FameToken_01_SignIn
@@ -146,7 +146,7 @@ tests:
     players: ['A', 'B']
     playerName: { A: 'Ada', B: 'Ben' }
     obsessionTokenClaimCount: 3
-    obsessionChosen: { A: true, B: true }
+    obsession: { A: 'knowledge', B: 'science' }
   steps:
   - expect: { passage: Gen1_Mania_OverAchievement, vars: { tenVPTokenClaimed: true } }
 
@@ -157,7 +157,7 @@ tests:
     players: ['A', 'B', 'C']
     playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
     obsessionTokenClaimCount: 1
-    obsessionChosen: { B: true }
+    obsession: { B: 'fame' }
   steps:
   - expect:
       offers:
@@ -165,7 +165,7 @@ tests:
       - { target: Gen1_Mania_ObsessionAlreadyChosen, with: { player: 'B' } }
       - { target: Gen1_Mania_KnowledgeToken_02_Claimed, with: { player: 'C' } }
   - follow: { target: Gen1_Mania_KnowledgeToken_02_Claimed, with: { player: 'C' } }
-  - expect: { passage: Gen1_Mania_KnowledgeToken_02_Claimed, vars: { researchLevelTwoTokenClaimed: true, obsession: { C: 'knowledge', B: '' }, obsessionChosen: { C: true } } }
+  - expect: { passage: Gen1_Mania_KnowledgeToken_02_Claimed, vars: { researchLevelTwoTokenClaimed: true, obsession: { C: 'knowledge', B: 'fame' } } }
 
 - name: 'With four players, the one who has an Obsession cannot claim science'
   start: Gen1_Mania_ScienceToken_01_SignIn
@@ -174,7 +174,7 @@ tests:
     players: ['A', 'B', 'C', 'D']
     playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
     obsessionTokenClaimCount: 1
-    obsessionChosen: { D: true }
+    obsession: { D: 'fame' }
   steps:
   - expect:
       offers:
@@ -183,7 +183,7 @@ tests:
       - { target: Gen1_Mania_ScienceToken_02_Claimed, with: { player: 'C' } }
       - { target: Gen1_Mania_ObsessionAlreadyChosen, with: { player: 'D' } }
   - follow: { target: Gen1_Mania_ScienceToken_02_Claimed, with: { player: 'A' } }
-  - expect: { passage: Gen1_Mania_ScienceToken_02_Claimed, vars: { insanityThreeTokenClaimed: true, obsession: { A: 'science', D: '' }, obsessionChosen: { A: true } } }
+  - expect: { passage: Gen1_Mania_ScienceToken_02_Claimed, vars: { insanityThreeTokenClaimed: true, obsession: { A: 'science', D: 'fame' } } }
 
 - name: 'With four players, the one who has an Obsession cannot claim revenge'
   start: Gen1_Mania_RevengeToken_01_SignIn
@@ -192,7 +192,7 @@ tests:
     players: ['A', 'B', 'C', 'D']
     playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
     obsessionTokenClaimCount: 1
-    obsessionChosen: { C: true }
+    obsession: { C: 'fame' }
   steps:
   - expect:
       offers:
@@ -201,7 +201,7 @@ tests:
       - { target: Gen1_Mania_ObsessionAlreadyChosen, with: { player: 'C' } }
       - { target: Gen1_Mania_RevengeToken_02_Claimed, with: { player: 'D' } }
   - follow: { target: Gen1_Mania_RevengeToken_02_Claimed, with: { player: 'D' } }
-  - expect: { passage: Gen1_Mania_RevengeToken_02_Claimed, vars: { creepyTokenClaimed: true, obsession: { D: 'revenge', C: '' }, obsessionChosen: { D: true } } }
+  - expect: { passage: Gen1_Mania_RevengeToken_02_Claimed, vars: { creepyTokenClaimed: true, obsession: { D: 'revenge', C: 'fame' } } }
 
 - name: 'Two players and the apprentice can be investigated'
   start: Gen2_Foreign_R1_RumorMill_01_SuspectSelect

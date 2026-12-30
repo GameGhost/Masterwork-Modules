@@ -25,9 +25,13 @@ nodes:
   layout: 'setup'
   # ../en-US.restext:815 | "Click here to determine t..."
   label: 'restext://Gen1_Mania_R3_GenerationEnd_03_FearOfOurFamily_Button'
-  target: '${Gen1_Mania_R3_GenerationEnd_03_FearOfOurFamily_next}'
+  target: '${nextPassage}'
   # ../en-US.restext:342 | "Close"
   okay: 'restext://UIButton_Close'
+  onclose:
+  - type: 'let'
+    var: 'nextPassage'
+    expr: '["Gen1_Mania_R3_GenerationEnd_04_ExecutionAftermath", "Gen1_Mania_R3_GenerationEnd_04_MobAftermath"].shuffled("Gen1_Mania_R3_GenerationEnd_03_FearOfOurFamily_Next")[0]'
   snapshot: true
   header:
   # ../.source/FearoftheUnknown_Eng_v15.cs:11140
@@ -35,18 +39,6 @@ nodes:
     asset: 'image://setup/S2_EstateUpgradeBACK'
     style: 'setup-image'
   content:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:11129
-  - type: 'conditional'
-    if: 'Gen1_Mania_R3_GenerationEnd_03_FearOfOurFamily_next == ""'
-    then:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:11131
-    - type: 'assign'
-      var: 'Gen1_Mania_R3_GenerationEnd_03_FearOfOurFamily_next'
-      expr: '["Gen1_Mania_R3_GenerationEnd_04_ExecutionAftermath", "Gen1_Mania_R3_GenerationEnd_04_MobAftermath"].shuffled("Gen1_Mania_R3_GenerationEnd_03_FearOfOurFamily_Next")[0]'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:11128
-  - type: 'break'
-    style: 'paragraph'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:11143
   - type: 'foreach'
     var: 'player'
     in: 'players'

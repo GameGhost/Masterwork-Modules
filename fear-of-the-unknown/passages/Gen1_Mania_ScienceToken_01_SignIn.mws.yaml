@@ -30,7 +30,7 @@ nodes:
   in: 'players'
   do:
   - type: 'conditional'
-    if: 'obsessionChosen[player]'
+    if: 'obsession[player] != ""'
     then:
     - type: 'link'
       label: '{playerName[player]}'
@@ -48,9 +48,6 @@ nodes:
       onclick:
       - type: 'assign'
         var: 'insanityThreeTokenClaimed'
-        expr: 'true'
-      - type: 'assign'
-        var: 'obsessionChosen[player]'
         expr: 'true'
       - type: 'assign'
         var: 'obsession[player]'

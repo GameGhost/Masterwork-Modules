@@ -6,6 +6,9 @@ passage_id: 'Gen1_Mania_KnowledgeToken_02_Claimed'
 title: 'restext://Gen1_Mania_KnowledgeToken_02_Claimed_Title'
 layout: 'narration'
 nodes:
+- type: 'assign'
+  var: 'obsessionTokenClaimCount'
+  expr: 'obsessionTokenClaimCount + 1'
 - type: 'switch'
   on: 'newspaper'
   cases:
@@ -63,12 +66,29 @@ nodes:
 # ../.source/FearoftheUnknown_Eng_v15.cs:16288
 - type: 'break'
   style: 'paragraph'
+- type: 'switch'
+  on: 'round'
+  cases:
+  - match: 1
+    nodes:
+    - type: 'let'
+      var: 'nextPassage'
+      expr: '"Gen1_Mania_R1_Hub"' # ./Gen1_Mania_R1_Hub.mws.yaml
+  - match: 2
+    nodes:
+    - type: 'let'
+      var: 'nextPassage'
+      expr: '"Gen1_Mania_R2_Hub"' # ./Gen1_Mania_R2_Hub.mws.yaml
+  default:
+  - type: 'let'
+    var: 'nextPassage'
+    expr: '"Gen1_Mania_R3_Hub"' # ./Gen1_Mania_R3_Hub.mws.yaml
 # ../.source/FearoftheUnknown_Eng_v15.cs:16292
 - type: 'popup'
   layout: 'setup'
   # ../en-US.restext:51 | "Click to return..."
   label: 'restext://Click_Return'
-  target: '${round == 1 ? "Gen1_Mania_R1_Hub" : round == 2 ? "Gen1_Mania_R2_Hub" : "Gen1_Mania_R3_Hub"}' # ./Gen1_Mania_R1_Hub.mws.yaml, ./Gen1_Mania_R2_Hub.mws.yaml, ./Gen1_Mania_R3_Hub.mws.yaml
+  target: '${nextPassage}'
   # ../en-US.restext:342 | "Close"
   okay: 'restext://UIButton_Close'
   snapshot: true
@@ -78,12 +98,6 @@ nodes:
     asset: 'image://setup/StorybookToken'
     style: 'setup-image'
   content:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:16300
-  - type: 'assign'
-    var: 'obsessionTokenClaimCount'
-    expr: 'obsessionTokenClaimCount + 1'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:16309
-  - type: 'break'
   # ../.source/FearoftheUnknown_Eng_v15.cs:16310
   - type: 'text'
     # ../en-US.restext:1098 | "Return all {icon:storyboo..."
