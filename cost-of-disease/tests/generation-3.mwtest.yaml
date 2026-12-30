@@ -31,6 +31,32 @@ tests:
   - accept: Click_ToContinue
   - expect: { passage: Gen3_University_R1_Intro_04_GuidingHandOfScience }
 
+- name: 'The parade celebrates a university that was built'
+  start: Gen3_University_R1_Intro_02_LegacyOfLeadership
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    mayor: 'A'
+    symposiumOutcome: 'success'
+  steps:
+  - expect:
+      shows: [Gen3_University_R1_Intro_02_LegacyOfLeadership_Narrative_UniversityBuilt]
+      hides: [Gen3_University_R1_Intro_02_LegacyOfLeadership_Narrative_UniversityNotBuilt]
+
+- name: 'The parade celebrates a new university when the Symposium built none'
+  start: Gen3_University_R1_Intro_02_LegacyOfLeadership
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    mayor: 'A'
+    symposiumOutcome: 'failure'
+  steps:
+  - expect:
+      shows: [Gen3_University_R1_Intro_02_LegacyOfLeadership_Narrative_UniversityNotBuilt]
+      hides: [Gen3_University_R1_Intro_02_LegacyOfLeadership_Narrative_UniversityBuilt]
+
 - name: 'Only the children of immortal parents get a Caretaker back at the university'
   start: Gen3_University_R1_Intro_03_Immortality
   vars:
@@ -43,6 +69,28 @@ tests:
   - expect:
       shows: [{ key: Gen3_University_R1_Intro_03_Immortality_Directive_RetrieveCaretaker, with: { player: 'A' } }, { key: Gen3_University_R1_Intro_03_Immortality_Directive_RetrieveCaretaker, with: { player: 'C' } }]
       hides: [{ key: Gen3_University_R1_Intro_03_Immortality_Directive_RetrieveCaretaker, with: { player: 'B' } }]
+
+- name: 'The bonus space can be the first of the five'
+  start: Gen3_University_R1_Intro_06_InsanitySpaceSelect
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    insanitySpaceChooser: 'B'
+  steps:
+  - follow: { key: Gen3_University_R1_Intro_06_InsanitySpaceSelect_Choice_Space, with: { space: 3 } }
+  - expect: { vars: { insanityBonusSpace: 3 } }
+
+- name: 'The bonus space can be the last of the five'
+  start: Gen3_University_R1_Intro_06_InsanitySpaceSelect
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    insanitySpaceChooser: 'B'
+  steps:
+  - follow: { key: Gen3_University_R1_Intro_06_InsanitySpaceSelect_Choice_Space, with: { space: 7 } }
+  - expect: { vars: { insanityBonusSpace: 7 } }
 
 - name: 'A mayor who is also the most charitable gets one reward for both'
   start: Gen3_University_R1_CharityLegacy
@@ -69,6 +117,17 @@ tests:
   - expect:
       shows: [Gen3_University_R1_CharityLegacy_Directive_OtherPlayerMostCharitable, Directive_ReturnHeartToken_Bold]
       hides: [Gen3_University_R1_CharityLegacy_Directive_MayorMostCharitable]
+
+- name: 'The vote on the ultimate disease asks for a choice, not a bid'
+  start: Gen3_University_R2_UltimateDisease_02_Vote
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+  steps:
+  - expect:
+      shows: [Voting_RevealInstructions]
+      hides: [Bidding_RevealInstructions]
 
 - name: 'A finished ultimate disease sends round 3 to its own page'
   start: Gen3_University_R2_UltimateDisease_04_Success
@@ -299,7 +358,7 @@ tests:
     masterwork: { A: { name: 'Vera', focus: 'engineering', type: 'robot', costKnowledge: 'biology' } }
   steps:
   - expect:
-      shows: [Gen3_NoUniversity_MasterworkComplete_Journal_Narrative_MasterworkCreation_Robot, VP_GainTwenty, Resource_Gain1Insanity2Creepy]
+      shows: [Gen3_NoUniversity_MasterworkComplete_03_Reward_Directive, Gen3_NoUniversity_MasterworkComplete_Journal_Narrative_MasterworkCreation_Robot, VP_GainTwenty, Resource_Gain1Insanity2Creepy]
   - follow: Click_Return
   - expect: { passage: Gen3_NoUniversity_R1_Hub }
 
@@ -463,6 +522,37 @@ tests:
   steps:
   - follow: Click_ToContinue
   - expect: { passage: Gen3_NoUniversity_R2_ElectricityVote_02_Vote }
+
+- name: 'The vote on electricity asks for a choice, not a bid'
+  start: Gen3_NoUniversity_R2_ElectricityVote_02_Vote
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+  steps:
+  - expect:
+      shows: [Voting_RevealInstructions]
+      hides: [Bidding_RevealInstructions]
+
+- name: 'The winner of the bid can obtain electricity'
+  start: Gen3_NoUniversity_R2_ElectricityVote_03_BidResult
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+  steps:
+  - follow: Gen3_NoUniversity_R2_ElectricityVote_03_BidResult_Choice_ObtainElectricity
+  - expect: { passage: Gen3_NoUniversity_R2_ElectricityVote_04_Obtained }
+
+- name: 'The winner of the bid can refuse electricity'
+  start: Gen3_NoUniversity_R2_ElectricityVote_03_BidResult
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+  steps:
+  - follow: Gen3_NoUniversity_R2_ElectricityVote_03_BidResult_Choice_RefuseElectricity
+  - expect: { passage: Gen3_NoUniversity_R2_ElectricityVote_04_Refused }
 
 - name: 'With electricity and no Immortality card, round 3 starts'
   start: Gen3_NoUniversity_R2_ElectricityVote_04_Obtained
@@ -724,6 +814,28 @@ tests:
   - follow: Click_ToContinue
   - expect: { passage: Gen3_Prosperity_R2_Frenzy_02_Vote }
 
+- name: 'Only the winner of the frenzy''s bid pays'
+  start: Gen3_Prosperity_R2_Frenzy_02_Bid
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+  steps:
+  - expect:
+      shows: [Gen3_Prosperity_R2_Frenzy_02_Bid_Directive_05, Bidding_RevealInstructions]
+      hides: [Election_WinnerPaysBid_Rule]
+
+- name: 'The vote on the frenzy asks for a choice, not a bid'
+  start: Gen3_Prosperity_R2_Frenzy_02_Vote
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+  steps:
+  - expect:
+      shows: [Voting_RevealInstructions]
+      hides: [Bidding_RevealInstructions]
+
 # Prosperity with the hunters: moon sickness and the two hunts.
 - name: 'The first moon sickness comes before the first hunt'
   start: Gen3_Prosperity_MoonSickness
@@ -782,6 +894,20 @@ tests:
       shows: [Gen3_Prosperity_HuntBeast_Troll_Narrative_01]
       vars: { huntBeast: 'troll' }
 
+- name: 'A hunt''s costs are counted: one gear each, or two from one player'
+  start: Gen3_Prosperity_R1_Hunt_03_Vote
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    huntDirection: 'east'
+    firstHuntReward: { east: 'gears' }
+    huntPerspectivePlayer: 'A'
+    winningFaction: 'hunters'
+  steps:
+  - expect:
+      shows: [{ key: Gen3_Prosperity_R1_Hunt_03_Vote_Directive_02, with: { huntRewardOne: 'restext://HuntReward_OneGear' } }, { key: Gen3_Prosperity_R1_Hunt_03_Vote_Directive_03, with: { huntRewardTwo: 'restext://HuntReward_TwoGears' } }]
+
 - name: 'A first hunt that succeeds is counted and leads to round 2'
   start: Gen3_Prosperity_Hunt_04_Success
   vars:
@@ -828,7 +954,7 @@ tests:
   - accept: Click_ToContinue
   - expect:
       passage: Gen3_Prosperity_R2_Hunt_05_Fate
-      shows: [Gen3_Prosperity_R2_Hunt_05_Fate_Narrative_02]
+      shows: [{ key: Gen3_Prosperity_R2_Hunt_05_Fate_Narrative_02, with: { successfulHuntsText: 'restext://Gen3_Prosperity_R2_Hunt_05_Fate_SuccessfulHunts_2' } }]
       vars: { townOverrun: false }
   - accept: Click_ToContinue
   - expect: { passage: Gen3_Prosperity_R3_Hub }
@@ -866,7 +992,7 @@ tests:
     Gen3_Prosperity_R2_Hunt_05_Fate_HuntOutcome: ['success', 'failure']
   steps:
   - expect:
-      shows: [Gen3_Prosperity_R2_Hunt_05_Fate_Narrative_02]
+      shows: [{ key: Gen3_Prosperity_R2_Hunt_05_Fate_Narrative_02, with: { successfulHuntsText: 'restext://Gen3_Prosperity_R2_Hunt_05_Fate_SuccessfulHunts_1' } }]
       hides: [Gen3_Prosperity_R2_Hunt_05_Fate_Narrative_04]
       vars: { townOverrun: false }
 
@@ -1053,6 +1179,30 @@ tests:
   - accept: Click_ToContinue
   - expect: { passage: Gen3_GloomyGothic_R1_Intro_06_HuntersLodge }
 
+- name: 'Refusing charity ends with returning the Heart token'
+  start: Gen3_GloomyGothic_R1_Intro_07_CharityPenalty
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    mostCharitablePlayer: 'B'
+    winningFaction: 'hunters'
+  steps:
+  - expect:
+      shows: [Directive_ReturnHeartToken_Bold]
+
+- name: 'A legacy of charity ends with returning the Heart token'
+  start: Gen3_GloomyGothic_R1_Intro_07_CharityVial
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    mostCharitablePlayer: 'B'
+    winningFaction: 'wolves'
+  steps:
+  - expect:
+      shows: [Directive_ReturnHeartToken_Bold]
+
 - name: 'The Masterwork message returns to round 1'
   start: Gen3_GloomyGothic_MasterworkMessage
   vars:
@@ -1120,6 +1270,18 @@ tests:
   - follow: Click_ToContinue
   - expect: { passage: Gen3_GloomyGothic_R1_HuntersVote_02_Vote }
 
+- name: 'The vote on the hunters asks for a choice, not a bid'
+  start: Gen3_GloomyGothic_R1_HuntersVote_02_Vote
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    winningFaction: 'hunters'
+  steps:
+  - expect:
+      shows: [Voting_RevealInstructions]
+      hides: [Bidding_RevealInstructions]
+
 - name: 'Voting to confront the hunters starts the hunt'
   start: Gen3_GloomyGothic_R1_HuntersVote_03_VoteResult
   vars:
@@ -1185,6 +1347,44 @@ tests:
   steps:
   - expect: { vars: { unleashedExperimentThreshold: 15 } }
 
+- name: 'Donating Experiments to the contest isn''t a bid'
+  start: Gen3_GloomyGothic_R2_GrandContest_03_Donation
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winningFaction: 'hunters'
+  steps:
+  - expect:
+      shows: [Countdown_Instructions, Voting_RevealInstructions]
+      hides: [Bidding_Instructions, Bidding_RevealInstructions]
+
+- name: 'Donations that reach the total drive the hunters out'
+  start: Gen3_GloomyGothic_R2_GrandContest_04_Result
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winningFaction: 'hunters'
+    huntExperimentBonusVP: 4
+    unleashedExperimentThreshold: 5
+  steps:
+  - follow: Gen3_GloomyGothic_R2_GrandContest_04_Result_Choice_Success
+  - expect: { passage: Gen3_GloomyGothic_R2_GrandContest_05_Success }
+
+- name: 'Donations below the total let the hunters win'
+  start: Gen3_GloomyGothic_R2_GrandContest_04_Result
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winningFaction: 'hunters'
+    huntExperimentBonusVP: 4
+    unleashedExperimentThreshold: 5
+  steps:
+  - follow: Gen3_GloomyGothic_R2_GrandContest_04_Result_Choice_Failure
+  - expect: { passage: Gen3_GloomyGothic_R2_GrandContest_05_Failure }
+
 - name: 'Driving the hunters out leaves the town to its own destiny'
   start: Gen3_GloomyGothic_R2_GrandContest_05_Success
   vars:
@@ -1220,6 +1420,42 @@ tests:
       vars: { Ending_Start_next: 'Ending_OvershadowedAndExploited' }
 
 # Gloomy Gothic with the wolves: the vial.
+- name: 'The vote on the concoction asks for a choice, not a bid'
+  start: Gen3_GloomyGothic_R2_CleansingVote_01_Vote
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winningFaction: 'wolves'
+  steps:
+  - expect:
+      shows: [Voting_RevealInstructions]
+      hides: [Bidding_RevealInstructions]
+
+- name: 'The vial can cleanse the land'
+  start: Gen3_GloomyGothic_R2_CleansingVote_04_VialUse
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winningFaction: 'wolves'
+    mostCharitablePlayer: 'B'
+  steps:
+  - follow: Gen3_GloomyGothic_R2_CleansingVote_04_VialUse_Choice_Cleanse
+  - expect: { passage: Gen3_GloomyGothic_R2_CleansingVote_05_VialCleansed }
+
+- name: 'The vial can be sold'
+  start: Gen3_GloomyGothic_R2_CleansingVote_04_VialUse
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winningFaction: 'wolves'
+    mostCharitablePlayer: 'B'
+  steps:
+  - follow: Gen3_GloomyGothic_R2_CleansingVote_04_VialUse_Choice_Sell
+  - expect: { passage: Gen3_GloomyGothic_R2_CleansingVote_05_VialSold }
+
 - name: 'Selling the vial leads to the wolves'' next request'
   start: Gen3_GloomyGothic_R2_CleansingVote_05_VialSold
   vars:
@@ -1285,26 +1521,25 @@ tests:
   - follow: Click_TabulateScores
   - expect: { passage: Scoring_01_ScoreEntry }
 
-- name: 'The legacy of a town with electricity'
-  start: Ending_LegacyLivesOn
+- name: 'The editor''s note praises a cure for Yellow Fever'
+  start: Ending_EditorsNote
   vars:
     playerCount: 2
     players: ['A', 'B']
     playerName: { A: 'Ada', B: 'Ben' }
-    electricalGridVotedDown: false
+    cureOutcome: 'yellowFeverCure'
   steps:
   - expect:
-      shows: [Ending_LegacyLivesOn_Narrative_ElectricalGridBuilt]
-      hides: [Ending_LegacyLivesOn_Narrative_ElectricalGridVotedDown]
+      shows: [Ending_EditorsNote_Narrative_Opening_YellowFeverCure]
+      hides: [Ending_EditorsNote_Narrative_Opening]
 
-- name: 'The legacy of a town without electricity'
-  start: Ending_LegacyLivesOn
+- name: 'The editor''s note mentions no cure when there was none'
+  start: Ending_EditorsNote
   vars:
     playerCount: 2
     players: ['A', 'B']
     playerName: { A: 'Ada', B: 'Ben' }
-    electricalGridVotedDown: true
   steps:
   - expect:
-      shows: [Ending_LegacyLivesOn_Narrative_ElectricalGridVotedDown]
-      hides: [Ending_LegacyLivesOn_Narrative_ElectricalGridBuilt]
+      shows: [Ending_EditorsNote_Narrative_Opening]
+      hides: [Ending_EditorsNote_Narrative_Opening_YellowFeverCure]

@@ -38,6 +38,16 @@ nodes:
     # ../en-US.restext:2001 | Gen3_Prosperity_R2_Hunt_05_Fate_HuntFateAdjective_2 | "Wondrous"
     expr: '["restext://Gen3_Prosperity_R2_Hunt_05_Fate_HuntFateAdjective_1", "restext://Gen3_Prosperity_R2_Hunt_05_Fate_HuntFateAdjective_2"].shuffled("Gen3_Prosperity_R2_Hunt_05_Fate_HuntFateAdjective")[0]'
   # ../.source/TheCostofDisease_Eng_v10.cs:32642
+  - type: 'conditional'
+    if: 'successfulHuntCount == 1'
+    then:
+    - type: 'let'
+      var: 'successfulHuntsText'
+      expr: '"restext://Gen3_Prosperity_R2_Hunt_05_Fate_SuccessfulHunts_1"'
+    else:
+    - type: 'let'
+      var: 'successfulHuntsText'
+      expr: '"restext://Gen3_Prosperity_R2_Hunt_05_Fate_SuccessfulHunts_2"'
   - type: 'text'
     # ../en-US.restext:2002 | "One by one, the steel wea..."
     value: 'restext://Gen3_Prosperity_R2_Hunt_05_Fate_Narrative_01'
@@ -48,6 +58,8 @@ nodes:
   - type: 'text'
     # ../en-US.restext:2003 | "They would remain vigilan..."
     value: 'restext://Gen3_Prosperity_R2_Hunt_05_Fate_Narrative_02'
+    lets:
+    - 'successfulHuntsText'
   # ../.source/TheCostofDisease_Eng_v10.cs:32649
   - type: 'break'
     style: 'paragraph'

@@ -56,72 +56,23 @@ nodes:
   # ../en-US.restext:1025 | "At the end of the Generat..."
   value: 'restext://Gen3_University_R1_Intro_06_InsanitySpaceSelect_Directive_BonusSpace'
 # ../.source/TheCostofDisease_Eng_v10.cs:14277
-- type: 'break'
-  style: 'paragraph'
-# ../.source/TheCostofDisease_Eng_v10.cs:14280
-- type: 'link'
-  # ../en-US.restext:66 | "3"
-  label: 'restext://Countdown_Three'
-  target: 'Gen3_University_R1_Intro_07_PanaceaAftermath' # ./Gen3_University_R1_Intro_07_PanaceaAftermath.mws.yaml
-  snapshot: true
-  onclick:
-  # ../.source/TheCostofDisease_Eng_v10.cs:14303
-  - type: 'assign'
-    var: 'insanityBonusSpace'
-    expr: '3'
-# ../.source/TheCostofDisease_Eng_v10.cs:14281
-- type: 'break'
-  style: 'paragraph'
-# ../.source/TheCostofDisease_Eng_v10.cs:14284
-- type: 'link'
-  # ../en-US.restext:1026 | "4"
-  label: 'restext://Gen3_University_R1_Intro_06_InsanitySpaceSelect_Choice_Four'
-  target: 'Gen3_University_R1_Intro_07_PanaceaAftermath' # ./Gen3_University_R1_Intro_07_PanaceaAftermath.mws.yaml
-  snapshot: true
-  onclick:
-  # ../.source/TheCostofDisease_Eng_v10.cs:14310
-  - type: 'assign'
-    var: 'insanityBonusSpace'
-    expr: '4'
-# ../.source/TheCostofDisease_Eng_v10.cs:14285
-- type: 'break'
-  style: 'paragraph'
-# ../.source/TheCostofDisease_Eng_v10.cs:14288
-- type: 'link'
-  # ../en-US.restext:1027 | "5"
-  label: 'restext://Gen3_University_R1_Intro_06_InsanitySpaceSelect_Choice_Five'
-  target: 'Gen3_University_R1_Intro_07_PanaceaAftermath' # ./Gen3_University_R1_Intro_07_PanaceaAftermath.mws.yaml
-  snapshot: true
-  onclick:
-  # ../.source/TheCostofDisease_Eng_v10.cs:14317
-  - type: 'assign'
-    var: 'insanityBonusSpace'
-    expr: '5'
-# ../.source/TheCostofDisease_Eng_v10.cs:14289
-- type: 'break'
-  style: 'paragraph'
-# ../.source/TheCostofDisease_Eng_v10.cs:14292
-- type: 'link'
-  # ../en-US.restext:1028 | "6"
-  label: 'restext://Gen3_University_R1_Intro_06_InsanitySpaceSelect_Choice_Six'
-  target: 'Gen3_University_R1_Intro_07_PanaceaAftermath' # ./Gen3_University_R1_Intro_07_PanaceaAftermath.mws.yaml
-  snapshot: true
-  onclick:
-  # ../.source/TheCostofDisease_Eng_v10.cs:14324
-  - type: 'assign'
-    var: 'insanityBonusSpace'
-    expr: '6'
-# ../.source/TheCostofDisease_Eng_v10.cs:14293
-- type: 'break'
-  style: 'paragraph'
-# ../.source/TheCostofDisease_Eng_v10.cs:14296
-- type: 'link'
-  # ../en-US.restext:1029 | "7"
-  label: 'restext://Gen3_University_R1_Intro_06_InsanitySpaceSelect_Choice_Seven'
-  target: 'Gen3_University_R1_Intro_07_PanaceaAftermath' # ./Gen3_University_R1_Intro_07_PanaceaAftermath.mws.yaml
-  snapshot: true
-  onclick:
-  # ../.source/TheCostofDisease_Eng_v10.cs:14331
-  - type: 'assign'
-    var: 'insanityBonusSpace'
-    expr: '7'
+- type: 'let'
+  var: 'spaces'
+  expr: '[3, 4, 5, 6, 7]'
+- type: 'foreach'
+  var: 'space'
+  in: 'spaces'
+  do:
+  # ../.source/TheCostofDisease_Eng_v10.cs:14293
+  - type: 'break'
+    style: 'paragraph'
+  # ../.source/TheCostofDisease_Eng_v10.cs:14296
+  - type: 'link'
+    label: 'restext://Gen3_University_R1_Intro_06_InsanitySpaceSelect_Choice_Space'
+    target: 'Gen3_University_R1_Intro_07_PanaceaAftermath' # ./Gen3_University_R1_Intro_07_PanaceaAftermath.mws.yaml
+    snapshot: true
+    onclick:
+    # ../.source/TheCostofDisease_Eng_v10.cs:14331
+    - type: 'assign'
+      var: 'insanityBonusSpace'
+      expr: 'space'
