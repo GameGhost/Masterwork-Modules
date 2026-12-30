@@ -6,6 +6,8 @@ layout: 'narration'
 nodes:
 - type: 'let'
   var: 'apprenticeText'
+  # ../en-US.restext:444 | Townsperson_ButchersApprentice | "Butcher's Apprentice"
+  # ../en-US.restext:445 | Townsperson_BlacksmithsApprentice | "Blacksmith's Apprentice"
   expr: 'apprenticeSuspect == "butchersApprentice" ? "restext://Townsperson_ButchersApprentice" : "restext://Townsperson_BlacksmithsApprentice"'
 # ../.source/FearoftheUnknown_Eng_v15.cs:10021
 - type: 'text'
@@ -48,18 +50,21 @@ nodes:
         nodes:
         - type: 'let'
           var: 'hexLocationText'
+          # ../en-US.restext:297 | "Church"
           expr: '"restext://Location_Church"'
       - match: 'travelingCaravan'
         nodes:
         - type: 'let'
           var: 'hexLocationText'
+          # ../en-US.restext:335 | "Traveling Caravan"
           expr: '"restext://Location_TravelingCaravan"'
       default:
       - type: 'let'
         var: 'hexLocationText'
+        # ../en-US.restext:308 | "Laborer's Union"
         expr: '"restext://Location_LaborersUnion"'
     - type: 'text'
-      # ../en-US.restext:746 | "**{apprenticeSuspect} hex..."
+      # ../en-US.restext:746 | "**{apprenticeText} hexing..."
       value: 'restext://Gen2_Foreign_R1_RumorMill_02_Rumor_Narrative_ApprenticeHexing_Fragment'
     else:
     - type: 'foreach'
@@ -82,15 +87,18 @@ nodes:
         nodes:
         - type: 'let'
           var: 'hexLocationText'
+          # ../en-US.restext:297 | "Church"
           expr: '"restext://Location_Church"'
       - match: 'travelingCaravan'
         nodes:
         - type: 'let'
           var: 'hexLocationText'
+          # ../en-US.restext:335 | "Traveling Caravan"
           expr: '"restext://Location_TravelingCaravan"'
       default:
       - type: 'let'
         var: 'hexLocationText'
+        # ../en-US.restext:308 | "Laborer's Union"
         expr: '"restext://Location_LaborersUnion"'
     - type: 'text'
       # ../en-US.restext:747 | "**{suspectText} hexing th..."

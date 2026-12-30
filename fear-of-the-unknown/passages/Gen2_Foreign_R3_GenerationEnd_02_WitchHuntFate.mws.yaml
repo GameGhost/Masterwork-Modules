@@ -10,6 +10,8 @@ layout: 'narration'
 nodes:
 - type: 'let'
   var: 'apprenticeText'
+  # ../en-US.restext:444 | Townsperson_ButchersApprentice | "Butcher's Apprentice"
+  # ../en-US.restext:445 | Townsperson_BlacksmithsApprentice | "Blacksmith's Apprentice"
   expr: 'apprenticeSuspect == "butchersApprentice" ? "restext://Townsperson_ButchersApprentice" : "restext://Townsperson_BlacksmithsApprentice"'
 - type: 'switch'
   on: 'newspaper'
@@ -18,28 +20,34 @@ nodes:
     nodes:
     - type: 'let'
       var: 'newspaperTitle'
+      # ../en-US.restext:310 | "Ledger"
       expr: '"restext://Title_Ledger"'
   - match: 'gazette'
     nodes:
     - type: 'let'
       var: 'newspaperTitle'
+      # ../en-US.restext:302 | "Gazette"
       expr: '"restext://Title_Gazette"'
   - match: 'mercury'
     nodes:
     - type: 'let'
       var: 'newspaperTitle'
+      # ../en-US.restext:313 | "Mercury"
       expr: '"restext://Title_Mercury"'
   - match: 'villageVoice'
     nodes:
     - type: 'let'
       var: 'newspaperTitle'
+      # ../en-US.restext:336 | "Village Voice"
       expr: '"restext://Title_VillageVoice"'
   default:
   - type: 'let'
     var: 'newspaperTitle'
+    # ../en-US.restext:300 | "Examiner"
     expr: '"restext://Title_Examiner"'
 - type: 'let'
   var: 'newspaperName'
+  # ../en-US.restext:358 | "The {townName} {newspaper..."
   expr: '"restext://NewspaperName_TownAndTitle"'
 # A player's name, or what the apprentice is called.
 - type: 'foreach'
