@@ -1,0 +1,481 @@
+# Passage tests for what the game keeps for each player and tells them later, for who is accused in the witch
+# hunt, and for the endings, which name the winner, or nobody when the top score is shared.
+# The format is in docs/passage-tests.md in the code repo; run them with `ModulePacker test`.
+format: 'mwtest/0.1'
+tests:
+- name: 'A second visit to the asylum counts for the visiting player alone'
+  start: Gen2_Creature_AsylumVisit_01_SignIn
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    asylumVisitCount: { A: 1 }
+  steps:
+  - follow: { target: Gen2_Creature_AsylumVisit_02_ServantRetrieved, with: { player: 'B' } }
+  - expect: { passage: Gen2_Creature_AsylumVisit_02_ServantRetrieved, vars: { asylumVisitor: 'B', asylumVisitCount: { A: 1, B: 1, C: 0 } } }
+
+- name: 'A player who returns to the asylum is turned away'
+  start: Gen2_Creature_AsylumVisit_01_SignIn
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    asylumVisitCount: { A: 1 }
+  steps:
+  - follow: { target: Gen2_Creature_AsylumVisit_02_ServantRetrieved, with: { player: 'A' } }
+  - expect: { passage: Gen2_Creature_AsylumVisit_03_AlreadyVisited, vars: { asylumVisitCount: { A: 2, B: 0 } } }
+
+- name: 'The count''s money is owed by the player who meets him'
+  start: Gen2_Creature_CountMeeting_03_Offer
+  vars:
+    playerCount: 4
+    players: ['A', 'B', 'C', 'D']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
+    businessmanMeetingPlayer: 'D'
+    businessmanDebt: { A: 1, D: 1 }
+  steps:
+  - follow: Choice_ThreeDollars
+  - expect: { vars: { businessmanDebt: { A: 1, B: 0, C: 0, D: 4 }, houseOnTheHillOwner: 'D' } }
+
+- name: 'The house on the hill is offered only while nobody owns it'
+  start: Gen2_Creature_CountMeeting_03_Offer
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    businessmanMeetingPlayer: 'B'
+    houseOnTheHillOwner: 'A'
+  steps:
+  - expect: { hides: [Choice_ThreeDollars], shows: [Choice_OneDollar] }
+
+- name: 'Each player''s answer to turning the count down is their own'
+  start: Gen2_Creature_CountMeeting_03_Offer
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    businessmanMeetingPlayer: 'B'
+    Gen2_Creature_CountMeeting_03_Offer_next: { A: 'Gen2_Creature_CountMeeting_05_Declined' }
+  draws:
+    Gen2_Creature_CountMeeting_03_Offer_Next: ['Gen2_Creature_CountMeeting_04_ImprovedOffer', 'Gen2_Creature_CountMeeting_05_Declined']
+  steps:
+  - follow: Choice_NotConvinced
+  - expect: { vars: { Gen2_Creature_CountMeeting_03_Offer_next: { A: 'Gen2_Creature_CountMeeting_05_Declined', B: 'Gen2_Creature_CountMeeting_04_ImprovedOffer' } } }
+
+- name: 'The players'' debts are added up'
+  start: Gen2_Creature_R3_GenerationEnd_01_CreatureReturns
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    businessmanDebt: { A: 1, B: 0, C: 3 }
+  steps:
+  - expect: { vars: { businessmanDonationTotal: 4 } }
+
+- name: 'Whoever held a funeral gains a Family Plot, and nobody else does'
+  start: Gen1_Mania_R3_GenerationEnd_03_FearOfOurFamily
+  vars:
+    playerCount: 4
+    players: ['A', 'B', 'C', 'D']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
+    featuredPlayer: 'A'
+    familyPlotGained: { B: true, D: true }
+  steps:
+  - expect:
+      shows:
+      - { key: Gen1_Mania_R3_GenerationEnd_03_FearOfOurFamily_Directive_GainFamilyPlot, with: { player: 'B' } }
+      - { key: Gen1_Mania_R3_GenerationEnd_03_FearOfOurFamily_Directive_GainFamilyPlot, with: { player: 'D' } }
+      hides:
+      - { key: Gen1_Mania_R3_GenerationEnd_03_FearOfOurFamily_Directive_GainFamilyPlot, with: { player: 'A' } }
+      - { key: Gen1_Mania_R3_GenerationEnd_03_FearOfOurFamily_Directive_GainFamilyPlot, with: { player: 'C' } }
+
+- name: 'Verifying an identity counts for the player who does it'
+  start: Gen3_Isolation_Verification_01_SignIn
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    round: 10
+  steps:
+  - follow: { target: Gen3_Isolation_Verification_02_Completed, with: { player: 'B' } }
+  - follow: Click_ToContinue
+  - expect: { vars: { identified: { A: false, B: true, C: false }, identifiedPlayerCount: 1 } }
+
+- name: 'Players with a verified identity lose Creepy in the experiment'
+  start: Gen3_Isolation_R2_ControlledExperiment_02_TownHallDestroyed
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    identifiedPlayerCount: 1
+    identified: { A: true }
+  draws:
+    Gen3_Isolation_R2_ControlledExperiment_02_TownHallDestroyed_JunkPalaceOffer: 3
+  steps:
+  - expect:
+      shows:
+      - { key: Gen3_Isolation_R2_ControlledExperiment_02_TownHallDestroyed_Directive_LoseCreepy, with: { player: 'A', junkPalaceOffer: '3' } }
+      hides:
+      - { key: Gen3_Isolation_R2_ControlledExperiment_02_TownHallDestroyed_Directive_LoseCreepy, with: { player: 'B', junkPalaceOffer: '3' } }
+
+- name: 'Players without a verified identity lose VP'
+  start: Gen3_Isolation_R3_GenerationEnd_02_IdentityVerification
+  vars:
+    playerCount: 4
+    players: ['A', 'B', 'C', 'D']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
+    identifiedPlayerCount: 2
+    identified: { A: true, C: true }
+  steps:
+  - expect:
+      shows:
+      - { key: Gen3_Isolation_R3_GenerationEnd_02_IdentityVerification_Directive_Unverified, with: { player: 'B' } }
+      - { key: Gen3_Isolation_R3_GenerationEnd_02_IdentityVerification_Directive_Unverified, with: { player: 'D' } }
+      hides:
+      - { key: Gen3_Isolation_R3_GenerationEnd_02_IdentityVerification_Directive_Unverified, with: { player: 'A' } }
+      - { key: Gen3_Isolation_R3_GenerationEnd_02_IdentityVerification_Directive_Unverified, with: { player: 'C' } }
+
+- name: 'Players who took no Creepy reward suffer the penalty'
+  start: Gen3_Privatized_R3_GenerationEnd_01_DefiancePenalty
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    creepyRewardClaimCount: 1
+    creepyRewardClaimed: { B: true }
+  steps:
+  - expect:
+      shows:
+      - { key: Gen3_Privatized_R3_GenerationEnd_01_DefiancePenalty_Directive_SuffersPenalty, with: { player: 'A' } }
+      - { key: Gen3_Privatized_R3_GenerationEnd_01_DefiancePenalty_Directive_SuffersPenalty, with: { player: 'C' } }
+      hides:
+      - { key: Gen3_Privatized_R3_GenerationEnd_01_DefiancePenalty_Directive_SuffersPenalty, with: { player: 'B' } }
+
+- name: 'The Creepy reward is recorded for the player who takes it'
+  start: Gen3_Privatized_CreepyReward_01_SignIn
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+  steps:
+  - follow: { target: Gen3_Privatized_CreepyReward_02_JunkyardScrap, with: { player: 'B' } }
+  - expect: { vars: { signedInPlayer: 'B', creepyRewardClaimed: { A: false, B: true } } }
+
+- name: 'The letter at the crossroads is written by the player who signs in'
+  start: Gen3_Tension_Crossroads_01_SignIn
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+  steps:
+  - follow: { target: Gen3_Tension_Crossroads_02_ObsessionChoice, with: { player: 'C' } }
+  - expect: { vars: { letterWriter: 'C' } }
+
+- name: 'Only players who kept their Obsession settle it'
+  start: Gen3_Shared_R3_ObsessionResolution
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    generationThreeTokenClaimed: { C: true }
+  steps:
+  - expect:
+      shows:
+      - { key: Gen3_Shared_R3_ObsessionResolution_Directive_DeepenedObsession, with: { player: 'C' } }
+      hides:
+      - { key: Gen3_Shared_R3_ObsessionResolution_Directive_DeepenedObsession, with: { player: 'A' } }
+      - { key: Gen3_Shared_R3_ObsessionResolution_Directive_DeepenedObsession, with: { player: 'B' } }
+
+- name: 'Keeping an Obsession is recorded for the player who writes the letter'
+  start: Gen3_Tension_Crossroads_03_ObsessionKept
+  vars:
+    playerCount: 4
+    players: ['A', 'B', 'C', 'D']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
+    letterWriter: 'D'
+  steps:
+  - expect: { vars: { generationThreeTokenClaimed: { A: false, B: false, C: false, D: true } } }
+
+- name: 'Only Obsessions somebody has are exchanged'
+  start: Gen3_Shared_R1_Obsession_03_CardExchange
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    fameObsessionPlayer: 'A'
+    respectObsessionPlayer: 'B'
+  steps:
+  - expect:
+      shows: [Gen3_Shared_R1_Obsession_03_CardExchange_Directive_Fame_Completed, Gen3_Shared_R1_Obsession_03_CardExchange_Directive_Respect_Completed]
+      hides: [Gen3_Shared_R1_Obsession_03_CardExchange_Directive_Science_Completed, Gen3_Shared_R1_Obsession_03_CardExchange_Directive_Entertainment_Completed]
+
+- name: 'Accusing the witch lifts the curse'
+  start: Gen2_Foreign_R2_WitchHunt_03_Reveal
+  vars:
+    playerCount: 4
+    players: ['A', 'B', 'C', 'D']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
+    witch: 'B'
+    featuredPlayer: 'A'
+  steps:
+  - expect: { shows: [{ key: Gen2_Foreign_R2_WitchHunt_03_Reveal_Directive_01, with: { witchText: 'Ben' } }], hides: [Gen2_Foreign_R2_WitchHunt_03_Reveal_Narrative] }
+  - follow: { target: '${nextPassage}', with: { player: 'B' } }
+  - expect: { passage: Gen2_Foreign_R2_WitchHunt_04_CurseRemoved, vars: { innocentAccused: '' } }
+
+- name: 'Accusing an innocent player leaves the curse'
+  start: Gen2_Foreign_R2_WitchHunt_03_Reveal
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    witch: 'B'
+    featuredPlayer: 'B'
+    apprenticeAccusedPlayer: 'A'
+    apprenticeSuspect: 'restext://Townsperson_ButchersApprentice'
+  steps:
+  - expect: { shows: [Gen2_Foreign_R2_WitchHunt_03_Reveal_Narrative, Townsperson_ButchersApprentice] }
+  - follow: { target: '${nextPassage}', with: { player: 'A' } }
+  - expect:
+      passage: Gen2_Foreign_R2_WitchHunt_04_CurseContinues
+      vars: { innocentAccused: 'A' }
+      shows: [{ key: Gen2_Foreign_R2_WitchHunt_04_CurseContinues_Directive_PlayerAccused_SelfToLost, with: { innocentAccusedText: 'Ada' } }]
+      hides: [Gen2_Foreign_R2_WitchHunt_04_CurseContinues_Directive_ApprenticeAccused_MoveAngryMob]
+
+- name: 'When the apprentice is the witch, the apprentice is named'
+  start: Gen2_Foreign_R2_WitchHunt_04_CurseRemoved
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    witch: 'apprentice'
+    featuredPlayer: 'A'
+    apprenticeSuspect: 'restext://Townsperson_ButchersApprentice'
+  steps:
+  - expect:
+      shows: [{ key: Gen2_Foreign_R2_WitchHunt_04_CurseRemoved_Narrative_04, with: { witchText: 'restext://Townsperson_ButchersApprentice' } }]
+      hides: [Gen2_Foreign_R2_WitchHunt_04_CurseRemoved_Directive_PlayerWitch_SelfToLost]
+
+- name: 'When an innocent apprentice was accused, the apprentice is named'
+  start: Gen2_Foreign_R2_WitchHunt_04_CurseContinues
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    witch: 'A'
+    innocentAccused: 'apprentice'
+    featuredPlayer: 'A'
+    apprenticeSuspect: 'restext://Townsperson_ButchersApprentice'
+  steps:
+  - expect:
+      shows: [{ key: Gen2_Foreign_R2_WitchHunt_04_CurseContinues_Narrative_05, with: { innocentAccusedText: 'restext://Townsperson_ButchersApprentice' } }, Gen2_Foreign_R2_WitchHunt_04_CurseContinues_Directive_ApprenticeAccused_MoveAngryMob]
+      hides: [Gen2_Foreign_R2_WitchHunt_04_CurseContinues_Directive_PlayerAccused_SelfToLost]
+
+- name: 'A witch who gained a Family Plot is remembered at the graves'
+  start: Gen3_Tension_R1_Intro_05_WitchReconciliation
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    witchHuntOutcome: 1
+    witch: 'C'
+    familyPlotGained: { C: true }
+  steps:
+  - expect: { shows: [{ key: Gen3_Tension_R1_Intro_05_WitchReconciliation_Directive, with: { witchText: 'Cora' } }, Gen3_Tension_R1_Intro_05_WitchReconciliation_Narrative_02] }
+
+- name: 'Another player''s Family Plot isn''t the witch''s'
+  start: Gen3_Tension_R1_Intro_05_WitchReconciliation
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    witchHuntOutcome: 1
+    witch: 'A'
+    familyPlotGained: { B: true, C: true }
+  steps:
+  - expect: { hides: [Gen3_Tension_R1_Intro_05_WitchReconciliation_Narrative_02] }
+
+- name: 'The battle''s winner is named'
+  start: Gen3_Privatized_R3_GenerationEnd_12_BattleEnd
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    standingWarriors: ['C']
+    warriorNameC: 'Goliath_3'
+  steps:
+  - expect: { shows: [Gen3_Privatized_R3_GenerationEnd_12_BattleEnd_Heading_WinningPlayer_Fragment_C] }
+
+- name: 'Ending_AngerOfTheMob names the winner'
+  start: Ending_AngerOfTheMob
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winner: 'B'
+  steps:
+  - expect: { shows: [Ending_AngerOfTheMob_Heading, Ending_AngerOfTheMob_Narrative_04], hides: [Ending_AngerOfTheMob_Heading_SharedWin, Ending_AngerOfTheMob_Narrative_04_SharedWin] }
+
+- name: 'Ending_AngerOfTheMob names nobody on a shared win'
+  start: Ending_AngerOfTheMob
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winner: ''
+  steps:
+  - expect: { shows: [Ending_AngerOfTheMob_Heading_SharedWin, Ending_AngerOfTheMob_Narrative_04_SharedWin], hides: [Ending_AngerOfTheMob_Heading, Ending_AngerOfTheMob_Narrative_04] }
+
+- name: 'Ending_Committed names the winner'
+  start: Ending_Committed
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winner: 'B'
+  steps:
+  - expect: { shows: [Ending_Committed_Heading], hides: [Ending_Committed_Heading_SharedWin] }
+
+- name: 'Ending_Committed names nobody on a shared win'
+  start: Ending_Committed
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winner: ''
+  steps:
+  - expect: { shows: [Ending_Committed_Heading_SharedWin], hides: [Ending_Committed_Heading] }
+
+- name: 'Ending_FadedIntoObscurity names the winner'
+  start: Ending_FadedIntoObscurity
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winner: 'B'
+  steps:
+  - expect: { shows: [Ending_FadedIntoObscurity_Heading], hides: [Ending_FadedIntoObscurity_Heading_SharedWin] }
+
+- name: 'Ending_FadedIntoObscurity names nobody on a shared win'
+  start: Ending_FadedIntoObscurity
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winner: ''
+  steps:
+  - expect: { shows: [Ending_FadedIntoObscurity_Heading_SharedWin], hides: [Ending_FadedIntoObscurity_Heading] }
+
+- name: 'Ending_ModelCity names the winner'
+  start: Ending_ModelCity
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winner: 'B'
+  steps:
+  - expect: { shows: [Ending_ModelCity_Heading], hides: [Ending_ModelCity_Heading_SharedWin] }
+
+- name: 'Ending_ModelCity names nobody on a shared win'
+  start: Ending_ModelCity
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winner: ''
+  steps:
+  - expect: { shows: [Ending_ModelCity_Heading_SharedWin], hides: [Ending_ModelCity_Heading] }
+
+- name: 'Ending_Springtime names the winner'
+  start: Ending_Springtime
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winner: 'B'
+  steps:
+  - expect: { shows: [Ending_Springtime_Heading], hides: [Ending_Springtime_Heading_SharedWin] }
+
+- name: 'Ending_Springtime names nobody on a shared win'
+  start: Ending_Springtime
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winner: ''
+  steps:
+  - expect: { shows: [Ending_Springtime_Heading_SharedWin], hides: [Ending_Springtime_Heading] }
+
+- name: 'Ending_WardenForever names the winner'
+  start: Ending_WardenForever
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winner: 'B'
+  steps:
+  - expect: { shows: [Ending_WardenForever_Heading], hides: [Ending_WardenForever_Heading_SharedWin] }
+
+- name: 'Ending_WardenForever names nobody on a shared win'
+  start: Ending_WardenForever
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winner: ''
+  steps:
+  - expect: { shows: [Ending_WardenForever_Heading_SharedWin], hides: [Ending_WardenForever_Heading] }
+
+- name: 'Ending_PeaceInDefiance names the winner'
+  start: Ending_PeaceInDefiance
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winner: 'B'
+    warriorNameA: 'Titan_1'
+    warriorNameB: 'Goliath_2'
+  steps:
+  - expect: { shows: [Ending_PeaceInDefiance_Heading, Ending_PeaceInDefiance_Narrative_FamilyCreation_Fragment], hides: [Ending_PeaceInDefiance_Heading_SharedWin] }
+
+- name: 'Ending_PeaceInDefiance names nobody on a shared win'
+  start: Ending_PeaceInDefiance
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winner: ''
+    warriorNameA: 'Titan_1'
+    warriorNameB: 'Goliath_2'
+  steps:
+  - expect: { shows: [Ending_PeaceInDefiance_Heading_SharedWin], hides: [Ending_PeaceInDefiance_Heading, Ending_PeaceInDefiance_Narrative_FamilyCreation_Fragment] }
+
+- name: 'Ending_TakingCharge names the winner'
+  start: Ending_TakingCharge
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winner: 'B'
+  steps:
+  - expect: { shows: [Ending_TakingCharge_Heading_Opening_Fragment], hides: [Ending_TakingCharge_Heading_SharedWin] }
+
+- name: 'Ending_TakingCharge names nobody on a shared win'
+  start: Ending_TakingCharge
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winner: ''
+  steps:
+  - expect: { shows: [Ending_TakingCharge_Heading_SharedWin], hides: [Ending_TakingCharge_Heading_Opening_Fragment] }
+
+- name: 'Ending_TakingCharge is the count''s letter when the cure was accepted, whoever won'
+  start: Ending_TakingCharge
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    winner: ''
+    businessmanCureAccepted: 'yes'
+  steps:
+  - expect: { shows: [Ending_TakingCharge_Heading_CureAccepted_Fragment], hides: [Ending_TakingCharge_Heading_SharedWin] }
