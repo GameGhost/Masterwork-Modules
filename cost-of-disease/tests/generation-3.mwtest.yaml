@@ -499,7 +499,123 @@ tests:
     playerName: { A: 'Ada', B: 'Ben' }
     round: 17
     deathEffectApplied: true
+    immortalScientistCount: 1
   steps:
+  - expect: { passage: Gen3_NoUniversity_R3_Hub }
+
+# Nobody took an Immortality card in Generation 2.
+- name: 'At the university, nobody immortal means no effects after round 1'
+  start: Gen3_University_R1_CharityLegacy
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    mayor: 'A'
+    mostCharitablePlayer: 'B'
+    round: 19
+    immortalScientistCount: 0
+  steps:
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_University_R2_Hub }
+
+- name: 'At the university, an immortal scientist means effects after round 1'
+  start: Gen3_University_R1_CharityLegacy
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    mayor: 'A'
+    mostCharitablePlayer: 'B'
+    round: 19
+    immortalScientistCount: 1
+  steps:
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Shared_ImmortalityEffect_01_Announcement }
+
+- name: 'At the university, nobody immortal means no effects after round 2'
+  start: Gen3_University_R2_UltimateDisease_04_Success
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 20
+    immortalScientistCount: 0
+  steps:
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_University_R3_Hub }
+
+- name: 'At the university, an immortal scientist means effects after round 2'
+  start: Gen3_University_R2_UltimateDisease_04_Success
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 20
+    immortalScientistCount: 1
+  steps:
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Shared_ImmortalityEffect_01_Announcement }
+
+- name: 'Without a university, nobody immortal means no parent to study'
+  start: Gen3_NoUniversity_CurseOfKnowledge
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 16
+    immortalScientistCount: 0
+  steps:
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_NoUniversity_R2_Hub }
+
+- name: 'Without a university, nobody immortal means no parent to study after the Distrust in Medicine'
+  start: Gen3_NoUniversity_R1_DistrustInMedicine
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 16
+    yellowFeverCurePlayer: 'B'
+    immortalScientistCount: 0
+  steps:
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_NoUniversity_R2_Hub }
+
+- name: 'Without a university, an immortal scientist leads to the study after the Distrust in Medicine'
+  start: Gen3_NoUniversity_R1_DistrustInMedicine
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 16
+    yellowFeverCurePlayer: 'B'
+    immortalScientistCount: 1
+  steps:
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_NoUniversity_R1_ParentStudy_01_JournalEntries }
+
+- name: 'With electricity and nobody immortal, round 3 starts'
+  start: Gen3_NoUniversity_R2_ElectricityVote_04_Obtained
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 17
+    immortalScientistCount: 0
+  steps:
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_NoUniversity_R3_Hub }
+
+- name: 'Without electricity and nobody immortal, round 3 starts'
+  start: Gen3_NoUniversity_R2_ElectricityVote_04_Refused
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 17
+    immortalScientistCount: 0
+  steps:
+  - accept: Click_ToContinue
   - expect: { passage: Gen3_NoUniversity_R3_Hub }
 
 # No university: electricity.
@@ -577,6 +693,7 @@ tests:
     playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
     round: 17
     noImmortalityCards: false
+    immortalScientistCount: 1
   steps:
   - accept: Click_ToContinue
   - expect: { passage: Gen3_Shared_ImmortalityEffect_01_Announcement }
@@ -632,6 +749,7 @@ tests:
     playerName: { A: 'Ada', B: 'Ben' }
     round: 17
     noImmortalityCards: false
+    immortalScientistCount: 1
   steps:
   - expect:
       shows: [Gen3_NoUniversity_R2_ElectricityVote_04_Refused_Directive_TwoPlayers]

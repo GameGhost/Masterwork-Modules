@@ -34,17 +34,22 @@ nodes:
   onclose:
   - type: 'conditional'
     conditions:
-    # Nobody to blame when nobody made the cure
-    - if: 'round == 16 && yellowFeverCurePlayer == ""'
-      then:
-      - type: 'let'
-        var: 'nextPassage'
-        expr: '"Gen3_NoUniversity_R1_ParentStudy_01_JournalEntries"' # ./Gen3_NoUniversity_R1_ParentStudy_01_JournalEntries.mws.yaml
-    - if: 'round == 16'
+    - if: 'round == 16 && yellowFeverCurePlayer != ""'
       then:
       - type: 'let'
         var: 'nextPassage'
         expr: '"Gen3_NoUniversity_R1_DistrustInMedicine"' # ./Gen3_NoUniversity_R1_DistrustInMedicine.mws.yaml
+    # Nobody to blame when nobody made the cure, and no parent to study when nobody took an Immortality card
+    - if: 'round == 16 && immortalScientistCount == 0'
+      then:
+      - type: 'let'
+        var: 'nextPassage'
+        expr: '"Gen3_NoUniversity_R2_Hub"' # ./Gen3_NoUniversity_R2_Hub.mws.yaml
+    - if: 'round == 16'
+      then:
+      - type: 'let'
+        var: 'nextPassage'
+        expr: '"Gen3_NoUniversity_R1_ParentStudy_01_JournalEntries"' # ./Gen3_NoUniversity_R1_ParentStudy_01_JournalEntries.mws.yaml
     else:
     - type: 'let'
       var: 'nextPassage'

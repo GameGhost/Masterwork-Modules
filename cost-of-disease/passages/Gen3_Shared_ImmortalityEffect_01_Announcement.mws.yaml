@@ -7,8 +7,9 @@ title: 'restext://Gen3_Shared_ImmortalityEffect_01_Announcement_Title'
 layout: 'narration'
 nodes:
 # ../.source/TheCostofDisease_Eng_v10.cs:19220
+# No effects once a Caretaker was taken, or when nobody ever took an Immortality card.
 - type: 'conditional'
-  if: 'deathEffectApplied'
+  if: 'deathEffectApplied || immortalScientistCount == 0'
   then:
   # ../.source/TheCostofDisease_Eng_v10.cs:19222
   - type: 'goto'
