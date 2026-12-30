@@ -32,7 +32,25 @@ nodes:
   layout: 'setup'
   # ../en-US.restext:30 | "Click to continue..."
   label: 'restext://Click_ToContinue'
-  target: '${round == 10 ? "Gen3_GloomyGothic_R1_Hub" : round == 11 ? "Gen3_GloomyGothic_R2_Hub" : "Gen3_GloomyGothic_R3_Hub"}' # ./Gen3_GloomyGothic_R1_Hub.mws.yaml, ./Gen3_GloomyGothic_R2_Hub.mws.yaml, ./Gen3_GloomyGothic_R3_Hub.mws.yaml
+  target: '${nextPassage}'
+  onclose:
+  - type: 'switch'
+    on: 'round'
+    cases:
+    - match: 10
+      nodes:
+      - type: 'let'
+        var: 'nextPassage'
+        expr: '"Gen3_GloomyGothic_R1_Hub"' # ./Gen3_GloomyGothic_R1_Hub.mws.yaml
+    - match: 11
+      nodes:
+      - type: 'let'
+        var: 'nextPassage'
+        expr: '"Gen3_GloomyGothic_R2_Hub"' # ./Gen3_GloomyGothic_R2_Hub.mws.yaml
+    default:
+    - type: 'let'
+      var: 'nextPassage'
+      expr: '"Gen3_GloomyGothic_R3_Hub"' # ./Gen3_GloomyGothic_R3_Hub.mws.yaml
   # ../en-US.restext:337 | "Close"
   okay: 'restext://UIButton_Close'
   snapshot: true

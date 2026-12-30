@@ -32,7 +32,18 @@ nodes:
   layout: 'setup'
   # ../en-US.restext:30 | "Click to continue..."
   label: 'restext://Click_ToContinue'
-  target: '${noImmortalityCards ? "Gen3_NoUniversity_R3_Hub" : "Gen3_Shared_ImmortalityEffect_01_Announcement"}' # ./Gen3_NoUniversity_R3_Hub.mws.yaml, ./Gen3_Shared_ImmortalityEffect_01_Announcement.mws.yaml
+  target: '${nextPassage}'
+  onclose:
+  - type: 'conditional'
+    if: 'noImmortalityCards'
+    then:
+    - type: 'let'
+      var: 'nextPassage'
+      expr: '"Gen3_NoUniversity_R3_Hub"' # ./Gen3_NoUniversity_R3_Hub.mws.yaml
+    else:
+    - type: 'let'
+      var: 'nextPassage'
+      expr: '"Gen3_Shared_ImmortalityEffect_01_Announcement"' # ./Gen3_Shared_ImmortalityEffect_01_Announcement.mws.yaml
   # ../en-US.restext:337 | "Close"
   okay: 'restext://UIButton_Close'
   snapshot: true
@@ -42,13 +53,6 @@ nodes:
     asset: 'image://setup/DiscardEstateUpgrade_Icon'
     style: 'setup-image'
   content:
-  # ../.source/TheCostofDisease_Eng_v10.cs:8159
-  - type: 'assign'
-    var: 'electricalGridVotedDown'
-    expr: 'false'
-  # ../.source/TheCostofDisease_Eng_v10.cs:8168
-  - type: 'break'
-    style: 'paragraph'
   # ../.source/TheCostofDisease_Eng_v10.cs:8172
   - type: 'text'
     # ../en-US.restext:790 | "**Each player (regardless..."

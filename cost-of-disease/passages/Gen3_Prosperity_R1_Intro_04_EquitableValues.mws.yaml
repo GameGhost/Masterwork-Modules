@@ -57,19 +57,16 @@ nodes:
   content:
   # ../.source/TheCostofDisease_Eng_v10.cs:23969
   - type: 'conditional'
-    conditions:
-    - if: 'playerCount <= 3'
-      then:
-      # ../.source/TheCostofDisease_Eng_v10.cs:23969
-      - type: 'text'
-        # ../en-US.restext:1452 | "The player with the fewes..."
-        value: 'restext://Gen3_Prosperity_R1_Intro_04_EquitableValues_Directive_TwoOrThreePlayers'
-    - if: 'playerCount >= 4'
-      then:
-      # ../.source/TheCostofDisease_Eng_v10.cs:23969
-      - type: 'text'
-        # ../en-US.restext:1453 | "The **2** players with th..."
-        value: 'restext://Gen3_Prosperity_R1_Intro_04_EquitableValues_Directive_FourOrMorePlayers'
+    if: 'playerCount == 4'
+    then:
+    # ../.source/TheCostofDisease_Eng_v10.cs:23969
+    - type: 'text'
+      # ../en-US.restext:1453 | "The **2** players with th..."
+      value: 'restext://Gen3_Prosperity_R1_Intro_04_EquitableValues_Directive_FourOrMorePlayers'
+    else:
+    - type: 'text'
+      # ../en-US.restext:1452 | "The player with the fewes..."
+      value: 'restext://Gen3_Prosperity_R1_Intro_04_EquitableValues_Directive_TwoOrThreePlayers'
   # ../.source/TheCostofDisease_Eng_v10.cs:23988
   - type: 'break'
     style: 'paragraph'

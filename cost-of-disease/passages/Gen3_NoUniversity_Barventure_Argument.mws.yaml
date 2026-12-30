@@ -7,19 +7,19 @@ layout: 'narration'
 nodes:
 # ../.source/TheCostofDisease_Eng_v10.cs:6577
 - type: 'let'
-  var: '_rnd_caseNumber5'
+  var: 'caseNumber'
   expr: 'rand_between(1, 999, "Gen3_NoUniversity_Barventure_Argument_CaseNumber5")'
 # ../.source/TheCostofDisease_Eng_v10.cs:6579
 - type: 'let'
-  var: '_rnd_caseFileNumber5'
+  var: 'caseFileNumber'
   expr: 'rand_between(1, 999, "Gen3_NoUniversity_Barventure_Argument_CaseFileNumber5")'
 # ../.source/TheCostofDisease_Eng_v10.cs:6576
 - type: 'text'
   # ../en-US.restext:674 | "**SWORN STATEMENT - Case ..."
   value: 'restext://Gen3_NoUniversity_Barventure_Argument_Heading'
   lets:
-  - '_rnd_caseNumber5'
-  - '_rnd_caseFileNumber5'
+  - 'caseNumber'
+  - 'caseFileNumber'
 # ../.source/TheCostofDisease_Eng_v10.cs:6582
 - type: 'let'
   var: 'barventureStory'
@@ -28,35 +28,32 @@ nodes:
 - type: 'break'
   style: 'paragraph'
 # ../.source/TheCostofDisease_Eng_v10.cs:6584
-- type: 'switch'
-  on: 'barventureStory'
-  cases:
-  - match: 'brawl'
-    nodes:
-    # ../.source/TheCostofDisease_Eng_v10.cs:6586
-    - type: 'text'
-      # ../en-US.restext:675 | "I vaguely remember the ph..."
-      value: 'restext://Gen3_NoUniversity_Barventure_Argument_Narrative_01'
-    # ../.source/TheCostofDisease_Eng_v10.cs:6587
-    - type: 'break'
-      style: 'paragraph'
-    # ../.source/TheCostofDisease_Eng_v10.cs:6589
-    - type: 'text'
-      # ../en-US.restext:676 | "My displeased spouse info..."
-      value: 'restext://Gen3_NoUniversity_Barventure_Argument_Narrative_02'
-  - match: 'surgery'
-    nodes:
-    # ../.source/TheCostofDisease_Eng_v10.cs:6598
-    - type: 'text'
-      # ../en-US.restext:677 | "I should not have attempt..."
-      value: 'restext://Gen3_NoUniversity_Barventure_Argument_Narrative_03'
-    # ../.source/TheCostofDisease_Eng_v10.cs:6599
-    - type: 'break'
-      style: 'paragraph'
-    # ../.source/TheCostofDisease_Eng_v10.cs:6601
-    - type: 'text'
-      # ../en-US.restext:678 | "The demonstration of my e..."
-      value: 'restext://Gen3_NoUniversity_Barventure_Argument_Narrative_04'
+- type: 'conditional'
+  if: 'barventureStory == "brawl"'
+  then:
+  # ../.source/TheCostofDisease_Eng_v10.cs:6586
+  - type: 'text'
+    # ../en-US.restext:675 | "I vaguely remember the ph..."
+    value: 'restext://Gen3_NoUniversity_Barventure_Argument_Narrative_01'
+  # ../.source/TheCostofDisease_Eng_v10.cs:6587
+  - type: 'break'
+    style: 'paragraph'
+  # ../.source/TheCostofDisease_Eng_v10.cs:6589
+  - type: 'text'
+    # ../en-US.restext:676 | "My displeased spouse info..."
+    value: 'restext://Gen3_NoUniversity_Barventure_Argument_Narrative_02'
+  else:
+  # ../.source/TheCostofDisease_Eng_v10.cs:6598
+  - type: 'text'
+    # ../en-US.restext:677 | "I should not have attempt..."
+    value: 'restext://Gen3_NoUniversity_Barventure_Argument_Narrative_03'
+  # ../.source/TheCostofDisease_Eng_v10.cs:6599
+  - type: 'break'
+    style: 'paragraph'
+  # ../.source/TheCostofDisease_Eng_v10.cs:6601
+  - type: 'text'
+    # ../en-US.restext:678 | "The demonstration of my e..."
+    value: 'restext://Gen3_NoUniversity_Barventure_Argument_Narrative_04'
 # ../.source/TheCostofDisease_Eng_v10.cs:6612
 - type: 'popup'
   layout: 'setup'

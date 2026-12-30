@@ -25,7 +25,18 @@ nodes:
   layout: 'setup'
   # ../en-US.restext:30 | "Click to continue..."
   label: 'restext://Click_ToContinue'
-  target: '${immortalScientistCount == 0 ? panaceaChoice == "unleash" ? "Gen3_NoUniversity_R1_Intro_04_PanaceaAftermath" : "Gen3_NoUniversity_R1_Intro_05_NewMasterwork" : "Gen3_NoUniversity_R1_Intro_03_Immortality"}' # ./Gen3_NoUniversity_R1_Intro_04_PanaceaAftermath.mws.yaml, ./Gen3_NoUniversity_R1_Intro_05_NewMasterwork.mws.yaml, ./Gen3_NoUniversity_R1_Intro_03_Immortality.mws.yaml
+  target: '${nextPassage}'
+  onclose:
+  - type: 'conditional'
+    if: 'immortalScientistCount == 0'
+    then:
+    - type: 'let'
+      var: 'nextPassage'
+      expr: '"Gen3_NoUniversity_R1_Intro_04_PanaceaAftermath"' # ./Gen3_NoUniversity_R1_Intro_04_PanaceaAftermath.mws.yaml
+    else:
+    - type: 'let'
+      var: 'nextPassage'
+      expr: '"Gen3_NoUniversity_R1_Intro_03_Immortality"' # ./Gen3_NoUniversity_R1_Intro_03_Immortality.mws.yaml
   # ../en-US.restext:337 | "Close"
   okay: 'restext://UIButton_Close'
   snapshot: true

@@ -75,7 +75,25 @@ nodes:
   layout: 'setup'
   # ../en-US.restext:30 | "Click to continue..."
   label: 'restext://Click_ToContinue'
-  target: '${round == 13 ? "Gen3_Prosperity_R1_Hub" : round == 14 ? "Gen3_Prosperity_R2_Hub" : "Gen3_Prosperity_R3_Hub"}' # ./Gen3_Prosperity_R1_Hub.mws.yaml, ./Gen3_Prosperity_R2_Hub.mws.yaml, ./Gen3_Prosperity_R3_Hub.mws.yaml
+  target: '${nextPassage}'
+  onclose:
+  - type: 'switch'
+    on: 'round'
+    cases:
+    - match: 13
+      nodes:
+      - type: 'let'
+        var: 'nextPassage'
+        expr: '"Gen3_Prosperity_R1_Hub"' # ./Gen3_Prosperity_R1_Hub.mws.yaml
+    - match: 14
+      nodes:
+      - type: 'let'
+        var: 'nextPassage'
+        expr: '"Gen3_Prosperity_R2_Hub"' # ./Gen3_Prosperity_R2_Hub.mws.yaml
+    default:
+    - type: 'let'
+      var: 'nextPassage'
+      expr: '"Gen3_Prosperity_R3_Hub"' # ./Gen3_Prosperity_R3_Hub.mws.yaml
   # ../en-US.restext:337 | "Close"
   okay: 'restext://UIButton_Close'
   snapshot: true
@@ -95,14 +113,14 @@ nodes:
     then:
     # ../.source/TheCostofDisease_Eng_v10.cs:24237
     - type: 'let'
-      var: '_rnd_angryMobVPLoss'
+      var: 'angryMobVPLoss'
       expr: 'rand_between(2, 3, "Gen3_Prosperity_AngryMobMessage_AngryMobVPLoss")'
     # ../.source/TheCostofDisease_Eng_v10.cs:24234
     - type: 'text'
-      # ../en-US.restext:1479 | "Then lose **{_rnd_angryMo..."
+      # ../en-US.restext:1479 | "Then lose **{angryMobVPLo..."
       value: 'restext://Gen3_Prosperity_AngryMobMessage_Directive_02'
       lets:
-      - '_rnd_angryMobVPLoss'
+      - 'angryMobVPLoss'
   # ../.source/TheCostofDisease_Eng_v10.cs:24242
   - type: 'break'
     style: 'paragraph'

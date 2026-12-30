@@ -28,19 +28,19 @@ nodes:
 - type: 'break'
   style: 'paragraph'
 # ../.source/TheCostofDisease_Eng_v10.cs:24309
-- type: 'conditional'
-  if: 'playerCount == 2'
-  then:
-  # ../.source/TheCostofDisease_Eng_v10.cs:24311
-  - type: 'link'
-    # ../en-US.restext:29 | "Click here to continue..."
-    label: 'restext://Click_HereToContinue'
-    target: 'Gen3_Prosperity_R2_Frenzy_02_Bid' # ./Gen3_Prosperity_R2_Frenzy_02_Bid.mws.yaml
-    snapshot: true
-  else:
-  # ../.source/TheCostofDisease_Eng_v10.cs:24315
-  - type: 'link'
-    # ../en-US.restext:29 | "Click here to continue..."
-    label: 'restext://Click_HereToContinue'
-    target: 'Gen3_Prosperity_R2_Frenzy_02_Vote' # ./Gen3_Prosperity_R2_Frenzy_02_Vote.mws.yaml
-    snapshot: true
+- type: 'link'
+  # ../en-US.restext:30 | "Click to continue..."
+  label: 'restext://Click_ToContinue'
+  target: '${nextPassage}'
+  snapshot: true
+  onclick:
+  - type: 'conditional'
+    if: 'playerCount == 2'
+    then:
+    - type: 'let'
+      var: 'nextPassage'
+      expr: '"Gen3_Prosperity_R2_Frenzy_02_Bid"' # ./Gen3_Prosperity_R2_Frenzy_02_Bid.mws.yaml
+    else:
+    - type: 'let'
+      var: 'nextPassage'
+      expr: '"Gen3_Prosperity_R2_Frenzy_02_Vote"' # ./Gen3_Prosperity_R2_Frenzy_02_Vote.mws.yaml

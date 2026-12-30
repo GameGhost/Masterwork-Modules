@@ -43,45 +43,42 @@ tests:
       shows: [Gen1_Fever_R1_Hub_Directive_03]
 
 - name: 'With two players, one draw pairs up both hunts'
-  start: Gen3_Prosperity_R1_Intro_02_HuntSetup
+  start: Gen3_Prosperity_R1_Hunt_01_Preparation
   vars:
     playerCount: 2
     players: ['A', 'B']
     playerName: { A: 'Ada', B: 'Ben' }
     winningFaction: 'wolves'
   draws:
-    Gen3_Prosperity_R1_Intro_02_HuntSetup_HuntOrder: ['B', 'A']
+    Gen3_Prosperity_R1_Hunt_01_Preparation_HuntOrder: ['B', 'A']
   steps:
   - expect:
-      passage: Gen3_Prosperity_R1_Intro_03_Forgiveness
       vars: { firstHuntPlayer1: 'B', firstHuntPlayer2: 'A', secondHuntPlayer1: 'B', secondHuntPlayer2: 'A' }
 
 - name: 'With three players, one draw pairs up both hunts'
-  start: Gen3_Prosperity_R1_Intro_02_HuntSetup
+  start: Gen3_Prosperity_R1_Hunt_01_Preparation
   vars:
     playerCount: 3
     players: ['A', 'B', 'C']
     playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
     winningFaction: 'wolves'
   draws:
-    Gen3_Prosperity_R1_Intro_02_HuntSetup_HuntOrder: ['C', 'A', 'B']
+    Gen3_Prosperity_R1_Hunt_01_Preparation_HuntOrder: ['C', 'A', 'B']
   steps:
   - expect:
-      passage: Gen3_Prosperity_R1_Intro_03_Forgiveness
       vars: { firstHuntPlayer1: 'C', firstHuntPlayer2: 'A', secondHuntPlayer1: 'B', secondHuntPlayer2: 'A' }
 
 - name: 'With four players, one draw pairs up both hunts'
-  start: Gen3_Prosperity_R1_Intro_02_HuntSetup
+  start: Gen3_Prosperity_R1_Hunt_01_Preparation
   vars:
     playerCount: 4
     players: ['A', 'B', 'C', 'D']
     playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
     winningFaction: 'wolves'
   draws:
-    Gen3_Prosperity_R1_Intro_02_HuntSetup_HuntOrder: ['D', 'B', 'A', 'C']
+    Gen3_Prosperity_R1_Hunt_01_Preparation_HuntOrder: ['D', 'B', 'A', 'C']
   steps:
   - expect:
-      passage: Gen3_Prosperity_R1_Intro_03_Forgiveness
       vars: { firstHuntPlayer1: 'D', firstHuntPlayer2: 'B', secondHuntPlayer1: 'A', secondHuntPlayer2: 'C' }
 
 - name: 'The cousins meet in the study of one of the two players'
@@ -94,7 +91,7 @@ tests:
     Gen3_University_R2_UltimateDisease_02_Vote_StudyOwner: ['B', 'A']
   steps:
   - expect:
-      shows: [{ key: Gen3_University_R2_UltimateDisease_02_Vote_Narrative_CousinsAssembled, with: { _rnd_studyOwner: 'B' } }]
+      shows: [{ key: Gen3_University_R2_UltimateDisease_02_Vote_Narrative_CousinsAssembled, with: { studyOwner: 'B' } }]
 
 - name: 'The cousins meet in the study of one of the three players'
   start: Gen3_University_R2_UltimateDisease_02_Vote
@@ -106,7 +103,7 @@ tests:
     Gen3_University_R2_UltimateDisease_02_Vote_StudyOwner: ['C', 'A', 'B']
   steps:
   - expect:
-      shows: [{ key: Gen3_University_R2_UltimateDisease_02_Vote_Narrative_CousinsAssembled, with: { _rnd_studyOwner: 'C' } }]
+      shows: [{ key: Gen3_University_R2_UltimateDisease_02_Vote_Narrative_CousinsAssembled, with: { studyOwner: 'C' } }]
 
 - name: 'The cousins meet in the study of one of the four players'
   start: Gen3_University_R2_UltimateDisease_02_Vote
@@ -118,7 +115,7 @@ tests:
     Gen3_University_R2_UltimateDisease_02_Vote_StudyOwner: ['D', 'B', 'A', 'C']
   steps:
   - expect:
-      shows: [{ key: Gen3_University_R2_UltimateDisease_02_Vote_Narrative_CousinsAssembled, with: { _rnd_studyOwner: 'D' } }]
+      shows: [{ key: Gen3_University_R2_UltimateDisease_02_Vote_Narrative_CousinsAssembled, with: { studyOwner: 'D' } }]
 
 - name: 'Any of two players can meet the gentlemen'
   start: Gen1_Fever_CreepyEvent_01_PlayerSelect

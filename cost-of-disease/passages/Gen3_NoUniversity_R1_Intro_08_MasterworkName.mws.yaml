@@ -2,7 +2,7 @@
 ---
 format: 'mws/0.6'
 passage_id: 'Gen3_NoUniversity_R1_Intro_08_MasterworkName'
-# ../en-US.restext:1068 | "The {_rnd_masterworkAdjec..."
+# ../en-US.restext:1068 | "The {masterworkAdjective}..."
 title: 'restext://Gen3_NoUniversity_R1_Intro_08_MasterworkName_Title'
 layout: 'narration'
 nodes:
@@ -25,7 +25,7 @@ nodes:
     target: 'Gen3_NoUniversity_R1_Intro_08_MasterworkName' # ./Gen3_NoUniversity_R1_Intro_08_MasterworkName.mws.yaml
 # ../.source/TheCostofDisease_Eng_v10.cs:15330
 - type: 'let'
-  var: '_rnd_masterworkAdjective'
+  var: 'masterworkAdjective'
   # ../en-US.restext:189 | Masterwork_Adjective_Infamous | "Infamous"
   # ../en-US.restext:198 | Masterwork_Adjective_Transcendent | "Transcendent"
   # ../en-US.restext:193 | Masterwork_Adjective_Monumental | "Monumental"
@@ -62,5 +62,22 @@ nodes:
 - type: 'link'
   # ../en-US.restext:30 | "Click to continue..."
   label: 'restext://Click_ToContinue'
-  target: 'Gen3_NoUniversity_R1_Intro_09_NextPlayer' # ./Gen3_NoUniversity_R1_Intro_09_NextPlayer.mws.yaml
+  target: '${nextPassage}'
   snapshot: true
+  onclick:
+  - type: 'conditional'
+    if: 'newMasterworkPlayerNumber == playerCount'
+    then:
+    - type: 'let'
+      var: 'nextPassage'
+      expr: '"Gen3_NoUniversity_R1_Hub"' # ./Gen3_NoUniversity_R1_Hub.mws.yaml
+    else:
+    - type: 'assign'
+      var: 'masterworkPlayer'
+      expr: 'players[newMasterworkPlayerNumber]'
+    - type: 'assign'
+      var: 'newMasterworkPlayerNumber'
+      expr: 'newMasterworkPlayerNumber + 1'
+    - type: 'let'
+      var: 'nextPassage'
+      expr: '"Gen3_NoUniversity_R1_Intro_06_MasterworkFocus"' # ./Gen3_NoUniversity_R1_Intro_06_MasterworkFocus.mws.yaml

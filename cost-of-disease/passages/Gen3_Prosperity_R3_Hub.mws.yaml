@@ -98,48 +98,10 @@ nodes:
       label: 'restext://Click_StorybookMessage'
       target: 'Gen3_Prosperity_AngryMobMessage' # ./Gen3_Prosperity_AngryMobMessage.mws.yaml
       snapshot: true
-  # ../.source/TheCostofDisease_Eng_v10.cs:13657
-  - type: 'break'
-    style: 'paragraph'
-  # ../.source/TheCostofDisease_Eng_v10.cs:13661
-  - type: 'section'
-    # ../en-US.restext:987 | "**Scientific Achievement**"
-    title: 'restext://Gen3_Prosperity_R3_Hub_Heading_ScientificAchievement'
-    style: 'hub-card'
-    content:
-    # ../.source/TheCostofDisease_Eng_v10.cs:13669
-    - type: 'text'
-      # ../en-US.restext:988 | "When you gain a Vanity Es..."
-      value: 'restext://Gen3_Prosperity_R3_Hub_Directive_ScientificAchievement'
-    # ../.source/TheCostofDisease_Eng_v10.cs:13673
-    - type: 'assign'
-      var: 'Ending_Start_next'
-      expr: '"Ending_ThereCouldNeverBePeace"' # ./Ending_ThereCouldNeverBePeace.mws.yaml
-    # ../.source/TheCostofDisease_Eng_v10.cs:13671
-    - type: 'break'
-      style: 'paragraph'
-    # ../.source/TheCostofDisease_Eng_v10.cs:13676
-    - type: 'popup'
-      layout: 'end_of_round'
-      # ../en-US.restext:36 | "Click at the end of the G..."
-      label: 'restext://Click_EndGeneration_FinalScoring'
-      target: 'Gen3_Shared_R3_FinalScoring' # ./Gen3_Shared_R3_FinalScoring.mws.yaml
-      # ../en-US.restext:341 | "End of Round"
-      okay: 'restext://UIButton_EndOfRound'
-      onclose:
-      - type: 'assign'
-        var: '_ProgressRound'
-        expr: '9'
-      snapshot: true
-      content:
-      - type: 'text'
-        # ../en-US.restext:289 | "The Late Years of the Thi..."
-        value: 'restext://Round_GenerationIII_LateEnded'
-      - type: 'break'
-        style: 'paragraph'
-      - type: 'text'
-        # ../en-US.restext:287 | "Perform any End of Round ..."
-        value: 'restext://Round_EndOfRoundActions_Rule'
+  # ../.source/TheCostofDisease_Eng_v10.cs:13673
+  - type: 'assign'
+    var: 'Ending_Start_next'
+    expr: '"Ending_ThereCouldNeverBePeace"' # ./Ending_ThereCouldNeverBePeace.mws.yaml
   else:
   # ../.source/TheCostofDisease_Eng_v10.cs:13684
   - type: 'section'
@@ -151,45 +113,44 @@ nodes:
     - type: 'text'
       # ../en-US.restext:180 | "For each visit to the Hun..."
       value: 'restext://HuntersHaven_PayKnowledgeLoseInsanity_Rule'
-  # ../.source/TheCostofDisease_Eng_v10.cs:13700
+  - type: 'assign'
+    var: 'Ending_Start_next'
+    expr: '"Ending_RidOfEvil"' # ./Ending_RidOfEvil.mws.yaml
+# ../.source/TheCostofDisease_Eng_v10.cs:13700
+- type: 'break'
+  style: 'paragraph'
+# ../.source/TheCostofDisease_Eng_v10.cs:13704
+- type: 'section'
+  # ../en-US.restext:987 | "**Scientific Achievement**"
+  title: 'restext://Gen3_Prosperity_R3_Hub_Heading_ScientificAchievement'
+  style: 'hub-card'
+  content:
+  # ../.source/TheCostofDisease_Eng_v10.cs:13712
+  - type: 'text'
+    # ../en-US.restext:988 | "When you gain a Vanity Es..."
+    value: 'restext://Gen3_Prosperity_R3_Hub_Directive_ScientificAchievement'
+  # ../.source/TheCostofDisease_Eng_v10.cs:13714
   - type: 'break'
     style: 'paragraph'
-  # ../.source/TheCostofDisease_Eng_v10.cs:13704
-  - type: 'section'
-    # ../en-US.restext:987 | "**Scientific Achievement**"
-    title: 'restext://Gen3_Prosperity_R3_Hub_Heading_ScientificAchievement'
-    style: 'hub-card'
-    content:
-    # ../.source/TheCostofDisease_Eng_v10.cs:13712
-    - type: 'text'
-      # ../en-US.restext:988 | "When you gain a Vanity Es..."
-      value: 'restext://Gen3_Prosperity_R3_Hub_Directive_ScientificAchievement'
-    # ../.source/TheCostofDisease_Eng_v10.cs:13716
+  # ../.source/TheCostofDisease_Eng_v10.cs:13719
+  - type: 'popup'
+    layout: 'end_of_round'
+    # ../en-US.restext:36 | "Click at the end of the G..."
+    label: 'restext://Click_EndGeneration_FinalScoring'
+    target: 'Gen3_Shared_R3_FinalScoring' # ./Gen3_Shared_R3_FinalScoring.mws.yaml
+    # ../en-US.restext:341 | "End of Round"
+    okay: 'restext://UIButton_EndOfRound'
+    onclose:
     - type: 'assign'
-      var: 'Ending_Start_next'
-      expr: '"Ending_RidOfEvil"' # ./Ending_RidOfEvil.mws.yaml
-    # ../.source/TheCostofDisease_Eng_v10.cs:13714
+      var: '_ProgressRound'
+      expr: '9'
+    snapshot: true
+    content:
+    - type: 'text'
+      # ../en-US.restext:289 | "The Late Years of the Thi..."
+      value: 'restext://Round_GenerationIII_LateEnded'
     - type: 'break'
       style: 'paragraph'
-    # ../.source/TheCostofDisease_Eng_v10.cs:13719
-    - type: 'popup'
-      layout: 'end_of_round'
-      # ../en-US.restext:36 | "Click at the end of the G..."
-      label: 'restext://Click_EndGeneration_FinalScoring'
-      target: 'Gen3_Shared_R3_FinalScoring' # ./Gen3_Shared_R3_FinalScoring.mws.yaml
-      # ../en-US.restext:341 | "End of Round"
-      okay: 'restext://UIButton_EndOfRound'
-      onclose:
-      - type: 'assign'
-        var: '_ProgressRound'
-        expr: '9'
-      snapshot: true
-      content:
-      - type: 'text'
-        # ../en-US.restext:289 | "The Late Years of the Thi..."
-        value: 'restext://Round_GenerationIII_LateEnded'
-      - type: 'break'
-        style: 'paragraph'
-      - type: 'text'
-        # ../en-US.restext:287 | "Perform any End of Round ..."
-        value: 'restext://Round_EndOfRoundActions_Rule'
+    - type: 'text'
+      # ../en-US.restext:287 | "Perform any End of Round ..."
+      value: 'restext://Round_EndOfRoundActions_Rule'

@@ -18,7 +18,11 @@ nodes:
   layout: 'setup'
   # ../en-US.restext:30 | "Click to continue..."
   label: 'restext://Click_ToContinue'
-  target: '${Gen3_GloomyGothic_R2_HuntersTax_01_Payment_next}'
+  target: '${nextPassage}'
+  onclose:
+  - type: 'let'
+    var: 'nextPassage'
+    expr: '["Gen3_GloomyGothic_R2_HuntersTax_02_Pittance", "Gen3_GloomyGothic_R3_Hub"].shuffled("Gen3_GloomyGothic_R2_HuntersTax_01_Payment_Next")[0]' # ./Gen3_GloomyGothic_R2_HuntersTax_02_Pittance.mws.yaml, ./Gen3_GloomyGothic_R3_Hub.mws.yaml
   # ../en-US.restext:337 | "Close"
   okay: 'restext://UIButton_Close'
   snapshot: true
@@ -28,16 +32,6 @@ nodes:
     asset: 'image://setup/S1_HunterToken'
     style: 'setup-image'
   content:
-  # ../.source/TheCostofDisease_Eng_v10.cs:21994
-  - type: 'conditional'
-    if: 'Gen3_GloomyGothic_R2_HuntersTax_01_Payment_next == ""'
-    then:
-    # ../.source/TheCostofDisease_Eng_v10.cs:21996
-    - type: 'assign'
-      var: 'Gen3_GloomyGothic_R2_HuntersTax_01_Payment_next'
-      expr: '["Gen3_GloomyGothic_R2_HuntersTax_02_Pittance", "Gen3_GloomyGothic_R3_Hub"].shuffled("Gen3_GloomyGothic_R2_HuntersTax_01_Payment_Next")[0]'
-  # ../.source/TheCostofDisease_Eng_v10.cs:22006
-  - type: 'break'
   # ../.source/TheCostofDisease_Eng_v10.cs:22007
   - type: 'text'
     # ../en-US.restext:181 | "Any player that does not ..."

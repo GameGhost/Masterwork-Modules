@@ -8,67 +8,51 @@ tags:
 - 'revised'
 layout: 'narration'
 nodes:
-# ../.source/TheCostofDisease_Eng_v10.cs:34874
+# ../.source/TheCostofDisease_Eng_v10.cs:34884
+- type: 'text'
+  # ../en-US.restext:2183 | "**Carefully hand the Stor..."
+  value: 'restext://Gen3_GloomyGothic_R1_Intro_04_LibraryMayor_Directive_HandStorybook'
+# ../.source/TheCostofDisease_Eng_v10.cs:34889
+- type: 'break'
+  style: 'paragraph'
+# ../.source/TheCostofDisease_Eng_v10.cs:34891
+- type: 'text'
+  # ../en-US.restext:2184 | "It was impossible for {pl..."
+  value: 'restext://Gen3_GloomyGothic_R1_Intro_04_LibraryMayor_Narrative_UntamedKnowledge'
+# ../.source/TheCostofDisease_Eng_v10.cs:34898
+- type: 'break'
+# ../.source/TheCostofDisease_Eng_v10.cs:34899
 - type: 'conditional'
-  if: 'mayorsBuilding == "library"'
+  if: 'winningFaction == "hunters"'
   then:
-  # ../.source/TheCostofDisease_Eng_v10.cs:34884
+  # ../.source/TheCostofDisease_Eng_v10.cs:34901
   - type: 'text'
-    # ../en-US.restext:2183 | "**Carefully hand the Stor..."
-    value: 'restext://Gen3_GloomyGothic_R1_Intro_04_LibraryMayor_Directive_HandStorybook'
-  # ../.source/TheCostofDisease_Eng_v10.cs:34889
-  - type: 'break'
-    style: 'paragraph'
-  # ../.source/TheCostofDisease_Eng_v10.cs:34891
-  - type: 'text'
-    # ../en-US.restext:2184 | "It was impossible for {pl..."
-    value: 'restext://Gen3_GloomyGothic_R1_Intro_04_LibraryMayor_Narrative_UntamedKnowledge'
-  # ../.source/TheCostofDisease_Eng_v10.cs:34898
-  - type: 'break'
-  # ../.source/TheCostofDisease_Eng_v10.cs:34899
-  - type: 'conditional'
-    if: 'winningFaction == "hunters"'
-    then:
-    # ../.source/TheCostofDisease_Eng_v10.cs:34901
-    - type: 'text'
-      # ../en-US.restext:2186 | "For with knowledge came a..."
-      value: 'restext://Gen3_GloomyGothic_R1_Intro_04_LibraryMayor_Narrative_HuntersWon'
-    else:
-    # ../.source/TheCostofDisease_Eng_v10.cs:34907
-    - type: 'text'
-      # ../en-US.restext:2185 | "For with knowledge came a..."
-      value: 'restext://Gen3_GloomyGothic_R1_Intro_04_LibraryMayor_Narrative_WolvesWon'
-  # ../.source/TheCostofDisease_Eng_v10.cs:34909
-  - type: 'break'
-    style: 'paragraph'
-  # ../.source/TheCostofDisease_Eng_v10.cs:34912
-  - type: 'popup'
-    layout: 'setup'
-    # ../en-US.restext:30 | "Click to continue..."
-    label: 'restext://Click_ToContinue'
-    target: '${huntersJoinedCount == 0 && winningFaction == "wolves" ? "Gen3_GloomyGothic_R1_Intro_06_WolvesLodge" : "Gen3_GloomyGothic_R1_Intro_05_LosingFactionAid"}' # ./Gen3_GloomyGothic_R1_Intro_06_WolvesLodge.mws.yaml, ./Gen3_GloomyGothic_R1_Intro_05_LosingFactionAid.mws.yaml
-    # ../en-US.restext:337 | "Close"
-    okay: 'restext://UIButton_Close'
-    snapshot: true
-    header:
-    # ../.source/TheCostofDisease_Eng_v10.cs:34941
-    - type: 'image'
-      asset: 'image://setup/S1_MayorCoin'
-      style: 'setup-image'
-    content:
-    # ../.source/TheCostofDisease_Eng_v10.cs:34945
-    - type: 'text'
-      # ../en-US.restext:2187 | "{playerName[mayor]} gains..."
-      value: 'restext://Gen3_GloomyGothic_R1_Intro_04_LibraryMayor_Directive_ReturnCoin'
+    # ../en-US.restext:2186 | "For with knowledge came a..."
+    value: 'restext://Gen3_GloomyGothic_R1_Intro_04_LibraryMayor_Narrative_HuntersWon'
   else:
-  # ../.source/TheCostofDisease_Eng_v10.cs:34919
-  - type: 'conditional'
-    if: 'huntersJoinedCount == 0 && winningFaction == "wolves"'
-    then:
-    # ../.source/TheCostofDisease_Eng_v10.cs:34921
-    - type: 'goto'
-      target: 'Gen3_GloomyGothic_R1_Intro_06_WolvesLodge' # ./Gen3_GloomyGothic_R1_Intro_06_WolvesLodge.mws.yaml
-    else:
-    # ../.source/TheCostofDisease_Eng_v10.cs:34925
-    - type: 'goto'
-      target: 'Gen3_GloomyGothic_R1_Intro_05_LosingFactionAid' # ./Gen3_GloomyGothic_R1_Intro_05_LosingFactionAid.mws.yaml
+  # ../.source/TheCostofDisease_Eng_v10.cs:34907
+  - type: 'text'
+    # ../en-US.restext:2185 | "For with knowledge came a..."
+    value: 'restext://Gen3_GloomyGothic_R1_Intro_04_LibraryMayor_Narrative_WolvesWon'
+# ../.source/TheCostofDisease_Eng_v10.cs:34909
+- type: 'break'
+  style: 'paragraph'
+# ../.source/TheCostofDisease_Eng_v10.cs:34912
+- type: 'popup'
+  layout: 'setup'
+  # ../en-US.restext:30 | "Click to continue..."
+  label: 'restext://Click_ToContinue'
+  target: 'Gen3_GloomyGothic_R1_Intro_05_LosingFactionAid' # ./Gen3_GloomyGothic_R1_Intro_05_LosingFactionAid.mws.yaml
+  # ../en-US.restext:337 | "Close"
+  okay: 'restext://UIButton_Close'
+  snapshot: true
+  header:
+  # ../.source/TheCostofDisease_Eng_v10.cs:34941
+  - type: 'image'
+    asset: 'image://setup/S1_MayorCoin'
+    style: 'setup-image'
+  content:
+  # ../.source/TheCostofDisease_Eng_v10.cs:34945
+  - type: 'text'
+    # ../en-US.restext:2187 | "{playerName[mayor]} gains..."
+    value: 'restext://Gen3_GloomyGothic_R1_Intro_04_LibraryMayor_Directive_ReturnCoin'

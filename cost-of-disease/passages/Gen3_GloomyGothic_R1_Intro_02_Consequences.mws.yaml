@@ -53,16 +53,38 @@ nodes:
   if: 'nonMembers.count() == 0'
   then:
   - type: 'link'
-    # ../en-US.restext:31 | "click here to continue..."
-    label: 'restext://Click_HereToContinue_Lower'
-    target: 'Gen3_GloomyGothic_R1_Intro_03_BankMayor' # ./Gen3_GloomyGothic_R1_Intro_03_BankMayor.mws.yaml
+    # ../en-US.restext:30 | "Click to continue..."
+    label: 'restext://Click_ToContinue'
+    target: '${nextPassage}'
     snapshot: true
+    onclick:
+    - type: 'conditional'
+      if: 'mayorsBuilding == "bank"'
+      then:
+      - type: 'let'
+        var: 'nextPassage'
+        expr: '"Gen3_GloomyGothic_R1_Intro_03_BankMayor"' # ./Gen3_GloomyGothic_R1_Intro_03_BankMayor.mws.yaml
+      else:
+      - type: 'let'
+        var: 'nextPassage'
+        expr: '"Gen3_GloomyGothic_R1_Intro_04_LibraryMayor"' # ./Gen3_GloomyGothic_R1_Intro_04_LibraryMayor.mws.yaml
   else:
   - type: 'popup'
     layout: 'setup'
     # ../en-US.restext:30 | "Click to continue..."
     label: 'restext://Click_ToContinue'
-    target: 'Gen3_GloomyGothic_R1_Intro_03_BankMayor' # ./Gen3_GloomyGothic_R1_Intro_03_BankMayor.mws.yaml
+    target: '${nextPassage}'
+    onclose:
+    - type: 'conditional'
+      if: 'mayorsBuilding == "bank"'
+      then:
+      - type: 'let'
+        var: 'nextPassage'
+        expr: '"Gen3_GloomyGothic_R1_Intro_03_BankMayor"' # ./Gen3_GloomyGothic_R1_Intro_03_BankMayor.mws.yaml
+      else:
+      - type: 'let'
+        var: 'nextPassage'
+        expr: '"Gen3_GloomyGothic_R1_Intro_04_LibraryMayor"' # ./Gen3_GloomyGothic_R1_Intro_04_LibraryMayor.mws.yaml
     # ../en-US.restext:337 | "Close"
     okay: 'restext://UIButton_Close'
     snapshot: true

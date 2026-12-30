@@ -28,28 +28,6 @@ nodes:
   - type: 'text'
     # ../en-US.restext:636 | "When they discovered the ..."
     value: 'restext://Gen3_Prosperity_MoonSickness_Narrative_03'
-  # ../.source/TheCostofDisease_Eng_v10.cs:6135
-  - type: 'break'
-    style: 'paragraph'
-  # ../.source/TheCostofDisease_Eng_v10.cs:6140
-  - type: 'popup'
-    layout: 'setup'
-    # ../en-US.restext:30 | "Click to continue..."
-    label: 'restext://Click_ToContinue'
-    target: 'Gen3_Prosperity_R1_Hunt_01_Preparation' # ./Gen3_Prosperity_R1_Hunt_01_Preparation.mws.yaml
-    # ../en-US.restext:337 | "Close"
-    okay: 'restext://UIButton_Close'
-    snapshot: true
-    header:
-    # ../.source/TheCostofDisease_Eng_v10.cs:6170
-    - type: 'image'
-      asset: 'image://setup/CompulsionBack'
-      style: 'setup-image'
-    content:
-    # ../.source/TheCostofDisease_Eng_v10.cs:6172
-    - type: 'text'
-      # ../en-US.restext:633 | "All players with a **Dise..."
-      value: 'restext://Gen3_Prosperity_MoonSickness_Directive'
   else:
   # ../.source/TheCostofDisease_Eng_v10.cs:6145
   - type: 'text'
@@ -62,25 +40,36 @@ nodes:
   - type: 'text'
     # ../en-US.restext:632 | "For theirs was a dismal, ..."
     value: 'restext://Gen3_Prosperity_MoonSickness_Narrative_05'
-  # ../.source/TheCostofDisease_Eng_v10.cs:6151
-  - type: 'break'
-    style: 'paragraph'
-  # ../.source/TheCostofDisease_Eng_v10.cs:6155
-  - type: 'popup'
-    layout: 'setup'
-    # ../en-US.restext:30 | "Click to continue..."
-    label: 'restext://Click_ToContinue'
-    target: 'Gen3_Prosperity_R2_MayorRecompense' # ./Gen3_Prosperity_R2_MayorRecompense.mws.yaml
-    # ../en-US.restext:337 | "Close"
-    okay: 'restext://UIButton_Close'
-    snapshot: true
-    header:
-    # ../.source/TheCostofDisease_Eng_v10.cs:6204
-    - type: 'image'
-      asset: 'image://setup/CompulsionBack'
-      style: 'setup-image'
-    content:
-    # ../.source/TheCostofDisease_Eng_v10.cs:6206
-    - type: 'text'
-      # ../en-US.restext:633 | "All players with a **Dise..."
-      value: 'restext://Gen3_Prosperity_MoonSickness_Directive'
+# ../.source/TheCostofDisease_Eng_v10.cs:6151
+- type: 'break'
+  style: 'paragraph'
+# ../.source/TheCostofDisease_Eng_v10.cs:6155
+- type: 'popup'
+  layout: 'setup'
+  # ../en-US.restext:30 | "Click to continue..."
+  label: 'restext://Click_ToContinue'
+  target: '${nextPassage}'
+  onclose:
+  - type: 'conditional'
+    if: 'round == 13'
+    then:
+    - type: 'let'
+      var: 'nextPassage'
+      expr: '"Gen3_Prosperity_R1_Hunt_01_Preparation"' # ./Gen3_Prosperity_R1_Hunt_01_Preparation.mws.yaml
+    else:
+    - type: 'let'
+      var: 'nextPassage'
+      expr: '"Gen3_Prosperity_R2_MayorRecompense"' # ./Gen3_Prosperity_R2_MayorRecompense.mws.yaml
+  # ../en-US.restext:337 | "Close"
+  okay: 'restext://UIButton_Close'
+  snapshot: true
+  header:
+  # ../.source/TheCostofDisease_Eng_v10.cs:6204
+  - type: 'image'
+    asset: 'image://setup/CompulsionBack'
+    style: 'setup-image'
+  content:
+  # ../.source/TheCostofDisease_Eng_v10.cs:6206
+  - type: 'text'
+    # ../en-US.restext:633 | "All players with a **Dise..."
+    value: 'restext://Gen3_Prosperity_MoonSickness_Directive'

@@ -29,7 +29,7 @@ nodes:
   default:
   # ../.source/TheCostofDisease_Eng_v10.cs:3701
   - type: 'let'
-    var: '_rnd_legalNoteValue'
+    var: 'legalNoteValue'
     # ../en-US.restext:551 | Gen3_NoUniversity_Barventure_Visit_LegalNoteValue_1 | "historical"
     # ../en-US.restext:552 | Gen3_NoUniversity_Barventure_Visit_LegalNoteValue_2 | "comical"
     # ../en-US.restext:553 | Gen3_NoUniversity_Barventure_Visit_LegalNoteValue_3 | "scientific"
@@ -39,67 +39,53 @@ nodes:
     # ../en-US.restext:554 | "_It is in the interest of..."
     value: 'restext://Gen3_NoUniversity_Barventure_Visit_BarventureIntro_3'
     lets:
-    - '_rnd_legalNoteValue'
+    - 'legalNoteValue'
 # ../.source/TheCostofDisease_Eng_v10.cs:3707
 - type: 'break'
   style: 'paragraph'
-# ../.source/TheCostofDisease_Eng_v10.cs:3709
-- type: 'switch'
-  on: 'round'
-  cases:
-  - match: 16
-    nodes:
-    # ../.source/TheCostofDisease_Eng_v10.cs:3711
-    - type: 'let'
-      var: '_rnd_barventureStatementEarly'
-      expr: '["Gen3_NoUniversity_Barventure_Blacksmith", "Gen3_NoUniversity_Barventure_Stables", "Gen3_NoUniversity_Barventure_FortuneTeller", "Gen3_NoUniversity_Barventure_Celebration", "Gen3_NoUniversity_Barventure_Argument", "Gen3_NoUniversity_Barventure_Arson", "Gen3_NoUniversity_Barventure_Cemetery"].shuffled("Gen3_NoUniversity_Barventure_Visit_BarventureStatementEarly")[0]'
-    # ../.source/TheCostofDisease_Eng_v10.cs:3711
-    - type: 'include_passage'
-      target: '${_rnd_barventureStatementEarly}'
-  - match: 17
-    nodes:
-    # ../.source/TheCostofDisease_Eng_v10.cs:3715
-    - type: 'let'
-      var: '_rnd_barventureStatementMiddle'
-      expr: '["Gen3_NoUniversity_Barventure_Blacksmith", "Gen3_NoUniversity_Barventure_Stables", "Gen3_NoUniversity_Barventure_FortuneTeller", "Gen3_NoUniversity_Barventure_Celebration", "Gen3_NoUniversity_Barventure_Argument", "Gen3_NoUniversity_Barventure_Arson", "Gen3_NoUniversity_Barventure_Cemetery"].shuffled("Gen3_NoUniversity_Barventure_Visit_BarventureStatementMiddle")[0]'
-    # ../.source/TheCostofDisease_Eng_v10.cs:3715
-    - type: 'include_passage'
-      target: '${_rnd_barventureStatementMiddle}'
-  default:
-  # ../.source/TheCostofDisease_Eng_v10.cs:3720
+# ../.source/TheCostofDisease_Eng_v10.cs:3711
+- type: 'let'
+  var: 'statements'
+  expr: '["Gen3_NoUniversity_Barventure_Blacksmith", "Gen3_NoUniversity_Barventure_Stables", "Gen3_NoUniversity_Barventure_FortuneTeller", "Gen3_NoUniversity_Barventure_Celebration", "Gen3_NoUniversity_Barventure_Arson", "Gen3_NoUniversity_Barventure_Cemetery"]' # ./Gen3_NoUniversity_Barventure_Blacksmith.mws.yaml, ./Gen3_NoUniversity_Barventure_Stables.mws.yaml, ./Gen3_NoUniversity_Barventure_FortuneTeller.mws.yaml, ./Gen3_NoUniversity_Barventure_Celebration.mws.yaml, ./Gen3_NoUniversity_Barventure_Arson.mws.yaml, ./Gen3_NoUniversity_Barventure_Cemetery.mws.yaml
+# The argument isn't one of round 3's statements.
+- type: 'conditional'
+  if: 'round != 18'
+  then:
+  # ../.source/TheCostofDisease_Eng_v10.cs:3715
   - type: 'let'
-    var: '_rnd_barventureStatementLate'
-    expr: '["Gen3_NoUniversity_Barventure_Blacksmith", "Gen3_NoUniversity_Barventure_Stables", "Gen3_NoUniversity_Barventure_FortuneTeller", "Gen3_NoUniversity_Barventure_Celebration", "Gen3_NoUniversity_Barventure_Arson", "Gen3_NoUniversity_Barventure_Cemetery"].shuffled("Gen3_NoUniversity_Barventure_Visit_BarventureStatementLate")[0]'
-  # ../.source/TheCostofDisease_Eng_v10.cs:3720
-  - type: 'include_passage'
-    target: '${_rnd_barventureStatementLate}'
+    var: 'statements'
+    expr: '[..statements, "Gen3_NoUniversity_Barventure_Argument"]' # ./Gen3_NoUniversity_Barventure_Argument.mws.yaml
+# ../.source/TheCostofDisease_Eng_v10.cs:3720
+- type: 'let'
+  var: 'statement'
+  expr: 'statements.shuffled("Gen3_NoUniversity_Barventure_Visit_Statement")[0]'
+# ../.source/TheCostofDisease_Eng_v10.cs:3720
+- type: 'include_passage'
+  target: '${statement}'
 # ../.source/TheCostofDisease_Eng_v10.cs:3722
 - type: 'break'
   style: 'paragraph'
-# ../.source/TheCostofDisease_Eng_v10.cs:3724
-- type: 'switch'
-  on: 'round'
-  cases:
-  - match: 16
-    nodes:
-    # ../.source/TheCostofDisease_Eng_v10.cs:3726
-    - type: 'link'
-      # ../en-US.restext:30 | "Click to continue..."
-      label: 'restext://Click_ToContinue'
-      target: 'Gen3_NoUniversity_R1_Hub' # ./Gen3_NoUniversity_R1_Hub.mws.yaml
-      snapshot: true
-  - match: 17
-    nodes:
-    # ../.source/TheCostofDisease_Eng_v10.cs:3730
-    - type: 'link'
-      # ../en-US.restext:30 | "Click to continue..."
-      label: 'restext://Click_ToContinue'
-      target: 'Gen3_NoUniversity_R2_Hub' # ./Gen3_NoUniversity_R2_Hub.mws.yaml
-      snapshot: true
-  default:
-  # ../.source/TheCostofDisease_Eng_v10.cs:3735
-  - type: 'link'
-    # ../en-US.restext:30 | "Click to continue..."
-    label: 'restext://Click_ToContinue'
-    target: 'Gen3_NoUniversity_R3_Hub' # ./Gen3_NoUniversity_R3_Hub.mws.yaml
-    snapshot: true
+- type: 'link'
+  # ../en-US.restext:30 | "Click to continue..."
+  label: 'restext://Click_ToContinue'
+  target: '${nextPassage}'
+  snapshot: true
+  onclick:
+  # ../.source/TheCostofDisease_Eng_v10.cs:3724
+  - type: 'switch'
+    on: 'round'
+    cases:
+    - match: 16
+      nodes:
+      - type: 'let'
+        var: 'nextPassage'
+        expr: '"Gen3_NoUniversity_R1_Hub"' # ./Gen3_NoUniversity_R1_Hub.mws.yaml
+    - match: 17
+      nodes:
+      - type: 'let'
+        var: 'nextPassage'
+        expr: '"Gen3_NoUniversity_R2_Hub"' # ./Gen3_NoUniversity_R2_Hub.mws.yaml
+    default:
+    - type: 'let'
+      var: 'nextPassage'
+      expr: '"Gen3_NoUniversity_R3_Hub"' # ./Gen3_NoUniversity_R3_Hub.mws.yaml

@@ -6,6 +6,9 @@ passage_id: 'Gen3_NoUniversity_R2_ElectricityVote_04_Refused'
 title: 'restext://Gen3_NoUniversity_R2_ElectricityVote_04_Refused_Title'
 layout: 'narration'
 nodes:
+- type: 'assign'
+  var: 'electricalGridVotedDown'
+  expr: 'true'
 # ../.source/TheCostofDisease_Eng_v10.cs:8226
 - type: 'text'
   # ../en-US.restext:795 | "The townspeople sifted th..."
@@ -32,7 +35,18 @@ nodes:
   layout: 'setup'
   # ../en-US.restext:30 | "Click to continue..."
   label: 'restext://Click_ToContinue'
-  target: '${noImmortalityCards ? "Gen3_NoUniversity_R3_Hub" : "Gen3_Shared_ImmortalityEffect_01_Announcement"}' # ./Gen3_NoUniversity_R3_Hub.mws.yaml, ./Gen3_Shared_ImmortalityEffect_01_Announcement.mws.yaml
+  target: '${nextPassage}'
+  onclose:
+  - type: 'conditional'
+    if: 'noImmortalityCards'
+    then:
+    - type: 'let'
+      var: 'nextPassage'
+      expr: '"Gen3_NoUniversity_R3_Hub"' # ./Gen3_NoUniversity_R3_Hub.mws.yaml
+    else:
+    - type: 'let'
+      var: 'nextPassage'
+      expr: '"Gen3_Shared_ImmortalityEffect_01_Announcement"' # ./Gen3_Shared_ImmortalityEffect_01_Announcement.mws.yaml
   # ../en-US.restext:337 | "Close"
   okay: 'restext://UIButton_Close'
   snapshot: true
@@ -42,12 +56,6 @@ nodes:
     asset: 'image://setup/AngryMob_Icon'
     style: 'setup-image'
   content:
-  # ../.source/TheCostofDisease_Eng_v10.cs:8256
-  - type: 'assign'
-    var: 'electricalGridVotedDown'
-    expr: 'true'
-  # ../.source/TheCostofDisease_Eng_v10.cs:8265
-  - type: 'break'
   # ../.source/TheCostofDisease_Eng_v10.cs:8266
   - type: 'text'
     # ../en-US.restext:798 | "Return the {icon:angrymob..."
