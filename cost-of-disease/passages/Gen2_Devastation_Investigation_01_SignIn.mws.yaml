@@ -2,24 +2,58 @@
 ---
 format: 'mws/0.6'
 passage_id: 'Gen2_Devastation_Investigation_01_SignIn'
-# ../en-US.restext:982 | "Investigation"
+# ../en-US.restext:976 | "Investigation"
 title: 'restext://Gen2_Devastation_Investigation_01_SignIn_Title'
 layout: 'narration'
 nodes:
+- type: 'switch'
+  on: 'investigatedBuilding'
+  cases:
+  - match: 'hardwareStore'
+    nodes:
+    - type: 'let'
+      var: 'investigatedBuildingText'
+      # ../en-US.restext:11 | "Hardware Store"
+      expr: '"restext://Building_HardwareStore"'
+  - match: 'wireService'
+    nodes:
+    - type: 'let'
+      var: 'investigatedBuildingText'
+      # ../en-US.restext:14 | "Wire Service"
+      expr: '"restext://Building_WireService"'
+  - match: 'bookStore'
+    nodes:
+    - type: 'let'
+      var: 'investigatedBuildingText'
+      # ../en-US.restext:9 | "Book Store"
+      expr: '"restext://Building_BookStore"'
+  - match: 'warehouse'
+    nodes:
+    - type: 'let'
+      var: 'investigatedBuildingText'
+      # ../en-US.restext:13 | "Warehouse"
+      expr: '"restext://Building_Warehouse"'
+  default:
+  - type: 'let'
+    var: 'investigatedBuildingText'
+    # ../en-US.restext:12 | "Pet Store"
+    expr: '"restext://Building_PetStore"'
 # ../.source/TheCostofDisease_Eng_v10.cs:12137
 - type: 'text'
-  # ../en-US.restext:983 | "After visiting the establ..."
+  # ../en-US.restext:977 | "After visiting the establ..."
   value: 'restext://Gen2_Devastation_Investigation_01_SignIn_Narrative'
+  lets:
+  - 'investigatedBuildingText'
 # ../.source/TheCostofDisease_Eng_v10.cs:12143
 - type: 'assign'
   var: 'devastationSetupShown'
-  expr: '1'
+  expr: 'true'
 # ../.source/TheCostofDisease_Eng_v10.cs:12142
 - type: 'break'
   style: 'paragraph'
 # ../.source/TheCostofDisease_Eng_v10.cs:12147
 - type: 'text'
-  # ../en-US.restext:984 | "**Please choose which pla..."
+  # ../en-US.restext:978 | "**Please choose which pla..."
   value: 'restext://Gen2_Devastation_Investigation_01_SignIn_Prompt'
 # ../.source/TheCostofDisease_Eng_v10.cs:12149
 - type: 'break'

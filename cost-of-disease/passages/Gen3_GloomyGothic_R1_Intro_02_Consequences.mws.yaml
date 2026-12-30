@@ -2,49 +2,40 @@
 ---
 format: 'mws/0.6'
 passage_id: 'Gen3_GloomyGothic_R1_Intro_02_Consequences'
-# ../en-US.restext:1187 | "The Consequences of Disob..."
+# ../en-US.restext:1181 | "The Consequences of Disob..."
 title: 'restext://Gen3_GloomyGothic_R1_Intro_02_Consequences_Title'
 layout: 'narration'
 nodes:
 # ../.source/TheCostofDisease_Eng_v10.cs:19499
 - type: 'conditional'
-  # ../en-US.restext:110 | "Fraternity of Hunters"
-  if: 'winningFaction == "restext://Faction_FraternityOfHunters_Plain"'
+  if: 'winningFaction == "hunters"'
   then:
   # ../.source/TheCostofDisease_Eng_v10.cs:19501
   - type: 'text'
-    # ../en-US.restext:238 | "In the evenings, the Frat..."
+    # ../en-US.restext:232 | "In the evenings, the Frat..."
     value: 'restext://Narrative_FraternityRevelry'
   # ../.source/TheCostofDisease_Eng_v10.cs:19502
   - type: 'break'
     style: 'paragraph'
   # ../.source/TheCostofDisease_Eng_v10.cs:19504
   - type: 'text'
-    # ../en-US.restext:1190 | "For the family members th..."
+    # ../en-US.restext:1184 | "For the family members th..."
     value: 'restext://Gen3_GloomyGothic_R1_Intro_02_Consequences_Narrative_01'
   else:
   # ../.source/TheCostofDisease_Eng_v10.cs:19511
   - type: 'text'
-    # ../en-US.restext:1188 | "In the center of town, in..."
+    # ../en-US.restext:1182 | "In the center of town, in..."
     value: 'restext://Gen3_GloomyGothic_R1_Intro_02_Consequences_Narrative_02'
   # ../.source/TheCostofDisease_Eng_v10.cs:19512
   - type: 'break'
     style: 'paragraph'
   # ../.source/TheCostofDisease_Eng_v10.cs:19514
   - type: 'text'
-    # ../en-US.restext:1189 | "The Order had revealed it..."
+    # ../en-US.restext:1183 | "The Order had revealed it..."
     value: 'restext://Gen3_GloomyGothic_R1_Intro_02_Consequences_Narrative_03'
 # ../.source/TheCostofDisease_Eng_v10.cs:19516
 - type: 'break'
   style: 'paragraph'
-# ../.source/TheCostofDisease_Eng_v10.cs:19521
-# Everyone who isn't in the winning faction pays for it.
-- type: 'let'
-  var: 'winningMembership'
-  # ../en-US.restext:110 | Faction_FraternityOfHunters_Plain | "Fraternity of Hunters"
-  # ../en-US.restext:111 | Faction_Hunters_Lower | "hunters"
-  # ../en-US.restext:116 | Faction_Wolves_Lower | "wolves"
-  expr: 'winningFaction == "restext://Faction_FraternityOfHunters_Plain" ? "restext://Faction_Hunters_Lower" : "restext://Faction_Wolves_Lower"'
 - type: 'let'
   var: 'nonMembers'
   expr: '[]'
@@ -53,7 +44,7 @@ nodes:
   in: 'players'
   do:
   - type: 'conditional'
-    if: 'joinedFaction[player] != winningMembership'
+    if: 'joinedFaction[player] != winningFaction'
     then:
     - type: 'let'
       var: 'nonMembers'
@@ -62,17 +53,17 @@ nodes:
   if: 'nonMembers.count() == 0'
   then:
   - type: 'link'
-    # ../en-US.restext:32 | "click here to continue..."
+    # ../en-US.restext:30 | "click here to continue..."
     label: 'restext://Click_HereToContinue_Lower'
     target: 'Gen3_GloomyGothic_R1_Intro_03_BankMayor' # ./Gen3_GloomyGothic_R1_Intro_03_BankMayor.mws.yaml
     snapshot: true
   else:
   - type: 'popup'
     layout: 'setup'
-    # ../en-US.restext:31 | "Click to continue..."
+    # ../en-US.restext:29 | "Click to continue..."
     label: 'restext://Click_ToContinue'
     target: 'Gen3_GloomyGothic_R1_Intro_03_BankMayor' # ./Gen3_GloomyGothic_R1_Intro_03_BankMayor.mws.yaml
-    # ../en-US.restext:340 | "Close"
+    # ../en-US.restext:334 | "Close"
     okay: 'restext://UIButton_Close'
     snapshot: true
     header:
@@ -85,6 +76,6 @@ nodes:
       in: 'nonMembers'
       do:
       - type: 'text'
-        # ../en-US.restext:1191 | "{playerName[player]} III ..."
+        # ../en-US.restext:1185 | "{playerName[player]} III ..."
         value: 'restext://Gen3_GloomyGothic_R1_Intro_02_Consequences_Directive_GainCreepy'
       - type: 'break'

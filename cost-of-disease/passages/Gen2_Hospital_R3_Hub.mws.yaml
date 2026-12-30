@@ -2,31 +2,50 @@
 ---
 format: 'mws/0.6'
 passage_id: 'Gen2_Hospital_R3_Hub'
-# ../en-US.restext:333 | "THRIVING IN ADVERSITY"
+# ../en-US.restext:327 | "THRIVING IN ADVERSITY"
 title: 'restext://Title_ThrivingInAdversity'
-# ../en-US.restext:321 | "Late Years"
+# ../en-US.restext:315 | "Late Years"
 subtitle: 'restext://Title_LateYears'
 tags:
 - 'HUB'
 layout: 'hub_late'
 nodes:
+- type: 'switch'
+  on: 'symposiumField'
+  cases:
+  - match: 'biology'
+    nodes:
+    - type: 'let'
+      var: 'symposiumFieldText'
+      # ../en-US.restext:114 | "Biology"
+      expr: '"restext://Focus_Biology"'
+  - match: 'chemistry'
+    nodes:
+    - type: 'let'
+      var: 'symposiumFieldText'
+      # ../en-US.restext:117 | "Chemistry"
+      expr: '"restext://Focus_Chemistry"'
+  default:
+  - type: 'let'
+    var: 'symposiumFieldText'
+    # ../en-US.restext:120 | "Engineering"
+    expr: '"restext://Focus_Engineering"'
 # ../.source/TheCostofDisease_Eng_v10.cs:5011
 - type: 'assign'
   var: 'round'
   expr: '9'
 # ../.source/TheCostofDisease_Eng_v10.cs:5014
 - type: 'conditional'
-  # ../en-US.restext:26 | "yes"
-  if: 'universityBuilt == "restext://YesNo_Yes"'
+  if: 'symposiumOutcome == "success"'
   then:
   # ../.source/TheCostofDisease_Eng_v10.cs:5016
   - type: 'conditional'
-    if: 'hospitalSetupShown == 0'
+    if: '!hospitalSetupShown'
     then:
     # ../.source/TheCostofDisease_Eng_v10.cs:5020
     - type: 'popup'
       layout: 'setup'
-      # ../en-US.restext:339 | "Accept"
+      # ../en-US.restext:333 | "Accept"
       okay: 'restext://UIButton_Accept'
       header:
       # ../.source/TheCostofDisease_Eng_v10.cs:5024
@@ -36,38 +55,37 @@ nodes:
       content:
       # ../.source/TheCostofDisease_Eng_v10.cs:5026
       - type: 'conditional'
-        # ../en-US.restext:190 | "bank"
-        if: 'mayorsBuilding == "restext://Location_Bank_Lower"'
+        if: 'mayorsBuilding == "bank"'
         then:
         # ../.source/TheCostofDisease_Eng_v10.cs:5028
         - type: 'text'
-          # ../en-US.restext:605 | "Turn to page **6** of the..."
+          # ../en-US.restext:599 | "Turn to page **6** of the..."
           value: 'restext://Gen2_Hospital_R3_Hub_Directive_TurnToPageSix'
         else:
         # ../.source/TheCostofDisease_Eng_v10.cs:5038
         - type: 'text'
-          # ../en-US.restext:604 | "Turn to page **7** of the..."
+          # ../en-US.restext:598 | "Turn to page **7** of the..."
           value: 'restext://Gen2_Hospital_R3_Hub_Directive_TurnToPageSeven'
 # ../.source/TheCostofDisease_Eng_v10.cs:5052
 - type: 'section'
-  # ../en-US.restext:133 | "{icon:storybook} **Board ..."
+  # ../en-US.restext:129 | "{icon:storybook} **Board ..."
   title: 'restext://Heading_BoardOfTrustees'
   style: 'hub-card'
   content:
   # ../.source/TheCostofDisease_Eng_v10.cs:5062
   - type: 'text'
-    # ../en-US.restext:179 | "All players MUST place th..."
+    # ../en-US.restext:175 | "All players MUST place th..."
     value: 'restext://Directive_AllPlayersMustVisitHospital'
   # ../.source/TheCostofDisease_Eng_v10.cs:5069
   - type: 'break'
     style: 'paragraph'
   # ../.source/TheCostofDisease_Eng_v10.cs:5071
   - type: 'text'
-    # ../en-US.restext:178 | "The **first time** you vi..."
+    # ../en-US.restext:174 | "The **first time** you vi..."
     value: 'restext://Directive_FirstHospitalVisit_Lead'
   # ../.source/TheCostofDisease_Eng_v10.cs:5072
   - type: 'link'
-    # ../en-US.restext:29 | "click here to confirm."
+    # ../en-US.restext:27 | "click here to confirm."
     label: 'restext://Click_Confirm'
     target: 'Gen2_Hospital_HospitalVisit_01_SignIn' # ./Gen2_Hospital_HospitalVisit_01_SignIn.mws.yaml
     snapshot: true
@@ -78,62 +96,63 @@ nodes:
 - type: 'switch'
   on: 'cureOutcome'
   cases:
-  - match: 0
+  - match: ''
     nodes:
     # ../.source/TheCostofDisease_Eng_v10.cs:5080
     - type: 'section'
-      # ../en-US.restext:171 | "{icon:storybook} **The Cure**"
+      # ../en-US.restext:167 | "{icon:storybook} **The Cure**"
       title: 'restext://Heading_TheCure'
       style: 'hub-card'
       content:
       # ../.source/TheCostofDisease_Eng_v10.cs:5089
       - type: 'text'
-        # ../en-US.restext:107 | "Whenever a player complet..."
+        # ../en-US.restext:105 | "Whenever a player complet..."
         value: 'restext://Disease_YellowFeverInoculation_Lead'
       # ../.source/TheCostofDisease_Eng_v10.cs:5094
       - type: 'link'
-        # ../en-US.restext:49 | "click here for a special ..."
+        # ../en-US.restext:47 | "click here for a special ..."
         label: 'restext://Click_HereForSpecialMessage_Period'
         target: 'Gen2_Hospital_YellowFeverCure_01_PlayerSelect' # ./Gen2_Hospital_YellowFeverCure_01_PlayerSelect.mws.yaml
         snapshot: true
-  - match: 1
+  - match: 'yellowFeverCure'
     nodes:
     # ../.source/TheCostofDisease_Eng_v10.cs:5101
     - type: 'section'
-      # ../en-US.restext:173 | "{icon:storybook} **The Pa..."
+      # ../en-US.restext:169 | "{icon:storybook} **The Pa..."
       title: 'restext://Heading_ThePanacea'
       style: 'hub-card'
       content:
       # ../.source/TheCostofDisease_Eng_v10.cs:5110
       - type: 'text'
-        # ../en-US.restext:606 | "Whenever a player complet..."
+        # ../en-US.restext:600 | "Whenever a player complet..."
         value: 'restext://Gen2_Hospital_R3_Hub_Directive_Panacea_Fragment'
       # ../.source/TheCostofDisease_Eng_v10.cs:5115
       - type: 'link'
-        # ../en-US.restext:50 | "click here for a special ..."
+        # ../en-US.restext:48 | "click here for a special ..."
         label: 'restext://Click_HereForSpecialMessage_Ellipsis'
         target: 'Gen2_Hospital_Panacea_01_PlayerSelect' # ./Gen2_Hospital_Panacea_01_PlayerSelect.mws.yaml
         snapshot: true
+  default: []
 # ../.source/TheCostofDisease_Eng_v10.cs:5118
 - type: 'break'
   style: 'paragraph'
 # ../.source/TheCostofDisease_Eng_v10.cs:5120
 - type: 'conditional'
-  if: 'thirtyFiveVPReached == 0'
+  if: '!thirtyFiveVPReached'
   then:
   # ../.source/TheCostofDisease_Eng_v10.cs:5125
   - type: 'section'
-    # ../en-US.restext:175 | "{icon:storybook} **Victor..."
+    # ../en-US.restext:171 | "{icon:storybook} **Victor..."
     title: 'restext://Heading_VictoryAhead'
     style: 'hub-card'
     content:
     # ../.source/TheCostofDisease_Eng_v10.cs:5134
     - type: 'text'
-      # ../en-US.restext:102 | "If a player reaches or pa..."
+      # ../en-US.restext:100 | "If a player reaches or pa..."
       value: 'restext://Directive_VPTrack35_Lead'
     # ../.source/TheCostofDisease_Eng_v10.cs:5136
     - type: 'link'
-      # ../en-US.restext:51 | "click here for a special ..."
+      # ../en-US.restext:49 | "click here for a special ..."
       label: 'restext://Click_HereForSpecialMessage'
       target: 'Gen2_Hospital_ThirtyFiveVP' # ./Gen2_Hospital_ThirtyFiveVP.mws.yaml
       snapshot: true
@@ -145,21 +164,23 @@ nodes:
   style: 'paragraph'
 # ../.source/TheCostofDisease_Eng_v10.cs:5143
 - type: 'conditional'
-  if: 'scienceAdvancementClaimed == 0'
+  if: '!scienceAdvancementClaimed'
   then:
   # ../.source/TheCostofDisease_Eng_v10.cs:5147
   - type: 'section'
-    # ../en-US.restext:167 | "{icon:storybook} **Scient..."
+    # ../en-US.restext:163 | "{icon:storybook} **Scient..."
     title: 'restext://Heading_ScientificAdvances'
     style: 'hub-card'
     content:
     # ../.source/TheCostofDisease_Eng_v10.cs:5156
     - type: 'text'
-      # ../en-US.restext:103 | "If a player completes a t..."
+      # ../en-US.restext:101 | "If a player completes a t..."
       value: 'restext://Disease_3Experiments_Lead'
+      lets:
+      - 'symposiumFieldText'
     # ../.source/TheCostofDisease_Eng_v10.cs:5159
     - type: 'link'
-      # ../en-US.restext:607 | "Click here for a special ..."
+      # ../en-US.restext:601 | "Click here for a special ..."
       label: 'restext://Gen2_Hospital_R3_Hub_Click_ScientificAdvances'
       target: 'Gen2_Hospital_ThreeExperiments_01_PlayerSelect' # ./Gen2_Hospital_ThreeExperiments_01_PlayerSelect.mws.yaml
       snapshot: true
@@ -168,17 +189,17 @@ nodes:
   style: 'paragraph'
 # ../.source/TheCostofDisease_Eng_v10.cs:5168
 - type: 'section'
-  # ../en-US.restext:608 | "{icon:storybook} **The Se..."
+  # ../en-US.restext:602 | "{icon:storybook} **The Se..."
   title: 'restext://Gen2_Hospital_R3_Hub_Heading_Secret'
   style: 'hub-card'
   content:
   # ../.source/TheCostofDisease_Eng_v10.cs:5178
   - type: 'text'
-    # ../en-US.restext:88 | "If any player reaches the..."
+    # ../en-US.restext:86 | "If any player reaches the..."
     value: 'restext://Directive_JournalTrackLevel3_Lead'
   # ../.source/TheCostofDisease_Eng_v10.cs:5180
   - type: 'link'
-    # ../en-US.restext:609 | "click here for a reward..."
+    # ../en-US.restext:603 | "click here for a reward..."
     label: 'restext://Gen2_Hospital_R3_Hub_Click_Secret'
     target: 'Gen2_Hospital_Infinity_01_PlayerSelect' # ./Gen2_Hospital_Infinity_01_PlayerSelect.mws.yaml
     snapshot: true
@@ -188,10 +209,10 @@ nodes:
   # ../.source/TheCostofDisease_Eng_v10.cs:5185
   - type: 'popup'
     layout: 'end_of_round'
-    # ../en-US.restext:36 | "Click here at the end of ..."
+    # ../en-US.restext:34 | "Click here at the end of ..."
     label: 'restext://Click_EndGeneration_Continue'
     target: 'Gen2_Hospital_R3_GenerationEnd_01_NoVisitPenalty' # ./Gen2_Hospital_R3_GenerationEnd_01_NoVisitPenalty.mws.yaml
-    # ../en-US.restext:344 | "End of Round"
+    # ../en-US.restext:338 | "End of Round"
     okay: 'restext://UIButton_EndOfRound'
     onclose:
     - type: 'assign'
@@ -200,10 +221,10 @@ nodes:
     snapshot: true
     content:
     - type: 'text'
-      # ../en-US.restext:295 | "The Late Years of the Sec..."
+      # ../en-US.restext:289 | "The Late Years of the Sec..."
       value: 'restext://Round_GenerationII_LateEnded'
     - type: 'break'
       style: 'paragraph'
     - type: 'text'
-      # ../en-US.restext:290 | "Perform any End of Round ..."
+      # ../en-US.restext:284 | "Perform any End of Round ..."
       value: 'restext://Round_EndOfRoundActions_Rule'

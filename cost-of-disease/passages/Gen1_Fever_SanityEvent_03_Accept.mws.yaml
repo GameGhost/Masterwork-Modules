@@ -2,18 +2,17 @@
 ---
 format: 'mws/0.6'
 passage_id: 'Gen1_Fever_SanityEvent_03_Accept'
-# ../en-US.restext:1905 | "Vacation Offer Accepted"
+# ../en-US.restext:1899 | "Vacation Offer Accepted"
 title: 'restext://Gen1_Fever_SanityEvent_03_Accept_Title'
 layout: 'narration'
 nodes:
 # ../.source/TheCostofDisease_Eng_v10.cs:30701
 - type: 'assign'
-  var: 'vacationOfferAccepted'
-  # ../en-US.restext:26 | "yes"
-  expr: '"restext://YesNo_Yes"'
+  var: 'vacationOfferResponse'
+  expr: '"accepted"'
 # ../.source/TheCostofDisease_Eng_v10.cs:30703
 - type: 'text'
-  # ../en-US.restext:1906 | "Perhaps the weight of the..."
+  # ../en-US.restext:1900 | "Perhaps the weight of the..."
   value: 'restext://Gen1_Fever_SanityEvent_03_Accept_Narrative'
 # ../.source/TheCostofDisease_Eng_v10.cs:30710
 - type: 'break'
@@ -21,10 +20,10 @@ nodes:
 # ../.source/TheCostofDisease_Eng_v10.cs:30714
 - type: 'popup'
   layout: 'setup'
-  # ../en-US.restext:31 | "Click to continue..."
+  # ../en-US.restext:29 | "Click to continue..."
   label: 'restext://Click_ToContinue'
   target: '${round == 1 ? "Gen1_Fever_R1_Hub" : round == 2 ? "Gen1_Fever_R2_Hub" : "Gen1_Fever_R3_Hub"}' # ./Gen1_Fever_R1_Hub.mws.yaml, ./Gen1_Fever_R2_Hub.mws.yaml, ./Gen1_Fever_R3_Hub.mws.yaml
-  # ../en-US.restext:340 | "Close"
+  # ../en-US.restext:334 | "Close"
   okay: 'restext://UIButton_Close'
   snapshot: true
   header:
@@ -36,24 +35,24 @@ nodes:
   # ../.source/TheCostofDisease_Eng_v10.cs:30722
   - type: 'assign'
     var: 'sanityEventResolved'
-    expr: '1'
+    expr: 'true'
   # ../.source/TheCostofDisease_Eng_v10.cs:30730
   - type: 'break'
   # ../.source/TheCostofDisease_Eng_v10.cs:30733
   - type: 'text'
-    # ../en-US.restext:1907 | "**Pay $1. Gain 1 Knowledg..."
+    # ../en-US.restext:1901 | "**Pay $1. Gain 1 Knowledg..."
     value: 'restext://Gen1_Fever_SanityEvent_03_Accept_Directive_01'
   # ../.source/TheCostofDisease_Eng_v10.cs:30740
   - type: 'break'
     style: 'paragraph'
   # ../.source/TheCostofDisease_Eng_v10.cs:30742
   - type: 'text'
-    # ../en-US.restext:1908 | "Then, you may discard a *..."
+    # ../en-US.restext:1902 | "Then, you may discard a *..."
     value: 'restext://Gen1_Fever_SanityEvent_03_Accept_Directive_02'
   # ../.source/TheCostofDisease_Eng_v10.cs:30755
   - type: 'break'
     style: 'paragraph'
   # ../.source/TheCostofDisease_Eng_v10.cs:30757
   - type: 'text'
-    # ../en-US.restext:1909 | "Then, return the {icon:st..."
+    # ../en-US.restext:1903 | "Then, return the {icon:st..."
     value: 'restext://Gen1_Fever_SanityEvent_03_Accept_Directive_03'

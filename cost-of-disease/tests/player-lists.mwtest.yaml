@@ -48,7 +48,7 @@ tests:
     playerCount: 2
     players: ['A', 'B']
     playerName: { A: 'Ada', B: 'Ben' }
-    winningFaction: 'restext://Faction_OrderOfStHubertus_Plain'
+    winningFaction: 'wolves'
   draws:
     Gen3_Prosperity_R1_Intro_02_HuntSetup_HuntOrder: ['B', 'A']
   steps:
@@ -62,7 +62,7 @@ tests:
     playerCount: 3
     players: ['A', 'B', 'C']
     playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
-    winningFaction: 'restext://Faction_OrderOfStHubertus_Plain'
+    winningFaction: 'wolves'
   draws:
     Gen3_Prosperity_R1_Intro_02_HuntSetup_HuntOrder: ['C', 'A', 'B']
   steps:
@@ -76,7 +76,7 @@ tests:
     playerCount: 4
     players: ['A', 'B', 'C', 'D']
     playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
-    winningFaction: 'restext://Faction_OrderOfStHubertus_Plain'
+    winningFaction: 'wolves'
   draws:
     Gen3_Prosperity_R1_Intro_02_HuntSetup_HuntOrder: ['D', 'B', 'A', 'C']
   steps:
@@ -552,7 +552,7 @@ tests:
     playerCount: 2
     players: ['A', 'B']
     playerName: { A: 'Ada', B: 'Ben' }
-    masterworkType: { B: 'robot', C: 'robot', D: 'robot' }
+    masterwork: { B: { type: 'robot' }, C: { type: 'robot' }, D: { type: 'robot' } }
   steps:
   - expect:
       offers: [{ target: 'Gen3_NoUniversity_MasterworkRecipe_02_Recipe', with: { player: 'A' } }, { target: 'Gen3_NoUniversity_MasterworkRecipe_02_Recipe', with: { player: 'B' } }]
@@ -567,7 +567,7 @@ tests:
     playerCount: 3
     players: ['A', 'B', 'C']
     playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
-    masterworkType: { B: 'robot', C: 'robot', D: 'robot' }
+    masterwork: { B: { type: 'robot' }, C: { type: 'robot' }, D: { type: 'robot' } }
   steps:
   - expect:
       offers: [{ target: 'Gen3_NoUniversity_MasterworkRecipe_02_Recipe', with: { player: 'A' } }, { target: 'Gen3_NoUniversity_MasterworkRecipe_02_Recipe', with: { player: 'B' } }, { target: 'Gen3_NoUniversity_MasterworkRecipe_02_Recipe', with: { player: 'C' } }]
@@ -582,7 +582,7 @@ tests:
     playerCount: 4
     players: ['A', 'B', 'C', 'D']
     playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
-    masterworkType: { B: 'robot', C: 'robot', D: 'robot' }
+    masterwork: { B: { type: 'robot' }, C: { type: 'robot' }, D: { type: 'robot' } }
   steps:
   - expect:
       offers: [{ target: 'Gen3_NoUniversity_MasterworkRecipe_02_Recipe', with: { player: 'A' } }, { target: 'Gen3_NoUniversity_MasterworkRecipe_02_Recipe', with: { player: 'B' } }, { target: 'Gen3_NoUniversity_MasterworkRecipe_02_Recipe', with: { player: 'C' } }, { target: 'Gen3_NoUniversity_MasterworkRecipe_02_Recipe', with: { player: 'D' } }]
@@ -597,7 +597,7 @@ tests:
     playerCount: 2
     players: ['A', 'B']
     playerName: { A: 'Ada', B: 'Ben' }
-    masterworkType: { B: 'robot', C: 'robot', D: 'robot' }
+    masterwork: { B: { type: 'robot' }, C: { type: 'robot' }, D: { type: 'robot' } }
   steps:
   - expect:
       offers: [{ target: 'Gen3_NoUniversity_MasterworkComplete_02_Confirm', with: { player: 'A' } }, { target: 'Gen3_NoUniversity_MasterworkComplete_02_Confirm', with: { player: 'B' } }]
@@ -612,7 +612,7 @@ tests:
     playerCount: 3
     players: ['A', 'B', 'C']
     playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
-    masterworkType: { B: 'robot', C: 'robot', D: 'robot' }
+    masterwork: { B: { type: 'robot' }, C: { type: 'robot' }, D: { type: 'robot' } }
   steps:
   - expect:
       offers: [{ target: 'Gen3_NoUniversity_MasterworkComplete_02_Confirm', with: { player: 'A' } }, { target: 'Gen3_NoUniversity_MasterworkComplete_02_Confirm', with: { player: 'B' } }, { target: 'Gen3_NoUniversity_MasterworkComplete_02_Confirm', with: { player: 'C' } }]
@@ -627,7 +627,7 @@ tests:
     playerCount: 4
     players: ['A', 'B', 'C', 'D']
     playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
-    masterworkType: { B: 'robot', C: 'robot', D: 'robot' }
+    masterwork: { B: { type: 'robot' }, C: { type: 'robot' }, D: { type: 'robot' } }
   steps:
   - expect:
       offers: [{ target: 'Gen3_NoUniversity_MasterworkComplete_02_Confirm', with: { player: 'A' } }, { target: 'Gen3_NoUniversity_MasterworkComplete_02_Confirm', with: { player: 'B' } }, { target: 'Gen3_NoUniversity_MasterworkComplete_02_Confirm', with: { player: 'C' } }, { target: 'Gen3_NoUniversity_MasterworkComplete_02_Confirm', with: { player: 'D' } }]
@@ -672,7 +672,7 @@ tests:
     playerCount: 2
     players: ['A', 'B']
     playerName: { A: 'Ada', B: 'Ben' }
-    joinedFaction: { A: 'restext://Faction_Wolves_Lower' }
+    joinedFaction: { A: 'wolves' }
   steps:
   - expect:
       offers: [{ target: '${nextPassage}', with: { player: 'A' } }, { target: '${nextPassage}', with: { player: 'B' } }]
@@ -687,7 +687,7 @@ tests:
     playerCount: 2
     players: ['A', 'B']
     playerName: { A: 'Ada', B: 'Ben' }
-    joinedFaction: { B: 'restext://Faction_Wolves_Lower' }
+    joinedFaction: { B: 'wolves' }
   steps:
   - follow: { target: '${nextPassage}', with: { player: 'B' } }
   - expect:
@@ -730,7 +730,7 @@ tests:
     playerCount: 3
     players: ['A', 'B', 'C']
     playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
-    joinedFaction: { A: 'restext://Faction_Wolves_Lower' }
+    joinedFaction: { A: 'wolves' }
   steps:
   - expect:
       offers: [{ target: '${nextPassage}', with: { player: 'A' } }, { target: '${nextPassage}', with: { player: 'B' } }, { target: '${nextPassage}', with: { player: 'C' } }]
@@ -745,7 +745,7 @@ tests:
     playerCount: 3
     players: ['A', 'B', 'C']
     playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
-    joinedFaction: { C: 'restext://Faction_Wolves_Lower' }
+    joinedFaction: { C: 'wolves' }
   steps:
   - follow: { target: '${nextPassage}', with: { player: 'C' } }
   - expect:
@@ -788,7 +788,7 @@ tests:
     playerCount: 4
     players: ['A', 'B', 'C', 'D']
     playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
-    joinedFaction: { A: 'restext://Faction_Wolves_Lower' }
+    joinedFaction: { A: 'wolves' }
   steps:
   - expect:
       offers: [{ target: '${nextPassage}', with: { player: 'A' } }, { target: '${nextPassage}', with: { player: 'B' } }, { target: '${nextPassage}', with: { player: 'C' } }, { target: '${nextPassage}', with: { player: 'D' } }]
@@ -803,7 +803,7 @@ tests:
     playerCount: 4
     players: ['A', 'B', 'C', 'D']
     playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
-    joinedFaction: { D: 'restext://Faction_Wolves_Lower' }
+    joinedFaction: { D: 'wolves' }
   steps:
   - follow: { target: '${nextPassage}', with: { player: 'D' } }
   - expect:

@@ -9,10 +9,10 @@ tests:
     players: ['A', 'B', 'C']
     playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
     investigator: 'B'
-    spotABuilding: 'restext://Building_HardwareStore'
-    spotBBuilding: 'restext://Building_PetStore'
-    spotCBuilding: 'restext://Building_BookStore'
-    investigatedBuilding: 'restext://Building_PetStore'
+    spotABuilding: 'hardwareStore'
+    spotBBuilding: 'petStore'
+    spotCBuilding: 'bookStore'
+    investigatedBuilding: 'petStore'
   steps:
   - expect:
       shows: [Gen2_Devastation_Investigation_02_Discovery_Heading]
@@ -32,10 +32,10 @@ tests:
     players: ['A', 'B']
     playerName: { A: 'Ada', B: 'Ben' }
     investigator: 'A'
-    spotABuilding: 'restext://Building_HardwareStore'
-    spotBBuilding: 'restext://Building_PetStore'
-    spotCBuilding: 'restext://Building_BookStore'
-    investigatedBuilding: 'restext://Building_HardwareStore'
+    spotABuilding: 'hardwareStore'
+    spotBBuilding: 'petStore'
+    spotCBuilding: 'bookStore'
+    investigatedBuilding: 'hardwareStore'
   steps:
   - follow: Choice_Truth_Hidden
   - expect:
@@ -65,7 +65,7 @@ tests:
     players: ['A', 'B', 'C', 'D']
     playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
     investigationCount: { A: 1, B: 0, C: 3, D: 2 }
-    huntersAlignment: 'restext://Alignment_Good'
+    huntersAlignment: 'good'
   steps:
   - expect:
       passage: Gen2_Devastation_R3_GenerationEnd_02_MostInvestigations
@@ -79,7 +79,7 @@ tests:
     players: ['A', 'B', 'C']
     playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
     investigationCount: { A: 2, B: 0, C: 2 }
-    huntersAlignment: 'restext://Alignment_Good'
+    huntersAlignment: 'good'
   steps:
   - expect:
       passage: Gen2_Devastation_R3_GenerationEnd_03_StasisChamber
@@ -113,8 +113,8 @@ tests:
     playerCount: 3
     players: ['A', 'B', 'C']
     playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
-    joinedFaction: { A: 'restext://Faction_Hunters_Lower', C: 'restext://Faction_Wolves_Lower' }
-    winningFaction: 'restext://Faction_OrderOfStHubertus_Plain'
+    joinedFaction: { A: 'hunters', C: 'wolves' }
+    winningFaction: 'wolves'
   steps:
   - expect:
       shows: [{ key: Gen2_Devastation_R3_GenerationEnd_06_RewardForService_Directive_FactionReward, with: { player: 'C' } }]
@@ -128,8 +128,8 @@ tests:
     playerCount: 3
     players: ['A', 'B', 'C']
     playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
-    joinedFaction: { A: 'restext://Faction_Hunters_Lower', C: 'restext://Faction_Wolves_Lower' }
-    winningFaction: 'restext://Faction_FraternityOfHunters_Plain'
+    joinedFaction: { A: 'hunters', C: 'wolves' }
+    winningFaction: 'hunters'
   steps:
   - expect:
       shows:
@@ -143,8 +143,8 @@ tests:
     playerCount: 2
     players: ['A', 'B']
     playerName: { A: 'Ada', B: 'Ben' }
-    joinedFaction: { A: 'restext://Faction_Wolves_Lower', B: 'restext://Faction_Wolves_Lower' }
-    winningFaction: 'restext://Faction_OrderOfStHubertus_Plain'
+    joinedFaction: { A: 'wolves', B: 'wolves' }
+    winningFaction: 'wolves'
   steps:
   - expect:
       hides: [Gen3_GloomyGothic_R1_Intro_02_Consequences_Directive_GainCreepy]
@@ -156,10 +156,10 @@ tests:
     playerCount: 3
     players: ['A', 'B', 'C']
     playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
-    joinedFaction: { B: 'restext://Faction_Hunters_Lower', C: 'restext://Faction_Wolves_Lower' }
+    joinedFaction: { B: 'hunters', C: 'wolves' }
     huntersJoinedCount: 1
     wolvesJoinedCount: 1
-    winningFaction: 'restext://Faction_OrderOfStHubertus_Plain'
+    winningFaction: 'wolves'
   steps:
   - expect:
       shows: [{ key: Gen3_GloomyGothic_R1_Intro_05_LosingFactionAid_Directive_GainServant, with: { player: 'B' } }]
@@ -173,10 +173,10 @@ tests:
     playerCount: 3
     players: ['A', 'B', 'C']
     playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
-    joinedFaction: { B: 'restext://Faction_Hunters_Lower', C: 'restext://Faction_Wolves_Lower' }
+    joinedFaction: { B: 'hunters', C: 'wolves' }
     huntersJoinedCount: 1
     wolvesJoinedCount: 1
-    winningFaction: 'restext://Faction_FraternityOfHunters_Plain'
+    winningFaction: 'hunters'
   steps:
   - expect:
       shows: [{ key: Gen3_GloomyGothic_R1_Intro_05_LosingFactionAid_Directive_GainServant, with: { player: 'C' } }]
@@ -188,10 +188,10 @@ tests:
     playerCount: 3
     players: ['A', 'B', 'C']
     playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
-    joinedFaction: { A: 'restext://Faction_Wolves_Lower', B: 'restext://Faction_Hunters_Lower' }
+    joinedFaction: { A: 'wolves', B: 'hunters' }
     huntersJoinedCount: 1
     wolvesJoinedCount: 1
-    winningFaction: 'restext://Faction_FraternityOfHunters_Plain'
+    winningFaction: 'hunters'
   steps:
   - expect:
       shows: [{ key: Gen3_Prosperity_R1_Intro_03_Forgiveness_Directive_GainCreepy, with: { player: 'A' } }]
@@ -206,9 +206,9 @@ tests:
     players: ['A', 'B']
     playerName: { A: 'Ada', B: 'Ben' }
     creepyEventPlayer: 'B'
-    joinedFaction: { B: 'restext://Faction_Wolves_Lower' }
-    wolvesAlignment: 'restext://Alignment_Evil'
-    huntersAlignment: 'restext://Alignment_Good'
+    joinedFaction: { B: 'wolves' }
+    wolvesAlignment: 'evil'
+    huntersAlignment: 'good'
   steps:
   - expect:
       shows: [Gen2_Devastation_R2_CreepyAcceptanceVisit_01_Visit_Narrative_DebtForgiven]
@@ -223,9 +223,9 @@ tests:
     players: ['A', 'B']
     playerName: { A: 'Ada', B: 'Ben' }
     creepyEventPlayer: 'A'
-    joinedFaction: { A: 'restext://Faction_Hunters_Lower', B: 'restext://Faction_Wolves_Lower' }
-    wolvesAlignment: 'restext://Alignment_Evil'
-    huntersAlignment: 'restext://Alignment_Good'
+    joinedFaction: { A: 'hunters', B: 'wolves' }
+    wolvesAlignment: 'evil'
+    huntersAlignment: 'good'
   steps:
   - expect:
       shows: [Gen2_Devastation_R2_CreepyAcceptanceVisit_01_Visit_Directive_WolvesEvil_LoseOneVP]
@@ -238,9 +238,13 @@ tests:
     players: ['A', 'B']
     playerName: { A: 'Ada', B: 'Ben' }
     envelopePassword: 'Moon'
-    letterCardNumbers: [6, 2, 4, 1, 3, 5]
-    letterCardHolders: ['A', 'B', 'A', 'A', 'B']
-    wolvesAlignment: 'restext://Alignment_Good'
+    letterCards:
+    - { number: 6, holder: 'A' }
+    - { number: 2, holder: 'B' }
+    - { number: 4, holder: 'A' }
+    - { number: 1, holder: 'A' }
+    - { number: 3, holder: 'B' }
+    wolvesAlignment: 'good'
   steps:
   - expect:
       passage: Gen2_Devastation_R1_SecretMeeting_04_WolvesLetter2
@@ -248,7 +252,7 @@ tests:
       shows: [Narrative_Letter_HubertusMeeting]
   - follow: Faction_JoinPledgeService
   - expect:
-      vars: { joinedFaction: { A: '', B: 'restext://Faction_Wolves_Lower' } }
+      vars: { joinedFaction: { A: '', B: 'wolves' } }
 
 - name: 'The password for the letter nobody holds fails'
   start: Gen2_Devastation_R1_SecretMeeting_03_PasswordCheck
@@ -257,8 +261,12 @@ tests:
     players: ['A', 'B']
     playerName: { A: 'Ada', B: 'Ben' }
     envelopePassword: 'cross'
-    letterCardNumbers: [6, 2, 4, 1, 3, 5]
-    letterCardHolders: ['A', 'B', 'A', 'A', 'B']
+    letterCards:
+    - { number: 6, holder: 'A' }
+    - { number: 2, holder: 'B' }
+    - { number: 4, holder: 'A' }
+    - { number: 1, holder: 'A' }
+    - { number: 3, holder: 'B' }
   steps:
   - expect:
       passage: Gen2_Devastation_R1_SecretMeeting_05_Failed
@@ -275,7 +283,7 @@ tests:
   steps:
   - follow: Gen2_Devastation_StableHand_03_JoinHunters_Choice_PledgeService
   - expect:
-      vars: { joinedFaction: { A: '', B: 'restext://Faction_Hunters_Lower' }, huntersJoinedCount: 1 }
+      vars: { joinedFaction: { A: '', B: 'hunters' }, huntersJoinedCount: 1 }
 
 - name: 'With the university, only immortal players retrieve a Caretaker'
   start: Gen3_University_R1_Intro_03_Immortality
@@ -340,9 +348,9 @@ tests:
     playerCount: 2
     players: ['A', 'B']
     playerName: { A: 'Ada', B: 'Ben' }
-    joinedFaction: { A: 'restext://Faction_Wolves_Lower' }
+    joinedFaction: { A: 'wolves' }
     wolvesJoinedCount: 1
-    winningFaction: 'restext://Faction_FraternityOfHunters_Plain'
+    winningFaction: 'hunters'
   steps:
   - expect:
       passage: Gen3_Prosperity_R1_Intro_03_Forgiveness
@@ -357,9 +365,9 @@ tests:
     playerCount: 2
     players: ['A', 'B']
     playerName: { A: 'Ada', B: 'Ben' }
-    joinedFaction: { A: 'restext://Faction_Hunters_Lower' }
+    joinedFaction: { A: 'hunters' }
     huntersJoinedCount: 1
-    winningFaction: 'restext://Faction_FraternityOfHunters_Plain'
+    winningFaction: 'hunters'
   steps:
   - expect:
       shows: [Gen3_Prosperity_R1_Intro_03_Forgiveness_Narrative_04]
@@ -373,7 +381,7 @@ tests:
     playerCount: 2
     players: ['A', 'B']
     playerName: { A: 'Ada', B: 'Ben' }
-    winningFaction: 'restext://Faction_FraternityOfHunters_Plain'
+    winningFaction: 'hunters'
   steps:
   - expect:
       passage: Gen3_Prosperity_R1_Intro_04_EquitableValues

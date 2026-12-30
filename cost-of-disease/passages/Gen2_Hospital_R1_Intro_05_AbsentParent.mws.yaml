@@ -2,53 +2,45 @@
 ---
 format: 'mws/0.6'
 passage_id: 'Gen2_Hospital_R1_Intro_05_AbsentParent'
-# ../en-US.restext:310 | "Absent Parent"
+# ../en-US.restext:304 | "Absent Parent"
 title: 'restext://Title_AbsentParent'
 layout: 'narration'
 nodes:
 # ../.source/TheCostofDisease_Eng_v10.cs:31368
 - type: 'conditional'
-  # ../en-US.restext:26 | "yes"
-  if: 'vacationOfferAccepted == "restext://YesNo_Yes"'
+  if: 'vacationOfferResponse == "accepted"'
   then:
   # ../.source/TheCostofDisease_Eng_v10.cs:31377
   - type: 'text'
-    # ../en-US.restext:305 | "**Carefully hand this sto..."
+    # ../en-US.restext:299 | "**Carefully hand this sto..."
     value: 'restext://Storybook_HandToSanityEventPlayer'
   # ../.source/TheCostofDisease_Eng_v10.cs:31391
-  - type: 'conditional'
-    if: 'Gen2_Hospital_R1_Intro_05_AbsentParent_next == "" || Gen2_Hospital_R1_Intro_05_AbsentParent_next == 0'
-    then:
-    # ../.source/TheCostofDisease_Eng_v10.cs:31393
-    - type: 'assign'
-      var: 'Gen2_Hospital_R1_Intro_05_AbsentParent_next'
-      expr: 'rand_between(1, 2, "Gen2_Hospital_R1_Intro_05_AbsentParent_Next")'
   # ../.source/TheCostofDisease_Eng_v10.cs:31381
   - type: 'break'
     style: 'paragraph'
   # ../.source/TheCostofDisease_Eng_v10.cs:31383
   - type: 'text'
-    # ../en-US.restext:1938 | "An investment in a summer..."
+    # ../en-US.restext:1932 | "An investment in a summer..."
     value: 'restext://Gen2_Hospital_R1_Intro_05_AbsentParent_Narrative'
   # ../.source/TheCostofDisease_Eng_v10.cs:31395
-  - type: 'assign'
+  - type: 'let'
     var: 'absentParentOutcome'
-    expr: 'Gen2_Hospital_R1_Intro_05_AbsentParent_next'
+    expr: '["gainMaladjustment", "loseVP"][rand_between(0, 1, "Gen2_Hospital_R1_Intro_05_AbsentParent_Next")]'
   # ../.source/TheCostofDisease_Eng_v10.cs:31396
   - type: 'break'
     style: 'paragraph'
   # ../.source/TheCostofDisease_Eng_v10.cs:31400
   - type: 'popup'
     layout: 'setup'
-    # ../en-US.restext:31 | "Click to continue..."
+    # ../en-US.restext:29 | "Click to continue..."
     label: 'restext://Click_ToContinue'
     target: 'Gen2_Hospital_R1_Hub' # ./Gen2_Hospital_R1_Hub.mws.yaml
-    # ../en-US.restext:340 | "Close"
+    # ../en-US.restext:334 | "Close"
     okay: 'restext://UIButton_Close'
     snapshot: true
     header:
     - type: 'conditional'
-      if: 'absentParentOutcome == 1'
+      if: 'absentParentOutcome == "gainMaladjustment"'
       then:
       # ../.source/TheCostofDisease_Eng_v10.cs:31421
       - type: 'image'
@@ -61,20 +53,20 @@ nodes:
         style: 'setup-image'
     content:
     - type: 'conditional'
-      if: 'absentParentOutcome == 1'
+      if: 'absentParentOutcome == "gainMaladjustment"'
       then:
       # ../.source/TheCostofDisease_Eng_v10.cs:31422
       - type: 'break'
       # ../.source/TheCostofDisease_Eng_v10.cs:31423
       - type: 'text'
-        # ../en-US.restext:85 | "Gain a Maladjustment card..."
+        # ../en-US.restext:83 | "Gain a Maladjustment card..."
         value: 'restext://Directive_GainMaladjustmentCard'
       else:
       # ../.source/TheCostofDisease_Eng_v10.cs:31430
       - type: 'break'
       # ../.source/TheCostofDisease_Eng_v10.cs:31431
       - type: 'text'
-        # ../en-US.restext:354 | "Lose 3VP."
+        # ../en-US.restext:348 | "Lose 3VP."
         value: 'restext://VP_LoseThree'
   else:
   # ../.source/TheCostofDisease_Eng_v10.cs:31404

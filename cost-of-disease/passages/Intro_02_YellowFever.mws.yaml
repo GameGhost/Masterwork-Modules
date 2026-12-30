@@ -2,9 +2,9 @@
 ---
 format: 'mws/0.6'
 passage_id: 'Intro_02_YellowFever'
-# ../en-US.restext:398 | "Yellow Fever"
+# ../en-US.restext:392 | "Yellow Fever"
 title: 'restext://Intro_02_YellowFever_Title'
-# ../en-US.restext:399 | "GENERATION I"
+# ../en-US.restext:393 | "GENERATION I"
 subtitle: 'restext://Intro_02_YellowFever_Subtitle'
 tags:
 - 'INTRO'
@@ -12,74 +12,69 @@ layout: 'introduction'
 nodes:
 - type: 'audio_track'
   asset: 'audio://vo/scenario5start'
-  # ../en-US.restext:398 | "Yellow Fever"
+  # ../en-US.restext:392 | "Yellow Fever"
   title: 'restext://Intro_02_YellowFever_Title'
   autoplay: true
   bgm_behavior: 'pause'
 # ../.source/TheCostofDisease_Eng_v10.cs:2254
 - type: 'text'
-  # ../en-US.restext:400 | "The siblings' arrival to ..."
+  # ../en-US.restext:394 | "The siblings' arrival to ..."
   value: 'restext://Intro_02_YellowFever_Narrative_01'
 # ../.source/TheCostofDisease_Eng_v10.cs:2255
 - type: 'break'
   style: 'paragraph'
 # ../.source/TheCostofDisease_Eng_v10.cs:2257
 - type: 'text'
-  # ../en-US.restext:401 | "Upon reaching the village..."
+  # ../en-US.restext:395 | "Upon reaching the village..."
   value: 'restext://Intro_02_YellowFever_Narrative_02'
 # ../.source/TheCostofDisease_Eng_v10.cs:2258
 - type: 'break'
   style: 'paragraph'
 # ../.source/TheCostofDisease_Eng_v10.cs:2260
 - type: 'text'
-  # ../en-US.restext:402 | "The Yellow Fever had stru..."
+  # ../en-US.restext:396 | "The Yellow Fever had stru..."
   value: 'restext://Intro_02_YellowFever_Narrative_03'
 # ../.source/TheCostofDisease_Eng_v10.cs:2261
 - type: 'break'
   style: 'paragraph'
 # ../.source/TheCostofDisease_Eng_v10.cs:2263
 - type: 'text'
-  # ../en-US.restext:403 | "While the prevailing mood..."
+  # ../en-US.restext:397 | "While the prevailing mood..."
   value: 'restext://Intro_02_YellowFever_Narrative_04'
 # ../.source/TheCostofDisease_Eng_v10.cs:2264
 - type: 'break'
   style: 'paragraph'
 # ../.source/TheCostofDisease_Eng_v10.cs:2266
 - type: 'text'
-  # ../en-US.restext:404 | "As the kindred surveyed t..."
+  # ../en-US.restext:398 | "As the kindred surveyed t..."
   value: 'restext://Intro_02_YellowFever_Narrative_05'
 # ../.source/TheCostofDisease_Eng_v10.cs:2267
 - type: 'break'
   style: 'paragraph'
 # ../.source/TheCostofDisease_Eng_v10.cs:2269
 - type: 'link'
-  # ../en-US.restext:31 | "Click to continue..."
+  # ../en-US.restext:29 | "Click to continue..."
   label: 'restext://Click_ToContinue'
   target: 'Intro_03_DubiousBartering' # ./Intro_03_DubiousBartering.mws.yaml
   snapshot: true
 # ../.source/TheCostofDisease_Eng_v10.cs:2271
 - type: 'assign'
   var: 'wolvesAlignment'
-  # ../en-US.restext:20 | Alignment_Evil | "evil"
-  # ../en-US.restext:21 | Alignment_Good | "good"
-  expr: '["restext://Alignment_Evil", "restext://Alignment_Good"].shuffled("Intro_02_YellowFever_WolvesAlignment")[0]'
+  expr: '["evil", "good"].shuffled("Intro_02_YellowFever_WolvesAlignment")[0]'
 # ../.source/TheCostofDisease_Eng_v10.cs:2272
 - type: 'conditional'
-  # ../en-US.restext:21 | "good"
-  if: 'wolvesAlignment == "restext://Alignment_Good"'
+  if: 'wolvesAlignment == "good"'
   then:
   # ../.source/TheCostofDisease_Eng_v10.cs:2274
   - type: 'assign'
     var: 'huntersAlignment'
-    # ../en-US.restext:20 | "evil"
-    expr: '"restext://Alignment_Evil"'
+    expr: '"evil"'
   else:
   # ../.source/TheCostofDisease_Eng_v10.cs:2279
   - type: 'assign'
     var: 'huntersAlignment'
-    # ../en-US.restext:21 | "good"
-    expr: '"restext://Alignment_Good"'
+    expr: '"good"'
 # ../.source/TheCostofDisease_Eng_v10.cs:2281
 - type: 'assign'
   var: 'yellowFeverSetupShown'
-  expr: '0'
+  expr: 'false'

@@ -2,25 +2,24 @@
 ---
 format: 'mws/0.6'
 passage_id: 'Gen1_Fever_CreepyEvent_03_Accept'
-# ../en-US.restext:1890 | "Agreed"
+# ../en-US.restext:1884 | "Agreed"
 title: 'restext://Gen1_Fever_CreepyEvent_03_Accept_Title'
 layout: 'narration'
 nodes:
 # ../.source/TheCostofDisease_Eng_v10.cs:30457
 - type: 'conditional'
-  # ../en-US.restext:20 | "evil"
-  if: 'huntersAlignment == "restext://Alignment_Evil"'
+  if: 'huntersAlignment == "evil"'
   then:
   # ../.source/TheCostofDisease_Eng_v10.cs:30464
   - type: 'text'
-    # ../en-US.restext:1894 | "The individual produced a..."
+    # ../en-US.restext:1888 | "The individual produced a..."
     value: 'restext://Gen1_Fever_CreepyEvent_03_Accept_Narrative_HuntersEvil'
   # ../.source/TheCostofDisease_Eng_v10.cs:30465
   - type: 'break'
     style: 'paragraph'
   # ../.source/TheCostofDisease_Eng_v10.cs:30467
   - type: 'text'
-    # ../en-US.restext:1892 | "Perhaps it had been a cha..."
+    # ../en-US.restext:1886 | "Perhaps it had been a cha..."
     value: 'restext://Gen1_Fever_CreepyEvent_03_Accept_Narrative_DeeperMeaning'
   # ../.source/TheCostofDisease_Eng_v10.cs:30469
   - type: 'break'
@@ -28,10 +27,10 @@ nodes:
   # ../.source/TheCostofDisease_Eng_v10.cs:30473
   - type: 'popup'
     layout: 'setup'
-    # ../en-US.restext:31 | "Click to continue..."
+    # ../en-US.restext:29 | "Click to continue..."
     label: 'restext://Click_ToContinue'
     target: '${round == 1 ? "Gen1_Fever_R1_Hub" : round == 2 ? "Gen1_Fever_R2_Hub" : "Gen1_Fever_R3_Hub"}' # ./Gen1_Fever_R1_Hub.mws.yaml, ./Gen1_Fever_R2_Hub.mws.yaml, ./Gen1_Fever_R3_Hub.mws.yaml
-    # ../en-US.restext:340 | "Close"
+    # ../en-US.restext:334 | "Close"
     okay: 'restext://UIButton_Close'
     snapshot: true
     header:
@@ -42,30 +41,29 @@ nodes:
     content:
     # ../.source/TheCostofDisease_Eng_v10.cs:30506
     - type: 'assign'
-      var: 'creepyOfferAccepted'
-      # ../en-US.restext:26 | "yes"
-      expr: '"restext://YesNo_Yes"'
+      var: 'creepyOfferResponse'
+      expr: '"accepted"'
     # ../.source/TheCostofDisease_Eng_v10.cs:30507
     - type: 'assign'
       var: 'creepyEventResolved'
-      expr: '1'
+      expr: 'true'
     # ../.source/TheCostofDisease_Eng_v10.cs:30515
     - type: 'break'
     # ../.source/TheCostofDisease_Eng_v10.cs:30516
     - type: 'text'
-      # ../en-US.restext:1895 | "Gain $2. Then, return the..."
+      # ../en-US.restext:1889 | "Gain $2. Then, return the..."
       value: 'restext://Gen1_Fever_CreepyEvent_03_Accept_Directive_HuntersEvil'
   else:
   # ../.source/TheCostofDisease_Eng_v10.cs:30483
   - type: 'text'
-    # ../en-US.restext:1891 | "The representative was ap..."
+    # ../en-US.restext:1885 | "The representative was ap..."
     value: 'restext://Gen1_Fever_CreepyEvent_03_Accept_Narrative_HuntersGood'
   # ../.source/TheCostofDisease_Eng_v10.cs:30489
   - type: 'break'
     style: 'paragraph'
   # ../.source/TheCostofDisease_Eng_v10.cs:30491
   - type: 'text'
-    # ../en-US.restext:1892 | "Perhaps it had been a cha..."
+    # ../en-US.restext:1886 | "Perhaps it had been a cha..."
     value: 'restext://Gen1_Fever_CreepyEvent_03_Accept_Narrative_DeeperMeaning'
   # ../.source/TheCostofDisease_Eng_v10.cs:30493
   - type: 'break'
@@ -73,10 +71,10 @@ nodes:
   # ../.source/TheCostofDisease_Eng_v10.cs:30497
   - type: 'popup'
     layout: 'setup'
-    # ../en-US.restext:31 | "Click to continue..."
+    # ../en-US.restext:29 | "Click to continue..."
     label: 'restext://Click_ToContinue'
     target: '${round == 1 ? "Gen1_Fever_R1_Hub" : round == 2 ? "Gen1_Fever_R2_Hub" : "Gen1_Fever_R3_Hub"}' # ./Gen1_Fever_R1_Hub.mws.yaml, ./Gen1_Fever_R2_Hub.mws.yaml, ./Gen1_Fever_R3_Hub.mws.yaml
-    # ../en-US.restext:340 | "Close"
+    # ../en-US.restext:334 | "Close"
     okay: 'restext://UIButton_Close'
     snapshot: true
     header:
@@ -87,16 +85,15 @@ nodes:
     content:
     # ../.source/TheCostofDisease_Eng_v10.cs:30546
     - type: 'assign'
-      var: 'creepyOfferAccepted'
-      # ../en-US.restext:26 | "yes"
-      expr: '"restext://YesNo_Yes"'
+      var: 'creepyOfferResponse'
+      expr: '"accepted"'
     # ../.source/TheCostofDisease_Eng_v10.cs:30547
     - type: 'assign'
       var: 'creepyEventResolved'
-      expr: '1'
+      expr: 'true'
     # ../.source/TheCostofDisease_Eng_v10.cs:30555
     - type: 'break'
     # ../.source/TheCostofDisease_Eng_v10.cs:30556
     - type: 'text'
-      # ../en-US.restext:1893 | "You may immediately take ..."
+      # ../en-US.restext:1887 | "You may immediately take ..."
       value: 'restext://Gen1_Fever_CreepyEvent_03_Accept_Directive_HuntersGood'
