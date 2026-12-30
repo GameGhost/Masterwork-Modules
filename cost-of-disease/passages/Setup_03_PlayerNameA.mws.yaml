@@ -19,20 +19,20 @@ nodes:
   if: 'playerName["A"] == ""'
   then:
   - type: 'text'
-    # ../en-US.restext:2266 | "{icon:alert} **Carefully ..."
+    # ../en-US.restext:2244 | "{icon:alert} **Carefully ..."
     value: 'restext://Setup_PassBook_A'
     style: 'setup-alert'
   - type: 'break'
     style: 'paragraph'
   - type: 'text'
-    # ../en-US.restext:2262 | "Player A - Please enter y..."
+    # ../en-US.restext:2240 | "Player A - Please enter y..."
     value: 'restext://Setup_NameEntry_Label_A'
     style: 'setup-input-label'
   - type: 'input'
     var: 'playerName["A"]'
     style: 'setup-input'
   - type: 'link'
-    # ../en-US.restext:2235 | "Continue"
+    # ../en-US.restext:2213 | "Continue"
     label: 'restext://Common_Continue'
     style: 'btn-brown'
     target: 'Setup_03_PlayerNameA'
@@ -50,10 +50,10 @@ nodes:
     content:
     - type: 'let'
       var: 'nameGreeting'
-      # ../en-US.restext:2258 | Setup_Greeting_Welcome | "Welcome to My Father's Work,"
-      # ../en-US.restext:2259 | Setup_Greeting_GreetingsAndWelcome | "Greetings and welcome to ..."
-      # ../en-US.restext:2260 | Setup_Greeting_Delighted | "We are delighted to recei..."
-      # ../en-US.restext:2261 | Setup_Greeting_DearSibling | "Welcome, dear sibling,"
+      # ../en-US.restext:2236 | Setup_Greeting_Welcome | "Welcome to My Father's Work,"
+      # ../en-US.restext:2237 | Setup_Greeting_GreetingsAndWelcome | "Greetings and welcome to ..."
+      # ../en-US.restext:2238 | Setup_Greeting_Delighted | "We are delighted to recei..."
+      # ../en-US.restext:2239 | Setup_Greeting_DearSibling | "Welcome, dear sibling,"
       expr: '["restext://Setup_Greeting_Welcome", "restext://Setup_Greeting_GreetingsAndWelcome", "restext://Setup_Greeting_Delighted", "restext://Setup_Greeting_DearSibling"].shuffled("Setup_03_PlayerNameA_Greeting")[0]'
     - type: 'text'
       value: '{nameGreeting}'
@@ -64,10 +64,10 @@ nodes:
     - type: 'break'
       style: 'paragraph'
     - type: 'text'
-      # ../en-US.restext:2282 | "Our warmest regards."
+      # ../en-US.restext:2260 | "Our warmest regards."
       value: 'restext://Setup_WarmRegards'
-    # ../en-US.restext:2235 | "Continue"
+    # ../en-US.restext:2213 | "Continue"
     okay: 'restext://Common_Continue'
     target: 'Setup_04_PlayerNameB'
-    # ../en-US.restext:2285 | "Player B's name"
+    # ../en-US.restext:2263 | "Player B's name"
     snapshot: 'restext://Setup_03_PlayerNameA_Timeline'
