@@ -525,6 +525,48 @@ tests:
   steps:
   - expect: { passage: Gen2_Hospital_R3_Hub }
 
+- name: 'Round 1: the Hospital card explains the action space and returns to round 1'
+  start: Gen2_Hospital_R1_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    hospitalStarted: true
+    hospitalR3SetupDone: true
+  steps:
+  - follow: { key: Click_Here_Period, target: 'Gen2_Hospital_HospitalRules' }
+  - expect: { passage: Gen2_Hospital_HospitalRules }
+  - follow: Gen2_Hospital_HospitalRules_Click
+  - expect: { passage: Gen2_Hospital_R1_Hub }
+
+- name: 'Round 2: the Hospital card explains the action space and returns to round 2'
+  start: Gen2_Hospital_R2_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    hospitalStarted: true
+    hospitalR3SetupDone: true
+  steps:
+  - follow: { key: Click_Here_Period, target: 'Gen2_Hospital_HospitalRules' }
+  - expect: { passage: Gen2_Hospital_HospitalRules }
+  - follow: Gen2_Hospital_HospitalRules_Click
+  - expect: { passage: Gen2_Hospital_R2_Hub }
+
+- name: 'Round 3: the Hospital card explains the action space and returns to round 3'
+  start: Gen2_Hospital_R3_Hub
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    hospitalStarted: true
+    hospitalR3SetupDone: true
+  steps:
+  - follow: { key: Click_Here_Period, target: 'Gen2_Hospital_HospitalRules' }
+  - expect: { passage: Gen2_Hospital_HospitalRules }
+  - follow: Gen2_Hospital_HospitalRules_Click
+  - expect: { passage: Gen2_Hospital_R3_Hub }
+
 # The Hospital: the Yellow Fever cure and the Panacea.
 - name: 'After a failed Symposium, the scientists have doubts about the cure'
   start: Gen2_Hospital_YellowFeverCure_02_PublishOrPatent
@@ -1121,6 +1163,32 @@ tests:
   draws: { Gen2_Hospital_R3_GenerationEnd_03_ImmortalityFate_ImmortalScientistThreshold4: 3 }
   steps:
   - expect: { passage: Gen2_Hospital_R3_GenerationEnd_04_DeathBecomesUs }
+
+- name: 'When nobody became immortal, the ending says none of them did'
+  start: Gen2_Hospital_R3_GenerationEnd_04_DeathBecomesUs
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    immortalScientistCount: 0
+  steps:
+  - accept: UIButton_Confirm
+  - expect:
+      shows: [Gen2_Hospital_R3_GenerationEnd_04_DeathBecomesUs_Narrative_NoneImmortal]
+      hides: [Gen2_Hospital_R3_GenerationEnd_04_DeathBecomesUs_Narrative_01]
+
+- name: 'When one player became immortal, the ending says how many did'
+  start: Gen2_Hospital_R3_GenerationEnd_04_DeathBecomesUs
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    immortalScientistCount: 1
+  steps:
+  - accept: UIButton_Confirm
+  - expect:
+      shows: [Gen2_Hospital_R3_GenerationEnd_04_DeathBecomesUs_Narrative_01]
+      hides: [Gen2_Hospital_R3_GenerationEnd_04_DeathBecomesUs_Narrative_NoneImmortal]
 
 - name: 'With no Panacea, no university is founded'
   start: Gen2_Hospital_R3_GenerationEnd_03_PanaceaFate

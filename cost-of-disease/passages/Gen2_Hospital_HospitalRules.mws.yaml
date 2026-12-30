@@ -39,5 +39,23 @@ nodes:
 - type: 'link'
   # ../en-US.restext:852 | "Click here to return..."
   label: 'restext://Gen2_Hospital_HospitalRules_Click'
-  target: 'Gen2_Hospital_R1_Hub' # ./Gen2_Hospital_R1_Hub.mws.yaml
+  target: '${nextPassage}'
   snapshot: true
+  onclick:
+  - type: 'switch'
+    on: 'round'
+    cases:
+    - match: 7
+      nodes:
+      - type: 'let'
+        var: 'nextPassage'
+        expr: '"Gen2_Hospital_R1_Hub"' # ./Gen2_Hospital_R1_Hub.mws.yaml
+    - match: 8
+      nodes:
+      - type: 'let'
+        var: 'nextPassage'
+        expr: '"Gen2_Hospital_R2_Hub"' # ./Gen2_Hospital_R2_Hub.mws.yaml
+    default:
+    - type: 'let'
+      var: 'nextPassage'
+      expr: '"Gen2_Hospital_R3_Hub"' # ./Gen2_Hospital_R3_Hub.mws.yaml
