@@ -1,0 +1,285 @@
+# Passage tests for Peace, the war path's Generation III: the introduction, the famine, the battles and the ending the
+# two votes lead to.
+# The format is in docs/passage-tests.md in the code repo; run them with `ModulePacker test`.
+format: 'mwtest/0.1'
+tests:
+- name: 'The Separatists lost and a player had consorted with them: the Suspicious Barn is flipped'
+  start: Gen3_Peace_R1_Intro_02_SuspiciousBarn
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    losingFaction: 'separatists'
+    consortedWithEnemy: true
+  steps:
+  - expect: { shows: [Gen3_Peace_R1_Intro_02_SuspiciousBarn_Directive] }
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Peace_R1_Intro_03_WorldConquest }
+
+- name: 'Nobody had consorted with the Separatists: the barn is left alone'
+  start: Gen3_Peace_R1_Intro_02_SuspiciousBarn
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    losingFaction: 'separatists'
+  steps:
+  - expect: { passage: Gen3_Peace_R1_Intro_03_WorldConquest }
+
+- name: 'A player had consorted with the winning side: the barn is left alone'
+  start: Gen3_Peace_R1_Intro_02_SuspiciousBarn
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    losingFaction: 'unifiedMonarchists'
+    consortedWithEnemy: true
+  steps:
+  - expect: { passage: Gen3_Peace_R1_Intro_03_WorldConquest }
+
+- name: 'No building was destroyed: no estate tax'
+  start: Gen3_Peace_R1_Intro_05_RebuildingCost
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    destroyedBuildingCount: 0
+  steps:
+  - expect: { shows: [Gen3_Peace_R1_Intro_05_RebuildingCost_Narrative_NoBuildingsDestroyed], hides: [Gen3_Peace_R1_Intro_05_RebuildingCost_Narrative_OneBuildingDestroyed, Gen3_Peace_R1_Intro_05_RebuildingCost_Narrative_SeveralBuildingsDestroyed] }
+
+- name: 'One building was destroyed: the estate tax is paid once'
+  start: Gen3_Peace_R1_Intro_05_RebuildingCost
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    destroyedBuildingCount: 1
+  steps:
+  - expect: { shows: [Gen3_Peace_R1_Intro_05_RebuildingCost_Narrative_OneBuildingDestroyed], hides: [Gen3_Peace_R1_Intro_05_RebuildingCost_Narrative_NoBuildingsDestroyed, Gen3_Peace_R1_Intro_05_RebuildingCost_Narrative_SeveralBuildingsDestroyed] }
+
+- name: 'Two buildings were destroyed: the estate tax is paid every round'
+  start: Gen3_Peace_R1_Intro_05_RebuildingCost
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    destroyedBuildingCount: 2
+  steps:
+  - expect: { shows: [Gen3_Peace_R1_Intro_05_RebuildingCost_Narrative_SeveralBuildingsDestroyed], hides: [Gen3_Peace_R1_Intro_05_RebuildingCost_Narrative_NoBuildingsDestroyed, Gen3_Peace_R1_Intro_05_RebuildingCost_Narrative_OneBuildingDestroyed] }
+
+- name: 'Weapon tokens can be kept up to a drawn limit: 4'
+  start: Gen3_Peace_R1_Intro_06_WeaponTokenLimit
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+  draws:
+    Gen3_Peace_R1_Intro_06_WeaponTokenLimit_WeaponTokenLimit: 4
+  steps:
+  - expect: { shows: [{ key: Gen3_Peace_R1_Intro_06_WeaponTokenLimit_Directive, with: { weaponTokenLimit: 4 } }] }
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Peace_R1_Hub }
+
+- name: 'Weapon tokens can be kept up to a drawn limit: 5'
+  start: Gen3_Peace_R1_Intro_06_WeaponTokenLimit
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+  draws:
+    Gen3_Peace_R1_Intro_06_WeaponTokenLimit_WeaponTokenLimit: 5
+  steps:
+  - expect: { shows: [{ key: Gen3_Peace_R1_Intro_06_WeaponTokenLimit_Directive, with: { weaponTokenLimit: 5 } }] }
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Peace_R1_Hub }
+
+- name: 'Two players bid over the famine'
+  start: Gen3_Peace_R1_Famine_01_Proposal
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+  steps:
+  - follow: Click_ToContinue
+  - expect: { passage: Gen3_Peace_R1_Famine_02_Bid }
+
+- name: 'Three players vote on the famine'
+  start: Gen3_Peace_R1_Famine_01_Proposal
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+  steps:
+  - follow: Click_ToContinue
+  - expect: { passage: Gen3_Peace_R1_Famine_02_Vote }
+
+- name: 'The war''s rules for two players, and back to round 1'
+  start: Gen3_Peace_BattleRules
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 19
+  steps:
+  - expect: { shows: [Gen3_Peace_BattleRules_Directive_TwoPlayers], hides: [Gen3_Peace_BattleRules_Directive_ThreePlayers, Gen3_Peace_BattleRules_Directive_FourOrMorePlayers] }
+  - follow: Click_Return
+  - expect: { passage: Gen3_Peace_R1_Hub }
+
+- name: 'The war''s rules for three players, and back to round 2'
+  start: Gen3_Peace_BattleRules
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    round: 20
+  draws:
+    Gen3_Peace_R2_Hub_PeaceWeaponTokenCount: 1
+  steps:
+  - expect: { shows: [Gen3_Peace_BattleRules_Directive_ThreePlayers], hides: [Gen3_Peace_BattleRules_Directive_TwoPlayers, Gen3_Peace_BattleRules_Directive_FourOrMorePlayers] }
+  - follow: Click_Return
+  - expect: { passage: Gen3_Peace_R2_Hub }
+
+- name: 'The war''s rules for four players, and back to round 3'
+  start: Gen3_Peace_BattleRules
+  vars:
+    playerCount: 4
+    players: ['A', 'B', 'C', 'D']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
+    round: 21
+  steps:
+  - expect: { shows: [Gen3_Peace_BattleRules_Directive_FourOrMorePlayers], hides: [Gen3_Peace_BattleRules_Directive_TwoPlayers, Gen3_Peace_BattleRules_Directive_ThreePlayers] }
+  - follow: Click_Return
+  - expect: { passage: Gen3_Peace_R3_Hub }
+
+- name: 'The battle at the end of round 1 leads to round 2'
+  start: Gen3_Peace_Battle_02_Complete
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 19
+  steps:
+  - follow: Gen3_Peace_Battle_02_Complete_Click
+  - expect: { passage: Gen3_Peace_R2_Hub }
+
+- name: 'The battle at the end of round 2 leads to round 3'
+  start: Gen3_Peace_Battle_02_Complete
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 20
+  steps:
+  - follow: Gen3_Peace_Battle_02_Complete_Click
+  - expect: { passage: Gen3_Peace_R3_Hub }
+
+- name: 'The gas was released: the Battle card is turned for the final battle'
+  start: Gen3_Peace_R3_FinalBattle_01_Fight
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    peaceEventOutcome: 'gasReleased'
+  steps:
+  - expect: { shows: [Gen3_Peace_R3_FinalBattle_01_Fight_Directive_TurnBattleCard], hides: [Gen3_Peace_R3_FinalBattle_01_Fight_Directive_BattleCardStays] }
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Peace_R3_FinalBattle_02_Complete }
+
+- name: 'The gas was withheld: the Battle card stays as it is for the final battle'
+  start: Gen3_Peace_R3_FinalBattle_01_Fight
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    peaceEventOutcome: 'gasWithheld'
+  steps:
+  - expect: { shows: [Gen3_Peace_R3_FinalBattle_01_Fight_Directive_BattleCardStays], hides: [Gen3_Peace_R3_FinalBattle_01_Fight_Directive_TurnBattleCard] }
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Peace_R3_FinalBattle_02_Complete }
+
+- name: 'New meat and gas: the war is won and taught in schools'
+  start: Gen3_Peace_R3_FinalBattle_02_Complete
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    peaceEventOutcome: 'gasReleased'
+    peaceEventYesCount: 2
+  steps:
+  - expect: { vars: { Ending_Start_next: 'Ending_HistoryOfAppliedSciences' } }
+  - follow: Gen3_Peace_R3_FinalBattle_02_Complete_Click
+  - expect: { passage: Gen3_Shared_R3_FinalScoring }
+
+- name: 'Only one of new meat and gas: the war is lost'
+  start: Gen3_Peace_R3_FinalBattle_02_Complete
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    peaceEventOutcome: 'gasReleased'
+    peaceEventYesCount: 1
+  steps:
+  - expect: { vars: { Ending_Start_next: 'Ending_LocalLegend' } }
+
+- name: 'Neither new meat nor gas: the war is lost'
+  start: Gen3_Peace_R3_FinalBattle_02_Complete
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    peaceEventOutcome: 'gasWithheld'
+    peaceEventYesCount: 0
+  steps:
+  - expect: { vars: { Ending_Start_next: 'Ending_LocalLegend' } }
+
+- name: 'The war''s rules tell of the Final Battles'' double value before the vote on the gas'
+  start: Gen3_Peace_BattleRules
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 20
+  steps:
+  - expect: { shows: [Gen3_Peace_BattleRules_Directive_TwoPlayers, Gen3_Peace_BattleRules_Directive_FinalBattlesDouble] }
+
+- name: 'The war''s rules tell of the Final Battles'' double value after the gas is released'
+  start: Gen3_Peace_BattleRules
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 21
+    peaceEventOutcome: 'gasReleased'
+  steps:
+  - expect: { shows: [Gen3_Peace_BattleRules_Directive_TwoPlayers, Gen3_Peace_BattleRules_Directive_FinalBattlesDouble] }
+
+- name: 'The war''s rules leave out the Final Battles'' double value after the gas is withheld'
+  start: Gen3_Peace_BattleRules
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 21
+    peaceEventOutcome: 'gasWithheld'
+  steps:
+  - expect: { shows: [Gen3_Peace_BattleRules_Directive_TwoPlayers], hides: [Gen3_Peace_BattleRules_Directive_FinalBattlesDouble] }
+
+- name: 'With 2 players, the player who won the bid names the new meat'
+  start: Gen3_Peace_R1_Famine_04_NewMeat
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 19
+  steps:
+  - expect: { shows: [Gen3_Peace_R1_Famine_04_NewMeat_Prompt_Bid], hides: [Gen3_Peace_R1_Famine_04_NewMeat_Prompt_Vote] }
+
+- name: 'With 3 players, a player who voted YAY names the new meat'
+  start: Gen3_Peace_R1_Famine_04_NewMeat
+  vars:
+    playerCount: 3
+    players: ['A', 'B', 'C']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
+    round: 19
+  steps:
+  - expect: { shows: [Gen3_Peace_R1_Famine_04_NewMeat_Prompt_Vote], hides: [Gen3_Peace_R1_Famine_04_NewMeat_Prompt_Bid] }

@@ -2,40 +2,37 @@
 ---
 format: 'mws/0.6'
 passage_id: 'Gen3_MonarchReign_RoyalAdvisor_01_SignIn'
-# ../en-US.restext:993 | "Visit with the Royal Advisor"
+# ../en-US.restext:975 | "Visit with the Royal Advisor"
 title: 'restext://Gen3_MonarchReign_RoyalAdvisor_01_SignIn_Title'
 layout: 'narration'
 nodes:
+# The source counted no visits here, so the first-visit text always showed.
 # ../.source/ATimeofWar_Eng_v8.cs:14984
 - type: 'conditional'
-  if: 'reignIntroVisitCount == 0'
+  if: 'advisorEventCount == 0'
   then:
   # ../.source/ATimeofWar_Eng_v8.cs:14986
   - type: 'text'
-    # ../en-US.restext:995 | "The new Unified Monarchis..."
+    # ../en-US.restext:977 | "The new Unified Monarchis..."
     value: 'restext://Gen3_MonarchReign_RoyalAdvisor_01_SignIn_Narrative_FirstVisit'
   else:
   # ../.source/ATimeofWar_Eng_v8.cs:14990
   - type: 'text'
-    # ../en-US.restext:994 | "The royal advisor had ant..."
+    # ../en-US.restext:976 | "The royal advisor had ant..."
     value: 'restext://Gen3_MonarchReign_RoyalAdvisor_01_SignIn_Narrative_LaterVisit'
-# Not in the source, which never counted visits, so the first-visit text always showed.
-- type: 'assign'
-  var: 'reignIntroVisitCount'
-  expr: 'reignIntroVisitCount + 1'
 # ../.source/ATimeofWar_Eng_v8.cs:14994
 - type: 'break'
   style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:14996
 - type: 'text'
-  # ../en-US.restext:996 | "I had sent a brief corres..."
+  # ../en-US.restext:978 | "I had sent a brief corres..."
   value: 'restext://Gen3_MonarchReign_RoyalAdvisor_01_SignIn_Narrative_SignGuestBook'
 # ../.source/ATimeofWar_Eng_v8.cs:14998
 - type: 'break'
   style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:15002
 - type: 'text'
-  # ../en-US.restext:130 | "**Please click on your name:**"
+  # ../en-US.restext:131 | "**Please click on your name:**"
   value: 'restext://Heading_ClickOnYourName'
 # ../.source/ATimeofWar_Eng_v8.cs:15004
 - type: 'break'

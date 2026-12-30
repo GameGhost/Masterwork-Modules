@@ -9,7 +9,7 @@ tests:
     playerCount: 2
     players: ['A', 'B']
     playerName: { A: 'Ada', B: 'Ben' }
-    commemorativeStatueBuilt: true
+    statuePlayer: 'A'
     titledName: { A: 'Ada', B: 'Ben' }
   steps:
   - expect: { shows: [Gen3_MonarchReign_R3_Hub_Heading_Church, Gen3_Shared_ChurchRules_Directive_01] }
@@ -36,7 +36,7 @@ tests:
   steps:
   - accept: UIButton_Accept
   - accept: Gen3_MonarchReign_R3_Hub_Click_Church
-  - expect: { passage: Gen3_Warning_R2_Hub, shows: [Gen3_Shared_ChurchRules_Directive_01], hides: [Gen3_Warning_R2_Hub_Directive_01] }
+  - expect: { passage: Gen3_Warning_R2_Hub, shows: [Gen3_Shared_ChurchRules_Directive_01], hides: [Directive_TurnToTimeShiftPage] }
 
 - name: 'Warning, round 2, page 20'
   start: Gen3_Warning_R2_Hub
@@ -48,7 +48,7 @@ tests:
   steps:
   - accept: UIButton_Accept
   - accept: Gen3_MonarchReign_R3_Hub_Click_Church
-  - expect: { passage: Gen3_Warning_R2_Hub, shows: [Gen3_Shared_ChurchRules_Directive_01], hides: [Gen3_Warning_R2_Hub_Directive_01] }
+  - expect: { passage: Gen3_Warning_R2_Hub, shows: [Gen3_Shared_ChurchRules_Directive_01], hides: [Directive_TurnToTimeShiftPage] }
 
 - name: 'Warning, round 2, page 18: no Church of this kind'
   start: Gen3_Warning_R2_Hub
@@ -70,7 +70,7 @@ tests:
   steps:
   - accept: UIButton_Accept
   - accept: Gen3_MonarchReign_R3_Hub_Click_Church
-  - expect: { passage: Gen3_Warning_R3_Hub, shows: [Gen3_Shared_ChurchRules_Directive_01], hides: [Gen3_Warning_R3_Hub_Directive_01] }
+  - expect: { passage: Gen3_Warning_R3_Hub, shows: [Gen3_Shared_ChurchRules_Directive_01], hides: [Directive_TurnToTimeShiftPage] }
 
 - name: 'Warning, round 3, page 20'
   start: Gen3_Warning_R3_Hub
@@ -82,7 +82,7 @@ tests:
   steps:
   - accept: UIButton_Accept
   - accept: Gen3_MonarchReign_R3_Hub_Click_Church
-  - expect: { passage: Gen3_Warning_R3_Hub, shows: [Gen3_Shared_ChurchRules_Directive_01], hides: [Gen3_Warning_R3_Hub_Directive_01] }
+  - expect: { passage: Gen3_Warning_R3_Hub, shows: [Gen3_Shared_ChurchRules_Directive_01], hides: [Directive_TurnToTimeShiftPage] }
 
 - name: 'Warning, round 3, page 18: no Church of this kind'
   start: Gen3_Warning_R3_Hub

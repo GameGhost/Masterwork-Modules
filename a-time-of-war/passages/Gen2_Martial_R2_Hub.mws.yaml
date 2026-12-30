@@ -2,9 +2,9 @@
 ---
 format: 'mws/0.6'
 passage_id: 'Gen2_Martial_R2_Hub'
-# ../en-US.restext:248 | "Martial Law"
+# ../en-US.restext:244 | "Martial Law"
 title: 'restext://Title_MartialLaw'
-# ../en-US.restext:250 | "Middle Years"
+# ../en-US.restext:246 | "Middle Years"
 subtitle: 'restext://Title_MiddleYears'
 tags:
 - 'HUB'
@@ -12,8 +12,8 @@ layout: 'hub_middle'
 nodes:
 - type: 'let'
   var: 'losingFactionText'
-  # ../en-US.restext:270 | Faction_UnifiedMonarchists | "Unified Monarchists"
-  # ../en-US.restext:258 | Faction_Separatists | "Separatists"
+  # ../en-US.restext:266 | Faction_UnifiedMonarchists | "Unified Monarchists"
+  # ../en-US.restext:254 | Faction_Separatists | "Separatists"
   expr: 'losingFaction == "unifiedMonarchists" ? "restext://Faction_UnifiedMonarchists" : "restext://Faction_Separatists"'
 # ../.source/ATimeofWar_Eng_v8.cs:3861
 - type: 'assign'
@@ -43,7 +43,7 @@ nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:3870
     - type: 'popup'
       layout: 'setup'
-      # ../en-US.restext:273 | "Accept"
+      # ../en-US.restext:269 | "Accept"
       okay: 'restext://UIButton_Accept'
       header:
       # ../.source/ATimeofWar_Eng_v8.cs:3874
@@ -53,13 +53,13 @@ nodes:
       content:
       # ../.source/ATimeofWar_Eng_v8.cs:3876
       - type: 'text'
-        # ../en-US.restext:55 | "One of the buildings in t..."
+        # ../en-US.restext:51 | "One of the buildings in t..."
         value: 'restext://Directive_BuildingTargetedTurnToSabotagePage'
         lets:
         - 'losingFactionText'
 # ../.source/ATimeofWar_Eng_v8.cs:3891
 - type: 'section'
-  # ../en-US.restext:176 | "**Turn the Tide**"
+  # ../en-US.restext:175 | "**Turn the Tide**"
   title: 'restext://Heading_TurnTheTide'
   style: 'hub-card'
   content:
@@ -67,11 +67,11 @@ nodes:
     if: 'losingFaction == "separatists"'
     then:
     - type: 'text'
-      # ../en-US.restext:109 | "The Separatists are despe..."
+      # ../en-US.restext:110 | "The Separatists are despe..."
       value: 'restext://Directive_TurnTheTide_Separatists'
     else:
     - type: 'text'
-      # ../en-US.restext:110 | "The Unified Monarchists a..."
+      # ../en-US.restext:111 | "The Unified Monarchists a..."
       value: 'restext://Directive_TurnTheTide_UnifiedMonarchists'
 # ../.source/ATimeofWar_Eng_v8.cs:3927
 - type: 'break'
@@ -82,17 +82,17 @@ nodes:
   then:
   # ../.source/ATimeofWar_Eng_v8.cs:3933
   - type: 'section'
-    # ../en-US.restext:171 | "{icon:storybooktoken} **W..."
+    # ../en-US.restext:170 | "{icon:storybooktoken} **W..."
     title: 'restext://Heading_StorybookToken_WeaponsBonus'
     style: 'hub-card'
     content:
     # ../.source/ATimeofWar_Eng_v8.cs:3943
     - type: 'text'
-      # ../en-US.restext:74 | "The first player to compl..."
+      # ../en-US.restext:71 | "The first player to compl..."
       value: 'restext://Directive_FirstPlayerComplete2AdvancedWeaponry_Fragment'
     # ../.source/ATimeofWar_Eng_v8.cs:3949
     - type: 'link'
-      # ../en-US.restext:23 | "clicks here for a special..."
+      # ../en-US.restext:21 | "clicks here for a special..."
       label: 'restext://Click_ClicksHereSpecialBonus_Typo'
       target: 'Gen2_Martial_WeaponsBonus_01_PlayerSelect' # ./Gen2_Martial_WeaponsBonus_01_PlayerSelect.mws.yaml
       snapshot: true
@@ -106,21 +106,21 @@ nodes:
     if: 'winningFaction == "unifiedMonarchists"'
     then:
     - type: 'section'
-      # ../en-US.restext:142 | "**Military Demands - Barr..."
+      # ../en-US.restext:143 | "**Military Demands - Barr..."
       title: 'restext://Heading_MilitaryDemandsBarracks'
       style: 'hub-card'
       content:
       - type: 'text'
-        # ../en-US.restext:78 | "The Monarchy demands a co..."
+        # ../en-US.restext:79 | "The Monarchy demands a co..."
         value: 'restext://Directive_MonarchyDemandsServiceBarracksPenalty'
       - type: 'break'
         style: 'paragraph'
       - type: 'text'
-        # ../en-US.restext:89 | "When placing a piece on t..."
+        # ../en-US.restext:90 | "When placing a piece on t..."
         value: 'restext://Directive_PlaceOnBarracksNoBonus'
     else:
     - type: 'section'
-      # ../en-US.restext:455 | "**NEW Incentive - Barracks**"
+      # ../en-US.restext:451 | "**NEW Incentive - Barracks**"
       title: 'restext://Gen2_Martial_R2_Hub_Heading'
       style: 'hub-card'
       content:
@@ -133,27 +133,27 @@ nodes:
         if: 'separatistBarracksIncentive2 == "gainKnowledge"'
         then:
         - type: 'text'
-          # ../en-US.restext:453 | "When placing a piece on t..."
+          # ../en-US.restext:449 | "When placing a piece on t..."
           value: 'restext://Gen2_Martial_R2_Hub_Directive_SeparatistIncentive_GainKnowledge'
         else:
         - type: 'text'
-          # ../en-US.restext:454 | "When placing a piece on t..."
+          # ../en-US.restext:450 | "When placing a piece on t..."
           value: 'restext://Gen2_Martial_R2_Hub_Directive_SeparatistIncentive_BuyCaretaker'
   - type: 'break'
     style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:4017
 - type: 'section'
-  # ../en-US.restext:147 | "**Outpost**"
+  # ../en-US.restext:148 | "**Outpost**"
   title: 'restext://Heading_OutpostBold'
   style: 'hub-card'
   content:
   # ../.source/ATimeofWar_Eng_v8.cs:4025
   - type: 'text'
-    # ../en-US.restext:85 | "An Outpost is open in tow..."
+    # ../en-US.restext:86 | "An Outpost is open in tow..."
     value: 'restext://Directive_OutpostOpenForTrading_Fragment'
   # ../.source/ATimeofWar_Eng_v8.cs:4029
   - type: 'link'
-    # ../en-US.restext:33 | "Click here for an explana..."
+    # ../en-US.restext:29 | "Click here for an explana..."
     label: 'restext://Click_HereForOutpostExplanation'
     target: 'Gen2_Martial_OutpostRules' # ./Gen2_Martial_OutpostRules.mws.yaml
     snapshot: true
@@ -163,10 +163,10 @@ nodes:
   # ../.source/ATimeofWar_Eng_v8.cs:4034
   - type: 'popup'
     layout: 'end_of_generation'
-    # ../en-US.restext:28 | "Click here at the end of ..."
+    # ../en-US.restext:24 | "Click here at the end of ..."
     label: 'restext://Click_EndRound_NextRound'
     target: '${nextPassage}'
-    # ../en-US.restext:274 | "Close"
+    # ../en-US.restext:270 | "Close"
     okay: 'restext://UIButton_Close'
     snapshot: true
     onclose:
@@ -197,11 +197,11 @@ nodes:
     content:
     - type: 'let'
       var: 'title'
-      # ../en-US.restext:260 | "Special Setup"
+      # ../en-US.restext:256 | "Special Setup"
       expr: '"restext://Title_SpecialSetup"'
     - type: 'let'
       var: 'completedRound'
       expr: '-1'
     - type: 'text'
-      # ../en-US.restext:66 | "Do NOT perform the End of..."
+      # ../en-US.restext:62 | "Do NOT perform the End of..."
       value: 'restext://Directive_DoNotPerformEndOfRoundYet'

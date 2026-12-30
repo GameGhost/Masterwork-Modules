@@ -2,91 +2,24 @@
 ---
 format: 'mws/0.6'
 passage_id: 'Gen3_MonarchReign_R3_GenerationEnd_02_ShadowBonus'
-# ../en-US.restext:1611 | "Royal Advisor"
+# ../en-US.restext:1582 | "Royal Advisor"
 title: 'restext://Gen3_MonarchReign_R3_GenerationEnd_02_ShadowBonus_Title'
 layout: 'narration'
 nodes:
 # ../.source/ATimeofWar_Eng_v8.cs:24323
 - type: 'text'
-  # ../en-US.restext:1612 | "The player(s) closest to ..."
+  # ../en-US.restext:1583 | "The player(s) closest to ..."
   value: 'restext://Gen3_MonarchReign_R3_GenerationEnd_02_ShadowBonus_Directive'
 # ../.source/ATimeofWar_Eng_v8.cs:24339
 - type: 'break'
   style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:24341
 - type: 'link'
-  # ../en-US.restext:25 | "Click to continue..."
+  # ../en-US.restext:22 | "Click to continue..."
   label: 'restext://Click_ToContinue'
   target: 'Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus' # ./Gen3_MonarchReign_R3_GenerationEnd_03_DecreeBonus.mws.yaml
   snapshot: true
-# ../.source/ATimeofWar_Eng_v8.cs:24343
-# The player with the most decrees of the winning kind takes the bonus, and a tie gives it to nobody. The
-# source compared players B and C only with the players after them, so a tie could still name a winner.
-- type: 'let'
-  var: 'mostDecreesCount'
-  expr: 'decreeBonusKind == "benevolent" ? max(benevolentDecreeCount["A"], benevolentDecreeCount["B"], benevolentDecreeCount["C"], benevolentDecreeCount["D"]) : max(ironFistDecreeCount["A"], ironFistDecreeCount["B"], ironFistDecreeCount["C"], ironFistDecreeCount["D"])'
-- type: 'let'
-  var: 'mostDecreesPlayers'
-  expr: '[]'
-- type: 'foreach'
-  var: 'player'
-  in: 'players'
-  do:
-  - type: 'conditional'
-    if: '(decreeBonusKind == "benevolent" ? benevolentDecreeCount[player] : ironFistDecreeCount[player]) == mostDecreesCount'
-    then:
-    - type: 'let'
-      var: 'mostDecreesPlayers'
-      expr: '[..mostDecreesPlayers, player]'
+# The scales tip once every player but one has drawn the crown's notice.
 - type: 'assign'
-  var: 'decreeBonusWinner'
-  expr: 'mostDecreesPlayers.count() == 1 ? mostDecreesPlayers[0] : ""'
-# ../.source/ATimeofWar_Eng_v8.cs:24517
-- type: 'switch'
-  on: 'playerCount'
-  cases:
-  - match: 2
-    nodes:
-    # ../.source/ATimeofWar_Eng_v8.cs:24519
-    - type: 'conditional'
-      if: 'crownConsequenceCount > 0'
-      then:
-      # ../.source/ATimeofWar_Eng_v8.cs:24521
-      - type: 'assign'
-        var: 'Ending_Start_next'
-        expr: '"Ending_TippingTheScales"' # ./Ending_TippingTheScales.mws.yaml
-      else:
-      # ../.source/ATimeofWar_Eng_v8.cs:24525
-      - type: 'assign'
-        var: 'Ending_Start_next'
-        expr: '"Ending_RoyalPraise"' # ./Ending_RoyalPraise.mws.yaml
-  - match: 3
-    nodes:
-    # ../.source/ATimeofWar_Eng_v8.cs:24530
-    - type: 'conditional'
-      if: 'crownConsequenceCount > 1'
-      then:
-      # ../.source/ATimeofWar_Eng_v8.cs:24532
-      - type: 'assign'
-        var: 'Ending_Start_next'
-        expr: '"Ending_TippingTheScales"' # ./Ending_TippingTheScales.mws.yaml
-      else:
-      # ../.source/ATimeofWar_Eng_v8.cs:24536
-      - type: 'assign'
-        var: 'Ending_Start_next'
-        expr: '"Ending_RoyalPraise"' # ./Ending_RoyalPraise.mws.yaml
-  - match: 4
-    nodes:
-    # ../.source/ATimeofWar_Eng_v8.cs:24541
-    - type: 'conditional'
-      if: 'crownConsequenceCount > 2'
-      then:
-      # ../.source/ATimeofWar_Eng_v8.cs:24543
-      - type: 'assign'
-        var: 'Ending_Start_next'
-        expr: '"Ending_TippingTheScales"' # ./Ending_TippingTheScales.mws.yaml
-      else:
-      # ../.source/ATimeofWar_Eng_v8.cs:24547
-      - type: 'assign'
-        var: 'Ending_Start_next'
-        expr: '"Ending_RoyalPraise"' # ./Ending_RoyalPraise.mws.yaml
+  var: 'Ending_Start_next'
+  expr: 'crownConsequenceCount >= playerCount - 1 ? "Ending_TippingTheScales" : "Ending_RoyalPraise"'

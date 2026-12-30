@@ -2,27 +2,12 @@
 ---
 format: 'mws/0.6'
 passage_id: 'Gen3_Peace_BattleRules'
-# ../en-US.restext:709 | "Deploying Advanced Weaponry"
+# ../en-US.restext:696 | "Deploying Advanced Weaponry"
 title: 'restext://Gen3_Peace_BattleRules_Title'
 tags:
 - 'format'
 layout: 'narration'
 nodes:
-# ../.source/ATimeofWar_Eng_v8.cs:9635
-- type: 'conditional'
-  conditions:
-  - if: 'playerCount <= 3'
-    then:
-    # ../.source/ATimeofWar_Eng_v8.cs:9635
-    - type: 'text'
-      # ../en-US.restext:710 | "At the end of each round,..."
-      value: 'restext://Gen3_Peace_BattleRules_Directive_TwoBattlefields'
-  - if: 'playerCount >= 4'
-    then:
-    # ../.source/ATimeofWar_Eng_v8.cs:9635
-    - type: 'text'
-      # ../en-US.restext:711 | "At the end of each round,..."
-      value: 'restext://Gen3_Peace_BattleRules_Directive_ThreeBattlefields'
 # ../.source/ATimeofWar_Eng_v8.cs:9649
 - type: 'switch'
   on: 'playerCount'
@@ -31,58 +16,57 @@ nodes:
     nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:9651
     - type: 'text'
-      # ../en-US.restext:712 | "The first Battle of each ..."
-      value: 'restext://Gen3_Peace_BattleRules_Directive_BattleVP_TwoPlayers'
+      # ../en-US.restext:697 | "At the end of each round,..."
+      value: 'restext://Gen3_Peace_BattleRules_Directive_TwoPlayers'
   - match: 3
     nodes:
     # ../.source/ATimeofWar_Eng_v8.cs:9655
     - type: 'text'
-      # ../en-US.restext:713 | "The first Battle of each ..."
-      value: 'restext://Gen3_Peace_BattleRules_Directive_BattleVP_ThreePlayers'
-# ../.source/ATimeofWar_Eng_v8.cs:9657
-- type: 'conditional'
-  if: 'playerCount >= 4'
-  then:
-  # ../.source/ATimeofWar_Eng_v8.cs:9659
+      # ../en-US.restext:698 | "At the end of each round,..."
+      value: 'restext://Gen3_Peace_BattleRules_Directive_ThreePlayers'
+  default:
+  # ../.source/ATimeofWar_Eng_v8.cs:9662
   - type: 'text'
-    # ../en-US.restext:714 | "The first Battle of each ..."
-    value: 'restext://Gen3_Peace_BattleRules_Directive_BattleVP_FourOrMorePlayers'
-# ../.source/ATimeofWar_Eng_v8.cs:9662
-- type: 'text'
-  # ../en-US.restext:715 | " During the Late Years, t..."
-  value: 'restext://Gen3_Peace_BattleRules_Directive_01'
+    # ../en-US.restext:699 | "At the end of each round,..."
+    value: 'restext://Gen3_Peace_BattleRules_Directive_FourOrMorePlayers'
+- type: 'conditional'
+  if: 'peaceEventOutcome != "gasWithheld"'
+  then:
+  - type: 'text'
+    # ../en-US.restext:700 | " During the Late Years, t..."
+    value: 'restext://Gen3_Peace_BattleRules_Directive_FinalBattlesDouble'
 # ../.source/ATimeofWar_Eng_v8.cs:9664
 - type: 'break'
   style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:9668
 - type: 'text'
-  # ../en-US.restext:174 | "**To Battle**"
+  # ../en-US.restext:173 | "**To Battle**"
   value: 'restext://Heading_ToBattle'
 # ../.source/ATimeofWar_Eng_v8.cs:9670
 - type: 'break'
 # ../.source/ATimeofWar_Eng_v8.cs:9671
 - type: 'text'
-  # ../en-US.restext:52 | "All players take all thei..."
+  # ../en-US.restext:48 | "All players take all thei..."
   value: 'restext://Directive_AllPlayersWeaponTokensBattle'
 # ../.source/ATimeofWar_Eng_v8.cs:9675
 - type: 'break'
   style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:9677
 - type: 'text'
-  # ../en-US.restext:716 | "The player(s) who reveale..."
-  value: 'restext://Gen3_Peace_BattleRules_Directive_02'
+  # ../en-US.restext:701 | "The player(s) who reveale..."
+  value: 'restext://Gen3_Peace_BattleRules_Directive_01'
 # ../.source/ATimeofWar_Eng_v8.cs:9680
 - type: 'conditional'
   if: 'peaceEventOutcome == "gasReleased"'
   then:
   # ../.source/ATimeofWar_Eng_v8.cs:9682
   - type: 'text'
-    # ../en-US.restext:717 | "For the Final Battle, the..."
-    value: 'restext://Gen3_Peace_BattleRules_Directive_03'
+    # ../en-US.restext:702 | "For the Final Battle, the..."
+    value: 'restext://Gen3_Peace_BattleRules_Directive_02'
 # ../.source/ATimeofWar_Eng_v8.cs:9698
 - type: 'text'
-  # ../en-US.restext:718 | "_ALL revealed tokens are ..."
-  value: 'restext://Gen3_Peace_BattleRules_Directive_04'
+  # ../en-US.restext:703 | "_ALL revealed tokens are ..."
+  value: 'restext://Gen3_Peace_BattleRules_Directive_03'
 # ../.source/ATimeofWar_Eng_v8.cs:9702
 - type: 'break'
   style: 'paragraph'
@@ -100,30 +84,9 @@ nodes:
 # ../.source/ATimeofWar_Eng_v8.cs:9713
 - type: 'break'
   style: 'paragraph'
-# ../.source/ATimeofWar_Eng_v8.cs:9715
-- type: 'switch'
-  on: 'round'
-  cases:
-  - match: 19
-    nodes:
-    # ../.source/ATimeofWar_Eng_v8.cs:9718
-    - type: 'link'
-      # ../en-US.restext:36 | "Click to return..."
-      label: 'restext://Click_Return'
-      target: 'Gen3_Peace_R1_Hub' # ./Gen3_Peace_R1_Hub.mws.yaml
-      snapshot: true
-  - match: 20
-    nodes:
-    # ../.source/ATimeofWar_Eng_v8.cs:9723
-    - type: 'link'
-      # ../en-US.restext:36 | "Click to return..."
-      label: 'restext://Click_Return'
-      target: 'Gen3_Peace_R2_Hub' # ./Gen3_Peace_R2_Hub.mws.yaml
-      snapshot: true
-  default:
-  # ../.source/ATimeofWar_Eng_v8.cs:9728
-  - type: 'link'
-    # ../en-US.restext:36 | "Click to return..."
-    label: 'restext://Click_Return'
-    target: 'Gen3_Peace_R3_Hub' # ./Gen3_Peace_R3_Hub.mws.yaml
-    snapshot: true
+# ../.source/ATimeofWar_Eng_v8.cs:9718
+- type: 'link'
+  # ../en-US.restext:32 | "Click to return..."
+  label: 'restext://Click_Return'
+  target: '${round == 19 ? "Gen3_Peace_R1_Hub" : round == 20 ? "Gen3_Peace_R2_Hub" : "Gen3_Peace_R3_Hub"}' # ./Gen3_Peace_R1_Hub.mws.yaml, ./Gen3_Peace_R2_Hub.mws.yaml, ./Gen3_Peace_R3_Hub.mws.yaml
+  snapshot: true
