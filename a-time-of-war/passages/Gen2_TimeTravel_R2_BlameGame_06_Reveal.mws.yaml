@@ -47,9 +47,22 @@ nodes:
 - type: 'assign'
   var: 'blamedPlayer'
   expr: 'mostBlamed.count() == 1 ? mostBlamed[0] : ""'
-- type: 'assign'
-  var: 'blameOutcome'
-  expr: 'blamedPlayer != "" ? "oneBlamed" : mostVotes == 0 ? "allSilent" : "noneSingledOut"'
+- type: 'conditional'
+  conditions:
+  - if: 'blamedPlayer != ""'
+    then:
+    - type: 'assign'
+      var: 'blameOutcome'
+      expr: '"oneBlamed"'
+  - if: 'mostVotes == 0'
+    then:
+    - type: 'assign'
+      var: 'blameOutcome'
+      expr: '"allSilent"'
+  else:
+  - type: 'assign'
+    var: 'blameOutcome'
+    expr: '"noneSingledOut"'
 - type: 'let'
   var: 'nextPassage'
   expr: 'blameOutcome == "oneBlamed" ? "Gen2_TimeTravel_R2_BlameGame_07_OneBlamed" : "Gen2_TimeTravel_R2_BlameGame_07_NoneSingledOut"' # ./Gen2_TimeTravel_R2_BlameGame_07_OneBlamed.mws.yaml, ./Gen2_TimeTravel_R2_BlameGame_07_NoneSingledOut.mws.yaml

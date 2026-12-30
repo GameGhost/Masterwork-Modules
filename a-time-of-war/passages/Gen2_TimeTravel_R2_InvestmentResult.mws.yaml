@@ -2,10 +2,7 @@
 ---
 format: 'mws/0.6'
 passage_id: 'Gen2_TimeTravel_R2_InvestmentResult'
-# ../en-US.restext:1995 | Gen2_TimeTravel_R2_InvestmentResult_Title_KnowledgeBonus | "A Place of Knowledge"
-# ../en-US.restext:1996 | Gen2_TimeTravel_R2_InvestmentResult_Title_IngredientBonus | "A Wealth of Goods"
-# ../en-US.restext:1997 | Gen2_TimeTravel_R2_InvestmentResult_Title_WealthBonus | "An Investor's Paradise"
-title: '{competitiveBonus == "knowledge" ? "restext://Gen2_TimeTravel_R2_InvestmentResult_Title_KnowledgeBonus" : competitiveBonus == "ingredients" ? "restext://Gen2_TimeTravel_R2_InvestmentResult_Title_IngredientBonus" : "restext://Gen2_TimeTravel_R2_InvestmentResult_Title_WealthBonus"}'
+title: '{titleText}'
 tags:
 - 'revised'
 layout: 'narration'
@@ -16,6 +13,10 @@ nodes:
   cases:
   - match: 'knowledge'
     nodes:
+    - type: 'let'
+      var: 'titleText'
+      # ../en-US.restext:1995 | "A Place of Knowledge"
+      expr: '"restext://Gen2_TimeTravel_R2_InvestmentResult_Title_KnowledgeBonus"'
     # ../.source/ATimeofWar_Eng_v8.cs:29011
     - type: 'text'
       # ../en-US.restext:2000 | "I watched from my clandes..."
@@ -29,6 +30,10 @@ nodes:
       value: 'restext://Gen2_TimeTravel_R2_InvestmentResult_Narrative_02'
   - match: 'ingredients'
     nodes:
+    - type: 'let'
+      var: 'titleText'
+      # ../en-US.restext:1996 | "A Wealth of Goods"
+      expr: '"restext://Gen2_TimeTravel_R2_InvestmentResult_Title_IngredientBonus"'
     # ../.source/ATimeofWar_Eng_v8.cs:29026
     - type: 'text'
       # ../en-US.restext:2002 | "Ingredients lay stacked i..."
@@ -41,6 +46,10 @@ nodes:
       # ../en-US.restext:2003 | "Soon, it was impossible f..."
       value: 'restext://Gen2_TimeTravel_R2_InvestmentResult_Narrative_04'
   default:
+  - type: 'let'
+    var: 'titleText'
+    # ../en-US.restext:1997 | "An Investor's Paradise"
+    expr: '"restext://Gen2_TimeTravel_R2_InvestmentResult_Title_WealthBonus"'
   # ../.source/ATimeofWar_Eng_v8.cs:29041
   - type: 'text'
     # ../en-US.restext:1998 | "Even in their sunset year..."

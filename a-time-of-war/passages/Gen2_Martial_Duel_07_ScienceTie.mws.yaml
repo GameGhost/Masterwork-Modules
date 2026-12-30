@@ -7,12 +7,34 @@ title: 'restext://Gen2_Martial_Duel_07_ScienceTie_Title'
 layout: 'narration'
 nodes:
 - type: 'let'
-  var: 'duelScienceText'
-  # ../en-US.restext:115 | Focus_Engineering | "Engineering"
-  # ../en-US.restext:114 | Focus_Chemistry | "Chemistry"
-  # ../en-US.restext:113 | Focus_Biology | "Biology"
-  # ../en-US.restext:1266 | Focus_Occult | "Occult"
-  expr: 'duel.science == "engineering" ? "restext://Focus_Engineering" : duel.science == "chemistry" ? "restext://Focus_Chemistry" : duel.science == "biology" ? "restext://Focus_Biology" : "restext://Focus_Occult"'
+  var: 'duelScience'
+  expr: 'duel.science'
+- type: 'switch'
+  on: 'duelScience'
+  cases:
+  - match: 'engineering'
+    nodes:
+    - type: 'let'
+      var: 'duelScienceText'
+      # ../en-US.restext:115 | "Engineering"
+      expr: '"restext://Focus_Engineering"'
+  - match: 'chemistry'
+    nodes:
+    - type: 'let'
+      var: 'duelScienceText'
+      # ../en-US.restext:114 | "Chemistry"
+      expr: '"restext://Focus_Chemistry"'
+  - match: 'biology'
+    nodes:
+    - type: 'let'
+      var: 'duelScienceText'
+      # ../en-US.restext:113 | "Biology"
+      expr: '"restext://Focus_Biology"'
+  default:
+  - type: 'let'
+    var: 'duelScienceText'
+    # ../en-US.restext:1266 | "Occult"
+    expr: '"restext://Focus_Occult"'
 # ../.source/ATimeofWar_Eng_v8.cs:22123
 - type: 'text'
   # ../en-US.restext:1471 | "I was quite unimpressed b..."

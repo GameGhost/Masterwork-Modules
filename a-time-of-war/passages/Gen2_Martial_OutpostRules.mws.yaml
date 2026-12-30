@@ -35,5 +35,23 @@ nodes:
 - type: 'link'
   # ../en-US.restext:32 | "Click to return..."
   label: 'restext://Click_Return'
-  target: '${round == 7 ? "Gen2_Martial_R1_Hub" : round == 8 ? "Gen2_Martial_R2_Hub" : "Gen2_Martial_R3_Hub"}' # ./Gen2_Martial_R1_Hub.mws.yaml, ./Gen2_Martial_R2_Hub.mws.yaml, ./Gen2_Martial_R3_Hub.mws.yaml
+  target: '${nextPassage}'
   snapshot: false
+  onclick:
+  - type: 'switch'
+    on: 'round'
+    cases:
+    - match: 7
+      nodes:
+      - type: 'let'
+        var: 'nextPassage'
+        expr: '"Gen2_Martial_R1_Hub"' # ./Gen2_Martial_R1_Hub.mws.yaml
+    - match: 8
+      nodes:
+      - type: 'let'
+        var: 'nextPassage'
+        expr: '"Gen2_Martial_R2_Hub"' # ./Gen2_Martial_R2_Hub.mws.yaml
+    default:
+    - type: 'let'
+      var: 'nextPassage'
+      expr: '"Gen2_Martial_R3_Hub"' # ./Gen2_Martial_R3_Hub.mws.yaml
