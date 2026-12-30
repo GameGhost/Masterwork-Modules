@@ -72,86 +72,27 @@ nodes:
   target: 'Intro_03_WarOnTheHorizon' # ./Intro_03_WarOnTheHorizon.mws.yaml
   snapshot: true
 # ../.source/ATimeofWar_Eng_v8.cs:1318
-- type: 'assign'
-  var: 'generationTwoPath'
-  expr: '["timeTravel", "martialLaw"][rand_between(0, 1, "Intro_02_FathersJournal_GenerationTwoPath")]'
 # Not in the source: the "Paradox" and "Destruction" village names force the Gen II branch from the
-# start, so the early rumors agree with it. The source applied them only later, and not on every
+# start, so the early rumors agree with it, and nothing later checks the name again. The source applied them only later, and not on every
 # route (Gen1_TakeSides_R3_Hub skipped it when heading straight to Gen1_TakeSides_R3_GenerationEnd_04_VillageDefended). The English names are canonical
 # in every language. Case and spaces are ignored.
 - type: 'let'
   var: 'townKey'
   expr: 'townName.toLower().replace(" ", "")'
 - type: 'conditional'
-  conditions:
-  - if: 'townKey == "paradox"'
-    then:
-    - type: 'assign'
-      var: 'generationTwoPath'
-      expr: '"timeTravel"'
-  - if: 'townKey == "destruction"'
+  if: 'townKey == "paradox"'
+  then:
+  - type: 'assign'
+    var: 'generationTwoPath'
+    expr: '"timeTravel"'
+  else:
+  - type: 'conditional'
+    if: 'townKey == "destruction"'
     then:
     - type: 'assign'
       var: 'generationTwoPath'
       expr: '"martialLaw"'
-# ../.source/ATimeofWar_Eng_v8.cs:1319
-- type: 'assign'
-  var: 'winningFaction'
-  expr: '["separatists", "unifiedMonarchists"].shuffled("Intro_02_FathersJournal_WinningFaction")[0]'
-# ../.source/ATimeofWar_Eng_v8.cs:1320
-- type: 'conditional'
-  if: 'winningFaction == "separatists"'
-  then:
-  # ../.source/ATimeofWar_Eng_v8.cs:1322
-  - type: 'assign'
-    var: 'winningFactionCrest'
-    expr: '"sickle"'
-  # ../.source/ATimeofWar_Eng_v8.cs:1323
-  - type: 'assign'
-    var: 'losingFaction'
-    expr: '"unifiedMonarchists"'
-  # ../.source/ATimeofWar_Eng_v8.cs:1324
-  - type: 'assign'
-    var: 'losingFactionCrest'
-    expr: '"shield"'
-  else:
-  # ../.source/ATimeofWar_Eng_v8.cs:1328
-  - type: 'assign'
-    var: 'winningFactionCrest'
-    expr: '"shield"'
-  # ../.source/ATimeofWar_Eng_v8.cs:1329
-  - type: 'assign'
-    var: 'losingFaction'
-    expr: '"separatists"'
-  # ../.source/ATimeofWar_Eng_v8.cs:1330
-  - type: 'assign'
-    var: 'losingFactionCrest'
-    expr: '"sickle"'
-# ../.source/ATimeofWar_Eng_v8.cs:1333
-- type: 'conditional'
-  if: 'winningFaction == "separatists"'
-  then:
-  # ../.source/ATimeofWar_Eng_v8.cs:1335
-  - type: 'assign'
-    var: 'quarteringEnforced'
-    expr: '[true, false].shuffled("Intro_02_FathersJournal_QuarteringEnforced")[0]'
-# ../.source/ATimeofWar_Eng_v8.cs:1337
-- type: 'assign'
-  var: 'oldManVisitCount'
-  expr: '0'
-# ../.source/ATimeofWar_Eng_v8.cs:1338
-- type: 'assign'
-  var: 'barracksMood'
-  expr: '["mean", "nice"].shuffled("Intro_02_FathersJournal_BarracksMood")[0]'
-# ../.source/ATimeofWar_Eng_v8.cs:1339
-- type: 'assign'
-  var: 'separatistBonusSide'
-  expr: '""'
-# ../.source/ATimeofWar_Eng_v8.cs:1340
-- type: 'assign'
-  var: 'monarchistBonusSide'
-  expr: '""'
-# ../.source/ATimeofWar_Eng_v8.cs:1341
-- type: 'assign'
-  var: 'competitiveBonus'
-  expr: '""'
+    else:
+    - type: 'assign'
+      var: 'generationTwoPath'
+      expr: '["timeTravel", "martialLaw"][rand_between(0, 1, "Intro_02_FathersJournal_GenerationTwoPath")]'

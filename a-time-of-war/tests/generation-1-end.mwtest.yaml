@@ -1,0 +1,126 @@
+# Passage tests for the end of Generation 1: the Barracks' demands in round 3, and the way from its hub through the
+# Barracks penalty and the investment's bonus to the path of Generation 2.
+# The format is in docs/passage-tests.md in the code repo; run them with `ModulePacker test`.
+format: 'mwtest/0.1'
+tests:
+- name: 'With a Barracks, its service is drawn in round 3: demands'
+  start: Gen1_TakeSides_R3_Hub
+  vars: { barracksBuilt: true }
+  draws:
+    Gen1_TakeSides_R3_Hub_BarracksMood: ['mean', 'nice']
+  steps:
+  - expect:
+      vars: { barracksMood: 'mean' }
+      shows: [Heading_MilitaryDemands, Gen1_TakeSides_R3_Hub_Directive_04, Gen1_TakeSides_R3_Hub_Directive_CaretakerRemains]
+      hides: [Gen1_TakeSides_R3_Hub_Heading, Gen1_TakeSides_R3_Hub_Directive_05]
+
+- name: 'With a Barracks, its service is drawn in round 3: service'
+  start: Gen1_TakeSides_R3_Hub
+  vars: { barracksBuilt: true }
+  draws:
+    Gen1_TakeSides_R3_Hub_BarracksMood: ['nice', 'mean']
+  steps:
+  - expect:
+      vars: { barracksMood: 'nice' }
+      shows: [Gen1_TakeSides_R3_Hub_Heading, Gen1_TakeSides_R3_Hub_Directive_05, Gen1_TakeSides_R3_Hub_Directive_CaretakerRemains]
+      hides: [Heading_MilitaryDemands, Gen1_TakeSides_R3_Hub_Directive_04]
+
+- name: 'Without a Barracks, there is no service'
+  start: Gen1_TakeSides_R3_Hub
+  vars: { barracksBuilt: false }
+  steps:
+  - expect: { vars: { barracksMood: '' }, hides: [Heading_MilitaryDemands, Gen1_TakeSides_R3_Hub_Heading] }
+
+- name: 'Barracks, bonus, time travel: penalty, bonus, warning, a village devastated'
+  start: Gen1_TakeSides_R3_Hub
+  vars: { barracksBuilt: true, competitiveBonus: 'knowledge', generationTwoPath: 'timeTravel', winningFaction: 'separatists' }
+  steps:
+  - follow: Gen1_TakeSides_R3_Hub_Click
+  - expect: { passage: Gen1_TakeSides_R3_GenerationEnd_01_BarracksPenalty, vars: { _ProgressRound: 3 } }
+  - follow: Click_ToContinue
+  - expect: { passage: Gen1_TakeSides_R3_GenerationEnd_02_InvestmentBonus }
+  - accept: Click_ToContinue
+  - expect: { passage: Gen1_TakeSides_R3_GenerationEnd_03_KeepExperiments, shows: [Gen1_TakeSides_R3_GenerationEnd_03_KeepExperiments_Directive] }
+  - follow: Click_ToContinue
+  - expect: { passage: Gen1_TakeSides_R3_GenerationEnd_04_VillageDevastated }
+
+- name: 'Barracks, no bonus, time travel: penalty, then the warning'
+  start: Gen1_TakeSides_R3_Hub
+  vars: { barracksBuilt: true, generationTwoPath: 'timeTravel' }
+  steps:
+  - follow: Gen1_TakeSides_R3_Hub_Click
+  - expect: { passage: Gen1_TakeSides_R3_GenerationEnd_01_BarracksPenalty }
+  - follow: Click_ToContinue
+  - expect: { passage: Gen1_TakeSides_R3_GenerationEnd_03_KeepExperiments }
+
+- name: 'Barracks, no bonus, martial law under the Separatists: penalty, then a village defended'
+  start: Gen1_TakeSides_R3_Hub
+  vars: { barracksBuilt: true, generationTwoPath: 'martialLaw', winningFaction: 'separatists' }
+  steps:
+  - follow: Gen1_TakeSides_R3_Hub_Click
+  - expect: { passage: Gen1_TakeSides_R3_GenerationEnd_01_BarracksPenalty }
+  - follow: Click_ToContinue
+  - expect:
+      passage: Gen1_TakeSides_R3_GenerationEnd_04_VillageDefended
+      shows: [Gen1_TakeSides_R3_GenerationEnd_04_VillageDefended_Narrative_03]
+      hides: [Gen1_TakeSides_R3_GenerationEnd_04_VillageDefended_Narrative_02]
+  - follow: Click_ToContinue
+  - expect: { passage: Gen2_Martial_R1_Intro_01_Separatists }
+
+- name: 'No Barracks, bonus, martial law under the Monarchists: bonus, then a village defended against our wishes'
+  start: Gen1_TakeSides_R3_Hub
+  vars: { barracksBuilt: false, competitiveBonus: 'money', generationTwoPath: 'martialLaw', winningFaction: 'unifiedMonarchists' }
+  steps:
+  - follow: Gen1_TakeSides_R3_Hub_Click
+  - expect: { passage: Gen1_TakeSides_R3_GenerationEnd_02_InvestmentBonus }
+  - accept: Click_ToContinue
+  - expect:
+      passage: Gen1_TakeSides_R3_GenerationEnd_04_VillageDefended
+      shows: [Gen1_TakeSides_R3_GenerationEnd_04_VillageDefended_Narrative_02]
+      hides: [Gen1_TakeSides_R3_GenerationEnd_04_VillageDefended_Narrative_03]
+  - follow: Click_ToContinue
+  - expect: { passage: Gen2_Martial_R1_Intro_01_Monarchists }
+
+- name: 'No Barracks, no bonus, time travel: straight to the warning'
+  start: Gen1_TakeSides_R3_Hub
+  vars: { barracksBuilt: false, generationTwoPath: 'timeTravel' }
+  steps:
+  - follow: Gen1_TakeSides_R3_Hub_Click
+  - expect: { passage: Gen1_TakeSides_R3_GenerationEnd_03_KeepExperiments }
+
+- name: 'No Barracks, no bonus, martial law: straight to a village defended'
+  start: Gen1_TakeSides_R3_Hub
+  vars: { barracksBuilt: false, generationTwoPath: 'martialLaw', winningFaction: 'separatists' }
+  steps:
+  - follow: Gen1_TakeSides_R3_Hub_Click
+  - expect: { passage: Gen1_TakeSides_R3_GenerationEnd_04_VillageDefended }
+
+- name: 'The bonus for knowledge goes to whoever has the most, and a token is worth the VP drawn'
+  start: Gen1_TakeSides_R3_GenerationEnd_02_InvestmentBonus
+  vars: { competitiveBonus: 'knowledge' }
+  draws:
+    Gen1_TakeSides_R3_GenerationEnd_02_InvestmentBonus_StorybookTokenVP: 2
+  steps:
+  - expect:
+      shows: [Gen1_TakeSides_R3_GenerationEnd_02_InvestmentBonus_Title_KnowledgeBonus, Gen1_TakeSides_R3_GenerationEnd_02_InvestmentBonus_Directive_KnowledgeBonus, { key: Gen1_TakeSides_R3_GenerationEnd_02_InvestmentBonus_Directive_StorybookTokenVP, with: { _rnd_storybookTokenVP: 2 } }]
+      hides: [Gen1_TakeSides_R3_GenerationEnd_02_InvestmentBonus_Directive_IngredientBonus, Gen1_TakeSides_R3_GenerationEnd_02_InvestmentBonus_Directive_WealthBonus]
+
+- name: 'The bonus for ingredients goes to whoever has the most, and a token is worth the VP drawn'
+  start: Gen1_TakeSides_R3_GenerationEnd_02_InvestmentBonus
+  vars: { competitiveBonus: 'ingredients' }
+  draws:
+    Gen1_TakeSides_R3_GenerationEnd_02_InvestmentBonus_StorybookTokenVP: 3
+  steps:
+  - expect:
+      shows: [Gen1_TakeSides_R3_GenerationEnd_02_InvestmentBonus_Title_IngredientBonus, Gen1_TakeSides_R3_GenerationEnd_02_InvestmentBonus_Directive_IngredientBonus, { key: Gen1_TakeSides_R3_GenerationEnd_02_InvestmentBonus_Directive_StorybookTokenVP, with: { _rnd_storybookTokenVP: 3 } }]
+      hides: [Gen1_TakeSides_R3_GenerationEnd_02_InvestmentBonus_Directive_KnowledgeBonus, Gen1_TakeSides_R3_GenerationEnd_02_InvestmentBonus_Directive_WealthBonus]
+
+- name: 'The bonus for money goes to whoever has the most, and a token is worth the VP drawn'
+  start: Gen1_TakeSides_R3_GenerationEnd_02_InvestmentBonus
+  vars: { competitiveBonus: 'money' }
+  draws:
+    Gen1_TakeSides_R3_GenerationEnd_02_InvestmentBonus_StorybookTokenVP: 3
+  steps:
+  - expect:
+      shows: [Gen1_TakeSides_R3_GenerationEnd_02_InvestmentBonus_Title_WealthBonus, Gen1_TakeSides_R3_GenerationEnd_02_InvestmentBonus_Directive_WealthBonus, { key: Gen1_TakeSides_R3_GenerationEnd_02_InvestmentBonus_Directive_StorybookTokenVP, with: { _rnd_storybookTokenVP: 3 } }]
+      hides: [Gen1_TakeSides_R3_GenerationEnd_02_InvestmentBonus_Directive_KnowledgeBonus, Gen1_TakeSides_R3_GenerationEnd_02_InvestmentBonus_Directive_IngredientBonus]

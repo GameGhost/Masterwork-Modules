@@ -1,0 +1,174 @@
+# Passage tests for the Town Hall in Generation 1: who is offered, what each person gives away, and the reward.
+# The format is in docs/passage-tests.md in the code repo; run them with `ModulePacker test`.
+format: 'mwtest/0.1'
+tests:
+- name: 'A visit offers the first two people drawn'
+  start: Gen1_TakeSides_TownHall_01_Visit
+  draws:
+    Gen1_TakeSides_TownHall_01_Visit_TownHallPeople: ['guard', 'mayorsAssistant', 'gentleman', 'hunchedFigure', 'protesters', 'elderlyWoman']
+  steps:
+  - expect:
+      offers: [Narrative_GuardMilitaryRegalia, Narrative_ConservativelyDressedWoman]
+      hides: [Narrative_DistinguishedGentlemanStage, Narrative_HunchedFigureBrokenTooth, Narrative_SpiritedGroupCitizens, Narrative_SomberElderlyWoman]
+
+# A pinned order has to list everyone in the draw, so these three are the only people left.
+- name: 'The guard, the gentleman and the Mayor''s assistant are met only once'
+  start: Gen1_TakeSides_TownHall_01_Visit
+  vars:
+    guardVisited: true
+    gentlemanVisited: true
+    mayorsAssistantVisited: true
+  draws:
+    Gen1_TakeSides_TownHall_01_Visit_TownHallPeople: ['protesters', 'hunchedFigure', 'elderlyWoman']
+  steps:
+  - expect: { offers: [Narrative_SpiritedGroupCitizens, Narrative_HunchedFigureBrokenTooth] }
+
+- name: 'The Village Meeting leaves out the people already met, too'
+  start: Gen1_TakeSides_R1_VillageMeeting_02_Conversation
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    guardVisited: true
+    gentlemanVisited: true
+    mayorsAssistantVisited: true
+  draws:
+    Gen1_TakeSides_R1_VillageMeeting_02_Conversation_TownHallPeople: ['elderlyWoman', 'hunchedFigure', 'protesters']
+  steps:
+  - expect: { offers: [Narrative_SomberElderlyWoman, Narrative_HunchedFigureBrokenTooth] }
+
+- name: 'The gentleman gives the losing side''s token and a reward, and is gone on the next visit'
+  start: Gen1_TakeSides_TownHall_01_Visit
+  vars:
+    playerCount: 2
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    round: 1
+    takeSidesR1SetupDone: true
+    losingFactionCrest: 'shield'
+  draws:
+    Gen1_TakeSides_TownHall_01_Visit_TownHallPeople:
+    - ['gentleman', 'guard', 'mayorsAssistant', 'hunchedFigure', 'protesters', 'elderlyWoman']
+    - ['guard', 'mayorsAssistant', 'hunchedFigure', 'protesters', 'elderlyWoman']
+    Gen1_TakeSides_TownHall_02_Gentleman_Next: ['Gen1_TakeSides_TownHall_04_KnowledgeReward', 'Gen1_TakeSides_TownHall_04_IngredientReward', 'Gen1_TakeSides_TownHall_04_PublicSpeakingReward']
+  steps:
+  - follow: Narrative_DistinguishedGentlemanStage
+  - expect: { shows: [{ key: Gen1_TakeSides_TownHall_02_Gentleman_Directive, with: { losingFactionCrestText: 'restext://Crest_Shield' } }] }
+  - accept: Click_FinishedReadingContinue
+  - expect: { passage: Gen1_TakeSides_TownHall_04_KnowledgeReward }
+  - accept: Click_ToContinue
+  - follow: Click_WheneverVisitTownHall
+  - expect: { vars: { gentlemanVisited: true }, hides: [Narrative_DistinguishedGentlemanStage] }
+
+- name: 'Before time travel, the guard warns of a battlefield, and gives the winning side''s token and a reward'
+  start: Gen1_TakeSides_TownHall_02_Guard
+  vars:
+    generationTwoPath: 'timeTravel'
+    winningFaction: 'separatists'
+    winningFactionCrest: 'sickle'
+  draws:
+    Gen1_TakeSides_TownHall_02_Guard_Next: ['Gen1_TakeSides_TownHall_04_PublicSpeakingReward', 'Gen1_TakeSides_TownHall_04_IngredientReward', 'Gen1_TakeSides_TownHall_04_KnowledgeReward']
+  steps:
+  - expect:
+      vars: { guardVisited: true }
+      shows: [Gen1_TakeSides_TownHall_02_Guard_Narrative_01, Gen1_TakeSides_TownHall_02_Guard_Narrative_02, Gen1_TakeSides_TownHall_02_Guard_Directive]
+      hides: [Gen1_TakeSides_TownHall_02_Guard_Narrative_03, Gen1_TakeSides_TownHall_02_Guard_Narrative_04, Gen1_TakeSides_TownHall_02_Guard_Narrative_05]
+  - accept: Click_ToContinue
+  - expect: { passage: Gen1_TakeSides_TownHall_04_PublicSpeakingReward }
+
+- name: 'Before martial law, the guard speaks of a barracks, and gives the winning side''s token and a reward'
+  start: Gen1_TakeSides_TownHall_02_Guard
+  vars:
+    generationTwoPath: 'martialLaw'
+    winningFaction: 'unifiedMonarchists'
+    winningFactionCrest: 'shield'
+  draws:
+    Gen1_TakeSides_TownHall_02_Guard_Next: ['Gen1_TakeSides_TownHall_04_IngredientReward', 'Gen1_TakeSides_TownHall_04_PublicSpeakingReward', 'Gen1_TakeSides_TownHall_04_KnowledgeReward']
+  steps:
+  - expect:
+      vars: { guardVisited: true }
+      shows: [Gen1_TakeSides_TownHall_02_Guard_Narrative_03, Gen1_TakeSides_TownHall_02_Guard_Narrative_04, Gen1_TakeSides_TownHall_02_Guard_Narrative_05, Gen1_TakeSides_TownHall_02_Guard_Directive]
+      hides: [Gen1_TakeSides_TownHall_02_Guard_Narrative_01, Gen1_TakeSides_TownHall_02_Guard_Narrative_02]
+  - accept: Click_ToContinue
+  - expect: { passage: Gen1_TakeSides_TownHall_04_IngredientReward }
+
+- name: 'Before time travel, the hunched figure promises safety, and gives a wooden figure'
+  start: Gen1_TakeSides_TownHall_02_HunchedFigure
+  vars:
+    generationTwoPath: 'timeTravel'
+  steps:
+  - expect:
+      vars: { oldManVisitCount: 1 }
+      shows: [Gen1_TakeSides_TownHall_02_HunchedFigure_Narrative_02, Gen1_TakeSides_TownHall_02_HunchedFigure_Directive]
+      hides: [Gen1_TakeSides_TownHall_02_HunchedFigure_Narrative_04]
+  - accept: Click_FinishedReadingContinue
+  - expect: { passage: Gen1_TakeSides_TownHall_04_CreepyReward }
+
+- name: 'Before martial law, the hunched figure says the battle is lost, and gives a wooden figure'
+  start: Gen1_TakeSides_TownHall_02_HunchedFigure
+  vars:
+    generationTwoPath: 'martialLaw'
+    oldManVisitCount: 1
+  steps:
+  - expect:
+      vars: { oldManVisitCount: 2 }
+      shows: [Gen1_TakeSides_TownHall_02_HunchedFigure_Narrative_04, Gen1_TakeSides_TownHall_02_HunchedFigure_Directive]
+      hides: [Gen1_TakeSides_TownHall_02_HunchedFigure_Narrative_02]
+  - accept: Click_FinishedReadingContinue
+  - expect: { passage: Gen1_TakeSides_TownHall_04_CreepyReward }
+
+- name: 'The elderly woman hints at quartering when martial law will enforce it'
+  start: Gen1_TakeSides_TownHall_02_ElderlyWoman
+  vars:
+    generationTwoPath: 'martialLaw'
+    winningFaction: 'separatists'
+    quarteringEnforced: true
+  steps:
+  - expect: { shows: [Gen1_TakeSides_TownHall_02_ElderlyWoman_Narrative_04], vars: { monarchistBonusSide: 'lose' } }
+
+- name: 'The elderly woman gives no hint when quartering will be voluntary'
+  start: Gen1_TakeSides_TownHall_02_ElderlyWoman
+  vars:
+    generationTwoPath: 'martialLaw'
+    winningFaction: 'unifiedMonarchists'
+    quarteringEnforced: false
+  steps:
+  - expect: { hides: [Gen1_TakeSides_TownHall_02_ElderlyWoman_Narrative_04], vars: { monarchistBonusSide: 'win' } }
+
+- name: 'The elderly woman gives no hint before time travel'
+  start: Gen1_TakeSides_TownHall_02_ElderlyWoman
+  vars:
+    generationTwoPath: 'timeTravel'
+    winningFaction: 'separatists'
+    quarteringEnforced: true
+  steps:
+  - expect: { hides: [Gen1_TakeSides_TownHall_02_ElderlyWoman_Narrative_04] }
+
+- name: 'The protesters'' bonus goes to the winning side when the Separatists lead'
+  start: Gen1_TakeSides_TownHall_02_Protesters
+  vars: { winningFaction: 'separatists' }
+  steps:
+  - expect: { vars: { separatistBonusSide: 'win' } }
+
+- name: 'The protesters'' bonus goes to the losing side when the Unified Monarchists lead'
+  start: Gen1_TakeSides_TownHall_02_Protesters
+  vars: { winningFaction: 'unifiedMonarchists' }
+  steps:
+  - expect: { vars: { separatistBonusSide: 'lose' } }
+
+- name: 'The Mayor''s assistant offers two of the three investments, and is met once one is chosen'
+  start: Gen1_TakeSides_TownHall_02_MayorsAssistant
+  draws:
+    Gen1_TakeSides_TownHall_02_MayorsAssistant_CompetitiveBonusOptions: ['ingredients', 'knowledge', 'money']
+    Gen1_TakeSides_TownHall_03_InvestmentConfirmed_Next: ['Gen1_TakeSides_TownHall_04_KnowledgeReward', 'Gen1_TakeSides_TownHall_04_IngredientReward', 'Gen1_TakeSides_TownHall_04_PublicSpeakingReward']
+  steps:
+  - expect:
+      offers: [Gen1_TakeSides_TownHall_02_MayorsAssistant_Choice_Ingredients, Gen1_TakeSides_TownHall_02_MayorsAssistant_Choice_Knowledge]
+      hides: [Gen1_TakeSides_TownHall_02_MayorsAssistant_Choice_Money, Gen1_TakeSides_TownHall_02_MayorsAssistant_Directive_WealthBonus]
+  - follow: Gen1_TakeSides_TownHall_02_MayorsAssistant_Choice_Knowledge
+  - expect:
+      passage: Gen1_TakeSides_TownHall_03_InvestmentConfirmed
+      vars: { competitiveBonus: 'knowledge' }
+      shows: [Gen1_TakeSides_TownHall_03_InvestmentConfirmed_Narrative_KnowledgeBonus]
+  - follow: Click_ToContinue
+  - expect: { passage: Gen1_TakeSides_TownHall_04_KnowledgeReward, vars: { mayorsAssistantVisited: true } }

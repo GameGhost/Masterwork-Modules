@@ -2,10 +2,36 @@
 ---
 format: 'mws/0.6'
 passage_id: 'Intro_03_WarOnTheHorizon'
-# ../en-US.restext:1063 | "War on the Horizon"
+# ../en-US.restext:1062 | "War on the Horizon"
 title: 'restext://Intro_03_WarOnTheHorizon_Title'
 layout: 'narration'
 nodes:
+# ../.source/ATimeofWar_Eng_v8.cs:1319
+- type: 'assign'
+  var: 'winningFaction'
+  expr: '["separatists", "unifiedMonarchists"].shuffled("Intro_03_WarOnTheHorizon_WinningFaction")[0]'
+# ../.source/ATimeofWar_Eng_v8.cs:1322
+- type: 'assign'
+  var: 'winningFactionCrest'
+  expr: 'winningFaction == "separatists" ? "sickle" : "shield"'
+# ../.source/ATimeofWar_Eng_v8.cs:1323
+- type: 'assign'
+  var: 'losingFaction'
+  expr: 'winningFaction == "separatists" ? "unifiedMonarchists" : "separatists"'
+# ../.source/ATimeofWar_Eng_v8.cs:1324
+- type: 'assign'
+  var: 'losingFactionCrest'
+  expr: 'winningFaction == "separatists" ? "shield" : "sickle"'
+# Drawn here, with the faction it depends on: a rumor may give it away in the Town Hall before
+# Gen2_Martial_R2_Quartering_01_Request uses it.
+# ../.source/ATimeofWar_Eng_v8.cs:1333
+- type: 'conditional'
+  if: 'winningFaction == "separatists"'
+  then:
+  # ../.source/ATimeofWar_Eng_v8.cs:1335
+  - type: 'assign'
+    var: 'quarteringEnforced'
+    expr: '[true, false].shuffled("Intro_03_WarOnTheHorizon_QuarteringEnforced")[0]'
 - type: 'let'
   var: 'winningFactionText'
   # ../en-US.restext:273 | Faction_UnifiedMonarchists | "Unified Monarchists"
@@ -13,14 +39,14 @@ nodes:
   expr: 'winningFaction == "unifiedMonarchists" ? "restext://Faction_UnifiedMonarchists" : "restext://Faction_Separatists"'
 # ../.source/ATimeofWar_Eng_v8.cs:16321
 - type: 'text'
-  # ../en-US.restext:1064 | "The spectre of war haunte..."
+  # ../en-US.restext:1063 | "The spectre of war haunte..."
   value: 'restext://Intro_03_WarOnTheHorizon_Narrative_01'
 # ../.source/ATimeofWar_Eng_v8.cs:16322
 - type: 'break'
   style: 'paragraph'
 # ../.source/ATimeofWar_Eng_v8.cs:16324
 - type: 'text'
-  # ../en-US.restext:1065 | "The Separatists felt alie..."
+  # ../en-US.restext:1064 | "The Separatists felt alie..."
   value: 'restext://Intro_03_WarOnTheHorizon_Narrative_02'
   lets:
   - 'winningFactionText'
@@ -50,7 +76,7 @@ nodes:
   content:
   # ../.source/ATimeofWar_Eng_v8.cs:16352
   - type: 'text'
-    # ../en-US.restext:1066 | "Place the {winningFaction..."
+    # ../en-US.restext:1065 | "Place the {winningFaction..."
     value: 'restext://Intro_03_WarOnTheHorizon_Directive'
     lets:
     - 'winningFactionText'

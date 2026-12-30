@@ -2,7 +2,7 @@
 ---
 format: 'mws/0.6'
 passage_id: 'Gen1_TakeSides_R2_BarracksVote_03_Reaction'
-# ../en-US.restext:436 | "The Town's Reaction"
+# ../en-US.restext:435 | "The Town's Reaction"
 title: 'restext://Gen1_TakeSides_R2_BarracksVote_03_Reaction_Title'
 layout: 'narration'
 nodes:
@@ -28,19 +28,19 @@ nodes:
   then:
   # ../.source/ATimeofWar_Eng_v8.cs:3390
   - type: 'text'
-    # ../en-US.restext:439 | "I was quite convinced tha..."
+    # ../en-US.restext:438 | "I was quite convinced tha..."
     value: 'restext://Gen1_TakeSides_R2_BarracksVote_03_Reaction_Narrative_01'
   else:
   # ../.source/ATimeofWar_Eng_v8.cs:3429
   - type: 'text'
-    # ../en-US.restext:437 | "For reasons which I canno..."
+    # ../en-US.restext:436 | "For reasons which I canno..."
     value: 'restext://Gen1_TakeSides_R2_BarracksVote_03_Reaction_Narrative_02'
   # ../.source/ATimeofWar_Eng_v8.cs:3432
   - type: 'break'
     style: 'paragraph'
   # ../.source/ATimeofWar_Eng_v8.cs:3434
   - type: 'text'
-    # ../en-US.restext:438 | "Could it be that I had un..."
+    # ../en-US.restext:437 | "Could it be that I had un..."
     value: 'restext://Gen1_TakeSides_R2_BarracksVote_03_Reaction_Narrative_03'
 # ../.source/ATimeofWar_Eng_v8.cs:3440
 - type: 'break'
@@ -57,59 +57,85 @@ nodes:
   header:
   # ../.source/ATimeofWar_Eng_v8.cs:3458
   - type: 'image'
-    asset: 'image://setup/S3_SeparatistToken'
+    asset: 'image://setup/S3_ScenarioIcon'
     style: 'setup-image'
   content:
+  # Each instruction shows the flag that lies face up.
+  - type: 'conditional'
+    if: 'winningFaction == "separatists"'
+    then:
+    - type: 'image'
+      asset: 'image://setup/S3_FlagSeparatists'
+      size: '64'
+      align: 'center'
+    else:
+    - type: 'image'
+      asset: 'image://setup/S3_FlagUnitfiedMonarchists'
+      size: '64'
+      align: 'center'
+  # Each faction's supporters back opposite sides of the vote, so a side gets one bonus at most.
   # ../.source/ATimeofWar_Eng_v8.cs:3460
-  - type: 'text'
-    # ../en-US.restext:440 | "All players who voted to ..."
-    value: 'restext://Gen1_TakeSides_R2_BarracksVote_03_Reaction_Directive_01'
-    lets:
-    - 'winningFactionText'
-  # ../.source/ATimeofWar_Eng_v8.cs:3464
   - type: 'conditional'
-    if: 'separatistBonusSide == "win"'
-    then:
-    # ../.source/ATimeofWar_Eng_v8.cs:3466
+    conditions:
+    - if: 'separatistBonusSide == "win"'
+      then:
+      # ../.source/ATimeofWar_Eng_v8.cs:3466
+      - type: 'text'
+        # ../en-US.restext:440 | "All players who voted to ..."
+        value: 'restext://Gen1_TakeSides_R2_BarracksVote_03_Reaction_Directive_VotedFor_Gain2VP'
+        lets:
+        - 'winningFactionText'
+    - if: 'monarchistBonusSide == "win"'
+      then:
+      # ../.source/ATimeofWar_Eng_v8.cs:3474
+      - type: 'text'
+        # ../en-US.restext:441 | "All players who voted to ..."
+        value: 'restext://Gen1_TakeSides_R2_BarracksVote_03_Reaction_Directive_VotedFor_Gain2Resources'
+        lets:
+        - 'winningFactionText'
+    else:
     - type: 'text'
-      # ../en-US.restext:441 | " and **gain 2VP**"
-      value: 'restext://Gen1_TakeSides_R2_BarracksVote_03_Reaction_Directive_AndGain2VP_Fragment'
-  # ../.source/ATimeofWar_Eng_v8.cs:3472
-  - type: 'conditional'
-    if: 'monarchistBonusSide == "win"'
-    then:
-    # ../.source/ATimeofWar_Eng_v8.cs:3474
-    - type: 'text'
-      # ../en-US.restext:442 | " and **gain 2 Resources o..."
-      value: 'restext://Gen1_TakeSides_R2_BarracksVote_03_Reaction_Directive_AndGain2Resources_Fragment'
-  # ../.source/ATimeofWar_Eng_v8.cs:3480
-  - type: 'text'
-    value: '.'
+      # ../en-US.restext:439 | "All players who voted to ..."
+      value: 'restext://Gen1_TakeSides_R2_BarracksVote_03_Reaction_Directive_VotedFor'
+      lets:
+      - 'winningFactionText'
   # ../.source/ATimeofWar_Eng_v8.cs:3481
   - type: 'break'
     style: 'paragraph'
+  - type: 'conditional'
+    if: 'losingFaction == "separatists"'
+    then:
+    - type: 'image'
+      asset: 'image://setup/S3_FlagSeparatists'
+      size: '64'
+      align: 'center'
+    else:
+    - type: 'image'
+      asset: 'image://setup/S3_FlagUnitfiedMonarchists'
+      size: '64'
+      align: 'center'
   # ../.source/ATimeofWar_Eng_v8.cs:3489
-  - type: 'text'
-    # ../en-US.restext:443 | "All players who voted aga..."
-    value: 'restext://Gen1_TakeSides_R2_BarracksVote_03_Reaction_Directive_02'
-    lets:
-    - 'losingFactionText'
-  # ../.source/ATimeofWar_Eng_v8.cs:3494
   - type: 'conditional'
-    if: 'monarchistBonusSide == "lose"'
-    then:
-    # ../.source/ATimeofWar_Eng_v8.cs:3496
+    conditions:
+    - if: 'separatistBonusSide == "lose"'
+      then:
+      # ../.source/ATimeofWar_Eng_v8.cs:3504
+      - type: 'text'
+        # ../en-US.restext:443 | "All players who voted aga..."
+        value: 'restext://Gen1_TakeSides_R2_BarracksVote_03_Reaction_Directive_VotedAgainst_Gain2VP'
+        lets:
+        - 'losingFactionText'
+    - if: 'monarchistBonusSide == "lose"'
+      then:
+      # ../.source/ATimeofWar_Eng_v8.cs:3496
+      - type: 'text'
+        # ../en-US.restext:444 | "All players who voted aga..."
+        value: 'restext://Gen1_TakeSides_R2_BarracksVote_03_Reaction_Directive_VotedAgainst_Gain2Resources'
+        lets:
+        - 'losingFactionText'
+    else:
     - type: 'text'
-      # ../en-US.restext:442 | " and **gain 2 Resources o..."
-      value: 'restext://Gen1_TakeSides_R2_BarracksVote_03_Reaction_Directive_AndGain2Resources_Fragment'
-  # ../.source/ATimeofWar_Eng_v8.cs:3502
-  - type: 'conditional'
-    if: 'separatistBonusSide == "lose"'
-    then:
-    # ../.source/ATimeofWar_Eng_v8.cs:3504
-    - type: 'text'
-      # ../en-US.restext:441 | " and **gain 2VP**"
-      value: 'restext://Gen1_TakeSides_R2_BarracksVote_03_Reaction_Directive_AndGain2VP_Fragment'
-  # ../.source/ATimeofWar_Eng_v8.cs:3510
-  - type: 'text'
-    value: '.'
+      # ../en-US.restext:442 | "All players who voted aga..."
+      value: 'restext://Gen1_TakeSides_R2_BarracksVote_03_Reaction_Directive_VotedAgainst'
+      lets:
+      - 'losingFactionText'

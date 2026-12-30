@@ -34,8 +34,6 @@ tests:
     players: ['A', 'B']
     playerName: { A: 'Ada', B: 'Ben' }
     townName: 'Para dox'
-  draws:
-    Intro_02_FathersJournal_GenerationTwoPath: 1
   steps:
   - expect: { vars: { generationTwoPath: 'timeTravel' } }
 
@@ -46,10 +44,25 @@ tests:
     players: ['A', 'B']
     playerName: { A: 'Ada', B: 'Ben' }
     townName: 'destruction'
-  draws:
-    Intro_02_FathersJournal_GenerationTwoPath: 0
   steps:
   - expect: { vars: { generationTwoPath: 'martialLaw' } }
+
+- name: 'The village supports the Separatists, and quartering may be enforced'
+  start: Intro_03_WarOnTheHorizon
+  draws:
+    Intro_03_WarOnTheHorizon_WinningFaction: ['separatists', 'unifiedMonarchists']
+    Intro_03_WarOnTheHorizon_QuarteringEnforced: [true, false]
+  steps:
+  - expect:
+      vars: { winningFaction: 'separatists', winningFactionCrest: 'sickle', losingFaction: 'unifiedMonarchists', losingFactionCrest: 'shield', quarteringEnforced: true }
+
+- name: 'The village supports the Unified Monarchists, and quartering is never enforced'
+  start: Intro_03_WarOnTheHorizon
+  draws:
+    Intro_03_WarOnTheHorizon_WinningFaction: ['unifiedMonarchists', 'separatists']
+  steps:
+  - expect:
+      vars: { winningFaction: 'unifiedMonarchists', winningFactionCrest: 'shield', losingFaction: 'separatists', losingFactionCrest: 'sickle', quarteringEnforced: false }
 
 - name: 'New paradox: SurgeOfProductivity'
   start: Gen3_Paradox_R2_NewParadox_01_Trigger

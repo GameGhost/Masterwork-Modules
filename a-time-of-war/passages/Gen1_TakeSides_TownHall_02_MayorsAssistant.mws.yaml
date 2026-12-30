@@ -22,170 +22,97 @@ nodes:
   content:
   # ../.source/ATimeofWar_Eng_v8.cs:15713
   - type: 'text'
-    # ../en-US.restext:1035 | "I distinctly remember the..."
+    # ../en-US.restext:1036 | "I distinctly remember the..."
     value: 'restext://Gen1_TakeSides_TownHall_02_MayorsAssistant_Narrative_01'
   # ../.source/ATimeofWar_Eng_v8.cs:15716
   - type: 'break'
     style: 'paragraph'
   # ../.source/ATimeofWar_Eng_v8.cs:15718
   - type: 'text'
-    # ../en-US.restext:1036 | "\"Perhaps, yes,\" she see..."
+    # ../en-US.restext:1037 | "\"Perhaps, yes,\" she see..."
     value: 'restext://Gen1_TakeSides_TownHall_02_MayorsAssistant_Narrative_02'
   # ../.source/ATimeofWar_Eng_v8.cs:15721
   - type: 'break'
     style: 'paragraph'
   # ../.source/ATimeofWar_Eng_v8.cs:15723
   - type: 'text'
-    # ../en-US.restext:1037 | "She offered me a choice w..."
+    # ../en-US.restext:1038 | "She offered me a choice w..."
     value: 'restext://Gen1_TakeSides_TownHall_02_MayorsAssistant_Narrative_03'
-  # ../.source/ATimeofWar_Eng_v8.cs:15727
-  - type: 'assign'
-    var: 'competitiveBonusOptions'
-    expr: '["knowledge", "ingredients", "money"]'
-  # ../.source/ATimeofWar_Eng_v8.cs:15728
-  - type: 'assign'
-    var: 'competitiveBonusOptions'
-    expr: 'competitiveBonusOptions.shuffled("Gen1_TakeSides_TownHall_02_MayorsAssistant_CompetitiveBonusOptions")'
-  # ../.source/ATimeofWar_Eng_v8.cs:15729
-  - type: 'assign'
-    var: 'competitiveBonusOption1'
-    expr: 'competitiveBonusOptions[0]'
-  # ../.source/ATimeofWar_Eng_v8.cs:15730
-  - type: 'assign'
-    var: 'competitiveBonusOption2'
-    expr: 'competitiveBonusOptions[1]'
   # ../.source/ATimeofWar_Eng_v8.cs:15726
   - type: 'break'
     style: 'paragraph'
   # ../.source/ATimeofWar_Eng_v8.cs:15735
   - type: 'text'
-    # ../en-US.restext:1038 | "**The best showcase of th..."
+    # ../en-US.restext:1039 | "**The best showcase of th..."
     value: 'restext://Gen1_TakeSides_TownHall_02_MayorsAssistant_Prompt'
-  # ../.source/ATimeofWar_Eng_v8.cs:15737
-  - type: 'break'
-    style: 'paragraph'
-  # ../.source/ATimeofWar_Eng_v8.cs:15739
-  - type: 'switch'
-    on: 'competitiveBonusOption1'
-    cases:
-    - match: 'knowledge'
-      nodes:
-      # ../.source/ATimeofWar_Eng_v8.cs:15742
-      - type: 'link'
-        # ../en-US.restext:1039 | "I chose Knowledge."
-        label: 'restext://Gen1_TakeSides_TownHall_02_MayorsAssistant_Choice_Knowledge'
-        target: 'Gen1_TakeSides_TownHall_03_InvestmentConfirmed' # ./Gen1_TakeSides_TownHall_03_InvestmentConfirmed.mws.yaml
-        snapshot: true
-        onclick:
-        # ../.source/ATimeofWar_Eng_v8.cs:15671
-        - type: 'assign'
-          var: 'competitiveBonus'
-          expr: '"knowledge"'
-      # ../.source/ATimeofWar_Eng_v8.cs:15743
-      - type: 'break'
-      # ../.source/ATimeofWar_Eng_v8.cs:15744
-      - type: 'text'
-        # ../en-US.restext:1040 | "_(The player with the mos..."
-        value: 'restext://Gen1_TakeSides_TownHall_02_MayorsAssistant_Directive_KnowledgeBonus'
-    - match: 'ingredients'
-      nodes:
-      # ../.source/ATimeofWar_Eng_v8.cs:15749
-      - type: 'link'
-        # ../en-US.restext:1041 | "I chose Ingredients."
-        label: 'restext://Gen1_TakeSides_TownHall_02_MayorsAssistant_Choice_Ingredients'
-        target: 'Gen1_TakeSides_TownHall_03_InvestmentConfirmed' # ./Gen1_TakeSides_TownHall_03_InvestmentConfirmed.mws.yaml
-        snapshot: true
-        onclick:
-        # ../.source/ATimeofWar_Eng_v8.cs:15678
-        - type: 'assign'
-          var: 'competitiveBonus'
-          expr: '"ingredients"'
-      # ../.source/ATimeofWar_Eng_v8.cs:15750
-      - type: 'break'
-      # ../.source/ATimeofWar_Eng_v8.cs:15751
-      - type: 'text'
-        # ../en-US.restext:1042 | "_(The player with the mos..."
-        value: 'restext://Gen1_TakeSides_TownHall_02_MayorsAssistant_Directive_IngredientBonus'
-    - match: 'money'
-      nodes:
-      # ../.source/ATimeofWar_Eng_v8.cs:15756
-      - type: 'link'
-        # ../en-US.restext:1043 | "I chose Money."
-        label: 'restext://Gen1_TakeSides_TownHall_02_MayorsAssistant_Choice_Money'
-        target: 'Gen1_TakeSides_TownHall_03_InvestmentConfirmed' # ./Gen1_TakeSides_TownHall_03_InvestmentConfirmed.mws.yaml
-        snapshot: true
-        onclick:
-        # ../.source/ATimeofWar_Eng_v8.cs:15685
-        - type: 'assign'
-          var: 'competitiveBonus'
-          expr: '"money"'
-      # ../.source/ATimeofWar_Eng_v8.cs:15757
-      - type: 'break'
-      # ../.source/ATimeofWar_Eng_v8.cs:15758
-      - type: 'text'
-        # ../en-US.restext:1044 | "_(The player with the mos..."
-        value: 'restext://Gen1_TakeSides_TownHall_02_MayorsAssistant_Directive_WealthBonus'
-  # ../.source/ATimeofWar_Eng_v8.cs:15760
-  - type: 'break'
-    style: 'paragraph'
-  # ../.source/ATimeofWar_Eng_v8.cs:15762
-  - type: 'switch'
-    on: 'competitiveBonusOption2'
-    cases:
-    - match: 'knowledge'
-      nodes:
-      # ../.source/ATimeofWar_Eng_v8.cs:15765
-      - type: 'link'
-        # ../en-US.restext:1039 | "I chose Knowledge."
-        label: 'restext://Gen1_TakeSides_TownHall_02_MayorsAssistant_Choice_Knowledge'
-        target: 'Gen1_TakeSides_TownHall_03_InvestmentConfirmed' # ./Gen1_TakeSides_TownHall_03_InvestmentConfirmed.mws.yaml
-        snapshot: true
-        onclick:
-        # ../.source/ATimeofWar_Eng_v8.cs:15692
-        - type: 'assign'
-          var: 'competitiveBonus'
-          expr: '"knowledge"'
-      # ../.source/ATimeofWar_Eng_v8.cs:15766
-      - type: 'break'
-      # ../.source/ATimeofWar_Eng_v8.cs:15767
-      - type: 'text'
-        # ../en-US.restext:1040 | "_(The player with the mos..."
-        value: 'restext://Gen1_TakeSides_TownHall_02_MayorsAssistant_Directive_KnowledgeBonus'
-    - match: 'ingredients'
-      nodes:
-      # ../.source/ATimeofWar_Eng_v8.cs:15772
-      - type: 'link'
-        # ../en-US.restext:1041 | "I chose Ingredients."
-        label: 'restext://Gen1_TakeSides_TownHall_02_MayorsAssistant_Choice_Ingredients'
-        target: 'Gen1_TakeSides_TownHall_03_InvestmentConfirmed' # ./Gen1_TakeSides_TownHall_03_InvestmentConfirmed.mws.yaml
-        snapshot: true
-        onclick:
-        # ../.source/ATimeofWar_Eng_v8.cs:15699
-        - type: 'assign'
-          var: 'competitiveBonus'
-          expr: '"ingredients"'
-      # ../.source/ATimeofWar_Eng_v8.cs:15773
-      - type: 'break'
-      # ../.source/ATimeofWar_Eng_v8.cs:15774
-      - type: 'text'
-        # ../en-US.restext:1042 | "_(The player with the mos..."
-        value: 'restext://Gen1_TakeSides_TownHall_02_MayorsAssistant_Directive_IngredientBonus'
-    - match: 'money'
-      nodes:
-      # ../.source/ATimeofWar_Eng_v8.cs:15779
-      - type: 'link'
-        # ../en-US.restext:1043 | "I chose Money."
-        label: 'restext://Gen1_TakeSides_TownHall_02_MayorsAssistant_Choice_Money'
-        target: 'Gen1_TakeSides_TownHall_03_InvestmentConfirmed' # ./Gen1_TakeSides_TownHall_03_InvestmentConfirmed.mws.yaml
-        snapshot: true
-        onclick:
-        # ../.source/ATimeofWar_Eng_v8.cs:15706
-        - type: 'assign'
-          var: 'competitiveBonus'
-          expr: '"money"'
-      # ../.source/ATimeofWar_Eng_v8.cs:15780
-      - type: 'break'
-      # ../.source/ATimeofWar_Eng_v8.cs:15781
-      - type: 'text'
-        # ../en-US.restext:1044 | "_(The player with the mos..."
-        value: 'restext://Gen1_TakeSides_TownHall_02_MayorsAssistant_Directive_WealthBonus'
+  # ../.source/ATimeofWar_Eng_v8.cs:15727
+  # Two of the three are offered.
+  - type: 'let'
+    var: 'offeredInvestments'
+    expr: '["knowledge", "ingredients", "money"].shuffled("Gen1_TakeSides_TownHall_02_MayorsAssistant_CompetitiveBonusOptions")[..2]'
+  - type: 'foreach'
+    var: 'investment'
+    in: 'offeredInvestments'
+    do:
+    - type: 'break'
+      style: 'paragraph'
+    - type: 'switch'
+      on: 'investment'
+      cases:
+      - match: 'knowledge'
+        nodes:
+        # ../.source/ATimeofWar_Eng_v8.cs:15742
+        - type: 'link'
+          # ../en-US.restext:1040 | "I chose Knowledge."
+          label: 'restext://Gen1_TakeSides_TownHall_02_MayorsAssistant_Choice_Knowledge'
+          target: 'Gen1_TakeSides_TownHall_03_InvestmentConfirmed' # ./Gen1_TakeSides_TownHall_03_InvestmentConfirmed.mws.yaml
+          snapshot: true
+          onclick:
+          # ../.source/ATimeofWar_Eng_v8.cs:15671
+          - type: 'assign'
+            var: 'competitiveBonus'
+            expr: '"knowledge"'
+        # ../.source/ATimeofWar_Eng_v8.cs:15743
+        - type: 'break'
+        # ../.source/ATimeofWar_Eng_v8.cs:15744
+        - type: 'text'
+          # ../en-US.restext:1041 | "_(The player with the mos..."
+          value: 'restext://Gen1_TakeSides_TownHall_02_MayorsAssistant_Directive_KnowledgeBonus'
+      - match: 'ingredients'
+        nodes:
+        # ../.source/ATimeofWar_Eng_v8.cs:15749
+        - type: 'link'
+          # ../en-US.restext:1042 | "I chose Ingredients."
+          label: 'restext://Gen1_TakeSides_TownHall_02_MayorsAssistant_Choice_Ingredients'
+          target: 'Gen1_TakeSides_TownHall_03_InvestmentConfirmed' # ./Gen1_TakeSides_TownHall_03_InvestmentConfirmed.mws.yaml
+          snapshot: true
+          onclick:
+          # ../.source/ATimeofWar_Eng_v8.cs:15678
+          - type: 'assign'
+            var: 'competitiveBonus'
+            expr: '"ingredients"'
+        # ../.source/ATimeofWar_Eng_v8.cs:15750
+        - type: 'break'
+        # ../.source/ATimeofWar_Eng_v8.cs:15751
+        - type: 'text'
+          # ../en-US.restext:1043 | "_(The player with the mos..."
+          value: 'restext://Gen1_TakeSides_TownHall_02_MayorsAssistant_Directive_IngredientBonus'
+      - match: 'money'
+        nodes:
+        # ../.source/ATimeofWar_Eng_v8.cs:15756
+        - type: 'link'
+          # ../en-US.restext:1044 | "I chose Money."
+          label: 'restext://Gen1_TakeSides_TownHall_02_MayorsAssistant_Choice_Money'
+          target: 'Gen1_TakeSides_TownHall_03_InvestmentConfirmed' # ./Gen1_TakeSides_TownHall_03_InvestmentConfirmed.mws.yaml
+          snapshot: true
+          onclick:
+          # ../.source/ATimeofWar_Eng_v8.cs:15685
+          - type: 'assign'
+            var: 'competitiveBonus'
+            expr: '"money"'
+        # ../.source/ATimeofWar_Eng_v8.cs:15757
+        - type: 'break'
+        # ../.source/ATimeofWar_Eng_v8.cs:15758
+        - type: 'text'
+          # ../en-US.restext:1045 | "_(The player with the mos..."
+          value: 'restext://Gen1_TakeSides_TownHall_02_MayorsAssistant_Directive_WealthBonus'

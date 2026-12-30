@@ -20,9 +20,8 @@ what was kept as shipped and what is deferred.
 - **The change of allegiance** after the Barracks vote is gone. The original's authors had disabled its draw, so it
   never happened.
 - **Naming the village "Paradox" or "Destruction"** (the English names, in every language) sets the
-  Gen II branch from the start (`Intro_02_FathersJournal`), so the early rumors agree with it, and every later
-  check ignores case and spaces. The original matched the exact word, and only from Gen I's end,
-  missing one route.
+  Gen II branch from the start (`Intro_02_FathersJournal`), so the early rumors agree with it, and ignores case
+  and spaces. The original matched the exact word, and only from Gen I's end, missing one route.
 - **Afternoon Tea's sabotage** (`Gen2_Martial_R2_AfternoonTea_04_Destroy`) records which building was destroyed and
   names its page in the Late setup, as the other sabotage outcomes do. When the Laborer's Union went
   earlier, the destroyed Outpost's page is 7, not 8.

@@ -27,14 +27,14 @@ nodes:
   content:
   # ../.source/ATimeofWar_Eng_v8.cs:2308
   - type: 'text'
-    # ../en-US.restext:352 | "No matter how I attempted..."
+    # ../en-US.restext:351 | "No matter how I attempted..."
     value: 'restext://Gen1_TakeSides_TownHall_02_Gentleman_Narrative_01'
   # ../.source/ATimeofWar_Eng_v8.cs:2311
   - type: 'break'
     style: 'paragraph'
   # ../.source/ATimeofWar_Eng_v8.cs:2313
   - type: 'text'
-    # ../en-US.restext:353 | "However, the moment I piv..."
+    # ../en-US.restext:352 | "However, the moment I piv..."
     value: 'restext://Gen1_TakeSides_TownHall_02_Gentleman_Narrative_02'
     lets:
     - 'losingFactionCrestText'
@@ -43,7 +43,7 @@ nodes:
     style: 'paragraph'
   # ../.source/ATimeofWar_Eng_v8.cs:2319
   - type: 'text'
-    # ../en-US.restext:354 | "\"Resist.\" He stated wit..."
+    # ../en-US.restext:353 | "\"Resist,\" he stated wit..."
     value: 'restext://Gen1_TakeSides_TownHall_02_Gentleman_Narrative_03'
   # ../.source/ATimeofWar_Eng_v8.cs:2329
   - type: 'assign'
@@ -57,7 +57,7 @@ nodes:
     layout: 'setup'
     # ../en-US.restext:31 | "When you have finished re..."
     label: 'restext://Click_FinishedReadingContinue'
-    target: '${Gen1_TakeSides_TownHall_02_Gentleman_next}'
+    target: '${["Gen1_TakeSides_TownHall_04_IngredientReward", "Gen1_TakeSides_TownHall_04_KnowledgeReward", "Gen1_TakeSides_TownHall_04_PublicSpeakingReward"].shuffled("Gen1_TakeSides_TownHall_02_Gentleman_Next")[0]}' # ./Gen1_TakeSides_TownHall_04_IngredientReward.mws.yaml, ./Gen1_TakeSides_TownHall_04_KnowledgeReward.mws.yaml, ./Gen1_TakeSides_TownHall_04_PublicSpeakingReward.mws.yaml
     # ../en-US.restext:277 | "Close"
     okay: 'restext://UIButton_Close'
     snapshot: true
@@ -73,17 +73,9 @@ nodes:
         asset: 'image://setup/S3_ShieldToken'
         style: 'setup-image'
     content:
-    # ../.source/ATimeofWar_Eng_v8.cs:2289
-    - type: 'conditional'
-      if: 'Gen1_TakeSides_TownHall_02_Gentleman_next == ""'
-      then:
-      # ../.source/ATimeofWar_Eng_v8.cs:2291
-      - type: 'assign'
-        var: 'Gen1_TakeSides_TownHall_02_Gentleman_next'
-        expr: '["Gen1_TakeSides_TownHall_04_IngredientReward", "Gen1_TakeSides_TownHall_04_KnowledgeReward", "Gen1_TakeSides_TownHall_04_PublicSpeakingReward"].shuffled("Gen1_TakeSides_TownHall_02_Gentleman_Next")[0]'
     # ../.source/ATimeofWar_Eng_v8.cs:2298
     - type: 'text'
-      # ../en-US.restext:355 | "Gain the {losingFactionCr..."
+      # ../en-US.restext:354 | "Gain the {losingFactionCr..."
       value: 'restext://Gen1_TakeSides_TownHall_02_Gentleman_Directive'
       lets:
       - 'losingFactionCrestText'
