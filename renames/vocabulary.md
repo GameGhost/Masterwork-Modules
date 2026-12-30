@@ -649,6 +649,7 @@ row names the batch that made it.
 | A step where players choose an option on the device ends in `Select`, and one where the app only decides where to go ends in `Check`. | `Gen1_Fever_R2_MayorElection_04_BuildingSelect`, `Gen2_Hospital_R2_Symposium_04_YellowFeverCheck` | | 26 |
 | The passages a chain shows on request, outside its order, take its name and what they are, without a number. | `Gen3_NoUniversity_MasterworkRecipe_Details`, `Gen3_Prosperity_HuntBeast_Golem` | | 26 |
 | A piece of text included in other passages is named for what it is, without a chain. | `Shared_DateText`, `Shared_JournalHeading`, `Shared_LetterHeading` | | 27 |
+| An included passage that changes a variable and shows nothing is named for the value it leaves. | `Shared_NextDate`, `Shared_NextMonth`, `Shared_FixedDate` (each moves `lastDate`) | | 41 |
 | Passages every path of a generation plays between a path's own intro and its first hub are a chain of their own on `Shared`, so a path's `Intro` numbers skip them. | `Gen2_Shared_R1_Obsession_01_Relapse`, between `Gen2_Foreign_R1_Intro_02` and `_03` | | 27 |
 | A set of numbered questions keeps the script's numbers. | `Gen3_Liberal_AsylumVisit_AsylumQuestion1` | A question is drawn, so its number is no step. | 27 |
 | Of a set of strings that differ only in a player's name, the `_A` key loses its letter and serves every player, with the name read from `playerName[player]`. | `Gen2_TimeTravel_R2_BlameGame_05_Accusation_Choice_Blame` (was `_Blame_A` to `_D`) | The loop over `players` supplies the letter (#115). | 29 |

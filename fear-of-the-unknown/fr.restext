@@ -336,6 +336,8 @@ Heading_MyDearFeaturedPlayerII_Comma={playerName[featuredPlayer]} deuxième du n
 Heading_MyDearFeaturedPlayerII=Très cher(e) {playerName[featuredPlayer]} II,
 # origin: official
 Heading_Newsprint_11Oct1861_FromNewspaper=**Coupure de presse - {newspaperName} -** _11 octobre 1861._
+# origin: agent
+Heading_Newsprint_FromNewspaper=**Coupure de presse - {newspaperName} -** _{lastDate.day} {monthName} {lastDate.year}._
 # origin: official
 Heading_Newsprint_13Feb1891_FromNewspaper=**Article de presse - {newspaperName} -** _13 février 1891._
 # origin: official, revised
@@ -1450,22 +1452,10 @@ Gen2_Foreign_R2_RumorMill_02_Rumor_Narrative_ApprenticeHexing_Fragment=**{appren
 Gen2_Foreign_R2_RumorMill_02_Rumor_Narrative_PlayerHexing_Fragment=**{suspectText} maudire le lieu {hexLocationText}**
 
 # passages/Gen2_Foreign_R1_RumorMill_01_SuspectSelect.mws.yaml
-# origin: agent
-Gen2_Foreign_R1_RumorMill_01_SuspectSelect_Heading_Opening_Fragment=**Coupure de presse - {newspaperName} -** _{_rnd_firstReportDay} {_rnd_firstReportMonth} 1_
-# origin: agent
-Gen2_Foreign_R1_RumorMill_01_SuspectSelect_Heading_YearLate_Fragment=_{_rnd_firstReportYearLate}_
-# origin: agent
-Gen2_Foreign_R1_RumorMill_01_SuspectSelect_Heading_YearEarly_Fragment=_{_rnd_firstReportYearEarly}_
 # origin: official, revised
 Gen2_Foreign_R1_RumorMill_01_SuspectSelect_Narrative=Des phénomènes paranormaux sont encore rapportés en ville, aux abords du lieu {hexedLocationText}. Bien que les opinions divergent quant à la force de la présence spirituelle ou à l'origine de ces événements surnaturels, une chose est sûre : une malédiction a été lancée sur notre ville ! Et nous, à la rédaction de {newspaperName}, disposons de sources sûres qui confirment ces activités suspectes.
 
 # passages/Gen2_Foreign_R2_RumorMill_01_SuspectSelect.mws.yaml
-# origin: agent
-Gen2_Foreign_R2_RumorMill_01_SuspectSelect_Heading_Opening_Fragment=**Coupure de presse - {newspaperName} -** _{_rnd_secondReportDay} {_rnd_secondReportMonth} 1_
-# origin: agent
-Gen2_Foreign_R2_RumorMill_01_SuspectSelect_Heading_YearLate_Fragment=_{_rnd_secondReportYearLate}_
-# origin: agent
-Gen2_Foreign_R2_RumorMill_01_SuspectSelect_Heading_YearEarly_Fragment=_{_rnd_secondReportYearEarly}_
 # origin: official
 Gen2_Foreign_R2_RumorMill_01_SuspectSelect_CollapsedPasserby_1=un gentilhomme
 # origin: official
@@ -2546,7 +2536,7 @@ Shared_LetterHeading_LetterHeadingLead_4=Correspondance -
 # origin: official
 Shared_LetterHeading_Heading_Opening_Fragment=**{_rnd_letterHeadingLead}**
 # origin: official, revised
-Shared_LetterHeading_Heading_WriterAndDate_Fragment=**{playerName[featuredPlayer]} -** _{_rnd_letterDay} {_rnd_letterMonth}, 1_{_rnd_letterYear}
+Shared_LetterHeading_Heading_WriterAndDate_Fragment=**{playerName[featuredPlayer]} -** _{lastDate.day} {monthName} {lastDate.year}_
 # origin: official
 Shared_LetterHeading_Heading_Romania_Fragment=Roumanie.
 # origin: official
@@ -2564,11 +2554,11 @@ Shared_JournalHeading_JournalHeadingLead_4=Agenda -
 # origin: official
 Shared_JournalHeading_Heading_Opening_Fragment=**{_rnd_journalHeadingLead}**
 # origin: official, revised
-Shared_JournalHeading_Heading_WriterAndDate_Fragment=**{playerName[featuredPlayer]} -** _{_rnd_journalDay} {_rnd_journalMonth} 1_{_rnd_journalYear}_._
+Shared_JournalHeading_Heading_WriterAndDate_Fragment=**{playerName[featuredPlayer]} -** _{lastDate.day} {monthName} {lastDate.year}._
 
 # passages/Shared_DateText.mws.yaml
 # origin: official
-Shared_DateText_Heading_Date_Fragment={_rnd_dateDay} {_rnd_dateMonth} 1{_rnd_dateYear}.
+Shared_DateText_Heading_Date_Fragment={lastDate.day} {monthName} {lastDate.year}.
 
 # passages/Gen1_Mania_R2_Execution_03_VoteResult.mws.yaml
 # origin: official
@@ -2710,9 +2700,9 @@ Gen3_Shared_R3_ObsessionResolution_Directive_OnceResolved_Fragment=Une fois cett
 # origin: official
 Gen3_Shared_R3_ObsessionResolution_Click_FinalScoring=cliquez ici pour procéder au Décompte final...
 
-# passages/Gen3_Privatized_R3_GenerationEnd_05_WarriorAgility_A.mws.yaml
+# passages/Gen3_Privatized_R3_GenerationEnd_05_WarriorAgility.mws.yaml
 # origin: official
-Gen3_Privatized_R3_GenerationEnd_05_WarriorAgility_A_Directive=**{agilityA}** est enregistré comme votre capacité à esquiver les attaques.
+Gen3_Privatized_R3_GenerationEnd_05_WarriorAgility_Directive=**{warriors[deviceHolder].agility}** est enregistré comme votre capacité à esquiver les attaques.
 
 # passages/Gen3_Privatized_R3_GenerationEnd_03_BattlePreparation.mws.yaml
 # origin: official
@@ -2724,29 +2714,25 @@ Gen3_Privatized_R3_GenerationEnd_03_BattlePreparation_Directive_02=Pour assemble
 # origin: official
 Gen3_Privatized_R3_GenerationEnd_03_BattlePreparation_Directive_03=Si vous n'avez aucune Expérience Achevée d'un type, vous devrez saisir 0.
 
-# passages/Gen3_Privatized_R3_GenerationEnd_06_WarriorStrength_A.mws.yaml
+# passages/Gen3_Privatized_R3_GenerationEnd_06_WarriorStrength.mws.yaml
 # origin: official
-Gen3_Privatized_R3_GenerationEnd_06_WarriorStrength_A_Directive=**{strengthA}** est enregistré comme la quantité de dégâts que vos attaques infligent.
+Gen3_Privatized_R3_GenerationEnd_06_WarriorStrength_Directive=**{warriors[deviceHolder].strength}** est enregistré comme la quantité de dégâts que vos attaques infligent.
 
-# passages/Gen3_Privatized_R3_GenerationEnd_07_WarriorLife_A.mws.yaml
+# passages/Gen3_Privatized_R3_GenerationEnd_07_WarriorLife.mws.yaml
 # origin: official
-Gen3_Privatized_R3_GenerationEnd_07_WarriorLife_A_Directive_01=**{lifeA}** est enregistré comme votre capacité à encaisser des dégâts.
+Gen3_Privatized_R3_GenerationEnd_07_WarriorLife_Directive_01=**{warriors[deviceHolder].life}** est enregistré comme votre capacité à encaisser des dégâts.
 # origin: official
-Gen3_Privatized_R3_GenerationEnd_07_WarriorLife_A_Directive_02=Le Guerrier de {playerName["A"]} est assemblé et prêt à combattre jusqu'à la mort. Il ne lui manque plus qu'un nom impressionnant.
+Gen3_Privatized_R3_GenerationEnd_07_WarriorLife_Directive_02=Le Guerrier de {playerName[deviceHolder]} est assemblé et prêt à combattre jusqu'à la mort. Il ne lui manque plus qu'un nom impressionnant.
 
-# passages/Gen3_Privatized_R3_GenerationEnd_08_WarriorName_A.mws.yaml
+# passages/Gen3_Privatized_R3_GenerationEnd_08_WarriorName.mws.yaml
 # origin: official
-Gen3_Privatized_R3_GenerationEnd_08_WarriorName_A_Title_Complete={_rpl_completedWarriorNameA} Paré au Combat !
+Gen3_Privatized_R3_GenerationEnd_08_WarriorName_Title_Complete={warriors[deviceHolder].name} Paré au Combat !
 # origin: official
-Gen3_Privatized_R3_GenerationEnd_08_WarriorName_A_Directive_01=Agilité : **{agilityA}**
+Gen3_Privatized_R3_GenerationEnd_08_WarriorName_Directive_01=Agilité : **{warriors[deviceHolder].agility}**
 # origin: official
-Gen3_Privatized_R3_GenerationEnd_08_WarriorName_A_Directive_02=Force : **{strengthA}**
+Gen3_Privatized_R3_GenerationEnd_08_WarriorName_Directive_02=Force : **{warriors[deviceHolder].strength}**
 # origin: official
-Gen3_Privatized_R3_GenerationEnd_08_WarriorName_A_Directive_03=Santé : **{lifeA}**
-
-# passages/Gen3_Privatized_R3_GenerationEnd_05_WarriorAgility_B.mws.yaml
-# origin: official
-Gen3_Privatized_R3_GenerationEnd_05_WarriorAgility_B_Directive=**{agilityB}** est enregistré comme votre capacité à esquiver les attaques.
+Gen3_Privatized_R3_GenerationEnd_08_WarriorName_Directive_03=Santé : **{warriors[deviceHolder].life}**
 
 # passages/Gen3_Privatized_R3_GenerationEnd_11_BattleRound.mws.yaml
 # origin: official
@@ -2778,7 +2764,7 @@ Gen3_Privatized_R3_GenerationEnd_11_BattleRound_AttackMove_12=arrache un engrena
 # origin: agent
 Gen3_Privatized_R3_GenerationEnd_11_BattleRound_AttackMove_13=frappe d'un coup de pied
 # origin: official, revised
-Gen3_Privatized_R3_GenerationEnd_11_BattleRound_Narrative_Attack={_rpl_attackerName} {_rnd_attackMove} {_rpl_defenderNameAttacked}.
+Gen3_Privatized_R3_GenerationEnd_11_BattleRound_Narrative_Attack={warriors[attackingWarrior].name} {_rnd_attackMove} {warriors[defendingWarrior].name}.
 # origin: agent
 Gen3_Privatized_R3_GenerationEnd_11_BattleRound_DodgeMove_1=esquive l'attaque !
 # origin: agent
@@ -2792,7 +2778,7 @@ Gen3_Privatized_R3_GenerationEnd_11_BattleRound_DodgeMove_5=se baisse juste à t
 # origin: agent
 Gen3_Privatized_R3_GenerationEnd_11_BattleRound_DodgeMove_6=disparaît un instant dans un nuage de vapeur grise avant de réapparaître indemne !
 # origin: official, revised
-Gen3_Privatized_R3_GenerationEnd_11_BattleRound_Narrative_Dodged={_rpl_defenderNameDodged} {_rnd_dodgeMove}
+Gen3_Privatized_R3_GenerationEnd_11_BattleRound_Narrative_Dodged={warriors[defendingWarrior].name} {_rnd_dodgeMove}
 # origin: agent
 Gen3_Privatized_R3_GenerationEnd_11_BattleRound_HitReaction_1=ne parvient pas à esquiver l'attaque et
 # origin: agent
@@ -2814,7 +2800,7 @@ Gen3_Privatized_R3_GenerationEnd_11_BattleRound_HitReaction_9=perd le contrôle 
 # origin: agent
 Gen3_Privatized_R3_GenerationEnd_11_BattleRound_HitReaction_10=s'effondre un instant au sol en agrippant son cœur, et
 # origin: official, revised
-Gen3_Privatized_R3_GenerationEnd_11_BattleRound_Narrative_Hit={_rpl_defenderNameHit} {_rnd_hitReaction} subit **{attackerStrength} dégâts** !
+Gen3_Privatized_R3_GenerationEnd_11_BattleRound_Narrative_Hit={warriors[defendingWarrior].name} {_rnd_hitReaction} subit **{attackDamage} dégâts** !
 # origin: agent
 Gen3_Privatized_R3_GenerationEnd_11_BattleRound_EliminationCollapse_1=s'effondre au sol en un amas de métal et d'huile
 # origin: agent
@@ -2834,7 +2820,7 @@ Gen3_Privatized_R3_GenerationEnd_11_BattleRound_EliminationWord_2=hors combat 
 # origin: agent
 Gen3_Privatized_R3_GenerationEnd_11_BattleRound_EliminationWord_3=hors service !
 # origin: official, revised
-Gen3_Privatized_R3_GenerationEnd_11_BattleRound_Narrative_Eliminated={_rpl_defenderNameEliminated} {_rnd_eliminationCollapse} et se retrouve {_rnd_eliminationWord}
+Gen3_Privatized_R3_GenerationEnd_11_BattleRound_Narrative_Eliminated={warriors[defendingWarrior].name} {_rnd_eliminationCollapse} et se retrouve {_rnd_eliminationWord}
 # origin: official
 Gen3_Privatized_R3_GenerationEnd_11_BattleRound_Click=Cliquez pour continuer le combat...
 
@@ -2846,35 +2832,21 @@ Gen3_Privatized_R3_GenerationEnd_09_MainEvent_Narrative_01=L'annonceur pédala j
 # origin: official
 Gen3_Privatized_R3_GenerationEnd_09_MainEvent_Heading=**Présentons les combattants du jour :**
 # origin: official
-Gen3_Privatized_R3_GenerationEnd_09_MainEvent_Narrative_Combatant_A={_rpl_introWarriorNameA} pour {playerName["A"]}.
-# origin: official
-Gen3_Privatized_R3_GenerationEnd_09_MainEvent_Narrative_Combatant_B={_rpl_introWarriorNameB} pour {playerName["B"]}.
-# origin: official, revised
-Gen3_Privatized_R3_GenerationEnd_09_MainEvent_Narrative_Combatant_C={_rpl_introWarriorNameC} pour {playerName["C"]}.
-# origin: official, revised
-Gen3_Privatized_R3_GenerationEnd_09_MainEvent_Narrative_Combatant_D={_rpl_introWarriorNameD} pour {playerName["D"]}.
+Gen3_Privatized_R3_GenerationEnd_09_MainEvent_Narrative_Combatant={warriors[player].name} pour {playerName[player]}.
 # origin: official, revised
 Gen3_Privatized_R3_GenerationEnd_09_MainEvent_Narrative_02=Un soudain jet de vapeur résonna dans l'Arène alors que mon guerrier prenait place à côté de ceux de mes cousins. Le son de la cage de métal rouillé, frappée par les hordes de spectateurs déchainés, annonçait un puissant claironnement. Un dernier jet de flammes lança définitivement l'affrontement !
 
 # passages/Gen3_Privatized_R3_GenerationEnd_12_BattleEnd.mws.yaml
 # origin: official
 Gen3_Privatized_R3_GenerationEnd_12_BattleEnd_Title=Le Combat est terminé
-# origin: official
-Gen3_Privatized_R3_GenerationEnd_12_BattleEnd_Heading_WinningPlayer_Fragment_A=**{playerName["A"]}**
-# origin: official
-Gen3_Privatized_R3_GenerationEnd_12_BattleEnd_Heading_WinningPlayer_Fragment_B=**{playerName["B"]}**
-# origin: official
-Gen3_Privatized_R3_GenerationEnd_12_BattleEnd_Heading_WinningPlayer_Fragment_C=**{playerName["C"]}**
-# origin: official
-Gen3_Privatized_R3_GenerationEnd_12_BattleEnd_Heading_WinningPlayer_Fragment_D=**{playerName["D"]}**
 # origin: official, revised
-Gen3_Privatized_R3_GenerationEnd_12_BattleEnd_Heading_JournalDate_Fragment=**, journal -** _11 février 1923._
+Gen3_Privatized_R3_GenerationEnd_12_BattleEnd_Heading_Lead=**{playerName[battleWinner]}, journal -** 
 # origin: official
-Gen3_Privatized_R3_GenerationEnd_12_BattleEnd_Narrative_CrownedChampion_Fragment= émergea de la fosse jonchée de sang, d'huile et de ferraille pour recevoir son titre de champion du jour.
+Gen3_Privatized_R3_GenerationEnd_12_BattleEnd_Narrative_CrownedChampion={warriors[battleWinner].name} émergea de la fosse jonchée de sang, d'huile et de ferraille pour recevoir son titre de champion du jour.
 # origin: official
 Gen3_Privatized_R3_GenerationEnd_12_BattleEnd_Narrative_CousinsDisciplined=J'ai préféré effacer ces images de mes souvenirs, mais la sentence sauvage que {wardenName} infligea à mes cousins suite à leur échec fut aussi brève que sanglante. Leurs têtes furent littéralement arrachées de leurs corps. Cet évènement brutal me permit au moins de vivre mes dernières années dans un isolement studieux, en tant que seul membre survivant de cette génération. Il ne me restait plus qu'à savourer cette victoire.
 # origin: official
-Gen3_Privatized_R3_GenerationEnd_12_BattleEnd_Directive_WinnerGainsVP_Fragment= gagne **9 PV**.
+Gen3_Privatized_R3_GenerationEnd_12_BattleEnd_Directive_WinnerGainsVP={playerName[battleWinner]} gagne **9 PV**.
 
 # passages/Gen2_Foreign_TownHallRules.mws.yaml
 # origin: official
@@ -3438,7 +3410,7 @@ Ending_PeaceInDefiance_Heading_SharedWin=**Journal - 16 août 1929**
 # origin: official
 Ending_PeaceInDefiance_Narrative_01=Dimanche, j'ai encore fait ce merveilleux rêve. Il m'insuffle à chaque fois une énergie considérable, au point que je pourrais le revivre chaque nuit jusqu'à la fin de mes jours avec le plus grand des plaisirs.
 # origin: official, revised
-Ending_PeaceInDefiance_Narrative_FamilyCreation_Fragment=J'observe d'un œil ferme la création de ma famille, 
+Ending_PeaceInDefiance_Narrative_FamilyCreation_Fragment=J'observe d'un œil ferme la création de ma famille, {warriors[winner].name}
 # origin: official, revised
 Ending_PeaceInDefiance_Narrative_FamilyCreation_SharedWin_Fragment=J'observe d'un œil ferme la création de ma famille
 # origin: agent
@@ -3662,97 +3634,11 @@ Gen3_Privatized_CreepyReward_02_JunkyardScrap_Directive_01=Piochez les 2 premier
 # origin: official
 Gen3_Privatized_CreepyReward_02_JunkyardScrap_Directive_02=Construisez gratuitement l'un des deux et remettez l'autre sous la pioche. _Vous devez toujours payer le cout de l'emplacement si vous choisissez d'agrandir votre Domaine._
 
-# passages/Gen3_Privatized_R3_GenerationEnd_04_WarriorStart_A.mws.yaml
+# passages/Gen3_Privatized_R3_GenerationEnd_04_WarriorStart.mws.yaml
 # origin: official
-Gen3_Privatized_R3_GenerationEnd_04_WarriorStart_A_Title=Guerrier de {playerName["A"]}
+Gen3_Privatized_R3_GenerationEnd_04_WarriorStart_Title=Guerrier de {playerName[deviceHolder]}
 # origin: official, revised
-Gen3_Privatized_R3_GenerationEnd_04_WarriorStart_A_Directive=**Donnez précautionneusement ce Livret Histoire à {playerName["A"]}.**
-
-# passages/Gen3_Privatized_R3_GenerationEnd_04_WarriorStart_B.mws.yaml
-# origin: official
-Gen3_Privatized_R3_GenerationEnd_04_WarriorStart_B_Title=Guerrier de {playerName["B"]}
-# origin: official, revised
-Gen3_Privatized_R3_GenerationEnd_04_WarriorStart_B_Directive=**Donnez précautionneusement ce Livret Histoire à {playerName["B"]}.**
-
-# passages/Gen3_Privatized_R3_GenerationEnd_06_WarriorStrength_B.mws.yaml
-# origin: official
-Gen3_Privatized_R3_GenerationEnd_06_WarriorStrength_B_Directive=**{strengthB}** est enregistré comme la quantité de dégâts que vos attaques infligent.
-
-# passages/Gen3_Privatized_R3_GenerationEnd_07_WarriorLife_B.mws.yaml
-# origin: official
-Gen3_Privatized_R3_GenerationEnd_07_WarriorLife_B_Directive_01=**{lifeB}** est enregistré comme votre capacité à encaisser des dégâts.
-# origin: official
-Gen3_Privatized_R3_GenerationEnd_07_WarriorLife_B_Directive_02=Le Guerrier de {playerName["B"]} est assemblé et prêt à combattre jusqu'à la mort. Il ne lui manque plus qu'un nom impressionnant.
-
-# passages/Gen3_Privatized_R3_GenerationEnd_08_WarriorName_B.mws.yaml
-# origin: official
-Gen3_Privatized_R3_GenerationEnd_08_WarriorName_B_Title_Complete={_rpl_completedWarriorNameB} Paré au Combat !
-# origin: official
-Gen3_Privatized_R3_GenerationEnd_08_WarriorName_B_Directive_01=Agilité : **{agilityB}**
-# origin: official
-Gen3_Privatized_R3_GenerationEnd_08_WarriorName_B_Directive_02=Force : **{strengthB}**
-# origin: official
-Gen3_Privatized_R3_GenerationEnd_08_WarriorName_B_Directive_03=Santé : **{lifeB}**
-
-# passages/Gen3_Privatized_R3_GenerationEnd_04_WarriorStart_C.mws.yaml
-# origin: official
-Gen3_Privatized_R3_GenerationEnd_04_WarriorStart_C_Title=Guerrier de {playerName["C"]}
-# origin: official, revised
-Gen3_Privatized_R3_GenerationEnd_04_WarriorStart_C_Directive=**Donnez précautionneusement ce Livret Histoire à {playerName["C"]}.**
-
-# passages/Gen3_Privatized_R3_GenerationEnd_05_WarriorAgility_C.mws.yaml
-# origin: official
-Gen3_Privatized_R3_GenerationEnd_05_WarriorAgility_C_Directive=**{agilityC}** est enregistré comme votre capacité à esquiver les attaques.
-
-# passages/Gen3_Privatized_R3_GenerationEnd_06_WarriorStrength_C.mws.yaml
-# origin: official
-Gen3_Privatized_R3_GenerationEnd_06_WarriorStrength_C_Directive=**{strengthC}** est enregistré comme la quantité de dégâts que vos attaques infligent.
-
-# passages/Gen3_Privatized_R3_GenerationEnd_07_WarriorLife_C.mws.yaml
-# origin: official
-Gen3_Privatized_R3_GenerationEnd_07_WarriorLife_C_Directive_01=**{lifeC}** est enregistré comme votre capacité à encaisser des dégâts.
-# origin: official
-Gen3_Privatized_R3_GenerationEnd_07_WarriorLife_C_Directive_02=Le Guerrier de {playerName["C"]} est assemblé et prêt à combattre jusqu'à la mort. Il ne lui manque plus qu'un nom impressionnant.
-
-# passages/Gen3_Privatized_R3_GenerationEnd_08_WarriorName_C.mws.yaml
-# origin: official
-Gen3_Privatized_R3_GenerationEnd_08_WarriorName_C_Title_Complete={_rpl_completedWarriorNameC} Paré au Combat !
-# origin: official
-Gen3_Privatized_R3_GenerationEnd_08_WarriorName_C_Directive_01=Agilité : **{agilityC}**
-# origin: official
-Gen3_Privatized_R3_GenerationEnd_08_WarriorName_C_Directive_02=Force : **{strengthC}**
-# origin: official
-Gen3_Privatized_R3_GenerationEnd_08_WarriorName_C_Directive_03=Santé : **{lifeC}**
-
-# passages/Gen3_Privatized_R3_GenerationEnd_04_WarriorStart_D.mws.yaml
-# origin: official
-Gen3_Privatized_R3_GenerationEnd_04_WarriorStart_D_Title=Guerrier de {playerName["D"]}
-# origin: official, revised
-Gen3_Privatized_R3_GenerationEnd_04_WarriorStart_D_Directive=**Donnez précautionneusement ce Livret Histoire à {playerName["D"]}.**
-
-# passages/Gen3_Privatized_R3_GenerationEnd_05_WarriorAgility_D.mws.yaml
-# origin: official
-Gen3_Privatized_R3_GenerationEnd_05_WarriorAgility_D_Directive=**{agilityD}** est enregistré comme votre capacité à esquiver les attaques.
-
-# passages/Gen3_Privatized_R3_GenerationEnd_06_WarriorStrength_D.mws.yaml
-# origin: official
-Gen3_Privatized_R3_GenerationEnd_06_WarriorStrength_D_Directive=**{strengthD}** est enregistré comme la quantité de dégâts que vos attaques infligent.
-
-# passages/Gen3_Privatized_R3_GenerationEnd_07_WarriorLife_D.mws.yaml
-# origin: official
-Gen3_Privatized_R3_GenerationEnd_07_WarriorLife_D_Directive_01=**{lifeD}** est enregistré comme votre capacité à encaisser des dégâts.
-# origin: official
-Gen3_Privatized_R3_GenerationEnd_07_WarriorLife_D_Directive_02=Le Guerrier de {playerName["D"]} est assemblé et prêt à combattre jusqu'à la mort. Il ne lui manque plus qu'un nom impressionnant.
-
-# passages/Gen3_Privatized_R3_GenerationEnd_08_WarriorName_D.mws.yaml
-# origin: official
-Gen3_Privatized_R3_GenerationEnd_08_WarriorName_D_Title_Complete={_rpl_completedWarriorNameD} Paré au Combat !
-# origin: official
-Gen3_Privatized_R3_GenerationEnd_08_WarriorName_D_Directive_01=Agilité : **{agilityD}**
-# origin: official
-Gen3_Privatized_R3_GenerationEnd_08_WarriorName_D_Directive_02=Force : **{strengthD}**
-# origin: official
-Gen3_Privatized_R3_GenerationEnd_08_WarriorName_D_Directive_03=Santé : **{lifeD}**
+Gen3_Privatized_R3_GenerationEnd_04_WarriorStart_Directive=**Donnez précautionneusement ce Livret Histoire à {playerName[deviceHolder]}.**
 
 # passages/Gen3_Tension_R1_TownMeeting_04_ToleranceReward.mws.yaml
 # origin: official

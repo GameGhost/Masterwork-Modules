@@ -1,14 +1,14 @@
 ﻿# ../.source/FearoftheUnknown_Eng_v15.cs:25457
 ---
 format: 'mws/0.6'
-passage_id: 'Gen3_Privatized_R3_GenerationEnd_05_WarriorAgility_A'
-# ../en-US.restext:292 | "Agility Confirmed"
+passage_id: 'Gen3_Privatized_R3_GenerationEnd_05_WarriorAgility'
+# ../en-US.restext:293 | "Agility Confirmed"
 title: 'restext://Title_AgilityConfirmed'
 layout: 'narration'
 nodes:
 # ../.source/FearoftheUnknown_Eng_v15.cs:25460
 - type: 'conditional'
-  if: '!agilityA_submitted'
+  if: '!warriorAgility_submitted'
   then:
   - type: 'popup'
     layout: 'prompt'
@@ -18,19 +18,19 @@ nodes:
       value: 'restext://Prompt_EnterBiologyVP_Agility'
     - type: 'input'
       label: ''
-      var: 'agilityA'
-    # ../en-US.restext:343 | "Continue"
+      var: 'warriors[deviceHolder].agility'
+    # ../en-US.restext:344 | "Continue"
     okay: 'restext://UIButton_Continue'
     onclose:
     - type: 'assign'
-      var: 'agilityA_submitted'
+      var: 'warriorAgility_submitted'
       expr: 'true'
     snapshot: true
-    target: 'Gen3_Privatized_R3_GenerationEnd_05_WarriorAgility_A' # ./Gen3_Privatized_R3_GenerationEnd_05_WarriorAgility_A.mws.yaml
+    target: 'Gen3_Privatized_R3_GenerationEnd_05_WarriorAgility' # ./Gen3_Privatized_R3_GenerationEnd_05_WarriorAgility.mws.yaml
 # ../.source/FearoftheUnknown_Eng_v15.cs:25480
 - type: 'text'
-  # ../en-US.restext:1519 | "**{agilityA}** is locked ..."
-  value: 'restext://Gen3_Privatized_R3_GenerationEnd_05_WarriorAgility_A_Directive'
+  # ../en-US.restext:1514 | "**{warriors[deviceHolder]..."
+  value: 'restext://Gen3_Privatized_R3_GenerationEnd_05_WarriorAgility_Directive'
 # ../.source/FearoftheUnknown_Eng_v15.cs:25484
 - type: 'break'
   style: 'paragraph'
@@ -38,5 +38,5 @@ nodes:
 - type: 'link'
   # ../en-US.restext:28 | "Click to continue..."
   label: 'restext://Click_ToContinue'
-  target: 'Gen3_Privatized_R3_GenerationEnd_06_WarriorStrength_A' # ./Gen3_Privatized_R3_GenerationEnd_06_WarriorStrength_A.mws.yaml
+  target: 'Gen3_Privatized_R3_GenerationEnd_06_WarriorStrength' # ./Gen3_Privatized_R3_GenerationEnd_06_WarriorStrength.mws.yaml
   snapshot: true

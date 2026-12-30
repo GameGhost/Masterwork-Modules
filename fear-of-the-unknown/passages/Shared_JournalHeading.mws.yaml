@@ -12,24 +12,20 @@ nodes:
 # ../.source/FearoftheUnknown_Eng_v15.cs:23321
 - type: 'let'
   var: '_rnd_journalHeadingLead'
-  # ../en-US.restext:1428 | Shared_JournalHeading_JournalHeadingLead_1 | "Journal Entry - "
-  # ../en-US.restext:1429 | Shared_JournalHeading_JournalHeadingLead_2 | "Journal of "
-  # ../en-US.restext:1430 | Shared_JournalHeading_JournalHeadingLead_3 | "Collected Notes - "
-  # ../en-US.restext:1431 | Shared_JournalHeading_JournalHeadingLead_4 | "Diary Entry - "
+  # ../en-US.restext:1423 | Shared_JournalHeading_JournalHeadingLead_1 | "Journal Entry - "
+  # ../en-US.restext:1424 | Shared_JournalHeading_JournalHeadingLead_2 | "Journal of "
+  # ../en-US.restext:1425 | Shared_JournalHeading_JournalHeadingLead_3 | "Collected Notes - "
+  # ../en-US.restext:1426 | Shared_JournalHeading_JournalHeadingLead_4 | "Diary Entry - "
   expr: '["restext://Shared_JournalHeading_JournalHeadingLead_1", "restext://Shared_JournalHeading_JournalHeadingLead_2", "restext://Shared_JournalHeading_JournalHeadingLead_3", "restext://Shared_JournalHeading_JournalHeadingLead_4"].shuffled("Shared_JournalHeading_JournalHeadingLead")[0]'
 # ../.source/FearoftheUnknown_Eng_v15.cs:23321
 - type: 'text'
-  # ../en-US.restext:1432 | "**{_rnd_journalHeadingLead}**"
+  # ../en-US.restext:1427 | "**{_rnd_journalHeadingLead}**"
   value: 'restext://Shared_JournalHeading_Heading_Opening_Fragment'
   lets:
   - '_rnd_journalHeadingLead'
 # ../.source/FearoftheUnknown_Eng_v15.cs:23344
 - type: 'let'
-  var: '_rnd_journalDay'
-  expr: 'rand_between(1, 29, "Shared_JournalHeading_JournalDay")'
-# ../.source/FearoftheUnknown_Eng_v15.cs:23346
-- type: 'let'
-  var: '_rnd_journalMonth'
+  var: 'monthName'
   # ../en-US.restext:12 | Calendar_January | "January"
   # ../en-US.restext:11 | Calendar_February | "February"
   # ../en-US.restext:15 | Calendar_March | "March"
@@ -42,138 +38,7 @@ nodes:
   # ../en-US.restext:18 | Calendar_October | "October"
   # ../en-US.restext:17 | Calendar_November | "November"
   # ../en-US.restext:10 | Calendar_December | "December"
-  expr: '["restext://Calendar_January", "restext://Calendar_February", "restext://Calendar_March", "restext://Calendar_April", "restext://Calendar_May", "restext://Calendar_June", "restext://Calendar_July", "restext://Calendar_August", "restext://Calendar_September", "restext://Calendar_October", "restext://Calendar_November", "restext://Calendar_December"].shuffled("Shared_JournalHeading_JournalMonth")[0]'
-# ../.source/FearoftheUnknown_Eng_v15.cs:23348
-- type: 'switch'
-  on: 'round'
-  cases:
-  - match: 1
-    nodes:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:23350
-    - type: 'let'
-      var: '_rnd_journalYear'
-      expr: 'rand_between(831, 841, "Shared_JournalHeading_JournalYearRound1")'
-  - match: 2
-    nodes:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:23354
-    - type: 'let'
-      var: '_rnd_journalYear'
-      expr: 'rand_between(842, 851, "Shared_JournalHeading_JournalYearRound2")'
-  - match: 3
-    nodes:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:23358
-    - type: 'let'
-      var: '_rnd_journalYear'
-      expr: 'rand_between(852, 862, "Shared_JournalHeading_JournalYearRound3")'
-  - match: 4
-    nodes:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:23362
-    - type: 'let'
-      var: '_rnd_journalYear'
-      expr: 'rand_between(863, 871, "Shared_JournalHeading_JournalYearRound4")'
-  - match: 5
-    nodes:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:23366
-    - type: 'let'
-      var: '_rnd_journalYear'
-      expr: 'rand_between(872, 880, "Shared_JournalHeading_JournalYearRound5")'
-  - match: 6
-    nodes:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:23370
-    - type: 'let'
-      var: '_rnd_journalYear'
-      expr: 'rand_between(881, 891, "Shared_JournalHeading_JournalYearRound6")'
-  - match: 7
-    nodes:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:23374
-    - type: 'let'
-      var: '_rnd_journalYear'
-      expr: 'rand_between(863, 871, "Shared_JournalHeading_JournalYearRound7")'
-  - match: 8
-    nodes:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:23378
-    - type: 'let'
-      var: '_rnd_journalYear'
-      expr: 'rand_between(872, 880, "Shared_JournalHeading_JournalYearRound8")'
-  - match: 9
-    nodes:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:23382
-    - type: 'let'
-      var: '_rnd_journalYear'
-      expr: 'rand_between(881, 891, "Shared_JournalHeading_JournalYearRound9")'
-  - match: 10
-    nodes:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:23386
-    - type: 'let'
-      var: '_rnd_journalYear'
-      expr: 'rand_between(892, 901, "Shared_JournalHeading_JournalYearRound10")'
-  - match: 11
-    nodes:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:23390
-    - type: 'let'
-      var: '_rnd_journalYear'
-      expr: 'rand_between(902, 911, "Shared_JournalHeading_JournalYearRound11")'
-  - match: 12
-    nodes:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:23394
-    - type: 'let'
-      var: '_rnd_journalYear'
-      expr: 'rand_between(912, 922, "Shared_JournalHeading_JournalYearRound12")'
-  - match: 13
-    nodes:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:23398
-    - type: 'let'
-      var: '_rnd_journalYear'
-      expr: 'rand_between(892, 901, "Shared_JournalHeading_JournalYearRound13")'
-  - match: 14
-    nodes:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:23402
-    - type: 'let'
-      var: '_rnd_journalYear'
-      expr: 'rand_between(902, 911, "Shared_JournalHeading_JournalYearRound14")'
-  - match: 15
-    nodes:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:23406
-    - type: 'let'
-      var: '_rnd_journalYear'
-      expr: 'rand_between(912, 922, "Shared_JournalHeading_JournalYearRound15")'
-  - match: 16
-    nodes:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:23410
-    - type: 'let'
-      var: '_rnd_journalYear'
-      expr: 'rand_between(892, 901, "Shared_JournalHeading_JournalYearRound16")'
-  - match: 17
-    nodes:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:23414
-    - type: 'let'
-      var: '_rnd_journalYear'
-      expr: 'rand_between(902, 911, "Shared_JournalHeading_JournalYearRound17")'
-  - match: 18
-    nodes:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:23418
-    - type: 'let'
-      var: '_rnd_journalYear'
-      expr: 'rand_between(912, 922, "Shared_JournalHeading_JournalYearRound18")'
-  - match: 19
-    nodes:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:23422
-    - type: 'let'
-      var: '_rnd_journalYear'
-      expr: 'rand_between(892, 901, "Shared_JournalHeading_JournalYearRound19")'
-  - match: 20
-    nodes:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:23426
-    - type: 'let'
-      var: '_rnd_journalYear'
-      expr: 'rand_between(902, 911, "Shared_JournalHeading_JournalYearRound20")'
-  default:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:23430
-  - type: 'let'
-    var: '_rnd_journalYear'
-    expr: 'rand_between(912, 922, "Shared_JournalHeading_JournalYearRound21")'
+  expr: '["restext://Calendar_January", "restext://Calendar_February", "restext://Calendar_March", "restext://Calendar_April", "restext://Calendar_May", "restext://Calendar_June", "restext://Calendar_July", "restext://Calendar_August", "restext://Calendar_September", "restext://Calendar_October", "restext://Calendar_November", "restext://Calendar_December"][lastDate.month - 1]'
 - type: 'text'
-  # ../en-US.restext:1433 | "**{playerName[featuredPla..."
+  # ../en-US.restext:1428 | "**{playerName[featuredPla..."
   value: 'restext://Shared_JournalHeading_Heading_WriterAndDate_Fragment'
-  lets:
-  - '_rnd_journalYear'

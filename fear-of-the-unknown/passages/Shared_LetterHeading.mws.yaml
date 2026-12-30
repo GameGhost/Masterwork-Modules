@@ -12,24 +12,20 @@ nodes:
 # ../.source/FearoftheUnknown_Eng_v15.cs:23190
 - type: 'let'
   var: '_rnd_letterHeadingLead'
-  # ../en-US.restext:1418 | Shared_LetterHeading_LetterHeadingLead_1 | "Letter from "
-  # ../en-US.restext:1419 | Shared_LetterHeading_LetterHeadingLead_2 | "Noted Letters - "
-  # ../en-US.restext:1420 | Shared_LetterHeading_LetterHeadingLead_3 | "Letter Excerpt from "
-  # ../en-US.restext:1421 | Shared_LetterHeading_LetterHeadingLead_4 | "Correspondence - "
+  # ../en-US.restext:1413 | Shared_LetterHeading_LetterHeadingLead_1 | "Letter from "
+  # ../en-US.restext:1414 | Shared_LetterHeading_LetterHeadingLead_2 | "Noted Letters - "
+  # ../en-US.restext:1415 | Shared_LetterHeading_LetterHeadingLead_3 | "Letter Excerpt from "
+  # ../en-US.restext:1416 | Shared_LetterHeading_LetterHeadingLead_4 | "Correspondence - "
   expr: '["restext://Shared_LetterHeading_LetterHeadingLead_1", "restext://Shared_LetterHeading_LetterHeadingLead_2", "restext://Shared_LetterHeading_LetterHeadingLead_3", "restext://Shared_LetterHeading_LetterHeadingLead_4"].shuffled("Shared_LetterHeading_LetterHeadingLead")[0]'
 # ../.source/FearoftheUnknown_Eng_v15.cs:23190
 - type: 'text'
-  # ../en-US.restext:1422 | "**{_rnd_letterHeadingLead}**"
+  # ../en-US.restext:1417 | "**{_rnd_letterHeadingLead}**"
   value: 'restext://Shared_LetterHeading_Heading_Opening_Fragment'
   lets:
   - '_rnd_letterHeadingLead'
 # ../.source/FearoftheUnknown_Eng_v15.cs:23213
 - type: 'let'
-  var: '_rnd_letterDay'
-  expr: 'rand_between(1, 29, "Shared_LetterHeading_LetterDay")'
-# ../.source/FearoftheUnknown_Eng_v15.cs:23215
-- type: 'let'
-  var: '_rnd_letterMonth'
+  var: 'monthName'
   # ../en-US.restext:12 | Calendar_January | "January"
   # ../en-US.restext:11 | Calendar_February | "February"
   # ../en-US.restext:15 | Calendar_March | "March"
@@ -42,149 +38,18 @@ nodes:
   # ../en-US.restext:18 | Calendar_October | "October"
   # ../en-US.restext:17 | Calendar_November | "November"
   # ../en-US.restext:10 | Calendar_December | "December"
-  expr: '["restext://Calendar_January", "restext://Calendar_February", "restext://Calendar_March", "restext://Calendar_April", "restext://Calendar_May", "restext://Calendar_June", "restext://Calendar_July", "restext://Calendar_August", "restext://Calendar_September", "restext://Calendar_October", "restext://Calendar_November", "restext://Calendar_December"].shuffled("Shared_LetterHeading_LetterMonth")[0]'
-# ../.source/FearoftheUnknown_Eng_v15.cs:23217
-- type: 'switch'
-  on: 'round'
-  cases:
-  - match: 1
-    nodes:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:23219
-    - type: 'let'
-      var: '_rnd_letterYear'
-      expr: 'rand_between(831, 841, "Shared_LetterHeading_LetterYearRound1")'
-  - match: 2
-    nodes:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:23223
-    - type: 'let'
-      var: '_rnd_letterYear'
-      expr: 'rand_between(842, 851, "Shared_LetterHeading_LetterYearRound2")'
-  - match: 3
-    nodes:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:23227
-    - type: 'let'
-      var: '_rnd_letterYear'
-      expr: 'rand_between(852, 862, "Shared_LetterHeading_LetterYearRound3")'
-  - match: 4
-    nodes:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:23231
-    - type: 'let'
-      var: '_rnd_letterYear'
-      expr: 'rand_between(863, 871, "Shared_LetterHeading_LetterYearRound4")'
-  - match: 5
-    nodes:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:23235
-    - type: 'let'
-      var: '_rnd_letterYear'
-      expr: 'rand_between(872, 880, "Shared_LetterHeading_LetterYearRound5")'
-  - match: 6
-    nodes:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:23239
-    - type: 'let'
-      var: '_rnd_letterYear'
-      expr: 'rand_between(881, 891, "Shared_LetterHeading_LetterYearRound6")'
-  - match: 7
-    nodes:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:23243
-    - type: 'let'
-      var: '_rnd_letterYear'
-      expr: 'rand_between(863, 871, "Shared_LetterHeading_LetterYearRound7")'
-  - match: 8
-    nodes:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:23247
-    - type: 'let'
-      var: '_rnd_letterYear'
-      expr: 'rand_between(872, 880, "Shared_LetterHeading_LetterYearRound8")'
-  - match: 9
-    nodes:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:23251
-    - type: 'let'
-      var: '_rnd_letterYear'
-      expr: 'rand_between(881, 891, "Shared_LetterHeading_LetterYearRound9")'
-  - match: 10
-    nodes:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:23255
-    - type: 'let'
-      var: '_rnd_letterYear'
-      expr: 'rand_between(892, 901, "Shared_LetterHeading_LetterYearRound10")'
-  - match: 11
-    nodes:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:23259
-    - type: 'let'
-      var: '_rnd_letterYear'
-      expr: 'rand_between(902, 911, "Shared_LetterHeading_LetterYearRound11")'
-  - match: 12
-    nodes:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:23263
-    - type: 'let'
-      var: '_rnd_letterYear'
-      expr: 'rand_between(912, 922, "Shared_LetterHeading_LetterYearRound12")'
-  - match: 13
-    nodes:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:23267
-    - type: 'let'
-      var: '_rnd_letterYear'
-      expr: 'rand_between(892, 901, "Shared_LetterHeading_LetterYearRound13")'
-  - match: 14
-    nodes:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:23271
-    - type: 'let'
-      var: '_rnd_letterYear'
-      expr: 'rand_between(902, 911, "Shared_LetterHeading_LetterYearRound14")'
-  - match: 15
-    nodes:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:23275
-    - type: 'let'
-      var: '_rnd_letterYear'
-      expr: 'rand_between(912, 922, "Shared_LetterHeading_LetterYearRound15")'
-  - match: 16
-    nodes:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:23279
-    - type: 'let'
-      var: '_rnd_letterYear'
-      expr: 'rand_between(892, 901, "Shared_LetterHeading_LetterYearRound16")'
-  - match: 17
-    nodes:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:23283
-    - type: 'let'
-      var: '_rnd_letterYear'
-      expr: 'rand_between(902, 911, "Shared_LetterHeading_LetterYearRound17")'
-  - match: 18
-    nodes:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:23287
-    - type: 'let'
-      var: '_rnd_letterYear'
-      expr: 'rand_between(912, 922, "Shared_LetterHeading_LetterYearRound18")'
-  - match: 19
-    nodes:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:23291
-    - type: 'let'
-      var: '_rnd_letterYear'
-      expr: 'rand_between(892, 901, "Shared_LetterHeading_LetterYearRound19")'
-  - match: 20
-    nodes:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:23295
-    - type: 'let'
-      var: '_rnd_letterYear'
-      expr: 'rand_between(902, 911, "Shared_LetterHeading_LetterYearRound20")'
-  default:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:23299
-  - type: 'let'
-    var: '_rnd_letterYear'
-    expr: 'rand_between(912, 922, "Shared_LetterHeading_LetterYearRound21")'
+  expr: '["restext://Calendar_January", "restext://Calendar_February", "restext://Calendar_March", "restext://Calendar_April", "restext://Calendar_May", "restext://Calendar_June", "restext://Calendar_July", "restext://Calendar_August", "restext://Calendar_September", "restext://Calendar_October", "restext://Calendar_November", "restext://Calendar_December"][lastDate.month - 1]'
 - type: 'text'
-  # ../en-US.restext:1423 | "**{playerName[featuredPla..."
+  # ../en-US.restext:1418 | "**{playerName[featuredPla..."
   value: 'restext://Shared_LetterHeading_Heading_WriterAndDate_Fragment'
-  lets:
-  - '_rnd_letterYear'
 # ../.source/FearoftheUnknown_Eng_v15.cs:23302
 - type: 'let'
   var: '_rnd_letterPlace'
-  # ../en-US.restext:1424 | "Romania."
+  # ../en-US.restext:1419 | "Romania."
   expr: '[" ", "restext://Shared_LetterHeading_Heading_Romania_Fragment"].shuffled("Shared_LetterHeading_LetterPlace")[0]'
 # ../.source/FearoftheUnknown_Eng_v15.cs:23301
 - type: 'text'
-  # ../en-US.restext:1425 | "_. {_rnd_letterPlace}_"
+  # ../en-US.restext:1420 | "_. {_rnd_letterPlace}_"
   value: 'restext://Shared_LetterHeading_Heading_Closing_Fragment'
   lets:
   - '_rnd_letterPlace'

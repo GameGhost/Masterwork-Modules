@@ -20,6 +20,14 @@ what was kept as shipped and what is deferred.
   showed a name left over from an earlier passage, before the player had picked one.
 - **"Conducting Business"** (`Gen3_Privatized_R1_Intro_01_ConductingBusiness`) is dated 9 August, 1892, matching the letter's "it is
   August". The original's heading said 9 February.
+- **The dates of letters, journals and reports** only move forward. The original drew each one on its own from its
+  round's years, so a scene could span years and a letter could be older than the one before it. Now:
+  - A round's first dated text falls in its first three years, or after the last one if that's later. Each one after
+    it comes 1 to 6 months later.
+  - Between generations, the dates written in the texts are followed too, and a letter without one comes a month
+    after the last.
+  - The screens of one event share a date: a player's crossroads, their inspection at the Town Hall, their visit to the
+    Junk Palace, the battle, and the players' Obsession journals in Generation II.
 - **Naming the village "debug"** no longer prints a version number in the Gen III intros.
 - **The battle in the Battledome** (`Gen3_Privatized_R3_GenerationEnd_09_MainEvent` to `Gen3_Privatized_R3_GenerationEnd_12_BattleEnd`) goes on until one warrior is left, as
   the scenario tells the players. The original could end it with several standing, let destroyed
