@@ -19,13 +19,13 @@ nodes:
   if: 'playerName["A"] == ""'
   then:
   - type: 'text'
-    # ../en-US.restext:2255 | "{icon:alert} **Carefully ..."
+    # ../en-US.restext:2254 | "{icon:alert} **Carefully ..."
     value: 'restext://Setup_PassBook_A'
     style: 'setup-alert'
   - type: 'break'
     style: 'paragraph'
   - type: 'text'
-    # ../en-US.restext:2251 | "Player A - Please enter y..."
+    # ../en-US.restext:2250 | "Player A - Please enter y..."
     value: 'restext://Setup_NameEntry_Label_A'
     style: 'setup-input-label'
   - type: 'input'
@@ -37,11 +37,6 @@ nodes:
     style: 'btn-brown'
     target: 'Setup_03_PlayerNameA'
     snapshot: false
-    onclick:
-    # Transitional (Masterwork-Modules#156): for scenario passages that don't use player letters yet.
-    - type: 'assign'
-      var: 'playerNameA'
-      expr: 'playerName["A"]'
   # Torn-parchment note popup (screenshot: Setup-04) — auto-displays once the name is accepted, replacing
   # this passage's own re-render of the input branch above.
   else:
@@ -50,10 +45,10 @@ nodes:
     content:
     - type: 'let'
       var: 'nameGreeting'
-      # ../en-US.restext:2247 | Setup_Greeting_Welcome | "Welcome to My Father's Work,"
-      # ../en-US.restext:2248 | Setup_Greeting_GreetingsAndWelcome | "Greetings and welcome to ..."
-      # ../en-US.restext:2249 | Setup_Greeting_Delighted | "We are delighted to recei..."
-      # ../en-US.restext:2250 | Setup_Greeting_DearSibling | "Welcome, dear sibling,"
+      # ../en-US.restext:2246 | Setup_Greeting_Welcome | "Welcome to My Father's Work,"
+      # ../en-US.restext:2247 | Setup_Greeting_GreetingsAndWelcome | "Greetings and welcome to ..."
+      # ../en-US.restext:2248 | Setup_Greeting_Delighted | "We are delighted to recei..."
+      # ../en-US.restext:2249 | Setup_Greeting_DearSibling | "Welcome, dear sibling,"
       expr: '["restext://Setup_Greeting_Welcome", "restext://Setup_Greeting_GreetingsAndWelcome", "restext://Setup_Greeting_Delighted", "restext://Setup_Greeting_DearSibling"].shuffled("Setup_03_PlayerNameA_Greeting")[0]'
     - type: 'text'
       value: '{nameGreeting}'
@@ -64,10 +59,10 @@ nodes:
     - type: 'break'
       style: 'paragraph'
     - type: 'text'
-      # ../en-US.restext:2271 | "Our warmest regards."
+      # ../en-US.restext:2270 | "Our warmest regards."
       value: 'restext://Setup_WarmRegards'
     # ../en-US.restext:2224 | "Continue"
     okay: 'restext://Common_Continue'
     target: 'Setup_04_PlayerNameB'
-    # ../en-US.restext:2274 | "Player B's name"
+    # ../en-US.restext:2273 | "Player B's name"
     snapshot: 'restext://Setup_03_PlayerNameA_Timeline'
