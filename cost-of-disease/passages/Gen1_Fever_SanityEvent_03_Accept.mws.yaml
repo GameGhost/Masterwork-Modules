@@ -10,6 +10,10 @@ nodes:
 - type: 'assign'
   var: 'vacationOfferResponse'
   expr: '"accepted"'
+# ../.source/TheCostofDisease_Eng_v10.cs:30722
+- type: 'assign'
+  var: 'sanityEventResolved'
+  expr: 'true'
 # ../.source/TheCostofDisease_Eng_v10.cs:30703
 - type: 'text'
   # ../en-US.restext:1903 | "Perhaps the weight of the..."
@@ -22,22 +26,34 @@ nodes:
   layout: 'setup'
   # ../en-US.restext:30 | "Click to continue..."
   label: 'restext://Click_ToContinue'
-  target: '${round == 1 ? "Gen1_Fever_R1_Hub" : round == 2 ? "Gen1_Fever_R2_Hub" : "Gen1_Fever_R3_Hub"}' # ./Gen1_Fever_R1_Hub.mws.yaml, ./Gen1_Fever_R2_Hub.mws.yaml, ./Gen1_Fever_R3_Hub.mws.yaml
+  target: '${nextPassage}'
   # ../en-US.restext:337 | "Close"
   okay: 'restext://UIButton_Close'
   snapshot: true
+  onclose:
+  - type: 'switch'
+    on: 'round'
+    cases:
+    - match: 1
+      nodes:
+      - type: 'let'
+        var: 'nextPassage'
+        expr: '"Gen1_Fever_R1_Hub"' # ./Gen1_Fever_R1_Hub.mws.yaml
+    - match: 2
+      nodes:
+      - type: 'let'
+        var: 'nextPassage'
+        expr: '"Gen1_Fever_R2_Hub"' # ./Gen1_Fever_R2_Hub.mws.yaml
+    default:
+    - type: 'let'
+      var: 'nextPassage'
+      expr: '"Gen1_Fever_R3_Hub"' # ./Gen1_Fever_R3_Hub.mws.yaml
   header:
   # ../.source/TheCostofDisease_Eng_v10.cs:30729
   - type: 'image'
     asset: 'image://setup/AnyKnowledge_Icon'
     style: 'setup-image'
   content:
-  # ../.source/TheCostofDisease_Eng_v10.cs:30722
-  - type: 'assign'
-    var: 'sanityEventResolved'
-    expr: 'true'
-  # ../.source/TheCostofDisease_Eng_v10.cs:30730
-  - type: 'break'
   # ../.source/TheCostofDisease_Eng_v10.cs:30733
   - type: 'text'
     # ../en-US.restext:1904 | "**Pay $1. Gain 1 Knowledg..."

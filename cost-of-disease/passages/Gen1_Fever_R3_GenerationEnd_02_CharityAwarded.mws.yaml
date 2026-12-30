@@ -35,17 +35,14 @@ nodes:
   do:
   - type: 'link'
     label: '{playerName[player]}'
-    target: '${Gen1_Fever_R3_GenerationEnd_02_CharityAwarded_next}'
+    target: '${nextPassage}'
     snapshot: true
     onclick:
     - type: 'assign'
       var: 'mostCharitablePlayer'
       expr: 'player'
-    - type: 'conditional'
-      if: 'Gen1_Fever_R3_GenerationEnd_02_CharityAwarded_next == ""'
-      then:
-      - type: 'assign'
-        var: 'Gen1_Fever_R3_GenerationEnd_02_CharityAwarded_next'
-        expr: '["Gen1_Fever_R3_GenerationEnd_03_MayorsBuildingFate", "Gen1_Fever_R3_GenerationEnd_03_CharityFate"].shuffled("Gen1_Fever_R3_GenerationEnd_02_CharityAwarded_Next")[0]'
+    - type: 'let'
+      var: 'nextPassage'
+      expr: '["Gen1_Fever_R3_GenerationEnd_03_MayorsBuildingFate", "Gen1_Fever_R3_GenerationEnd_03_CharityFate"].shuffled("Gen1_Fever_R3_GenerationEnd_02_CharityAwarded_Next")[0]'
   - type: 'break'
     style: 'paragraph'
