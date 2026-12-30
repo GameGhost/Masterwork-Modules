@@ -455,7 +455,7 @@ row names the batch that made it.
 |---|---|---|---|
 | A count ends in `Count`. | `playerCount`, `demoWellVisitCount`, `estateUpgradeCountA` | | 01 |
 | A value that is another value written out in words ends in `Text`. | `playerCountText` ("three") | | 01 |
-| A player's name is `playerName` and the letter, until a module identifies players by letter (#131). | `playerNameA` to `playerNameE` | `name` alone could be the town's or a character's. | 01 |
+| A player's name was `playerName` and the letter, until every module identified players by letter (#131, #156). | `playerNameA` to `playerNameE`, now `playerName["A"]` | `name` alone could be the town's or a character's. | 01 |
 | A value every player has is one map by player letter, with a singular name, and its key goes in brackets. A role a player holds is a player letter, without `Name`. | `playerName["A"]` (was `playerNameA`), `score`, `masterworkCompleted`, `winner` (was `winnerName`) | Read as "the score of player A". The players are identified by letter (#115). | #131 |
 | The players who can still win, or who share the win, are `leaders`. | `leaders` (was `winnerA` to `winnerD`) | One of them is only the `winner` when the tie-breaks leave nobody else. | #131 |
 | The town's name is `townName`. | `townName` | | 01 |
