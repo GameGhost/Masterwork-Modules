@@ -20,7 +20,7 @@ nodes:
   then:
   # ../.source/TheCostofDisease_Eng_v10.cs:12904
   - type: 'assign'
-    var: 'mostInvestigationsPlayerName'
+    var: 'mostInvestigationsPlayer'
     expr: '0'
   else:
   # ../.source/TheCostofDisease_Eng_v10.cs:12908
@@ -30,24 +30,24 @@ nodes:
       then:
       # ../.source/TheCostofDisease_Eng_v10.cs:12910
       - type: 'assign'
-        var: 'mostInvestigationsPlayerName'
+        var: 'mostInvestigationsPlayer'
         expr: 'playerNameA'
     - if: 'investigationCountB > max(investigationCountC, investigationCountD)'
       then:
       # ../.source/TheCostofDisease_Eng_v10.cs:12914
       - type: 'assign'
-        var: 'mostInvestigationsPlayerName'
+        var: 'mostInvestigationsPlayer'
         expr: 'playerNameB'
     - if: 'investigationCountC > investigationCountD'
       then:
       # ../.source/TheCostofDisease_Eng_v10.cs:12918
       - type: 'assign'
-        var: 'mostInvestigationsPlayerName'
+        var: 'mostInvestigationsPlayer'
         expr: 'playerNameC'
     else:
     # ../.source/TheCostofDisease_Eng_v10.cs:12922
     - type: 'assign'
-      var: 'mostInvestigationsPlayerName'
+      var: 'mostInvestigationsPlayer'
       expr: 'playerNameD'
 # ../.source/TheCostofDisease_Eng_v10.cs:12933
 - type: 'switch'
@@ -91,7 +91,7 @@ nodes:
         expr: '"restext://Faction_OrderOfStHubertus_Plain"'
 # ../.source/TheCostofDisease_Eng_v10.cs:12955
 - type: 'conditional'
-  if: '!mostInvestigationsPlayerName'
+  if: '!mostInvestigationsPlayer'
   then:
   # ../.source/TheCostofDisease_Eng_v10.cs:12957
   - type: 'goto'

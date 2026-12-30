@@ -21,7 +21,7 @@ nodes:
   # The source drew the start player inside the setup popup, so every hub visit before the first
   # track visit showed a new one. It's drawn once now, on the first visit.
   - type: 'conditional'
-    if: 'startPlayerName == ""'
+    if: 'startPlayer == ""'
     then:
     # ../.source/TheCostofDisease_Eng_v10.cs:1672
     - type: 'switch'
@@ -31,19 +31,19 @@ nodes:
         nodes:
         # ../.source/TheCostofDisease_Eng_v10.cs:1674
         - type: 'assign'
-          var: 'startPlayerName'
+          var: 'startPlayer'
           expr: '[playerNameA, playerNameB].shuffled("Gen1_Fever_R1_Hub_StartPlayerNameTwoPlayers")[0]'
       - match: 3
         nodes:
         # ../.source/TheCostofDisease_Eng_v10.cs:1678
         - type: 'assign'
-          var: 'startPlayerName'
+          var: 'startPlayer'
           expr: '[playerNameA, playerNameB, playerNameC].shuffled("Gen1_Fever_R1_Hub_StartPlayerNameThreePlayers")[0]'
       - match: 4
         nodes:
         # ../.source/TheCostofDisease_Eng_v10.cs:1682
         - type: 'assign'
-          var: 'startPlayerName'
+          var: 'startPlayer'
           expr: '[playerNameA, playerNameB, playerNameC, playerNameD].shuffled("Gen1_Fever_R1_Hub_StartPlayerNameFourPlayers")[0]'
   # ../.source/TheCostofDisease_Eng_v10.cs:1631
   - type: 'popup'
@@ -68,7 +68,7 @@ nodes:
       value: 'restext://Gen1_Fever_R1_Hub_Directive_02'
     - type: 'let'
       var: '_rnd_startPlayerName'
-      expr: 'startPlayerName'
+      expr: 'startPlayer'
     # ../.source/TheCostofDisease_Eng_v10.cs:1662
     - type: 'break'
     - type: 'text'
