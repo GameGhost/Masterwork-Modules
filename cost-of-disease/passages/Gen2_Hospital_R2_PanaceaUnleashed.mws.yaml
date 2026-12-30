@@ -11,17 +11,7 @@ nodes:
 # ../.source/TheCostofDisease_Eng_v10.cs:7226
 - type: 'let'
   var: 'otherPlayers'
-  expr: '[]'
-- type: 'foreach'
-  var: 'player'
-  in: 'players'
-  do:
-  - type: 'conditional'
-    if: 'player != panaceaCreator'
-    then:
-    - type: 'let'
-      var: 'otherPlayers'
-      expr: '[..otherPlayers, player]'
+  expr: 'players.except(panaceaCreator)'
 - type: 'assign'
   var: 'panaceaJournalWriter'
   expr: 'otherPlayers.shuffled("Gen2_Hospital_R2_PanaceaUnleashed_JournalWriter")[0]'
