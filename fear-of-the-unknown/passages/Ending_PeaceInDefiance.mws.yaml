@@ -8,6 +8,11 @@ passage_id: 'Ending_PeaceInDefiance'
 title: 'restext://Ending_PeaceInDefiance_Title'
 layout: 'narration'
 nodes:
+- type: 'let'
+  var: 'wardenName'
+  # ../en-US.restext:323 | Warden_TheButcher | "The Butcher"
+  # ../en-US.restext:532 | Warden_TheBloodsmith | "The Bloodsmith"
+  expr: 'warden == "butcher" ? "restext://Warden_TheButcher" : "restext://Warden_TheBloodsmith"'
 # ../.source/FearoftheUnknown_Eng_v15.cs:31018
 - type: 'conditional'
   if: 'winner == ""'
@@ -103,7 +108,7 @@ nodes:
   value: 'restext://Ending_PeaceInDefiance_Narrative_03'
 # ../.source/FearoftheUnknown_Eng_v15.cs:31079
 - type: 'conditional'
-  if: 'creatureRequestOutcome == 2'
+  if: 'creatureRequestOutcome == "met"'
   then:
   # ../.source/FearoftheUnknown_Eng_v15.cs:31081
   - type: 'text'

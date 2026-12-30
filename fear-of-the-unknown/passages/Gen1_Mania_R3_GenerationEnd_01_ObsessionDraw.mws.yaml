@@ -9,39 +9,39 @@ nodes:
 # ../.source/FearoftheUnknown_Eng_v15.cs:16628
 - type: 'assign'
   var: 'unclaimedObsessions'
-  expr: '[1, 2, 3, 4, 5, 6]'
+  expr: '["fame", "knowledge", "science", "revenge", "respect", "entertainment"]'
 # ../.source/FearoftheUnknown_Eng_v15.cs:16631
 - type: 'conditional'
-  if: 'tenVPTokenClaimed == 1'
+  if: 'tenVPTokenClaimed'
   then:
   # ../.source/FearoftheUnknown_Eng_v15.cs:16633
   - type: 'assign'
     var: 'unclaimedObsessions'
-    expr: 'unclaimedObsessions.except(1)'
+    expr: 'unclaimedObsessions.except("fame")'
 # ../.source/FearoftheUnknown_Eng_v15.cs:16637
 - type: 'conditional'
-  if: 'researchLevelTwoTokenClaimed == 1'
+  if: 'researchLevelTwoTokenClaimed'
   then:
   # ../.source/FearoftheUnknown_Eng_v15.cs:16639
   - type: 'assign'
     var: 'unclaimedObsessions'
-    expr: 'unclaimedObsessions.except(2)'
+    expr: 'unclaimedObsessions.except("knowledge")'
 # ../.source/FearoftheUnknown_Eng_v15.cs:16643
 - type: 'conditional'
-  if: 'insanityThreeTokenClaimed == 1'
+  if: 'insanityThreeTokenClaimed'
   then:
   # ../.source/FearoftheUnknown_Eng_v15.cs:16645
   - type: 'assign'
     var: 'unclaimedObsessions'
-    expr: 'unclaimedObsessions.except(3)'
+    expr: 'unclaimedObsessions.except("science")'
 # ../.source/FearoftheUnknown_Eng_v15.cs:16649
 - type: 'conditional'
-  if: 'creepyTokenClaimed == 1'
+  if: 'creepyTokenClaimed'
   then:
   # ../.source/FearoftheUnknown_Eng_v15.cs:16651
   - type: 'assign'
     var: 'unclaimedObsessions'
-    expr: 'unclaimedObsessions.except(4)'
+    expr: 'unclaimedObsessions.except("revenge")'
 # Each player who hasn't chosen an Obsession is given one that nobody has.
 # ../.source/FearoftheUnknown_Eng_v15.cs:16656
 - type: 'foreach'
@@ -49,14 +49,14 @@ nodes:
   in: 'players'
   do:
   - type: 'conditional'
-    if: 'obsessionNumber[player] == 0'
+    if: 'obsession[player] == ""'
     then:
     - type: 'assign'
-      var: 'obsessionNumber[player]'
+      var: 'obsession[player]'
       expr: 'unclaimedObsessions.shuffled("Gen1_Mania_R3_GenerationEnd_01_ObsessionDraw_ObsessionNumber")[0]'
     - type: 'assign'
       var: 'unclaimedObsessions'
-      expr: 'unclaimedObsessions.except(obsessionNumber[player])'
+      expr: 'unclaimedObsessions.except(obsession[player])'
 # ../.source/FearoftheUnknown_Eng_v15.cs:16719
 - type: 'goto'
   target: 'Gen1_Mania_R3_GenerationEnd_02_ObsessionAssignment' # ./Gen1_Mania_R3_GenerationEnd_02_ObsessionAssignment.mws.yaml

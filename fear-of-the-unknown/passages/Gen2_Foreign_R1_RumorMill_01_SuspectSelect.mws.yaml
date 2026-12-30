@@ -6,6 +6,67 @@ passage_id: 'Gen2_Foreign_R1_RumorMill_01_SuspectSelect'
 title: 'restext://Title_RumorMill'
 layout: 'narration'
 nodes:
+- type: 'let'
+  var: 'apprenticeText'
+  # ../en-US.restext:444 | Townsperson_ButchersApprentice | "Butcher's Apprentice"
+  # ../en-US.restext:445 | Townsperson_BlacksmithsApprentice | "Blacksmith's Apprentice"
+  expr: 'apprenticeSuspect == "butchersApprentice" ? "restext://Townsperson_ButchersApprentice" : "restext://Townsperson_BlacksmithsApprentice"'
+- type: 'switch'
+  on: 'newspaper'
+  cases:
+  - match: 'ledger'
+    nodes:
+    - type: 'let'
+      var: 'newspaperTitle'
+      # ../en-US.restext:310 | "Ledger"
+      expr: '"restext://Title_Ledger"'
+  - match: 'gazette'
+    nodes:
+    - type: 'let'
+      var: 'newspaperTitle'
+      # ../en-US.restext:302 | "Gazette"
+      expr: '"restext://Title_Gazette"'
+  - match: 'mercury'
+    nodes:
+    - type: 'let'
+      var: 'newspaperTitle'
+      # ../en-US.restext:313 | "Mercury"
+      expr: '"restext://Title_Mercury"'
+  - match: 'villageVoice'
+    nodes:
+    - type: 'let'
+      var: 'newspaperTitle'
+      # ../en-US.restext:336 | "Village Voice"
+      expr: '"restext://Title_VillageVoice"'
+  default:
+  - type: 'let'
+    var: 'newspaperTitle'
+    # ../en-US.restext:300 | "Examiner"
+    expr: '"restext://Title_Examiner"'
+- type: 'let'
+  var: 'newspaperName'
+  # ../en-US.restext:358 | "The {townName} {newspaper..."
+  expr: '"restext://NewspaperName_TownAndTitle"'
+- type: 'switch'
+  on: 'firstHexedLocation'
+  cases:
+  - match: 'church'
+    nodes:
+    - type: 'let'
+      var: 'hexedLocationText'
+      # ../en-US.restext:297 | "Church"
+      expr: '"restext://Location_Church"'
+  - match: 'travelingCaravan'
+    nodes:
+    - type: 'let'
+      var: 'hexedLocationText'
+      # ../en-US.restext:335 | "Traveling Caravan"
+      expr: '"restext://Location_TravelingCaravan"'
+  default:
+  - type: 'let'
+    var: 'hexedLocationText'
+    # ../en-US.restext:308 | "Laborer's Union"
+    expr: '"restext://Location_LaborersUnion"'
 # ../.source/FearoftheUnknown_Eng_v15.cs:10659
 - type: 'let'
   var: '_rnd_firstReportMonth'
@@ -98,7 +159,7 @@ nodes:
   then:
   # ../.source/FearoftheUnknown_Eng_v15.cs:10721
   - type: 'link'
-    label: '{apprenticeSuspect}'
+    label: '{apprenticeText}'
     target: 'Gen2_Foreign_R1_RumorMill_02_Rumor' # ./Gen2_Foreign_R1_RumorMill_02_Rumor.mws.yaml
     snapshot: true
     onclick:

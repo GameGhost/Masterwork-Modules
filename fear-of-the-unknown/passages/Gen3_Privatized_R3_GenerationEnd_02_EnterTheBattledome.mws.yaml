@@ -6,6 +6,11 @@ passage_id: 'Gen3_Privatized_R3_GenerationEnd_02_EnterTheBattledome'
 title: 'restext://Gen3_Privatized_R3_GenerationEnd_02_EnterTheBattledome_Title'
 layout: 'narration'
 nodes:
+- type: 'let'
+  var: 'wardenName'
+  # ../en-US.restext:323 | Warden_TheButcher | "The Butcher"
+  # ../en-US.restext:532 | Warden_TheBloodsmith | "The Bloodsmith"
+  expr: 'warden == "butcher" ? "restext://Warden_TheButcher" : "restext://Warden_TheBloodsmith"'
 # ../.source/FearoftheUnknown_Eng_v15.cs:20711
 - type: 'include_passage'
   target: 'Shared_JournalHeading' # ./Shared_JournalHeading.mws.yaml

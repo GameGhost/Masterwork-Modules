@@ -8,6 +8,11 @@ tags:
 - 'Creep'
 layout: 'narration'
 nodes:
+- type: 'let'
+  var: 'wardenName'
+  # ../en-US.restext:323 | Warden_TheButcher | "The Butcher"
+  # ../en-US.restext:532 | Warden_TheBloodsmith | "The Bloodsmith"
+  expr: 'warden == "butcher" ? "restext://Warden_TheButcher" : "restext://Warden_TheBloodsmith"'
 # ../.source/FearoftheUnknown_Eng_v15.cs:26969
 - type: 'text'
   # ../en-US.restext:167 | "**Letter from {playerName..."
@@ -20,8 +25,7 @@ nodes:
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:26980
 - type: 'conditional'
-  # ../en-US.restext:323 | "The Butcher"
-  if: 'wardenName == "restext://Warden_TheButcher"'
+  if: 'warden == "butcher"'
   then:
   # ../.source/FearoftheUnknown_Eng_v15.cs:26982
   - type: 'text'
@@ -66,8 +70,7 @@ nodes:
   # ../.source/FearoftheUnknown_Eng_v15.cs:27044
   - type: 'assign'
     var: 'junkPalaceOffer'
-    # ../en-US.restext:100 | "Nothing happens."
-    expr: '"restext://Directive_NothingHappens"'
+    expr: '"declined"'
 # ../.source/FearoftheUnknown_Eng_v15.cs:27025
 - type: 'break'
   style: 'paragraph'
@@ -81,8 +84,7 @@ nodes:
   # ../.source/FearoftheUnknown_Eng_v15.cs:27051
   - type: 'assign'
     var: 'junkPalaceOffer'
-    # ../en-US.restext:1667 | "Pay $1. Gain 1 Creepy."
-    expr: '"restext://JunkPalaceOffer_PayOneDollar"'
+    expr: '"oneDollar"'
 # ../.source/FearoftheUnknown_Eng_v15.cs:27029
 - type: 'break'
   style: 'paragraph'
@@ -96,8 +98,7 @@ nodes:
   # ../.source/FearoftheUnknown_Eng_v15.cs:27058
   - type: 'assign'
     var: 'junkPalaceOffer'
-    # ../en-US.restext:1669 | "Pay $2. Gain 2 Creepy."
-    expr: '"restext://JunkPalaceOffer_PayTwoDollars"'
+    expr: '"twoDollars"'
 # ../.source/FearoftheUnknown_Eng_v15.cs:27033
 - type: 'break'
   style: 'paragraph'
@@ -111,5 +112,4 @@ nodes:
   # ../.source/FearoftheUnknown_Eng_v15.cs:27065
   - type: 'assign'
     var: 'junkPalaceOffer'
-    # ../en-US.restext:1671 | "Pay $3. Gain 3 Creepy."
-    expr: '"restext://JunkPalaceOffer_PayThreeDollars"'
+    expr: '"threeDollars"'

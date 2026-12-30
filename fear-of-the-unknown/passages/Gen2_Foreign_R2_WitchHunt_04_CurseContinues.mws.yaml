@@ -6,6 +6,11 @@ passage_id: 'Gen2_Foreign_R2_WitchHunt_04_CurseContinues'
 title: 'restext://Gen2_Foreign_R2_WitchHunt_04_CurseContinues_Title'
 layout: 'narration'
 nodes:
+- type: 'let'
+  var: 'apprenticeText'
+  # ../en-US.restext:444 | Townsperson_ButchersApprentice | "Butcher's Apprentice"
+  # ../en-US.restext:445 | Townsperson_BlacksmithsApprentice | "Blacksmith's Apprentice"
+  expr: 'apprenticeSuspect == "butchersApprentice" ? "restext://Townsperson_ButchersApprentice" : "restext://Townsperson_BlacksmithsApprentice"'
 # A player's name, or what the apprentice is called.
 - type: 'foreach'
   var: 'player'
@@ -22,11 +27,11 @@ nodes:
   then:
   - type: 'let'
     var: 'innocentAccusedText'
-    expr: 'apprenticeSuspect'
+    expr: 'apprenticeText'
 # ../.source/FearoftheUnknown_Eng_v15.cs:10253
 - type: 'assign'
   var: 'witchHuntOutcome'
-  expr: '2'
+  expr: '"innocentKilled"'
 # ../.source/FearoftheUnknown_Eng_v15.cs:10257
 - type: 'text'
   # ../en-US.restext:165 | "**Letter from {playerName..."
@@ -106,7 +111,7 @@ nodes:
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:10327
     - type: 'text'
-      # ../en-US.restext:772 | "The innocent {apprenticeS..."
+      # ../en-US.restext:772 | "The innocent {apprenticeT..."
       value: 'restext://Gen2_Foreign_R2_WitchHunt_04_CurseContinues_Narrative_ApprenticeAccused'
     # ../.source/FearoftheUnknown_Eng_v15.cs:10330
     - type: 'break'

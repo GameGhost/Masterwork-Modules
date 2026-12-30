@@ -6,6 +6,26 @@ passage_id: 'Gen2_Creature_R2_AsylumInvestment_01_Appeal'
 title: 'restext://Title_PrivateInvestors'
 layout: 'narration'
 nodes:
+- type: 'switch'
+  on: 'asylumProgram'
+  cases:
+  - match: 'laborUnion'
+    nodes:
+    - type: 'let'
+      var: 'asylumProgramText'
+      # ../en-US.restext:293 | "Asylum Labor Union"
+      expr: '"restext://AsylumProgram_AsylumLaborUnion"'
+  - match: 'keyToTheAsylum'
+    nodes:
+    - type: 'let'
+      var: 'asylumProgramText'
+      # ../en-US.restext:307 | "Key to the Asylum"
+      expr: '"restext://AsylumProgram_KeyToTheAsylum"'
+  default:
+  - type: 'let'
+    var: 'asylumProgramText'
+    # ../en-US.restext:457 | "Asylum Share"
+    expr: '"restext://AsylumProgram_AsylumShare"'
 # ../.source/FearoftheUnknown_Eng_v15.cs:4076
 - type: 'include_passage'
   target: 'Shared_LetterHeading' # ./Shared_LetterHeading.mws.yaml

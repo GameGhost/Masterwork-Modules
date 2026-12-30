@@ -10,6 +10,32 @@ tags:
 - 'HUB'
 layout: 'hub_middle'
 nodes:
+- type: 'switch'
+  on: 'menagerieField'
+  cases:
+  - match: 'biology'
+    nodes:
+    - type: 'let'
+      var: 'menagerieFieldText'
+      # ../en-US.restext:135 | "Biology"
+      expr: '"restext://Focus_Biology"'
+  - match: 'chemistry'
+    nodes:
+    - type: 'let'
+      var: 'menagerieFieldText'
+      # ../en-US.restext:136 | "Chemistry"
+      expr: '"restext://Focus_Chemistry"'
+  - match: 'engineering'
+    nodes:
+    - type: 'let'
+      var: 'menagerieFieldText'
+      # ../en-US.restext:137 | "Engineering"
+      expr: '"restext://Focus_Engineering"'
+  default:
+  - type: 'let'
+    var: 'menagerieFieldText'
+    # ../en-US.restext:1823 | "Occult"
+    expr: '"restext://Focus_Occult"'
 # ../.source/FearoftheUnknown_Eng_v15.cs:7711
 - type: 'section'
   # ../en-US.restext:186 | "**Special Servant Rule**"
@@ -57,11 +83,11 @@ nodes:
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:7781
 - type: 'conditional'
-  if: 'creatureRequestOutcome == 1'
+  if: 'creatureRequestOutcome == "notMet"'
   then:
   # ../.source/FearoftheUnknown_Eng_v15.cs:7783
   - type: 'conditional'
-    if: 'creatureKilled == 0'
+    if: '!creatureKilled'
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:7787
     - type: 'section'
@@ -114,69 +140,66 @@ nodes:
   - type: 'switch'
     on: 'creatureRequestOutcome'
     cases:
-    - match: 1
+    - match: 'notMet'
       nodes:
       # ../.source/FearoftheUnknown_Eng_v15.cs:7854
-      - type: 'switch'
-        on: 'creatureKilled'
-        cases:
-        - match: 1
-          nodes:
-          # ../.source/FearoftheUnknown_Eng_v15.cs:7857
-          - type: 'popup'
-            layout: 'end_of_round'
-            # ../en-US.restext:33 | "Click here at the end of ..."
-            label: 'restext://Click_EndRound_MoveNextRound'
-            target: '${Gen3_Liberal_R2_Hub_next}'
-            # ../en-US.restext:344 | "End of Round"
-            okay: 'restext://UIButton_EndOfRound'
-            onclose:
-            # ../.source/FearoftheUnknown_Eng_v15.cs:7883
-            - type: 'conditional'
-              if: 'Gen3_Liberal_R2_Hub_next == "" || Gen3_Liberal_R2_Hub_next == 0'
-              then:
-              # ../.source/FearoftheUnknown_Eng_v15.cs:7885
-              - type: 'assign'
-                var: 'Gen3_Liberal_R2_Hub_next'
-                expr: '["Gen3_Liberal_R2_EconomicStimulus_01_Proposal", "Gen3_Liberal_R2_DeathAndTaxes_01_Levy"].shuffled("Gen3_Liberal_R2_Hub_NextCreatureKilled")[0]'
+      - type: 'conditional'
+        if: 'creatureKilled'
+        then:
+        # ../.source/FearoftheUnknown_Eng_v15.cs:7857
+        - type: 'popup'
+          layout: 'end_of_round'
+          # ../en-US.restext:33 | "Click here at the end of ..."
+          label: 'restext://Click_EndRound_MoveNextRound'
+          target: '${Gen3_Liberal_R2_Hub_next}'
+          # ../en-US.restext:344 | "End of Round"
+          okay: 'restext://UIButton_EndOfRound'
+          onclose:
+          # ../.source/FearoftheUnknown_Eng_v15.cs:7883
+          - type: 'conditional'
+            if: 'Gen3_Liberal_R2_Hub_next == ""'
+            then:
+            # ../.source/FearoftheUnknown_Eng_v15.cs:7885
             - type: 'assign'
-              var: '_ProgressRound'
-              expr: '8'
-            snapshot: true
-            content:
-            - type: 'text'
-              # ../en-US.restext:272 | "The Middle Years of the T..."
-              value: 'restext://Round_GenerationIII_MiddleEnded'
-            - type: 'break'
-              style: 'paragraph'
-            - type: 'text'
-              # ../en-US.restext:276 | "Then, perform all Start o..."
-              value: 'restext://Round_StartLateYears_Rule'
-        - match: 0
-          nodes:
-          # ../.source/FearoftheUnknown_Eng_v15.cs:7863
-          - type: 'popup'
-            layout: 'end_of_round'
-            # ../en-US.restext:33 | "Click here at the end of ..."
-            label: 'restext://Click_EndRound_MoveNextRound'
-            target: 'Gen3_Shared_Hunt_01_Clues' # ./Gen3_Shared_Hunt_01_Clues.mws.yaml
-            # ../en-US.restext:344 | "End of Round"
-            okay: 'restext://UIButton_EndOfRound'
-            onclose:
-            - type: 'assign'
-              var: '_ProgressRound'
-              expr: '8'
-            snapshot: true
-            content:
-            - type: 'text'
-              # ../en-US.restext:272 | "The Middle Years of the T..."
-              value: 'restext://Round_GenerationIII_MiddleEnded'
-            - type: 'break'
-              style: 'paragraph'
-            - type: 'text'
-              # ../en-US.restext:276 | "Then, perform all Start o..."
-              value: 'restext://Round_StartLateYears_Rule'
-    - match: 2
+              var: 'Gen3_Liberal_R2_Hub_next'
+              expr: '["Gen3_Liberal_R2_EconomicStimulus_01_Proposal", "Gen3_Liberal_R2_DeathAndTaxes_01_Levy"].shuffled("Gen3_Liberal_R2_Hub_NextCreatureKilled")[0]'
+          - type: 'assign'
+            var: '_ProgressRound'
+            expr: '8'
+          snapshot: true
+          content:
+          - type: 'text'
+            # ../en-US.restext:272 | "The Middle Years of the T..."
+            value: 'restext://Round_GenerationIII_MiddleEnded'
+          - type: 'break'
+            style: 'paragraph'
+          - type: 'text'
+            # ../en-US.restext:276 | "Then, perform all Start o..."
+            value: 'restext://Round_StartLateYears_Rule'
+        else:
+        # ../.source/FearoftheUnknown_Eng_v15.cs:7863
+        - type: 'popup'
+          layout: 'end_of_round'
+          # ../en-US.restext:33 | "Click here at the end of ..."
+          label: 'restext://Click_EndRound_MoveNextRound'
+          target: 'Gen3_Shared_Hunt_01_Clues' # ./Gen3_Shared_Hunt_01_Clues.mws.yaml
+          # ../en-US.restext:344 | "End of Round"
+          okay: 'restext://UIButton_EndOfRound'
+          onclose:
+          - type: 'assign'
+            var: '_ProgressRound'
+            expr: '8'
+          snapshot: true
+          content:
+          - type: 'text'
+            # ../en-US.restext:272 | "The Middle Years of the T..."
+            value: 'restext://Round_GenerationIII_MiddleEnded'
+          - type: 'break'
+            style: 'paragraph'
+          - type: 'text'
+            # ../en-US.restext:276 | "Then, perform all Start o..."
+            value: 'restext://Round_StartLateYears_Rule'
+    - match: 'met'
       nodes:
       # ../.source/FearoftheUnknown_Eng_v15.cs:7870
       - type: 'popup'
@@ -189,7 +212,7 @@ nodes:
         onclose:
         # ../.source/FearoftheUnknown_Eng_v15.cs:7894
         - type: 'conditional'
-          if: 'Gen3_Liberal_R2_Hub_next == "" || Gen3_Liberal_R2_Hub_next == 0'
+          if: 'Gen3_Liberal_R2_Hub_next == ""'
           then:
           # ../.source/FearoftheUnknown_Eng_v15.cs:7896
           - type: 'assign'

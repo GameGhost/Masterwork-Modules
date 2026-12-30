@@ -114,9 +114,9 @@ tests:
   steps:
   - expect:
       shows:
-      - { key: Gen3_Isolation_R2_ControlledExperiment_02_TownHallDestroyed_Directive_LoseCreepy, with: { player: 'A', junkPalaceOffer: '3' } }
+      - { key: Gen3_Isolation_R2_ControlledExperiment_02_TownHallDestroyed_Directive_LoseCreepy, with: { player: 'A', _rnd_creepyLoss: '3' } }
       hides:
-      - { key: Gen3_Isolation_R2_ControlledExperiment_02_TownHallDestroyed_Directive_LoseCreepy, with: { player: 'B', junkPalaceOffer: '3' } }
+      - { key: Gen3_Isolation_R2_ControlledExperiment_02_TownHallDestroyed_Directive_LoseCreepy, with: { player: 'B', _rnd_creepyLoss: '3' } }
 
 - name: 'Players without a verified identity lose VP'
   start: Gen3_Isolation_R3_GenerationEnd_02_IdentityVerification
@@ -231,7 +231,7 @@ tests:
     witch: 'B'
     featuredPlayer: 'B'
     apprenticeAccusedPlayer: 'A'
-    apprenticeSuspect: 'restext://Townsperson_ButchersApprentice'
+    apprenticeSuspect: 'butchersApprentice'
   steps:
   - expect: { shows: [Gen2_Foreign_R2_WitchHunt_03_Reveal_Narrative, Townsperson_ButchersApprentice] }
   - follow: { target: '${nextPassage}', with: { player: 'A' } }
@@ -249,7 +249,7 @@ tests:
     playerName: { A: 'Ada', B: 'Ben' }
     witch: 'apprentice'
     featuredPlayer: 'A'
-    apprenticeSuspect: 'restext://Townsperson_ButchersApprentice'
+    apprenticeSuspect: 'butchersApprentice'
   steps:
   - expect:
       shows: [{ key: Gen2_Foreign_R2_WitchHunt_04_CurseRemoved_Narrative_04, with: { witchText: 'restext://Townsperson_ButchersApprentice' } }]
@@ -264,7 +264,7 @@ tests:
     witch: 'A'
     innocentAccused: 'apprentice'
     featuredPlayer: 'A'
-    apprenticeSuspect: 'restext://Townsperson_ButchersApprentice'
+    apprenticeSuspect: 'butchersApprentice'
   steps:
   - expect:
       shows: [{ key: Gen2_Foreign_R2_WitchHunt_04_CurseContinues_Narrative_05, with: { innocentAccusedText: 'restext://Townsperson_ButchersApprentice' } }, Gen2_Foreign_R2_WitchHunt_04_CurseContinues_Directive_ApprenticeAccused_MoveAngryMob]
@@ -276,7 +276,7 @@ tests:
     playerCount: 3
     players: ['A', 'B', 'C']
     playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
-    witchHuntOutcome: 1
+    witchHuntOutcome: 'witchKilled'
     witch: 'C'
     familyPlotGained: { C: true }
   steps:
@@ -288,7 +288,7 @@ tests:
     playerCount: 3
     players: ['A', 'B', 'C']
     playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
-    witchHuntOutcome: 1
+    witchHuntOutcome: 'witchKilled'
     witch: 'A'
     familyPlotGained: { B: true, C: true }
   steps:
@@ -476,6 +476,6 @@ tests:
     players: ['A', 'B']
     playerName: { A: 'Ada', B: 'Ben' }
     winner: ''
-    businessmanCureAccepted: 'yes'
+    businessmanCureRequest: 'accepted'
   steps:
   - expect: { shows: [Ending_TakingCharge_Heading_CureAccepted_Fragment], hides: [Ending_TakingCharge_Heading_SharedWin] }

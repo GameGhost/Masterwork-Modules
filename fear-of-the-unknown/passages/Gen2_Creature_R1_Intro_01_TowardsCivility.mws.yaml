@@ -69,7 +69,7 @@ nodes:
 # ../.source/FearoftheUnknown_Eng_v15.cs:3348
 - type: 'assign'
   var: 'generationPath'
-  expr: '"PECreature"'
+  expr: '"creature"'
 # ../.source/FearoftheUnknown_Eng_v15.cs:3345
 - type: 'break'
   style: 'paragraph'
@@ -86,21 +86,15 @@ nodes:
 # ../.source/FearoftheUnknown_Eng_v15.cs:3355
 - type: 'assign'
   var: 'asylumProgram'
-  # ../en-US.restext:293 | AsylumProgram_AsylumLaborUnion | "Asylum Labor Union"
-  # ../en-US.restext:307 | AsylumProgram_KeyToTheAsylum | "Key to the Asylum"
-  # ../en-US.restext:457 | AsylumProgram_AsylumShare | "Asylum Share"
-  expr: '["restext://AsylumProgram_AsylumLaborUnion", "restext://AsylumProgram_KeyToTheAsylum", "restext://AsylumProgram_AsylumShare"].shuffled("Gen2_Creature_R1_Intro_01_TowardsCivility_AsylumProgram")[0]'
+  expr: '["laborUnion", "keyToTheAsylum", "asylumShare"].shuffled("Gen2_Creature_R1_Intro_01_TowardsCivility_AsylumProgram")[0]'
 # ../.source/FearoftheUnknown_Eng_v15.cs:3356
 - type: 'assign'
-  var: 'did1'
-  # ../en-US.restext:458 | Gen2_Creature_R1_Intro_01_TowardsCivility_DemandedExperiment_1 | "Puppy"
-  # ../en-US.restext:459 | Gen2_Creature_R1_Intro_01_TowardsCivility_DemandedExperiment_2 | "Bride"
-  # ../en-US.restext:460 | Gen2_Creature_R1_Intro_01_TowardsCivility_DemandedExperiment_3 | "Puppy and Bride"
-  expr: '["restext://Gen2_Creature_R1_Intro_01_TowardsCivility_DemandedExperiment_1", "restext://Gen2_Creature_R1_Intro_01_TowardsCivility_DemandedExperiment_2", "restext://Gen2_Creature_R1_Intro_01_TowardsCivility_DemandedExperiment_3"].shuffled("Gen2_Creature_R1_Intro_01_TowardsCivility_DemandedExperiment")[0]'
+  var: 'demandedExperiment'
+  expr: '["puppy", "bride", "puppyAndBride"].shuffled("Gen2_Creature_R1_Intro_01_TowardsCivility_DemandedExperiment")[0]'
 # ../.source/FearoftheUnknown_Eng_v15.cs:3357
 - type: 'assign'
-  var: 'businessmanCureAccepted'
-  expr: '0'
+  var: 'businessmanCureRequest'
+  expr: '""'
 # ../.source/FearoftheUnknown_Eng_v15.cs:3358
 - type: 'assign'
   var: 'houseOnTheHillOwner'
@@ -108,7 +102,7 @@ nodes:
 # ../.source/FearoftheUnknown_Eng_v15.cs:3359
 - type: 'assign'
   var: 'creatureSetupShown'
-  expr: '0'
+  expr: 'false'
 # ../.source/FearoftheUnknown_Eng_v15.cs:3360
 - type: 'foreach'
   var: 'player'

@@ -6,6 +6,42 @@ passage_id: 'Gen3_Tension_R3_GenerationEnd_02_NeglectedByCaravan'
 title: 'restext://Gen3_Tension_R3_GenerationEnd_02_NeglectedByCaravan_Title'
 layout: 'narration'
 nodes:
+- type: 'switch'
+  on: 'newspaper'
+  cases:
+  - match: 'ledger'
+    nodes:
+    - type: 'let'
+      var: 'newspaperTitle'
+      # ../en-US.restext:310 | "Ledger"
+      expr: '"restext://Title_Ledger"'
+  - match: 'gazette'
+    nodes:
+    - type: 'let'
+      var: 'newspaperTitle'
+      # ../en-US.restext:302 | "Gazette"
+      expr: '"restext://Title_Gazette"'
+  - match: 'mercury'
+    nodes:
+    - type: 'let'
+      var: 'newspaperTitle'
+      # ../en-US.restext:313 | "Mercury"
+      expr: '"restext://Title_Mercury"'
+  - match: 'villageVoice'
+    nodes:
+    - type: 'let'
+      var: 'newspaperTitle'
+      # ../en-US.restext:336 | "Village Voice"
+      expr: '"restext://Title_VillageVoice"'
+  default:
+  - type: 'let'
+    var: 'newspaperTitle'
+    # ../en-US.restext:300 | "Examiner"
+    expr: '"restext://Title_Examiner"'
+- type: 'let'
+  var: 'newspaperName'
+  # ../en-US.restext:358 | "The {townName} {newspaper..."
+  expr: '"restext://NewspaperName_TownAndTitle"'
 # ../.source/FearoftheUnknown_Eng_v15.cs:27703
 - type: 'text'
   # ../en-US.restext:172 | "**Newsprint - {newspaperN..."

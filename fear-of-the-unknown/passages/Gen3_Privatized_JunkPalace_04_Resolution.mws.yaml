@@ -6,10 +6,15 @@ passage_id: 'Gen3_Privatized_JunkPalace_04_Resolution'
 title: 'restext://Gen3_Privatized_JunkPalace_04_Resolution_Title'
 layout: 'narration'
 nodes:
+- type: 'let'
+  var: 'wardenName'
+  # ../en-US.restext:323 | Warden_TheButcher | "The Butcher"
+  # ../en-US.restext:532 | Warden_TheBloodsmith | "The Bloodsmith"
+  expr: 'warden == "butcher" ? "restext://Warden_TheButcher" : "restext://Warden_TheBloodsmith"'
 # ../.source/FearoftheUnknown_Eng_v15.cs:27085
 - type: 'assign'
   var: 'privatizedSetupShown'
-  expr: '1'
+  expr: 'true'
 # ../.source/FearoftheUnknown_Eng_v15.cs:27089
 - type: 'text'
   # ../en-US.restext:167 | "**Letter from {playerName..."
@@ -29,11 +34,11 @@ nodes:
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:27107
 - type: 'conditional'
-  if: 'creatureKilled == 0'
+  if: '!creatureKilled'
   then:
   # ../.source/FearoftheUnknown_Eng_v15.cs:27109
   - type: 'conditional'
-    if: 'creatureRequestOutcome == 1'
+    if: 'creatureRequestOutcome == "notMet"'
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:27111
     - type: 'text'
@@ -68,5 +73,26 @@ nodes:
     style: 'setup-image'
   content:
   # ../.source/FearoftheUnknown_Eng_v15.cs:27159
-  - type: 'text'
-    value: '{junkPalaceOffer}'
+  - type: 'switch'
+    on: 'junkPalaceOffer'
+    cases:
+    - match: 'declined'
+      nodes:
+      - type: 'text'
+        # ../en-US.restext:100 | "Nothing happens."
+        value: 'restext://Directive_NothingHappens'
+    - match: 'oneDollar'
+      nodes:
+      - type: 'text'
+        # ../en-US.restext:1667 | "Pay $1. Gain 1 Creepy."
+        value: 'restext://JunkPalaceOffer_PayOneDollar'
+    - match: 'twoDollars'
+      nodes:
+      - type: 'text'
+        # ../en-US.restext:1669 | "Pay $2. Gain 2 Creepy."
+        value: 'restext://JunkPalaceOffer_PayTwoDollars'
+    - match: 'threeDollars'
+      nodes:
+      - type: 'text'
+        # ../en-US.restext:1671 | "Pay $3. Gain 3 Creepy."
+        value: 'restext://JunkPalaceOffer_PayThreeDollars'

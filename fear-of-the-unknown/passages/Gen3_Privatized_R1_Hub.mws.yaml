@@ -31,7 +31,7 @@ nodes:
     content:
     # ../.source/FearoftheUnknown_Eng_v15.cs:4388
     - type: 'conditional'
-      if: 'creatureRequestOutcome == 1'
+      if: 'creatureRequestOutcome == "notMet"'
       then:
       # ../.source/FearoftheUnknown_Eng_v15.cs:4390
       - type: 'text'
@@ -58,7 +58,7 @@ nodes:
       # ../.source/FearoftheUnknown_Eng_v15.cs:4406
       - type: 'assign'
         var: 'privatizedStarted'
-        expr: '1'
+        expr: 'true'
       # ../.source/FearoftheUnknown_Eng_v15.cs:4407
       - type: 'assign'
         var: 'suspicionMarkerSpace'
@@ -115,7 +115,7 @@ nodes:
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:4477
 - type: 'conditional'
-  if: 'creatureRequestOutcome == 1'
+  if: 'creatureRequestOutcome == "notMet"'
   then:
   # ../.source/FearoftheUnknown_Eng_v15.cs:4482
   - type: 'section'
@@ -151,7 +151,7 @@ nodes:
     layout: 'end_of_round'
     # ../en-US.restext:33 | "Click here at the end of ..."
     label: 'restext://Click_EndRound_MoveNextRound'
-    target: '${creatureRequestOutcome == 1 && creatureKilled == 0 ? "Gen3_Shared_Hunt_01_Clues" : "Gen3_Privatized_R1_HostileTakeover_01_Takeover"}' # ./Gen3_Shared_Hunt_01_Clues.mws.yaml, ./Gen3_Privatized_R1_HostileTakeover_01_Takeover.mws.yaml
+    target: '${creatureRequestOutcome == "notMet" && !creatureKilled ? "Gen3_Shared_Hunt_01_Clues" : "Gen3_Privatized_R1_HostileTakeover_01_Takeover"}' # ./Gen3_Shared_Hunt_01_Clues.mws.yaml, ./Gen3_Privatized_R1_HostileTakeover_01_Takeover.mws.yaml
     # ../en-US.restext:344 | "End of Round"
     okay: 'restext://UIButton_EndOfRound'
     onclose:

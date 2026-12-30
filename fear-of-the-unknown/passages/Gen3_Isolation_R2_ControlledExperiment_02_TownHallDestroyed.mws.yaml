@@ -6,6 +6,42 @@ passage_id: 'Gen3_Isolation_R2_ControlledExperiment_02_TownHallDestroyed'
 title: 'restext://Gen3_Isolation_R2_ControlledExperiment_02_TownHallDestroyed_Title'
 layout: 'narration'
 nodes:
+- type: 'switch'
+  on: 'newspaper'
+  cases:
+  - match: 'ledger'
+    nodes:
+    - type: 'let'
+      var: 'newspaperTitle'
+      # ../en-US.restext:310 | "Ledger"
+      expr: '"restext://Title_Ledger"'
+  - match: 'gazette'
+    nodes:
+    - type: 'let'
+      var: 'newspaperTitle'
+      # ../en-US.restext:302 | "Gazette"
+      expr: '"restext://Title_Gazette"'
+  - match: 'mercury'
+    nodes:
+    - type: 'let'
+      var: 'newspaperTitle'
+      # ../en-US.restext:313 | "Mercury"
+      expr: '"restext://Title_Mercury"'
+  - match: 'villageVoice'
+    nodes:
+    - type: 'let'
+      var: 'newspaperTitle'
+      # ../en-US.restext:336 | "Village Voice"
+      expr: '"restext://Title_VillageVoice"'
+  default:
+  - type: 'let'
+    var: 'newspaperTitle'
+    # ../en-US.restext:300 | "Examiner"
+    expr: '"restext://Title_Examiner"'
+- type: 'let'
+  var: 'newspaperName'
+  # ../en-US.restext:358 | "The {townName} {newspaper..."
+  expr: '"restext://NewspaperName_TownAndTitle"'
 # ../.source/FearoftheUnknown_Eng_v15.cs:12426
 - type: 'text'
   # ../en-US.restext:915 | "**Newsprint - {newspaperN..."
@@ -52,8 +88,8 @@ nodes:
     if: 'identifiedPlayerCount > 0'
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:12477
-    - type: 'assign'
-      var: 'junkPalaceOffer'
+    - type: 'let'
+      var: '_rnd_creepyLoss'
       expr: 'rand_between(2, 3, "Gen3_Isolation_R2_ControlledExperiment_02_TownHallDestroyed_JunkPalaceOffer")'
     # ../.source/FearoftheUnknown_Eng_v15.cs:12478
     - type: 'text'
@@ -72,6 +108,8 @@ nodes:
         - type: 'text'
           # ../en-US.restext:918 | "{playerName[player]} lose..."
           value: 'restext://Gen3_Isolation_R2_ControlledExperiment_02_TownHallDestroyed_Directive_LoseCreepy'
+          lets:
+          - '_rnd_creepyLoss'
         - type: 'break'
     # ../.source/FearoftheUnknown_Eng_v15.cs:12540-12558 also gave nameA the bonus when nobody had
     # visited the Town Hall. Removed: nobody gains it then.

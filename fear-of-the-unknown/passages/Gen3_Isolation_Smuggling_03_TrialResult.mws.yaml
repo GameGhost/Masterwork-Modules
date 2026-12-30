@@ -3,154 +3,31 @@
 format: 'mws/0.6'
 passage_id: 'Gen3_Isolation_Smuggling_03_TrialResult'
 # ../en-US.restext:887 | Gen3_Isolation_Smuggling_03_TrialResult_Title_Success | "Success"
-# ../en-US.restext:887 | Gen3_Isolation_Smuggling_03_TrialResult_Title_Success | "Success"
 # ../en-US.restext:888 | Gen3_Isolation_Smuggling_03_TrialResult_Title_Failure | "Shameful Display"
-# ../en-US.restext:888 | Gen3_Isolation_Smuggling_03_TrialResult_Title_Failure | "Shameful Display"
-title: '{trialBribePaid == 1 ? "restext://Gen3_Isolation_Smuggling_03_TrialResult_Title_Success" : trialOutcome == 0 ? "restext://Gen3_Isolation_Smuggling_03_TrialResult_Title_Success" : trialOutcome == 1 ? "restext://Gen3_Isolation_Smuggling_03_TrialResult_Title_Failure" : "restext://Gen3_Isolation_Smuggling_03_TrialResult_Title_Failure"}'
+title: '{trialOutcome == "success" ? "restext://Gen3_Isolation_Smuggling_03_TrialResult_Title_Success" : "restext://Gen3_Isolation_Smuggling_03_TrialResult_Title_Failure"}'
 layout: 'narration'
 nodes:
-# ../.source/FearoftheUnknown_Eng_v15.cs:11960
-- type: 'conditional'
-  if: 'trialBribePaid == 1'
-  then:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:11970
-  - type: 'text'
-    # ../en-US.restext:896 | "**Letter from {playerName..."
-    value: 'restext://Gen3_Isolation_Smuggling_03_TrialResult_Heading'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:11978
-  - type: 'break'
-    style: 'paragraph'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:11980
-  - type: 'text'
-    # ../en-US.restext:892 | "Despite circumstantial ev..."
-    value: 'restext://Gen3_Isolation_Smuggling_03_TrialResult_Narrative_01'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:11981
-  - type: 'break'
-    style: 'paragraph'
-  # ../.source/FearoftheUnknown_Eng_v15.cs:11985
-  - type: 'popup'
-    layout: 'setup'
-    # ../en-US.restext:28 | "Click to continue..."
-    label: 'restext://Click_ToContinue'
-    target: '${round == 11 ? "Gen3_Isolation_R2_Hub" : "Gen3_Isolation_R3_Hub"}' # ./Gen3_Isolation_R2_Hub.mws.yaml, ./Gen3_Isolation_R3_Hub.mws.yaml
-    # ../en-US.restext:340 | "Close"
-    okay: 'restext://UIButton_Close'
-    snapshot: true
-    header:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:12106
-    - type: 'image'
-      asset: 'image://setup/MFWlogo'
-      style: 'setup-image'
-    content:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:12109
-    - type: 'text'
-      # ../en-US.restext:100 | "Nothing happens."
-      value: 'restext://Directive_NothingHappens'
-  else:
-  # ../.source/FearoftheUnknown_Eng_v15.cs:11990
-  - type: 'switch'
-    on: 'trialOutcome'
-    cases:
-    - match: 0
-      nodes:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:12000
-      - type: 'text'
-        # ../en-US.restext:896 | "**Letter from {playerName..."
-        value: 'restext://Gen3_Isolation_Smuggling_03_TrialResult_Heading'
-      # ../.source/FearoftheUnknown_Eng_v15.cs:12008
-      - type: 'break'
-        style: 'paragraph'
-      # ../.source/FearoftheUnknown_Eng_v15.cs:12010
-      - type: 'text'
-        # ../en-US.restext:892 | "Despite circumstantial ev..."
-        value: 'restext://Gen3_Isolation_Smuggling_03_TrialResult_Narrative_01'
-      # ../.source/FearoftheUnknown_Eng_v15.cs:12011
-      - type: 'break'
-        style: 'paragraph'
-      # ../.source/FearoftheUnknown_Eng_v15.cs:12015
-      - type: 'popup'
-        layout: 'setup'
-        # ../en-US.restext:28 | "Click to continue..."
-        label: 'restext://Click_ToContinue'
-        target: '${round == 11 ? "Gen3_Isolation_R2_Hub" : "Gen3_Isolation_R3_Hub"}' # ./Gen3_Isolation_R2_Hub.mws.yaml, ./Gen3_Isolation_R3_Hub.mws.yaml
-        # ../en-US.restext:340 | "Close"
-        okay: 'restext://UIButton_Close'
-        snapshot: true
-        header:
-        # ../.source/FearoftheUnknown_Eng_v15.cs:12129
-        - type: 'image'
-          asset: 'image://setup/MFWlogo'
-          style: 'setup-image'
-        content:
-        # ../.source/FearoftheUnknown_Eng_v15.cs:12132
-        - type: 'text'
-          # ../en-US.restext:100 | "Nothing happens."
-          value: 'restext://Directive_NothingHappens'
-    - match: 1
-      nodes:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:12027
-      - type: 'text'
-        # ../en-US.restext:896 | "**Letter from {playerName..."
-        value: 'restext://Gen3_Isolation_Smuggling_03_TrialResult_Heading'
-      # ../.source/FearoftheUnknown_Eng_v15.cs:12035
-      - type: 'break'
-        style: 'paragraph'
-      # ../.source/FearoftheUnknown_Eng_v15.cs:12037
-      - type: 'text'
-        # ../en-US.restext:893 | "You should have seen the ..."
-        value: 'restext://Gen3_Isolation_Smuggling_03_TrialResult_Narrative_02'
-      # ../.source/FearoftheUnknown_Eng_v15.cs:12040
-      - type: 'break'
-        style: 'paragraph'
-      # ../.source/FearoftheUnknown_Eng_v15.cs:12042
-      - type: 'text'
-        # ../en-US.restext:894 | "We are dealing with the s..."
-        value: 'restext://Gen3_Isolation_Smuggling_03_TrialResult_Narrative_03'
-      # ../.source/FearoftheUnknown_Eng_v15.cs:12043
-      - type: 'break'
-        style: 'paragraph'
-      # ../.source/FearoftheUnknown_Eng_v15.cs:12047
-      - type: 'popup'
-        layout: 'setup'
-        # ../en-US.restext:28 | "Click to continue..."
-        label: 'restext://Click_ToContinue'
-        target: '${round == 11 ? "Gen3_Isolation_R2_Hub" : "Gen3_Isolation_R3_Hub"}' # ./Gen3_Isolation_R2_Hub.mws.yaml, ./Gen3_Isolation_R3_Hub.mws.yaml
-        # ../en-US.restext:340 | "Close"
-        okay: 'restext://UIButton_Close'
-        snapshot: true
-        header:
-        # ../.source/FearoftheUnknown_Eng_v15.cs:12152
-        - type: 'image'
-          asset: 'image://setup/Creepy_Icon'
-          style: 'setup-image'
-        content:
-        # ../.source/FearoftheUnknown_Eng_v15.cs:12155
-        - type: 'text'
-          # ../en-US.restext:895 | "You **lose 1VP** and **ga..."
-          value: 'restext://Gen3_Isolation_Smuggling_03_TrialResult_Directive_Convicted'
-    default:
-    # ../.source/FearoftheUnknown_Eng_v15.cs:12059
+# ../.source/FearoftheUnknown_Eng_v15.cs:11990
+- type: 'switch'
+  on: 'trialOutcome'
+  cases:
+  - match: 'success'
+    nodes:
+    # ../.source/FearoftheUnknown_Eng_v15.cs:12000
     - type: 'text'
       # ../en-US.restext:896 | "**Letter from {playerName..."
       value: 'restext://Gen3_Isolation_Smuggling_03_TrialResult_Heading'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:12067
+    # ../.source/FearoftheUnknown_Eng_v15.cs:12008
     - type: 'break'
       style: 'paragraph'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:12069
+    # ../.source/FearoftheUnknown_Eng_v15.cs:12010
     - type: 'text'
-      # ../en-US.restext:889 | "My representation was eas..."
-      value: 'restext://Gen3_Isolation_Smuggling_03_TrialResult_Narrative_04'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:12072
+      # ../en-US.restext:892 | "Despite circumstantial ev..."
+      value: 'restext://Gen3_Isolation_Smuggling_03_TrialResult_Narrative_01'
+    # ../.source/FearoftheUnknown_Eng_v15.cs:12011
     - type: 'break'
       style: 'paragraph'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:12074
-    - type: 'text'
-      # ../en-US.restext:890 | "Ultimately, the blasted d..."
-      value: 'restext://Gen3_Isolation_Smuggling_03_TrialResult_Narrative_05'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:12075
-    - type: 'break'
-      style: 'paragraph'
-    # ../.source/FearoftheUnknown_Eng_v15.cs:12079
+    # ../.source/FearoftheUnknown_Eng_v15.cs:12015
     - type: 'popup'
       layout: 'setup'
       # ../en-US.restext:28 | "Click to continue..."
@@ -160,21 +37,104 @@ nodes:
       okay: 'restext://UIButton_Close'
       snapshot: true
       header:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:12186
+      # ../.source/FearoftheUnknown_Eng_v15.cs:12129
       - type: 'image'
-        asset: 'image://setup/ScoreTrackMarker'
+        asset: 'image://setup/MFWlogo'
         style: 'setup-image'
       content:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:12193
-      - type: 'let'
-        var: '_rnd_trialVPLoss'
-        expr: 'rand_between(1, 2, "Gen3_Isolation_Smuggling_03_TrialResult_TrialVPLoss")'
-      # ../.source/FearoftheUnknown_Eng_v15.cs:12187
-      - type: 'break'
-        style: 'paragraph'
-      # ../.source/FearoftheUnknown_Eng_v15.cs:12189
+      # ../.source/FearoftheUnknown_Eng_v15.cs:12132
       - type: 'text'
-        # ../en-US.restext:891 | "You **lose {_rnd_trialVPL..."
-        value: 'restext://Gen3_Isolation_Smuggling_03_TrialResult_Directive_CaseDropped'
-        lets:
-        - '_rnd_trialVPLoss'
+        # ../en-US.restext:100 | "Nothing happens."
+        value: 'restext://Directive_NothingHappens'
+  - match: 'convicted'
+    nodes:
+    # ../.source/FearoftheUnknown_Eng_v15.cs:12027
+    - type: 'text'
+      # ../en-US.restext:896 | "**Letter from {playerName..."
+      value: 'restext://Gen3_Isolation_Smuggling_03_TrialResult_Heading'
+    # ../.source/FearoftheUnknown_Eng_v15.cs:12035
+    - type: 'break'
+      style: 'paragraph'
+    # ../.source/FearoftheUnknown_Eng_v15.cs:12037
+    - type: 'text'
+      # ../en-US.restext:893 | "You should have seen the ..."
+      value: 'restext://Gen3_Isolation_Smuggling_03_TrialResult_Narrative_02'
+    # ../.source/FearoftheUnknown_Eng_v15.cs:12040
+    - type: 'break'
+      style: 'paragraph'
+    # ../.source/FearoftheUnknown_Eng_v15.cs:12042
+    - type: 'text'
+      # ../en-US.restext:894 | "We are dealing with the s..."
+      value: 'restext://Gen3_Isolation_Smuggling_03_TrialResult_Narrative_03'
+    # ../.source/FearoftheUnknown_Eng_v15.cs:12043
+    - type: 'break'
+      style: 'paragraph'
+    # ../.source/FearoftheUnknown_Eng_v15.cs:12047
+    - type: 'popup'
+      layout: 'setup'
+      # ../en-US.restext:28 | "Click to continue..."
+      label: 'restext://Click_ToContinue'
+      target: '${round == 11 ? "Gen3_Isolation_R2_Hub" : "Gen3_Isolation_R3_Hub"}' # ./Gen3_Isolation_R2_Hub.mws.yaml, ./Gen3_Isolation_R3_Hub.mws.yaml
+      # ../en-US.restext:340 | "Close"
+      okay: 'restext://UIButton_Close'
+      snapshot: true
+      header:
+      # ../.source/FearoftheUnknown_Eng_v15.cs:12152
+      - type: 'image'
+        asset: 'image://setup/Creepy_Icon'
+        style: 'setup-image'
+      content:
+      # ../.source/FearoftheUnknown_Eng_v15.cs:12155
+      - type: 'text'
+        # ../en-US.restext:895 | "You **lose 1VP** and **ga..."
+        value: 'restext://Gen3_Isolation_Smuggling_03_TrialResult_Directive_Convicted'
+  default:
+  # ../.source/FearoftheUnknown_Eng_v15.cs:12059
+  - type: 'text'
+    # ../en-US.restext:896 | "**Letter from {playerName..."
+    value: 'restext://Gen3_Isolation_Smuggling_03_TrialResult_Heading'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:12067
+  - type: 'break'
+    style: 'paragraph'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:12069
+  - type: 'text'
+    # ../en-US.restext:889 | "My representation was eas..."
+    value: 'restext://Gen3_Isolation_Smuggling_03_TrialResult_Narrative_04'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:12072
+  - type: 'break'
+    style: 'paragraph'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:12074
+  - type: 'text'
+    # ../en-US.restext:890 | "Ultimately, the blasted d..."
+    value: 'restext://Gen3_Isolation_Smuggling_03_TrialResult_Narrative_05'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:12075
+  - type: 'break'
+    style: 'paragraph'
+  # ../.source/FearoftheUnknown_Eng_v15.cs:12079
+  - type: 'popup'
+    layout: 'setup'
+    # ../en-US.restext:28 | "Click to continue..."
+    label: 'restext://Click_ToContinue'
+    target: '${round == 11 ? "Gen3_Isolation_R2_Hub" : "Gen3_Isolation_R3_Hub"}' # ./Gen3_Isolation_R2_Hub.mws.yaml, ./Gen3_Isolation_R3_Hub.mws.yaml
+    # ../en-US.restext:340 | "Close"
+    okay: 'restext://UIButton_Close'
+    snapshot: true
+    header:
+    # ../.source/FearoftheUnknown_Eng_v15.cs:12186
+    - type: 'image'
+      asset: 'image://setup/ScoreTrackMarker'
+      style: 'setup-image'
+    content:
+    # ../.source/FearoftheUnknown_Eng_v15.cs:12193
+    - type: 'let'
+      var: '_rnd_trialVPLoss'
+      expr: 'rand_between(1, 2, "Gen3_Isolation_Smuggling_03_TrialResult_TrialVPLoss")'
+    # ../.source/FearoftheUnknown_Eng_v15.cs:12187
+    - type: 'break'
+      style: 'paragraph'
+    # ../.source/FearoftheUnknown_Eng_v15.cs:12189
+    - type: 'text'
+      # ../en-US.restext:891 | "You **lose {_rnd_trialVPL..."
+      value: 'restext://Gen3_Isolation_Smuggling_03_TrialResult_Directive_CaseDropped'
+      lets:
+      - '_rnd_trialVPLoss'

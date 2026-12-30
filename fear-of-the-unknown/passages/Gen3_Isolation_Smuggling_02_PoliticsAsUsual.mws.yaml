@@ -28,9 +28,9 @@ nodes:
   # ../en-US.restext:602 | "It does not matter. The p..."
   value: 'restext://Gen3_Isolation_Smuggling_02_PoliticsAsUsual_Narrative_02'
 # ../.source/FearoftheUnknown_Eng_v15.cs:5287
-- type: 'assign'
-  var: 'smugglingConfessionOutcome'
-  expr: 'rand_between(1, 2, "Gen3_Isolation_Smuggling_02_PoliticsAsUsual_SmugglingConfessionOutcome")'
+- type: 'let'
+  var: 'confessionOutcome'
+  expr: '["nothing", "gainCreepy"][rand_between(0, 1, "Gen3_Isolation_Smuggling_02_PoliticsAsUsual_SmugglingConfessionOutcome")]'
 # ../.source/FearoftheUnknown_Eng_v15.cs:5288
 - type: 'break'
   style: 'paragraph'
@@ -51,7 +51,7 @@ nodes:
   content:
   # ../.source/FearoftheUnknown_Eng_v15.cs:5321
   - type: 'conditional'
-    if: 'smugglingConfessionOutcome == 1'
+    if: 'confessionOutcome == "nothing"'
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:5323
     - type: 'text'

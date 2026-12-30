@@ -6,6 +6,32 @@ passage_id: 'Gen3_Liberal_R3_GenerationEnd_01_MenagerieAward'
 title: 'restext://Title_TheMenagerieNameProgram'
 layout: 'narration'
 nodes:
+- type: 'switch'
+  on: 'menagerieField'
+  cases:
+  - match: 'biology'
+    nodes:
+    - type: 'let'
+      var: 'menagerieFieldText'
+      # ../en-US.restext:135 | "Biology"
+      expr: '"restext://Focus_Biology"'
+  - match: 'chemistry'
+    nodes:
+    - type: 'let'
+      var: 'menagerieFieldText'
+      # ../en-US.restext:136 | "Chemistry"
+      expr: '"restext://Focus_Chemistry"'
+  - match: 'engineering'
+    nodes:
+    - type: 'let'
+      var: 'menagerieFieldText'
+      # ../en-US.restext:137 | "Engineering"
+      expr: '"restext://Focus_Engineering"'
+  default:
+  - type: 'let'
+    var: 'menagerieFieldText'
+    # ../en-US.restext:1823 | "Occult"
+    expr: '"restext://Focus_Occult"'
 # ../.source/FearoftheUnknown_Eng_v15.cs:12293
 - type: 'text'
   # ../en-US.restext:905 | "The **Menagerie** Estate ..."

@@ -6,14 +6,14 @@ passage_id: 'Gen3_Shared_R1_Obsession_02_Maladjustment'
 # ../en-US.restext:1494 | Gen3_Shared_R1_Obsession_02_Maladjustment_Title_Tension | "Exploration"
 # ../en-US.restext:1495 | Gen3_Shared_R1_Obsession_02_Maladjustment_Title_Privatized | "Agitation"
 # ../en-US.restext:1496 | Gen3_Shared_R1_Obsession_02_Maladjustment_Title_Liberal | "A Calmer Mindset"
-title: '{generationPath == "PEIsolation" ? "restext://Title_Isolation" : generationPath == "PETension" ? "restext://Gen3_Shared_R1_Obsession_02_Maladjustment_Title_Tension" : generationPath == "PEPrivatized" ? "restext://Gen3_Shared_R1_Obsession_02_Maladjustment_Title_Privatized" : "restext://Gen3_Shared_R1_Obsession_02_Maladjustment_Title_Liberal"}'
+title: '{generationPath == "isolation" ? "restext://Title_Isolation" : generationPath == "tension" ? "restext://Gen3_Shared_R1_Obsession_02_Maladjustment_Title_Tension" : generationPath == "privatized" ? "restext://Gen3_Shared_R1_Obsession_02_Maladjustment_Title_Privatized" : "restext://Gen3_Shared_R1_Obsession_02_Maladjustment_Title_Liberal"}'
 layout: 'narration'
 nodes:
 # ../.source/FearoftheUnknown_Eng_v15.cs:25075
 - type: 'switch'
   on: 'generationPath'
   cases:
-  - match: 'PEIsolation'
+  - match: 'isolation'
     nodes:
     # ../.source/FearoftheUnknown_Eng_v15.cs:25082
     - type: 'include_passage'
@@ -47,7 +47,7 @@ nodes:
       - type: 'text'
         # ../en-US.restext:1500 | "**If you** _did not_ **co..."
         value: 'restext://Gen3_Shared_R1_Obsession_02_Maladjustment_Directive_ObsessionNotCompleted'
-  - match: 'PETension'
+  - match: 'tension'
     nodes:
     # ../.source/FearoftheUnknown_Eng_v15.cs:25101
     - type: 'include_passage'
@@ -81,7 +81,7 @@ nodes:
       - type: 'text'
         # ../en-US.restext:1498 | "**If you completed your O..."
         value: 'restext://Gen3_Shared_R1_Obsession_02_Maladjustment_Directive_ObsessionCompleted'
-  - match: 'PEPrivatized'
+  - match: 'privatized'
     nodes:
     # ../.source/FearoftheUnknown_Eng_v15.cs:25120
     - type: 'include_passage'

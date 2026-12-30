@@ -6,6 +6,11 @@ passage_id: 'Gen3_Privatized_CreepyReward_02_JunkyardScrap'
 title: 'restext://Gen3_Privatized_CreepyReward_02_JunkyardScrap_Title'
 layout: 'narration'
 nodes:
+- type: 'let'
+  var: 'wardenName'
+  # ../en-US.restext:323 | Warden_TheButcher | "The Butcher"
+  # ../en-US.restext:532 | Warden_TheBloodsmith | "The Bloodsmith"
+  expr: 'warden == "butcher" ? "restext://Warden_TheButcher" : "restext://Warden_TheBloodsmith"'
 # ../.source/FearoftheUnknown_Eng_v15.cs:32305
 - type: 'text'
   # ../en-US.restext:2044 | "**Journal Entry: {playerN..."
@@ -20,7 +25,7 @@ nodes:
 # ../.source/FearoftheUnknown_Eng_v15.cs:32316
 - type: 'assign'
   var: 'privatizedSetupShown'
-  expr: '1'
+  expr: 'true'
 # ../.source/FearoftheUnknown_Eng_v15.cs:32314
 - type: 'break'
   style: 'paragraph'
@@ -37,8 +42,7 @@ nodes:
   value: 'restext://Gen3_Privatized_CreepyReward_02_JunkyardScrap_Narrative_Opening_Fragment'
 # ../.source/FearoftheUnknown_Eng_v15.cs:32328
 - type: 'conditional'
-  # ../en-US.restext:323 | "The Butcher"
-  if: 'wardenName == "restext://Warden_TheButcher"'
+  if: 'warden == "butcher"'
   then:
   # ../.source/FearoftheUnknown_Eng_v15.cs:32330
   - type: 'text'

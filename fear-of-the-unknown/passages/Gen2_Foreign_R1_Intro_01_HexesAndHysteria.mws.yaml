@@ -62,7 +62,7 @@ nodes:
 # ../.source/FearoftheUnknown_Eng_v15.cs:3207
 - type: 'assign'
   var: 'generationPath'
-  expr: '"PEForeign"'
+  expr: '"foreign"'
 # ../.source/FearoftheUnknown_Eng_v15.cs:3206
 - type: 'break'
   style: 'paragraph'
@@ -84,15 +84,13 @@ nodes:
     # ../.source/FearoftheUnknown_Eng_v15.cs:3214
     - type: 'assign'
       var: 'apprenticeSuspect'
-      # ../en-US.restext:444 | "Butcher's Apprentice"
-      expr: '"restext://Townsperson_ButchersApprentice"'
+      expr: '"butchersApprentice"'
   - if: 'killedTownsperson == "blacksmith"'
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:3218
     - type: 'assign'
       var: 'apprenticeSuspect'
-      # ../en-US.restext:445 | "Blacksmith's Apprentice"
-      expr: '"restext://Townsperson_BlacksmithsApprentice"'
+      expr: '"blacksmithsApprentice"'
 # With two or three players the witch can also be the apprentice, half as likely as each player.
 # ../.source/FearoftheUnknown_Eng_v15.cs:3220
 - type: 'let'
@@ -110,17 +108,11 @@ nodes:
 # ../.source/FearoftheUnknown_Eng_v15.cs:3236
 - type: 'assign'
   var: 'apprenticeFirstHexLocation'
-  # ../en-US.restext:297 | Location_Church | "Church"
-  # ../en-US.restext:335 | Location_TravelingCaravan | "Traveling Caravan"
-  # ../en-US.restext:308 | Location_LaborersUnion | "Laborer's Union"
-  expr: '["restext://Location_Church", "restext://Location_TravelingCaravan", "restext://Location_LaborersUnion"].shuffled("Gen2_Foreign_R1_Intro_01_HexesAndHysteria_ApprenticeFirstHexLocation")[0]'
+  expr: '["church", "travelingCaravan", "laborersUnion"].shuffled("Gen2_Foreign_R1_Intro_01_HexesAndHysteria_ApprenticeFirstHexLocation")[0]'
 # ../.source/FearoftheUnknown_Eng_v15.cs:3237
 - type: 'assign'
   var: 'apprenticeSecondHexLocation'
-  # ../en-US.restext:315 | Location_Park | "Park"
-  # ../en-US.restext:295 | Location_BuildersOffice | "Builder's Office"
-  # ../en-US.restext:296 | Location_Cemetery | "Cemetery"
-  expr: '["restext://Location_Park", "restext://Location_BuildersOffice", "restext://Location_Cemetery"].shuffled("Gen2_Foreign_R1_Intro_01_HexesAndHysteria_ApprenticeSecondHexLocation")[0]'
+  expr: '["park", "buildersOffice", "cemetery"].shuffled("Gen2_Foreign_R1_Intro_01_HexesAndHysteria_ApprenticeSecondHexLocation")[0]'
 # ../.source/FearoftheUnknown_Eng_v15.cs:3238
 - type: 'conditional'
   if: 'playerCount <= 3'
@@ -133,28 +125,22 @@ nodes:
   - type: 'switch'
     on: 'apprenticeSuspect'
     cases:
-    # ../en-US.restext:444 | "Butcher's Apprentice"
-    - match: 'restext://Townsperson_ButchersApprentice'
+    - match: 'butchersApprentice'
       nodes:
       # ../.source/FearoftheUnknown_Eng_v15.cs:3243
       - type: 'assign'
         var: 'apprenticeLastHexLocation'
-        # ../en-US.restext:446 | Townsperson_FarmersApprentice | "Farmer's Apprentice"
-        # ../en-US.restext:308 | Location_LaborersUnion | "Laborer's Union"
-        expr: '["restext://Townsperson_FarmersApprentice", "restext://Location_LaborersUnion"].shuffled("Gen2_Foreign_R1_Intro_01_HexesAndHysteria_ApprenticeLastHexLocationButcher")[0]'
-    # ../en-US.restext:445 | "Blacksmith's Apprentice"
-    - match: 'restext://Townsperson_BlacksmithsApprentice'
+        expr: '["farmersApprentice", "laborersUnion"].shuffled("Gen2_Foreign_R1_Intro_01_HexesAndHysteria_ApprenticeLastHexLocationButcher")[0]'
+    - match: 'blacksmithsApprentice'
       nodes:
       # ../.source/FearoftheUnknown_Eng_v15.cs:3247
       - type: 'assign'
         var: 'apprenticeLastHexLocation'
-        # ../en-US.restext:445 | Townsperson_BlacksmithsApprentice | "Blacksmith's Apprentice"
-        # ../en-US.restext:308 | Location_LaborersUnion | "Laborer's Union"
-        expr: '["restext://Townsperson_BlacksmithsApprentice", "restext://Location_LaborersUnion"].shuffled("Gen2_Foreign_R1_Intro_01_HexesAndHysteria_ApprenticeLastHexLocationBlacksmith")[0]'
+        expr: '["blacksmithsApprentice", "laborersUnion"].shuffled("Gen2_Foreign_R1_Intro_01_HexesAndHysteria_ApprenticeLastHexLocationBlacksmith")[0]'
 # ../.source/FearoftheUnknown_Eng_v15.cs:3262
 - type: 'assign'
   var: 'caravanPath'
-  expr: '0'
+  expr: '"foreign"'
 # ../.source/FearoftheUnknown_Eng_v15.cs:3263
 - type: 'assign'
   var: 'caravanVisitCount'

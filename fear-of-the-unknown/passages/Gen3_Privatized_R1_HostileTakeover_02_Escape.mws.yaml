@@ -6,6 +6,11 @@ passage_id: 'Gen3_Privatized_R1_HostileTakeover_02_Escape'
 title: 'restext://Gen3_Privatized_R1_HostileTakeover_02_Escape_Title'
 layout: 'narration'
 nodes:
+- type: 'let'
+  var: 'wardenName'
+  # ../en-US.restext:323 | Warden_TheButcher | "The Butcher"
+  # ../en-US.restext:532 | Warden_TheBloodsmith | "The Bloodsmith"
+  expr: 'warden == "butcher" ? "restext://Warden_TheButcher" : "restext://Warden_TheBloodsmith"'
 # ../.source/FearoftheUnknown_Eng_v15.cs:20537
 - type: 'text'
   # ../en-US.restext:164 | "**Letter from {playerName..."
@@ -49,11 +54,11 @@ nodes:
   value: 'restext://Gen3_Privatized_R1_HostileTakeover_02_Escape_Narrative_03'
 # ../.source/FearoftheUnknown_Eng_v15.cs:20577
 - type: 'conditional'
-  if: 'creatureRequestOutcome == 1'
+  if: 'creatureRequestOutcome == "notMet"'
   then:
   # ../.source/FearoftheUnknown_Eng_v15.cs:20579
   - type: 'conditional'
-    if: 'creatureKilled == 0'
+    if: '!creatureKilled'
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:20581
     - type: 'text'

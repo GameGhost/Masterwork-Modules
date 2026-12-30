@@ -1,0 +1,195 @@
+# Passage tests for the text shown for a stored choice: each value of a choice has its own.
+# The format is in docs/passage-tests.md in the code repo; run them with `ModulePacker test`.
+format: 'mwtest/0.1'
+tests:
+- name: 'The newspaper''s name: the Ledger'
+  start: Gen1_Mania_FameToken_02_Claimed
+  vars: { players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, townName: 'Rookford', newspaper: 'ledger' }
+  steps:
+  - expect: { shows: [{ key: NewspaperName_TownAndTitle, with: { newspaperTitle: 'restext://Title_Ledger' } }] }
+
+- name: 'The newspaper''s name: the Gazette'
+  start: Gen1_Mania_FameToken_02_Claimed
+  vars: { players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, townName: 'Rookford', newspaper: 'gazette' }
+  steps:
+  - expect: { shows: [{ key: NewspaperName_TownAndTitle, with: { newspaperTitle: 'restext://Title_Gazette' } }] }
+
+- name: 'The newspaper''s name: the Mercury'
+  start: Gen1_Mania_FameToken_02_Claimed
+  vars: { players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, townName: 'Rookford', newspaper: 'mercury' }
+  steps:
+  - expect: { shows: [{ key: NewspaperName_TownAndTitle, with: { newspaperTitle: 'restext://Title_Mercury' } }] }
+
+- name: 'The newspaper''s name: the Village Voice'
+  start: Gen1_Mania_FameToken_02_Claimed
+  vars: { players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, townName: 'Rookford', newspaper: 'villageVoice' }
+  steps:
+  - expect: { shows: [{ key: NewspaperName_TownAndTitle, with: { newspaperTitle: 'restext://Title_VillageVoice' } }] }
+
+- name: 'The newspaper''s name: the Examiner'
+  start: Gen1_Mania_FameToken_02_Claimed
+  vars: { players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, townName: 'Rookford', newspaper: 'examiner' }
+  steps:
+  - expect: { shows: [{ key: NewspaperName_TownAndTitle, with: { newspaperTitle: 'restext://Title_Examiner' } }] }
+
+- name: 'The asylum''s program: the Asylum Labor Union'
+  start: Gen2_Creature_R2_AsylumInvestment_01_Appeal
+  vars: { players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, letterWriter: 'A', asylumProgram: 'laborUnion' }
+  steps:
+  - expect: { shows: [{ key: Gen2_Creature_R2_AsylumInvestment_01_Appeal_Directive, with: { asylumProgramText: 'restext://AsylumProgram_AsylumLaborUnion' } }] }
+
+- name: 'The asylum''s program: the Key to the Asylum'
+  start: Gen2_Creature_R2_AsylumInvestment_01_Appeal
+  vars: { players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, letterWriter: 'A', asylumProgram: 'keyToTheAsylum' }
+  steps:
+  - expect: { shows: [{ key: Gen2_Creature_R2_AsylumInvestment_01_Appeal_Directive, with: { asylumProgramText: 'restext://AsylumProgram_KeyToTheAsylum' } }] }
+
+- name: 'The asylum''s program: the Asylum Share'
+  start: Gen2_Creature_R2_AsylumInvestment_01_Appeal
+  vars: { players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, letterWriter: 'A', asylumProgram: 'asylumShare' }
+  steps:
+  - expect: { shows: [{ key: Gen2_Creature_R2_AsylumInvestment_01_Appeal_Directive, with: { asylumProgramText: 'restext://AsylumProgram_AsylumShare' } }] }
+
+- name: 'What the creature demands: a puppy'
+  start: Gen2_Creature_R3_GenerationEnd_01_CreatureReturns
+  vars: { players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, demandedExperiment: 'puppy' }
+  steps:
+  - expect: { shows: [{ key: Gen2_Creature_R3_GenerationEnd_01_CreatureReturns_Prompt, with: { demandedExperimentText: 'restext://Gen2_Creature_R1_Intro_01_TowardsCivility_DemandedExperiment_1' } }] }
+
+- name: 'What the creature demands: a bride'
+  start: Gen2_Creature_R3_GenerationEnd_01_CreatureReturns
+  vars: { players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, demandedExperiment: 'bride' }
+  steps:
+  - expect: { shows: [{ key: Gen2_Creature_R3_GenerationEnd_01_CreatureReturns_Prompt, with: { demandedExperimentText: 'restext://Gen2_Creature_R1_Intro_01_TowardsCivility_DemandedExperiment_2' } }] }
+
+- name: 'What the creature demands: both'
+  start: Gen2_Creature_R3_GenerationEnd_01_CreatureReturns
+  vars: { players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, demandedExperiment: 'puppyAndBride' }
+  steps:
+  - expect: { shows: [{ key: Gen2_Creature_R3_GenerationEnd_01_CreatureReturns_Prompt, with: { demandedExperimentText: 'restext://Gen2_Creature_R1_Intro_01_TowardsCivility_DemandedExperiment_3' } }] }
+
+- name: 'The Menagerie''s field: Biology'
+  start: Gen3_Liberal_R3_GenerationEnd_01_MenagerieAward
+  vars: { players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, menagerieField: 'biology' }
+  steps:
+  - expect: { shows: [{ key: Gen3_Liberal_R3_GenerationEnd_01_MenagerieAward_Directive_MostMenagerieFieldExperiments, with: { menagerieFieldText: 'restext://Focus_Biology' } }] }
+
+- name: 'The Menagerie''s field: Chemistry'
+  start: Gen3_Liberal_R3_GenerationEnd_01_MenagerieAward
+  vars: { players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, menagerieField: 'chemistry' }
+  steps:
+  - expect: { shows: [{ key: Gen3_Liberal_R3_GenerationEnd_01_MenagerieAward_Directive_MostMenagerieFieldExperiments, with: { menagerieFieldText: 'restext://Focus_Chemistry' } }] }
+
+- name: 'The Menagerie''s field: Engineering'
+  start: Gen3_Liberal_R3_GenerationEnd_01_MenagerieAward
+  vars: { players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, menagerieField: 'engineering' }
+  steps:
+  - expect: { shows: [{ key: Gen3_Liberal_R3_GenerationEnd_01_MenagerieAward_Directive_MostMenagerieFieldExperiments, with: { menagerieFieldText: 'restext://Focus_Engineering' } }] }
+
+- name: 'The Menagerie''s field: Occult'
+  start: Gen3_Liberal_R3_GenerationEnd_01_MenagerieAward
+  vars: { players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, menagerieField: 'occult' }
+  steps:
+  - expect: { shows: [{ key: Gen3_Liberal_R3_GenerationEnd_01_MenagerieAward_Directive_MostMenagerieFieldExperiments, with: { menagerieFieldText: 'restext://Focus_Occult' } }] }
+
+- name: 'The Location hexed in the Early Years: the Church'
+  start: Gen2_Foreign_R1_Intro_08_HexPlacement
+  vars: { players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, witch: 'B', firstHexLocation: { B: 'church' } }
+  steps:
+  - expect: { shows: [{ key: Gen2_Foreign_R1_Intro_08_HexPlacement_Directive_02, with: { hexedLocationText: 'restext://Location_Church' } }] }
+
+- name: 'The Location hexed in the Early Years: the Traveling Caravan'
+  start: Gen2_Foreign_R1_Intro_08_HexPlacement
+  vars: { players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, witch: 'B', firstHexLocation: { B: 'travelingCaravan' } }
+  steps:
+  - expect: { shows: [{ key: Gen2_Foreign_R1_Intro_08_HexPlacement_Directive_02, with: { hexedLocationText: 'restext://Location_TravelingCaravan' } }] }
+
+- name: 'The Location hexed in the Early Years: the Laborer''s Union'
+  start: Gen2_Foreign_R1_Intro_08_HexPlacement
+  vars: { players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, witch: 'B', firstHexLocation: { B: 'laborersUnion' } }
+  steps:
+  - expect: { shows: [{ key: Gen2_Foreign_R1_Intro_08_HexPlacement_Directive_02, with: { hexedLocationText: 'restext://Location_LaborersUnion' } }] }
+
+- name: 'The Location hexed in the Middle Years: the Park'
+  start: Gen2_Foreign_R1_Hex_02_Placement
+  vars: { players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, witch: 'B', secondHexLocation: { B: 'park' } }
+  steps:
+  - expect: { shows: [{ key: Gen2_Foreign_R1_Hex_02_Placement_Directive, with: { hexedLocationText: 'restext://Location_Park' } }] }
+
+- name: 'The Location hexed in the Middle Years: the Builder''s Office'
+  start: Gen2_Foreign_R1_Hex_02_Placement
+  vars: { players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, witch: 'B', secondHexLocation: { B: 'buildersOffice' } }
+  steps:
+  - expect: { shows: [{ key: Gen2_Foreign_R1_Hex_02_Placement_Directive, with: { hexedLocationText: 'restext://Location_BuildersOffice' } }] }
+
+- name: 'The Location hexed in the Middle Years: the Cemetery'
+  start: Gen2_Foreign_R1_Hex_02_Placement
+  vars: { players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, witch: 'B', secondHexLocation: { B: 'cemetery' } }
+  steps:
+  - expect: { shows: [{ key: Gen2_Foreign_R1_Hex_02_Placement_Directive, with: { hexedLocationText: 'restext://Location_Cemetery' } }] }
+
+- name: 'The Location the apprentice hexes last: the Farmer''s Apprentice'
+  start: Gen2_Foreign_R2_WitchHunt_04_CurseRemoved
+  vars: { players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, featuredPlayer: 'A', witch: 'apprentice', apprenticeLastHexLocation: 'farmersApprentice' }
+  steps:
+  - expect: { shows: [{ key: Gen2_Foreign_R2_WitchHunt_04_CurseRemoved_Directive_ApprenticeWitch_PlaceHex, with: { hexLocationText: 'restext://Townsperson_FarmersApprentice' } }] }
+
+- name: 'The Location the apprentice hexes last: the Blacksmith''s Apprentice'
+  start: Gen2_Foreign_R2_WitchHunt_04_CurseRemoved
+  vars: { players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, featuredPlayer: 'A', witch: 'apprentice', apprenticeLastHexLocation: 'blacksmithsApprentice' }
+  steps:
+  - expect: { shows: [{ key: Gen2_Foreign_R2_WitchHunt_04_CurseRemoved_Directive_ApprenticeWitch_PlaceHex, with: { hexLocationText: 'restext://Townsperson_BlacksmithsApprentice' } }] }
+
+- name: 'The Location the apprentice hexes last: the Laborer''s Union'
+  start: Gen2_Foreign_R2_WitchHunt_04_CurseRemoved
+  vars: { players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, featuredPlayer: 'A', witch: 'apprentice', apprenticeLastHexLocation: 'laborersUnion' }
+  steps:
+  - expect: { shows: [{ key: Gen2_Foreign_R2_WitchHunt_04_CurseRemoved_Directive_ApprenticeWitch_PlaceHex, with: { hexLocationText: 'restext://Location_LaborersUnion' } }] }
+
+- name: 'The apprentice who was the witch: the Butcher''s Apprentice'
+  start: Gen2_Foreign_R2_WitchHunt_04_CurseRemoved
+  vars: { players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, featuredPlayer: 'A', witch: 'apprentice', apprenticeSuspect: 'butchersApprentice' }
+  steps:
+  - expect: { shows: [{ key: Gen2_Foreign_R2_WitchHunt_04_CurseRemoved_Narrative_ApprenticeWitch, with: { apprenticeText: 'restext://Townsperson_ButchersApprentice' } }] }
+
+- name: 'The apprentice who was the witch: the Blacksmith''s Apprentice'
+  start: Gen2_Foreign_R2_WitchHunt_04_CurseRemoved
+  vars: { players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, featuredPlayer: 'A', witch: 'apprentice', apprenticeSuspect: 'blacksmithsApprentice' }
+  steps:
+  - expect: { shows: [{ key: Gen2_Foreign_R2_WitchHunt_04_CurseRemoved_Narrative_ApprenticeWitch, with: { apprenticeText: 'restext://Townsperson_BlacksmithsApprentice' } }] }
+
+- name: 'The warden: the Butcher'
+  start: Gen3_Privatized_R3_Hub
+  vars: { players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, warden: 'butcher' }
+  steps:
+  - expect: { shows: [{ key: Click_HereToTalkToWarden, with: { wardenName: 'restext://Warden_TheButcher' } }] }
+
+- name: 'The warden: the Bloodsmith'
+  start: Gen3_Privatized_R3_Hub
+  vars: { players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, warden: 'bloodsmith' }
+  steps:
+  - expect: { shows: [{ key: Click_HereToTalkToWarden, with: { wardenName: 'restext://Warden_TheBloodsmith' } }] }
+
+- name: 'The penalty for too little Creepy: lose VP'
+  start: Gen3_Privatized_R3_GenerationEnd_01_DefiancePenalty
+  vars: { players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, warden: 'butcher', junkPalacePenalty: 'vpLoss' }
+  steps:
+  - expect: { shows: [Gen3_Privatized_R1_Intro_01_ConductingBusiness_JunkPalacePenalty_1], hides: [Gen3_Privatized_R1_Intro_01_ConductingBusiness_JunkPalacePenalty_2] }
+
+- name: 'The penalty for too little Creepy: lose a Vanity Upgrade'
+  start: Gen3_Privatized_R3_GenerationEnd_01_DefiancePenalty
+  vars: { players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, warden: 'butcher', junkPalacePenalty: 'vanityUpgradeLoss' }
+  steps:
+  - expect: { shows: [Gen3_Privatized_R1_Intro_01_ConductingBusiness_JunkPalacePenalty_2], hides: [Gen3_Privatized_R1_Intro_01_ConductingBusiness_JunkPalacePenalty_1] }
+
+- name: 'The butcher was killed, so the warden is the butcher'
+  start: Gen3_Privatized_R1_Intro_01_ConductingBusiness
+  vars: { players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, killedTownsperson: 'butcher' }
+  steps:
+  - expect: { vars: { warden: 'butcher' } }
+
+- name: 'The blacksmith was killed, so the warden is the bloodsmith'
+  start: Gen3_Privatized_R1_Intro_01_ConductingBusiness
+  vars: { players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, killedTownsperson: 'blacksmith' }
+  steps:
+  - expect: { vars: { warden: 'bloodsmith' } }

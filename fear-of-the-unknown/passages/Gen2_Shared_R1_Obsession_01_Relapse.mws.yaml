@@ -4,7 +4,7 @@ format: 'mws/0.6'
 passage_id: 'Gen2_Shared_R1_Obsession_01_Relapse'
 # ../en-US.restext:1487 | Gen2_Shared_R1_Obsession_01_Relapse_Title_Creature | "Progression"
 # ../en-US.restext:1488 | Gen2_Shared_R1_Obsession_01_Relapse_Title_Foreign | "Regression"
-title: '{generationPath == "PECreature" ? "restext://Gen2_Shared_R1_Obsession_01_Relapse_Title_Creature" : "restext://Gen2_Shared_R1_Obsession_01_Relapse_Title_Foreign"}'
+title: '{generationPath == "creature" ? "restext://Gen2_Shared_R1_Obsession_01_Relapse_Title_Creature" : "restext://Gen2_Shared_R1_Obsession_01_Relapse_Title_Foreign"}'
 layout: 'narration'
 nodes:
 # The players then read their Obsession card one after another.
@@ -13,7 +13,7 @@ nodes:
   expr: 'players'
 # ../.source/FearoftheUnknown_Eng_v15.cs:23973
 - type: 'conditional'
-  if: 'generationPath == "PECreature"'
+  if: 'generationPath == "creature"'
   then:
   # ../.source/FearoftheUnknown_Eng_v15.cs:23981
   - type: 'include_passage'

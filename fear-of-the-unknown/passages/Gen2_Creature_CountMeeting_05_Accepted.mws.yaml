@@ -26,7 +26,7 @@ nodes:
   value: 'restext://Gen2_Creature_CountMeeting_05_Accepted_Narrative_Opening_Fragment'
 # ../.source/FearoftheUnknown_Eng_v15.cs:18815
 - type: 'conditional'
-  if: 'businessmanCureAccepted == "no"'
+  if: 'businessmanCureRequest == "asked"'
   then:
   # ../.source/FearoftheUnknown_Eng_v15.cs:18817
   - type: 'text'
@@ -54,21 +54,21 @@ nodes:
 # ../.source/FearoftheUnknown_Eng_v15.cs:18832
 - type: 'assign'
   var: 'creatureSetupShown'
-  expr: '1'
+  expr: 'true'
 # ../.source/FearoftheUnknown_Eng_v15.cs:18831
 - type: 'break'
   style: 'paragraph'
 # ../.source/FearoftheUnknown_Eng_v15.cs:18834
 - type: 'conditional'
   conditions:
-  - if: 'ballAndChainBought == 1'
+  - if: 'ballAndChainBought'
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:18838
     - type: 'popup'
       layout: 'setup'
       # ../en-US.restext:28 | "Click to continue..."
       label: 'restext://Click_ToContinue'
-      target: '${businessmanCureAccepted == "" || businessmanCureAccepted == 0 ? "Gen2_Creature_CountMeeting_06_CureQuestion" : round == 8 ? "Gen2_Creature_R2_Hub" : "Gen2_Creature_R3_Hub"}' # ./Gen2_Creature_CountMeeting_06_CureQuestion.mws.yaml, ./Gen2_Creature_R2_Hub.mws.yaml, ./Gen2_Creature_R3_Hub.mws.yaml
+      target: '${businessmanCureRequest == "" ? "Gen2_Creature_CountMeeting_06_CureQuestion" : round == 8 ? "Gen2_Creature_R2_Hub" : "Gen2_Creature_R3_Hub"}' # ./Gen2_Creature_CountMeeting_06_CureQuestion.mws.yaml, ./Gen2_Creature_R2_Hub.mws.yaml, ./Gen2_Creature_R3_Hub.mws.yaml
       # ../en-US.restext:340 | "Close"
       okay: 'restext://UIButton_Close'
       snapshot: true
@@ -87,7 +87,7 @@ nodes:
         style: 'paragraph'
       # ../.source/FearoftheUnknown_Eng_v15.cs:18889
       - type: 'conditional'
-        if: 'businessmanBargained == 1'
+        if: 'businessmanBargained'
         then:
         # ../.source/FearoftheUnknown_Eng_v15.cs:18894
         - type: 'let'
@@ -99,14 +99,14 @@ nodes:
           value: 'restext://Gen2_Creature_CountMeeting_05_Accepted_Directive_GainInvestmentVP'
           lets:
           - '_rnd_investmentVP'
-  - if: 'businessmanBargained == 1'
+  - if: 'businessmanBargained'
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:18844
     - type: 'popup'
       layout: 'setup'
       # ../en-US.restext:28 | "Click to continue..."
       label: 'restext://Click_ToContinue'
-      target: '${!businessmanCureAccepted ? "Gen2_Creature_CountMeeting_06_CureQuestion" : round == 8 ? "Gen2_Creature_R2_Hub" : "Gen2_Creature_R3_Hub"}' # ./Gen2_Creature_CountMeeting_06_CureQuestion.mws.yaml, ./Gen2_Creature_R2_Hub.mws.yaml, ./Gen2_Creature_R3_Hub.mws.yaml
+      target: '${businessmanCureRequest == "" ? "Gen2_Creature_CountMeeting_06_CureQuestion" : round == 8 ? "Gen2_Creature_R2_Hub" : "Gen2_Creature_R3_Hub"}' # ./Gen2_Creature_CountMeeting_06_CureQuestion.mws.yaml, ./Gen2_Creature_R2_Hub.mws.yaml, ./Gen2_Creature_R3_Hub.mws.yaml
       # ../en-US.restext:340 | "Close"
       okay: 'restext://UIButton_Close'
       snapshot: true
@@ -129,7 +129,7 @@ nodes:
   else:
   # ../.source/FearoftheUnknown_Eng_v15.cs:18848
   - type: 'conditional'
-    if: '!businessmanCureAccepted'
+    if: 'businessmanCureRequest == ""'
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:18850
     - type: 'link'

@@ -51,7 +51,7 @@ nodes:
     style: 'paragraph'
   # ../.source/FearoftheUnknown_Eng_v15.cs:18102
   - type: 'conditional'
-    if: 'businessmanBargained == 1'
+    if: 'businessmanBargained'
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:18104
     - type: 'text'
@@ -143,7 +143,7 @@ nodes:
       # ../.source/FearoftheUnknown_Eng_v15.cs:18041
       - type: 'assign'
         var: 'ballAndChainBought'
-        expr: '1'
+        expr: 'true'
       # ../.source/FearoftheUnknown_Eng_v15.cs:18042
       - type: 'assign'
         var: 'ballAndChainSoldCount'
@@ -166,35 +166,32 @@ nodes:
   - type: 'break'
     style: 'paragraph'
   # ../.source/FearoftheUnknown_Eng_v15.cs:18183
-  - type: 'switch'
-    on: 'businessmanBargained'
-    cases:
-    - match: 0
-      nodes:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:18186
-      - type: 'link'
-        # ../en-US.restext:24 | "I'm not convinced."
-        label: 'restext://Choice_NotConvinced'
-        target: '${Gen2_Creature_CountMeeting_03_Offer_next[businessmanMeetingPlayer]}'
-        snapshot: true
-        onclick:
-        # ../.source/FearoftheUnknown_Eng_v15.cs:18056
-        - type: 'conditional'
-          if: 'Gen2_Creature_CountMeeting_03_Offer_next[businessmanMeetingPlayer] == ""'
-          then:
-          # ../.source/FearoftheUnknown_Eng_v15.cs:18058
-          - type: 'assign'
-            var: 'Gen2_Creature_CountMeeting_03_Offer_next[businessmanMeetingPlayer]'
-            expr: '["Gen2_Creature_CountMeeting_04_ImprovedOffer", "Gen2_Creature_CountMeeting_05_Declined"].shuffled("Gen2_Creature_CountMeeting_03_Offer_Next")[0]'
-      # ../.source/FearoftheUnknown_Eng_v15.cs:18187
-      - type: 'text'
-        # ../en-US.restext:89 | "_This option will provide..."
-        value: 'restext://Directive_FiftyPercentChanceImproveDeal'
-    - match: 1
-      nodes:
-      # ../.source/FearoftheUnknown_Eng_v15.cs:18191
-      - type: 'link'
-        # ../en-US.restext:20 | "I will pass."
-        label: 'restext://Choice_IWillPass'
-        target: 'Gen2_Creature_CountMeeting_05_Declined' # ./Gen2_Creature_CountMeeting_05_Declined.mws.yaml
-        snapshot: true
+  - type: 'conditional'
+    if: '!businessmanBargained'
+    then:
+    # ../.source/FearoftheUnknown_Eng_v15.cs:18186
+    - type: 'link'
+      # ../en-US.restext:24 | "I'm not convinced."
+      label: 'restext://Choice_NotConvinced'
+      target: '${Gen2_Creature_CountMeeting_03_Offer_next[businessmanMeetingPlayer]}'
+      snapshot: true
+      onclick:
+      # ../.source/FearoftheUnknown_Eng_v15.cs:18056
+      - type: 'conditional'
+        if: 'Gen2_Creature_CountMeeting_03_Offer_next[businessmanMeetingPlayer] == ""'
+        then:
+        # ../.source/FearoftheUnknown_Eng_v15.cs:18058
+        - type: 'assign'
+          var: 'Gen2_Creature_CountMeeting_03_Offer_next[businessmanMeetingPlayer]'
+          expr: '["Gen2_Creature_CountMeeting_04_ImprovedOffer", "Gen2_Creature_CountMeeting_05_Declined"].shuffled("Gen2_Creature_CountMeeting_03_Offer_Next")[0]'
+    # ../.source/FearoftheUnknown_Eng_v15.cs:18187
+    - type: 'text'
+      # ../en-US.restext:89 | "_This option will provide..."
+      value: 'restext://Directive_FiftyPercentChanceImproveDeal'
+    else:
+    # ../.source/FearoftheUnknown_Eng_v15.cs:18191
+    - type: 'link'
+      # ../en-US.restext:20 | "I will pass."
+      label: 'restext://Choice_IWillPass'
+      target: 'Gen2_Creature_CountMeeting_05_Declined' # ./Gen2_Creature_CountMeeting_05_Declined.mws.yaml
+      snapshot: true

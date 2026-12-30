@@ -1,0 +1,387 @@
+# Passage tests for outcomes that are drawn, or chosen by the players, and what each one leads to.
+# The format is in docs/passage-tests.md in the code repo; run them with `ModulePacker test`.
+format: 'mwtest/0.1'
+tests:
+- name: 'Everyone without an Obsession is given one nobody has, when all four tokens were claimed'
+  start: Gen1_Mania_R3_GenerationEnd_01_ObsessionDraw
+  vars:
+    players: ['A', 'B', 'C', 'D']
+    playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
+    mobOvertookPlayer: true
+    featuredPlayer: 'A'
+    tenVPTokenClaimed: true
+    researchLevelTwoTokenClaimed: true
+    insanityThreeTokenClaimed: true
+    creepyTokenClaimed: true
+    obsession: { A: 'revenge', B: 'science' }
+  steps:
+  - expect:
+      passage: Gen1_Mania_R3_GenerationEnd_03_FearOfOurFamily
+      vars: { revengeObsessionPlayer: 'A', scienceObsessionPlayer: 'B', fameObsessionPlayer: '', knowledgeObsessionPlayer: '', unclaimedObsessions: [] }
+
+- name: 'Nobody was caught by the mob: the letter says the family is safe'
+  start: Gen1_Mania_R3_GenerationEnd_02_ObsessionAssignment
+  vars:
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    featuredPlayer: 'A'
+    obsession: { A: 'respect', B: 'entertainment' }
+  draws:
+    Gen1_Mania_R3_GenerationEnd_02_ObsessionAssignment_Next: ['Gen1_Mania_R3_GenerationEnd_04_MobAftermath', 'Gen1_Mania_R3_GenerationEnd_04_ExecutionAftermath']
+  steps:
+  - expect:
+      passage: Gen1_Mania_R3_GenerationEnd_04_MobAftermath
+      shows: [Gen1_Mania_R3_GenerationEnd_04_MobAftermath_Title_NoPlayerOvertaken]
+      hides: [Gen1_Mania_R3_GenerationEnd_04_MobAftermath_Title_PlayerOvertaken]
+
+- name: 'The count asks for a cure once, and only the first time his offer is accepted'
+  start: Gen2_Creature_CountMeeting_05_Accepted
+  vars:
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    businessmanMeetingPlayer: 'B'
+    round: 8
+  steps:
+  - expect:
+      shows: [Gen2_Creature_CountMeeting_05_Accepted_Narrative_CureNotDeclined]
+      hides: [Gen2_Creature_CountMeeting_05_Accepted_Narrative_CureDeclined]
+  - follow: { target: Gen2_Creature_CountMeeting_06_CureQuestion }
+  - expect: { passage: Gen2_Creature_CountMeeting_06_CureQuestion }
+
+- name: 'Once the count has asked for a cure, he does not ask again'
+  start: Gen2_Creature_CountMeeting_05_Accepted
+  vars:
+    players: ['A', 'B']
+    playerName: { A: 'Ada', B: 'Ben' }
+    businessmanMeetingPlayer: 'B'
+    businessmanCureRequest: 'asked'
+    round: 8
+  steps:
+  - expect:
+      shows: [Gen2_Creature_CountMeeting_05_Accepted_Narrative_CureDeclined]
+      hides: [Gen2_Creature_CountMeeting_05_Accepted_Narrative_CureNotDeclined]
+  - follow: { target: Gen2_Creature_R2_Hub }
+  - expect: { passage: Gen2_Creature_R2_Hub }
+
+- name: 'Agreeing to cure the count is remembered'
+  start: Gen2_Creature_R3_GenerationEnd_04_CureRequest
+  vars: { players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, businessmanCurePlayer: 'B', businessmanCureRequest: 'asked' }
+  steps:
+  - follow: Choice_Yes_Period
+  - expect: { passage: Gen2_Creature_R3_GenerationEnd_05_CureGiven, vars: { businessmanCureRequest: 'accepted' } }
+
+- name: 'Refusing to cure the count is remembered'
+  start: Gen2_Creature_R3_GenerationEnd_04_CureRequest
+  vars: { players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, businessmanCurePlayer: 'B', businessmanCureRequest: 'asked' }
+  steps:
+  - follow: Choice_No_Period
+  - expect: { passage: Gen2_Creature_R3_GenerationEnd_05_CureDenied, vars: { businessmanCureRequest: 'refused' } }
+
+- name: 'The asylum received more than the count'
+  start: Gen2_Creature_R3_GenerationEnd_03_ContributionTotals
+  vars: { asylumDonationTotal: 5, businessmanDonationTotal: 4 }
+  steps:
+  - expect: { vars: { donationOutcome: 'asylum' }, shows: [Gen2_Creature_R3_GenerationEnd_03_ContributionTotals_Narrative_AsylumReceivedMore] }
+
+- name: 'The count received more than the asylum'
+  start: Gen2_Creature_R3_GenerationEnd_03_ContributionTotals
+  vars: { asylumDonationTotal: 4, businessmanDonationTotal: 5 }
+  steps:
+  - expect: { vars: { donationOutcome: 'count' }, shows: [Gen2_Creature_R3_GenerationEnd_03_ContributionTotals_Narrative_CountReceivedMore] }
+
+- name: 'Round 5 on the foreign path: the caravan may come, then the game goes on to Gen2_Foreign_R3_Hub'
+  start: Shared_CaravanVisit_01_Check
+  vars: { players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, featuredPlayer: 'A', letterWriter: 'A', caravanPath: 'foreign', round: 5, wallBuilt: true, tensionResult: 'good', newspaper: 'ledger' }
+  draws:
+    Shared_CaravanVisit_01_Check_CaravanOrForeignR3: ['Shared_CaravanVisit_02_Visit', 'Gen2_Foreign_R3_Hub', 'Gen2_Foreign_R3_Hub', 'Gen2_Foreign_R3_Hub']
+  steps:
+  - expect: { passage: Shared_CaravanVisit_02_Visit }
+  - accept: Click_ToContinue
+  - expect: { passage: Gen2_Foreign_R3_Hub }
+
+- name: 'Round 6 on the isolation path: the caravan may come, then the game goes on to Gen3_Isolation_R1_Hub'
+  start: Shared_CaravanVisit_01_Check
+  vars: { players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, featuredPlayer: 'A', letterWriter: 'A', caravanPath: 'isolation', round: 6, wallBuilt: true, tensionResult: 'good', newspaper: 'ledger' }
+  draws:
+    Shared_CaravanVisit_01_Check_CaravanOrIsolationR1: ['Shared_CaravanVisit_02_Visit', 'Gen3_Isolation_R1_Hub', 'Gen3_Isolation_R1_Hub']
+  steps:
+  - expect: { passage: Shared_CaravanVisit_02_Visit }
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Isolation_R1_Hub }
+
+- name: 'Round 10 on the isolation path: the caravan may come, then the game goes on to Gen3_Isolation_R1_ControlledExperiment_01_SmugglingOffer'
+  start: Shared_CaravanVisit_01_Check
+  vars: { players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, featuredPlayer: 'A', letterWriter: 'A', caravanPath: 'isolation', round: 10, wallBuilt: true, tensionResult: 'good', newspaper: 'ledger' }
+  draws:
+    Shared_CaravanVisit_01_Check_CaravanOrSmugglingOffer: ['Shared_CaravanVisit_02_Visit', 'Gen3_Isolation_R1_ControlledExperiment_01_SmugglingOffer', 'Gen3_Isolation_R1_ControlledExperiment_01_SmugglingOffer']
+  steps:
+  - expect: { passage: Shared_CaravanVisit_02_Visit }
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Isolation_R1_ControlledExperiment_01_SmugglingOffer }
+
+- name: 'Round 11 on the isolation path: the caravan may come, then the game goes on to Gen3_Isolation_R3_Hub'
+  start: Shared_CaravanVisit_01_Check
+  vars: { players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, featuredPlayer: 'A', letterWriter: 'A', caravanPath: 'isolation', round: 11, wallBuilt: true, tensionResult: 'good', newspaper: 'ledger' }
+  draws:
+    Shared_CaravanVisit_01_Check_CaravanOrIsolationR3: ['Shared_CaravanVisit_02_Visit', 'Gen3_Isolation_R3_Hub', 'Gen3_Isolation_R3_Hub']
+  steps:
+  - expect: { passage: Shared_CaravanVisit_02_Visit }
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Isolation_R3_Hub }
+
+- name: 'Round 6 on the tension path: the caravan may come, then the game goes on to Gen3_Tension_R1_Hub'
+  start: Shared_CaravanVisit_01_Check
+  vars: { players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, featuredPlayer: 'A', letterWriter: 'A', caravanPath: 'tension', round: 6, wallBuilt: true, tensionResult: 'good', newspaper: 'ledger' }
+  draws:
+    Shared_CaravanVisit_01_Check_CaravanOrTensionR1: ['Shared_CaravanVisit_02_Visit', 'Gen3_Tension_R1_Hub', 'Gen3_Tension_R1_Hub']
+  steps:
+  - expect: { passage: Shared_CaravanVisit_02_Visit }
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Tension_R1_Hub }
+
+- name: 'Round 13 on the tension path: the caravan may come, then the game goes on to Gen3_Tension_R2_Hub'
+  start: Shared_CaravanVisit_01_Check
+  vars: { players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, featuredPlayer: 'A', letterWriter: 'A', caravanPath: 'tension', round: 13, wallBuilt: true, tensionResult: 'good', newspaper: 'ledger' }
+  draws:
+    Shared_CaravanVisit_01_Check_CaravanOrTensionR2: ['Shared_CaravanVisit_02_Visit', 'Gen3_Tension_R2_Hub', 'Gen3_Tension_R2_Hub']
+  steps:
+  - expect: { passage: Shared_CaravanVisit_02_Visit }
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Tension_R2_Hub }
+
+- name: 'Round 14 on the tension path: the caravan may come, then the game goes on to Gen3_Tension_R3_Hub'
+  start: Shared_CaravanVisit_01_Check
+  vars: { players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, featuredPlayer: 'A', letterWriter: 'A', caravanPath: 'tension', round: 14, wallBuilt: true, tensionResult: 'good', newspaper: 'ledger' }
+  draws:
+    Shared_CaravanVisit_01_Check_CaravanOrTensionR3: ['Shared_CaravanVisit_02_Visit', 'Gen3_Tension_R3_Hub', 'Gen3_Tension_R3_Hub']
+  steps:
+  - expect: { passage: Shared_CaravanVisit_02_Visit }
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Tension_R3_Hub }
+
+- name: 'The trial: paying makes sure of success'
+  start: Gen3_Isolation_Smuggling_02_Trial
+  vars: { players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, letterWriter: 'A', round: 11 }
+  steps:
+  - follow: Gen3_Isolation_Smuggling_02_Trial_Choice_PayBribe
+  - expect:
+      passage: Gen3_Isolation_Smuggling_03_TrialResult
+      shows: [Gen3_Isolation_Smuggling_03_TrialResult_Title_Success, Gen3_Isolation_Smuggling_03_TrialResult_Narrative_01, Directive_NothingHappens]
+  - accept: Click_ToContinue
+  - expect: { passage: Gen3_Isolation_R2_Hub }
+
+- name: 'The trial without paying: the case succeeds'
+  start: Gen3_Isolation_Smuggling_02_Trial
+  vars: { players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, letterWriter: 'A', round: 11, trialOutcome: 'convicted' }
+  draws: { Gen3_Isolation_Smuggling_02_Trial_TrialOutcome: 0 }
+  steps:
+  - follow: Gen3_Isolation_Smuggling_02_Trial_Choice_AcceptOutcome
+  - expect:
+      passage: Gen3_Isolation_Smuggling_03_TrialResult
+      shows: [Gen3_Isolation_Smuggling_03_TrialResult_Title_Success, Gen3_Isolation_Smuggling_03_TrialResult_Narrative_01, Directive_NothingHappens]
+
+- name: 'The trial without paying: the player is convicted'
+  start: Gen3_Isolation_Smuggling_02_Trial
+  vars: { players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, letterWriter: 'A', round: 11, trialOutcome: 'success' }
+  draws: { Gen3_Isolation_Smuggling_02_Trial_TrialOutcome: 1 }
+  steps:
+  - follow: Gen3_Isolation_Smuggling_02_Trial_Choice_AcceptOutcome
+  - expect:
+      passage: Gen3_Isolation_Smuggling_03_TrialResult
+      shows: [Gen3_Isolation_Smuggling_03_TrialResult_Title_Failure, Gen3_Isolation_Smuggling_03_TrialResult_Narrative_02, Gen3_Isolation_Smuggling_03_TrialResult_Directive_Convicted]
+
+- name: 'The trial without paying: the case is dropped'
+  start: Gen3_Isolation_Smuggling_02_Trial
+  vars: { players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, letterWriter: 'A', round: 11, trialOutcome: 'success' }
+  draws: { Gen3_Isolation_Smuggling_02_Trial_TrialOutcome: 2, Gen3_Isolation_Smuggling_03_TrialResult_TrialVPLoss: 2 }
+  steps:
+  - follow: Gen3_Isolation_Smuggling_02_Trial_Choice_AcceptOutcome
+  - expect:
+      passage: Gen3_Isolation_Smuggling_03_TrialResult
+      shows: [Gen3_Isolation_Smuggling_03_TrialResult_Title_Failure, Gen3_Isolation_Smuggling_03_TrialResult_Narrative_04, { key: Gen3_Isolation_Smuggling_03_TrialResult_Directive_CaseDropped, with: { _rnd_trialVPLoss: 2 } }]
+
+- name: 'Confessing to smuggling: nothing happens'
+  start: Gen3_Isolation_Smuggling_02_PoliticsAsUsual
+  vars: { players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, letterWriter: 'A', round: 11 }
+  draws: { Gen3_Isolation_Smuggling_02_PoliticsAsUsual_SmugglingConfessionOutcome: 0 }
+  steps:
+  - expect: { shows: [Directive_NothingHappens], hides: [Gen3_Isolation_Smuggling_02_PoliticsAsUsual_Directive_GainOneCreepy] }
+
+- name: 'Confessing to smuggling: gain Creepy'
+  start: Gen3_Isolation_Smuggling_02_PoliticsAsUsual
+  vars: { players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, letterWriter: 'A', round: 11 }
+  draws: { Gen3_Isolation_Smuggling_02_PoliticsAsUsual_SmugglingConfessionOutcome: 1 }
+  steps:
+  - expect: { shows: [Gen3_Isolation_Smuggling_02_PoliticsAsUsual_Directive_GainOneCreepy], hides: [Directive_NothingHappens] }
+
+- name: 'Players with a verified identity lose the Creepy drawn'
+  start: Gen3_Isolation_R2_ControlledExperiment_02_TownHallDestroyed
+  vars: { playerCount: 3, players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }, townName: 'Rookford', newspaper: 'ledger', identifiedPlayerCount: 1, identified: { C: true } }
+  draws: { Gen3_Isolation_R2_ControlledExperiment_02_TownHallDestroyed_JunkPalaceOffer: 3 }
+  steps:
+  - expect:
+      shows: [{ key: Gen3_Isolation_R2_ControlledExperiment_02_TownHallDestroyed_Directive_LoseCreepy, with: { player: 'C', _rnd_creepyLoss: 3 } }]
+
+- name: 'The spouse comes back flawless: no Creepy and no Body'
+  start: Gen3_Liberal_EssentialSalts_03_SpouseRegained
+  vars: { players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, featuredPlayer: 'A', round: 19 }
+  draws: { Gen3_Liberal_EssentialSalts_03_SpouseRegained_EssentialSaltsOutcome: 0 }
+  steps:
+  - expect:
+      shows: [Gen3_Liberal_EssentialSalts_03_SpouseRegained_Narrative_02, Gen3_Liberal_EssentialSalts_03_SpouseRegained_Directive_01]
+      hides: [Gen3_Liberal_EssentialSalts_03_SpouseRegained_Narrative_04, Gen3_Liberal_EssentialSalts_03_SpouseRegained_Directive_02]
+
+- name: 'The spouse comes back feral: gain Creepy and a Body'
+  start: Gen3_Liberal_EssentialSalts_03_SpouseRegained
+  vars: { players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, featuredPlayer: 'A', round: 19 }
+  draws: { Gen3_Liberal_EssentialSalts_03_SpouseRegained_EssentialSaltsOutcome: 1 }
+  steps:
+  - expect:
+      shows: [Gen3_Liberal_EssentialSalts_03_SpouseRegained_Narrative_04, Gen3_Liberal_EssentialSalts_03_SpouseRegained_Directive_02]
+      hides: [Gen3_Liberal_EssentialSalts_03_SpouseRegained_Narrative_02]
+
+- name: 'The asylum asks the first four questions drawn, in order, then gives its report'
+  start: Gen3_Liberal_AsylumVisit_04_QuestionDraw
+  vars: { players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, patient: 'A', assessmentQuestionCurrent: 1, businessmanCureRequest: 'refused' }
+  draws:
+    Gen3_Liberal_AsylumVisit_04_QuestionDraw_AsylumQuestionNumbers: ['Gen3_Liberal_AsylumVisit_AsylumQuestion9', 'Gen3_Liberal_AsylumVisit_AsylumQuestion2', 'Gen3_Liberal_AsylumVisit_AsylumQuestion7', 'Gen3_Liberal_AsylumVisit_AsylumQuestion4', 'Gen3_Liberal_AsylumVisit_AsylumQuestion1', 'Gen3_Liberal_AsylumVisit_AsylumQuestion3', 'Gen3_Liberal_AsylumVisit_AsylumQuestion5', 'Gen3_Liberal_AsylumVisit_AsylumQuestion6', 'Gen3_Liberal_AsylumVisit_AsylumQuestion8']
+  steps:
+  - expect: { shows: [Gen3_Liberal_AsylumVisit_AsylumQuestion9_Prompt] }
+  - follow: Gen3_Liberal_AsylumVisit_AsylumQuestion9_Choice_HowDareYou
+  - expect: { shows: [Gen3_Liberal_AsylumVisit_AsylumQuestion2_Prompt] }
+  - follow: Gen3_Liberal_AsylumVisit_AsylumQuestion2_Choice_Failure
+  - expect: { shows: [Gen3_Liberal_AsylumVisit_AsylumQuestion7_Prompt] }
+  - follow: Gen3_Liberal_AsylumVisit_AsylumQuestion7_Choice_WellPrepared
+  - expect: { shows: [Gen3_Liberal_AsylumVisit_AsylumQuestion4_Prompt] }
+  - follow: Gen3_Liberal_AsylumVisit_AsylumQuestion4_Choice_AllImbeciles
+  - expect: { passage: Gen3_Liberal_AsylumVisit_06_AssessmentResults }
+
+- name: 'When the count was cured, he asks his own four questions, then gives his report'
+  start: Gen3_Liberal_AsylumVisit_04_QuestionDraw
+  vars: { players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, patient: 'A', assessmentQuestionCurrent: 1, businessmanCureRequest: 'accepted' }
+  draws:
+    Gen3_Liberal_AsylumVisit_04_QuestionDraw_CountQuestionNumbers: ['Gen3_Liberal_AsylumVisit_CountQuestion8', 'Gen3_Liberal_AsylumVisit_CountQuestion3', 'Gen3_Liberal_AsylumVisit_CountQuestion1', 'Gen3_Liberal_AsylumVisit_CountQuestion6', 'Gen3_Liberal_AsylumVisit_CountQuestion2', 'Gen3_Liberal_AsylumVisit_CountQuestion4', 'Gen3_Liberal_AsylumVisit_CountQuestion5', 'Gen3_Liberal_AsylumVisit_CountQuestion7']
+  steps:
+  - expect: { shows: [Gen3_Liberal_AsylumVisit_CountQuestion8_Prompt] }
+  - follow: Gen3_Liberal_AsylumVisit_CountQuestion8_Choice_AllTheTime
+  - expect: { shows: [Gen3_Liberal_AsylumVisit_CountQuestion3_Prompt] }
+  - follow: Gen3_Liberal_AsylumVisit_CountQuestion3_Choice_Crimson
+  - expect: { shows: [Gen3_Liberal_AsylumVisit_CountQuestion1_Prompt] }
+  - follow: Gen3_Liberal_AsylumVisit_CountQuestion1_Choice_One
+  - expect: { shows: [Gen3_Liberal_AsylumVisit_CountQuestion6_Prompt] }
+  - follow: Choice_Frequently
+  - expect: { passage: Gen3_Liberal_AsylumVisit_06_CountAssessmentResults }
+
+- name: 'The asylum''s report: visits from a physician'
+  start: Gen3_Liberal_AsylumVisit_06_AssessmentResults
+  vars: { patient: 'A', playerName: { A: 'Ada' }, round: 19, assessmentScore: 3 }
+  draws: { Gen3_Liberal_AsylumVisit_06_AssessmentResults_AssessmentReport: 0 }
+  steps:
+  - expect:
+      vars: { assessmentReport: 'physicianVisits' }
+      shows: [Gen3_Liberal_AsylumVisit_06_AssessmentResults_AssessmentReport_1, Gen3_Liberal_AsylumVisit_06_AssessmentResults_Directive_PayOrLoseVP]
+
+- name: 'The asylum''s report: electro-therapy'
+  start: Gen3_Liberal_AsylumVisit_06_AssessmentResults
+  vars: { patient: 'A', playerName: { A: 'Ada' }, round: 19, assessmentScore: 3 }
+  draws: { Gen3_Liberal_AsylumVisit_06_AssessmentResults_AssessmentReport: 1 }
+  steps:
+  - expect:
+      vars: { assessmentReport: 'electroTherapy' }
+      shows: [Gen3_Liberal_AsylumVisit_06_AssessmentResults_AssessmentReport_2, Gen3_Liberal_AsylumVisit_06_AssessmentResults_Directive_GainMaladjustment]
+
+- name: 'The asylum''s report: care at home'
+  start: Gen3_Liberal_AsylumVisit_06_AssessmentResults
+  vars: { patient: 'A', playerName: { A: 'Ada' }, round: 19, assessmentScore: 3 }
+  draws: { Gen3_Liberal_AsylumVisit_06_AssessmentResults_AssessmentReport: 2 }
+  steps:
+  - expect:
+      vars: { assessmentReport: 'homeCare' }
+      shows: [Gen3_Liberal_AsylumVisit_06_AssessmentResults_AssessmentReport_3, Gen3_Liberal_AsylumVisit_06_AssessmentResults_Directive_CaretakerToLost]
+
+- name: 'The asylum''s report: restraints at night'
+  start: Gen3_Liberal_AsylumVisit_06_AssessmentResults
+  vars: { patient: 'A', playerName: { A: 'Ada' }, round: 19, assessmentScore: 3 }
+  draws: { Gen3_Liberal_AsylumVisit_06_AssessmentResults_AssessmentReport: 3 }
+  steps:
+  - expect:
+      vars: { assessmentReport: 'nightRestraints' }
+      shows: [Gen3_Liberal_AsylumVisit_06_AssessmentResults_AssessmentReport_4, Gen3_Liberal_AsylumVisit_06_AssessmentResults_Directive_GainMaladjustment]
+
+- name: 'The asylum''s report: medication'
+  start: Gen3_Liberal_AsylumVisit_06_AssessmentResults
+  vars: { patient: 'A', playerName: { A: 'Ada' }, round: 19, assessmentScore: 3 }
+  draws: { Gen3_Liberal_AsylumVisit_06_AssessmentResults_AssessmentReport: 4 }
+  steps:
+  - expect:
+      vars: { assessmentReport: 'medication' }
+      shows: [Gen3_Liberal_AsylumVisit_06_AssessmentResults_AssessmentReport_5, Gen3_Liberal_AsylumVisit_06_AssessmentResults_Directive_GainInsanity]
+
+- name: 'The asylum''s next patients are given the same report as the first'
+  start: Gen3_Liberal_AsylumVisit_06_AssessmentResults
+  vars: { patient: 'A', playerName: { A: 'Ada' }, round: 20, assessmentScore: 0, assessmentReport: 'homeCare' }
+  steps:
+  - expect:
+      vars: { assessmentReport: 'homeCare' }
+      shows: [Gen3_Liberal_AsylumVisit_06_AssessmentResults_AssessmentReport_3]
+      hides: [Gen3_Liberal_AsylumVisit_06_AssessmentResults_AssessmentReport_5]
+
+- name: 'The bribe works: it brings estate taxes'
+  start: Gen3_Liberal_R2_EconomicStimulus_06_BribeResult
+  vars: { players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, featuredPlayer: 'A', creatureRequestOutcome: 'notMet', liberalEventChoice: 'taxes', asylumProgram: 'asylumShare', bribeSucceeded: false }
+  steps:
+  - follow: Gen3_Liberal_R2_EconomicStimulus_06_BribeResult_Choice_BribeSucceeded
+  - expect: { passage: Gen3_Liberal_R2_EconomicStimulus_08_EstateTaxes, shows: [Narrative_ContributionsHoldSway] }
+
+- name: 'No bribe: the people vote for estate taxes'
+  start: Gen3_Liberal_R2_EconomicStimulus_06_BribeResult
+  vars: { players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, featuredPlayer: 'A', creatureRequestOutcome: 'notMet', liberalEventChoice: 'nationalist', asylumProgram: 'asylumShare', bribeSucceeded: true }
+  draws:
+    Gen3_Liberal_R2_EconomicStimulus_06_BribeResult_Next: ['Gen3_Liberal_R2_EconomicStimulus_08_EstateTaxes', 'Gen3_Liberal_R2_EconomicStimulus_08_EthnicSeparatism']
+  steps:
+  - follow: Gen3_Liberal_R2_EconomicStimulus_06_BribeResult_Choice_BribeNotMade
+  - expect: { passage: Gen3_Liberal_R2_EconomicStimulus_08_EstateTaxes, shows: [Narrative_ChagrinDemocraticProcess] }
+
+- name: 'The bribe works: it brings cuts'
+  start: Gen3_Liberal_R2_EconomicStimulus_06_BribeResult
+  vars: { players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, featuredPlayer: 'A', creatureRequestOutcome: 'notMet', liberalEventChoice: 'nationalist', asylumProgram: 'asylumShare', bribeSucceeded: false }
+  steps:
+  - follow: Gen3_Liberal_R2_EconomicStimulus_06_BribeResult_Choice_BribeSucceeded
+  - expect: { passage: Gen3_Liberal_R2_EconomicStimulus_08_EthnicSeparatism, shows: [Narrative_ContributionsHoldSway] }
+
+- name: 'No bribe: the people vote for cuts'
+  start: Gen3_Liberal_R2_EconomicStimulus_06_BribeResult
+  vars: { players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, featuredPlayer: 'A', creatureRequestOutcome: 'notMet', liberalEventChoice: 'taxes', asylumProgram: 'asylumShare', bribeSucceeded: true }
+  draws:
+    Gen3_Liberal_R2_EconomicStimulus_06_BribeResult_Next: ['Gen3_Liberal_R2_EconomicStimulus_08_EthnicSeparatism', 'Gen3_Liberal_R2_EconomicStimulus_08_EstateTaxes']
+  steps:
+  - follow: Gen3_Liberal_R2_EconomicStimulus_06_BribeResult_Choice_BribeNotMade
+  - expect: { passage: Gen3_Liberal_R2_EconomicStimulus_08_EthnicSeparatism, shows: [Narrative_ChagrinDemocraticProcess] }
+
+- name: 'The Junk Palace offer: turned down, nothing happens'
+  start: Gen3_Privatized_JunkPalace_03_Offer
+  vars: { signedInPlayer: 'A', playerName: { A: 'Ada' }, warden: 'butcher', round: 17 }
+  steps:
+  - follow: Gen3_Privatized_JunkPalace_03_Offer_Choice_Decline
+  - expect: { passage: Gen3_Privatized_JunkPalace_04_Resolution, shows: [Directive_NothingHappens] }
+
+- name: 'The Junk Palace offer: one dollar'
+  start: Gen3_Privatized_JunkPalace_03_Offer
+  vars: { signedInPlayer: 'A', playerName: { A: 'Ada' }, warden: 'butcher', round: 17 }
+  steps:
+  - follow: Gen3_Privatized_JunkPalace_03_Offer_Choice_OneDollar
+  - expect: { passage: Gen3_Privatized_JunkPalace_04_Resolution, shows: [JunkPalaceOffer_PayOneDollar] }
+
+- name: 'The Junk Palace offer: two dollars'
+  start: Gen3_Privatized_JunkPalace_03_Offer
+  vars: { signedInPlayer: 'A', playerName: { A: 'Ada' }, warden: 'butcher', round: 17 }
+  steps:
+  - follow: Gen3_Privatized_JunkPalace_03_Offer_Choice_TwoDollars
+  - expect: { passage: Gen3_Privatized_JunkPalace_04_Resolution, shows: [JunkPalaceOffer_PayTwoDollars] }
+
+- name: 'The Junk Palace offer: three dollars'
+  start: Gen3_Privatized_JunkPalace_03_Offer
+  vars: { signedInPlayer: 'A', playerName: { A: 'Ada' }, warden: 'butcher', round: 17 }
+  steps:
+  - follow: Gen3_Privatized_JunkPalace_03_Offer_Choice_ThreeDollars
+  - expect: { passage: Gen3_Privatized_JunkPalace_04_Resolution, shows: [JunkPalaceOffer_PayThreeDollars] }
