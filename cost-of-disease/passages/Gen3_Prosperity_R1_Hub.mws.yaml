@@ -108,14 +108,29 @@ nodes:
 - type: 'assign'
   var: 'round'
   expr: '13'
-# ../.source/TheCostofDisease_Eng_v10.cs:13007
 - type: 'conditional'
-  if: 'winningFaction == "wolves"'
+  if: '!prosperityStarted'
   then:
-  # ../.source/TheCostofDisease_Eng_v10.cs:13009
+  - type: 'assign'
+    var: 'prosperityStarted'
+    expr: 'true'
   - type: 'conditional'
-    if: '!generationThreeSetupShown'
+    if: 'winningFaction == "wolves"'
     then:
+    # ../.source/TheCostofDisease_Eng_v10.cs:13030
+    - type: 'assign'
+      var: 'suspicionMarkerSpace'
+      expr: 'suspicionMarkerSpace - 2'
+    # ../.source/TheCostofDisease_Eng_v10.cs:13031
+    - type: 'switch'
+      on: 'playerCount'
+      cases:
+      - match: 4
+        nodes:
+        # ../.source/TheCostofDisease_Eng_v10.cs:13033
+        - type: 'assign'
+          var: 'suspicionMarkerSpace'
+          expr: 'suspicionMarkerSpace - 1'
     # ../.source/TheCostofDisease_Eng_v10.cs:13013
     - type: 'popup'
       layout: 'setup'
@@ -135,28 +150,6 @@ nodes:
       - type: 'text'
         # ../en-US.restext:2182 | "Turn to page **17** of th..."
         value: 'restext://Gen3_Prosperity_R1_Hub_Directive_TurnToPageSeventeen_Fragment'
-      # ../.source/TheCostofDisease_Eng_v10.cs:13027
-      - type: 'conditional'
-        if: '!prosperityStarted'
-        then:
-        # ../.source/TheCostofDisease_Eng_v10.cs:13029
-        - type: 'assign'
-          var: 'prosperityStarted'
-          expr: 'true'
-        # ../.source/TheCostofDisease_Eng_v10.cs:13030
-        - type: 'assign'
-          var: 'suspicionMarkerSpace'
-          expr: 'suspicionMarkerSpace - 2'
-        # ../.source/TheCostofDisease_Eng_v10.cs:13031
-        - type: 'switch'
-          on: 'playerCount'
-          cases:
-          - match: 4
-            nodes:
-            # ../.source/TheCostofDisease_Eng_v10.cs:13033
-            - type: 'assign'
-              var: 'suspicionMarkerSpace'
-              expr: 'suspicionMarkerSpace - 1'
       # ../.source/TheCostofDisease_Eng_v10.cs:13040
       - type: 'text'
         # ../en-US.restext:2183 | "**{suspicionMarkerSpace}*..."
@@ -221,6 +214,99 @@ nodes:
       - type: 'text'
         # ../en-US.restext:94 | "Return all other Exposed ..."
         value: 'restext://Directive_ReturnExposedBuildingTiles'
+    else:
+    # ../.source/TheCostofDisease_Eng_v10.cs:13192
+    - type: 'popup'
+      layout: 'setup'
+      # ../en-US.restext:333 | "Accept"
+      okay: 'restext://UIButton_Accept'
+      header:
+      # ../.source/TheCostofDisease_Eng_v10.cs:13196
+      - type: 'image'
+        asset: 'image://setup/AngryMobSetup1'
+        style: 'setup-image'
+      content:
+      # ../.source/TheCostofDisease_Eng_v10.cs:13197
+      - type: 'text'
+        # ../en-US.restext:2180 | "Turn to page **15** of th..."
+        value: 'restext://Gen3_Prosperity_R1_Hub_Directive_TurnToPageFifteen'
+      # ../.source/TheCostofDisease_Eng_v10.cs:13216
+      - type: 'conditional'
+        if: 'playerCount == 3'
+        then:
+        # ../.source/TheCostofDisease_Eng_v10.cs:13218
+        - type: 'text'
+          # ../en-US.restext:69 | "Then, since this is a 3-p..."
+          value: 'restext://Directive_3Player_PassMarker_B'
+      # ../.source/TheCostofDisease_Eng_v10.cs:13221
+      - type: 'break'
+        style: 'paragraph'
+      # ../.source/TheCostofDisease_Eng_v10.cs:13223
+      - type: 'conditional'
+        if: 'spotAExposureCount > 0'
+        then:
+        # ../.source/TheCostofDisease_Eng_v10.cs:13225
+        - type: 'text'
+          # ../en-US.restext:90 | "Place the {spotABuildingT..."
+          value: 'restext://Directive_PlaceTile_SpotA'
+          lets:
+          - 'spotABuildingText'
+        # ../.source/TheCostofDisease_Eng_v10.cs:13228
+        - type: 'break'
+      # ../.source/TheCostofDisease_Eng_v10.cs:13230
+      - type: 'conditional'
+        if: 'spotBExposureCount > 0'
+        then:
+        # ../.source/TheCostofDisease_Eng_v10.cs:13232
+        - type: 'text'
+          # ../en-US.restext:91 | "Place the {spotBBuildingT..."
+          value: 'restext://Directive_PlaceTile_SpotB'
+          lets:
+          - 'spotBBuildingText'
+        # ../.source/TheCostofDisease_Eng_v10.cs:13235
+        - type: 'break'
+      # ../.source/TheCostofDisease_Eng_v10.cs:13237
+      - type: 'conditional'
+        if: 'spotCExposureCount > 0'
+        then:
+        # ../.source/TheCostofDisease_Eng_v10.cs:13239
+        - type: 'text'
+          # ../en-US.restext:2181 | "Place the {spotCBuildingT..."
+          value: 'restext://Gen3_Prosperity_R1_Hub_Directive_PlaceTile_SpotC'
+          lets:
+          - 'spotCBuildingText'
+        # ../.source/TheCostofDisease_Eng_v10.cs:13242
+        - type: 'break'
+      # ../.source/TheCostofDisease_Eng_v10.cs:13244
+      - type: 'break'
+      # ../.source/TheCostofDisease_Eng_v10.cs:13245
+      - type: 'text'
+        # ../en-US.restext:94 | "Return all other Exposed ..."
+        value: 'restext://Directive_ReturnExposedBuildingTiles'
+# Not in the source: this hub's Village Chronicle page has the Church that takes one of three amounts.
+- type: 'section'
+  # ../en-US.restext:135 | "**Church**"
+  title: 'restext://Heading_Church'
+  style: 'hub-card'
+  content:
+  - type: 'popup'
+    layout: 'note'
+    # ../en-US.restext:27 | "Click here"
+    label: 'restext://Click_ChurchExplanation'
+    # ../en-US.restext:334 | "Close"
+    okay: 'restext://UIButton_Close'
+    content:
+    - type: 'include_passage'
+      target: 'Shared_ChurchRules' # ./Shared_ChurchRules.mws.yaml
+  - type: 'text'
+    # ../en-US.restext:176 | " for an explanation of th..."
+    value: 'restext://Directive_ChurchExplanation_Fragment'
+- type: 'break'
+  style: 'paragraph'
+# ../.source/TheCostofDisease_Eng_v10.cs:13007
+- type: 'conditional'
+  if: 'winningFaction == "wolves"'
+  then:
   # ../.source/TheCostofDisease_Eng_v10.cs:13100
   - type: 'section'
     # ../en-US.restext:125 | "**Acceptance**"
@@ -299,78 +385,6 @@ nodes:
         # ../en-US.restext:292 | "Then, perform all Start o..."
         value: 'restext://Round_StartMiddleYears_Rule'
   else:
-  # ../.source/TheCostofDisease_Eng_v10.cs:13188
-  - type: 'conditional'
-    if: '!generationThreeSetupShown'
-    then:
-    # ../.source/TheCostofDisease_Eng_v10.cs:13192
-    - type: 'popup'
-      layout: 'setup'
-      # ../en-US.restext:333 | "Accept"
-      okay: 'restext://UIButton_Accept'
-      header:
-      # ../.source/TheCostofDisease_Eng_v10.cs:13196
-      - type: 'image'
-        asset: 'image://setup/AngryMobSetup1'
-        style: 'setup-image'
-      content:
-      # ../.source/TheCostofDisease_Eng_v10.cs:13197
-      - type: 'text'
-        # ../en-US.restext:2180 | "Turn to page **15** of th..."
-        value: 'restext://Gen3_Prosperity_R1_Hub_Directive_TurnToPageFifteen'
-      # ../.source/TheCostofDisease_Eng_v10.cs:13216
-      - type: 'conditional'
-        if: 'playerCount == 3'
-        then:
-        # ../.source/TheCostofDisease_Eng_v10.cs:13218
-        - type: 'text'
-          # ../en-US.restext:69 | "Then, since this is a 3-p..."
-          value: 'restext://Directive_3Player_PassMarker_B'
-      # ../.source/TheCostofDisease_Eng_v10.cs:13221
-      - type: 'break'
-        style: 'paragraph'
-      # ../.source/TheCostofDisease_Eng_v10.cs:13223
-      - type: 'conditional'
-        if: 'spotAExposureCount > 0'
-        then:
-        # ../.source/TheCostofDisease_Eng_v10.cs:13225
-        - type: 'text'
-          # ../en-US.restext:90 | "Place the {spotABuildingT..."
-          value: 'restext://Directive_PlaceTile_SpotA'
-          lets:
-          - 'spotABuildingText'
-        # ../.source/TheCostofDisease_Eng_v10.cs:13228
-        - type: 'break'
-      # ../.source/TheCostofDisease_Eng_v10.cs:13230
-      - type: 'conditional'
-        if: 'spotBExposureCount > 0'
-        then:
-        # ../.source/TheCostofDisease_Eng_v10.cs:13232
-        - type: 'text'
-          # ../en-US.restext:91 | "Place the {spotBBuildingT..."
-          value: 'restext://Directive_PlaceTile_SpotB'
-          lets:
-          - 'spotBBuildingText'
-        # ../.source/TheCostofDisease_Eng_v10.cs:13235
-        - type: 'break'
-      # ../.source/TheCostofDisease_Eng_v10.cs:13237
-      - type: 'conditional'
-        if: 'spotCExposureCount > 0'
-        then:
-        # ../.source/TheCostofDisease_Eng_v10.cs:13239
-        - type: 'text'
-          # ../en-US.restext:2181 | "Place the {spotCBuildingT..."
-          value: 'restext://Gen3_Prosperity_R1_Hub_Directive_PlaceTile_SpotC'
-          lets:
-          - 'spotCBuildingText'
-        # ../.source/TheCostofDisease_Eng_v10.cs:13242
-        - type: 'break'
-      # ../.source/TheCostofDisease_Eng_v10.cs:13244
-      - type: 'break'
-      # ../.source/TheCostofDisease_Eng_v10.cs:13245
-      - type: 'text'
-        # ../en-US.restext:94 | "Return all other Exposed ..."
-        value: 'restext://Directive_ReturnExposedBuildingTiles'
   # ../.source/TheCostofDisease_Eng_v10.cs:13252
   - type: 'section'
     # ../en-US.restext:144 | "**Hunter's Haven**"

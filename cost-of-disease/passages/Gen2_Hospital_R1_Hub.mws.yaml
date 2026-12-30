@@ -36,8 +36,18 @@ nodes:
   expr: '7'
 # ../.source/TheCostofDisease_Eng_v10.cs:1831
 - type: 'conditional'
-  if: '!hospitalSetupShown'
+  if: '!hospitalStarted'
   then:
+  - type: 'assign'
+    var: 'hospitalStarted'
+    expr: 'true'
+  - type: 'conditional'
+    if: 'playerCount > 3'
+    then:
+    # ../.source/TheCostofDisease_Eng_v10.cs:1866
+    - type: 'assign'
+      var: 'suspicionMarkerSpace'
+      expr: 'suspicionMarkerSpace - 1'
   # ../.source/TheCostofDisease_Eng_v10.cs:1835
   - type: 'popup'
     layout: 'setup'
@@ -70,18 +80,6 @@ nodes:
       - type: 'text'
         # ../en-US.restext:371 | "Turn to page 5 of the Vil..."
         value: 'restext://Gen2_Hospital_R1_Hub_Directive_TurnToPageFive'
-    # ../.source/TheCostofDisease_Eng_v10.cs:1863
-    - type: 'conditional'
-      if: 'playerCount > 3 && !hospitalStarted'
-      then:
-      # ../.source/TheCostofDisease_Eng_v10.cs:1865
-      - type: 'assign'
-        var: 'hospitalStarted'
-        expr: 'true'
-      # ../.source/TheCostofDisease_Eng_v10.cs:1866
-      - type: 'assign'
-        var: 'suspicionMarkerSpace'
-        expr: 'suspicionMarkerSpace - 1'
     # ../.source/TheCostofDisease_Eng_v10.cs:1859
     - type: 'break'
     # ../.source/TheCostofDisease_Eng_v10.cs:1860
@@ -116,6 +114,26 @@ nodes:
       - type: 'text'
         # ../en-US.restext:68 | "Then, since this is a 3 p..."
         value: 'restext://Directive_3Player_PassMarker'
+# Not in the source: this hub's Village Chronicle page has the Church that takes one of three amounts.
+- type: 'section'
+  # ../en-US.restext:135 | "**Church**"
+  title: 'restext://Heading_Church'
+  style: 'hub-card'
+  content:
+  - type: 'popup'
+    layout: 'note'
+    # ../en-US.restext:27 | "Click here"
+    label: 'restext://Click_ChurchExplanation'
+    # ../en-US.restext:334 | "Close"
+    okay: 'restext://UIButton_Close'
+    content:
+    - type: 'include_passage'
+      target: 'Shared_ChurchRules' # ./Shared_ChurchRules.mws.yaml
+  - type: 'text'
+    # ../en-US.restext:176 | " for an explanation of th..."
+    value: 'restext://Directive_ChurchExplanation_Fragment'
+- type: 'break'
+  style: 'paragraph'
 # ../.source/TheCostofDisease_Eng_v10.cs:1910
 - type: 'section'
   # ../en-US.restext:129 | "{icon:storybook} **Board ..."

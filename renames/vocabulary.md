@@ -90,7 +90,7 @@ titles and headings. Add a noun when a batch names one that isn't here.
 | Chemistry | `Chemistry` | ATOW, CoD, FotU |
 | Chemistry and Biology Master's Study | `ChemistryAndBiologyMastersStudy` | CoD |
 | Chemistry Experiment | `ChemistryExperiment` | FotU |
-| Church | `Church` | ATOW, FotU |
+| Church | `Church` | ATOW, CoD, FotU |
 | Clue | `Clue` | FotU |
 | Collaboration token | `CollaborationToken` | FotU |
 | Collaborative Experiment | `CollaborativeExperiment` | FotU |

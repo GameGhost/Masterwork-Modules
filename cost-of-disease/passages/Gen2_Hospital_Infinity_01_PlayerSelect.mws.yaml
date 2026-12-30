@@ -25,20 +25,17 @@ nodes:
   var: 'player'
   in: 'players'
   do:
-  - type: 'link'
-    # ../en-US.restext:915 | "Dr. {playerName[player]}"
-    label: 'restext://Gen2_Hospital_Infinity_01_PlayerSelect_Choice'
-    target: 'Gen2_Hospital_Infinity_02_JournalEntry' # ./Gen2_Hospital_Infinity_02_JournalEntry.mws.yaml
-    snapshot: true
-    onclick:
-    - type: 'assign'
-      var: 'infinityResearcher'
-      expr: 'player'
-    - type: 'assign'
-      var: 'achievedImmortality[player]'
-      expr: 'true'
-    - type: 'assign'
-      var: 'immortalScientistCount'
-      expr: 'immortalScientistCount + 1'
-  - type: 'break'
-    style: 'paragraph'
+  - type: 'conditional'
+    if: '!achievedImmortality[player]'
+    then:
+    - type: 'link'
+      # ../en-US.restext:915 | "Dr. {playerName[player]}"
+      label: 'restext://Gen2_Hospital_Infinity_01_PlayerSelect_Choice'
+      target: 'Gen2_Hospital_Infinity_02_JournalEntry' # ./Gen2_Hospital_Infinity_02_JournalEntry.mws.yaml
+      snapshot: true
+      onclick:
+      - type: 'assign'
+        var: 'infinityResearcher'
+        expr: 'player'
+    - type: 'break'
+      style: 'paragraph'

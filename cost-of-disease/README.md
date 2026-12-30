@@ -36,6 +36,13 @@ what was kept as shipped.
   no way on.
 - **The Gen I start player** (`Gen1_Fever_R1_Hub`) is drawn once. The original drew a new one every time the
   hub was shown before the first track visit.
+- **The setup popups of the Hospital hubs** (`Gen2_Hospital_R1_Hub`, `Gen2_Hospital_R3_Hub`) show once, as on every other hub. In
+  the original they came back after the Scientific Advances event, and in round 3 after The Secret to Immortality.
+- **The Secret to Immortality** (`Gen2_Hospital_Infinity_01_PlayerSelect`) is once per player: a player who has had it isn't
+  listed again, and the card goes once everyone has. The original let a player claim it again, which counted them as
+  another immortal scientist.
+- **The Church explanation** (`Shared_ChurchRules`) opens as a popup on the 14 hubs whose printed page has the Church that
+  takes one of three amounts. The original has the passage but nothing leads to it.
 - **Town-name secrets** "Rage" and "Kraven" (`Intro_03_DubiousBartering`) ignore case and spaces.
 - **The Fraternity of Hunters** (`Gen3_Prosperity_R1_Intro_02_HuntSetup`) no longer stops the game at every player count. It
   picks the two hunting pairs directly: a fixed pair for 2 players, and for 3 one player hunts twice.

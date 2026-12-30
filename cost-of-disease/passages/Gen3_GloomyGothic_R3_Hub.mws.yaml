@@ -110,6 +110,144 @@ nodes:
 - type: 'assign'
   var: 'round'
   expr: '12'
+- type: 'conditional'
+  if: '!gloomyGothicR3SetupDone'
+  then:
+  - type: 'assign'
+    var: 'gloomyGothicR3SetupDone'
+    expr: 'true'
+  - type: 'conditional'
+    conditions:
+    - if: 'winningFaction == "hunters" && hunterConfrontationWon'
+      then:
+      # ../.source/TheCostofDisease_Eng_v10.cs:20200
+      - type: 'popup'
+        layout: 'setup'
+        # ../en-US.restext:333 | "Accept"
+        okay: 'restext://UIButton_Accept'
+        header:
+        # ../.source/TheCostofDisease_Eng_v10.cs:20204
+        - type: 'image'
+          asset: 'image://setup/S1_Suspicious_Building'
+          style: 'setup-image'
+        content:
+        # ../.source/TheCostofDisease_Eng_v10.cs:20206
+        - type: 'text'
+          # ../en-US.restext:1209 | "Temporarily remove all Bu..."
+          value: 'restext://Gen3_GloomyGothic_R3_Hub_Directive_TurnToPageFifteen'
+        # ../.source/TheCostofDisease_Eng_v10.cs:20213
+        - type: 'break'
+          style: 'paragraph'
+        # ../.source/TheCostofDisease_Eng_v10.cs:20215
+        - type: 'conditional'
+          if: 'spotAExposureCount <= 1'
+          then:
+          # ../.source/TheCostofDisease_Eng_v10.cs:20219
+          - type: 'text'
+            # ../en-US.restext:1202 | "_Place the {spotABuilding..."
+            value: 'restext://Gen3_GloomyGothic_R3_Hub_Directive_PlaceTile_SpotA'
+            lets:
+            - 'spotABuildingText'
+          # ../.source/TheCostofDisease_Eng_v10.cs:20223
+          - type: 'break'
+        # ../.source/TheCostofDisease_Eng_v10.cs:20225
+        - type: 'conditional'
+          if: 'spotBExposureCount <= 1'
+          then:
+          # ../.source/TheCostofDisease_Eng_v10.cs:20229
+          - type: 'text'
+            # ../en-US.restext:1203 | "_Place the {spotBBuilding..."
+            value: 'restext://Gen3_GloomyGothic_R3_Hub_Directive_PlaceTile_SpotB'
+            lets:
+            - 'spotBBuildingText'
+          # ../.source/TheCostofDisease_Eng_v10.cs:20233
+          - type: 'break'
+        # ../.source/TheCostofDisease_Eng_v10.cs:20235
+        - type: 'conditional'
+          if: 'spotCExposureCount <= 1'
+          then:
+          # ../.source/TheCostofDisease_Eng_v10.cs:20239
+          - type: 'text'
+            # ../en-US.restext:1204 | "_Place the {spotCBuilding..."
+            value: 'restext://Gen3_GloomyGothic_R3_Hub_Directive_PlaceTile_SpotC'
+            lets:
+            - 'spotCBuildingText'
+          # ../.source/TheCostofDisease_Eng_v10.cs:20243
+          - type: 'break'
+    - if: 'winningFaction == "wolves" && vialUsedForChange'
+      then:
+      # ../.source/TheCostofDisease_Eng_v10.cs:20338
+      - type: 'popup'
+        layout: 'setup'
+        # ../en-US.restext:333 | "Accept"
+        okay: 'restext://UIButton_Accept'
+        header:
+        # ../.source/TheCostofDisease_Eng_v10.cs:20342
+        - type: 'image'
+          asset: 'image://setup/S1_Suspicious_Building'
+          style: 'setup-image'
+        content:
+        # ../.source/TheCostofDisease_Eng_v10.cs:20344
+        - type: 'text'
+          # ../en-US.restext:1201 | "Temporarily remove all Bu..."
+          value: 'restext://Gen3_GloomyGothic_R3_Hub_Directive_TurnToPageSeventeen'
+        # ../.source/TheCostofDisease_Eng_v10.cs:20351
+        - type: 'break'
+          style: 'paragraph'
+        # ../.source/TheCostofDisease_Eng_v10.cs:20353
+        - type: 'conditional'
+          if: 'spotAExposureCount <= 1'
+          then:
+          # ../.source/TheCostofDisease_Eng_v10.cs:20357
+          - type: 'text'
+            # ../en-US.restext:1202 | "_Place the {spotABuilding..."
+            value: 'restext://Gen3_GloomyGothic_R3_Hub_Directive_PlaceTile_SpotA'
+            lets:
+            - 'spotABuildingText'
+          # ../.source/TheCostofDisease_Eng_v10.cs:20361
+          - type: 'break'
+        # ../.source/TheCostofDisease_Eng_v10.cs:20363
+        - type: 'conditional'
+          if: 'spotBExposureCount <= 1'
+          then:
+          # ../.source/TheCostofDisease_Eng_v10.cs:20367
+          - type: 'text'
+            # ../en-US.restext:1203 | "_Place the {spotBBuilding..."
+            value: 'restext://Gen3_GloomyGothic_R3_Hub_Directive_PlaceTile_SpotB'
+            lets:
+            - 'spotBBuildingText'
+          # ../.source/TheCostofDisease_Eng_v10.cs:20371
+          - type: 'break'
+        # ../.source/TheCostofDisease_Eng_v10.cs:20373
+        - type: 'conditional'
+          if: 'spotCExposureCount <= 1'
+          then:
+          # ../.source/TheCostofDisease_Eng_v10.cs:20377
+          - type: 'text'
+            # ../en-US.restext:1204 | "_Place the {spotCBuilding..."
+            value: 'restext://Gen3_GloomyGothic_R3_Hub_Directive_PlaceTile_SpotC'
+            lets:
+            - 'spotCBuildingText'
+# Not in the source: this hub's Village Chronicle page has the Church that takes one of three amounts.
+- type: 'section'
+  # ../en-US.restext:135 | "**Church**"
+  title: 'restext://Heading_Church'
+  style: 'hub-card'
+  content:
+  - type: 'popup'
+    layout: 'note'
+    # ../en-US.restext:27 | "Click here"
+    label: 'restext://Click_ChurchExplanation'
+    # ../en-US.restext:334 | "Close"
+    okay: 'restext://UIButton_Close'
+    content:
+    - type: 'include_passage'
+      target: 'Shared_ChurchRules' # ./Shared_ChurchRules.mws.yaml
+  - type: 'text'
+    # ../en-US.restext:176 | " for an explanation of th..."
+    value: 'restext://Directive_ChurchExplanation_Fragment'
+- type: 'break'
+  style: 'paragraph'
 # ../.source/TheCostofDisease_Eng_v10.cs:20194
 - type: 'conditional'
   if: 'winningFaction == "hunters"'
@@ -118,60 +256,6 @@ nodes:
   - type: 'conditional'
     if: 'hunterConfrontationWon'
     then:
-    # ../.source/TheCostofDisease_Eng_v10.cs:20200
-    - type: 'popup'
-      layout: 'setup'
-      # ../en-US.restext:333 | "Accept"
-      okay: 'restext://UIButton_Accept'
-      header:
-      # ../.source/TheCostofDisease_Eng_v10.cs:20204
-      - type: 'image'
-        asset: 'image://setup/S1_Suspicious_Building'
-        style: 'setup-image'
-      content:
-      # ../.source/TheCostofDisease_Eng_v10.cs:20206
-      - type: 'text'
-        # ../en-US.restext:1209 | "Temporarily remove all Bu..."
-        value: 'restext://Gen3_GloomyGothic_R3_Hub_Directive_TurnToPageFifteen'
-      # ../.source/TheCostofDisease_Eng_v10.cs:20213
-      - type: 'break'
-        style: 'paragraph'
-      # ../.source/TheCostofDisease_Eng_v10.cs:20215
-      - type: 'conditional'
-        if: 'spotAExposureCount <= 1'
-        then:
-        # ../.source/TheCostofDisease_Eng_v10.cs:20219
-        - type: 'text'
-          # ../en-US.restext:1202 | "_Place the {spotABuilding..."
-          value: 'restext://Gen3_GloomyGothic_R3_Hub_Directive_PlaceTile_SpotA'
-          lets:
-          - 'spotABuildingText'
-        # ../.source/TheCostofDisease_Eng_v10.cs:20223
-        - type: 'break'
-      # ../.source/TheCostofDisease_Eng_v10.cs:20225
-      - type: 'conditional'
-        if: 'spotBExposureCount <= 1'
-        then:
-        # ../.source/TheCostofDisease_Eng_v10.cs:20229
-        - type: 'text'
-          # ../en-US.restext:1203 | "_Place the {spotBBuilding..."
-          value: 'restext://Gen3_GloomyGothic_R3_Hub_Directive_PlaceTile_SpotB'
-          lets:
-          - 'spotBBuildingText'
-        # ../.source/TheCostofDisease_Eng_v10.cs:20233
-        - type: 'break'
-      # ../.source/TheCostofDisease_Eng_v10.cs:20235
-      - type: 'conditional'
-        if: 'spotCExposureCount <= 1'
-        then:
-        # ../.source/TheCostofDisease_Eng_v10.cs:20239
-        - type: 'text'
-          # ../en-US.restext:1204 | "_Place the {spotCBuilding..."
-          value: 'restext://Gen3_GloomyGothic_R3_Hub_Directive_PlaceTile_SpotC'
-          lets:
-          - 'spotCBuildingText'
-        # ../.source/TheCostofDisease_Eng_v10.cs:20243
-        - type: 'break'
     # ../.source/TheCostofDisease_Eng_v10.cs:20250
     - type: 'section'
       # ../en-US.restext:1210 | "**The Hunter's Haven**"
@@ -279,58 +363,6 @@ nodes:
   - type: 'conditional'
     if: 'vialUsedForChange'
     then:
-    # ../.source/TheCostofDisease_Eng_v10.cs:20338
-    - type: 'popup'
-      layout: 'setup'
-      # ../en-US.restext:333 | "Accept"
-      okay: 'restext://UIButton_Accept'
-      header:
-      # ../.source/TheCostofDisease_Eng_v10.cs:20342
-      - type: 'image'
-        asset: 'image://setup/S1_Suspicious_Building'
-        style: 'setup-image'
-      content:
-      # ../.source/TheCostofDisease_Eng_v10.cs:20344
-      - type: 'text'
-        # ../en-US.restext:1201 | "Temporarily remove all Bu..."
-        value: 'restext://Gen3_GloomyGothic_R3_Hub_Directive_TurnToPageSeventeen'
-      # ../.source/TheCostofDisease_Eng_v10.cs:20351
-      - type: 'break'
-        style: 'paragraph'
-      # ../.source/TheCostofDisease_Eng_v10.cs:20353
-      - type: 'conditional'
-        if: 'spotAExposureCount <= 1'
-        then:
-        # ../.source/TheCostofDisease_Eng_v10.cs:20357
-        - type: 'text'
-          # ../en-US.restext:1202 | "_Place the {spotABuilding..."
-          value: 'restext://Gen3_GloomyGothic_R3_Hub_Directive_PlaceTile_SpotA'
-          lets:
-          - 'spotABuildingText'
-        # ../.source/TheCostofDisease_Eng_v10.cs:20361
-        - type: 'break'
-      # ../.source/TheCostofDisease_Eng_v10.cs:20363
-      - type: 'conditional'
-        if: 'spotBExposureCount <= 1'
-        then:
-        # ../.source/TheCostofDisease_Eng_v10.cs:20367
-        - type: 'text'
-          # ../en-US.restext:1203 | "_Place the {spotBBuilding..."
-          value: 'restext://Gen3_GloomyGothic_R3_Hub_Directive_PlaceTile_SpotB'
-          lets:
-          - 'spotBBuildingText'
-        # ../.source/TheCostofDisease_Eng_v10.cs:20371
-        - type: 'break'
-      # ../.source/TheCostofDisease_Eng_v10.cs:20373
-      - type: 'conditional'
-        if: 'spotCExposureCount <= 1'
-        then:
-        # ../.source/TheCostofDisease_Eng_v10.cs:20377
-        - type: 'text'
-          # ../en-US.restext:1204 | "_Place the {spotCBuilding..."
-          value: 'restext://Gen3_GloomyGothic_R3_Hub_Directive_PlaceTile_SpotC'
-          lets:
-          - 'spotCBuildingText'
     # ../.source/TheCostofDisease_Eng_v10.cs:20387
     - type: 'section'
       # ../en-US.restext:162 | "**School for Hybridized I..."

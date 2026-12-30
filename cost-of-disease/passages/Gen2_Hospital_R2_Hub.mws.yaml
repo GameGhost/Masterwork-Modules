@@ -34,6 +34,26 @@ nodes:
 - type: 'assign'
   var: 'round'
   expr: '8'
+# Not in the source: this hub's Village Chronicle page has the Church that takes one of three amounts.
+- type: 'section'
+  # ../en-US.restext:135 | "**Church**"
+  title: 'restext://Heading_Church'
+  style: 'hub-card'
+  content:
+  - type: 'popup'
+    layout: 'note'
+    # ../en-US.restext:27 | "Click here"
+    label: 'restext://Click_ChurchExplanation'
+    # ../en-US.restext:334 | "Close"
+    okay: 'restext://UIButton_Close'
+    content:
+    - type: 'include_passage'
+      target: 'Shared_ChurchRules' # ./Shared_ChurchRules.mws.yaml
+  - type: 'text'
+    # ../en-US.restext:176 | " for an explanation of th..."
+    value: 'restext://Directive_ChurchExplanation_Fragment'
+- type: 'break'
+  style: 'paragraph'
 # ../.source/TheCostofDisease_Eng_v10.cs:4825
 - type: 'section'
   # ../en-US.restext:129 | "{icon:storybook} **Board ..."
@@ -133,25 +153,42 @@ nodes:
 # ../.source/TheCostofDisease_Eng_v10.cs:4914
 - type: 'break'
   style: 'paragraph'
-# ../.source/TheCostofDisease_Eng_v10.cs:4918
-- type: 'section'
-  # ../en-US.restext:592 | "{icon:storybook} **The Se..."
-  title: 'restext://Gen2_Hospital_R2_Hub_Heading_SecretToImmortality'
-  style: 'hub-card'
-  content:
-  # ../.source/TheCostofDisease_Eng_v10.cs:4928
-  - type: 'text'
-    # ../en-US.restext:86 | "If any player reaches the..."
-    value: 'restext://Directive_JournalTrackLevel3_Lead'
-  # ../.source/TheCostofDisease_Eng_v10.cs:4930
-  - type: 'link'
-    # ../en-US.restext:593 | "click here for a reward."
-    label: 'restext://Gen2_Hospital_R2_Hub_Click_SecretToImmortality'
-    target: 'Gen2_Hospital_Infinity_01_PlayerSelect' # ./Gen2_Hospital_Infinity_01_PlayerSelect.mws.yaml
-    snapshot: true
-# ../.source/TheCostofDisease_Eng_v10.cs:4932
-- type: 'break'
-  style: 'paragraph'
+# A once-per-player event (AUTHORING.md): the card goes once every player has had it.
+- type: 'let'
+  var: 'everyoneImmortal'
+  expr: 'true'
+- type: 'foreach'
+  var: 'player'
+  in: 'players'
+  do:
+  - type: 'conditional'
+    if: '!achievedImmortality[player]'
+    then:
+    - type: 'let'
+      var: 'everyoneImmortal'
+      expr: 'false'
+- type: 'conditional'
+  if: '!everyoneImmortal'
+  then:
+  # ../.source/TheCostofDisease_Eng_v10.cs:4918
+  - type: 'section'
+    # ../en-US.restext:592 | "{icon:storybook} **The Se..."
+    title: 'restext://Gen2_Hospital_R2_Hub_Heading_SecretToImmortality'
+    style: 'hub-card'
+    content:
+    # ../.source/TheCostofDisease_Eng_v10.cs:4928
+    - type: 'text'
+      # ../en-US.restext:86 | "If any player reaches the..."
+      value: 'restext://Directive_JournalTrackLevel3_Lead'
+    # ../.source/TheCostofDisease_Eng_v10.cs:4930
+    - type: 'link'
+      # ../en-US.restext:593 | "click here for a reward."
+      label: 'restext://Gen2_Hospital_R2_Hub_Click_SecretToImmortality'
+      target: 'Gen2_Hospital_Infinity_01_PlayerSelect' # ./Gen2_Hospital_Infinity_01_PlayerSelect.mws.yaml
+      snapshot: true
+  # ../.source/TheCostofDisease_Eng_v10.cs:4932
+  - type: 'break'
+    style: 'paragraph'
 # ../.source/TheCostofDisease_Eng_v10.cs:4934
 - type: 'conditional'
   if: '!scienceAdvancementClaimed'

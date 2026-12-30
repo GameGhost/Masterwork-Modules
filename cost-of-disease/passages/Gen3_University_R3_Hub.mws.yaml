@@ -36,23 +36,29 @@ nodes:
   expr: '21'
 # ../.source/TheCostofDisease_Eng_v10.cs:5693
 - type: 'conditional'
-  if: 'ultimateDiseaseSucceeded'
+  if: '!universityR3SetupDone'
   then:
-  # ../.source/TheCostofDisease_Eng_v10.cs:5697
-  - type: 'popup'
-    layout: 'setup'
-    # ../en-US.restext:333 | "Accept"
-    okay: 'restext://UIButton_Accept'
-    header:
-    # ../.source/TheCostofDisease_Eng_v10.cs:5701
-    - type: 'image'
-      asset: 'image://setup/VillageChronicleCover'
-      style: 'setup-image'
-    content:
-    # ../.source/TheCostofDisease_Eng_v10.cs:5703
-    - type: 'text'
-      # ../en-US.restext:624 | "Turn to page **11**in the..."
-      value: 'restext://Gen3_University_R3_Hub_Directive'
+  - type: 'assign'
+    var: 'universityR3SetupDone'
+    expr: 'true'
+  - type: 'conditional'
+    if: 'ultimateDiseaseSucceeded'
+    then:
+    # ../.source/TheCostofDisease_Eng_v10.cs:5697
+    - type: 'popup'
+      layout: 'setup'
+      # ../en-US.restext:333 | "Accept"
+      okay: 'restext://UIButton_Accept'
+      header:
+      # ../.source/TheCostofDisease_Eng_v10.cs:5701
+      - type: 'image'
+        asset: 'image://setup/VillageChronicleCover'
+        style: 'setup-image'
+      content:
+      # ../.source/TheCostofDisease_Eng_v10.cs:5703
+      - type: 'text'
+        # ../en-US.restext:624 | "Turn to page **11**in the..."
+        value: 'restext://Gen3_University_R3_Hub_Directive'
 # ../.source/TheCostofDisease_Eng_v10.cs:5715
 - type: 'section'
   # ../en-US.restext:155 | "**Nobel Prize in Medicine**"

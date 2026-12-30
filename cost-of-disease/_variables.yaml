@@ -29,6 +29,8 @@ types:
   deleteriousEffect: { values: ['caretakerLoss', 'ingredientLoss', 'vpLoss', 'noEffect'] }
 variables:
   _ProgressRound: 'int'
+  feverR1SetupDone: 'bool'
+  feverR3SetupDone: 'bool'
   joinedFaction: { type: 'map', keyType: 'player', itemType: 'faction' }
   spotABuilding: 'building'
   spotBBuilding: 'building'
@@ -42,7 +44,7 @@ variables:
   cureOutcome: { type: 'string', values: ['yellowFeverCure', 'panacea'] }
   deleteriousEffectSeen: { type: 'map', keyType: 'deleteriousEffect', itemType: 'bool' }
   devastationStarted: 'bool'
-  devastationSetupShown: 'bool'
+  devastationR2SetupDone: 'bool'
   huntDirection: 'direction'
   masterwork: { type: 'map', keyType: 'player', itemType: 'masterwork' }
   Ending_Start_next: 'string'
@@ -56,7 +58,12 @@ variables:
   creepyEventPlayer: 'player'
   sanityEventPlayer: 'player'
   threeExperimentsPlayer: 'player'
-  generationThreeSetupShown: 'bool'
+  gloomyGothicR1SetupDone: 'bool'
+  gloomyGothicR3SetupDone: 'bool'
+  noUniversityR1SetupDone: 'bool'
+  noUniversityR3SetupDone: 'bool'
+  prosperityR3ReturnOfEvilSetupDone: 'bool'
+  universityR3SetupDone: 'bool'
   exposedBuildingCount: 'int'
   firstHuntPlayer1: 'player'
   firstHuntPlayer2: 'player'
@@ -88,7 +95,6 @@ variables:
   deathEffectApplied: 'bool'
   # The letters dealt, in order: one for each player, then those nobody collects.
   letterCards: { type: 'array', itemType: 'letterCard' }
-  letterCardsDealt: 'bool'
   immortalScientistCount: 'int'
   achievedImmortality: { type: 'map', keyType: 'player', itemType: 'bool' }
   lycanthropicStrengthInPlay: 'bool'
@@ -127,7 +133,6 @@ variables:
   symposiumExperimentThreshold: 'int'
   hunterConfrontationWon: 'bool'
   Gen3_GloomyGothic_R2_HuntersTax_01_Payment_next: 'string'
-  yellowFeverSetupShown: 'bool'
   masterworkPlayer: 'player'
   infinityResearcher: 'player'
   panaceaJournalWriter: 'player'
@@ -136,7 +141,7 @@ variables:
   suspicionMarkerSpace: 'int'
   newMasterworkPlayerNumber: 'int'
   thirtyFiveVPReached: 'bool'
-  hospitalSetupShown: 'bool'
+  hospitalR3SetupDone: 'bool'
   ultimateDiseaseSucceeded: 'bool'
   # Success builds the University. Unset until the Symposium.
   symposiumOutcome: { type: 'string', values: ['success', 'failure'] }

@@ -35,60 +35,58 @@ nodes:
   var: 'round'
   expr: '19'
 # ../.source/TheCostofDisease_Eng_v10.cs:27583
-- type: 'popup'
-  layout: 'setup'
-  # ../en-US.restext:333 | "Accept"
-  okay: 'restext://UIButton_Accept'
-  header:
-  # ../.source/TheCostofDisease_Eng_v10.cs:27587
-  - type: 'image'
-    asset: 'image://setup/AngryMobSetup1'
-    style: 'setup-image'
-  content:
-  # ../.source/TheCostofDisease_Eng_v10.cs:27589
-  - type: 'text'
-    # ../en-US.restext:1677 | "Turn to page **10** of th..."
-    value: 'restext://Gen3_University_R1_Hub_Directive_TurnToPageTen'
-  # ../.source/TheCostofDisease_Eng_v10.cs:27596
-  - type: 'break'
-  # ../.source/TheCostofDisease_Eng_v10.cs:27597
-  - type: 'text'
-    # ../en-US.restext:89 | "Place the Suspicion Marke..."
-    value: 'restext://Directive_PlaceSuspicionMarker_Lead'
-  # ../.source/TheCostofDisease_Eng_v10.cs:27600
-  - type: 'conditional'
-    if: '!universityStarted'
-    then:
-    # ../.source/TheCostofDisease_Eng_v10.cs:27602
-    - type: 'assign'
-      var: 'universityStarted'
-      expr: 'true'
-    # ../.source/TheCostofDisease_Eng_v10.cs:27603
-    - type: 'assign'
-      var: 'suspicionMarkerSpace'
-      expr: 'suspicionMarkerSpace + 2'
-    # ../.source/TheCostofDisease_Eng_v10.cs:27604
-    - type: 'switch'
-      on: 'playerCount'
-      cases:
-      - match: 4
-        nodes:
-        # ../.source/TheCostofDisease_Eng_v10.cs:27606
-        - type: 'assign'
-          var: 'suspicionMarkerSpace'
-          expr: 'suspicionMarkerSpace + 1'
-  # ../.source/TheCostofDisease_Eng_v10.cs:27613
-  - type: 'text'
-    # ../en-US.restext:1678 | "**{suspicionMarkerSpace}*..."
-    value: 'restext://Gen3_University_R1_Hub_Directive_SuspicionMarkerSpace_Fragment'
-  # ../.source/TheCostofDisease_Eng_v10.cs:27620
-  - type: 'conditional'
-    if: 'playerCount == 3'
-    then:
-    # ../.source/TheCostofDisease_Eng_v10.cs:27622
+- type: 'conditional'
+  if: '!universityStarted'
+  then:
+  - type: 'assign'
+    var: 'universityStarted'
+    expr: 'true'
+  # ../.source/TheCostofDisease_Eng_v10.cs:27603
+  - type: 'assign'
+    var: 'suspicionMarkerSpace'
+    expr: 'suspicionMarkerSpace + 2'
+  # ../.source/TheCostofDisease_Eng_v10.cs:27604
+  - type: 'switch'
+    on: 'playerCount'
+    cases:
+    - match: 4
+      nodes:
+      # ../.source/TheCostofDisease_Eng_v10.cs:27606
+      - type: 'assign'
+        var: 'suspicionMarkerSpace'
+        expr: 'suspicionMarkerSpace + 1'
+  - type: 'popup'
+    layout: 'setup'
+    # ../en-US.restext:333 | "Accept"
+    okay: 'restext://UIButton_Accept'
+    header:
+    # ../.source/TheCostofDisease_Eng_v10.cs:27587
+    - type: 'image'
+      asset: 'image://setup/AngryMobSetup1'
+      style: 'setup-image'
+    content:
+    # ../.source/TheCostofDisease_Eng_v10.cs:27589
     - type: 'text'
-      # ../en-US.restext:69 | "Then, since this is a 3-p..."
-      value: 'restext://Directive_3Player_PassMarker_B'
+      # ../en-US.restext:1677 | "Turn to page **10** of th..."
+      value: 'restext://Gen3_University_R1_Hub_Directive_TurnToPageTen'
+    # ../.source/TheCostofDisease_Eng_v10.cs:27596
+    - type: 'break'
+    # ../.source/TheCostofDisease_Eng_v10.cs:27597
+    - type: 'text'
+      # ../en-US.restext:89 | "Place the Suspicion Marke..."
+      value: 'restext://Directive_PlaceSuspicionMarker_Lead'
+    # ../.source/TheCostofDisease_Eng_v10.cs:27613
+    - type: 'text'
+      # ../en-US.restext:1678 | "**{suspicionMarkerSpace}*..."
+      value: 'restext://Gen3_University_R1_Hub_Directive_SuspicionMarkerSpace_Fragment'
+    # ../.source/TheCostofDisease_Eng_v10.cs:27620
+    - type: 'conditional'
+      if: 'playerCount == 3'
+      then:
+      # ../.source/TheCostofDisease_Eng_v10.cs:27622
+      - type: 'text'
+        # ../en-US.restext:69 | "Then, since this is a 3-p..."
+        value: 'restext://Directive_3Player_PassMarker_B'
 # ../.source/TheCostofDisease_Eng_v10.cs:27630
 - type: 'section'
   # ../en-US.restext:155 | "**Nobel Prize in Medicine**"

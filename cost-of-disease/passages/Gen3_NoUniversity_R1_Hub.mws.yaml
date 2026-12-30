@@ -16,8 +16,11 @@ nodes:
   expr: '16'
 # ../.source/TheCostofDisease_Eng_v10.cs:2720
 - type: 'conditional'
-  if: '!generationThreeSetupShown'
+  if: '!noUniversityR1SetupDone'
   then:
+  - type: 'assign'
+    var: 'noUniversityR1SetupDone'
+    expr: 'true'
   # ../.source/TheCostofDisease_Eng_v10.cs:2724
   - type: 'popup'
     layout: 'setup'
@@ -73,6 +76,26 @@ nodes:
       - type: 'text'
         # ../en-US.restext:69 | "Then, since this is a 3-p..."
         value: 'restext://Directive_3Player_PassMarker_B'
+# Not in the source: this hub's Village Chronicle page has the Church that takes one of three amounts.
+- type: 'section'
+  # ../en-US.restext:135 | "**Church**"
+  title: 'restext://Heading_Church'
+  style: 'hub-card'
+  content:
+  - type: 'popup'
+    layout: 'note'
+    # ../en-US.restext:27 | "Click here"
+    label: 'restext://Click_ChurchExplanation'
+    # ../en-US.restext:334 | "Close"
+    okay: 'restext://UIButton_Close'
+    content:
+    - type: 'include_passage'
+      target: 'Shared_ChurchRules' # ./Shared_ChurchRules.mws.yaml
+  - type: 'text'
+    # ../en-US.restext:176 | " for an explanation of th..."
+    value: 'restext://Directive_ChurchExplanation_Fragment'
+- type: 'break'
+  style: 'paragraph'
 # ../.source/TheCostofDisease_Eng_v10.cs:2782
 - type: 'section'
   # ../en-US.restext:158 | "{icon:storybook} **PUB**"

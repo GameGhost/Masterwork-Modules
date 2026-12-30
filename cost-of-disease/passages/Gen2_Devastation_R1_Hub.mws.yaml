@@ -16,8 +16,25 @@ nodes:
   expr: '4'
 # ../.source/TheCostofDisease_Eng_v10.cs:2103
 - type: 'conditional'
-  if: '!devastationSetupShown'
+  if: '!devastationStarted'
   then:
+  - type: 'assign'
+    var: 'devastationStarted'
+    expr: 'true'
+  # ../.source/TheCostofDisease_Eng_v10.cs:2143
+  - type: 'assign'
+    var: 'suspicionMarkerSpace'
+    expr: 'suspicionMarkerSpace + 2'
+  # ../.source/TheCostofDisease_Eng_v10.cs:2144
+  - type: 'switch'
+    on: 'playerCount'
+    cases:
+    - match: 4
+      nodes:
+      # ../.source/TheCostofDisease_Eng_v10.cs:2146
+      - type: 'assign'
+        var: 'suspicionMarkerSpace'
+        expr: 'suspicionMarkerSpace + 3'
   # ../.source/TheCostofDisease_Eng_v10.cs:2107
   - type: 'popup'
     layout: 'setup'
@@ -58,28 +75,6 @@ nodes:
     - type: 'text'
       # ../en-US.restext:384 | " of the Village Chronicle..."
       value: 'restext://Gen2_Devastation_R1_Hub_Directive_PlaceSuspicionMarker_Fragment'
-    # ../.source/TheCostofDisease_Eng_v10.cs:2140
-    - type: 'conditional'
-      if: '!devastationStarted'
-      then:
-      # ../.source/TheCostofDisease_Eng_v10.cs:2142
-      - type: 'assign'
-        var: 'devastationStarted'
-        expr: 'true'
-      # ../.source/TheCostofDisease_Eng_v10.cs:2143
-      - type: 'assign'
-        var: 'suspicionMarkerSpace'
-        expr: 'suspicionMarkerSpace + 2'
-      # ../.source/TheCostofDisease_Eng_v10.cs:2144
-      - type: 'switch'
-        on: 'playerCount'
-        cases:
-        - match: 4
-          nodes:
-          # ../.source/TheCostofDisease_Eng_v10.cs:2146
-          - type: 'assign'
-            var: 'suspicionMarkerSpace'
-            expr: 'suspicionMarkerSpace + 3'
     # ../.source/TheCostofDisease_Eng_v10.cs:2153
     - type: 'text'
       # ../en-US.restext:385 | "**{suspicionMarkerSpace}*..."

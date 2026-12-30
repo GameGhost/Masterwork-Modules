@@ -112,8 +112,11 @@ nodes:
   expr: '5'
 # ../.source/TheCostofDisease_Eng_v10.cs:4613
 - type: 'conditional'
-  if: '!devastationSetupShown'
+  if: '!devastationR2SetupDone'
   then:
+  - type: 'assign'
+    var: 'devastationR2SetupDone'
+    expr: 'true'
   # ../.source/TheCostofDisease_Eng_v10.cs:4617
   - type: 'popup'
     layout: 'setup'
@@ -168,6 +171,26 @@ nodes:
     - type: 'text'
       # ../en-US.restext:588 | "Return the remaining tile..."
       value: 'restext://Gen2_Devastation_R2_Hub_Directive_06'
+# Not in the source: this hub's Village Chronicle page has the Church that takes one of three amounts.
+- type: 'section'
+  # ../en-US.restext:135 | "**Church**"
+  title: 'restext://Heading_Church'
+  style: 'hub-card'
+  content:
+  - type: 'popup'
+    layout: 'note'
+    # ../en-US.restext:27 | "Click here"
+    label: 'restext://Click_ChurchExplanation'
+    # ../en-US.restext:334 | "Close"
+    okay: 'restext://UIButton_Close'
+    content:
+    - type: 'include_passage'
+      target: 'Shared_ChurchRules' # ./Shared_ChurchRules.mws.yaml
+  - type: 'text'
+    # ../en-US.restext:176 | " for an explanation of th..."
+    value: 'restext://Directive_ChurchExplanation_Fragment'
+- type: 'break'
+  style: 'paragraph'
 # ../.source/TheCostofDisease_Eng_v10.cs:4679
 - type: 'section'
   # ../en-US.restext:165 | "{icon:storybook} **Suspicion**"

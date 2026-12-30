@@ -112,208 +112,194 @@ nodes:
   expr: '15'
 # ../.source/TheCostofDisease_Eng_v10.cs:32444
 - type: 'conditional'
-  if: 'townOverrun'
+  if: '!prosperityR3ReturnOfEvilSetupDone'
   then:
-  # ../.source/TheCostofDisease_Eng_v10.cs:32448
-  - type: 'popup'
-    layout: 'setup'
-    # ../en-US.restext:333 | "Accept"
-    okay: 'restext://UIButton_Accept'
-    header:
-    # ../.source/TheCostofDisease_Eng_v10.cs:32452
-    - type: 'image'
-      asset: 'image://setup/S1_Suspicious_Building'
-      style: 'setup-image'
-    content:
-    # ../.source/TheCostofDisease_Eng_v10.cs:32454
-    - type: 'text'
-      # ../en-US.restext:2008 | "Place all Suspicious Buil..."
-      value: 'restext://Gen3_Prosperity_R3_HubReturnOfEvil_Directive_TownOverrun_TurnToPageEighteen'
-    # ../.source/TheCostofDisease_Eng_v10.cs:32460
-    - type: 'break'
-      style: 'paragraph'
-    # ../.source/TheCostofDisease_Eng_v10.cs:32462
-    - type: 'text'
-      # ../en-US.restext:2009 | "Return the **Engineering ..."
-      value: 'restext://Gen3_Prosperity_R3_HubReturnOfEvil_Directive_TownOverrun_ReturnEngineeringMastersStudy'
-    # ../.source/TheCostofDisease_Eng_v10.cs:32468
-    - type: 'break'
-      style: 'paragraph'
-    # ../.source/TheCostofDisease_Eng_v10.cs:32470
-    - type: 'conditional'
-      if: 'spotAExposureCount > 0'
-      then:
-      # ../.source/TheCostofDisease_Eng_v10.cs:32472
-      - type: 'text'
-        # ../en-US.restext:90 | "Place the {spotABuildingT..."
-        value: 'restext://Directive_PlaceTile_SpotA'
-        lets:
-        - 'spotABuildingText'
-      # ../.source/TheCostofDisease_Eng_v10.cs:32475
-      - type: 'break'
-    # ../.source/TheCostofDisease_Eng_v10.cs:32477
-    - type: 'conditional'
-      if: 'spotBExposureCount > 0'
-      then:
-      # ../.source/TheCostofDisease_Eng_v10.cs:32479
-      - type: 'text'
-        # ../en-US.restext:91 | "Place the {spotBBuildingT..."
-        value: 'restext://Directive_PlaceTile_SpotB'
-        lets:
-        - 'spotBBuildingText'
-      # ../.source/TheCostofDisease_Eng_v10.cs:32482
-      - type: 'break'
-    # ../.source/TheCostofDisease_Eng_v10.cs:32484
-    - type: 'conditional'
-      if: 'spotCExposureCount > 0'
-      then:
-      # ../.source/TheCostofDisease_Eng_v10.cs:32486
-      - type: 'text'
-        # ../en-US.restext:92 | "Place the {spotCBuildingT..."
-        value: 'restext://Directive_PlaceTile_SpotC'
-        lets:
-        - 'spotCBuildingText'
-  # ../.source/TheCostofDisease_Eng_v10.cs:32493
-  - type: 'section'
-    # ../en-US.restext:154 | "**MONSTER SPAWN**"
-    title: 'restext://Heading_MonsterSpawn'
-    style: 'hub-card'
-    content:
-    # ../.source/TheCostofDisease_Eng_v10.cs:32501
-    - type: 'text'
-      # ../en-US.restext:257 | "The Town Hall of the vill..."
-      value: 'restext://Narrative_MonsterSpawn_Flavor'
-    # ../.source/TheCostofDisease_Eng_v10.cs:32511
-    - type: 'assign'
-      var: 'Ending_Start_next'
-      expr: '"Ending_SpreadOfEvil"' # ./Ending_SpreadOfEvil.mws.yaml
-    # ../.source/TheCostofDisease_Eng_v10.cs:32509
-    - type: 'break'
-      style: 'paragraph'
-    # ../.source/TheCostofDisease_Eng_v10.cs:32512 linked straight to scoring. Like Gen3_Prosperity_R3_Hub, end
-    # the Generation with the end-of-round popup, which also advances the round progress.
+  - type: 'assign'
+    var: 'prosperityR3ReturnOfEvilSetupDone'
+    expr: 'true'
+  - type: 'conditional'
+    if: 'townOverrun'
+    then:
+    # ../.source/TheCostofDisease_Eng_v10.cs:32448
     - type: 'popup'
-      layout: 'end_of_round'
-      # ../en-US.restext:35 | "Click at the end of the G..."
-      label: 'restext://Click_EndGeneration_FinalScoring'
-      target: 'Gen3_Shared_R3_FinalScoring' # ./Gen3_Shared_R3_FinalScoring.mws.yaml
-      # ../en-US.restext:338 | "End of Round"
-      okay: 'restext://UIButton_EndOfRound'
-      onclose:
-      - type: 'assign'
-        var: '_ProgressRound'
-        expr: '9'
-      snapshot: true
+      layout: 'setup'
+      # ../en-US.restext:333 | "Accept"
+      okay: 'restext://UIButton_Accept'
+      header:
+      # ../.source/TheCostofDisease_Eng_v10.cs:32452
+      - type: 'image'
+        asset: 'image://setup/S1_Suspicious_Building'
+        style: 'setup-image'
       content:
+      # ../.source/TheCostofDisease_Eng_v10.cs:32454
       - type: 'text'
-        # ../en-US.restext:286 | "The Late Years of the Thi..."
-        value: 'restext://Round_GenerationIII_LateEnded'
+        # ../en-US.restext:2008 | "Place all Suspicious Buil..."
+        value: 'restext://Gen3_Prosperity_R3_HubReturnOfEvil_Directive_TownOverrun_TurnToPageEighteen'
+      # ../.source/TheCostofDisease_Eng_v10.cs:32460
       - type: 'break'
         style: 'paragraph'
+      # ../.source/TheCostofDisease_Eng_v10.cs:32462
       - type: 'text'
-        # ../en-US.restext:284 | "Perform any End of Round ..."
-        value: 'restext://Round_EndOfRoundActions_Rule'
-  else:
-  # ../.source/TheCostofDisease_Eng_v10.cs:32522
-  - type: 'popup'
-    layout: 'setup'
-    # ../en-US.restext:333 | "Accept"
-    okay: 'restext://UIButton_Accept'
-    header:
-    # ../.source/TheCostofDisease_Eng_v10.cs:32526
-    - type: 'image'
-      asset: 'image://setup/S1_Suspicious_Building'
-      style: 'setup-image'
-    # ../.source/TheCostofDisease_Eng_v10.cs:32542
-    - type: 'image'
-      asset: 'image://setup/Creepy_Icon'
-      style: 'setup-image'
-    content:
-    # ../.source/TheCostofDisease_Eng_v10.cs:32528
-    - type: 'text'
-      # ../en-US.restext:2006 | "Place all Suspicious Buil..."
-      value: 'restext://Gen3_Prosperity_R3_HubReturnOfEvil_Directive_TownNotOverrun_TurnToPageEighteen'
-    # ../.source/TheCostofDisease_Eng_v10.cs:32536
-    - type: 'break'
-      style: 'paragraph'
-    # ../.source/TheCostofDisease_Eng_v10.cs:32543
-    - type: 'text'
-      # ../en-US.restext:2007 | "Return all {icon:creepy_i..."
-      value: 'restext://Gen3_Prosperity_R3_HubReturnOfEvil_Directive_TownNotOverrun_ReturnCreepyTokens'
-    # ../.source/TheCostofDisease_Eng_v10.cs:32549
-    - type: 'break'
-      style: 'paragraph'
-    # ../.source/TheCostofDisease_Eng_v10.cs:32559
-    - type: 'conditional'
-      if: 'spotAExposureCount > 0'
-      then:
-      # ../.source/TheCostofDisease_Eng_v10.cs:32561
-      - type: 'text'
-        # ../en-US.restext:90 | "Place the {spotABuildingT..."
-        value: 'restext://Directive_PlaceTile_SpotA'
-        lets:
-        - 'spotABuildingText'
-      # ../.source/TheCostofDisease_Eng_v10.cs:32564
-      - type: 'break'
-    # ../.source/TheCostofDisease_Eng_v10.cs:32566
-    - type: 'conditional'
-      if: 'spotBExposureCount > 0'
-      then:
-      # ../.source/TheCostofDisease_Eng_v10.cs:32568
-      - type: 'text'
-        # ../en-US.restext:91 | "Place the {spotBBuildingT..."
-        value: 'restext://Directive_PlaceTile_SpotB'
-        lets:
-        - 'spotBBuildingText'
-      # ../.source/TheCostofDisease_Eng_v10.cs:32571
-      - type: 'break'
-    # ../.source/TheCostofDisease_Eng_v10.cs:32573
-    - type: 'conditional'
-      if: 'spotCExposureCount > 0'
-      then:
-      # ../.source/TheCostofDisease_Eng_v10.cs:32575
-      - type: 'text'
-        # ../en-US.restext:92 | "Place the {spotCBuildingT..."
-        value: 'restext://Directive_PlaceTile_SpotC'
-        lets:
-        - 'spotCBuildingText'
-  # ../.source/TheCostofDisease_Eng_v10.cs:32582
-  - type: 'section'
-    # ../en-US.restext:154 | "**MONSTER SPAWN**"
-    title: 'restext://Heading_MonsterSpawn'
-    style: 'hub-card'
-    content:
-    # ../.source/TheCostofDisease_Eng_v10.cs:32590
-    - type: 'text'
-      # ../en-US.restext:257 | "The Town Hall of the vill..."
-      value: 'restext://Narrative_MonsterSpawn_Flavor'
-    # ../.source/TheCostofDisease_Eng_v10.cs:32600
-    - type: 'assign'
-      var: 'Ending_Start_next'
-      expr: '"Ending_SpreadOfEvil"' # ./Ending_SpreadOfEvil.mws.yaml
-    # ../.source/TheCostofDisease_Eng_v10.cs:32598
-    - type: 'break'
-      style: 'paragraph'
-    # ../.source/TheCostofDisease_Eng_v10.cs:32601 linked straight to scoring. Like Gen3_Prosperity_R3_Hub, end
-    # the Generation with the end-of-round popup, which also advances the round progress.
-    - type: 'popup'
-      layout: 'end_of_round'
-      # ../en-US.restext:35 | "Click at the end of the G..."
-      label: 'restext://Click_EndGeneration_FinalScoring'
-      target: 'Gen3_Shared_R3_FinalScoring' # ./Gen3_Shared_R3_FinalScoring.mws.yaml
-      # ../en-US.restext:338 | "End of Round"
-      okay: 'restext://UIButton_EndOfRound'
-      onclose:
-      - type: 'assign'
-        var: '_ProgressRound'
-        expr: '9'
-      snapshot: true
-      content:
-      - type: 'text'
-        # ../en-US.restext:286 | "The Late Years of the Thi..."
-        value: 'restext://Round_GenerationIII_LateEnded'
+        # ../en-US.restext:2009 | "Return the **Engineering ..."
+        value: 'restext://Gen3_Prosperity_R3_HubReturnOfEvil_Directive_TownOverrun_ReturnEngineeringMastersStudy'
+      # ../.source/TheCostofDisease_Eng_v10.cs:32468
       - type: 'break'
         style: 'paragraph'
+      # ../.source/TheCostofDisease_Eng_v10.cs:32470
+      - type: 'conditional'
+        if: 'spotAExposureCount > 0'
+        then:
+        # ../.source/TheCostofDisease_Eng_v10.cs:32472
+        - type: 'text'
+          # ../en-US.restext:90 | "Place the {spotABuildingT..."
+          value: 'restext://Directive_PlaceTile_SpotA'
+          lets:
+          - 'spotABuildingText'
+        # ../.source/TheCostofDisease_Eng_v10.cs:32475
+        - type: 'break'
+      # ../.source/TheCostofDisease_Eng_v10.cs:32477
+      - type: 'conditional'
+        if: 'spotBExposureCount > 0'
+        then:
+        # ../.source/TheCostofDisease_Eng_v10.cs:32479
+        - type: 'text'
+          # ../en-US.restext:91 | "Place the {spotBBuildingT..."
+          value: 'restext://Directive_PlaceTile_SpotB'
+          lets:
+          - 'spotBBuildingText'
+        # ../.source/TheCostofDisease_Eng_v10.cs:32482
+        - type: 'break'
+      # ../.source/TheCostofDisease_Eng_v10.cs:32484
+      - type: 'conditional'
+        if: 'spotCExposureCount > 0'
+        then:
+        # ../.source/TheCostofDisease_Eng_v10.cs:32486
+        - type: 'text'
+          # ../en-US.restext:92 | "Place the {spotCBuildingT..."
+          value: 'restext://Directive_PlaceTile_SpotC'
+          lets:
+          - 'spotCBuildingText'
+    else:
+    # ../.source/TheCostofDisease_Eng_v10.cs:32522
+    - type: 'popup'
+      layout: 'setup'
+      # ../en-US.restext:333 | "Accept"
+      okay: 'restext://UIButton_Accept'
+      header:
+      # ../.source/TheCostofDisease_Eng_v10.cs:32526
+      - type: 'image'
+        asset: 'image://setup/S1_Suspicious_Building'
+        style: 'setup-image'
+      # ../.source/TheCostofDisease_Eng_v10.cs:32542
+      - type: 'image'
+        asset: 'image://setup/Creepy_Icon'
+        style: 'setup-image'
+      content:
+      # ../.source/TheCostofDisease_Eng_v10.cs:32528
       - type: 'text'
-        # ../en-US.restext:284 | "Perform any End of Round ..."
-        value: 'restext://Round_EndOfRoundActions_Rule'
+        # ../en-US.restext:2006 | "Place all Suspicious Buil..."
+        value: 'restext://Gen3_Prosperity_R3_HubReturnOfEvil_Directive_TownNotOverrun_TurnToPageEighteen'
+      # ../.source/TheCostofDisease_Eng_v10.cs:32536
+      - type: 'break'
+        style: 'paragraph'
+      # ../.source/TheCostofDisease_Eng_v10.cs:32543
+      - type: 'text'
+        # ../en-US.restext:2007 | "Return all {icon:creepy_i..."
+        value: 'restext://Gen3_Prosperity_R3_HubReturnOfEvil_Directive_TownNotOverrun_ReturnCreepyTokens'
+      # ../.source/TheCostofDisease_Eng_v10.cs:32549
+      - type: 'break'
+        style: 'paragraph'
+      # ../.source/TheCostofDisease_Eng_v10.cs:32559
+      - type: 'conditional'
+        if: 'spotAExposureCount > 0'
+        then:
+        # ../.source/TheCostofDisease_Eng_v10.cs:32561
+        - type: 'text'
+          # ../en-US.restext:90 | "Place the {spotABuildingT..."
+          value: 'restext://Directive_PlaceTile_SpotA'
+          lets:
+          - 'spotABuildingText'
+        # ../.source/TheCostofDisease_Eng_v10.cs:32564
+        - type: 'break'
+      # ../.source/TheCostofDisease_Eng_v10.cs:32566
+      - type: 'conditional'
+        if: 'spotBExposureCount > 0'
+        then:
+        # ../.source/TheCostofDisease_Eng_v10.cs:32568
+        - type: 'text'
+          # ../en-US.restext:91 | "Place the {spotBBuildingT..."
+          value: 'restext://Directive_PlaceTile_SpotB'
+          lets:
+          - 'spotBBuildingText'
+        # ../.source/TheCostofDisease_Eng_v10.cs:32571
+        - type: 'break'
+      # ../.source/TheCostofDisease_Eng_v10.cs:32573
+      - type: 'conditional'
+        if: 'spotCExposureCount > 0'
+        then:
+        # ../.source/TheCostofDisease_Eng_v10.cs:32575
+        - type: 'text'
+          # ../en-US.restext:92 | "Place the {spotCBuildingT..."
+          value: 'restext://Directive_PlaceTile_SpotC'
+          lets:
+          - 'spotCBuildingText'
+# Not in the source: this hub's Village Chronicle page has the Church that takes one of three amounts.
+- type: 'section'
+  # ../en-US.restext:135 | "**Church**"
+  title: 'restext://Heading_Church'
+  style: 'hub-card'
+  content:
+  - type: 'popup'
+    layout: 'note'
+    # ../en-US.restext:27 | "Click here"
+    label: 'restext://Click_ChurchExplanation'
+    # ../en-US.restext:334 | "Close"
+    okay: 'restext://UIButton_Close'
+    content:
+    - type: 'include_passage'
+      target: 'Shared_ChurchRules' # ./Shared_ChurchRules.mws.yaml
+  - type: 'text'
+    # ../en-US.restext:176 | " for an explanation of th..."
+    value: 'restext://Directive_ChurchExplanation_Fragment'
+- type: 'break'
+  style: 'paragraph'
+# ../.source/TheCostofDisease_Eng_v10.cs:32493
+- type: 'section'
+  # ../en-US.restext:154 | "**MONSTER SPAWN**"
+  title: 'restext://Heading_MonsterSpawn'
+  style: 'hub-card'
+  content:
+  # ../.source/TheCostofDisease_Eng_v10.cs:32501
+  - type: 'text'
+    # ../en-US.restext:257 | "The Town Hall of the vill..."
+    value: 'restext://Narrative_MonsterSpawn_Flavor'
+  # ../.source/TheCostofDisease_Eng_v10.cs:32511
+  - type: 'assign'
+    var: 'Ending_Start_next'
+    expr: '"Ending_SpreadOfEvil"' # ./Ending_SpreadOfEvil.mws.yaml
+  # ../.source/TheCostofDisease_Eng_v10.cs:32509
+  - type: 'break'
+    style: 'paragraph'
+  # ../.source/TheCostofDisease_Eng_v10.cs:32512 linked straight to scoring. Like Gen3_Prosperity_R3_Hub, end
+  # the Generation with the end-of-round popup, which also advances the round progress.
+  - type: 'popup'
+    layout: 'end_of_round'
+    # ../en-US.restext:35 | "Click at the end of the G..."
+    label: 'restext://Click_EndGeneration_FinalScoring'
+    target: 'Gen3_Shared_R3_FinalScoring' # ./Gen3_Shared_R3_FinalScoring.mws.yaml
+    # ../en-US.restext:338 | "End of Round"
+    okay: 'restext://UIButton_EndOfRound'
+    onclose:
+    - type: 'assign'
+      var: '_ProgressRound'
+      expr: '9'
+    snapshot: true
+    content:
+    - type: 'text'
+      # ../en-US.restext:286 | "The Late Years of the Thi..."
+      value: 'restext://Round_GenerationIII_LateEnded'
+    - type: 'break'
+      style: 'paragraph'
+    - type: 'text'
+      # ../en-US.restext:284 | "Perform any End of Round ..."
+      value: 'restext://Round_EndOfRoundActions_Rule'
