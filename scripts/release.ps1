@@ -72,7 +72,7 @@ if (-not $Thumbprint) {
 }
 
 function Invoke-Packer {
-    $output = & dotnet run --project $packerProject -- @args
+    $output = & dotnet run --no-build --project $packerProject -- @args
     if ($LASTEXITCODE -ne 0) { throw "ModulePacker $($args[0]) failed:`n$($output -join "`n")" }
     $output
 }
