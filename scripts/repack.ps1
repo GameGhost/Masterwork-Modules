@@ -86,8 +86,8 @@
     Previews what would happen without writing anything.
 #>
 [CmdletBinding(SupportsShouldProcess)]
-# A SecureString would buy nothing here: the packer CLI takes the password as a plain argument, so it
-# would be converted straight back. MASTERWORK_SIGNING_PASSWORD is the way to keep it off the command
+# A SecureString would buy nothing here: the packer reads the password from an environment variable, so
+# it would be converted straight back. MASTERWORK_SIGNING_PASSWORD is the way to keep it off the command
 # line.
 [Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSAvoidUsingPlainTextForPassword', 'SignPassword')]
 param(
@@ -121,6 +121,11 @@ if (-not (Test-Path $packerProject)) {
     throw "Masterwork.ModulePacker project not found at '$packerProject'. Pass -CodeRepoPath if the code repo isn't a sibling of this one."
 }
 
+# Once, so that each call below starts at once. No build process outlives it: one would keep the environment,
+# and with it a signing password.
+$build = & dotnet build $packerProject --nologo -v quiet --disable-build-servers
+if ($LASTEXITCODE -ne 0) { throw "Building Masterwork.ModulePacker failed:`n$($build -join "`n")" }
+
 $signingPfx = $null
 $signingPassword = $null
 if ($SignWith) {
@@ -145,7 +150,10 @@ function Add-PackageSignature {
         return
     }
 
-    & dotnet run --project $packerProject -- sign $PackagePath $signingPfx $signingPassword
+    $previous = $env:MASTERWORK_SIGNING_PASSWORD
+    $env:MASTERWORK_SIGNING_PASSWORD = $signingPassword
+    try { & dotnet run --no-build --project $packerProject -- sign $PackagePath $signingPfx env:MASTERWORK_SIGNING_PASSWORD }
+    finally { $env:MASTERWORK_SIGNING_PASSWORD = $previous }
     if ($LASTEXITCODE -ne 0) {
         throw "Signing failed for $PackagePath."
     }
@@ -324,7 +332,7 @@ switch ($Mode) {
 
             $outputPath = Join-Path $repoRoot "$($dir.Name).mwassets"
             if ($PSCmdlet.ShouldProcess($outputPath, "Repack (asset) from $($dir.FullName)")) {
-                & dotnet run --project $packerProject -- asset $dir.FullName $outputPath
+                & dotnet run --no-build --project $packerProject -- asset $dir.FullName $outputPath
                 if ($LASTEXITCODE -ne 0) {
                     throw "Packing failed for $($dir.Name)."
                 }
@@ -354,7 +362,7 @@ switch ($Mode) {
 
             $outputPath = Join-Path $repoRoot "$($dir.Name).mwvoices"
             if ($PSCmdlet.ShouldProcess($outputPath, "Repack (voices) from $($dir.FullName)")) {
-                & dotnet run --project $packerProject -- voices $dir.FullName $outputPath --module $moduleDirById[$moduleId]
+                & dotnet run --no-build --project $packerProject -- voices $dir.FullName $outputPath --module $moduleDirById[$moduleId]
                 if ($LASTEXITCODE -ne 0) {
                     throw "Packing failed for $($dir.Name)."
                 }
@@ -374,7 +382,7 @@ switch ($Mode) {
 
             $outputPath = Join-Path $repoRoot "$($dir.Name).mwm"
             if ($PSCmdlet.ShouldProcess($outputPath, "Repack (module) from $($dir.FullName)")) {
-                & dotnet run --project $packerProject -- module $dir.FullName $outputPath
+                & dotnet run --no-build --project $packerProject -- module $dir.FullName $outputPath
                 if ($LASTEXITCODE -ne 0) {
                     throw "Packing failed for $($dir.Name)."
                 }
@@ -408,7 +416,7 @@ switch ($Mode) {
                 Write-Warning "$($dir.Name) has no asset-pack dependencies — packing standard 'module' mode instead."
                 $outputPath = Join-Path $repoRoot "$($dir.Name).mwm"
                 if ($PSCmdlet.ShouldProcess($outputPath, "Repack (module) from $($dir.FullName)")) {
-                    & dotnet run --project $packerProject -- module $dir.FullName $outputPath
+                    & dotnet run --no-build --project $packerProject -- module $dir.FullName $outputPath
                     if ($LASTEXITCODE -ne 0) {
                         throw "Packing failed for $($dir.Name)."
                     }
@@ -418,7 +426,7 @@ switch ($Mode) {
 
             $outputPath = Join-Path $repoRoot "$($dir.Name).standalone.mwm"
             if ($PSCmdlet.ShouldProcess($outputPath, "Repack (standalone) from $($dir.FullName) + $($depDirs -join ', ')")) {
-                & dotnet run --project $packerProject -- standalone $dir.FullName $outputPath @depDirs
+                & dotnet run --no-build --project $packerProject -- standalone $dir.FullName $outputPath @depDirs
                 if ($LASTEXITCODE -ne 0) {
                     throw "Standalone packing failed for $($dir.Name)."
                 }
