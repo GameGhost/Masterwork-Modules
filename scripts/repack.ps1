@@ -121,19 +121,21 @@ if (-not (Test-Path $packerProject)) {
     throw "Masterwork.ModulePacker project not found at '$packerProject'. Pass -CodeRepoPath if the code repo isn't a sibling of this one."
 }
 
-# Once, so that each call below starts at once.
-& dotnet build $packerProject --nologo -v quiet | Out-Null
-if ($LASTEXITCODE -ne 0) { throw "Building Masterwork.ModulePacker failed." }
+# Once, so that each call below starts at once. No build process outlives it: one would keep the environment,
+# and with it a signing password.
+$build = & dotnet build $packerProject --nologo -v quiet --disable-build-servers
+if ($LASTEXITCODE -ne 0) { throw "Building Masterwork.ModulePacker failed:`n$($build -join "`n")" }
 
 $signingPfx = $null
+$signingPassword = $null
 if ($SignWith) {
     if (-not (Test-Path -LiteralPath $SignWith)) {
         throw "Signing certificate not found at '$SignWith'."
     }
     $signingPfx = (Resolve-Path -LiteralPath $SignWith).Path
 
-    if ($SignPassword) { $env:MASTERWORK_SIGNING_PASSWORD = $SignPassword }
-    if (-not $env:MASTERWORK_SIGNING_PASSWORD) {
+    $signingPassword = if ($SignPassword) { $SignPassword } else { $env:MASTERWORK_SIGNING_PASSWORD }
+    if (-not $signingPassword) {
         throw "-SignWith needs the .pfx password: pass -SignPassword, or set MASTERWORK_SIGNING_PASSWORD."
     }
 }
@@ -148,7 +150,10 @@ function Add-PackageSignature {
         return
     }
 
-    & dotnet run --no-build --project $packerProject -- sign $PackagePath $signingPfx env:MASTERWORK_SIGNING_PASSWORD
+    $previous = $env:MASTERWORK_SIGNING_PASSWORD
+    $env:MASTERWORK_SIGNING_PASSWORD = $signingPassword
+    try { & dotnet run --no-build --project $packerProject -- sign $PackagePath $signingPfx env:MASTERWORK_SIGNING_PASSWORD }
+    finally { $env:MASTERWORK_SIGNING_PASSWORD = $previous }
     if ($LASTEXITCODE -ne 0) {
         throw "Signing failed for $PackagePath."
     }

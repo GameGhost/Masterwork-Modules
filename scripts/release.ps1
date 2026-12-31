@@ -4,8 +4,9 @@
     Publishes nothing.
 
 .DESCRIPTION
-    Packs every module, asset pack and voice pack with scripts/repack.ps1, signed, and builds and signs
-    the catalog that lists them. Everything lands in one folder:
+    Runs the play check on every module, then packs every module, asset pack and voice pack with
+    scripts/repack.ps1, signed, and builds and signs the catalog that lists them. Everything lands in one
+    folder:
 
         <Out>\*.mwm, *.mwassets, *.mwvoices   the release's files
         <Out>\SHA256SUMS.txt                  their checksums
@@ -87,11 +88,12 @@ function Assert-Signed([string]$Command, [string]$Path) {
 }
 
 # Only ever an earlier run's folder is cleared.
-if ((Test-Path $Out) -and (Get-ChildItem $Out) -and -not (Test-Path (Join-Path $Out 'catalog' 'catalog.json'))) {
+if ((Test-Path $Out) -and (Get-ChildItem $Out) -and -not (Test-Path (Join-Path $Out 'catalog'))) {
     throw "$Out holds something else. Pass another -Out."
 }
 
 $changes = & git -C $repoRoot status --porcelain
+if ($LASTEXITCODE -ne 0) { throw "git status failed in $repoRoot." }
 if ($changes) { throw "Uncommitted changes would go into the release:`n$($changes -join "`n")" }
 
 $askedForPassword = -not $env:MASTERWORK_SIGNING_PASSWORD
@@ -102,8 +104,13 @@ if ($askedForPassword) {
 
 try {
     # Before anything is packed: a wrong password or certificate fails here.
-    $certificate = [System.Security.Cryptography.X509Certificates.X509Certificate2]::new($SignWith, $env:MASTERWORK_SIGNING_PASSWORD)
-    if ($certificate.GetCertHashString('SHA256') -ne $Thumbprint) { throw "$SignWith isn't the certificate the app pins ($Thumbprint)." }
+    $certificate = [System.Security.Cryptography.X509Certificates.X509Certificate2]::new($SignWith, $env:MASTERWORK_SIGNING_PASSWORD, 'EphemeralKeySet')
+    try { $actual = $certificate.GetCertHashString('SHA256') } finally { $certificate.Dispose() }
+    if ($actual -ne $Thumbprint) { throw "$SignWith isn't the certificate the app pins ($Thumbprint)." }
+
+    Write-Host 'Playing every module (passage tests and random walks)...'
+    & dotnet run -c Release --disable-build-servers --project $packerProject -- playcheck $repoRoot
+    if ($LASTEXITCODE -ne 0) { throw 'The play check failed.' }
 
     foreach ($mode in 'module', 'asset', 'voices') {
         & (Join-Path $PSScriptRoot 'repack.ps1') -Mode $mode -SignWith $SignWith -CodeRepoPath $CodeRepoPath

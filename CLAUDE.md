@@ -269,6 +269,9 @@ shows a one-time "unsigned content" prompt — so ordinary dev repacks need no k
 sign anything actually being distributed. `ModulePacker verify <package-file>` reports a bundle's
 signature state (`Unsigned`/`Valid`/`Invalid`) and, when signed, the signer and thumbprint.
 
+A release is packed and signed with `scripts/release.ps1 <tag>`, which also builds and signs the catalog,
+checks every signature and publishes nothing. See `docs/release.md` in the code repo.
+
 Every `.mwm`/`.mwassets`/`.mwvoices` at the repo root — including any `{name}.standalone.mwm` — is a build
 artifact (gitignored, safe to regenerate any time from its source directory), not a hand-maintained
 file. All four modules (three official scenarios plus `my-fathers-work-template`),
