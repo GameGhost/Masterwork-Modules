@@ -1,9 +1,10 @@
 name: Check modules
 
-# Runs every module's checks (`ModulePacker check`) and passage tests (`ModulePacker test`) on each
-# pull request, with the tools from the Masterwork repo's main branch. "Check and test" is the job
-# main's branch protection names, so renaming it stops it from blocking a merge. It has no path filter
-# for the same reason: a required check that never runs blocks the pull request.
+# Runs every module's checks (`ModulePacker check`), passage tests (`ModulePacker test`) and translation
+# checks (`ModulePacker checktranslation`, on each translated locale) on each pull request, with the
+# tools from the Masterwork repo's main branch. "Check and test" is the job main's branch protection
+# names, so renaming it stops it from blocking a merge. It has no path filter for the same reason: a
+# required check that never runs blocks the pull request.
 
 on:
   pull_request:
@@ -49,6 +50,7 @@ jobs:
       - name: Check and test every module
         working-directory: modules
         run: |
+          shopt -s nullglob
           modules=()
           packs=()
           for manifest in */manifest.yaml; do
@@ -70,6 +72,27 @@ jobs:
               echo "::endgroup::"
               if [ "$result" -ne 0 ]; then
                 echo "::error::'$command' failed for $module"
+                failed=1
+              fi
+            done
+
+            # The manifest's default locale is the source the translations are checked against.
+            # Only hard failures fail: a flag, such as an untranslated key, doesn't.
+            source=$(sed -nE "s/^default_locale:[[:space:]]*['\"]?([A-Za-z0-9-]+).*/\1/p" "$module/manifest.yaml")
+            source=${source:-en-US}
+            for target in "$module"/*.restext; do
+              locale=$(basename "$target" .restext)
+              if [ "$locale" = "$source" ]; then continue; fi
+              terms=()
+              for file in "tools/translate-verify/terms.$locale.yaml" "$module/.source/terms.$locale.yaml"; do
+                if [ -f "$file" ]; then terms+=(--termbase "$file"); fi
+              done
+              echo "::group::checktranslation $module $locale"
+              result=0
+              dotnet ../packer/Masterwork.ModulePacker.dll checktranslation "$module/$source.restext" "$target" "${terms[@]}" || result=$?
+              echo "::endgroup::"
+              if [ "$result" -ne 0 ]; then
+                echo "::error::'checktranslation' failed for $module, locale $locale"
                 failed=1
               fi
             done

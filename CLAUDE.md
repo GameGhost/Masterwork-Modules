@@ -260,6 +260,12 @@ parameter/example reference) is the normal way to invoke it from this repo:
 `.github/workflows/modules.yml` runs `check` and `test` on every module for each pull request, with the
 tools from the code repo branch its `TOOLS_REF` names. `check` fails on errors, not warnings.
 
+It also runs `checktranslation` on each `{locale}.restext` a module has besides its default locale's, with
+the shared and scenario term bases for that locale where they exist. A new language needs no workflow
+change. Hard failures (a missing placeholder, an unknown key) fail the job; flags (`untranslated`,
+`term-missing`) don't, so a partial translation can merge. It never rewrites a file: run
+`checktranslation --fix` yourself (`docs/translation-checks.md` in the code repo).
+
 ### Signing
 
 Packages are unsigned by default. Pass `-SignWith <path-to.pfx>` (password via `-SignPassword`, or
