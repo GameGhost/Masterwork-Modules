@@ -25,6 +25,7 @@ These are this game's conventions. The format's own rules are in Masterwork's do
 | To decide where players can step back to | [Timeline entries](#timeline-entries-and-labels) |
 | To remember an outcome or a decision | [Choice values and records](#choice-values-and-records) |
 | To remember which player did something | [Player letters](#player-letters) |
+| To show a choice or a number as text | [Text maps](#text-maps) |
 | Text that changes with the situation | [Whole sentences](#whole-sentences) |
 | A random result | [Random draws](#random-draws) |
 | To change a setup or scoring screen | [Template passages](#passages-tagged-template) |
@@ -140,7 +141,7 @@ Passage tests can't see timeline entries, so review these in the diff and by pla
 ## Choice values and records
 
 **Rule:** a variable that remembers a decision or an outcome holds a word from a declared list, never the text
-shown for it. The passage that shows it picks the text.
+shown for it. A [text map](#text-maps) turns it into text where it's shown.
 
 | To remember | Use |
 |---|---|
@@ -154,16 +155,57 @@ shown for it. The passage that shows it picks the text.
 lets the `variable-type` check catch a mistyped word, and `stored-text` catches text that slips into logic.
 
 **Examples:** the types at the top of A Time of War's [`_variables.yaml`](../a-time-of-war/_variables.yaml).
-Text is picked with a `let` in
-[`Gen2_Martial_WeaponsBonus_02_Reward`](../a-time-of-war/passages/Gen2_Martial_WeaponsBonus_02_Reward.mws.yaml),
-and with a `switch` in
-[`Gen1_TakeSides_R1_VillageMeeting_03_InvestmentAnnounced`](../a-time-of-war/passages/Gen1_TakeSides_R1_VillageMeeting_03_InvestmentAnnounced.mws.yaml).
 
 **Use a record** when several values describe one thing and are used together. `duel` holds a duel's type,
 science, loser and outcome:
 [`Gen2_Martial_Duel_01_Rules`](../a-time-of-war/passages/Gen2_Martial_Duel_01_Rules.mws.yaml) writes
 `duel.type`, and [`Gen2_Martial_Duel_04_Meeting`](../a-time-of-war/passages/Gen2_Martial_Duel_04_Meeting.mws.yaml)
 reads it. Don't gather everything about a player in one record: keep a map for each value instead.
+
+## Text maps
+
+**Rule:** a choice, a number or a `bool` becomes text through a text map, read with double brackets where the
+text is shown: `{FactionName[[winningFaction]]}`. Do this even when only one passage shows it.
+
+```yaml
+textMaps:
+  FactionName:
+    keyType: 'faction'
+    values:
+      separatists: 'restext://Faction_Separatists'
+      unifiedMonarchists: 'restext://Faction_UnifiedMonarchists'
+```
+
+**Why:** the text for each value is written once, so no two passages can disagree. The `text-map` check also
+finds a value that has no text, such as one added later.
+
+- **Where it goes:** a scenario's text maps are in `variables/text-maps.yaml`, such as
+  [A Time of War's](../a-time-of-war/variables/text-maps.yaml). The template's sit beside the variables they're
+  for: `PlayerCountWord` is in [`players.yaml`](variables/players.yaml), and every scenario gets a copy.
+- **One map for each form of the text**, named for the text it gives. The Cost of Disease shows a science as
+  "Engineering" with `ScienceName`, as "engineering" with `DisciplineInSentence`, and as the people who practice
+  it with `ScienceExperts`: [`text-maps.yaml`](../cost-of-disease/variables/text-maps.yaml).
+- **One map for every variable of a type.** Its three spots, `spotABuilding` to `spotCBuilding`, all use
+  `BuildingName`.
+- **`default:` is only for a real fallback**, when players can get there with no value set.
+  `InvestmentResultTitle` in A Time of War has one, for a game where nobody chose an investment. Otherwise give
+  every value its own text, so the check can find a missing one.
+
+**Examples:** in a sentence, `Gen2_Martial_WeaponsBonus_02_Reward_Narrative`, shown by
+[`Gen2_Martial_WeaponsBonus_02_Reward`](../a-time-of-war/passages/Gen2_Martial_WeaponsBonus_02_Reward.mws.yaml).
+As a title,
+[`Gen2_TimeTravel_R2_InvestmentResult`](../a-time-of-war/passages/Gen2_TimeTravel_R2_InvestmentResult.mws.yaml).
+
+**Choose the text in the passage instead when:**
+
+- **It depends on more than one value.** `winnerText` is a player's name, or other wording after a shared win:
+  [`Ending_LocalLegend`](../a-time-of-war/passages/Ending_LocalLegend.mws.yaml).
+- **It's words or nothing**, such as `crownMoveLeftText` in
+  [`Gen3_MonarchReign_RoyalAdvisor_03_Dilemma`](../a-time-of-war/passages/Gen3_MonarchReign_RoyalAdvisor_03_Dilemma.mws.yaml).
+- **It's drawn at random.** A text map always gives the same text for the same value.
+- **It's a [whole sentence](#whole-sentences) that belongs to that passage.** A `switch` or `conditional` keeps
+  the story where it's read:
+  [`Gen1_TakeSides_R1_VillageMeeting_03_InvestmentAnnounced`](../a-time-of-war/passages/Gen1_TakeSides_R1_VillageMeeting_03_InvestmentAnnounced.mws.yaml).
 
 ## Player letters
 
