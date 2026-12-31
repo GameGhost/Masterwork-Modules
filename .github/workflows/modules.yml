@@ -50,7 +50,6 @@ jobs:
       - name: Check and test every module
         working-directory: modules
         run: |
-          shopt -s nullglob
           modules=()
           packs=()
           for manifest in */manifest.yaml; do
@@ -63,6 +62,8 @@ jobs:
             esac
           done
 
+          # A module may have no restext. Set after the manifest loop, which must find something.
+          shopt -s nullglob
           failed=0
           for module in "${modules[@]}"; do
             for command in check test; do
