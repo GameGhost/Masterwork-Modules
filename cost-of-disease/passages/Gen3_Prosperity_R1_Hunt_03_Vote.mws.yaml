@@ -1,6 +1,6 @@
 ﻿# ../.source/TheCostofDisease_Eng_v10.cs:32982
 ---
-format: 'mws/0.6'
+format: 'mws/0.7'
 passage_id: 'Gen3_Prosperity_R1_Hunt_03_Vote'
 layout: 'narration'
 nodes:
@@ -8,88 +8,6 @@ nodes:
 - type: 'let'
   var: 'huntReward'
   expr: 'firstHuntReward[huntDirection]'
-- type: 'switch'
-  on: 'huntReward'
-  cases:
-  - match: 'occultKnowledge'
-    nodes:
-    - type: 'let'
-      var: 'huntRewardOne'
-      # ../en-US.restext:2305 | "1 Occult Knowledge"
-      expr: '"restext://HuntReward_OneOccultKnowledge"'
-    - type: 'let'
-      var: 'huntRewardTwo'
-      # ../en-US.restext:2306 | "2 Occult Knowledge"
-      expr: '"restext://HuntReward_TwoOccultKnowledge"'
-  - match: 'chemistryKnowledge'
-    nodes:
-    - type: 'let'
-      var: 'huntRewardOne'
-      # ../en-US.restext:2295 | "1 Chemistry Knowledge"
-      expr: '"restext://HuntReward_OneChemistryKnowledge"'
-    - type: 'let'
-      var: 'huntRewardTwo'
-      # ../en-US.restext:2296 | "2 Chemistry Knowledge"
-      expr: '"restext://HuntReward_TwoChemistryKnowledge"'
-  - match: 'biologyKnowledge'
-    nodes:
-    - type: 'let'
-      var: 'huntRewardOne'
-      # ../en-US.restext:2293 | "1 Biology Knowledge"
-      expr: '"restext://HuntReward_OneBiologyKnowledge"'
-    - type: 'let'
-      var: 'huntRewardTwo'
-      # ../en-US.restext:2294 | "2 Biology Knowledge"
-      expr: '"restext://HuntReward_TwoBiologyKnowledge"'
-  - match: 'engineeringKnowledge'
-    nodes:
-    - type: 'let'
-      var: 'huntRewardOne'
-      # ../en-US.restext:2299 | "1 Engineering Knowledge"
-      expr: '"restext://HuntReward_OneEngineeringKnowledge"'
-    - type: 'let'
-      var: 'huntRewardTwo'
-      # ../en-US.restext:2300 | "2 Engineering Knowledge"
-      expr: '"restext://HuntReward_TwoEngineeringKnowledge"'
-  - match: 'chemicals'
-    nodes:
-    - type: 'let'
-      var: 'huntRewardOne'
-      # ../en-US.restext:2297 | "1 Chemical"
-      expr: '"restext://HuntReward_OneChemical"'
-    - type: 'let'
-      var: 'huntRewardTwo'
-      # ../en-US.restext:2298 | "2 Chemicals"
-      expr: '"restext://HuntReward_TwoChemicals"'
-  - match: 'animals'
-    nodes:
-    - type: 'let'
-      var: 'huntRewardOne'
-      # ../en-US.restext:2291 | "1 Animal"
-      expr: '"restext://HuntReward_OneAnimal"'
-    - type: 'let'
-      var: 'huntRewardTwo'
-      # ../en-US.restext:2292 | "2 Animals"
-      expr: '"restext://HuntReward_TwoAnimals"'
-  - match: 'gears'
-    nodes:
-    - type: 'let'
-      var: 'huntRewardOne'
-      # ../en-US.restext:2301 | "1 Gear"
-      expr: '"restext://HuntReward_OneGear"'
-    - type: 'let'
-      var: 'huntRewardTwo'
-      # ../en-US.restext:2302 | "2 Gears"
-      expr: '"restext://HuntReward_TwoGears"'
-  default:
-  - type: 'let'
-    var: 'huntRewardOne'
-    # ../en-US.restext:2303 | "$1"
-    expr: '"restext://HuntReward_OneDollar"'
-  - type: 'let'
-    var: 'huntRewardTwo'
-    # ../en-US.restext:2304 | "$2"
-    expr: '"restext://HuntReward_TwoDollars"'
 - type: 'switch'
   on: 'huntDirection'
   cases:
@@ -110,10 +28,10 @@ nodes:
     target: 'Gen3_Prosperity_HuntDirection_South' # ./Gen3_Prosperity_HuntDirection_South.mws.yaml
 - type: 'break'
 - type: 'text'
-  # ../en-US.restext:2046 | "**{huntRewardTwo}.**"
+  # ../en-US.restext:2046 | "**{HuntRewardDouble[[hunt..."
   value: 'restext://Gen3_Prosperity_R1_Hunt_03_Vote_Narrative_Sacrifice'
   lets:
-  - 'huntRewardTwo'
+  - 'huntReward'
 # ../.source/TheCostofDisease_Eng_v10.cs:32985
 - type: 'break'
   style: 'paragraph'
@@ -148,7 +66,7 @@ nodes:
   # ../en-US.restext:2048 | "If BOTH players choose to..."
   value: 'restext://Gen3_Prosperity_R1_Hunt_03_Vote_Directive_02'
   lets:
-  - 'huntRewardOne'
+  - 'huntReward'
 # ../.source/TheCostofDisease_Eng_v10.cs:33040
 - type: 'break'
   style: 'paragraph'
@@ -157,7 +75,7 @@ nodes:
   # ../en-US.restext:2049 | "If 1 player chooses to co..."
   value: 'restext://Gen3_Prosperity_R1_Hunt_03_Vote_Directive_03'
   lets:
-  - 'huntRewardTwo'
+  - 'huntReward'
 # ../.source/TheCostofDisease_Eng_v10.cs:33051
 - type: 'break'
   style: 'paragraph'

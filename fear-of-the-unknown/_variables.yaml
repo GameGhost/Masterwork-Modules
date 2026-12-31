@@ -7,6 +7,8 @@ types:
   # The Locations the witch can hex in the Early Years, and in the Middle Years.
   earlyYearsLocation: { values: ['church', 'travelingCaravan', 'laborersUnion'] }
   middleYearsLocation: { values: ['park', 'buildersOffice', 'cemetery'] }
+  # Any Location a hex can be on.
+  location: { values: ['church', 'travelingCaravan', 'laborersUnion', 'park', 'buildersOffice', 'cemetery'] }
   discipline: { values: ['biology', 'chemistry', 'engineering', 'occult'] }
   # At the crossroads: keep the Obsession, or claim a new path.
   crossroadsChoice: { values: ['kept', 'newPath'] }
@@ -14,6 +16,14 @@ types:
   warrior: { fields: { name: 'string', agility: 'int', strength: 'int', life: 'int' } }
   # The date of a letter, journal or report in the story.
   storyDate: { fields: { day: 'int', month: 'int', year: 'int' } }
+  asylumProgram: { values: ['laborUnion', 'keyToTheAsylum', 'asylumShare'] }
+  newspaper: { values: ['ledger', 'gazette', 'mercury', 'villageVoice', 'examiner'] }
+  warden: { values: ['butcher', 'bloodsmith'] }
+  apprenticeSuspect: { values: ['butchersApprentice', 'blacksmithsApprentice'] }
+  junkPalacePenalty: { values: ['vpLoss', 'vanityUpgradeLoss'] }
+  generationPath: { values: ['creature', 'foreign', 'isolation', 'tension', 'privatized', 'liberal'] }
+  # The Experiment the Creature demands when it returns.
+  demandedExperiment: { values: ['puppy', 'bride', 'puppyAndBride'] }
 variables:
   _ProgressRound: 'int'
   # Whether each hub's one-time setup is done. blameForeignersStarted, creatureStarted and privatizedStarted say it for
@@ -32,7 +42,7 @@ variables:
   asylumUpgradeCost: 'int'
   asylumDonationTotal: 'int'
   assessmentReport: { type: 'string', values: ['physicianVisits', 'electroTherapy', 'homeCare', 'nightRestraints', 'medication'] }
-  asylumProgram: { type: 'string', values: ['laborUnion', 'keyToTheAsylum', 'asylumShare'] }
+  asylumProgram: 'asylumProgram'
   asylumVisitCount: { type: 'map', keyType: 'player', itemType: 'int' }
   houseOnTheHillOwner: 'player'
   ballAndChainSoldCount: 'int'
@@ -80,18 +90,18 @@ variables:
   identifiedPlayerCount: 'int'
   identified: { type: 'map', keyType: 'player', itemType: 'bool' }
   donationOutcome: { type: 'string', values: ['asylum', 'count'] }
-  junkPalacePenalty: { type: 'string', values: ['vpLoss', 'vanityUpgradeLoss'] }
+  junkPalacePenalty: 'junkPalacePenalty'
   killedTownsperson: { type: 'string', values: ['butcher', 'blacksmith'] }
   liberalEventChoice: { type: 'string', values: ['taxes', 'nationalist'] }
   menagerieName: 'string'
   menagerieName_submitted: 'bool'
   menagerieField: 'discipline'
   mobOvertookPlayer: 'bool'
-  newspaper: { type: 'string', values: ['ledger', 'gazette', 'mercury', 'villageVoice', 'examiner'] }
+  newspaper: 'newspaper'
   assessmentQuestionCurrent: 'int'
   obsessionPenaltyVP: 'int'
   obsessionTokenClaimCount: 'int'
-  generationPath: { type: 'string', values: ['creature', 'foreign', 'isolation', 'tension', 'privatized', 'liberal'] }
+  generationPath: 'generationPath'
   obsession: { type: 'map', keyType: 'player', itemType: 'obsession' }
   familyPlotGained: { type: 'map', keyType: 'player', itemType: 'bool' }
   privatizedStarted: 'bool'
@@ -136,7 +146,7 @@ variables:
   caravanPath: { type: 'string', values: ['foreign', 'isolation', 'tension'] }
   wallHeight: 'int'
   wallBuilt: 'bool'
-  warden: { type: 'string', values: ['butcher', 'bloodsmith'] }
+  warden: 'warden'
   firstHexLocation: { type: 'map', keyType: 'player', itemType: 'earlyYearsLocation' }
   secondHexLocation: { type: 'map', keyType: 'player', itemType: 'middleYearsLocation' }
   apprenticeFirstHexLocation: 'earlyYearsLocation'
@@ -144,4 +154,4 @@ variables:
   witch: 'suspect'
   firstHexedLocation: 'earlyYearsLocation'
   secondHexedLocation: 'middleYearsLocation'
-  apprenticeSuspect: { type: 'string', values: ['butchersApprentice', 'blacksmithsApprentice'] }
+  apprenticeSuspect: 'apprenticeSuspect'

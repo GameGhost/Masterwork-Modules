@@ -454,7 +454,7 @@ row names the batch that made it.
 | Choice | Example | Reason | Batch |
 |---|---|---|---|
 | A count ends in `Count`. | `playerCount`, `demoWellVisitCount`, `estateUpgradeCountA` | | 01 |
-| A value that is another value written out in words ends in `Text`. | `playerCountText` ("three") | | 01 |
+| A `let` that is another value written out in words ends in `Text`. One value turned into words is a text map now, with no `Text` in its name. | `winnerText`; `PlayerCountWord` (was `playerCountText`) ("three") | A text map can only give text. | 01, #214 |
 | A player's name was `playerName` and the letter, until every module identified players by letter (#131, #156). | `playerNameA` to `playerNameE`, now `playerName["A"]` | `name` alone could be the town's or a character's. | 01 |
 | A value every player has is one map by player letter, with a singular name, and its key goes in brackets. A role a player holds is a player letter, without `Name`. | `playerName["A"]` (was `playerNameA`), `score`, `masterworkCompleted`, `winner` (was `winnerName`) | Read as "the score of player A". The players are identified by letter (#115). | #131 |
 | The players who can still win, or who share the win, are `leaders`. | `leaders` (was `winnerA` to `winnerD`) | One of them is only the `winner` when the tie-breaks leave nobody else. | #131 |

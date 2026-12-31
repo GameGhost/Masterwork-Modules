@@ -110,6 +110,7 @@ tests:
     playerName: { A: 'Ada', B: 'Ben' }
     identifiedPlayerCount: 1
     identified: { A: true }
+    newspaper: 'ledger'
   draws:
     Gen3_Isolation_R2_ControlledExperiment_02_TownHallDestroyed_CreepyLoss: 3
   steps:
@@ -144,6 +145,8 @@ tests:
     playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }
     creepyRewardClaimCount: 1
     creepyRewardClaimed: { B: true }
+    warden: 'butcher'
+    junkPalacePenalty: 'vpLoss'
   steps:
   - expect:
       shows:
@@ -158,6 +161,7 @@ tests:
     playerCount: 2
     players: ['A', 'B']
     playerName: { A: 'Ada', B: 'Ben' }
+    warden: 'butcher'
   steps:
   - follow: { target: Gen3_Privatized_CreepyReward_02_JunkyardScrap, with: { player: 'B' } }
   - expect: { vars: { signedInPlayer: 'B', creepyRewardClaimed: { A: false, B: true } } }
@@ -236,7 +240,7 @@ tests:
   draws:
     Gen2_Foreign_R2_WitchHunt_03_Reveal_ApprenticeAccusedPlayer: ['C', 'A', 'B']
   steps:
-  - expect: { shows: [{ key: Gen2_Foreign_R2_WitchHunt_03_Reveal_Narrative, with: { apprenticeText: 'restext://Townsperson_ButchersApprentice', apprenticeAccusedPlayer: 'C' } }] }
+  - expect: { shows: [{ key: Gen2_Foreign_R2_WitchHunt_03_Reveal_Narrative, with: { apprenticeSuspect: 'butchersApprentice', apprenticeAccusedPlayer: 'C' } }, Townsperson_ButchersApprentice] }
   - follow: { target: '${nextPassage}', with: { player: 'A' } }
   - expect:
       passage: Gen2_Foreign_R2_WitchHunt_04_CurseContinues
@@ -306,6 +310,7 @@ tests:
     lastDate: { day: 5, month: 3, year: 1914 }
     standingWarriors: ['C']
     warriors: { C: { name: 'Goliath_3' } }
+    warden: 'butcher'
   steps:
   - expect: { shows: [Gen3_Privatized_R3_GenerationEnd_12_BattleEnd_Heading_Lead, Gen3_Privatized_R3_GenerationEnd_12_BattleEnd_Narrative_CrownedChampion] }
 
@@ -416,6 +421,7 @@ tests:
     players: ['A', 'B']
     playerName: { A: 'Ada', B: 'Ben' }
     winner: 'B'
+    warden: 'butcher'
   steps:
   - expect: { shows: [Ending_WardenForever_Heading], hides: [Ending_WardenForever_Heading_SharedWin] }
 
@@ -426,6 +432,7 @@ tests:
     players: ['A', 'B']
     playerName: { A: 'Ada', B: 'Ben' }
     winner: ''
+    warden: 'butcher'
   steps:
   - expect: { shows: [Ending_WardenForever_Heading_SharedWin], hides: [Ending_WardenForever_Heading] }
 

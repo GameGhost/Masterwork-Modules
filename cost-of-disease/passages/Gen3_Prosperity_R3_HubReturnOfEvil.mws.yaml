@@ -1,6 +1,6 @@
 ﻿# ../.source/TheCostofDisease_Eng_v10.cs:32435
 ---
-format: 'mws/0.6'
+format: 'mws/0.7'
 passage_id: 'Gen3_Prosperity_R3_HubReturnOfEvil'
 # ../en-US.restext:1993 | "A Return to Evil"
 title: 'restext://Gen3_Prosperity_R3_HubReturnOfEvil_Title'
@@ -10,102 +10,6 @@ tags:
 - 'checkinfinal'
 layout: 'hub_late'
 nodes:
-- type: 'switch'
-  on: 'spotABuilding'
-  cases:
-  - match: 'hardwareStore'
-    nodes:
-    - type: 'let'
-      var: 'spotABuildingText'
-      # ../en-US.restext:11 | "Hardware Store"
-      expr: '"restext://Building_HardwareStore"'
-  - match: 'wireService'
-    nodes:
-    - type: 'let'
-      var: 'spotABuildingText'
-      # ../en-US.restext:14 | "Wire Service"
-      expr: '"restext://Building_WireService"'
-  - match: 'bookStore'
-    nodes:
-    - type: 'let'
-      var: 'spotABuildingText'
-      # ../en-US.restext:9 | "Book Store"
-      expr: '"restext://Building_BookStore"'
-  - match: 'warehouse'
-    nodes:
-    - type: 'let'
-      var: 'spotABuildingText'
-      # ../en-US.restext:13 | "Warehouse"
-      expr: '"restext://Building_Warehouse"'
-  default:
-  - type: 'let'
-    var: 'spotABuildingText'
-    # ../en-US.restext:12 | "Pet Store"
-    expr: '"restext://Building_PetStore"'
-- type: 'switch'
-  on: 'spotBBuilding'
-  cases:
-  - match: 'hardwareStore'
-    nodes:
-    - type: 'let'
-      var: 'spotBBuildingText'
-      # ../en-US.restext:11 | "Hardware Store"
-      expr: '"restext://Building_HardwareStore"'
-  - match: 'wireService'
-    nodes:
-    - type: 'let'
-      var: 'spotBBuildingText'
-      # ../en-US.restext:14 | "Wire Service"
-      expr: '"restext://Building_WireService"'
-  - match: 'bookStore'
-    nodes:
-    - type: 'let'
-      var: 'spotBBuildingText'
-      # ../en-US.restext:9 | "Book Store"
-      expr: '"restext://Building_BookStore"'
-  - match: 'warehouse'
-    nodes:
-    - type: 'let'
-      var: 'spotBBuildingText'
-      # ../en-US.restext:13 | "Warehouse"
-      expr: '"restext://Building_Warehouse"'
-  default:
-  - type: 'let'
-    var: 'spotBBuildingText'
-    # ../en-US.restext:12 | "Pet Store"
-    expr: '"restext://Building_PetStore"'
-- type: 'switch'
-  on: 'spotCBuilding'
-  cases:
-  - match: 'hardwareStore'
-    nodes:
-    - type: 'let'
-      var: 'spotCBuildingText'
-      # ../en-US.restext:11 | "Hardware Store"
-      expr: '"restext://Building_HardwareStore"'
-  - match: 'wireService'
-    nodes:
-    - type: 'let'
-      var: 'spotCBuildingText'
-      # ../en-US.restext:14 | "Wire Service"
-      expr: '"restext://Building_WireService"'
-  - match: 'bookStore'
-    nodes:
-    - type: 'let'
-      var: 'spotCBuildingText'
-      # ../en-US.restext:9 | "Book Store"
-      expr: '"restext://Building_BookStore"'
-  - match: 'warehouse'
-    nodes:
-    - type: 'let'
-      var: 'spotCBuildingText'
-      # ../en-US.restext:13 | "Warehouse"
-      expr: '"restext://Building_Warehouse"'
-  default:
-  - type: 'let'
-    var: 'spotCBuildingText'
-    # ../en-US.restext:12 | "Pet Store"
-    expr: '"restext://Building_PetStore"'
 # ../.source/TheCostofDisease_Eng_v10.cs:32442
 - type: 'assign'
   var: 'round'
@@ -154,10 +58,8 @@ nodes:
         then:
         # ../.source/TheCostofDisease_Eng_v10.cs:32472
         - type: 'text'
-          # ../en-US.restext:89 | "Place the {spotABuildingT..."
+          # ../en-US.restext:89 | "Place the {BuildingName[[..."
           value: 'restext://Directive_PlaceTile_SpotA'
-          lets:
-          - 'spotABuildingText'
         # ../.source/TheCostofDisease_Eng_v10.cs:32475
         - type: 'break'
       # ../.source/TheCostofDisease_Eng_v10.cs:32477
@@ -166,10 +68,8 @@ nodes:
         then:
         # ../.source/TheCostofDisease_Eng_v10.cs:32479
         - type: 'text'
-          # ../en-US.restext:90 | "Place the {spotBBuildingT..."
+          # ../en-US.restext:90 | "Place the {BuildingName[[..."
           value: 'restext://Directive_PlaceTile_SpotB'
-          lets:
-          - 'spotBBuildingText'
         # ../.source/TheCostofDisease_Eng_v10.cs:32482
         - type: 'break'
       # ../.source/TheCostofDisease_Eng_v10.cs:32484
@@ -178,10 +78,8 @@ nodes:
         then:
         # ../.source/TheCostofDisease_Eng_v10.cs:32486
         - type: 'text'
-          # ../en-US.restext:91 | "Place the {spotCBuildingT..."
+          # ../en-US.restext:91 | "Place the {BuildingName[[..."
           value: 'restext://Directive_PlaceTile_SpotC'
-          lets:
-          - 'spotCBuildingText'
     else:
     # ../.source/TheCostofDisease_Eng_v10.cs:32522
     - type: 'popup'
@@ -214,10 +112,8 @@ nodes:
         then:
         # ../.source/TheCostofDisease_Eng_v10.cs:32561
         - type: 'text'
-          # ../en-US.restext:89 | "Place the {spotABuildingT..."
+          # ../en-US.restext:89 | "Place the {BuildingName[[..."
           value: 'restext://Directive_PlaceTile_SpotA'
-          lets:
-          - 'spotABuildingText'
         # ../.source/TheCostofDisease_Eng_v10.cs:32564
         - type: 'break'
       # ../.source/TheCostofDisease_Eng_v10.cs:32566
@@ -226,10 +122,8 @@ nodes:
         then:
         # ../.source/TheCostofDisease_Eng_v10.cs:32568
         - type: 'text'
-          # ../en-US.restext:90 | "Place the {spotBBuildingT..."
+          # ../en-US.restext:90 | "Place the {BuildingName[[..."
           value: 'restext://Directive_PlaceTile_SpotB'
-          lets:
-          - 'spotBBuildingText'
         # ../.source/TheCostofDisease_Eng_v10.cs:32571
         - type: 'break'
       # ../.source/TheCostofDisease_Eng_v10.cs:32573
@@ -238,10 +132,8 @@ nodes:
         then:
         # ../.source/TheCostofDisease_Eng_v10.cs:32575
         - type: 'text'
-          # ../en-US.restext:91 | "Place the {spotCBuildingT..."
+          # ../en-US.restext:91 | "Place the {BuildingName[[..."
           value: 'restext://Directive_PlaceTile_SpotC'
-          lets:
-          - 'spotCBuildingText'
 # Not in the source: this hub's Village Chronicle page has the Church that takes one of three amounts.
 - type: 'section'
   # ../en-US.restext:133 | "**Church**"

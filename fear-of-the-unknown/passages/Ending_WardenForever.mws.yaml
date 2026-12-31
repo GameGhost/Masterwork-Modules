@@ -2,17 +2,12 @@
 # Ending_ModelCity.mws.yaml's own comment for the full rationale.
 # ../.source/FearoftheUnknown_Eng_v15.cs:31105
 ---
-format: 'mws/0.6'
+format: 'mws/0.7'
 passage_id: 'Ending_WardenForever'
-# ../en-US.restext:1886 | "{wardenName} Forever"
+# ../en-US.restext:1886 | "{WardenName[[warden]]} Forever"
 title: 'restext://Ending_WardenForever_Title'
 layout: 'narration'
 nodes:
-- type: 'let'
-  var: 'wardenName'
-  # ../en-US.restext:315 | Warden_TheButcher | "The Butcher"
-  # ../en-US.restext:524 | Warden_TheBloodsmith | "The Bloodsmith"
-  expr: 'warden == "butcher" ? "restext://Warden_TheButcher" : "restext://Warden_TheBloodsmith"'
 # ../.source/FearoftheUnknown_Eng_v15.cs:31118
 - type: 'conditional'
   if: 'winner == ""'
@@ -70,7 +65,7 @@ nodes:
   content:
   - type: 'let'
     var: 'endingTitle'
-    # ../en-US.restext:1886 | "{wardenName} Forever"
+    # ../en-US.restext:1886 | "{WardenName[[warden]]} Forever"
     expr: '"restext://Ending_WardenForever_Title"'
   - type: 'text'
     # ../en-US.restext:2328 | "You have unlocked **{endi..."

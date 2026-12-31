@@ -13,6 +13,7 @@ tests:
     warriors:
       A: { name: 'Anvil', agility: 0, strength: 0, life: 5 }
       B: { name: 'Bellows', agility: 10, strength: 3, life: 0 }
+    warden: 'butcher'
   draws:
     Gen3_Privatized_R3_GenerationEnd_10_WarriorDraw_StandingWarriors: ['A', 'B']
     Gen3_Privatized_R3_GenerationEnd_11_BattleRound_DodgeRoll: 11
@@ -175,12 +176,12 @@ tests:
       A: { name: 'Anvil' }
       B: { name: 'Bellows', life: 1 }
   steps:
-  - expect: { shows: [{ key: Shared_JournalHeading_Heading, with: { monthName: 'restext://Calendar_May' } }] }
+  - expect: { shows: [Shared_JournalHeading_Heading, Calendar_May] }
   - follow: Click_ToContinue
   - expect:
       passage: Gen3_Privatized_R3_GenerationEnd_12_BattleEnd
       vars: { lastDate: { day: 11, month: 5, year: 1914 } }
-      shows: [{ key: Shared_DateText_Heading_Date_Fragment, with: { monthName: 'restext://Calendar_May', lastDate: { day: 11, month: 5, year: 1914 } } }]
+      shows: [{ key: Shared_DateText_Heading_Date_Fragment, with: { lastDate: { day: 11, month: 5, year: 1914 } } }, Calendar_May]
 
 - name: 'With no warrior able to fight, nobody wins the battle'
   start: Gen3_Privatized_R3_GenerationEnd_09_MainEvent

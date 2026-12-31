@@ -1,6 +1,6 @@
 ﻿# ../.source/TheCostofDisease_Eng_v10.cs:1822
 ---
-format: 'mws/0.6'
+format: 'mws/0.7'
 passage_id: 'Gen2_Hospital_R1_Hub'
 # ../en-US.restext:332 | "THRIVING IN ADVERSITY"
 title: 'restext://Title_ThrivingInAdversity'
@@ -10,26 +10,6 @@ tags:
 - 'HUB'
 layout: 'hub_early'
 nodes:
-- type: 'switch'
-  on: 'symposiumField'
-  cases:
-  - match: 'biology'
-    nodes:
-    - type: 'let'
-      var: 'symposiumFieldText'
-      # ../en-US.restext:113 | "Biology"
-      expr: '"restext://Focus_Biology"'
-  - match: 'chemistry'
-    nodes:
-    - type: 'let'
-      var: 'symposiumFieldText'
-      # ../en-US.restext:116 | "Chemistry"
-      expr: '"restext://Focus_Chemistry"'
-  default:
-  - type: 'let'
-    var: 'symposiumFieldText'
-    # ../en-US.restext:119 | "Engineering"
-    expr: '"restext://Focus_Engineering"'
 # ../.source/TheCostofDisease_Eng_v10.cs:1829
 - type: 'assign'
   var: 'round'
@@ -244,8 +224,6 @@ nodes:
     - type: 'text'
       # ../en-US.restext:100 | "If a player completes a t..."
       value: 'restext://Disease_3Experiments_Lead'
-      lets:
-      - 'symposiumFieldText'
     # ../.source/TheCostofDisease_Eng_v10.cs:2017
     - type: 'link'
       # ../en-US.restext:385 | "click here for a special ..."
@@ -287,8 +265,6 @@ nodes:
   - type: 'text'
     # ../en-US.restext:304 | "At the end of the second ..."
     value: 'restext://Symposium_Rule'
-    lets:
-    - 'symposiumFieldText'
   # ../.source/TheCostofDisease_Eng_v10.cs:2068
   - type: 'break'
     style: 'paragraph'

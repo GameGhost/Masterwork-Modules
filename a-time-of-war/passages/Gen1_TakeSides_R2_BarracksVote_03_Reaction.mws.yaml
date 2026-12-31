@@ -1,41 +1,11 @@
 ﻿# ../.source/ATimeofWar_Eng_v8.cs:3381
 ---
-format: 'mws/0.6'
+format: 'mws/0.7'
 passage_id: 'Gen1_TakeSides_R2_BarracksVote_03_Reaction'
 # ../en-US.restext:433 | "The Town's Reaction"
 title: 'restext://Gen1_TakeSides_R2_BarracksVote_03_Reaction_Title'
 layout: 'narration'
 nodes:
-- type: 'let'
-  var: 'winningFactionText'
-  # ../en-US.restext:271 | Faction_UnifiedMonarchists | "Unified Monarchists"
-  # ../en-US.restext:259 | Faction_Separatists | "Separatists"
-  expr: 'winningFaction == "unifiedMonarchists" ? "restext://Faction_UnifiedMonarchists" : "restext://Faction_Separatists"'
-- type: 'let'
-  var: 'losingFactionText'
-  # ../en-US.restext:271 | Faction_UnifiedMonarchists | "Unified Monarchists"
-  # ../en-US.restext:259 | Faction_Separatists | "Separatists"
-  expr: 'losingFaction == "unifiedMonarchists" ? "restext://Faction_UnifiedMonarchists" : "restext://Faction_Separatists"'
-- type: 'switch'
-  on: 'playerCount'
-  cases:
-  - match: 2
-    nodes:
-    - type: 'let'
-      var: 'playerCountText'
-      # ../en-US.restext:214 | "two"
-      expr: '"restext://Number_Two_Lower"'
-  - match: 3
-    nodes:
-    - type: 'let'
-      var: 'playerCountText'
-      # ../en-US.restext:213 | "three"
-      expr: '"restext://Number_Three_Lower"'
-  default:
-  - type: 'let'
-    var: 'playerCountText'
-    # ../en-US.restext:212 | "four"
-    expr: '"restext://Number_Four_Lower"'
 # ../.source/ATimeofWar_Eng_v8.cs:3388
 - type: 'conditional'
   if: 'barracksBuilt'
@@ -97,22 +67,16 @@ nodes:
       - type: 'text'
         # ../en-US.restext:438 | "All players who voted to ..."
         value: 'restext://Gen1_TakeSides_R2_BarracksVote_03_Reaction_Directive_VotedFor_Gain2VP'
-        lets:
-        - 'winningFactionText'
     - if: 'monarchistBonusSide == "win"'
       then:
       # ../.source/ATimeofWar_Eng_v8.cs:3474
       - type: 'text'
         # ../en-US.restext:439 | "All players who voted to ..."
         value: 'restext://Gen1_TakeSides_R2_BarracksVote_03_Reaction_Directive_VotedFor_Gain2Resources'
-        lets:
-        - 'winningFactionText'
     else:
     - type: 'text'
       # ../en-US.restext:437 | "All players who voted to ..."
       value: 'restext://Gen1_TakeSides_R2_BarracksVote_03_Reaction_Directive_VotedFor'
-      lets:
-      - 'winningFactionText'
   # ../.source/ATimeofWar_Eng_v8.cs:3481
   - type: 'break'
     style: 'paragraph'
@@ -137,19 +101,13 @@ nodes:
       - type: 'text'
         # ../en-US.restext:441 | "All players who voted aga..."
         value: 'restext://Gen1_TakeSides_R2_BarracksVote_03_Reaction_Directive_VotedAgainst_Gain2VP'
-        lets:
-        - 'losingFactionText'
     - if: 'monarchistBonusSide == "lose"'
       then:
       # ../.source/ATimeofWar_Eng_v8.cs:3496
       - type: 'text'
         # ../en-US.restext:442 | "All players who voted aga..."
         value: 'restext://Gen1_TakeSides_R2_BarracksVote_03_Reaction_Directive_VotedAgainst_Gain2Resources'
-        lets:
-        - 'losingFactionText'
     else:
     - type: 'text'
       # ../en-US.restext:440 | "All players who voted aga..."
       value: 'restext://Gen1_TakeSides_R2_BarracksVote_03_Reaction_Directive_VotedAgainst'
-      lets:
-      - 'losingFactionText'

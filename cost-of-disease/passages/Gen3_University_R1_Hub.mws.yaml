@@ -1,6 +1,6 @@
 ﻿# ../.source/TheCostofDisease_Eng_v10.cs:27572
 ---
-format: 'mws/0.6'
+format: 'mws/0.7'
 passage_id: 'Gen3_University_R1_Hub'
 # ../en-US.restext:325 | "SEARCH FOR THE CURE"
 title: 'restext://Title_SearchForTheCure'
@@ -10,26 +10,6 @@ tags:
 - 'HUB'
 layout: 'hub_early'
 nodes:
-- type: 'switch'
-  on: 'playerCount'
-  cases:
-  - match: 2
-    nodes:
-    - type: 'let'
-      var: 'playerCountText'
-      # ../en-US.restext:265 | "two"
-      expr: '"restext://Number_Two_Lower"'
-  - match: 3
-    nodes:
-    - type: 'let'
-      var: 'playerCountText'
-      # ../en-US.restext:264 | "three"
-      expr: '"restext://Number_Three_Lower"'
-  default:
-  - type: 'let'
-    var: 'playerCountText'
-    # ../en-US.restext:263 | "four"
-    expr: '"restext://Number_Four_Lower"'
 # ../.source/TheCostofDisease_Eng_v10.cs:27579
 - type: 'assign'
   var: 'round'
@@ -97,8 +77,6 @@ nodes:
   - type: 'text'
     # ../en-US.restext:261 | "The scientific world has ..."
     value: 'restext://Narrative_ScientificWorldNotices'
-    lets:
-    - 'playerCountText'
   # ../.source/TheCostofDisease_Eng_v10.cs:27647
   - type: 'break'
     style: 'paragraph'

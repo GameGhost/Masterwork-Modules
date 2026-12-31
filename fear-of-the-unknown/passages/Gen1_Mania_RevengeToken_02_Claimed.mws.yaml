@@ -1,6 +1,6 @@
 ﻿# ../.source/FearoftheUnknown_Eng_v15.cs:16452
 ---
-format: 'mws/0.6'
+format: 'mws/0.7'
 passage_id: 'Gen1_Mania_RevengeToken_02_Claimed'
 # ../en-US.restext:1076 | "A Town's Suspicions"
 title: 'restext://Gen1_Mania_RevengeToken_02_Claimed_Title'
@@ -11,41 +11,9 @@ nodes:
 - type: 'assign'
   var: 'obsessionTokenClaimCount'
   expr: 'obsessionTokenClaimCount + 1'
-- type: 'switch'
-  on: 'newspaper'
-  cases:
-  - match: 'ledger'
-    nodes:
-    - type: 'let'
-      var: 'newspaperTitle'
-      # ../en-US.restext:300 | "Ledger"
-      expr: '"restext://Title_Ledger"'
-  - match: 'gazette'
-    nodes:
-    - type: 'let'
-      var: 'newspaperTitle'
-      # ../en-US.restext:292 | "Gazette"
-      expr: '"restext://Title_Gazette"'
-  - match: 'mercury'
-    nodes:
-    - type: 'let'
-      var: 'newspaperTitle'
-      # ../en-US.restext:303 | "Mercury"
-      expr: '"restext://Title_Mercury"'
-  - match: 'villageVoice'
-    nodes:
-    - type: 'let'
-      var: 'newspaperTitle'
-      # ../en-US.restext:328 | "Village Voice"
-      expr: '"restext://Title_VillageVoice"'
-  default:
-  - type: 'let'
-    var: 'newspaperTitle'
-    # ../en-US.restext:289 | "Examiner"
-    expr: '"restext://Title_Examiner"'
 - type: 'let'
   var: 'newspaperName'
-  # ../en-US.restext:351 | "The {townName} {newspaper..."
+  # ../en-US.restext:351 | "The {townName} {Newspaper..."
   expr: '"restext://NewspaperName_TownAndTitle"'
 # ../.source/FearoftheUnknown_Eng_v15.cs:16462
 - type: 'text'

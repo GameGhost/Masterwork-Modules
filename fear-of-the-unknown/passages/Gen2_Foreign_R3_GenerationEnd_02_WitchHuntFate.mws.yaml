@@ -1,6 +1,6 @@
 ﻿# ../.source/FearoftheUnknown_Eng_v15.cs:10912
 ---
-format: 'mws/0.6'
+format: 'mws/0.7'
 passage_id: 'Gen2_Foreign_R3_GenerationEnd_02_WitchHuntFate'
 # ../en-US.restext:774 | "Protected Against Witchcraft"
 title: 'restext://Gen2_Foreign_R3_GenerationEnd_02_WitchHuntFate_Title'
@@ -9,45 +9,8 @@ tags:
 layout: 'narration'
 nodes:
 - type: 'let'
-  var: 'apprenticeText'
-  # ../en-US.restext:436 | Townsperson_ButchersApprentice | "Butcher's Apprentice"
-  # ../en-US.restext:437 | Townsperson_BlacksmithsApprentice | "Blacksmith's Apprentice"
-  expr: 'apprenticeSuspect == "butchersApprentice" ? "restext://Townsperson_ButchersApprentice" : "restext://Townsperson_BlacksmithsApprentice"'
-- type: 'switch'
-  on: 'newspaper'
-  cases:
-  - match: 'ledger'
-    nodes:
-    - type: 'let'
-      var: 'newspaperTitle'
-      # ../en-US.restext:300 | "Ledger"
-      expr: '"restext://Title_Ledger"'
-  - match: 'gazette'
-    nodes:
-    - type: 'let'
-      var: 'newspaperTitle'
-      # ../en-US.restext:292 | "Gazette"
-      expr: '"restext://Title_Gazette"'
-  - match: 'mercury'
-    nodes:
-    - type: 'let'
-      var: 'newspaperTitle'
-      # ../en-US.restext:303 | "Mercury"
-      expr: '"restext://Title_Mercury"'
-  - match: 'villageVoice'
-    nodes:
-    - type: 'let'
-      var: 'newspaperTitle'
-      # ../en-US.restext:328 | "Village Voice"
-      expr: '"restext://Title_VillageVoice"'
-  default:
-  - type: 'let'
-    var: 'newspaperTitle'
-    # ../en-US.restext:289 | "Examiner"
-    expr: '"restext://Title_Examiner"'
-- type: 'let'
   var: 'newspaperName'
-  # ../en-US.restext:351 | "The {townName} {newspaper..."
+  # ../en-US.restext:351 | "The {townName} {Newspaper..."
   expr: '"restext://NewspaperName_TownAndTitle"'
 # A player's name, or what the apprentice is called.
 - type: 'foreach'
@@ -65,7 +28,7 @@ nodes:
   then:
   - type: 'let'
     var: 'witchText'
-    expr: 'apprenticeText'
+    expr: 'ApprenticeName[[apprenticeSuspect]]'
 # Which of Generation II's endings this was: Generation III counts the Memorial bricks after it.
 - type: 'assign'
   var: 'generationTwoOutcome'

@@ -323,7 +323,7 @@ tests:
     masterwork: { A: { name: 'Vera', focus: 'biology', type: 'creature', costKnowledge: 'chemistry' } }
   steps:
   - expect:
-      shows: [{ key: Gen3_NoUniversity_MasterworkRecipe_Details_Directive_Cost_Creature, with: { costKnowledgeText: 'restext://Focus_Chemistry' } }, VP_GainTwenty, Resource_Gain1Insanity2Creepy_MoveMob, Masterwork_RequiresExperimentsNote]
+      shows: [{ key: Gen3_NoUniversity_MasterworkRecipe_Details_Directive_Cost_Creature, with: { costKnowledge: 'chemistry' } }, Focus_Chemistry, VP_GainTwenty, Resource_Gain1Insanity2Creepy_MoveMob, Masterwork_RequiresExperimentsNote]
   - follow: Click_Return
   - expect: { passage: Gen3_NoUniversity_R1_Hub }
 
@@ -338,7 +338,7 @@ tests:
     masterwork: { A: { name: 'Vera', focus: 'engineering', type: 'weapon', costKnowledge: 'biology' } }
   steps:
   - expect:
-      shows: [{ key: Gen3_NoUniversity_MasterworkRecipe_Details_Directive_Cost_Weapon, with: { costKnowledgeText: 'restext://Focus_Biology', costResourceText: 'restext://MasterworkCostResource_Animal' } }, VP_GainNineteen, Resource_Gain2Insanity1Creepy]
+      shows: [{ key: Gen3_NoUniversity_MasterworkRecipe_Details_Directive_Cost_Weapon, with: { costKnowledge: 'biology' } }, Focus_Biology, MasterworkCostResource_Animal, VP_GainNineteen, Resource_Gain2Insanity1Creepy]
   - follow: Click_Return
   - expect: { passage: Gen3_NoUniversity_R2_Hub }
 
@@ -353,7 +353,7 @@ tests:
     masterwork: { A: { name: 'Vera', focus: 'occult', type: 'ritual', costKnowledge: 'engineering' } }
   steps:
   - expect:
-      shows: [{ key: Gen3_NoUniversity_MasterworkRecipe_Details_Directive_Cost_Ritual, with: { costKnowledgeText: 'restext://Focus_Engineering', costResourceText: 'restext://MasterworkCostResource_Gear' } }, VP_GainTwenty, Resource_Gain1Insanity2Creepy_MoveMob]
+      shows: [{ key: Gen3_NoUniversity_MasterworkRecipe_Details_Directive_Cost_Ritual, with: { costKnowledge: 'engineering' } }, Focus_Engineering, MasterworkCostResource_Gear, VP_GainTwenty, Resource_Gain1Insanity2Creepy_MoveMob]
   - follow: Click_Return
   - expect: { passage: Gen3_NoUniversity_R3_Hub }
 
@@ -1112,7 +1112,7 @@ tests:
     winningFaction: 'hunters'
   steps:
   - expect:
-      shows: [{ key: Gen3_Prosperity_R1_Hunt_03_Vote_Directive_02, with: { huntRewardOne: 'restext://HuntReward_OneGear' } }, { key: Gen3_Prosperity_R1_Hunt_03_Vote_Directive_03, with: { huntRewardTwo: 'restext://HuntReward_TwoGears' } }]
+      shows: [{ key: Gen3_Prosperity_R1_Hunt_03_Vote_Directive_02, with: { huntReward: 'gears' } }, HuntReward_OneGear, { key: Gen3_Prosperity_R1_Hunt_03_Vote_Directive_03, with: { huntReward: 'gears' } }, HuntReward_TwoGears]
 
 - name: 'A first hunt that succeeds is counted and leads to round 2'
   start: Gen3_Prosperity_Hunt_04_Success
@@ -1160,7 +1160,7 @@ tests:
   - accept: Click_ToContinue
   - expect:
       passage: Gen3_Prosperity_R2_Hunt_05_Fate
-      shows: [{ key: Gen3_Prosperity_R2_Hunt_05_Fate_Narrative_02, with: { successfulHuntsText: 'restext://Gen3_Prosperity_R2_Hunt_05_Fate_SuccessfulHunts_2' } }]
+      shows: [{ key: Gen3_Prosperity_R2_Hunt_05_Fate_Narrative_02, with: { successfulHuntCount: 2 } }, Gen3_Prosperity_R2_Hunt_05_Fate_SuccessfulHunts_2]
       vars: { townOverrun: false }
   - accept: Click_ToContinue
   - expect: { passage: Gen3_Prosperity_R3_Hub }
@@ -1198,7 +1198,7 @@ tests:
     Gen3_Prosperity_R2_Hunt_05_Fate_HuntOutcome: ['success', 'failure']
   steps:
   - expect:
-      shows: [{ key: Gen3_Prosperity_R2_Hunt_05_Fate_Narrative_02, with: { successfulHuntsText: 'restext://Gen3_Prosperity_R2_Hunt_05_Fate_SuccessfulHunts_1' } }]
+      shows: [{ key: Gen3_Prosperity_R2_Hunt_05_Fate_Narrative_02, with: { successfulHuntCount: 1 } }, Gen3_Prosperity_R2_Hunt_05_Fate_SuccessfulHunts_1]
       hides: [Gen3_Prosperity_R2_Hunt_05_Fate_Narrative_04]
       vars: { townOverrun: false }
 
@@ -1417,6 +1417,9 @@ tests:
     playerName: { A: 'Ada', B: 'Ben' }
     round: 10
     winningFaction: 'wolves'
+    spotABuilding: 'hardwareStore'
+    spotBBuilding: 'wireService'
+    spotCBuilding: 'bookStore'
   steps:
   - accept: Click_ToContinue
   - expect: { passage: Gen3_GloomyGothic_R1_Hub }
@@ -1599,6 +1602,9 @@ tests:
     playerName: { A: 'Ada', B: 'Ben' }
     winningFaction: 'hunters'
     huntExperimentBonusVP: 4
+    spotABuilding: 'hardwareStore'
+    spotBBuilding: 'wireService'
+    spotCBuilding: 'bookStore'
   steps:
   - expect: { vars: { hunterConfrontationWon: true } }
   - accept: Click_ToContinue
@@ -1683,6 +1689,9 @@ tests:
     playerName: { A: 'Ada', B: 'Ben' }
     winningFaction: 'wolves'
     mostCharitablePlayer: 'B'
+    spotABuilding: 'hardwareStore'
+    spotBBuilding: 'wireService'
+    spotCBuilding: 'bookStore'
   steps:
   - expect: { vars: { vialUsedForChange: true } }
   - accept: Click_ToContinue

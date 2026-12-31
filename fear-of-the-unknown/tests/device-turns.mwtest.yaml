@@ -9,6 +9,7 @@ tests:
     playerCount: 2
     players: ['A', 'B']
     playerName: { A: 'Ada', B: 'Ben' }
+    apprenticeSuspect: 'butchersApprentice'
   draws:
     Gen2_Foreign_R1_Intro_08_HexPlacement_Witch: ['B', 'A', 'B', 'A', 'apprentice']
   steps:
@@ -48,6 +49,7 @@ tests:
     players: ['A', 'B']
     playerName: { A: 'Ada', B: 'Ben' }
     waitingPlayers: ['B']
+    firstHexLocation: { A: 'church' }
   steps:
   - follow: Choice_TheChurch
   - expect: { passage: Gen2_Foreign_R1_Intro_08_HexPlacement, vars: { firstHexLocation: { B: 'church' } } }
@@ -59,6 +61,7 @@ tests:
     players: ['A', 'B']
     playerName: { A: 'Ada', B: 'Ben' }
     waitingPlayers: ['B']
+    firstHexLocation: { A: 'church' }
   steps:
   - follow: Choice_TheTravelingCaravan
   - expect: { passage: Gen2_Foreign_R1_Intro_08_HexPlacement, vars: { firstHexLocation: { B: 'travelingCaravan' } } }
@@ -70,6 +73,8 @@ tests:
     players: ['A', 'B']
     playerName: { A: 'Ada', B: 'Ben' }
     waitingPlayers: ['B']
+    secondHexLocation: { A: 'park' }
+    witch: 'A'
   steps:
   - follow: Choice_TheBuildersOffice
   - expect: { passage: Gen2_Foreign_R1_Hex_02_Placement, vars: { secondHexLocation: { B: 'buildersOffice' } } }
@@ -81,6 +86,8 @@ tests:
     players: ['A', 'B']
     playerName: { A: 'Ada', B: 'Ben' }
     waitingPlayers: ['B']
+    secondHexLocation: { A: 'park' }
+    witch: 'A'
   steps:
   - follow: Choice_TheCemetery
   - expect: { passage: Gen2_Foreign_R1_Hex_02_Placement, vars: { secondHexLocation: { B: 'cemetery' } } }
@@ -124,6 +131,7 @@ tests:
     players: ['A', 'B', 'C', 'D']
     playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dov' }
     businessmanDebt: { A: 2, B: 0, C: 1, D: 0 }
+    asylumProgram: 'laborUnion'
   draws:
     Gen2_Creature_R3_GenerationEnd_06_PaymentDemand_Next: ['Gen2_Creature_R3_GenerationEnd_09_CreaturesAid', 'Gen2_Creature_R3_GenerationEnd_09_MoneyTalks']
   steps:

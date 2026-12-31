@@ -3,11 +3,20 @@
 # layout-showcase testing aids (demoRound et al.). Kept in their own file since this is a
 # distinct concern from the layout catalog: this demo exercises MWS logic/expression capability
 # (gated conditionals, random/shuffled draws, checkpoints, input, foreach) rather than visual chrome.
+types:
+  # Which ending the demo reached.
+  demoEnding: { values: ['wellDepths'] }
 variables:
   demoWellVisitCount: int
   demoPeopleCount: int
-  # Which ending the demo reached. Demo_Ending chooses the text for it.
-  demoEnding: { type: 'string', values: ['wellDepths'] }
+  demoEnding: 'demoEnding'
   # The guest book: who has signed, and whose turn it is to sign.
   demoGuestBookSigned: { type: 'map', keyType: 'player', itemType: 'bool' }
   demoGuestBookSigner: 'player'
+textMaps:
+  # The ending's name, for the "ending unlocked" popup.
+  DemoEndingTitle:
+    keyType: 'demoEnding'
+    values:
+      # ../en-US.restext:285 | "END-WellDepths"
+      wellDepths: 'restext://DemoEnding_WellDepths'

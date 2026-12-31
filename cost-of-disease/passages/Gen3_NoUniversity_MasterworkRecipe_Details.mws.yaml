@@ -1,7 +1,7 @@
 ﻿# ../.source/TheCostofDisease_Eng_v10.cs:15395
 # include_passage target — spliced into other passages' bodies at render time; never displays its own title
 ---
-format: 'mws/0.6'
+format: 'mws/0.7'
 passage_id: 'Gen3_NoUniversity_MasterworkRecipe_Details'
 layout: 'narration'
 nodes:
@@ -9,38 +9,6 @@ nodes:
 - type: 'let'
   var: 'costKnowledge'
   expr: 'masterwork[masterworkPlayer].costKnowledge'
-- type: 'switch'
-  on: 'costKnowledge'
-  cases:
-  - match: 'biology'
-    nodes:
-    - type: 'let'
-      var: 'costKnowledgeText'
-      # ../en-US.restext:113 | "Biology"
-      expr: '"restext://Focus_Biology"'
-    - type: 'let'
-      var: 'costResourceText'
-      # ../en-US.restext:207 | "Animal"
-      expr: '"restext://MasterworkCostResource_Animal"'
-  - match: 'engineering'
-    nodes:
-    - type: 'let'
-      var: 'costKnowledgeText'
-      # ../en-US.restext:119 | "Engineering"
-      expr: '"restext://Focus_Engineering"'
-    - type: 'let'
-      var: 'costResourceText'
-      # ../en-US.restext:212 | "Gear"
-      expr: '"restext://MasterworkCostResource_Gear"'
-  default:
-  - type: 'let'
-    var: 'costKnowledgeText'
-    # ../en-US.restext:116 | "Chemistry"
-    expr: '"restext://Focus_Chemistry"'
-  - type: 'let'
-    var: 'costResourceText'
-    # ../en-US.restext:208 | "Chemical"
-    expr: '"restext://MasterworkCostResource_Chemical"'
 # ../.source/TheCostofDisease_Eng_v10.cs:15397
 - type: 'let'
   var: 'chosenMasterworkType'
@@ -68,16 +36,15 @@ nodes:
       # ../en-US.restext:1090 | "2 Animals, 5 Biology, 1 {..."
       value: 'restext://Gen3_NoUniversity_MasterworkRecipe_Details_Directive_Cost_Creature'
       lets:
-      - 'costKnowledgeText'
+      - 'costKnowledge'
   - match: 'power'
     nodes:
     # ../.source/TheCostofDisease_Eng_v10.cs:15434
     - type: 'text'
-      # ../en-US.restext:1091 | "1 Animal, 1 {costResource..."
+      # ../en-US.restext:1091 | "1 Animal, 1 {ScienceIngre..."
       value: 'restext://Gen3_NoUniversity_MasterworkRecipe_Details_Directive_Cost_Superpower'
       lets:
-      - 'costResourceText'
-      - 'costKnowledgeText'
+      - 'costKnowledge'
   - match: 'robot'
     nodes:
     # ../.source/TheCostofDisease_Eng_v10.cs:15467
@@ -85,16 +52,15 @@ nodes:
       # ../en-US.restext:1092 | "2 Gears, 5 Engineering, 1..."
       value: 'restext://Gen3_NoUniversity_MasterworkRecipe_Details_Directive_Cost_Robot'
       lets:
-      - 'costKnowledgeText'
+      - 'costKnowledge'
   - match: 'weapon'
     nodes:
     # ../.source/TheCostofDisease_Eng_v10.cs:15498
     - type: 'text'
-      # ../en-US.restext:1093 | "1 Gear, 1 {costResourceTe..."
+      # ../en-US.restext:1093 | "1 Gear, 1 {ScienceIngredi..."
       value: 'restext://Gen3_NoUniversity_MasterworkRecipe_Details_Directive_Cost_Weapon'
       lets:
-      - 'costResourceText'
-      - 'costKnowledgeText'
+      - 'costKnowledge'
   - match: 'medicine'
     nodes:
     # ../.source/TheCostofDisease_Eng_v10.cs:15531
@@ -102,32 +68,30 @@ nodes:
       # ../en-US.restext:1094 | "2 Chemicals, 4 Chemistry,..."
       value: 'restext://Gen3_NoUniversity_MasterworkRecipe_Details_Directive_Cost_Medicine'
       lets:
-      - 'costKnowledgeText'
+      - 'costKnowledge'
   - match: 'drug'
     nodes:
     # ../.source/TheCostofDisease_Eng_v10.cs:15562
     - type: 'text'
-      # ../en-US.restext:1095 | "1 Chemical, 1 {costResour..."
+      # ../en-US.restext:1095 | "1 Chemical, 1 {ScienceIng..."
       value: 'restext://Gen3_NoUniversity_MasterworkRecipe_Details_Directive_Cost_Drug'
       lets:
-      - 'costResourceText'
-      - 'costKnowledgeText'
+      - 'costKnowledge'
   - match: 'demon'
     nodes:
     # ../.source/TheCostofDisease_Eng_v10.cs:15595
     - type: 'text'
-      # ../en-US.restext:1096 | "2 Bodies, 4 Occult, 1 {co..."
+      # ../en-US.restext:1096 | "2 Bodies, 4 Occult, 1 {Sc..."
       value: 'restext://Gen3_NoUniversity_MasterworkRecipe_Details_Directive_Cost_DemonicCreature'
       lets:
-      - 'costKnowledgeText'
+      - 'costKnowledge'
   default:
   # ../.source/TheCostofDisease_Eng_v10.cs:15624
   - type: 'text'
-    # ../en-US.restext:1089 | "1 Body, 1 {costResourceTe..."
+    # ../en-US.restext:1089 | "1 Body, 1 {ScienceIngredi..."
     value: 'restext://Gen3_NoUniversity_MasterworkRecipe_Details_Directive_Cost_Ritual'
     lets:
-    - 'costResourceText'
-    - 'costKnowledgeText'
+    - 'costKnowledge'
 # ../.source/TheCostofDisease_Eng_v10.cs:15637
 - type: 'break'
   style: 'paragraph'
