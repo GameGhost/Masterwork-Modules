@@ -86,8 +86,8 @@
     Previews what would happen without writing anything.
 #>
 [CmdletBinding(SupportsShouldProcess)]
-# A SecureString would buy nothing here: the packer CLI takes the password as a plain argument, so it
-# would be converted straight back. MASTERWORK_SIGNING_PASSWORD is the way to keep it off the command
+# A SecureString would buy nothing here: the packer reads the password from an environment variable, so
+# it would be converted straight back. MASTERWORK_SIGNING_PASSWORD is the way to keep it off the command
 # line.
 [Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSAvoidUsingPlainTextForPassword', 'SignPassword')]
 param(
@@ -122,15 +122,14 @@ if (-not (Test-Path $packerProject)) {
 }
 
 $signingPfx = $null
-$signingPassword = $null
 if ($SignWith) {
     if (-not (Test-Path -LiteralPath $SignWith)) {
         throw "Signing certificate not found at '$SignWith'."
     }
     $signingPfx = (Resolve-Path -LiteralPath $SignWith).Path
 
-    $signingPassword = if ($SignPassword) { $SignPassword } else { $env:MASTERWORK_SIGNING_PASSWORD }
-    if (-not $signingPassword) {
+    if ($SignPassword) { $env:MASTERWORK_SIGNING_PASSWORD = $SignPassword }
+    if (-not $env:MASTERWORK_SIGNING_PASSWORD) {
         throw "-SignWith needs the .pfx password: pass -SignPassword, or set MASTERWORK_SIGNING_PASSWORD."
     }
 }
@@ -145,7 +144,7 @@ function Add-PackageSignature {
         return
     }
 
-    & dotnet run --project $packerProject -- sign $PackagePath $signingPfx $signingPassword
+    & dotnet run --project $packerProject -- sign $PackagePath $signingPfx env:MASTERWORK_SIGNING_PASSWORD
     if ($LASTEXITCODE -ne 0) {
         throw "Signing failed for $PackagePath."
     }
