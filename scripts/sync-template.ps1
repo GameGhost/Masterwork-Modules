@@ -13,10 +13,10 @@
       differ per module, and regenerated after a sync.
     - Text: the passages' own keys (Setup_*, FinalScoring_*) with their "# origin:" comments, in
       every locale of the template. A key the template no longer has is deleted.
-    - Shared keys the passages use (Common_Close and the like): added if missing, never overwritten.
+    - Shared keys the passages and text maps use (Common_Close and the like): added if missing, never overwritten.
       One with a different value has to be settled by hand.
     - Variables: variables/players.yaml and scoring.yaml, as template-players.yaml and
-      template-scoring.yaml, types included. Another declaration of one of their variables is
+      template-scoring.yaml, types and text maps included. Another declaration of one of their variables is
       removed, so each variable is declared once.
 
     Intro_Preparations (after setup) and Ending_Start (after the ranking) belong to each scenario.
@@ -62,7 +62,7 @@ $template = Join-Path $repoRoot $templateName
 $packerProject = Join-Path $CodeRepoPath 'src' 'Masterwork.ModulePacker'
 $variableFiles = [ordered]@{ 'players.yaml' = 'template-players.yaml'; 'scoring.yaml' = 'template-scoring.yaml' }
 
-# The keys that belong to the template's passages. Any other key they use is shared.
+# The keys that belong to the template's passages. Any other key they or the text maps use is shared.
 $ownedKey = '^(Setup|FinalScoring)_'
 
 $utf8 = [Text.UTF8Encoding]::new($false)
@@ -233,7 +233,9 @@ $passages = Get-TemplatePassages $template
 if (-not $passages) { throw "No passage of $templateName is tagged 'template'." }
 $passageIds = @($passages | ForEach-Object { Get-PassageId (Read-Text $_.FullName) })
 $variables = @($variableFiles.Keys | ForEach-Object { Get-DeclaredVariables (Join-Path $template 'variables' $_) })
-$sharedKeys = @($passages | ForEach-Object { [regex]::Matches((Read-Text $_.FullName), 'restext://([A-Za-z0-9_]+)') } |
+# The text maps in the variable files use keys too.
+$sharedKeys = @(@($passages.FullName) + @($variableFiles.Keys | ForEach-Object { Join-Path $template 'variables' $_ }) |
+        ForEach-Object { [regex]::Matches((Read-Text $_), 'restext://([A-Za-z0-9_]+)') } |
         ForEach-Object { $_.Groups[1].Value } | Where-Object { $_ -notmatch $ownedKey } | Select-Object -Unique)
 $templateStrings = [ordered]@{}
 foreach ($file in Get-ChildItem $template -Filter '*.restext') {

@@ -2,7 +2,7 @@ name: Check modules
 
 # Runs every module's checks (`ModulePacker check`), passage tests (`ModulePacker test`) and translation
 # checks (`ModulePacker checktranslation`, on each translated locale) on each pull request, with the
-# tools from the Masterwork repo's main branch. "Check and test" is the job main's branch protection
+# tools from the Masterwork branch that TOOLS_REF names. "Check and test" is the job main's branch protection
 # names, so renaming it stops it from blocking a merge. It has no path filter for the same reason: a
 # required check that never runs blocks the pull request.
 
@@ -20,7 +20,8 @@ concurrency:
 env:
   TOOLS_REPO: GameGhost/Masterwork
   # The branch whose engine and tools the modules are written for.
-  TOOLS_REF: main
+  # Text maps need app v1.2: back to main once it is released.
+  TOOLS_REF: release/1.2
   DOTNET_NOLOGO: "true"
   DOTNET_CLI_TELEMETRY_OPTOUT: "true"
 

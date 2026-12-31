@@ -2,7 +2,7 @@
 # Strings live in this module's own en-US.restext (Setup_* keys) — no longer borrowed from
 # cost-of-disease's extracted restext.
 ---
-format: 'mws/0.6'
+format: 'mws/0.7'
 passage_id: 'Setup_02_PlayerNameIntro'
 tags:
 - 'template'
@@ -12,26 +12,6 @@ layout: 'player_setup'
 audio:
   music: 'audio://bgm/setup_theme'
 nodes:
-- type: 'switch'
-  on: 'playerCount'
-  cases:
-  - match: 2
-    nodes:
-    - type: 'let'
-      var: 'playerCountText'
-      # ../en-US.restext:214 | "two"
-      expr: '"restext://Number_Two_Lower"'
-  - match: 3
-    nodes:
-    - type: 'let'
-      var: 'playerCountText'
-      # ../en-US.restext:213 | "three"
-      expr: '"restext://Number_Three_Lower"'
-  default:
-  - type: 'let'
-    var: 'playerCountText'
-    # ../en-US.restext:212 | "four"
-    expr: '"restext://Number_Four_Lower"'
 # Torn-parchment note popup (screenshot: Setup-02) — auto-displays (no `label`) over the empty
 # `setup`-layout passage beneath it, matching Module-04B's "auto-show over empty passage" pattern.
 - type: 'popup'
