@@ -11,102 +11,6 @@ tags:
 - 'HUB'
 layout: 'hub_early'
 nodes:
-- type: 'switch'
-  on: 'spotABuilding'
-  cases:
-  - match: 'hardwareStore'
-    nodes:
-    - type: 'let'
-      var: 'spotABuildingText'
-      # ../en-US.restext:11 | "Hardware Store"
-      expr: '"restext://Building_HardwareStore"'
-  - match: 'wireService'
-    nodes:
-    - type: 'let'
-      var: 'spotABuildingText'
-      # ../en-US.restext:14 | "Wire Service"
-      expr: '"restext://Building_WireService"'
-  - match: 'bookStore'
-    nodes:
-    - type: 'let'
-      var: 'spotABuildingText'
-      # ../en-US.restext:9 | "Book Store"
-      expr: '"restext://Building_BookStore"'
-  - match: 'warehouse'
-    nodes:
-    - type: 'let'
-      var: 'spotABuildingText'
-      # ../en-US.restext:13 | "Warehouse"
-      expr: '"restext://Building_Warehouse"'
-  default:
-  - type: 'let'
-    var: 'spotABuildingText'
-    # ../en-US.restext:12 | "Pet Store"
-    expr: '"restext://Building_PetStore"'
-- type: 'switch'
-  on: 'spotBBuilding'
-  cases:
-  - match: 'hardwareStore'
-    nodes:
-    - type: 'let'
-      var: 'spotBBuildingText'
-      # ../en-US.restext:11 | "Hardware Store"
-      expr: '"restext://Building_HardwareStore"'
-  - match: 'wireService'
-    nodes:
-    - type: 'let'
-      var: 'spotBBuildingText'
-      # ../en-US.restext:14 | "Wire Service"
-      expr: '"restext://Building_WireService"'
-  - match: 'bookStore'
-    nodes:
-    - type: 'let'
-      var: 'spotBBuildingText'
-      # ../en-US.restext:9 | "Book Store"
-      expr: '"restext://Building_BookStore"'
-  - match: 'warehouse'
-    nodes:
-    - type: 'let'
-      var: 'spotBBuildingText'
-      # ../en-US.restext:13 | "Warehouse"
-      expr: '"restext://Building_Warehouse"'
-  default:
-  - type: 'let'
-    var: 'spotBBuildingText'
-    # ../en-US.restext:12 | "Pet Store"
-    expr: '"restext://Building_PetStore"'
-- type: 'switch'
-  on: 'spotCBuilding'
-  cases:
-  - match: 'hardwareStore'
-    nodes:
-    - type: 'let'
-      var: 'spotCBuildingText'
-      # ../en-US.restext:11 | "Hardware Store"
-      expr: '"restext://Building_HardwareStore"'
-  - match: 'wireService'
-    nodes:
-    - type: 'let'
-      var: 'spotCBuildingText'
-      # ../en-US.restext:14 | "Wire Service"
-      expr: '"restext://Building_WireService"'
-  - match: 'bookStore'
-    nodes:
-    - type: 'let'
-      var: 'spotCBuildingText'
-      # ../en-US.restext:9 | "Book Store"
-      expr: '"restext://Building_BookStore"'
-  - match: 'warehouse'
-    nodes:
-    - type: 'let'
-      var: 'spotCBuildingText'
-      # ../en-US.restext:13 | "Warehouse"
-      expr: '"restext://Building_Warehouse"'
-  default:
-  - type: 'let'
-    var: 'spotCBuildingText'
-    # ../en-US.restext:12 | "Pet Store"
-    expr: '"restext://Building_PetStore"'
 # ../.source/TheCostofDisease_Eng_v10.cs:19739
 - type: 'assign'
   var: 'round'
@@ -167,10 +71,8 @@ nodes:
       then:
       # ../.source/TheCostofDisease_Eng_v10.cs:19795
       - type: 'text'
-        # ../en-US.restext:89 | "Place the {spotABuildingT..."
+        # ../en-US.restext:89 | "Place the {BuildingName[[..."
         value: 'restext://Directive_PlaceTile_SpotA'
-        lets:
-        - 'spotABuildingText'
       # ../.source/TheCostofDisease_Eng_v10.cs:19798
       - type: 'break'
     # ../.source/TheCostofDisease_Eng_v10.cs:19800
@@ -179,10 +81,8 @@ nodes:
       then:
       # ../.source/TheCostofDisease_Eng_v10.cs:19802
       - type: 'text'
-        # ../en-US.restext:90 | "Place the {spotBBuildingT..."
+        # ../en-US.restext:90 | "Place the {BuildingName[[..."
         value: 'restext://Directive_PlaceTile_SpotB'
-        lets:
-        - 'spotBBuildingText'
       # ../.source/TheCostofDisease_Eng_v10.cs:19805
       - type: 'break'
     # ../.source/TheCostofDisease_Eng_v10.cs:19807
@@ -191,10 +91,8 @@ nodes:
       then:
       # ../.source/TheCostofDisease_Eng_v10.cs:19809
       - type: 'text'
-        # ../en-US.restext:91 | "Place the {spotCBuildingT..."
+        # ../en-US.restext:91 | "Place the {BuildingName[[..."
         value: 'restext://Directive_PlaceTile_SpotC'
-        lets:
-        - 'spotCBuildingText'
       # ../.source/TheCostofDisease_Eng_v10.cs:19812
       - type: 'break'
     # ../.source/TheCostofDisease_Eng_v10.cs:19814

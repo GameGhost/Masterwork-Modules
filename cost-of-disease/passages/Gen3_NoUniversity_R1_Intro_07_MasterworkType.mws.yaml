@@ -9,38 +9,12 @@ nodes:
 - type: 'let'
   var: 'masterworkFocus'
   expr: 'masterwork[masterworkPlayer].focus'
-- type: 'switch'
-  on: 'masterworkFocus'
-  cases:
-  - match: 'biology'
-    nodes:
-    - type: 'let'
-      var: 'masterworkFocusText'
-      # ../en-US.restext:114 | "biology"
-      expr: '"restext://Focus_Biology_Lower"'
-  - match: 'engineering'
-    nodes:
-    - type: 'let'
-      var: 'masterworkFocusText'
-      # ../en-US.restext:120 | "engineering"
-      expr: '"restext://Focus_Engineering_Lower"'
-  - match: 'chemistry'
-    nodes:
-    - type: 'let'
-      var: 'masterworkFocusText'
-      # ../en-US.restext:117 | "chemistry"
-      expr: '"restext://Focus_Chemistry_Lower"'
-  default:
-  - type: 'let'
-    var: 'masterworkFocusText'
-    # ../en-US.restext:122 | "occult"
-    expr: '"restext://Focus_Occult_Lower"'
 # ../.source/TheCostofDisease_Eng_v10.cs:15175
 - type: 'text'
-  # ../en-US.restext:1075 | "With my unique {masterwor..."
+  # ../en-US.restext:1075 | "With my unique {Disciplin..."
   value: 'restext://Gen3_NoUniversity_R1_Intro_07_MasterworkType_Narrative'
   lets:
-  - 'masterworkFocusText'
+  - 'masterworkFocus'
 # ../.source/TheCostofDisease_Eng_v10.cs:15180
 - type: 'break'
   style: 'paragraph'

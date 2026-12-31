@@ -40,11 +40,6 @@ nodes:
   - type: 'assign'
     var: 'winningFaction'
     expr: 'evilFaction'
-- type: 'let'
-  var: 'winningFactionText'
-  # ../en-US.restext:107 | Faction_FraternityOfHunters_Plain | "Fraternity of Hunters"
-  # ../en-US.restext:110 | Faction_OrderOfStHubertus_Plain | "Order of St. Hubertus"
-  expr: 'winningFaction == "hunters" ? "restext://Faction_FraternityOfHunters_Plain" : "restext://Faction_OrderOfStHubertus_Plain"'
 # ../.source/TheCostofDisease_Eng_v10.cs:12955
 - type: 'conditional'
   if: 'topInvestigators.count() != 1'
@@ -62,7 +57,6 @@ nodes:
     value: 'restext://Gen2_Devastation_R3_GenerationEnd_02_MostInvestigations_Narrative'
     lets:
     - 'mostInvestigationsPlayer'
-    - 'winningFactionText'
   # ../.source/TheCostofDisease_Eng_v10.cs:12973
   - type: 'break'
     style: 'paragraph'

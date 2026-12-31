@@ -6,6 +6,8 @@ types:
   # The suspicious buildings that open in the epidemic.
   building: { values: ['hardwareStore', 'wireService', 'bookStore', 'warehouse', 'petStore'] }
   discipline: { values: ['biology', 'chemistry', 'engineering', 'occult'] }
+  # What a Symposium can be about, and the second kind of Knowledge a Masterwork costs. Never the occult.
+  science: { values: ['biology', 'chemistry', 'engineering'] }
   # A letter of the secret meetings. Its password works once.
   letterCard:
     fields:
@@ -20,9 +22,10 @@ types:
       focus: 'discipline'
       type: 'masterworkType'
       # The second kind of Knowledge it costs.
-      costKnowledge: 'discipline'
+      costKnowledge: 'science'
   # Where a Hunt can go from the crossroads.
   direction: { values: ['north', 'east', 'west', 'south'] }
+  huntBeast: { values: ['golem', 'manticore', 'moonlightPresence', 'pricolici', 'priest', 'strigoi', 'troll', 'wight'] }
   huntReward:
     values: ['occultKnowledge', 'chemistryKnowledge', 'biologyKnowledge', 'engineeringKnowledge', 'chemicals', 'animals', 'gears', 'money']
   # What becomes of the players with an Immortality card.
@@ -73,7 +76,7 @@ variables:
   hospitalVisitCount: 'int'
   hospitalStarted: 'bool'
   hospitalVisitor: 'player'
-  huntBeast: { type: 'string', values: ['golem', 'manticore', 'moonlightPresence', 'pricolici', 'priest', 'strigoi', 'troll', 'wight'] }
+  huntBeast: 'huntBeast'
   successfulHuntCount: 'int'
   Gen3_Prosperity_HuntDirection_East_next: 'string'
   huntersAlignment: 'alignment'
@@ -116,7 +119,7 @@ variables:
   round: 'int'
   sanityEventResolved: 'bool'
   insanitySpaceChooser: 'player'
-  symposiumField: { type: 'string', values: ['biology', 'chemistry', 'engineering'] }
+  symposiumField: 'science'
   scienceAdvancementClaimed: 'bool'
   # Unset until the event happens, which it may not.
   creepyOfferResponse: { type: 'string', values: ['accepted', 'refused'] }

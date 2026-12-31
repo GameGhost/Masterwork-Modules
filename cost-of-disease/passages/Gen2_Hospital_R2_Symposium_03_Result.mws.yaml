@@ -6,26 +6,6 @@ passage_id: 'Gen2_Hospital_R2_Symposium_03_Result'
 title: 'restext://Gen2_Hospital_R2_Symposium_03_Result_Title'
 layout: 'narration'
 nodes:
-- type: 'switch'
-  on: 'symposiumField'
-  cases:
-  - match: 'biology'
-    nodes:
-    - type: 'let'
-      var: 'symposiumFieldText'
-      # ../en-US.restext:113 | "Biology"
-      expr: '"restext://Focus_Biology"'
-  - match: 'chemistry'
-    nodes:
-    - type: 'let'
-      var: 'symposiumFieldText'
-      # ../en-US.restext:116 | "Chemistry"
-      expr: '"restext://Focus_Chemistry"'
-  default:
-  - type: 'let'
-    var: 'symposiumFieldText'
-    # ../en-US.restext:119 | "Engineering"
-    expr: '"restext://Focus_Engineering"'
 # ../.source/TheCostofDisease_Eng_v10.cs:27434
 - type: 'switch'
   on: 'playerCount'
@@ -84,8 +64,6 @@ nodes:
 - type: 'text'
   # ../en-US.restext:740 | "**Add up the total number..."
   value: 'restext://Gen2_Hospital_R2_Symposium_03_Result_Directive_AddUpExperiments'
-  lets:
-  - 'symposiumFieldText'
 # ../.source/TheCostofDisease_Eng_v10.cs:7338
 - type: 'break'
   style: 'paragraph'

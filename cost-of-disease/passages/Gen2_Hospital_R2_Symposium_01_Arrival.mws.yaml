@@ -6,53 +6,10 @@ passage_id: 'Gen2_Hospital_R2_Symposium_01_Arrival'
 title: 'restext://Gen2_Hospital_R2_Symposium_01_Arrival_Title'
 layout: 'narration'
 nodes:
-- type: 'switch'
-  on: 'symposiumField'
-  cases:
-  - match: 'biology'
-    nodes:
-    - type: 'let'
-      var: 'symposiumFieldText'
-      # ../en-US.restext:113 | "Biology"
-      expr: '"restext://Focus_Biology"'
-  - match: 'chemistry'
-    nodes:
-    - type: 'let'
-      var: 'symposiumFieldText'
-      # ../en-US.restext:116 | "Chemistry"
-      expr: '"restext://Focus_Chemistry"'
-  default:
-  - type: 'let'
-    var: 'symposiumFieldText'
-    # ../en-US.restext:119 | "Engineering"
-    expr: '"restext://Focus_Engineering"'
-- type: 'switch'
-  on: 'playerCount'
-  cases:
-  - match: 2
-    nodes:
-    - type: 'let'
-      var: 'playerCountText'
-      # ../en-US.restext:265 | "two"
-      expr: '"restext://Number_Two_Lower"'
-  - match: 3
-    nodes:
-    - type: 'let'
-      var: 'playerCountText'
-      # ../en-US.restext:264 | "three"
-      expr: '"restext://Number_Three_Lower"'
-  default:
-  - type: 'let'
-    var: 'playerCountText'
-    # ../en-US.restext:263 | "four"
-    expr: '"restext://Number_Four_Lower"'
 # ../.source/TheCostofDisease_Eng_v10.cs:14079
 - type: 'text'
   # ../en-US.restext:1027 | "The journey to the newly ..."
   value: 'restext://Gen2_Hospital_R2_Symposium_01_Arrival_Narrative_01'
-  lets:
-  - 'symposiumFieldText'
-  - 'playerCountText'
 # ../.source/TheCostofDisease_Eng_v10.cs:14088
 - type: 'break'
   style: 'paragraph'

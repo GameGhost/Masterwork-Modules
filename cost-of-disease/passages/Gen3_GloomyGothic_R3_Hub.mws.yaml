@@ -10,102 +10,6 @@ tags:
 - 'HUB'
 layout: 'hub_late'
 nodes:
-- type: 'switch'
-  on: 'spotABuilding'
-  cases:
-  - match: 'hardwareStore'
-    nodes:
-    - type: 'let'
-      var: 'spotABuildingText'
-      # ../en-US.restext:11 | "Hardware Store"
-      expr: '"restext://Building_HardwareStore"'
-  - match: 'wireService'
-    nodes:
-    - type: 'let'
-      var: 'spotABuildingText'
-      # ../en-US.restext:14 | "Wire Service"
-      expr: '"restext://Building_WireService"'
-  - match: 'bookStore'
-    nodes:
-    - type: 'let'
-      var: 'spotABuildingText'
-      # ../en-US.restext:9 | "Book Store"
-      expr: '"restext://Building_BookStore"'
-  - match: 'warehouse'
-    nodes:
-    - type: 'let'
-      var: 'spotABuildingText'
-      # ../en-US.restext:13 | "Warehouse"
-      expr: '"restext://Building_Warehouse"'
-  default:
-  - type: 'let'
-    var: 'spotABuildingText'
-    # ../en-US.restext:12 | "Pet Store"
-    expr: '"restext://Building_PetStore"'
-- type: 'switch'
-  on: 'spotBBuilding'
-  cases:
-  - match: 'hardwareStore'
-    nodes:
-    - type: 'let'
-      var: 'spotBBuildingText'
-      # ../en-US.restext:11 | "Hardware Store"
-      expr: '"restext://Building_HardwareStore"'
-  - match: 'wireService'
-    nodes:
-    - type: 'let'
-      var: 'spotBBuildingText'
-      # ../en-US.restext:14 | "Wire Service"
-      expr: '"restext://Building_WireService"'
-  - match: 'bookStore'
-    nodes:
-    - type: 'let'
-      var: 'spotBBuildingText'
-      # ../en-US.restext:9 | "Book Store"
-      expr: '"restext://Building_BookStore"'
-  - match: 'warehouse'
-    nodes:
-    - type: 'let'
-      var: 'spotBBuildingText'
-      # ../en-US.restext:13 | "Warehouse"
-      expr: '"restext://Building_Warehouse"'
-  default:
-  - type: 'let'
-    var: 'spotBBuildingText'
-    # ../en-US.restext:12 | "Pet Store"
-    expr: '"restext://Building_PetStore"'
-- type: 'switch'
-  on: 'spotCBuilding'
-  cases:
-  - match: 'hardwareStore'
-    nodes:
-    - type: 'let'
-      var: 'spotCBuildingText'
-      # ../en-US.restext:11 | "Hardware Store"
-      expr: '"restext://Building_HardwareStore"'
-  - match: 'wireService'
-    nodes:
-    - type: 'let'
-      var: 'spotCBuildingText'
-      # ../en-US.restext:14 | "Wire Service"
-      expr: '"restext://Building_WireService"'
-  - match: 'bookStore'
-    nodes:
-    - type: 'let'
-      var: 'spotCBuildingText'
-      # ../en-US.restext:9 | "Book Store"
-      expr: '"restext://Building_BookStore"'
-  - match: 'warehouse'
-    nodes:
-    - type: 'let'
-      var: 'spotCBuildingText'
-      # ../en-US.restext:13 | "Warehouse"
-      expr: '"restext://Building_Warehouse"'
-  default:
-  - type: 'let'
-    var: 'spotCBuildingText'
-    # ../en-US.restext:12 | "Pet Store"
-    expr: '"restext://Building_PetStore"'
 # ../.source/TheCostofDisease_Eng_v10.cs:20192
 - type: 'assign'
   var: 'round'
@@ -144,10 +48,8 @@ nodes:
           then:
           # ../.source/TheCostofDisease_Eng_v10.cs:20219
           - type: 'text'
-            # ../en-US.restext:1201 | "_Place the {spotABuilding..."
+            # ../en-US.restext:1201 | "_Place the {BuildingName[..."
             value: 'restext://Gen3_GloomyGothic_R3_Hub_Directive_PlaceTile_SpotA'
-            lets:
-            - 'spotABuildingText'
           # ../.source/TheCostofDisease_Eng_v10.cs:20223
           - type: 'break'
         # ../.source/TheCostofDisease_Eng_v10.cs:20225
@@ -156,10 +58,8 @@ nodes:
           then:
           # ../.source/TheCostofDisease_Eng_v10.cs:20229
           - type: 'text'
-            # ../en-US.restext:1202 | "_Place the {spotBBuilding..."
+            # ../en-US.restext:1202 | "_Place the {BuildingName[..."
             value: 'restext://Gen3_GloomyGothic_R3_Hub_Directive_PlaceTile_SpotB'
-            lets:
-            - 'spotBBuildingText'
           # ../.source/TheCostofDisease_Eng_v10.cs:20233
           - type: 'break'
         # ../.source/TheCostofDisease_Eng_v10.cs:20235
@@ -168,10 +68,8 @@ nodes:
           then:
           # ../.source/TheCostofDisease_Eng_v10.cs:20239
           - type: 'text'
-            # ../en-US.restext:1203 | "_Place the {spotCBuilding..."
+            # ../en-US.restext:1203 | "_Place the {BuildingName[..."
             value: 'restext://Gen3_GloomyGothic_R3_Hub_Directive_PlaceTile_SpotC'
-            lets:
-            - 'spotCBuildingText'
           # ../.source/TheCostofDisease_Eng_v10.cs:20243
           - type: 'break'
     - if: 'winningFaction == "wolves" && vialUsedForChange'
@@ -200,10 +98,8 @@ nodes:
           then:
           # ../.source/TheCostofDisease_Eng_v10.cs:20357
           - type: 'text'
-            # ../en-US.restext:1201 | "_Place the {spotABuilding..."
+            # ../en-US.restext:1201 | "_Place the {BuildingName[..."
             value: 'restext://Gen3_GloomyGothic_R3_Hub_Directive_PlaceTile_SpotA'
-            lets:
-            - 'spotABuildingText'
           # ../.source/TheCostofDisease_Eng_v10.cs:20361
           - type: 'break'
         # ../.source/TheCostofDisease_Eng_v10.cs:20363
@@ -212,10 +108,8 @@ nodes:
           then:
           # ../.source/TheCostofDisease_Eng_v10.cs:20367
           - type: 'text'
-            # ../en-US.restext:1202 | "_Place the {spotBBuilding..."
+            # ../en-US.restext:1202 | "_Place the {BuildingName[..."
             value: 'restext://Gen3_GloomyGothic_R3_Hub_Directive_PlaceTile_SpotB'
-            lets:
-            - 'spotBBuildingText'
           # ../.source/TheCostofDisease_Eng_v10.cs:20371
           - type: 'break'
         # ../.source/TheCostofDisease_Eng_v10.cs:20373
@@ -224,10 +118,8 @@ nodes:
           then:
           # ../.source/TheCostofDisease_Eng_v10.cs:20377
           - type: 'text'
-            # ../en-US.restext:1203 | "_Place the {spotCBuilding..."
+            # ../en-US.restext:1203 | "_Place the {BuildingName[..."
             value: 'restext://Gen3_GloomyGothic_R3_Hub_Directive_PlaceTile_SpotC'
-            lets:
-            - 'spotCBuildingText'
 # Not in the source: this hub's Village Chronicle page has the Church that takes one of three amounts.
 - type: 'section'
   # ../en-US.restext:133 | "**Church**"

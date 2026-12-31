@@ -1,8 +1,7 @@
 # Masterwork-authored onboarding passage (not extractor output) — see CLAUDE.md in the repo root.
 # Near-duplicate of the original Preparations-TCOD passage (.source/), minus the assigns that pulled
 # the player names, player count and town name from app-injected `global:` values — the preceding
-# Setup_0x passages already set all of those directly through play. The playerCountText derivation
-# (switch on playerCount) is kept since it's a real derived value, not a global-sourced one.
+# Setup_0x passages already set all of those directly through play.
 # Continues to the original, unmodified Intro_01_Foreword — the existing module content takes over from
 # there.
 ---
@@ -12,32 +11,9 @@ passage_id: 'Intro_Preparations'
 title: 'restext://Preparations_Title'
 layout: 'narration'
 nodes:
-- type: 'switch'
-  on: 'playerCount'
-  cases:
-  - match: 2
-    nodes:
-    - type: 'let'
-      var: 'playerCountText'
-      # ../en-US.restext:265 | "two"
-      expr: '"restext://Number_Two_Lower"'
-  - match: 3
-    nodes:
-    - type: 'let'
-      var: 'playerCountText'
-      # ../en-US.restext:264 | "three"
-      expr: '"restext://Number_Three_Lower"'
-  - match: 4
-    nodes:
-    - type: 'let'
-      var: 'playerCountText'
-      # ../en-US.restext:263 | "four"
-      expr: '"restext://Number_Four_Lower"'
 - type: 'text'
   # ../en-US.restext:1517 | "Complete the standard set..."
   value: 'restext://Preparations_Directive_StandardSetup'
-  lets:
-  - 'playerCountText'
 - type: 'break'
   style: 'paragraph'
 - type: 'image'
