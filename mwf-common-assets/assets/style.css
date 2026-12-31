@@ -504,7 +504,7 @@ body {
 }
 
 /* The one scrollable region (setup only — narration/introduction's own .mws-passage-body is
-   position: fixed below, not a flex participant) — flex: 1 claims whatever's left after the header
+   position: fixed below, or a grid item on phones, not a flex participant) — flex: 1 claims whatever's left after the header
    inside the fixed 100vh box, and overflow-y: auto engages if a given setup passage's full content
    is taller than that. */
 .mws-passage.layout-player_setup .mws-passage-body {
@@ -786,9 +786,61 @@ body {
 .mws-image.style-progress-label-8 { left: calc((100vw - 80px) / 100vw * 66.5vw + 40px) }
 .mws-image.style-progress-label-9 { left: calc((100vw - 80px) / 100vw * 73.1vw + 40px) }
 
+/* ── Phones, upright or on their side: narration/introduction titles ──────
+ * A title often takes two or three lines here, so the paper and its text follow the title instead of
+ * starting at a fixed distance from the top: the title is the grid's first row, the paper and text its
+ * second. The row's minimum is a one-line title and its margin (49px). With it, the px values below put
+ * the paper and text exactly where the fixed offsets above do, so change the two together. 100dvh, not
+ * 100vh, so the last lines stay above a mobile browser's own toolbar. */
+@media (max-width: 45.99rem), (max-height: 30rem) {
+    .mws-passage.layout-narration,
+    .mws-passage.layout-introduction {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: minmax(49px, auto) minmax(0, 1fr);
+        height: 100dvh;
+    }
+
+    .mws-passage.layout-narration > .mws-layout-header,
+    .mws-passage.layout-introduction > .mws-layout-header,
+    .mws-passage.layout-narration > .mws-passage-header,
+    .mws-passage.layout-introduction > .mws-passage-header {
+        grid-area: 1 / 1;
+    }
+
+    /* Only for enlarged text on the smallest screens: a title stops pushing the text down once it takes
+       this much of the height, or it would leave no room to read in. */
+    .mws-passage.layout-narration > .mws-passage-header,
+    .mws-passage.layout-introduction > .mws-passage-header {
+        max-height: min(45dvh, 100dvh - 265px);
+    }
+
+    .mws-passage.layout-narration > .mws-layout-footer,
+    .mws-passage.layout-introduction > .mws-layout-footer {
+        grid-area: 2 / 1;
+    }
+
+    /* Absolute in a grid: its containing block is the second row. The end lines are needed, since
+       without them it reaches the passage's padding edge. */
+    .mws-passage.layout-narration::before,
+    .mws-passage.layout-introduction::before {
+        position: absolute;
+        grid-area: 2 / 1 / 3 / 2;
+        inset: -14px 6px -15px;
+    }
+
+    .mws-passage.layout-narration .mws-passage-body,
+    .mws-passage.layout-introduction .mws-passage-body {
+        position: relative;
+        grid-area: 2 / 1;
+        inset: auto;
+        margin: 46px 45px 30px 55px;
+    }
+}
+
 /* ── Narrow viewport (§1.1's alternate treatment) ─────────────────────────
  * Below the app's existing 48rem breakpoint — only what genuinely differs from wide (everything
- * else, including the fixed chrome and the scroll architecture above, is already unconditional):
+ * else, including the fixed chrome, is above):
  * side/bottom padding drop to 0 (top clearance for the chrome bar stays); setup's body needs
  * `align-items: center` because a flex container ignores `text-align` (that only centers inline
  * content inside a block box), so flex's own default (`align-items: stretch`, which degrades to
@@ -834,13 +886,12 @@ body {
     .mws-passage.layout-introduction::before {
         left: 0;
         right: 0;
-        width: 100vw - 72px;
     }
 
     .mws-passage.layout-narration .mws-passage-body,
     .mws-passage.layout-introduction .mws-passage-body {
-        left: 49px;
-        right: 39px;
+        margin-left: 49px;
+        margin-right: 39px;
     }
 
     /* transform applies to the already-rendered box (border-image included) the same way it did to
@@ -1551,20 +1602,38 @@ body {
     font-style: normal;
 }
 
+/* The bottom of the box, --setup-fade high, always fades out, and the text ends that far above it. So the
+   fade shows only over text that continues below: at the end of the text, or when it all fits, there's
+   nothing there to fade. It's taller than a gap between paragraphs, which would otherwise hide it. Part
+   of that space is the container's own 1em of padding. The mask's first layer keeps the scrollbar
+   whole. */
 .mws-popup-overlay.layout-setup > .mws-popup-container > .mws-popup-content {
+    --setup-fade: 3rem;
     max-height: 18rem;
     overflow-y: auto;
     color: #2b2016;
     padding-left: 9rem;
+    padding-bottom: var(--setup-fade);
+    margin-bottom: -1em;
+    -webkit-mask-image: linear-gradient(#000, #000), linear-gradient(to top, transparent, #000 var(--setup-fade));
+    mask-image: linear-gradient(#000, #000), linear-gradient(to top, transparent, #000 var(--setup-fade));
+    -webkit-mask-size: 0.35rem 100%, 100% 100%;
+    mask-size: 0.35rem 100%, 100% 100%;
+    -webkit-mask-position: right, left;
+    mask-position: right, left;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
 }
 
-/* Narrow: same "pinned near the top, 94vw-wide" treatment as `note`'s identical breakpoint above —
-   see that rule's own comment for why (position doesn't jump around as content length changes). */
-@media (max-width: 45.99rem) {
+/* Narrow: the text goes below the picture instead of beside it. Upright only: a phone on its side has
+   the width for both, and not the height to stack them. */
+@media (max-width: 45.99rem) and (orientation: portrait) {
     .mws-popup-overlay.layout-setup > .mws-popup-container > .mws-popup-content {
         max-height: 88vh;
         padding-left: 0rem;
-        padding-top: 6rem;
+        /* Down to the picture's bottom edge (9rem) from the container's own 2.5em padding. A margin,
+           not padding, which would scroll and let the text pass under the picture. */
+        margin-top: calc(9rem - 2.5em);
     }
 }
 
@@ -2014,8 +2083,8 @@ body {
 
 /* The nested countdown_action popup's own trigger button ("Start Bidding"/"Cast Vote") renders
    inline within this content, in its normal (unopened) closed state — matches the reference's
-   green "START BIDDING" button sitting directly below the instructions text. Reuses the shared
-   button sizing block and the green variant image (see that block's own comment). */
+   green "START BIDDING" button sitting directly below the instructions text. Same size and
+   art as the shared green button (see that block's own comment), with smaller text. */
 .mws-popup-overlay.layout-countdown_instructions .mws-popup-trigger.style-countdown-trigger {
     display: inline-flex;
     align-items: center;
@@ -2023,7 +2092,8 @@ body {
     width: 13rem;
     aspect-ratio: 17 / 6;
     flex-shrink: 0;
-    padding: 0;
+    /* Keeps a long label off the art's frame: it takes a second line instead. */
+    padding: 0 1.25rem;
     background-image: url(image://inputs/button_green);
     background-size: 100%;
     background-repeat: no-repeat;
@@ -2031,10 +2101,12 @@ body {
     border: none;
     border-radius: 0;
     appearance: none;
+    font-family: 'Germania One', 'Averia Gruesa Libre', 'Averia Libre', serif;
     font-weight: 700;
     font-size: 1.2rem;
-    line-height: 1rem;
+    line-height: 1.2;
     letter-spacing: 0.02rem;
+    text-wrap: balance;
     text-align: center;
     text-transform: uppercase;
     cursor: pointer;
@@ -2190,6 +2262,12 @@ body {
     color: #2b2016;
     text-align: center;
     overflow: visible;
+}
+
+/* « Fin de la manche » is wider than the button at the shared size. */
+.mws-popup-overlay.layout-end_of_round:lang(fr) .mws-popup-okay {
+    font-size: 1.3rem;
+    letter-spacing: 0.05rem;
 }
 
 /* Clock icon as a title-adjacent ::before, not a separate `header:` region node — {icon:...} can
