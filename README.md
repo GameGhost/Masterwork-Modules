@@ -52,3 +52,10 @@ in the Masterwork repo for the full format spec.
 
 See `CLAUDE.md` at this repo's root for the full repo layout, extraction commands, template
 passages, mechanical changes, and `.mwm` bundling details.
+
+## Licence
+
+This project's own content is under CC BY-NC-SA 4.0, and its scripts and tools are under AGPL-3.0.
+*My Father's Work* itself, including the official text, art and audio in these modules, belongs to its
+respective owners and isn't ours to license. See [`LICENSE.md`](LICENSE.md) for what each licence covers
+and [`NOTICE.md`](NOTICE.md) for where the material came from.

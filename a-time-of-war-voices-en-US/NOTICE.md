@@ -6,7 +6,10 @@ release for *My Father's Work*:
 
 <https://renegadegamestudios.com/blog/my-fathers-work-app-update-community-resources/>
 
-Per that release, individual files may be copied and modified as needed.
+The release page names no licence. It says the files are released "so that interested community
+members can continue companion app development efforts independently". Until Renegade Game Studios
+states terms, this project treats the material as CC BY-NC-SA 4.0: credited, non-commercial and shared
+alike. That is this project's own working assumption, not a licence Renegade Game Studios has given.
 
 - `male/<slug>.ogg` comes from `Assets/SFX/Male VO oggs/<clip>.ogg` in that release.
 - `female/<slug>.ogg` comes from `Assets/SFX/female Takes VO oggs/<clip>.ogg`.

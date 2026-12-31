@@ -48,16 +48,15 @@ Masterwork-Modules/
 
 ## Licensing
 
-Module content in this repo (passages, layout chrome, per-module assets, manifests) is
-project-internal — original MWS content, even though it was derived by running the extractor
-against Renegade Game Studios' own Cradle source. The one exception is each module's own
-`.source/*.cs` file — the canonical Cradle source extraction reads from. That file comes from RGS's
-own community-resources release for *My Father's Work* (the same release, same archive/link, that
-`Masterwork/src/Masterwork.App.Theme.MyFathersWork/NOTICE.md` documents for the app's theme
-assets) — see this repo's own `NOTICE.md` for the full citation. Per that release, individual files
-may be copied and modified as needed. Still: **never commit `.source/*.cs` (or any other CC BY-NC-SA
-reference material, beyond that specific release) to the `Masterwork` code repo** — that repo's own
-licensing rule is narrower and doesn't carry this exception.
+The official scenarios' text, art and audio come from Renegade Game Studios' community-resources
+release for *My Father's Work*, or were converted from it. Each module's `.source/*.cs` file is the
+release's own Cradle script. The release names no licence, so this project treats the material as
+CC BY-NC-SA 4.0 as a working assumption: never write that RGS licensed it that way. `NOTICE.md` has the
+citation, the reasoning and what is this project's own work. `LICENSE.md` licenses
+only that own work: CC BY-NC-SA 4.0 for content, AGPL-3.0 for scripts and tools.
+
+**Never commit `.source/*.cs`, or any other reference material, to the `Masterwork` code repo.** That
+repo's own rule is narrower: only individual files it uses, each with a provenance note.
 
 ---
 
@@ -80,6 +79,7 @@ Each module directory (e.g. `cost-of-disease/`) follows the same shape:
 | `.source/terms.{locale}.yaml` | generated, then hand-reviewed | The scenario terms, mined once by `tools/translate-verify` from its existing translation |
 | `.source/drafts.{locale}.json` | hand-maintained (optional) | Earlier translations from another source (the Unity app's French, say), with their origin; revised for strings the locale file lacks |
 | `.source/_reconcile-report.{locale}.md`, `.source/_translate-report.{locale}.md` | generated | Reconciliation and translate-verify reports. A package's strings outside restext (manifest metadata, stylesheet labels) have their own report: `_translate-report.{locale}.manifest.md` beside a restext report, else `_translate-report.{locale}.md`. An asset pack keeps its report in `.source/` too |
+| `NOTICE.md` | hand-maintained | Where the module's content comes from and its terms, for whoever has only the packaged bundle. Packed by convention, as `mwf-common-assets` and the voice packs' are; the repo-level one isn't. Font licences go beside the fonts as `.txt`, which is packed as an asset |
 | `{module}.mwproj` | hand-maintained | The project file: which module checks packing and `ModulePacker check` run, and how strictly (`docs/module-project.md` in the code repo). The correctness checks `undeclared-variable`, `variable-type`, `stored-text` and `duplicate-seed-key` are at `error`. The text, timeline and upkeep checks (`fragment-join`, `literal-text`, `snapshot-label-fallback`, `in-place-popup-write`, `unreachable-passage`, `stale-preview` and `orphan-note`) are at `error` in the template too, and default to `warning` until a scenario's review raises them. The passage checks `passage-id-key-form` and `passage-file-name` are at `error` too. The five key and variable naming checks are at `error`, since the rename batches (`renames/`) finished every module; a new module starts them at `warning`, so their counts track its renames still to do. A passage exempts itself from a check with `suppress:`, with a comment saying why. Never packaged |
 | `.source/*.cs` | extraction input | The canonical Cradle complete-class C# source this module is extracted from — from RGS's community-resources release, see Licensing above and `NOTICE.md` |
 | `.source/en-US.common.restext` | hand-maintained | Curated `Key=Value` file giving *stable* names to strings that would otherwise get an auto-renumbered `Common_NNN` id (fed to `--common-restext`). Any hand-authored passage referencing a Common string should use one of these curated names. Lives in `.source/` because, like the Cradle source itself, it's an extraction *input*, not output — but unlike the `.cs` file it's hand-maintained, original content |
