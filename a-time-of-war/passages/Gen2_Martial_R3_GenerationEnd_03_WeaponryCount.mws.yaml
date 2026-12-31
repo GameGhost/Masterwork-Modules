@@ -8,16 +8,6 @@ tags:
 - 'END'
 layout: 'narration'
 nodes:
-- type: 'let'
-  var: 'winningFactionText'
-  # ../en-US.restext:271 | Faction_UnifiedMonarchists | "Unified Monarchists"
-  # ../en-US.restext:259 | Faction_Separatists | "Separatists"
-  expr: 'winningFaction == "unifiedMonarchists" ? "restext://Faction_UnifiedMonarchists" : "restext://Faction_Separatists"'
-- type: 'let'
-  var: 'losingFactionText'
-  # ../en-US.restext:271 | Faction_UnifiedMonarchists | "Unified Monarchists"
-  # ../en-US.restext:259 | Faction_Separatists | "Separatists"
-  expr: 'losingFaction == "unifiedMonarchists" ? "restext://Faction_UnifiedMonarchists" : "restext://Faction_Separatists"'
 # Two to four Experiments with two players, and one more for each further player.
 - type: 'let'
   var: '_rnd_advancedWeaponryThreshold'
@@ -25,22 +15,18 @@ nodes:
 - type: 'text'
   # ../en-US.restext:1509 | "It appeared that the cont..."
   value: 'restext://Gen2_Martial_R3_GenerationEnd_03_WeaponryCount_Narrative'
-  lets:
-  - 'losingFactionText'
 - type: 'break'
   style: 'paragraph'
 - type: 'text'
   # ../en-US.restext:1510 | "**Count the number of com..."
   value: 'restext://Gen2_Martial_R3_GenerationEnd_03_WeaponryCount_Directive'
   lets:
-  - 'winningFactionText'
-  - 'losingFactionText'
   - '_rnd_advancedWeaponryThreshold'
 - type: 'break'
   style: 'paragraph'
 - type: 'popup'
   layout: 'end_of_generation'
-  # ../en-US.restext:1511 | "Click here if the {losing..."
+  # ../en-US.restext:1511 | "Click here if the {Factio..."
   label: 'restext://Gen2_Martial_R3_GenerationEnd_03_WeaponryCount_Choice_LosingFactionSucceeded'
   target: '${losingFaction == "unifiedMonarchists" ? "Gen3_MonarchReign_R1_Intro_01_HeavyIsTheCrown" : "Gen3_Peace_R1_Intro_01_PeaceThroughWar"}' # ./Gen3_MonarchReign_R1_Intro_01_HeavyIsTheCrown.mws.yaml, ./Gen3_Peace_R1_Intro_01_PeaceThroughWar.mws.yaml
   # ../en-US.restext:275 | "Close"
@@ -61,7 +47,7 @@ nodes:
   style: 'paragraph'
 - type: 'popup'
   layout: 'end_of_generation'
-  # ../en-US.restext:1512 | "Click here if the {winnin..."
+  # ../en-US.restext:1512 | "Click here if the {Factio..."
   label: 'restext://Gen2_Martial_R3_GenerationEnd_03_WeaponryCount_Choice_WinningFactionDefended'
   target: '${winningFaction == "unifiedMonarchists" ? "Gen3_MonarchReign_R1_Intro_01_HeavyIsTheCrown" : "Gen3_Peace_R1_Intro_01_PeaceThroughWar"}' # ./Gen3_MonarchReign_R1_Intro_01_HeavyIsTheCrown.mws.yaml, ./Gen3_Peace_R1_Intro_01_PeaceThroughWar.mws.yaml
   # ../en-US.restext:275 | "Close"

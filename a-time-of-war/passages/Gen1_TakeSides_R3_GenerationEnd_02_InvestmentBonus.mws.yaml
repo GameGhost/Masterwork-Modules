@@ -2,33 +2,21 @@
 ---
 format: 'mws/0.7'
 passage_id: 'Gen1_TakeSides_R3_GenerationEnd_02_InvestmentBonus'
-title: '{titleText}'
+title: '{InvestmentBonusTitle[[competitiveBonus]]}'
 layout: 'narration'
 nodes:
-- type: 'let'
-  var: 'titleText'
-  # ../en-US.restext:952 | "Wealth Bonus"
-  expr: '"restext://Gen1_TakeSides_R3_GenerationEnd_02_InvestmentBonus_Title_WealthBonus"'
 # ../.source/ATimeofWar_Eng_v8.cs:14200
 - type: 'switch'
   on: 'competitiveBonus'
   cases:
   - match: 'knowledge'
     nodes:
-    - type: 'let'
-      var: 'titleText'
-      # ../en-US.restext:950 | "Knowledge Bonus"
-      expr: '"restext://Gen1_TakeSides_R3_GenerationEnd_02_InvestmentBonus_Title_KnowledgeBonus"'
     # ../.source/ATimeofWar_Eng_v8.cs:14208
     - type: 'text'
       # ../en-US.restext:953 | "All players count up the ..."
       value: 'restext://Gen1_TakeSides_R3_GenerationEnd_02_InvestmentBonus_Directive_KnowledgeBonus'
   - match: 'ingredients'
     nodes:
-    - type: 'let'
-      var: 'titleText'
-      # ../en-US.restext:951 | "Ingredient Bonus"
-      expr: '"restext://Gen1_TakeSides_R3_GenerationEnd_02_InvestmentBonus_Title_IngredientBonus"'
     # ../.source/ATimeofWar_Eng_v8.cs:14230
     - type: 'text'
       # ../en-US.restext:955 | "All players count up the ..."

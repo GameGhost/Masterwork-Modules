@@ -10,11 +10,6 @@ tags:
 - 'HUB'
 layout: 'hub_middle'
 nodes:
-- type: 'let'
-  var: 'losingFactionCrestText'
-  # ../en-US.restext:293 | Crest_Sickle | "Sickle"
-  # ../en-US.restext:292 | Crest_Shield | "Shield"
-  expr: 'losingFactionCrest == "sickle" ? "restext://Crest_Sickle" : "restext://Crest_Shield"'
 # ../.source/ATimeofWar_Eng_v8.cs:9830
 - type: 'assign'
   var: 'round'
@@ -33,15 +28,11 @@ nodes:
     - type: 'text'
       # ../en-US.restext:75 | "Ignore any {icon:angrymob..."
       value: 'restext://Directive_IgnoreMobIconsLosingFactionCrestStays_BuildVanityEstateUpgrade'
-      lets:
-      - 'losingFactionCrestText'
     else:
     # ../.source/ATimeofWar_Eng_v8.cs:9865
     - type: 'text'
       # ../en-US.restext:76 | "Ignore any {icon:angrymob..."
       value: 'restext://Directive_IgnoreMobIconsLosingFactionCrestStays_TakePerformExperimentAction'
-      lets:
-      - 'losingFactionCrestText'
 # ../.source/ATimeofWar_Eng_v8.cs:9870
 - type: 'break'
   style: 'paragraph'

@@ -7,6 +7,9 @@ format: 'mwtest/0.1'
 tests:
 - name: 'Voting for a Barracks builds it'
   start: Gen1_TakeSides_R2_BarracksVote_02_Result
+  vars:
+    winningFaction: 'separatists'
+    losingFaction: 'unifiedMonarchists'
   steps:
   - follow: Gen1_TakeSides_R2_BarracksVote_02_Result_Choice_YAY
   - expect:
@@ -17,6 +20,9 @@ tests:
 
 - name: 'Voting against a Barracks does not'
   start: Gen1_TakeSides_R2_BarracksVote_02_Result
+  vars:
+    winningFaction: 'separatists'
+    losingFaction: 'unifiedMonarchists'
   steps:
   - follow: Gen1_TakeSides_R2_BarracksVote_02_Result_Choice_NAY
   - expect:
