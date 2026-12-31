@@ -27,4 +27,4 @@ assumes for it.
 
 The fonts in `mwf-common-assets/assets/fonts/` are other people's work too: Averia Libre, Averia Gruesa
 Libre and Germania One, from Google Fonts, under the
-[SIL Open Font License](https://openfontlicense.org).
+[SIL Open Font License](https://openfontlicense.org). Their licence files are beside them.

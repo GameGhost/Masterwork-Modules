@@ -1,10 +1,8 @@
 # The Cost of Disease
 
-Extracted MWS module for *The Cost of Disease*, one of the scenario scripts for the boardgame
-*My Father's Work* (Renegade Game Studios). It was converted from the `.source/` Cradle file, which
-comes from Renegade's community-resources release. See the repo-level `NOTICE.md` for its provenance
-and the terms this project assumes. Never commit `.source/` to the
-[Masterwork](https://github.com/GameGhost/Masterwork) code repo.
+MWS module for *The Cost of Disease*, one of the scenario scripts for the boardgame *My Father's Work*
+(Renegade Game Studios), extracted from the Cradle source in `.source/` and now maintained by hand.
+See the repo-level `CLAUDE.md` for the module layout and the licensing boundary.
 
 ## Layout
 
