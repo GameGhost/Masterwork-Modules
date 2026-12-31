@@ -10,13 +10,19 @@ and the same archive/link that `Masterwork` (the code repo)'s
 
 <https://renegadegamestudios.com/blog/my-fathers-work-app-update-community-resources/>
 
-Per that release, individual files may be copied and modified as needed. This repo keeps each
-module's own copy of just the script(s) it's extracted from, not the full archive.
+The release page names no licence. It says the files are released "so that interested community
+members can continue companion app development efforts independently". Until Renegade Game Studios
+states terms, this project treats the material as CC BY-NC-SA 4.0: credited, non-commercial and shared
+alike. That is this project's own working assumption, not a licence Renegade Game Studios has given.
 
-Everything else in a module directory — extracted/hand-authored passages, layout chrome,
-module-specific assets, manifests, and the packaged `.mwm` bundles — is this project's
-own original content, not derived from the RGS release above, apart from the official French in
-`fr.restext` (see French text below). `.mwm` bundles never include
+This repo keeps each module's own copy of just the script(s) it's extracted from, not the full archive.
+
+The official scenarios' passages and English text were converted from those scripts, so they derive
+from the release too, as do the official French in `fr.restext` (see French text below), the audio (see
+Audio assets below) and the game's artwork. The conversion to MWS, later edits, hand-authored passages
+and layouts, and translations written for this project are its own work, but that gives it no rights to
+the text and art underneath, which belong to their respective owners. `LICENSE.md` gives the
+licence for this project's own work. `.mwm` bundles never include
 `.source/` (see `ModulePackage.WriteToBytes` in the code repo), so a packaged module never
 redistributes the Cradle script itself, only Masterwork's own MWS conversion of it.
 

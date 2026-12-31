@@ -48,16 +48,15 @@ Masterwork-Modules/
 
 ## Licensing
 
-Module content in this repo (passages, layout chrome, per-module assets, manifests) is
-project-internal — original MWS content, even though it was derived by running the extractor
-against Renegade Game Studios' own Cradle source. The one exception is each module's own
-`.source/*.cs` file — the canonical Cradle source extraction reads from. That file comes from RGS's
-own community-resources release for *My Father's Work* (the same release, same archive/link, that
-`Masterwork/src/Masterwork.App.Theme.MyFathersWork/NOTICE.md` documents for the app's theme
-assets) — see this repo's own `NOTICE.md` for the full citation. Per that release, individual files
-may be copied and modified as needed. Still: **never commit `.source/*.cs` (or any other CC BY-NC-SA
-reference material, beyond that specific release) to the `Masterwork` code repo** — that repo's own
-licensing rule is narrower and doesn't carry this exception.
+The official scenarios' text, art and audio come from Renegade Game Studios' community-resources
+release for *My Father's Work*, or were converted from it. Each module's `.source/*.cs` file is the
+release's own Cradle script. The release names no licence, so this project treats the material as
+CC BY-NC-SA 4.0 as a working assumption: never write that RGS licensed it that way. `NOTICE.md` has the
+citation, the reasoning and what is this project's own work. `LICENSE.md` licenses
+only that own work: CC BY-NC-SA 4.0 for content, AGPL-3.0 for scripts and tools.
+
+**Never commit `.source/*.cs`, or any other reference material, to the `Masterwork` code repo.** That
+repo's own rule is narrower: only individual files it uses, each with a provenance note.
 
 ---
 

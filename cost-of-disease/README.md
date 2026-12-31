@@ -1,11 +1,10 @@
 # The Cost of Disease
 
 Extracted MWS module for *The Cost of Disease*, one of the scenario scripts for the boardgame
-*My Father's Work* (Renegade Game Studios). This module's own content (passages, layout
-chrome, assets) is project-internal to this repo. The `.source/` Cradle file it's extracted from is
-CC BY-NC-SA 4.0 (derived from the original app's own scripts) — see the repo-level `CLAUDE.md` for
-the full licensing boundary (never commit `.source/` or anything CC BY-NC-SA-derived to the
-[Masterwork](https://github.com/GameGhost/Masterwork) code repo).
+*My Father's Work* (Renegade Game Studios). It was converted from the `.source/` Cradle file, which
+comes from Renegade's community-resources release. See the repo-level `NOTICE.md` for its provenance
+and the terms this project assumes. Never commit `.source/` to the
+[Masterwork](https://github.com/GameGhost/Masterwork) code repo.
 
 ## Layout
 
@@ -18,7 +17,7 @@ the full licensing boundary (never commit `.source/` or anything CC BY-NC-SA-der
 | `_variables.yaml` | extracted, then hand-maintained | The session variables extraction discovered, with their types and defaults. The template's are in `variables/template-*.yaml` |
 | `en-US.restext` | extracted, then hand-maintained | English strings (`Key=Value`, one per line), including the template's `Setup_*` and `FinalScoring_*` |
 | `.source/en-US.common.restext` | hand-maintained | Curated `Key=Value` file giving *stable* names to strings that would otherwise get an auto-renumbered `Common_NNN` id on every re-extraction (fed to `--common-restext`, note the `.source/` path — not the module root). Any hand-authored passage referencing a Common string should use one of these curated names, not a raw `Common_NNN` |
-| `.source/TheCostofDisease_Eng_v10.cs` | extraction input | The Cradle 2.0.2.0 complete-class C# source this module is extracted from — CC BY-NC-SA, never commit to the code repo. This is the sole canonical copy re-extraction reads from |
+| `.source/TheCostofDisease_Eng_v10.cs` | extraction input | The Cradle 2.0.2.0 complete-class C# source this module is extracted from. Never commit it to the code repo. This is the sole canonical copy re-extraction reads from |
 
 373 passages: 361 extracted, and 12 hand-authored ones (the 11 from the template and
 `Intro_Preparations`).
