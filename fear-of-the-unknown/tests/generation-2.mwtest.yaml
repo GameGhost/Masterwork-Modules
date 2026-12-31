@@ -281,7 +281,7 @@ tests:
   vars: { playerCount: 3, players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }, townName: 'Rookford', killedTownsperson: 'butcher', apprenticeSuspect: 'butchersApprentice' }
   steps:
   - expect:
-      shows: [Gen2_Foreign_R1_Intro_06_GameOfHexes_Narrative_TwoOrThreePlayers, { key: Gen2_Foreign_R1_Intro_06_GameOfHexes_Narrative_HexTest_TwoOrThreePlayers, with: { apprenticeText: 'restext://Townsperson_ButchersApprentice' } }]
+      shows: [Gen2_Foreign_R1_Intro_06_GameOfHexes_Narrative_TwoOrThreePlayers, { key: Gen2_Foreign_R1_Intro_06_GameOfHexes_Narrative_HexTest_TwoOrThreePlayers, with: { apprenticeSuspect: 'butchersApprentice' } }, Townsperson_ButchersApprentice]
       hides: [Gen2_Foreign_R1_Intro_06_GameOfHexes_Narrative_FourOrMorePlayers]
 
 - name: 'Foreign, introduction: with four players, one of them is cursed'
@@ -296,13 +296,13 @@ tests:
   start: Gen2_Foreign_R1_Hub
   vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, firstHexedLocation: 'laborersUnion' }
   steps:
-  - expect: { shows: [{ key: Gen2_Foreign_R1_Hub_Directive_02, with: { playerCountText: 'restext://Number_Two_Lower' } }], hides: [Directive_3Player_PassMarker] }
+  - expect: { shows: [{ key: Gen2_Foreign_R1_Hub_Directive_02, with: { playerCount: 2 } }, Number_Two_Lower], hides: [Directive_3Player_PassMarker] }
 
 - name: 'Foreign, round 1: with three players, one Key to the City is enough'
   start: Gen2_Foreign_R1_Hub
   vars: { playerCount: 3, players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }, firstHexedLocation: 'laborersUnion' }
   steps:
-  - expect: { shows: [{ key: Gen2_Foreign_R1_Hub_Directive_02, with: { playerCountText: 'restext://Number_Three_Lower' } }, Directive_3Player_PassMarker] }
+  - expect: { shows: [{ key: Gen2_Foreign_R1_Hub_Directive_02, with: { playerCount: 3 } }, Number_Three_Lower, Directive_3Player_PassMarker] }
 
 - name: 'Foreign, round 1: with the Church hexed, there are no rumors'
   start: Gen2_Foreign_R1_Hub
@@ -394,13 +394,13 @@ tests:
   vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, witch: 'apprentice', secondHexLocation: { A: 'park', B: 'park' } }
   draws: { Gen2_Foreign_R1_Hex_02_Placement_ApprenticeSecondHexLocation: ['cemetery', 'park', 'buildersOffice'] }
   steps:
-  - expect: { vars: { secondHexedLocation: 'cemetery' }, shows: [{ key: Gen2_Foreign_R1_Hex_02_Placement_Directive, with: { hexedLocationText: 'restext://Location_Cemetery' } }] }
+  - expect: { vars: { secondHexedLocation: 'cemetery' }, shows: [{ key: Gen2_Foreign_R1_Hex_02_Placement_Directive, with: { secondHexedLocation: 'cemetery' } }, Location_Cemetery] }
 
 - name: 'Foreign, round 2: a rumor tells where the apprentice is hexing, and the Memorial''s rules lead back to round 2'
   start: Gen2_Foreign_R2_RumorMill_02_Rumor
   vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, apprenticeSuspect: 'blacksmithsApprentice', apprenticeSecondHexLocation: 'buildersOffice', secondHexedLocation: 'park', investigatedSuspect: 'apprentice' }
   steps:
-  - expect: { shows: [{ key: Narrative_WitnessedHexing, with: { suspectText: 'restext://Townsperson_BlacksmithsApprentice', hexLocationText: 'restext://Location_BuildersOffice' } }] }
+  - expect: { shows: [{ key: Narrative_WitnessedHexing, with: { suspectText: 'restext://Townsperson_BlacksmithsApprentice', hexLocation: 'buildersOffice' } }, Location_BuildersOffice] }
   - follow: Click_ToContinue
   - expect: { passage: Gen2_Foreign_R2_Hub }
   - follow: { target: Gen2_Foreign_TownHallRules }

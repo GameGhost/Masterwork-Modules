@@ -9,26 +9,6 @@ nodes:
 - type: 'assign'
   var: 'asylumProgram'
   expr: '["laborUnion", "keyToTheAsylum", "asylumShare"].shuffled("Gen2_Creature_R2_AsylumInvestment_01_Appeal_AsylumProgram")[0]'
-- type: 'switch'
-  on: 'asylumProgram'
-  cases:
-  - match: 'laborUnion'
-    nodes:
-    - type: 'let'
-      var: 'asylumProgramText'
-      # ../en-US.restext:282 | "Asylum Labor Union"
-      expr: '"restext://AsylumProgram_AsylumLaborUnion"'
-  - match: 'keyToTheAsylum'
-    nodes:
-    - type: 'let'
-      var: 'asylumProgramText'
-      # ../en-US.restext:297 | "Key to the Asylum"
-      expr: '"restext://AsylumProgram_KeyToTheAsylum"'
-  default:
-  - type: 'let'
-    var: 'asylumProgramText'
-    # ../en-US.restext:449 | "Asylum Share"
-    expr: '"restext://AsylumProgram_AsylumShare"'
 - type: 'include_passage'
   target: 'Shared_NextDate' # ./Shared_NextDate.mws.yaml
 # ../.source/FearoftheUnknown_Eng_v15.cs:4076
@@ -68,5 +48,5 @@ nodes:
   content:
   # ../.source/FearoftheUnknown_Eng_v15.cs:4105
   - type: 'text'
-    # ../en-US.restext:508 | "Retrieve the **{asylumPro..."
+    # ../en-US.restext:508 | "Retrieve the **{AsylumPro..."
     value: 'restext://Gen2_Creature_R2_AsylumInvestment_01_Appeal_Directive'

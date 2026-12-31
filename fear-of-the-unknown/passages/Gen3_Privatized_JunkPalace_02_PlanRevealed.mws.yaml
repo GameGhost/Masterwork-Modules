@@ -6,16 +6,6 @@ passage_id: 'Gen3_Privatized_JunkPalace_02_PlanRevealed'
 title: 'restext://Gen3_Privatized_JunkPalace_02_PlanRevealed_Title'
 layout: 'narration'
 nodes:
-- type: 'let'
-  var: 'wardenName'
-  # ../en-US.restext:315 | Warden_TheButcher | "The Butcher"
-  # ../en-US.restext:524 | Warden_TheBloodsmith | "The Bloodsmith"
-  expr: 'warden == "butcher" ? "restext://Warden_TheButcher" : "restext://Warden_TheBloodsmith"'
-- type: 'let'
-  var: 'junkPalacePenaltyText'
-  # ../en-US.restext:525 | Gen3_Privatized_R1_Intro_01_ConductingBusiness_JunkPalacePenalty_1 | "Lose 5VP."
-  # ../en-US.restext:526 | Gen3_Privatized_R1_Intro_01_ConductingBusiness_JunkPalacePenalty_2 | "Discard a Vanity Estate U..."
-  expr: 'junkPalacePenalty == "vpLoss" ? "restext://Gen3_Privatized_R1_Intro_01_ConductingBusiness_JunkPalacePenalty_1" : "restext://Gen3_Privatized_R1_Intro_01_ConductingBusiness_JunkPalacePenalty_2"'
 # ../.source/FearoftheUnknown_Eng_v15.cs:33635
 - type: 'text'
   # ../en-US.restext:2019 | "**Carefully pick up the S..."
@@ -74,7 +64,7 @@ nodes:
       style: 'paragraph'
     # ../.source/FearoftheUnknown_Eng_v15.cs:33674
     - type: 'text'
-      value: '{junkPalacePenaltyText}'
+      value: '{JunkPalacePenaltyEffect[[junkPalacePenalty]]}'
     # ../.source/FearoftheUnknown_Eng_v15.cs:33675
     - type: 'break'
       style: 'paragraph'

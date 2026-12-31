@@ -7,31 +7,6 @@ passage_id: 'Gen3_Privatized_R1_HostileTakeover_05_AsylumProgramFate'
 title: '{donationOutcome == "asylum" ? "restext://Gen3_Privatized_R1_HostileTakeover_05_AsylumProgramFate_Title_AsylumReceivedMore" : "restext://Gen3_Privatized_R1_HostileTakeover_05_AsylumProgramFate_Title_CountReceivedMore"}'
 layout: 'narration'
 nodes:
-- type: 'switch'
-  on: 'asylumProgram'
-  cases:
-  - match: 'laborUnion'
-    nodes:
-    - type: 'let'
-      var: 'asylumProgramText'
-      # ../en-US.restext:282 | "Asylum Labor Union"
-      expr: '"restext://AsylumProgram_AsylumLaborUnion"'
-  - match: 'keyToTheAsylum'
-    nodes:
-    - type: 'let'
-      var: 'asylumProgramText'
-      # ../en-US.restext:297 | "Key to the Asylum"
-      expr: '"restext://AsylumProgram_KeyToTheAsylum"'
-  default:
-  - type: 'let'
-    var: 'asylumProgramText'
-    # ../en-US.restext:449 | "Asylum Share"
-    expr: '"restext://AsylumProgram_AsylumShare"'
-- type: 'let'
-  var: 'wardenName'
-  # ../en-US.restext:315 | Warden_TheButcher | "The Butcher"
-  # ../en-US.restext:524 | Warden_TheBloodsmith | "The Bloodsmith"
-  expr: 'warden == "butcher" ? "restext://Warden_TheButcher" : "restext://Warden_TheBloodsmith"'
 - type: 'conditional'
   conditions:
   - if: 'donationOutcome == "asylum"'
@@ -45,21 +20,21 @@ nodes:
       style: 'paragraph'
     # ../.source/FearoftheUnknown_Eng_v15.cs:30666
     - type: 'text'
-      # ../en-US.restext:1843 | "{wardenName} has made one..."
+      # ../en-US.restext:1843 | "{WardenName[[warden]]} ha..."
       value: 'restext://Gen3_Privatized_R1_HostileTakeover_05_AsylumProgramFate_Narrative_AsylumReceivedMore'
     # ../.source/FearoftheUnknown_Eng_v15.cs:30674
     - type: 'break'
       style: 'paragraph'
     # ../.source/FearoftheUnknown_Eng_v15.cs:30679
     - type: 'text'
-      # ../en-US.restext:1844 | "**{asylumProgramText} Rule**"
+      # ../en-US.restext:1844 | "**{AsylumProgramName[[asy..."
       value: 'restext://Gen3_Privatized_R1_HostileTakeover_05_AsylumProgramFate_Heading'
     # ../.source/FearoftheUnknown_Eng_v15.cs:30682
     - type: 'break'
       style: 'paragraph'
     # ../.source/FearoftheUnknown_Eng_v15.cs:30684
     - type: 'text'
-      # ../en-US.restext:1845 | "When a player with the {a..."
+      # ../en-US.restext:1845 | "When a player with the {A..."
       value: 'restext://Gen3_Privatized_R1_HostileTakeover_05_AsylumProgramFate_Directive_AsylumReceivedMore'
     # ../.source/FearoftheUnknown_Eng_v15.cs:30687
     - type: 'break'

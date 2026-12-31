@@ -10,31 +10,6 @@ tags:
 - 'HUB'
 layout: 'hub_late'
 nodes:
-- type: 'switch'
-  on: 'asylumProgram'
-  cases:
-  - match: 'laborUnion'
-    nodes:
-    - type: 'let'
-      var: 'asylumProgramText'
-      # ../en-US.restext:282 | "Asylum Labor Union"
-      expr: '"restext://AsylumProgram_AsylumLaborUnion"'
-  - match: 'keyToTheAsylum'
-    nodes:
-    - type: 'let'
-      var: 'asylumProgramText'
-      # ../en-US.restext:297 | "Key to the Asylum"
-      expr: '"restext://AsylumProgram_KeyToTheAsylum"'
-  default:
-  - type: 'let'
-    var: 'asylumProgramText'
-    # ../en-US.restext:449 | "Asylum Share"
-    expr: '"restext://AsylumProgram_AsylumShare"'
-- type: 'let'
-  var: 'wardenName'
-  # ../en-US.restext:315 | Warden_TheButcher | "The Butcher"
-  # ../en-US.restext:524 | Warden_TheBloodsmith | "The Bloodsmith"
-  expr: 'warden == "butcher" ? "restext://Warden_TheButcher" : "restext://Warden_TheBloodsmith"'
 # ../.source/FearoftheUnknown_Eng_v15.cs:7493
 - type: 'assign'
   var: 'round'
@@ -115,7 +90,7 @@ nodes:
       value: 'restext://Directive_VisitsJunkPalace_Fragment'
     # ../.source/FearoftheUnknown_Eng_v15.cs:7574
     - type: 'link'
-      # ../en-US.restext:44 | "click here to talk to {wa..."
+      # ../en-US.restext:44 | "click here to talk to {Wa..."
       label: 'restext://Click_HereToTalkToWarden'
       target: 'Gen3_Privatized_JunkPalace_01_SignIn' # ./Gen3_Privatized_JunkPalace_01_SignIn.mws.yaml
       snapshot: true

@@ -7,84 +7,12 @@ title: 'restext://Title_RumorMill'
 layout: 'narration'
 nodes:
 - type: 'let'
-  var: 'apprenticeText'
-  # ../en-US.restext:436 | Townsperson_ButchersApprentice | "Butcher's Apprentice"
-  # ../en-US.restext:437 | Townsperson_BlacksmithsApprentice | "Blacksmith's Apprentice"
-  expr: 'apprenticeSuspect == "butchersApprentice" ? "restext://Townsperson_ButchersApprentice" : "restext://Townsperson_BlacksmithsApprentice"'
-- type: 'switch'
-  on: 'newspaper'
-  cases:
-  - match: 'ledger'
-    nodes:
-    - type: 'let'
-      var: 'newspaperTitle'
-      # ../en-US.restext:300 | "Ledger"
-      expr: '"restext://Title_Ledger"'
-  - match: 'gazette'
-    nodes:
-    - type: 'let'
-      var: 'newspaperTitle'
-      # ../en-US.restext:292 | "Gazette"
-      expr: '"restext://Title_Gazette"'
-  - match: 'mercury'
-    nodes:
-    - type: 'let'
-      var: 'newspaperTitle'
-      # ../en-US.restext:303 | "Mercury"
-      expr: '"restext://Title_Mercury"'
-  - match: 'villageVoice'
-    nodes:
-    - type: 'let'
-      var: 'newspaperTitle'
-      # ../en-US.restext:328 | "Village Voice"
-      expr: '"restext://Title_VillageVoice"'
-  default:
-  - type: 'let'
-    var: 'newspaperTitle'
-    # ../en-US.restext:289 | "Examiner"
-    expr: '"restext://Title_Examiner"'
-- type: 'let'
   var: 'newspaperName'
-  # ../en-US.restext:351 | "The {townName} {newspaper..."
+  # ../en-US.restext:351 | "The {townName} {Newspaper..."
   expr: '"restext://NewspaperName_TownAndTitle"'
-- type: 'switch'
-  on: 'firstHexedLocation'
-  cases:
-  - match: 'church'
-    nodes:
-    - type: 'let'
-      var: 'hexedLocationText'
-      # ../en-US.restext:286 | "Church"
-      expr: '"restext://Location_Church"'
-  - match: 'travelingCaravan'
-    nodes:
-    - type: 'let'
-      var: 'hexedLocationText'
-      # ../en-US.restext:327 | "Traveling Caravan"
-      expr: '"restext://Location_TravelingCaravan"'
-  default:
-  - type: 'let'
-    var: 'hexedLocationText'
-    # ../en-US.restext:298 | "Laborer's Union"
-    expr: '"restext://Location_LaborersUnion"'
 # ../.source/FearoftheUnknown_Eng_v15.cs:10659
 - type: 'include_passage'
   target: 'Shared_NextDate' # ./Shared_NextDate.mws.yaml
-- type: 'let'
-  var: 'monthName'
-  # ../en-US.restext:12 | Calendar_January | "January"
-  # ../en-US.restext:11 | Calendar_February | "February"
-  # ../en-US.restext:15 | Calendar_March | "March"
-  # ../en-US.restext:8 | Calendar_April | "April"
-  # ../en-US.restext:16 | Calendar_May | "May"
-  # ../en-US.restext:14 | Calendar_June | "June"
-  # ../en-US.restext:13 | Calendar_July | "July"
-  # ../en-US.restext:9 | Calendar_August | "August"
-  # ../en-US.restext:19 | Calendar_September | "September"
-  # ../en-US.restext:18 | Calendar_October | "October"
-  # ../en-US.restext:17 | Calendar_November | "November"
-  # ../en-US.restext:10 | Calendar_December | "December"
-  expr: '["restext://Calendar_January", "restext://Calendar_February", "restext://Calendar_March", "restext://Calendar_April", "restext://Calendar_May", "restext://Calendar_June", "restext://Calendar_July", "restext://Calendar_August", "restext://Calendar_September", "restext://Calendar_October", "restext://Calendar_November", "restext://Calendar_December"][lastDate.month - 1]'
 # ../.source/FearoftheUnknown_Eng_v15.cs:10653
 - type: 'text'
   # ../en-US.restext:165 | "**Newsprint - {newspaperN..."
@@ -126,7 +54,7 @@ nodes:
   then:
   # ../.source/FearoftheUnknown_Eng_v15.cs:10721
   - type: 'link'
-    label: '{apprenticeText}'
+    label: '{ApprenticeName[[apprenticeSuspect]]}'
     target: 'Gen2_Foreign_R1_RumorMill_02_Rumor' # ./Gen2_Foreign_R1_RumorMill_02_Rumor.mws.yaml
     snapshot: false
     onclick:

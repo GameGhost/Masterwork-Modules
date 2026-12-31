@@ -9,26 +9,6 @@ nodes:
 - type: 'assign'
   var: 'asylumUpgradeCost'
   expr: 'rand_between(1, 2, "Gen2_Creature_R2_AsylumInvestment_02_Donation_AsylumUpgradeCost")'
-- type: 'switch'
-  on: 'asylumProgram'
-  cases:
-  - match: 'laborUnion'
-    nodes:
-    - type: 'let'
-      var: 'asylumProgramText'
-      # ../en-US.restext:282 | "Asylum Labor Union"
-      expr: '"restext://AsylumProgram_AsylumLaborUnion"'
-  - match: 'keyToTheAsylum'
-    nodes:
-    - type: 'let'
-      var: 'asylumProgramText'
-      # ../en-US.restext:297 | "Key to the Asylum"
-      expr: '"restext://AsylumProgram_KeyToTheAsylum"'
-  default:
-  - type: 'let'
-    var: 'asylumProgramText'
-    # ../en-US.restext:449 | "Asylum Share"
-    expr: '"restext://AsylumProgram_AsylumShare"'
 # ../.source/FearoftheUnknown_Eng_v15.cs:28275
 - type: 'text'
   # ../en-US.restext:1697 | "For a generous donation, ..."

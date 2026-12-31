@@ -6,41 +6,9 @@ passage_id: 'Gen3_Tension_R3_GenerationEnd_02_NeglectedByCaravan'
 title: 'restext://Gen3_Tension_R3_GenerationEnd_02_NeglectedByCaravan_Title'
 layout: 'narration'
 nodes:
-- type: 'switch'
-  on: 'newspaper'
-  cases:
-  - match: 'ledger'
-    nodes:
-    - type: 'let'
-      var: 'newspaperTitle'
-      # ../en-US.restext:300 | "Ledger"
-      expr: '"restext://Title_Ledger"'
-  - match: 'gazette'
-    nodes:
-    - type: 'let'
-      var: 'newspaperTitle'
-      # ../en-US.restext:292 | "Gazette"
-      expr: '"restext://Title_Gazette"'
-  - match: 'mercury'
-    nodes:
-    - type: 'let'
-      var: 'newspaperTitle'
-      # ../en-US.restext:303 | "Mercury"
-      expr: '"restext://Title_Mercury"'
-  - match: 'villageVoice'
-    nodes:
-    - type: 'let'
-      var: 'newspaperTitle'
-      # ../en-US.restext:328 | "Village Voice"
-      expr: '"restext://Title_VillageVoice"'
-  default:
-  - type: 'let'
-    var: 'newspaperTitle'
-    # ../en-US.restext:289 | "Examiner"
-    expr: '"restext://Title_Examiner"'
 - type: 'let'
   var: 'newspaperName'
-  # ../en-US.restext:351 | "The {townName} {newspaper..."
+  # ../en-US.restext:351 | "The {townName} {Newspaper..."
   expr: '"restext://NewspaperName_TownAndTitle"'
 - type: 'conditional'
   if: 'caravanVisitCount == 0'

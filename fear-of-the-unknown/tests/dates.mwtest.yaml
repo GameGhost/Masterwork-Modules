@@ -15,12 +15,12 @@ tests:
   steps:
   - expect:
       vars: { lastDate: { day: 28, month: 12, year: 1894 }, lastDatedRound: 10 }
-      shows: [{ key: Shared_JournalHeading_Heading, with: { featuredPlayer: 'B', monthName: 'restext://Calendar_December', lastDate: { day: 28, month: 12, year: 1894 } } }]
+      shows: [{ key: Shared_JournalHeading_Heading, with: { featuredPlayer: 'B', lastDate: { day: 28, month: 12, year: 1894 } } }, Calendar_December]
   - accept: UIButton_ContinueEllipsis
   - expect:
       passage: Gen3_Isolation_R1_ControlledExperiment_02_ExperimentSelect
       vars: { lastDate: { day: 3, month: 2, year: 1895 } }
-      shows: [{ key: Shared_JournalHeading_Heading, with: { featuredPlayer: 'B', monthName: 'restext://Calendar_February', lastDate: { day: 3, month: 2, year: 1895 } } }]
+      shows: [{ key: Shared_JournalHeading_Heading, with: { featuredPlayer: 'B', lastDate: { day: 3, month: 2, year: 1895 } } }, Calendar_February]
 
 - name: 'A round''s first date carries on from the last one when that is later'
   start: Gen3_Isolation_R1_ControlledExperiment_01_SmugglingOffer
@@ -44,7 +44,7 @@ tests:
 
 - name: 'A report in the newspaper has the round''s next date'
   start: Gen2_Foreign_R1_RumorMill_01_SuspectSelect
-  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, townName: 'Brasov', newspaper: 'ledger', round: 4, lastDatedRound: 4, lastDate: { day: 9, month: 10, year: 1864 } }
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, townName: 'Brasov', newspaper: 'ledger', round: 4, lastDatedRound: 4, lastDate: { day: 9, month: 10, year: 1864 }, firstHexedLocation: 'church', apprenticeSuspect: 'butchersApprentice' }
   draws:
     Shared_NextDate_MonthsLater: 4
     Shared_NextDate_Day: 17
@@ -60,7 +60,7 @@ tests:
   - expect:
       passage: Gen3_Tension_R1_Intro_02_TwoSides
       vars: { lastDate: { day: 1, month: 5, year: 1892 } }
-      shows: [{ key: Shared_JournalHeading_Heading, with: { monthName: 'restext://Calendar_May' } }]
+      shows: [Shared_JournalHeading_Heading, Calendar_May]
   - accept: Click_ToContinue
   - expect: { passage: Gen3_Tension_R1_Intro_03_DonationsToStrength, vars: { lastDate: { day: 1, month: 6, year: 1892 } } }
 

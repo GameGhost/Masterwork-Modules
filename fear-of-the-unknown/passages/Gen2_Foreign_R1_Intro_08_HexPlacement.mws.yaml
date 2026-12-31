@@ -37,26 +37,6 @@ nodes:
   - type: 'assign'
     var: 'firstHexedLocation'
     expr: 'apprenticeFirstHexLocation'
-- type: 'switch'
-  on: 'firstHexedLocation'
-  cases:
-  - match: 'church'
-    nodes:
-    - type: 'let'
-      var: 'hexedLocationText'
-      # ../en-US.restext:286 | "Church"
-      expr: '"restext://Location_Church"'
-  - match: 'travelingCaravan'
-    nodes:
-    - type: 'let'
-      var: 'hexedLocationText'
-      # ../en-US.restext:327 | "Traveling Caravan"
-      expr: '"restext://Location_TravelingCaravan"'
-  default:
-  - type: 'let'
-    var: 'hexedLocationText'
-    # ../en-US.restext:298 | "Laborer's Union"
-    expr: '"restext://Location_LaborersUnion"'
 - type: 'popup'
   layout: 'setup'
   header:

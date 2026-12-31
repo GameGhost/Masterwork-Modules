@@ -10,26 +10,10 @@ tags:
 - 'HUB'
 layout: 'hub_early'
 nodes:
-- type: 'switch'
-  on: 'firstHexedLocation'
-  cases:
-  - match: 'church'
-    nodes:
-    - type: 'let'
-      var: 'hexedLocationText'
-      # ../en-US.restext:286 | "Church"
-      expr: '"restext://Location_Church"'
-  - match: 'travelingCaravan'
-    nodes:
-    - type: 'let'
-      var: 'hexedLocationText'
-      # ../en-US.restext:327 | "Traveling Caravan"
-      expr: '"restext://Location_TravelingCaravan"'
-  default:
-  - type: 'let'
-    var: 'hexedLocationText'
-    # ../en-US.restext:298 | "Laborer's Union"
-    expr: '"restext://Location_LaborersUnion"'
+# The Location hexed this round, for the text both rounds' hubs share.
+- type: 'let'
+  var: 'hexedLocation'
+  expr: 'firstHexedLocation'
 # ../.source/FearoftheUnknown_Eng_v15.cs:2666
 - type: 'assign'
   var: 'round'
@@ -68,13 +52,8 @@ nodes:
     - type: 'conditional'
       if: 'playerCount <= 3'
       then:
-      - type: 'let'
-        var: 'playerCountText'
-        # ../en-US.restext:248 | Number_Two_Lower | "two"
-        # ../en-US.restext:247 | Number_Three_Lower | "three"
-        expr: 'playerCount == 2 ? "restext://Number_Two_Lower" : "restext://Number_Three_Lower"'
       - type: 'text'
-        # ../en-US.restext:413 | "For {playerCountText} pla..."
+        # ../en-US.restext:413 | "For {PlayerCountWord[[pla..."
         value: 'restext://Gen2_Foreign_R1_Hub_Directive_02'
     # ../.source/FearoftheUnknown_Eng_v15.cs:2700
     - type: 'break'
@@ -98,7 +77,7 @@ nodes:
   content:
   # ../.source/FearoftheUnknown_Eng_v15.cs:2741
   - type: 'text'
-    # ../en-US.restext:414 | "The **{hexedLocationText}..."
+    # ../en-US.restext:414 | "The **{LocationName[[hexe..."
     value: 'restext://Gen2_Foreign_R1_Hub_Directive_WitchingHour'
 # ../.source/FearoftheUnknown_Eng_v15.cs:2749
 - type: 'break'

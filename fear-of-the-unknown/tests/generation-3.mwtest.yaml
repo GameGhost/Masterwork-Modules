@@ -761,14 +761,14 @@ tests:
 
 - name: 'Liberal, the economic stimulus: two players bid on it'
   start: Gen3_Liberal_R2_EconomicStimulus_01_Proposal
-  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, round: 20 }
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, round: 20, asylumProgram: 'laborUnion' }
   steps:
   - follow: Click_ToContinue
   - expect: { passage: Gen3_Liberal_R2_EconomicStimulus_02_Bid }
 
 - name: 'Liberal, the economic stimulus: three players vote on it'
   start: Gen3_Liberal_R2_EconomicStimulus_01_Proposal
-  vars: { playerCount: 3, players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }, round: 20 }
+  vars: { playerCount: 3, players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }, round: 20, asylumProgram: 'laborUnion' }
   steps:
   - follow: Click_ToContinue
   - expect: { passage: Gen3_Liberal_R2_EconomicStimulus_02_Vote }
@@ -1120,14 +1120,14 @@ tests:
 
 - name: 'Liberal, round 1: with three players one Menagerie is retrieved'
   start: Gen3_Liberal_R1_AsylumProgram_04_ProgramName
-  vars: { playerCount: 3, players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }, menagerieField: 'occult', menagerieName: 'Hope', menagerieName_submitted: true }
+  vars: { playerCount: 3, players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }, menagerieField: 'occult', menagerieName: 'Hope', menagerieName_submitted: true, newspaper: 'ledger' }
   steps:
   - expect: { shows: [Gen3_Liberal_R1_AsylumProgram_04_ProgramName_Narrative_Occult] }
   - expect: { shows: [Gen3_Liberal_R1_AsylumProgram_04_ProgramName_Directive_RetrieveMenagerie], hides: [Gen3_Liberal_R1_AsylumProgram_04_ProgramName_Directive_RetrieveMenagerie_FourOrMorePlayers, Reward_SecondMostExperiments_WhoHas] }
 
 - name: 'Liberal, round 1: with four players both Menageries are retrieved'
   start: Gen3_Liberal_R1_AsylumProgram_04_ProgramName
-  vars: { playerCount: 4, players: ['A', 'B', 'C', 'D'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dev' }, menagerieField: 'biology', menagerieName: 'Hope', menagerieName_submitted: true }
+  vars: { playerCount: 4, players: ['A', 'B', 'C', 'D'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dev' }, menagerieField: 'biology', menagerieName: 'Hope', menagerieName_submitted: true, newspaper: 'ledger' }
   steps:
   - expect: { shows: [Gen3_Liberal_R1_AsylumProgram_04_ProgramName_Narrative_Biology] }
   - expect: { shows: [Gen3_Liberal_R1_AsylumProgram_04_ProgramName_Directive_RetrieveMenagerie_FourOrMorePlayers, Reward_SecondMostExperiments_WhoHas], hides: [Gen3_Liberal_R1_AsylumProgram_04_ProgramName_Directive_RetrieveMenagerie] }
@@ -1237,13 +1237,13 @@ tests:
 
 - name: 'Isolation, the experiment: two players reward the most Collaboration tokens, and the ending is set'
   start: Gen3_Isolation_R2_ControlledExperiment_02_TownHallDestroyed
-  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' } }
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, newspaper: 'ledger' }
   steps:
   - expect: { vars: { Ending_Start_next: 'Ending_FadedIntoObscurity' }, shows: [Gen3_Isolation_R2_ControlledExperiment_02_TownHallDestroyed_Directive_MostCollaborationTokens] }
 
 - name: 'Isolation, the experiment: three players don''t reward the most tokens'
   start: Gen3_Isolation_R2_ControlledExperiment_02_TownHallDestroyed
-  vars: { playerCount: 3, players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }, identified: { B: true }, identifiedPlayerCount: 1 }
+  vars: { playerCount: 3, players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }, identified: { B: true }, identifiedPlayerCount: 1, newspaper: 'ledger' }
   steps:
   - expect: { shows: [Gen3_Isolation_R2_ControlledExperiment_02_TownHallDestroyed_Directive_TownHallVisitorsBonus], hides: [Gen3_Isolation_R2_ControlledExperiment_02_TownHallDestroyed_Directive_MostCollaborationTokens] }
 
@@ -1383,19 +1383,19 @@ tests:
   start: Gen3_Liberal_R2_Hub
   vars: { playerCount: 4, players: ['A', 'B', 'C', 'D'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dev' }, menagerieField: 'biology' }
   steps:
-  - expect: { shows: [{ key: Reward_MostMenagerieFieldExperiments_Menagerie, with: { menagerieFieldText: 'restext://Focus_Biology' } }, Reward_SecondMostExperiments_WhoHas] }
+  - expect: { shows: [{ key: Reward_MostMenagerieFieldExperiments_Menagerie, with: { menagerieField: 'biology' } }, Focus_Biology, Reward_SecondMostExperiments_WhoHas] }
 
 - name: 'Liberal, round 2: the hub names Chemistry as the Menagerie''s field'
   start: Gen3_Liberal_R2_Hub
   vars: { playerCount: 4, players: ['A', 'B', 'C', 'D'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dev' }, menagerieField: 'chemistry' }
   steps:
-  - expect: { shows: [{ key: Reward_MostMenagerieFieldExperiments_Menagerie, with: { menagerieFieldText: 'restext://Focus_Chemistry' } }, Reward_SecondMostExperiments_WhoHas] }
+  - expect: { shows: [{ key: Reward_MostMenagerieFieldExperiments_Menagerie, with: { menagerieField: 'chemistry' } }, Focus_Chemistry, Reward_SecondMostExperiments_WhoHas] }
 
 - name: 'Liberal, round 2: the hub names Engineering as the Menagerie''s field'
   start: Gen3_Liberal_R2_Hub
   vars: { playerCount: 4, players: ['A', 'B', 'C', 'D'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dev' }, menagerieField: 'engineering' }
   steps:
-  - expect: { shows: [{ key: Reward_MostMenagerieFieldExperiments_Menagerie, with: { menagerieFieldText: 'restext://Focus_Engineering' } }, Reward_SecondMostExperiments_WhoHas] }
+  - expect: { shows: [{ key: Reward_MostMenagerieFieldExperiments_Menagerie, with: { menagerieField: 'engineering' } }, Focus_Engineering, Reward_SecondMostExperiments_WhoHas] }
 
 - name: 'Liberal, round 2: with three players only one Menagerie is awarded'
   start: Gen3_Liberal_R2_Hub
@@ -1407,19 +1407,19 @@ tests:
   start: Gen3_Liberal_R3_Hub
   vars: { playerCount: 4, players: ['A', 'B', 'C', 'D'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dev' }, menagerieField: 'biology' }
   steps:
-  - expect: { shows: [{ key: Reward_MostMenagerieFieldExperiments_Menagerie, with: { menagerieFieldText: 'restext://Focus_Biology' } }, Reward_SecondMostExperiments_WhoHas] }
+  - expect: { shows: [{ key: Reward_MostMenagerieFieldExperiments_Menagerie, with: { menagerieField: 'biology' } }, Focus_Biology, Reward_SecondMostExperiments_WhoHas] }
 
 - name: 'Liberal, round 3: the hub names Chemistry as the Menagerie''s field'
   start: Gen3_Liberal_R3_Hub
   vars: { playerCount: 4, players: ['A', 'B', 'C', 'D'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dev' }, menagerieField: 'chemistry' }
   steps:
-  - expect: { shows: [{ key: Reward_MostMenagerieFieldExperiments_Menagerie, with: { menagerieFieldText: 'restext://Focus_Chemistry' } }, Reward_SecondMostExperiments_WhoHas] }
+  - expect: { shows: [{ key: Reward_MostMenagerieFieldExperiments_Menagerie, with: { menagerieField: 'chemistry' } }, Focus_Chemistry, Reward_SecondMostExperiments_WhoHas] }
 
 - name: 'Liberal, round 3: the hub names Engineering as the Menagerie''s field'
   start: Gen3_Liberal_R3_Hub
   vars: { playerCount: 4, players: ['A', 'B', 'C', 'D'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dev' }, menagerieField: 'engineering' }
   steps:
-  - expect: { shows: [{ key: Reward_MostMenagerieFieldExperiments_Menagerie, with: { menagerieFieldText: 'restext://Focus_Engineering' } }, Reward_SecondMostExperiments_WhoHas] }
+  - expect: { shows: [{ key: Reward_MostMenagerieFieldExperiments_Menagerie, with: { menagerieField: 'engineering' } }, Focus_Engineering, Reward_SecondMostExperiments_WhoHas] }
 
 - name: 'Liberal, round 3: with three players only one Menagerie is awarded'
   start: Gen3_Liberal_R3_Hub
@@ -1429,37 +1429,37 @@ tests:
 
 - name: 'Liberal, the end: with four players the second-most Experiments win a Menagerie too'
   start: Gen3_Liberal_R3_GenerationEnd_01_MenagerieAward
-  vars: { playerCount: 4, players: ['A', 'B', 'C', 'D'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dev' } }
+  vars: { playerCount: 4, players: ['A', 'B', 'C', 'D'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dev' }, menagerieField: 'biology' }
   steps:
   - expect: { shows: [Gen3_Liberal_R3_GenerationEnd_01_MenagerieAward_Directive_SecondMostExperiments] }
 
 - name: 'Liberal, the end: with three players only the most do'
   start: Gen3_Liberal_R3_GenerationEnd_01_MenagerieAward
-  vars: { playerCount: 3, players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' } }
+  vars: { playerCount: 3, players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }, menagerieField: 'biology' }
   steps:
   - expect: { hides: [Gen3_Liberal_R3_GenerationEnd_01_MenagerieAward_Directive_SecondMostExperiments] }
 
 - name: 'Liberal, round 1: the newspaper reports on the chemistry program'
   start: Gen3_Liberal_R1_AsylumProgram_04_ProgramName
-  vars: { playerCount: 3, players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }, menagerieField: 'chemistry', menagerieName: 'Hope', menagerieName_submitted: true }
+  vars: { playerCount: 3, players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }, menagerieField: 'chemistry', menagerieName: 'Hope', menagerieName_submitted: true, newspaper: 'ledger' }
   steps:
-  - expect: { shows: [Gen3_Liberal_R1_AsylumProgram_04_ProgramName_Narrative_Chemistry, { key: Reward_MostMenagerieFieldExperiments_Menagerie, with: { menagerieFieldText: 'restext://Focus_Chemistry' } }], hides: [Gen3_Liberal_R1_AsylumProgram_04_ProgramName_Narrative_Engineering] }
+  - expect: { shows: [Gen3_Liberal_R1_AsylumProgram_04_ProgramName_Narrative_Chemistry, { key: Reward_MostMenagerieFieldExperiments_Menagerie, with: { menagerieField: 'chemistry' } }, Focus_Chemistry], hides: [Gen3_Liberal_R1_AsylumProgram_04_ProgramName_Narrative_Engineering] }
 
 - name: 'Liberal, round 1: the newspaper reports on the engineering program'
   start: Gen3_Liberal_R1_AsylumProgram_04_ProgramName
-  vars: { playerCount: 3, players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }, menagerieField: 'engineering', menagerieName: 'Hope', menagerieName_submitted: true }
+  vars: { playerCount: 3, players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }, menagerieField: 'engineering', menagerieName: 'Hope', menagerieName_submitted: true, newspaper: 'ledger' }
   steps:
-  - expect: { shows: [Gen3_Liberal_R1_AsylumProgram_04_ProgramName_Narrative_Engineering, { key: Reward_MostMenagerieFieldExperiments_Menagerie, with: { menagerieFieldText: 'restext://Focus_Engineering' } }], hides: [Gen3_Liberal_R1_AsylumProgram_04_ProgramName_Narrative_Chemistry] }
+  - expect: { shows: [Gen3_Liberal_R1_AsylumProgram_04_ProgramName_Narrative_Engineering, { key: Reward_MostMenagerieFieldExperiments_Menagerie, with: { menagerieField: 'engineering' } }, Focus_Engineering], hides: [Gen3_Liberal_R1_AsylumProgram_04_ProgramName_Narrative_Chemistry] }
 
 - name: 'Privatized, the takeover: the letter tells of the blacksmith''s death'
   start: Gen3_Privatized_R1_HostileTakeover_02_Escape
-  vars: { featuredPlayer: 'A', playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, killedTownsperson: 'blacksmith' }
+  vars: { featuredPlayer: 'A', playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, killedTownsperson: 'blacksmith', warden: 'butcher' }
   steps:
   - expect: { shows: [Gen3_Privatized_R1_HostileTakeover_02_Escape_Narrative_BlacksmithKilled], hides: [Gen3_Privatized_R1_HostileTakeover_02_Escape_Narrative_ButcherKilled] }
 
 - name: 'Privatized, the takeover: the letter tells of the butcher''s death'
   start: Gen3_Privatized_R1_HostileTakeover_02_Escape
-  vars: { featuredPlayer: 'A', playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, killedTownsperson: 'butcher' }
+  vars: { featuredPlayer: 'A', playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, killedTownsperson: 'butcher', warden: 'butcher' }
   steps:
   - expect: { shows: [Gen3_Privatized_R1_HostileTakeover_02_Escape_Narrative_ButcherKilled], hides: [Gen3_Privatized_R1_HostileTakeover_02_Escape_Narrative_BlacksmithKilled] }
 
@@ -1467,41 +1467,41 @@ tests:
   start: Gen3_Privatized_BattledomeRules
   vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, round: 17 }
   steps:
-  - expect: { shows: [{ key: Gen3_Privatized_BattledomeRules_Directive_01, with: { playerCountText: 'restext://Number_Two_Lower' } }] }
+  - expect: { shows: [{ key: Gen3_Privatized_BattledomeRules_Directive_01, with: { playerCount: 2 } }, Number_Two_Lower] }
 
 - name: 'Privatized, the battle''s rules count 3 warriors'
   start: Gen3_Privatized_BattledomeRules
   vars: { playerCount: 3, players: ['A', 'B', 'C'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora' }, round: 17 }
   steps:
-  - expect: { shows: [{ key: Gen3_Privatized_BattledomeRules_Directive_01, with: { playerCountText: 'restext://Number_Three_Lower' } }] }
+  - expect: { shows: [{ key: Gen3_Privatized_BattledomeRules_Directive_01, with: { playerCount: 3 } }, Number_Three_Lower] }
 
 - name: 'Privatized, the battle''s rules count 4 warriors'
   start: Gen3_Privatized_BattledomeRules
   vars: { playerCount: 4, players: ['A', 'B', 'C', 'D'], playerName: { A: 'Ada', B: 'Ben', C: 'Cora', D: 'Dev' }, round: 17 }
   steps:
-  - expect: { shows: [{ key: Gen3_Privatized_BattledomeRules_Directive_01, with: { playerCountText: 'restext://Number_Four_Lower' } }] }
+  - expect: { shows: [{ key: Gen3_Privatized_BattledomeRules_Directive_01, with: { playerCount: 4 } }, Number_Four_Lower] }
 
 - name: 'Privatized, round 2: an Asylum that received more keeps its ability at the Junk Palace'
   start: Gen3_Privatized_R2_Hub
-  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, donationOutcome: 'asylum', asylumProgram: 'laborUnion' }
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, donationOutcome: 'asylum', asylumProgram: 'laborUnion', warden: 'butcher' }
   steps:
-  - expect: { shows: [{ key: Directive_VisitActivateAsylumProgramAbility, with: { asylumProgramText: 'restext://AsylumProgram_AsylumLaborUnion' } }], hides: [Directive_VisitsJunkPalace_Fragment] }
+  - expect: { shows: [{ key: Directive_VisitActivateAsylumProgramAbility, with: { asylumProgram: 'laborUnion' } }, AsylumProgram_AsylumLaborUnion], hides: [Directive_VisitsJunkPalace_Fragment] }
 
 - name: 'Privatized, round 2: otherwise players talk to the warden there'
   start: Gen3_Privatized_R2_Hub
-  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, donationOutcome: 'count' }
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, donationOutcome: 'count', warden: 'butcher' }
   steps:
   - expect: { shows: [Directive_VisitsJunkPalace_Fragment], hides: [Directive_VisitActivateAsylumProgramAbility] }
 
 - name: 'Privatized, round 3: an Asylum that received more keeps its ability at the Junk Palace'
   start: Gen3_Privatized_R3_Hub
-  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, donationOutcome: 'asylum', asylumProgram: 'laborUnion' }
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, donationOutcome: 'asylum', asylumProgram: 'laborUnion', warden: 'butcher' }
   steps:
-  - expect: { shows: [{ key: Directive_VisitActivateAsylumProgramAbility, with: { asylumProgramText: 'restext://AsylumProgram_AsylumLaborUnion' } }], hides: [Directive_VisitsJunkPalace_Fragment] }
+  - expect: { shows: [{ key: Directive_VisitActivateAsylumProgramAbility, with: { asylumProgram: 'laborUnion' } }, AsylumProgram_AsylumLaborUnion], hides: [Directive_VisitsJunkPalace_Fragment] }
 
 - name: 'Privatized, round 3: otherwise players talk to the warden there'
   start: Gen3_Privatized_R3_Hub
-  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, donationOutcome: 'count' }
+  vars: { playerCount: 2, players: ['A', 'B'], playerName: { A: 'Ada', B: 'Ben' }, donationOutcome: 'count', warden: 'butcher' }
   steps:
   - expect: { shows: [Directive_VisitsJunkPalace_Fragment], hides: [Directive_VisitActivateAsylumProgramAbility] }
 

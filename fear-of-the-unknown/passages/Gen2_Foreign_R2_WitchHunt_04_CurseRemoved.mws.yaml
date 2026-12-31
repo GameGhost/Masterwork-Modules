@@ -6,11 +6,6 @@ passage_id: 'Gen2_Foreign_R2_WitchHunt_04_CurseRemoved'
 title: 'restext://Gen2_Foreign_R2_WitchHunt_04_CurseRemoved_Title'
 layout: 'narration'
 nodes:
-- type: 'let'
-  var: 'apprenticeText'
-  # ../en-US.restext:436 | Townsperson_ButchersApprentice | "Butcher's Apprentice"
-  # ../en-US.restext:437 | Townsperson_BlacksmithsApprentice | "Blacksmith's Apprentice"
-  expr: 'apprenticeSuspect == "butchersApprentice" ? "restext://Townsperson_ButchersApprentice" : "restext://Townsperson_BlacksmithsApprentice"'
 # A player's name, or what the apprentice is called.
 - type: 'foreach'
   var: 'player'
@@ -27,7 +22,7 @@ nodes:
   then:
   - type: 'let'
     var: 'witchText'
-    expr: 'apprenticeText'
+    expr: 'ApprenticeName[[apprenticeSuspect]]'
   # Where the apprentice's last hex goes. The Farmer's and the Blacksmith's Apprentice are also Locations on the board.
   - type: 'conditional'
     if: 'apprenticeSuspect == "butchersApprentice"'
@@ -119,7 +114,7 @@ nodes:
     then:
     # ../.source/FearoftheUnknown_Eng_v15.cs:10187
     - type: 'text'
-      # ../en-US.restext:740 | "The vile {apprenticeText}..."
+      # ../en-US.restext:740 | "The vile {ApprenticeName[..."
       value: 'restext://Gen2_Foreign_R2_WitchHunt_04_CurseRemoved_Narrative_ApprenticeWitch'
     # ../.source/FearoftheUnknown_Eng_v15.cs:10190
     - type: 'break'
